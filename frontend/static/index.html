@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en" class="app-launching">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#202020">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Your private workout planner and training log. Save on your phone and sync when connected.">
+  <meta name="workout-release" content="20261222-rir-button-1">
+  <style id="startup-critical">
+    :root{color-scheme:dark;--bg:#202020;--text:#f3f3f3;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+    body{margin:0;background:var(--bg);color:var(--text)}
+    [hidden]{display:none!important}
+    html.app-launching{color-scheme:dark!important;background:#202020}
+    .app-launching #app,.app-launching #modal-root{visibility:hidden}
+    .startup-screen{position:fixed;inset:0;z-index:10000;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:24px;background:#202020;color:#f3f3f3;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .startup-lockup{display:flex;align-items:center;gap:.22em;font-size:clamp(44px,14vw,56px);line-height:1}
+    .startup-logo{display:block;flex:none;width:1.65em;height:1.65em;color:inherit;transform:translateX(1.06em)}
+    .startup-screen .startup-name{flex:none;width:1.9em;margin:0;color:inherit;font:inherit;font-weight:700;letter-spacing:-.055em;text-align:left;opacity:0;clip-path:inset(0 100% 0 0)}
+    @media(prefers-reduced-motion:no-preference){
+      .startup-screen[data-state="revealing"] .startup-logo{animation:axo-mark 1000ms cubic-bezier(.4,0,.2,1) both}
+      .startup-screen[data-state="revealing"] .startup-name{animation:axo-name 1000ms cubic-bezier(.4,0,.2,1) both}
+    }
+    @keyframes axo-mark{0%,28%{transform:translateX(1.06em)}90%,100%{transform:translateX(0)}}
+    @keyframes axo-name{0%,36%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-.12em)}100%{opacity:1;clip-path:inset(0 0 0 0);transform:translateX(0)}}
+    .startup-screen[data-state="revealed"] .startup-logo,html[data-reduced-motion="true"] .startup-logo{transform:none}
+    .startup-screen[data-state="revealed"] .startup-name,html[data-reduced-motion="true"] .startup-name{opacity:1;clip-path:none;transform:none}
+    @media(prefers-reduced-motion:reduce){.startup-logo{transform:none}.startup-screen .startup-name{opacity:1;clip-path:none}}
+    .startup-error{max-width:340px;font-size:16px;line-height:1.5}
+    .startup-error h1{font-size:32px}.startup-error button,.startup-error a{display:block;box-sizing:border-box;width:100%;padding:14px;margin-top:12px;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+  </style>
+  <style id="startup-app-shell">
+    .launch-app-shell{box-sizing:border-box;min-height:100dvh;max-width:760px;margin:auto;padding:calc(32px + env(safe-area-inset-top,0px)) 20px 100px;background:var(--bg,#202020);color:var(--text,#f3f3f3);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .launch-app-shell h1{margin:20px 0;font-size:34px;letter-spacing:-.04em}.launch-app-shell p{opacity:.75}.launch-placeholder{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:18px;padding:20px;margin-top:20px;min-height:100px}.launch-placeholder span{display:block;height:14px;border-radius:6px;background:color-mix(in srgb,currentColor 10%,transparent);margin:12px 0;max-width:65%}.launch-placeholder span+span{max-width:40%}.launch-placeholder-chart{min-height:220px}.launch-placeholder-chart span:last-child{max-width:100%;height:130px;opacity:.45}.launch-recovery button,.launch-recovery a{display:block;padding:14px;margin:12px 0;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+  </style>
+  <script src="/releases/20261222-rir-button-1/ui-contracts.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/ui-components.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/ui-overlays.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/time-periods.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/accounts.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/accounts.css">
+  <link rel="preload" as="image" href="/releases/20261222-rir-button-1/anatomy-preview.webp">
+  <!-- Offline widget preview assets: /releases/20261222-rir-button-1/widget-previews/explore.png, /releases/20261222-rir-button-1/widget-previews/sets.png, /releases/20261222-rir-button-1/widget-previews/recent.png, /releases/20261222-rir-button-1/widget-previews/ATTRIBUTION.md -->
+  <script src="/releases/20261222-rir-button-1/app-icons.js" defer></script>
+  <title>Axo</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <!-- ios-startup-images -->
+  <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/640x1136.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/640x1136.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/1136x640.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/1136x640.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/750x1334.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/750x1334.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/1334x750.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/1334x750.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1242x2208.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1242x2208.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2208x1242.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2208x1242.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1125x2436.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1125x2436.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2436x1125.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2436x1125.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1170x2532.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1170x2532.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2532x1170.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2532x1170.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/828x1792.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/828x1792.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/1792x828.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/1792x828.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1242x2688.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1242x2688.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2688x1242.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2688x1242.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1179x2556.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1179x2556.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2556x1179.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2556x1179.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1206x2622.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1206x2622.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2622x1206.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2622x1206.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1260x2736.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1260x2736.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2736x1260.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2736x1260.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1284x2778.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1284x2778.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2778x1284.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2778x1284.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1290x2796.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1290x2796.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2796x1290.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2796x1290.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1320x2868.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/startup-images/v1/1320x2868.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2868x1320.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/startup-images/v1/2868x1320.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1536x2048.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1536x2048.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2048x1536.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2048x1536.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1620x2160.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1620x2160.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2160x1620.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2160x1620.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1640x2360.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1640x2360.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2360x1640.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2360x1640.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1668x2388.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1668x2388.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2388x1668.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2388x1668.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1668x2224.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1668x2224.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2224x1668.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2224x1668.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1488x2266.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1488x2266.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2266x1488.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2266x1488.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/2048x2732.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/2048x2732.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2732x2048.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2732x2048.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/2064x2752.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/2064x2752.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2752x2064.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2752x2064.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1668x2420.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/startup-images/v1/1668x2420.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2420x1668.png">
+  <link rel="preload" as="image" fetchpriority="high" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/startup-images/v1/2420x1668.png">
+  <!-- /ios-startup-images -->
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/style.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/effort.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/set-keypad.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/motion.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/planner.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/nutrition.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/widget-inspector.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/focus-widgets.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/dashboard-merge.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/avatars.css">
+  <link rel="preload" as="fetch" href="/releases/20261222-rir-button-1/import-catalogue.json" data-import-catalogue crossorigin>
+  <script src="/releases/20261222-rir-button-1/reorder.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/widget-editor.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/gestures.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/import-model.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/import-sources.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/import-ui.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/flourishes.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/flourish-model.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/flourish-studio.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/flourish-studio.css">
+  <script src="/releases/20261222-rir-button-1/avatars.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/social-demo.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/tracking.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/set-keypad.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/profile.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/profile-ui.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/profile-widgets.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/groups.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/groups-store.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/contact-photos.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/friend-presence.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/friend-profile.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/activity-feed.js" defer></script>
+<script src="/releases/20261222-rir-button-1/groups-ui.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/groups.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/friend-profile.css">
+  <script src="/releases/20261222-rir-button-1/needs-model.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/needs-widgets.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/needs-widgets.css">
+  <script src="/releases/20261222-rir-button-1/dashboard.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/dashboard-browser.js" defer></script>
+<script defer src="/releases/20261222-rir-button-1/dashboard-presets.js"></script>
+<script defer src="/releases/20261222-rir-button-1/dashboard-merge.js"></script>
+  <script src="/releases/20261222-rir-button-1/analytics/core.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/appearance.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/anatomy-settings.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/split-catalogue.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/split-library.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/store.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/updates.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/motion.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/classification.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/disciplines.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/exercise-collections.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/group-proposals.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/setup-context.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/mapping.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/taxonomy.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/muscle-accounting.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/analytics/basic.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/analytics/basic-ui.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/mapping-ui.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/planner.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/planner-ui.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/weekly-ui.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/setup.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/analytics/shared.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/analytics/progression.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/widget-inspector.js" defer></script>
+<script src="/releases/20261222-rir-button-1/exercise-analytics.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/analytics/volume.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/analytics/ui.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/analytics/style.css">
+  <script src="/releases/20261222-rir-button-1/anatomy-launcher.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/exercise-details.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/exercise-records.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/record-book.js" defer></script>
+  <script src="/releases/20261222-rir-button-1/record-book-ui.js" defer></script>
+<link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/onboarding.css">
+<script src="/releases/20261222-rir-button-1/setup-application.js" defer></script>
+<script src="/releases/20261222-rir-button-1/setup-preview.js" defer></script>
+<script src="/releases/20261222-rir-button-1/onboarding.js" defer></script>
+<link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/element-help.css">
+<script src="/releases/20261222-rir-button-1/manual-data.js" defer></script>
+<link rel="preload" as="script" href="/releases/20261222-rir-button-1/manual-reader.js">
+<link rel="preload" as="style" href="/releases/20261222-rir-button-1/manual.css">
+<link rel="alternate" href="/releases/20261222-rir-button-1/manual.html" title="User manual">
+<script src="/releases/20261222-rir-button-1/element-help.js" defer></script>
+<link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/library-browser.css">
+<script src="/releases/20261222-rir-button-1/library-browser.js" defer></script>
+<script src="/releases/20261222-rir-button-1/weekly-review.js" defer></script>
+  <script defer src="/releases/20261222-rir-button-1/adaptive.js"></script>
+  <script defer src="/releases/20261222-rir-button-1/adaptive-ui.js"></script>
+<script src="/releases/20261222-rir-button-1/nutrition-model.js" defer></script>
+<script src="/releases/20261222-rir-button-1/nutrition-ui.js" defer></script>
+<script src="/releases/20261222-rir-button-1/focus-model.js" defer></script>
+<script src="/releases/20261222-rir-button-1/focus-widgets.js" defer></script>
+<script src="/releases/20261222-rir-button-1/app.js" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/releases/20261222-rir-button-1/iAWriterQuattroS-Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/releases/20261222-rir-button-1/iAWriterQuattroS-Bold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/releases/20261222-rir-button-1/iAWriterMonoS-Regular.woff2" crossorigin>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/typewriter-fonts.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261222-rir-button-1/themes.css">
+<link rel="preload" as="image" href="/releases/20261222-rir-button-1/setup-previews/distribution.svg">
+<link rel="preload" as="image" href="/releases/20261222-rir-button-1/setup-previews/monthly.svg">
+<link rel="preload" as="image" href="/releases/20261222-rir-button-1/setup-previews/weekly.svg">
+<link rel="preload" as="image" href="/releases/20261222-rir-button-1/setup-previews/templates.svg">
+</head>
+<body>
+    <main id="app-launch" class="startup-screen" role="status" aria-label="Opening Axo">
+      <div class="startup-lockup" aria-hidden="true">
+        <svg class="startup-logo" viewBox="0 0 512 512" width="96" height="96" focusable="false">
+          <g transform="translate(256 256) rotate(-35) scale(1.23) translate(-256 -256)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 226C142 226 154 214 180 199C224 174 288 174 332 199C358 214 370 226 412 226" stroke-width="10"/>
+  <path d="M100 286C142 286 154 298 180 313C224 338 288 338 332 313C358 298 370 286 412 286" stroke-width="10"/>
+  <path d="M118 238C158 238 177 223 204 212C234 201 278 201 308 212C335 223 354 238 394 238" stroke-width="7"/>
+  <path d="M110 250C166 250 195 237 228 235C246 234 266 234 284 235C317 237 346 250 402 250" stroke-width="7"/>
+  <path d="M110 262C166 262 195 275 228 277C246 278 266 278 284 277C317 275 346 262 402 262" stroke-width="7"/>
+  <path d="M118 274C158 274 177 289 204 300C234 311 278 311 308 300C335 289 354 274 394 274" stroke-width="7"/>
+ </g>
+        </svg>
+        <h1 class="startup-name">Axo</h1>
+      </div>
+    </main>
+  <div id="app-update" class="app-update" role="status" hidden><span>App update ready</span><button type="button" class="text-button" data-action="apply-app-update">Update now</button></div>
+  <div id="app" inert aria-hidden="true"></div>
+  <div id="modal-root" inert></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script id="startup-controller" data-source="/releases/20261222-rir-button-1/startup.js">/* First-paint launch clock, independent of account, data and feature readiness. */
+(()=>{
+'use strict';
+const screen=document.getElementById('app-launch'),root=document.documentElement,app=document.getElementById('app');
+const DURATION=1500,REVEAL=1000,BRAND_OUT=1100,APP_IN=1280;
+let closed=false,started=false,appReady=false,resolveFinished,motionObserver;
+const finished=new Promise(resolve=>resolveFinished=resolve),timers=[];
+const timing={duration:DURATION,startedAt:null,endedAt:null,appReadyAt:null};
+const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
+const reduced=()=>root.dataset.reducedMotion==='true'||window.WorkoutMotion?.reduced?.()||motionQuery.matches;
+let syncMotion=()=>{};
+function unlock(){
+ root.classList.remove('app-launching');
+ for(const id of ['app','modal-root']){const node=document.getElementById(id);if(node){node.inert=false;node.removeAttribute('aria-hidden');}}
+}
+function finish(){
+ if(closed)return;closed=true;motionObserver?.disconnect();motionQuery.removeEventListener?.('change',syncMotion);for(const timer of timers)clearTimeout(timer);screen?.remove();unlock();timing.endedAt=performance.now();resolveFinished();
+}
+function ready(){appReady=true;timing.appReadyAt??=performance.now();clearTimeout(watchdog);return finished;}
+// Sign-in and recovery replace the app content, while retaining the same launch clock.
+function dismiss(){return ready();}
+function fail(){
+ if(appReady)return;
+ if(app){
+  app.innerHTML='<main class="launch-app-shell launch-recovery"><h1>Axo</h1><p>Couldn’t finish opening the app.</p><button type="button" id="startup-retry">Try again</button><a href="/api/open-workout">Open latest app</a><p>Your saved data has not been removed.</p></main>';
+  document.getElementById('startup-retry').onclick=()=>location.reload();
+ }
+ ready();
+}
+const watchdog=setTimeout(fail,15000);
+// This contains no account data and is replaced by the real app after initialization.
+// Never reveal an empty body merely because a dependency missed the launch deadline.
+if(app&&!app.hasChildNodes())app.innerHTML='<main class="launch-app-shell" aria-busy="true"><header><h1>Workout</h1></header><p role="status">Loading your workouts…</p><div class="launch-placeholder" aria-hidden="true"><span></span><span></span></div><div class="launch-placeholder launch-placeholder-chart" aria-hidden="true"><span></span><span></span><span></span></div></main>';
+const links=[...document.querySelectorAll('link[data-app-style]')];
+const stylesReady=new Promise((resolve,reject)=>{
+ const timeout=setTimeout(()=>reject(Error('App styles could not load.')),10000);
+ Promise.all(links.map(link=>new Promise((yes,no)=>{
+  if(link.sheet){yes();return;}
+  link.addEventListener('load',yes,{once:true});link.addEventListener('error',()=>no(Error('App styles could not load.')),{once:true});
+ }))).then(()=>{clearTimeout(timeout);for(const link of links)link.media='all';resolve();},error=>{clearTimeout(timeout);reject(error);});
+});
+stylesReady.catch(fail);
+function revealName(){
+ const name=screen.querySelector('.startup-name');
+ if(!name?.animate)return {animations:[],finish:()=>{}};
+ // The critical HTML keeps the immutable native first frame. During motion,
+ // replace its painted clip-path with a separate transform-only cover: text
+ // must keep unveiling while initialization is busy on the main thread.
+ Object.assign(name.style,{animation:'none',clipPath:'none',position:'relative',overflow:'hidden',willChange:'opacity,transform'});
+ const cover=document.createElement('span');cover.className='startup-reveal-cover';cover.setAttribute('aria-hidden','true');
+ Object.assign(cover.style,{position:'absolute',inset:'0',background:'#202020',pointerEvents:'none',transform:'translate3d(0,0,0)',willChange:'transform'});
+ name.append(cover);
+ const word=name.animate([
+  {opacity:0,transform:'translate3d(-.12em,0,0)',offset:0},
+  {opacity:0,transform:'translate3d(-.12em,0,0)',offset:.36,easing:'cubic-bezier(.4,0,.2,1)'},
+  {opacity:1,transform:'translate3d(0,0,0)',offset:1}
+ ],{duration:1000,easing:'linear',fill:'both'});
+ const sweep=cover.animate([
+  {transform:'translate3d(0,0,0)',offset:0},
+  {transform:'translate3d(0,0,0)',offset:.36},
+  {transform:'translate3d(101%,0,0)',offset:1}
+ ],{duration:1000,easing:'linear',fill:'both'});
+ return {animations:[word,sweep],finish:()=>{
+  name.style.opacity='1';name.style.transform='none';name.style.willChange='';
+  cover.remove();word.cancel();sweep.cancel();
+ }};
+}
+function at(offset,callback){timers.push(setTimeout(callback,Math.max(0,timing.startedAt+offset-performance.now())));}
+function start(){
+ if(started||closed)return;
+ if(document.visibilityState==='hidden'){document.addEventListener('visibilitychange',start,{once:true});return;}
+ started=true;
+ // The parser runs this controller before deferred app scripts; two frames paint
+ // the native-matching mark before its independent, absolute-time sequence starts.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(closed)return;timing.startedAt=performance.now();
+  let motion=!reduced();const nameReveal=motion?revealName():null;
+  screen.dataset.state=motion?'revealing':'revealed';
+  const brand=screen.querySelector('.startup-lockup');let brandAnimation;
+  if(motion&&brand?.animate){
+   brandAnimation=brand.animate([{opacity:1,offset:0},{opacity:1,offset:BRAND_OUT/DURATION},{opacity:0,offset:APP_IN/DURATION},{opacity:0,offset:1}],{duration:DURATION,easing:'linear',fill:'forwards'});
+   screen.animate([{opacity:1,offset:0},{opacity:1,offset:APP_IN/DURATION},{opacity:0,offset:1}],{duration:DURATION,easing:'linear',fill:'forwards'});
+  }
+  syncMotion=()=>{
+   if(closed||!motion||!reduced())return;motion=false;nameReveal?.finish();
+   for(const animation of screen.getAnimations({subtree:true}))animation.cancel();
+   screen.dataset.state='revealed';screen.style.opacity='1';if(brand)brand.style.opacity='1';
+  };
+  motionObserver=new MutationObserver(syncMotion);motionObserver.observe(root,{attributes:true,attributeFilter:['data-reduced-motion']});motionQuery.addEventListener?.('change',syncMotion);
+  at(REVEAL,()=>{nameReveal?.finish();screen.dataset.state='revealed';screen.dataset.phase='hold';});
+  at(BRAND_OUT,()=>{screen.dataset.phase='brand-out';});
+  at(APP_IN,()=>{if(!motion)return;brandAnimation?.cancel();if(brand)brand.style.opacity='0';screen.dataset.phase='app-in';unlock();screen.setAttribute('aria-hidden','true');screen.style.pointerEvents='none';});
+  at(DURATION,finish);
+ }));
+}
+window.WorkoutStartup={stylesReady,ready,dismiss,timing};
+start();
+})();
+</script>
+</body>
+</html>

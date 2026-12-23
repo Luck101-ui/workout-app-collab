@@ -1,0 +1,235 @@
+/* Offline-first storage. A successful save means IndexedDB committed, not server sync. */
+(() => {
+  'use strict';
+  const DB_NAME = 'workout-offline-v1';
+  const lists = {exercise:'exercises', template:'templates', session:'sessions', plan:'plans', phase:'phases', equipment:'equipment', weekly_plan:'weekly_plans', gym:'gyms', bodyweight:'bodyweights'};
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const empty = () => ({exercises:[], templates:[], sessions:[], plans:[], phases:[], equipment:[], weekly_plans:[], gyms:[], bodyweights:[], nutrition:{schema_version:1,entries:[],targets:{},snapshots:[]}, journal:{schema_version:1,checkins:[],measurements:[]}, history_imports:[], outbox:[], conflict:null, recovery:[], initialized:false});
+  function normalize(value) { const next=value||empty(); if(!next.journal)next.journal={schema_version:1,checkins:[],measurements:[]}; if(!next.nutrition)next.nutrition={schema_version:1,entries:[],targets:{},snapshots:[]}; for(const key of Object.values(lists)) if(!Array.isArray(next[key]))next[key]=[]; return window.WorkoutPlanner?.detachWeeklyTemplates(next)||next; }
+  let db, state = empty(), initialized = false, syncing = false, reachable = false, error = '', saveError = '', serial = Promise.resolve();
+  const listeners = new Set();
+  const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('workout-data') : null;
+  function emit() { for (const cb of listeners) { try { cb(getState()); } catch(e) { console.error(e); } } }
+  function getState() { return clone({...state, deleted_library_ids:{template:state.templates.filter(x=>x.deleted).map(x=>x.id),weekly_plan:state.weekly_plans.filter(x=>x.deleted).map(x=>x.id)}, templates:state.templates.filter(x=>!x.deleted), weekly_plans:state.weekly_plans.filter(x=>!x.deleted), pending:state.outbox.length, online:reachable, syncing, error, saveError}); }
+  function transaction(change) {
+    return new Promise((resolve,reject) => {
+      const tx = db.transaction('state','readwrite'), store = tx.objectStore('state');
+      let result, next;
+      const req = store.get('main');
+      req.onsuccess = () => {
+        try { next = normalize(req.result); result = change(next); next=normalize(next); store.put(next,'main'); }
+        catch(e) { tx.abort(); reject(e); }
+      };
+      tx.oncomplete = () => { state=next; emit(); channel?.postMessage('changed'); resolve(result); };
+      tx.onerror = () => reject(tx.error || new Error('Could not save on this device.'));
+      tx.onabort = () => reject(tx.error || new Error('Save was interrupted.'));
+    });
+  }
+  async function reload() {
+    if (!db) return;
+    await new Promise((resolve,reject) => {
+      const tx=db.transaction('state','readonly'), req=tx.objectStore('state').get('main');
+      req.onsuccess=()=>{ state=normalize(req.result); emit(); resolve(); };
+      req.onerror=()=>reject(req.error);
+    });
+  }
+  function lock(fn) {
+    if (navigator.locks) return navigator.locks.request('workout-sync-v1',fn);
+    const result=serial.then(fn,fn); serial=result.catch(()=>{}); return result;
+  }
+  async function request(path, options={}) {
+    const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),12000);
+    try {
+      const response=await fetch(path,{...options,cache:'no-store',signal:controller.signal,credentials:'same-origin'});
+      const data=await response.json(); reachable=true;
+      if (!response.ok) { const e=new Error(data.message||data.error||`Server returned ${response.status}`); e.status=response.status; e.data=data; throw e; }
+      return data;
+    } finally { clearTimeout(timeout); }
+  }
+  async function init() {
+    if(initialized) return getState();
+    db = await new Promise((resolve,reject) => {
+      const req=indexedDB.open(DB_NAME,1);
+      req.onupgradeneeded=()=>req.result.createObjectStore('state');
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error||new Error('Device storage is unavailable.'));
+      req.onblocked=()=>reject(new Error('Close other Workout tabs and try again.'));
+    });
+    db.onversionchange=()=>db.close();
+    await reload(); initialized=true;
+    channel && (channel.onmessage=()=>reload().catch(()=>{}));
+    window.addEventListener('online',()=>sync());
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();});
+    window.addEventListener('offline',()=>{reachable=false;emit();});
+    setInterval(()=>{if(document.visibilityState==='visible')sync();},30000);
+    // Persist is a best-effort browser request; exported backups remain available.
+    navigator.storage?.persist?.().catch(()=>{});
+    sync();
+    return getState();
+  }
+  async function save(kind, input) {
+    return (await saveBatch([{kind,entity:input}]))[0];
+  }
+  async function saveBatch(changes) {
+    if(!db) throw new Error('Device storage is not ready.');
+    if(!Array.isArray(changes)||!changes.length||changes.length>100)throw new Error('Choose between 1 and 100 records to save.');
+    const seen=new Set();
+    const entries=changes.map(change=>{
+      if(!lists[change?.kind]||!change.entity?.id)throw new Error('Invalid workout record.');
+      const key=change.kind+':'+change.entity.id;
+      if(seen.has(key))throw new Error('A batch cannot save the same record twice.');
+      seen.add(key);return {kind:change.kind,entity:clone(change.entity)};
+    });
+    let result;
+    try {
+      result=await transaction(s=>applyEntries(s,entries));
+    } catch(e) { error=e.message || 'Could not save on this phone. Keep this screen open and export your data.'; saveError=error;emit(); throw e; }
+    if(saveError){saveError='';error='';emit();}
+    if(!state.conflict)sync();
+    return result;
+  }
+  function applyEntries(s,entries) {
+    window.WorkoutPlanner?.detachWeeklyTemplates(s);
+    return entries.map(({kind,entity})=>{
+      if(kind==='weekly_plan')window.WorkoutPlanner?.detachWeeklyTemplates({...s,weekly_plans:[entity]});
+      const list=s[lists[kind]], index=list.findIndex(x=>x.id===entity.id), current=list[index];
+      const base=current?.version||0;
+      if(['template','weekly_plan'].includes(kind)){
+        if(current?.deleted&&!entity.deleted){
+          if(entity.version!==0)throw new Error('This item was deleted. Reopen the library.');
+          entity.version=base;entity.deleted=false;
+        }
+        if(entity.deleted){
+          Object.assign(entity,{name:kind==='template'?'Deleted template':'Deleted weekly plan',notes:'',archived:true,pinned:false});
+          Object.assign(entity,kind==='template'?{folder:'',exercises:[]}:{week_start:null,phase_id:null,slots:[]});
+        }
+      }
+      if (Number.isInteger(entity.version) && entity.version !== base) throw new Error('This record changed in another tab or device. Reopen it before editing.');
+      entity.version=base+1; entity.updated_at=new Date().toISOString();
+      if(index<0)list.push(entity); else list[index]=entity;
+      s.outbox.push({setup_format:1,mapping_format:2,op_id:crypto.randomUUID(),kind,base_version:base,entity:clone(entity)});
+      return clone(entity);
+    });
+  }
+  async function resetMappings(expected) {
+    if(!db)throw new Error('Device storage is not ready.');
+    const M=window.WorkoutMapping;
+    if(!Array.isArray(expected)||!expected.length||!M)throw new Error('There are no saved mappings to reset.');
+    let result;
+    try {
+      result=await transaction(s=>{
+        if(s.conflict)throw new Error('Resolve the sync conflict before resetting mappings.');
+        const current=s.exercises.filter(M.hasMapping),before=new Map(expected.map(e=>[e.id,e]));
+        if(before.size!==expected.length||current.length!==before.size||current.some(e=>!before.has(e.id)||!M.unchanged(e,before.get(e.id))))throw new Error('Mappings changed while this warning was open. Cancel and open Reset all mappings again.');
+        const at=new Date().toISOString();
+        return applyEntries(s,current.map(e=>({kind:'exercise',entity:M.resetExercise(e,at)})));
+      });
+    } catch(e) { error=e.message||'Could not reset mappings on this device.';saveError=error;emit();throw e; }
+    if(saveError){saveError='';error='';emit();}
+    sync();return result;
+  }
+  async function sync() {
+    if(!db || syncing) return;
+    syncing=true; error=''; emit();
+    try {
+      await lock(async()=>{
+        await reload();
+        if(state.conflict) return;
+        while(state.outbox.length) {
+          const op=clone(state.outbox[0]);
+          let reply;
+          try { reply=await request('/api/mutate',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify(op)}); }
+          catch(e) {
+            if(e.status===400 && e.data?.error==='validation') {
+              const repaired=await transaction(s=>{
+                const queued=s.outbox.filter(x=>x.kind===op.kind&&x.entity.id===op.entity.id);
+                if(queued.length<2)return false;
+                const latest=clone(queued[queued.length-1].entity);
+                s.recovery.push({saved_at:new Date().toISOString(),kind:op.kind,reason:'validation-repair',local:clone(op.entity)});
+                s.recovery=s.recovery.slice(-20);
+                latest.version=op.base_version+1;
+                s.outbox=s.outbox.filter(x=>!(x.kind===op.kind&&x.entity.id===op.entity.id));
+                s.outbox.unshift({setup_format:1,mapping_format:2,op_id:crypto.randomUUID(),kind:op.kind,base_version:op.base_version,entity:latest});
+                const list=s[lists[op.kind]], index=list.findIndex(x=>x.id===latest.id);
+                if(index<0)list.push(latest);else list[index]=latest;
+                return true;
+              });
+              if(repaired)continue;
+            }
+            if(e.status===409) {
+              await transaction(s=>{s.conflict={...e.data,kind:op.kind,id:op.entity.id,op_id:op.op_id};});
+              error='This record also changed on another device. Choose which version to keep.';
+              return;
+            }
+            throw e;
+          }
+          await transaction(s=>{
+            s.outbox=s.outbox.filter(x=>x.op_id!==op.op_id);
+            const pending=s.outbox.some(x=>x.kind===op.kind&&x.entity.id===op.entity.id);
+            if(!pending) {
+              const list=s[lists[op.kind]], i=list.findIndex(x=>x.id===op.entity.id);
+              if(i<0)list.push(reply.entity);else if((reply.entity.version||0)>=(list[i].version||0))list[i]=reply.entity;
+            }
+          });
+        }
+        const remote=await request('/api/state');
+        await transaction(s=>{
+          for(const [kind,key] of Object.entries(lists)) {
+            const protectedIds=new Set(s.outbox.filter(x=>x.kind===kind).map(x=>x.entity.id));
+            const merged=new Map((remote[key]||[]).map(x=>[x.id,x]));
+            for(const row of s[key]) if(protectedIds.has(row.id)||(row.version||0)>(merged.get(row.id)?.version||0))merged.set(row.id,row);
+            s[key]=[...merged.values()];
+          }
+          s.history_imports=remote.history_imports||[];
+          s.initialized=true;
+        });
+      });
+    } catch(e) {
+      if(!e.status) {reachable=false;error=state.initialized?'Saved on this phone. Waiting for your Mac.':'Connect to your Mac once to load the exercise library.';}
+      else error=`Sync paused: ${e.message}. Your changes remain on this phone.`;
+    } finally {syncing=false;emit();}
+  }
+  async function resolveConflict(choice) {
+    if(!['local','server'].includes(choice))throw new Error('Choose phone or server.');
+    await lock(async()=>{
+      await transaction(s=>{
+        const c=s.conflict;if(!c)return;
+        const key=lists[c.kind], index=s[key].findIndex(x=>x.id===c.id), local=s[key][index];
+        s.recovery.push({saved_at:new Date().toISOString(),kind:c.kind,local:clone(local||null),server:clone(c.current||null)});
+        s.recovery=s.recovery.slice(-20);
+        s.outbox=s.outbox.filter(x=>!(x.kind===c.kind&&x.entity.id===c.id));
+        if(choice==='local'&&local) {
+          const entity={...local,version:(c.current?.version||0)+1,updated_at:new Date().toISOString()};
+          s[key][index]=entity;
+          s.outbox.unshift({setup_format:1,mapping_format:2,op_id:crypto.randomUUID(),kind:c.kind,base_version:c.current?.version||0,entity:clone(entity)});
+        } else if(c.current) {if(index<0)s[key].push(c.current);else s[key][index]=c.current;}
+        else if(index>=0)s[key].splice(index,1);
+        s.conflict=null;
+      });
+    });
+    error=''; await sync();
+  }
+  // Nutrition is device-local: transactions and exports include it, sync/outbox do not.
+  function nutritionChange(change) {
+    if(!db)return Promise.reject(new Error('Device storage is not ready.'));
+    return transaction(s=>change(s.nutrition));
+  }
+  const saveNutritionEntry=input=>nutritionChange(n=>clone(window.WorkoutNutrition.saveEntry(n,input,crypto.randomUUID(),new Date().toISOString())));
+  const removeNutritionEntry=(id,version)=>nutritionChange(n=>window.WorkoutNutrition.removeEntry(n,id,version));
+  const setNutritionTargets=input=>nutritionChange(n=>{n.targets=window.WorkoutNutrition.targets(input);return clone(n.targets);});
+  const applyNutritionSnapshot=input=>nutritionChange(n=>clone(window.WorkoutNutrition.applySnapshot(n,input)));
+  const journalChange=change=>!db?Promise.reject(new Error('Device storage is not ready.')):transaction(s=>change(s.journal));
+  const saveJournalRecord=(kind,input)=>journalChange(j=>window.WorkoutNeeds.saveRecord(j,kind,input,crypto.randomUUID(),new Date().toISOString()));
+  const removeJournalRecord=(kind,id,version)=>journalChange(j=>window.WorkoutNeeds.removeRecord(j,kind,id,version));
+  const restoreJournal=input=>{const backup=window.WorkoutNeeds.validateBackup({format:'workout-journal-v1',journal:input});return journalChange(j=>window.WorkoutNeeds.restoreJournal(j,backup));};
+  function exportData() {
+    window.WorkoutAccounts?.queue('export');
+    const data={format:'workout-device-backup-v1',exported_at:new Date().toISOString(),...clone(state)};
+    const D=window.WorkoutDisciplines;if(D){data.exercises=data.exercises.map(D.exportExercise);data.discipline_catalogue={version:D.catalogue.version,definitions:clone(D.definitions),role_labels:clone(D.catalogue.role_labels)};}
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}), url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=`workout-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    return data;
+  }
+  async function flushLocal(){await lock(async()=>{});if(saveError)throw Error(saveError);}
+  window.WorkoutStore={init,getState,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
+})();

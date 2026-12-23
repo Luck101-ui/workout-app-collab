@@ -1,0 +1,221 @@
+{
+  "id": "upper-lower-arms",
+  "name": "Upper / Lower + Arms",
+  "goal": "Hypertrophy",
+  "level": "Intermediate",
+  "equipment": "Barbell, rack, bench, dumbbells, cables and leg machines",
+  "description": "Two upper days, two lower days and a dedicated arms day, with Wednesday and Sunday off.",
+  "days": [
+    {
+      "weekday": 0,
+      "name": "Upper A",
+      "exercises": [
+        {
+          "key": "ex-bench-press-barbell",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        },
+        {
+          "key": "ex-row-dumbbell",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        },
+        {
+          "key": "ex-lat-pulldown",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        },
+        {
+          "key": "ex-lateral-raise",
+          "sets": 3,
+          "min": 12,
+          "max": 20,
+          "rest": 90,
+          "rir": 2
+        }
+      ]
+    },
+    {
+      "weekday": 1,
+      "name": "Lower A",
+      "exercises": [
+        {
+          "key": "ex-squat-barbell",
+          "sets": 3,
+          "min": 6,
+          "max": 10,
+          "rest": 180,
+          "rir": 2
+        },
+        {
+          "key": "ex-romanian-deadlift",
+          "sets": 3,
+          "min": 6,
+          "max": 10,
+          "rest": 180,
+          "rir": 2
+        },
+        {
+          "key": "ex-leg-curl",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        },
+        {
+          "key": "ex-standing-calf-raise-machine",
+          "sets": 3,
+          "min": 10,
+          "max": 15,
+          "rest": 90,
+          "rir": 2
+        }
+      ]
+    },
+    {
+      "weekday": 3,
+      "name": "Upper B",
+      "exercises": [
+        {
+          "key": "ex-incline-bench-press-dumbbell",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        },
+        {
+          "key": "ex-lat-pulldown",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        },
+        {
+          "key": "ex-row-dumbbell",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        },
+        {
+          "key": "ex-overhead-press-barbell",
+          "sets": 2,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        }
+      ]
+    },
+    {
+      "weekday": 4,
+      "name": "Lower B",
+      "exercises": [
+        {
+          "key": "ex-squat-barbell",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "rest": 180,
+          "rir": 2
+        },
+        {
+          "key": "ex-romanian-deadlift",
+          "sets": 3,
+          "min": 6,
+          "max": 10,
+          "rest": 180,
+          "rir": 2
+        },
+        {
+          "key": "ex-leg-curl",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        },
+        {
+          "key": "ex-standing-calf-raise-machine",
+          "sets": 3,
+          "min": 10,
+          "max": 15,
+          "rest": 90,
+          "rir": 2
+        }
+      ]
+    },
+    {
+      "weekday": 5,
+      "name": "Arms",
+      "exercises": [
+        {
+          "key": "ex-bicep-curl-dumbbell",
+          "sets": 3,
+          "min": 10,
+          "max": 15,
+          "rest": 90,
+          "rir": 2
+        },
+        {
+          "key": "ex-tricep-pushdown",
+          "sets": 3,
+          "min": 10,
+          "max": 15,
+          "rest": 90,
+          "rir": 2
+        },
+        {
+          "key": "ex-hammer-curl",
+          "sets": 2,
+          "min": 10,
+          "max": 15,
+          "rest": 90,
+          "rir": 2
+        },
+        {
+          "key": "ex-seated-overhead-tricep-extension-dumbbell",
+          "sets": 2,
+          "min": 10,
+          "max": 15,
+          "rest": 90,
+          "rir": 2
+        },
+        {
+          "key": "ex-lateral-raise",
+          "sets": 3,
+          "min": 12,
+          "max": 20,
+          "rest": 90,
+          "rir": 2
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "weeks": 6,
+  "progression": "Weeks 1–2: establish loads with the listed reps in reserve (RIR). Weeks 3–5: add reps within each range; when all sets reach the upper end at the target RIR, increase by the smallest available load and return to the lower end. Week 6: review progress; if fatigue has accumulated, reduce working sets by about half and keep 3–4 RIR. Repeat or edit the block. Changes are manual; the app does not automatically progress loads or deload.",
+  "sources": [
+    {
+      "title": "ACSM resistance training position stand (2026)",
+      "url": "https://doi.org/10.1249/MSS.0000000000003897"
+    },
+    {
+      "title": "Resistance training prescription meta-analysis (2023)",
+      "url": "https://doi.org/10.1136/bjsports-2023-106807"
+    }
+  ]
+}

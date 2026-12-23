@@ -1,0 +1,21 @@
+---
+id: "section.defaults"
+title: "General"
+category: "Interface and navigation"
+help: true
+location: "Settings → Options → General"
+---
+# General
+
+Choose which bottom tab opens on a fresh app launch. Returning to an app that is already open keeps the current screen.
+
+## App complexity
+Simple, Basic and Advanced use the same tracking defaults as initial setup. Choose a level to preview changes, then Apply or Cancel. Individual controls remain adjustable in Set Options and Features. Profiles keep their dashboard layouts and workout history.
+
+## Opening the app
+The graphite muscle mark and Axo name use a fixed 1.5-second in-app launch sequence. Account, saved-workout and feature loading runs in parallel and does not extend that sequence. If core content is still opening, the app layout shows loading placeholders until it is ready; optional models keep their own loading states. The logo clears before the app fades in. Reduce Motion keeps the same duration with a still logo. Returning to an already open app does not replay it. If app files cannot load, use Try again or Open latest app.
+
+The matching iPhone launch image is supplied and requested early on both the app and Home Screen setup pages. iOS controls the interval before the web page paints and may retain installation metadata; the in-app timer does not control that interval. Updating does not delete your installed app, saved workouts or queues.
+
+## Unavailable destinations
+If the chosen tab is hidden, disabled or moved out of bottom navigation, Training opens until you restore it or choose another destination. To select the screen within Training, use Interface → Opening Training screen.

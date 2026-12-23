@@ -1,0 +1,58 @@
+tests/test_cleanup.cjs | Add Set appends one independent row without altering existing rows or notes
+tests/test_cleanup.cjs | Finish keeps notes and complete/incomplete rows; Keep Original leaves routine unchanged
+tests/test_cleanup.cjs | changing rest duration changes only rest metadata and version
+tests/test_cleanup.cjs | compact rendering retains all existing notes, set counts, values and completion metadata
+tests/test_cleanup.cjs | new exercise uses one set, while recorded previous sets remain the next workout starting point
+tests/test_cleanup.cjs | note edits persist through the normal input handler without changing set values
+tests/test_cleanup.cjs | revealing optional blank notes changes only editor UI until the user types
+tests/test_cleanup.cjs | starting an existing three-set template keeps its plan and historical workout independent
+tests/test_cleanup.cjs | update preparation protects unsaved modal forms and invalid set input
+tests/test_cleanup.cjs | update preparation waits for local saves and refuses save failures or active actions
+tests/test_cleanup.cjs | workout notes stay collapsed beside the date until opened and survive closing
+tests/test_dashboard_presets.cjs | Setup Launcher replacement updates the active preset and preserves other presets
+tests/test_deferred_widgets.cjs | dormant placement survives edit, switch, duplication, bulk edits and serialized restore
+tests/test_effort.cjs | Add Set and Save as Template keep the original log but clear copied actual effort
+tests/test_effort.cjs | Finish update-all preserves completed effort in history and only targets in routine
+tests/test_effort.cjs | blank sets offer an inline effort control and effort remains available in set options
+tests/test_effort.cjs | changing scale never converts or persists a rating until a new value is chosen
+tests/test_effort.cjs | clear removes only the selected rating and retains its planned target
+tests/test_effort.cjs | execution focus saves independently, survives copy/template/history, and cancels drafts
+tests/test_effort.cjs | invalid RPE/RIR values are rejected before any local save
+tests/test_effort.cjs | new and cloned sets clear actual effort while copying independent targets
+tests/test_effort.cjs | previous values and exercise history show the entered scale, including zero RIR
+tests/test_effort.cjs | read-only execution shows history without allowing edits
+tests/test_effort.cjs | read-only workout shows logged and target badges without editable effort controls
+tests/test_effort.cjs | separate logged and target edits preserve the other value and set data
+tests/test_effort.cjs | templates expose target only and starting one never fabricates logged effort
+tests/test_effort.cjs | tempo follows copied sets and template instances without copying logged effort
+tests/test_effort.cjs | uncertain effort works for both scales, remains separate from targets, and can be replaced or cleared
+tests/test_fatigue.cjs | viewer preferences retain window and stable mode IDs, relabel recovery, preserve legacy storage
+tests/test_group_mapping.cjs | frozen proposal coverage includes all built-ins and both named custom exercises without runtime inference
+tests/test_history_import.cjs | repeating imported history strips provenance and does not mutate the source
+tests/test_pack_downloads.cjs | tests/test_pack_downloads.cjs
+tests/test_parent_guidance.cjs | chart and separately packaged 3D agree for inherited guidance
+tests/test_planner_integration.cjs | a refused planning draft guard prevents navigation and applying an update
+tests/test_planner_integration.cjs | app update invokes planning draft and local save guard before reload
+tests/test_planner_integration.cjs | finishing planned workout logs checked sets only and retains target snapshot
+tests/test_planner_integration.cjs | starting a day uses existing logger, empty actuals and independent original targets
+tests/test_planner_integration.cjs | starting a plan cannot replace another active workout or duplicate a completed occurrence
+tests/test_preset_bulk.cjs | bulk additions preserve unrelated presets and each selected preset’s settings and order
+tests/test_preset_bulk.cjs | discovery groups cover all dashboard widgets and retain provider independence
+tests/test_starting_dashboard.cjs | tests/test_starting_dashboard.cjs
+tests/test_update_boot.cjs | a failed actual workout save blocks fresh navigation through the real app guard
+tests/test_update_boot.cjs | a missing local store gets the recovery link without attempting data deletion
+tests/test_update_boot.cjs | a real Update now click can open a newer server release and preserves the planner route
+tests/test_update_boot.cjs | a real Update now click checks the server even with no ready worker and resolves the current release
+tests/test_update_boot.cjs | a real blocked Update now click preserves the draft and exposes retry guidance
+tests/test_update_boot.cjs | a real offline Update now click ends with enabled Try again instead of a stuck banner
+tests/test_update_boot.cjs | current status hides an obsolete banner and reports the successful check
+tests/test_update_boot.cjs | fresh update navigation honors planner refusal, then preserves the current hash on a successful guard
+tests/test_update_boot.cjs | legacy #plan links open the new Templates workspace without losing data
+tests/test_update_boot.cjs | manual Update App still performs a fresh navigation even when the server release is current
+tests/test_update_boot.cjs | missing or mismatched document metadata shows a fresh launch instead of silently rendering the old app
+tests/test_update_boot.cjs | missing planner/update modules fail visibly before opening personal data
+tests/test_update_boot.cjs | network preflight failure never navigates away from a working app or edits records
+tests/test_update_boot.cjs | offline and blocked status reenable controls and expose an actionable retry message
+tests/test_update_boot.cjs | only recognized initial views are accepted; programming and arbitrary hashes stay safe
+tests/test_update_boot.cjs | the complete expected bundle boots the real planner navigation and retains existing records
+tests/test_update_boot.cjs | the real status callback disables both update controls while checking or opening

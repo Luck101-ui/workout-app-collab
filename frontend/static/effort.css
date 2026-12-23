@@ -1,0 +1,56 @@
+/* Execution cues stay in set options while editing; read-only views retain their summary. */
+.sheet:has(#execution-form){display:flex;flex-direction:column;overflow:hidden}
+.sheet:has(#execution-form) .sheet-content{min-height:0}
+.sheet:has(#execution-form) .handle{flex-shrink:0}
+.set-execution-summary{overflow-wrap:anywhere;line-height:1.4}
+#execution-form .field{margin-bottom:8px}
+#execution-form .sheet-note{margin:0 0 18px;line-height:1.45}
+.execution-control{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600}
+.execution-control input{width:22px;height:22px;accent-color:var(--blue)}
+.execution-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:0}
+.execution-actions button{min-height:44px}
+.execution-actions .primary{flex:1;max-width:240px}
+/* Effort is optional: blank sets keep the compact table until a set is focused. */
+.set-entry{min-width:0}
+.set-effort{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0;padding-left:44px}
+.set-effort.empty-effort{display:flex}
+
+.effort-tag{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:44px;max-width:100%;padding:0 5px;font-size:.8125rem;font-weight:550;color:var(--blue);line-height:1.25;overflow-wrap:anywhere}
+.effort-target{color:var(--muted);font-weight:400}
+.effort-add{color:var(--muted);font-weight:500}
+.effort-add:hover,.effort-add:focus-visible{color:var(--blue)}
+.readonly-effort .effort-tag{min-height:24px;padding-bottom:4px}
+.effort-purpose{margin-bottom:12px}
+.effort-scales{margin-bottom:16px}
+.effort-value-label{margin-bottom:12px}
+.effort-value-label input{font-size:1.25rem;min-height:48px;text-align:center;font-variant-numeric:tabular-nums}
+.effort-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.effort-presets button{min-height:44px;background:var(--deep);border-radius:var(--control-radius,8px);font-size:1rem;font-variant-numeric:tabular-nums}
+.effort-presets button.selected{background:var(--blue-soft);color:var(--blue);outline:1px solid var(--blue)}
+.effort-actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.effort-actions>.primary{flex:1;max-width:220px}
+.effort-actions>.text-button{font-size:.875rem;min-width:88px}
+@media(max-width:359px){.set-effort{padding-left:36px;gap:2px}.effort-tag{padding-left:3px;padding-right:3px}}
+
+/* An immutable day-plan prescription stays visible beside actual entry. */
+.planned-set-target{font-size:.875rem;line-height:1.4;color:var(--muted);padding:4px 6px 7px;margin-left:0;overflow-wrap:anywhere}
+
+/* Effort annotates the final value; Previous uses the recovered column space. */
+.set-row{grid-template-columns:36px minmax(80px,1.6fr) minmax(44px,1fr) minmax(44px,1fr) 36px;gap:4px}
+.set-row.one-value{grid-template-columns:36px minmax(80px,1.6fr) minmax(60px,1.5fr) 36px}
+.set-value-cell{min-width:0;display:flex;flex-direction:column;position:relative}
+.set-value-cell>.set-pad-cell{width:100%}
+.set-row .set-effort{flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:2px;padding:0;min-height:0;position:relative;z-index:1;margin-top:0;margin-bottom:-12px;pointer-events:none}
+.set-row .set-effort.empty-effort{display:none}
+.set-row .effort-tag{pointer-events:auto;min-width:24px;min-height:24px;padding:3px 5px;border-radius:var(--control-radius,8px);background:var(--blue-soft);font-size:.625rem;line-height:1.15;white-space:normal;overflow-wrap:normal;font-weight:600;text-align:right}
+/* Logged ratings are numeric circles; their full scale remains accessible. */
+.set-row .effort-rating{width:1.5rem;height:1.5rem;min-width:24px;min-height:24px;max-width:none;aspect-ratio:1;padding:0;flex:none;border-radius:50%;background:color-mix(in srgb,var(--text) 12%,var(--deep));color:var(--text);font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+.set-row.complete .effort-rating{background:#a0e9ba;color:#123b25}
+html[data-color-scheme=light] .set-row.complete .effort-rating{background:#206e43;color:#fff}
+.set-row .effort-target{background:var(--deep);color:var(--muted);font-weight:500}
+.set-row:has(.has-effort){align-items:end}
+.set-row .set-number,.set-row .set-check{min-width:0;width:100%}
+.setup-default-choice{display:flex;align-items:center;gap:10px;margin:16px 0;font-size:.875rem}
+@media(min-width:700px){.set-row{grid-template-columns:45px minmax(140px,1.8fr) minmax(70px,1fr) minmax(70px,1fr) 45px;gap:12px}.set-row.one-value{grid-template-columns:45px minmax(140px,1.8fr) minmax(70px,1fr) 45px}}
+
+.effort-uncertain{margin:0 0 16px;min-height:44px}.effort-uncertain[aria-pressed=true]{outline:2px solid var(--blue);background:var(--blue-soft)}

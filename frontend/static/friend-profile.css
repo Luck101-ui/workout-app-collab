@@ -1,0 +1,118 @@
+.friend-profile-toolbar{position:sticky;top:var(--safe-top);z-index:30;background:var(--bg)}
+.friend-profile-page .profile-identity{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;padding:0;margin:4px 0 22px}
+.friend-profile-page .profile-name h1{margin-top:3px}
+.friend-profile-name:focus{outline:none}
+#friend-profile-goals-content{padding-top:12px}
+.friend-shared-goal{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.friend-shared-goal:last-child{border-bottom:0}
+.friend-shared-goal p{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0;font-size:.85rem;color:var(--muted)}
+.friend-shared-goal small{color:var(--muted);font-size:.75rem}
+.friend-goal-track{height:5px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+.friend-goal-track>span{display:block;height:100%;background:var(--blue)}
+.friend-profile-page [data-action=groups-person-month-next] .icon{transform:rotate(180deg)}
+.friend-profile-page .profile-calendar{margin-bottom:10px}
+.friend-calendar-note{font-size:.78rem;color:var(--muted);margin-bottom:26px}
+.friend-history-card{padding:0}
+.friend-history-card .friend-workout-open{padding:14px;gap:9px;color:var(--text)}
+.friend-history-card h3{margin:0}
+.friend-history-stats,.friend-history-source{font-size:.78rem;color:var(--muted)}
+.friend-history-exercises{display:grid;gap:5px;font-size:.92rem;line-height:1.4}
+.friend-history-exercises small{color:var(--muted)}
+.friend-profile-about{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+.friend-profile-about h2{font-size:1.15rem}
+.contact-photo-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.contact-photo-choice{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;padding:16px 8px;border:2px solid transparent;border-radius:var(--card-radius,12px)}
+.contact-photo-choice .person-avatar,.contact-photo-placeholder{width:80px;height:80px}
+.contact-photo-choice[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft)}
+.contact-photo-placeholder{display:grid;place-items:center;border-radius:50%;background:var(--surface);color:var(--muted)}
+.contact-photo-placeholder .icon{width:36px;height:36px}
+@media(max-width:359px){.friend-profile-page .profile-identity{grid-template-columns:68px minmax(0,1fr);gap:12px}.friend-profile-page .profile-avatar-button,.friend-profile-page .profile-avatar-button .person-avatar{width:68px;height:68px}}
+
+/* Profiles show bounded previews; full records stay in their dedicated screens. */
+.profile-page .profile-identity{--profile-avatar-size:max(84px,calc(2.685rem + 40px));grid-template-columns:var(--profile-avatar-size) minmax(0,1fr);gap:20px 16px;margin-bottom:22px}
+.profile-page .profile-stat{gap:4px}
+.profile-page .profile-avatar-button,.profile-page .profile-avatar-button .person-avatar{width:var(--profile-avatar-size);height:var(--profile-avatar-size)}
+.profile-page .profile-name{height:var(--profile-avatar-size);min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.profile-page .profile-name h1{font-size:1.3rem;line-height:1.2;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.profile-page .profile-name p{font-size:1rem;line-height:1.125;min-height:1.125em;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.profile-page .profile-name .profile-privacy-link{align-self:flex-start;min-height:32px;padding:0;line-height:1.2}
+@media(max-width:359px){.profile-page .profile-identity{column-gap:8px}.profile-page .profile-name h1{font-size:1.2rem}}
+.profile-name .profile-privacy-link{margin:0;min-height:40px;padding:3px 0;font-size:.95rem;text-align:left}
+.profile-name p{margin-bottom:3px}
+.profile-widgets .dashboard-heading{margin:0 0 10px}
+.profile-widgets .dashboard-heading h2{font-size:1rem}
+.profile-widget-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--dashboard-widget-gap)}
+.profile-widget{border:1px solid var(--line);border-radius:var(--card-radius,12px);padding:14px;background:var(--surface);min-width:0}
+.profile-widget-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.profile-widget-heading h3{font-size:1rem;margin:0;overflow-wrap:anywhere}
+.profile-widget-heading .text-button{padding:0;min-height:40px;flex-shrink:0;font-size:.82rem}
+.profile-widget-body{max-height:380px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-width:0}
+.profile-widget-body:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.profile-widget-body>.basic-radar{display:block;width:100%;max-height:300px}
+.profile-widget-body>.analytics-chart{max-height:240px}
+.profile-widget .profile-calendar,.activity-calendar-widget .profile-calendar{border:0;padding:0;margin:0 auto;max-width:330px}
+.profile-widget .profile-month h2,.activity-calendar-widget .profile-month h2{font-size:.95rem}
+.profile-widget .profile-day,.activity-calendar-widget .profile-day{max-height:36px;aspect-ratio:auto;height:32px;border-radius:4px}
+.profile-widget .profile-weekdays,.profile-widget .profile-days,.activity-calendar-widget .profile-weekdays,.activity-calendar-widget .profile-days{gap:4px}
+.profile-month [data-action$="month-next"] .icon{transform:rotate(180deg)}
+.profile-widget .profile-calendar-caption{font-size:.72rem;margin-top:8px}
+.profile-widget-caption{font-size:.77rem;line-height:1.4;color:var(--muted);margin:6px 0 10px}
+.profile-recent-list{display:grid;gap:0}
+.profile-recent-row{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;gap:10px;padding:12px 0;color:var(--text);border-radius:0;border-bottom:1px solid var(--line);min-width:0}
+.profile-recent-row:last-child{border-bottom:0}
+.profile-recent-row>span{min-width:0;display:grid;gap:5px}
+.profile-recent-row strong,.profile-recent-exercises{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.profile-recent-row .icon{width:18px;flex-shrink:0}
+.profile-recent-row small{font-size:.75rem;color:var(--muted)}
+.profile-goal-preview{display:grid;gap:6px;padding:8px 0;font-size:.88rem}
+.profile-goal-preview strong{overflow-wrap:anywhere}
+.profile-goal-preview span{color:var(--muted);font-size:.75rem}
+.profile-goal-preview progress{width:100%;height:6px;accent-color:var(--blue)}
+.profile-feature-name{font-size:1.02rem;overflow-wrap:anywhere;margin:8px 0 12px}
+.profile-template-preview{padding:0;list-style:none;margin:0}
+.profile-template-preview li,.profile-week-preview>div{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:.85rem}
+.profile-template-preview li span,.profile-week-preview span{overflow-wrap:anywhere;min-width:0}
+.profile-template-preview small{white-space:nowrap;color:var(--muted)}
+.profile-week-preview strong{width:32px;flex-shrink:0;font-size:.8rem;color:var(--muted)}
+.profile-week-preview span{flex:1}
+.profile-widget-sources{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.profile-widget-sources button{min-height:44px;padding:8px 12px;border-radius:8px;background:var(--surface);font-size:.8rem}
+.profile-widget-sources button.selected{color:var(--blue);background:var(--blue-soft)}
+.profile-widget-browser .library-browser-card{padding:16px}
+.profile-widget-browser .library-browser-card h3{margin:0 0 8px}
+.profile-widget-browser .library-browser-card p{font-size:.85rem;color:var(--muted)}
+.activity-calendar-preview{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:160px;margin:auto}
+.activity-calendar-preview span{height:13px;background:var(--line);border-radius:2px}
+.activity-calendar-preview span.active{background:var(--blue)}
+@media(min-width:760px){.profile-widget-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Static library calendars share the live renderer without focusable controls. */
+.profile-calendar-next .icon{transform:rotate(180deg)}
+.profile-calendar [aria-disabled=true]{opacity:.35}
+
+/* Profile uses the same overlay editor and equal merge model as Dashboard. */
+.profile-widget{position:relative}
+.profile-widget-heading{min-height:44px}
+.profile-widgets>.dashboard-heading{min-height:44px;flex-wrap:nowrap;gap:4px}
+.profile-widgets>.dashboard-heading h2{min-width:0}
+.profile-widgets>.dashboard-heading .dashboard-heading-actions{flex:none;flex-wrap:nowrap;gap:0}
+.profile-merge-launcher[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+.profile-widgets .dashboard-inline-controls{background:var(--surface)}
+.profile-merged{padding:0;border:0;background:transparent;grid-column:1 / -1}
+.profile-merge-parts{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;min-width:0}
+.profile-merge-part{min-width:0;min-height:0;display:flex;flex-direction:column;padding:14px;background:var(--surface);border-radius:var(--card-radius,12px)}
+.profile-merge-part>.profile-widget-heading{flex:none}
+.profile-merge-part>.profile-widget-body{min-height:0;flex:1;max-height:none}
+.profile-merged::after{content:"";position:absolute;inset:-2px;pointer-events:none;border:1px dashed transparent;border-radius:var(--card-radius,12px)}
+.profile-widgets.is-editing .profile-merged::after{border-color:var(--muted)}
+@media(min-width:760px){.profile-widget-grid>.profile-merged>.profile-merge-parts{height:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}}
+
+/* Each profile card keeps its chosen height, including beside taller cards. */
+.profile-page .profile-widget-grid{align-items:start}
+
+.profile-library-actions{justify-content:space-between;margin-bottom:8px}
+
+.profile-widget-grid>.profile-widget{height:var(--widget-height);min-height:0;display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin}
+.profile-widget-grid>.profile-widget>.profile-widget-heading{flex:none}
+.profile-widget-grid>.profile-widget>.profile-widget-body{flex:1;min-height:0;max-height:none}
+.profile-widget-grid>.profile-merged{display:block;overflow:hidden}

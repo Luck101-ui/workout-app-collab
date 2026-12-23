@@ -1,0 +1,1310 @@
+{
+  "version": "1.0.1",
+  "basis": "Editable built-in movement suggestions; no muscle attribution inferred. Exact original ID and name required.",
+  "exercises": {
+    "ex-ab-wheel": {
+      "name": "Ab Wheel",
+      "family": "rollout"
+    },
+    "ex-abdominal-crunch": {
+      "name": "Abdominal Crunch",
+      "family": "trunk_flexion"
+    },
+    "ex-archer-push-up": {
+      "name": "Archer Push Up",
+      "family": "press"
+    },
+    "ex-arnold-press-dumbbell": {
+      "name": "Arnold Press (Dumbbell)",
+      "family": "press"
+    },
+    "ex-band-pull-apart": {
+      "name": "Band Pull Apart",
+      "family": "reverse_fly"
+    },
+    "ex-bayesian-cable-curl": {
+      "name": "Bayesian Cable Curl",
+      "family": "elbow_curl"
+    },
+    "ex-behind-the-back-lateral-raise-cable": {
+      "name": "Behind the Back Lateral Raise (Cable)",
+      "family": "shoulder_raise"
+    },
+    "ex-belt-squat": {
+      "name": "Belt Squat",
+      "family": "squat"
+    },
+    "ex-bench-dip": {
+      "name": "Bench Dip",
+      "family": "press"
+    },
+    "ex-bench-press-barbell": {
+      "name": "Bench Press (Barbell)",
+      "family": "press"
+    },
+    "ex-bench-press-dumbbell": {
+      "name": "Bench Press (Dumbbell)",
+      "family": "press"
+    },
+    "ex-bench-press-smith-machine": {
+      "name": "Bench Press (Smith Machine)",
+      "family": "press"
+    },
+    "ex-bicep-curl-barbell": {
+      "name": "Bicep Curl (Barbell)",
+      "family": "elbow_curl"
+    },
+    "ex-bicep-curl-cable": {
+      "name": "Bicep Curl (Cable)",
+      "family": "elbow_curl"
+    },
+    "ex-bicep-curl-dumbbell": {
+      "name": "Bicep Curl (Dumbbell)",
+      "family": "elbow_curl"
+    },
+    "ex-bicep-curl-resistance-band": {
+      "name": "Bicep Curl (Resistance Band)",
+      "family": "elbow_curl"
+    },
+    "ex-bicycle-crunch": {
+      "name": "Bicycle Crunch",
+      "family": "trunk_flexion"
+    },
+    "ex-bird-dog": {
+      "name": "Bird Dog",
+      "family": "trunk_hold"
+    },
+    "ex-bodyweight-tricep-extension": {
+      "name": "Bodyweight Tricep Extension",
+      "family": "elbow_extension"
+    },
+    "ex-box-squat": {
+      "name": "Box Squat",
+      "family": "squat"
+    },
+    "ex-bulgarian-split-squat": {
+      "name": "Bulgarian Split Squat",
+      "family": "lunge"
+    },
+    "ex-bulgarian-split-squat-bodyweight": {
+      "name": "Bulgarian Split Squat (Bodyweight)",
+      "family": "lunge"
+    },
+    "ex-bulgarian-split-squat-smith-machine": {
+      "name": "Bulgarian Split Squat (Smith Machine)",
+      "family": "lunge"
+    },
+    "ex-cable-crunch": {
+      "name": "Cable Crunch",
+      "family": "trunk_flexion"
+    },
+    "ex-cable-fly": {
+      "name": "Cable Fly",
+      "family": "chest_fly"
+    },
+    "ex-cable-pull-through": {
+      "name": "Cable Pull Through",
+      "family": "hip_hinge"
+    },
+    "ex-cable-wood-chop": {
+      "name": "Cable Wood Chop",
+      "family": "trunk_rotation"
+    },
+    "ex-calf-press-leg-press": {
+      "name": "Calf Press (Leg Press)",
+      "family": "calf_raise"
+    },
+    "ex-calf-raise-bodyweight": {
+      "name": "Calf Raise (Bodyweight)",
+      "family": "calf_raise"
+    },
+    "ex-calf-raise-machine": {
+      "name": "Calf Raise (Machine)",
+      "family": "calf_raise"
+    },
+    "ex-captain-chair-knee-raise": {
+      "name": "Captain Chair Knee Raise",
+      "family": "hip_flexion"
+    },
+    "ex-captain-chair-leg-raise": {
+      "name": "Captain Chair Leg Raise",
+      "family": "hip_flexion"
+    },
+    "ex-chest-fly-dumbbell": {
+      "name": "Chest Fly (Dumbbell)",
+      "family": "chest_fly"
+    },
+    "ex-chest-press-machine": {
+      "name": "Chest Press (Machine)",
+      "family": "press"
+    },
+    "ex-chest-press-resistance-band": {
+      "name": "Chest Press (Resistance Band)",
+      "family": "press"
+    },
+    "ex-chest-supported-reverse-fly-dumbbell": {
+      "name": "Chest Supported Reverse Fly (Dumbbell)",
+      "family": "reverse_fly"
+    },
+    "ex-chest-supported-row-dumbbell": {
+      "name": "Chest Supported Row (Dumbbell)",
+      "family": "row"
+    },
+    "ex-chest-supported-row-machine": {
+      "name": "Chest Supported Row (Machine)",
+      "family": "row"
+    },
+    "ex-chest-supported-t-bar-row": {
+      "name": "Chest Supported T Bar Row",
+      "family": "row"
+    },
+    "ex-chin-up": {
+      "name": "Chin Up",
+      "family": "vertical_pull"
+    },
+    "ex-chin-up-assisted": {
+      "name": "Chin Up (Assisted)",
+      "family": "vertical_pull"
+    },
+    "ex-chin-up-weighted": {
+      "name": "Chin Up (Weighted)",
+      "family": "vertical_pull"
+    },
+    "ex-close-grip-bench-press": {
+      "name": "Close Grip Bench Press",
+      "family": "press"
+    },
+    "ex-close-grip-bicep-curl-barbell": {
+      "name": "Close Grip Bicep Curl (Barbell)",
+      "family": "elbow_curl"
+    },
+    "ex-close-grip-lat-pulldown": {
+      "name": "Close Grip Lat Pulldown",
+      "family": "vertical_pull"
+    },
+    "ex-close-grip-pull-up": {
+      "name": "Close Grip Pull Up",
+      "family": "vertical_pull"
+    },
+    "ex-commando-pull-up": {
+      "name": "Commando Pull Up",
+      "family": "vertical_pull"
+    },
+    "ex-concentration-curl": {
+      "name": "Concentration Curl",
+      "family": "elbow_curl"
+    },
+    "ex-cossack-squat": {
+      "name": "Cossack Squat",
+      "family": "squat"
+    },
+    "ex-cross-body-hammer-curl": {
+      "name": "Cross Body Hammer Curl",
+      "family": "elbow_curl"
+    },
+    "ex-cross-body-tricep-extension-cable": {
+      "name": "Cross Body Tricep Extension (Cable)",
+      "family": "elbow_extension"
+    },
+    "ex-crunch": {
+      "name": "Crunch",
+      "family": "trunk_flexion"
+    },
+    "ex-crunch-weighted": {
+      "name": "Crunch (Weighted)",
+      "family": "trunk_flexion"
+    },
+    "ex-dead-bug": {
+      "name": "Dead Bug",
+      "family": "trunk_hold"
+    },
+    "ex-deadlift-barbell": {
+      "name": "Deadlift (Barbell)",
+      "family": "hip_hinge"
+    },
+    "ex-deadlift-dumbbell": {
+      "name": "Deadlift (Dumbbell)",
+      "family": "hip_hinge"
+    },
+    "ex-decline-bench-press-barbell": {
+      "name": "Decline Bench Press (Barbell)",
+      "family": "press"
+    },
+    "ex-decline-bench-press-dumbbell": {
+      "name": "Decline Bench Press (Dumbbell)",
+      "family": "press"
+    },
+    "ex-decline-bench-press-smith-machine": {
+      "name": "Decline Bench Press (Smith Machine)",
+      "family": "press"
+    },
+    "ex-decline-chest-fly-dumbbell": {
+      "name": "Decline Chest Fly (Dumbbell)",
+      "family": "chest_fly"
+    },
+    "ex-decline-chest-press-machine": {
+      "name": "Decline Chest Press (Machine)",
+      "family": "press"
+    },
+    "ex-decline-push-up": {
+      "name": "Decline Push Up",
+      "family": "press"
+    },
+    "ex-decline-sit-up": {
+      "name": "Decline Sit Up",
+      "family": "trunk_flexion"
+    },
+    "ex-diamond-push-up": {
+      "name": "Diamond Push Up",
+      "family": "press"
+    },
+    "ex-dip": {
+      "name": "Dip",
+      "family": "press"
+    },
+    "ex-dip-assisted": {
+      "name": "Dip (Assisted)",
+      "family": "press"
+    },
+    "ex-dip-weighted": {
+      "name": "Dip (Weighted)",
+      "family": "press"
+    },
+    "ex-donkey-calf-raise-machine": {
+      "name": "Donkey Calf Raise (Machine)",
+      "family": "calf_raise"
+    },
+    "ex-drag-curl-barbell": {
+      "name": "Drag Curl (Barbell)",
+      "family": "elbow_curl"
+    },
+    "ex-drag-curl-dumbbell": {
+      "name": "Drag Curl (Dumbbell)",
+      "family": "elbow_curl"
+    },
+    "ex-ez-bar-curl": {
+      "name": "EZ Bar Curl",
+      "family": "elbow_curl"
+    },
+    "ex-floor-press-barbell": {
+      "name": "Floor Press (Barbell)",
+      "family": "press"
+    },
+    "ex-floor-press-dumbbell": {
+      "name": "Floor Press (Dumbbell)",
+      "family": "press"
+    },
+    "ex-front-raise-barbell": {
+      "name": "Front Raise (Barbell)",
+      "family": "shoulder_raise"
+    },
+    "ex-front-raise-cable": {
+      "name": "Front Raise (Cable)",
+      "family": "shoulder_raise"
+    },
+    "ex-front-raise-dumbbell": {
+      "name": "Front Raise (Dumbbell)",
+      "family": "shoulder_raise"
+    },
+    "ex-front-squat": {
+      "name": "Front Squat",
+      "family": "squat"
+    },
+    "ex-front-squat-dumbbell": {
+      "name": "Front Squat (Dumbbell)",
+      "family": "squat"
+    },
+    "ex-front-squat-smith-machine": {
+      "name": "Front Squat (Smith Machine)",
+      "family": "squat"
+    },
+    "ex-glute-bridge": {
+      "name": "Glute Bridge",
+      "family": "hip_thrust"
+    },
+    "ex-glute-bridge-barbell": {
+      "name": "Glute Bridge (Barbell)",
+      "family": "hip_thrust"
+    },
+    "ex-glute-ham-raise": {
+      "name": "Glute Ham Raise",
+      "family": "leg_curl"
+    },
+    "ex-goblet-squat": {
+      "name": "Goblet Squat",
+      "family": "squat"
+    },
+    "ex-goblet-squat-kettlebell": {
+      "name": "Goblet Squat (Kettlebell)",
+      "family": "squat"
+    },
+    "ex-good-morning": {
+      "name": "Good Morning",
+      "family": "hip_hinge"
+    },
+    "ex-hack-squat": {
+      "name": "Hack Squat",
+      "family": "squat"
+    },
+    "ex-half-kneeling-pallof-press": {
+      "name": "Half Kneeling Pallof Press",
+      "family": "trunk_hold"
+    },
+    "ex-hammer-curl": {
+      "name": "Hammer Curl",
+      "family": "elbow_curl"
+    },
+    "ex-handstand-push-up": {
+      "name": "Handstand Push Up",
+      "family": "press"
+    },
+    "ex-hanging-knee-raise": {
+      "name": "Hanging Knee Raise",
+      "family": "hip_flexion"
+    },
+    "ex-hanging-leg-raise": {
+      "name": "Hanging Leg Raise",
+      "family": "hip_flexion"
+    },
+    "ex-heel-elevated-goblet-squat": {
+      "name": "Heel Elevated Goblet Squat",
+      "family": "squat"
+    },
+    "ex-high-bar-back-squat": {
+      "name": "High Bar Back Squat",
+      "family": "squat"
+    },
+    "ex-high-cable-curl": {
+      "name": "High Cable Curl",
+      "family": "elbow_curl"
+    },
+    "ex-high-row-machine": {
+      "name": "High Row (Machine)",
+      "family": "row"
+    },
+    "ex-high-to-low-cable-fly": {
+      "name": "High to Low Cable Fly",
+      "family": "chest_fly"
+    },
+    "ex-hip-abduction-cable": {
+      "name": "Hip Abduction (Cable)",
+      "family": "hip_abduction"
+    },
+    "ex-hip-abduction-machine": {
+      "name": "Hip Abduction (Machine)",
+      "family": "hip_abduction"
+    },
+    "ex-hip-adduction-machine": {
+      "name": "Hip Adduction (Machine)",
+      "family": "hip_adduction"
+    },
+    "ex-hip-thrust-barbell": {
+      "name": "Hip Thrust (Barbell)",
+      "family": "hip_thrust"
+    },
+    "ex-hip-thrust-bodyweight": {
+      "name": "Hip Thrust (Bodyweight)",
+      "family": "hip_thrust"
+    },
+    "ex-hip-thrust-dumbbell": {
+      "name": "Hip Thrust (Dumbbell)",
+      "family": "hip_thrust"
+    },
+    "ex-hip-thrust-machine": {
+      "name": "Hip Thrust (Machine)",
+      "family": "hip_thrust"
+    },
+    "ex-hip-thrust-smith-machine": {
+      "name": "Hip Thrust (Smith Machine)",
+      "family": "hip_thrust"
+    },
+    "ex-hollow-body-hold": {
+      "name": "Hollow Body Hold",
+      "family": "trunk_hold"
+    },
+    "ex-incline-bench-press-barbell": {
+      "name": "Incline Bench Press (Barbell)",
+      "family": "press"
+    },
+    "ex-incline-bench-press-dumbbell": {
+      "name": "Incline Bench Press (Dumbbell)",
+      "family": "press"
+    },
+    "ex-incline-bench-press-smith-machine": {
+      "name": "Incline Bench Press (Smith Machine)",
+      "family": "press"
+    },
+    "ex-incline-cable-fly": {
+      "name": "Incline Cable Fly",
+      "family": "chest_fly"
+    },
+    "ex-incline-chest-fly-dumbbell": {
+      "name": "Incline Chest Fly (Dumbbell)",
+      "family": "chest_fly"
+    },
+    "ex-incline-chest-press-machine": {
+      "name": "Incline Chest Press (Machine)",
+      "family": "press"
+    },
+    "ex-incline-curl-dumbbell": {
+      "name": "Incline Curl (Dumbbell)",
+      "family": "elbow_curl"
+    },
+    "ex-incline-hammer-curl-dumbbell": {
+      "name": "Incline Hammer Curl (Dumbbell)",
+      "family": "elbow_curl"
+    },
+    "ex-incline-push-up": {
+      "name": "Incline Push Up",
+      "family": "press"
+    },
+    "ex-incline-side-lying-lateral-raise-dumbbell": {
+      "name": "Incline Side Lying Lateral Raise (Dumbbell)",
+      "family": "shoulder_raise"
+    },
+    "ex-inverted-row": {
+      "name": "Inverted Row",
+      "family": "row"
+    },
+    "ex-jump-squat": {
+      "name": "Jump Squat",
+      "family": "squat"
+    },
+    "ex-knee-push-up": {
+      "name": "Knee Push Up",
+      "family": "press"
+    },
+    "ex-kneeling-cable-crunch": {
+      "name": "Kneeling Cable Crunch",
+      "family": "trunk_flexion"
+    },
+    "ex-landmine-press": {
+      "name": "Landmine Press",
+      "family": "press"
+    },
+    "ex-lat-pulldown": {
+      "name": "Lat Pulldown",
+      "family": "vertical_pull"
+    },
+    "ex-lat-pulldown-machine": {
+      "name": "Lat Pulldown (Machine)",
+      "family": "vertical_pull"
+    },
+    "ex-lat-pulldown-resistance-band": {
+      "name": "Lat Pulldown (Resistance Band)",
+      "family": "vertical_pull"
+    },
+    "ex-lateral-lunge-dumbbell": {
+      "name": "Lateral Lunge (Dumbbell)",
+      "family": "lunge"
+    },
+    "ex-lateral-raise": {
+      "name": "Lateral Raise",
+      "family": "shoulder_raise"
+    },
+    "ex-lateral-raise-cable": {
+      "name": "Lateral Raise (Cable)",
+      "family": "shoulder_raise"
+    },
+    "ex-lateral-raise-machine": {
+      "name": "Lateral Raise (Machine)",
+      "family": "shoulder_raise"
+    },
+    "ex-lateral-raise-resistance-band": {
+      "name": "Lateral Raise (Resistance Band)",
+      "family": "shoulder_raise"
+    },
+    "ex-leg-curl": {
+      "name": "Leg Curl",
+      "family": "leg_curl"
+    },
+    "ex-leg-extension": {
+      "name": "Leg Extension",
+      "family": "knee_extension"
+    },
+    "ex-leg-press": {
+      "name": "Leg Press",
+      "family": "squat"
+    },
+    "ex-low-bar-back-squat": {
+      "name": "Low Bar Back Squat",
+      "family": "squat"
+    },
+    "ex-low-to-high-cable-fly": {
+      "name": "Low to High Cable Fly",
+      "family": "chest_fly"
+    },
+    "ex-lunge-dumbbell": {
+      "name": "Lunge (Dumbbell)",
+      "family": "lunge"
+    },
+    "ex-lying-bicep-curl-cable": {
+      "name": "Lying Bicep Curl (Cable)",
+      "family": "elbow_curl"
+    },
+    "ex-lying-lateral-raise-cable": {
+      "name": "Lying Lateral Raise (Cable)",
+      "family": "shoulder_raise"
+    },
+    "ex-lying-leg-curl": {
+      "name": "Lying Leg Curl",
+      "family": "leg_curl"
+    },
+    "ex-lying-leg-raise": {
+      "name": "Lying Leg Raise",
+      "family": "hip_flexion"
+    },
+    "ex-lying-tricep-extension-cable": {
+      "name": "Lying Tricep Extension (Cable)",
+      "family": "elbow_extension"
+    },
+    "ex-meadows-row": {
+      "name": "Meadows Row",
+      "family": "row"
+    },
+    "ex-neutral-grip-bench-press-dumbbell": {
+      "name": "Neutral Grip Bench Press (Dumbbell)",
+      "family": "press"
+    },
+    "ex-neutral-grip-lat-pulldown": {
+      "name": "Neutral Grip Lat Pulldown",
+      "family": "vertical_pull"
+    },
+    "ex-neutral-grip-pull-up": {
+      "name": "Neutral Grip Pull Up",
+      "family": "vertical_pull"
+    },
+    "ex-nordic-hamstring-curl": {
+      "name": "Nordic Hamstring Curl",
+      "family": "leg_curl"
+    },
+    "ex-overhead-press-barbell": {
+      "name": "Overhead Press (Barbell)",
+      "family": "press"
+    },
+    "ex-overhead-tricep-extension-cable": {
+      "name": "Overhead Tricep Extension (Cable)",
+      "family": "elbow_extension"
+    },
+    "ex-pallof-press": {
+      "name": "Pallof Press",
+      "family": "trunk_hold"
+    },
+    "ex-pallof-press-resistance-band": {
+      "name": "Pallof Press (Resistance Band)",
+      "family": "trunk_hold"
+    },
+    "ex-pec-deck": {
+      "name": "Pec Deck",
+      "family": "chest_fly"
+    },
+    "ex-pendlay-row": {
+      "name": "Pendlay Row",
+      "family": "row"
+    },
+    "ex-pendulum-squat": {
+      "name": "Pendulum Squat",
+      "family": "squat"
+    },
+    "ex-pike-push-up": {
+      "name": "Pike Push Up",
+      "family": "press"
+    },
+    "ex-pistol-squat": {
+      "name": "Pistol Squat",
+      "family": "squat"
+    },
+    "ex-plank": {
+      "name": "Plank",
+      "family": "trunk_hold"
+    },
+    "ex-plank-shoulder-tap": {
+      "name": "Plank Shoulder Tap",
+      "family": "trunk_hold"
+    },
+    "ex-preacher-curl-cable": {
+      "name": "Preacher Curl (Cable)",
+      "family": "elbow_curl"
+    },
+    "ex-preacher-curl-dumbbell": {
+      "name": "Preacher Curl (Dumbbell)",
+      "family": "elbow_curl"
+    },
+    "ex-preacher-curl-ez-bar": {
+      "name": "Preacher Curl (EZ Bar)",
+      "family": "elbow_curl"
+    },
+    "ex-preacher-curl-machine": {
+      "name": "Preacher Curl (Machine)",
+      "family": "elbow_curl"
+    },
+    "ex-pull-up": {
+      "name": "Pull Up",
+      "family": "vertical_pull"
+    },
+    "ex-pull-up-assisted": {
+      "name": "Pull Up (Assisted)",
+      "family": "vertical_pull"
+    },
+    "ex-pull-up-weighted": {
+      "name": "Pull Up (Weighted)",
+      "family": "vertical_pull"
+    },
+    "ex-push-press": {
+      "name": "Push Press",
+      "family": "press"
+    },
+    "ex-push-up": {
+      "name": "Push Up",
+      "family": "press"
+    },
+    "ex-push-up-weighted": {
+      "name": "Push Up (Weighted)",
+      "family": "press"
+    },
+    "ex-reverse-crunch": {
+      "name": "Reverse Crunch",
+      "family": "trunk_flexion"
+    },
+    "ex-reverse-curl-barbell": {
+      "name": "Reverse Curl (Barbell)",
+      "family": "elbow_curl"
+    },
+    "ex-reverse-curl-cable": {
+      "name": "Reverse Curl (Cable)",
+      "family": "elbow_curl"
+    },
+    "ex-reverse-curl-dumbbell": {
+      "name": "Reverse Curl (Dumbbell)",
+      "family": "elbow_curl"
+    },
+    "ex-reverse-fly-cable": {
+      "name": "Reverse Fly (Cable)",
+      "family": "reverse_fly"
+    },
+    "ex-reverse-fly-dumbbell": {
+      "name": "Reverse Fly (Dumbbell)",
+      "family": "reverse_fly"
+    },
+    "ex-reverse-grip-lat-pulldown": {
+      "name": "Reverse Grip Lat Pulldown",
+      "family": "vertical_pull"
+    },
+    "ex-reverse-grip-tricep-pushdown": {
+      "name": "Reverse Grip Tricep Pushdown",
+      "family": "elbow_extension"
+    },
+    "ex-reverse-lunge-barbell": {
+      "name": "Reverse Lunge (Barbell)",
+      "family": "lunge"
+    },
+    "ex-reverse-lunge-bodyweight": {
+      "name": "Reverse Lunge (Bodyweight)",
+      "family": "lunge"
+    },
+    "ex-reverse-lunge-dumbbell": {
+      "name": "Reverse Lunge (Dumbbell)",
+      "family": "lunge"
+    },
+    "ex-reverse-lunge-smith-machine": {
+      "name": "Reverse Lunge (Smith Machine)",
+      "family": "lunge"
+    },
+    "ex-reverse-nordic-curl": {
+      "name": "Reverse Nordic Curl",
+      "family": "knee_extension"
+    },
+    "ex-reverse-pec-deck": {
+      "name": "Reverse Pec Deck",
+      "family": "reverse_fly"
+    },
+    "ex-reverse-wrist-curl-barbell": {
+      "name": "Reverse Wrist Curl (Barbell)",
+      "family": "wrist_extension"
+    },
+    "ex-reverse-wrist-curl-cable": {
+      "name": "Reverse Wrist Curl (Cable)",
+      "family": "wrist_extension"
+    },
+    "ex-reverse-wrist-curl-dumbbell": {
+      "name": "Reverse Wrist Curl (Dumbbell)",
+      "family": "wrist_extension"
+    },
+    "ex-ring-dip": {
+      "name": "Ring Dip",
+      "family": "press"
+    },
+    "ex-ring-push-up": {
+      "name": "Ring Push Up",
+      "family": "press"
+    },
+    "ex-ring-row": {
+      "name": "Ring Row",
+      "family": "row"
+    },
+    "ex-romanian-deadlift": {
+      "name": "Romanian Deadlift",
+      "family": "hip_hinge"
+    },
+    "ex-romanian-deadlift-dumbbell": {
+      "name": "Romanian Deadlift (Dumbbell)",
+      "family": "hip_hinge"
+    },
+    "ex-romanian-deadlift-kettlebell": {
+      "name": "Romanian Deadlift (Kettlebell)",
+      "family": "hip_hinge"
+    },
+    "ex-romanian-deadlift-smith-machine": {
+      "name": "Romanian Deadlift (Smith Machine)",
+      "family": "hip_hinge"
+    },
+    "ex-rope-hammer-curl": {
+      "name": "Rope Hammer Curl",
+      "family": "elbow_curl"
+    },
+    "ex-rope-tricep-pushdown": {
+      "name": "Rope Tricep Pushdown",
+      "family": "elbow_extension"
+    },
+    "ex-row-barbell": {
+      "name": "Row (Barbell)",
+      "family": "row"
+    },
+    "ex-row-dumbbell": {
+      "name": "Row (Dumbbell)",
+      "family": "row"
+    },
+    "ex-row-smith-machine": {
+      "name": "Row (Smith Machine)",
+      "family": "row"
+    },
+    "ex-russian-twist-dumbbell": {
+      "name": "Russian Twist (Dumbbell)",
+      "family": "trunk_rotation"
+    },
+    "ex-safety-bar-squat": {
+      "name": "Safety Bar Squat",
+      "family": "squat"
+    },
+    "ex-seal-row-barbell": {
+      "name": "Seal Row (Barbell)",
+      "family": "row"
+    },
+    "ex-seated-alternating-bicep-curl-dumbbell": {
+      "name": "Seated Alternating Bicep Curl (Dumbbell)",
+      "family": "elbow_curl"
+    },
+    "ex-seated-bicep-curl-cable": {
+      "name": "Seated Bicep Curl (Cable)",
+      "family": "elbow_curl"
+    },
+    "ex-seated-bicep-curl-dumbbell": {
+      "name": "Seated Bicep Curl (Dumbbell)",
+      "family": "elbow_curl"
+    },
+    "ex-seated-bicep-curl-machine": {
+      "name": "Seated Bicep Curl (Machine)",
+      "family": "elbow_curl"
+    },
+    "ex-seated-cable-fly": {
+      "name": "Seated Cable Fly",
+      "family": "chest_fly"
+    },
+    "ex-seated-cable-row": {
+      "name": "Seated Cable Row",
+      "family": "row"
+    },
+    "ex-seated-calf-raise": {
+      "name": "Seated Calf Raise",
+      "family": "calf_raise"
+    },
+    "ex-seated-calf-raise-dumbbell": {
+      "name": "Seated Calf Raise (Dumbbell)",
+      "family": "calf_raise"
+    },
+    "ex-seated-dip-machine": {
+      "name": "Seated Dip (Machine)",
+      "family": "press"
+    },
+    "ex-seated-hammer-curl-dumbbell": {
+      "name": "Seated Hammer Curl (Dumbbell)",
+      "family": "elbow_curl"
+    },
+    "ex-seated-lateral-raise-dumbbell": {
+      "name": "Seated Lateral Raise (Dumbbell)",
+      "family": "shoulder_raise"
+    },
+    "ex-seated-leg-curl": {
+      "name": "Seated Leg Curl",
+      "family": "leg_curl"
+    },
+    "ex-seated-overhead-press-barbell": {
+      "name": "Seated Overhead Press (Barbell)",
+      "family": "press"
+    },
+    "ex-seated-overhead-tricep-extension-dumbbell": {
+      "name": "Seated Overhead Tricep Extension (Dumbbell)",
+      "family": "elbow_extension"
+    },
+    "ex-seated-overhead-tricep-extension-ez-bar": {
+      "name": "Seated Overhead Tricep Extension (EZ Bar)",
+      "family": "elbow_extension"
+    },
+    "ex-seated-reverse-fly-dumbbell": {
+      "name": "Seated Reverse Fly (Dumbbell)",
+      "family": "reverse_fly"
+    },
+    "ex-seated-row-machine": {
+      "name": "Seated Row (Machine)",
+      "family": "row"
+    },
+    "ex-seated-row-resistance-band": {
+      "name": "Seated Row (Resistance Band)",
+      "family": "row"
+    },
+    "ex-seated-shoulder-press-dumbbell": {
+      "name": "Seated Shoulder Press (Dumbbell)",
+      "family": "press"
+    },
+    "ex-shoulder-press-dumbbell": {
+      "name": "Shoulder Press (Dumbbell)",
+      "family": "press"
+    },
+    "ex-shoulder-press-machine": {
+      "name": "Shoulder Press (Machine)",
+      "family": "press"
+    },
+    "ex-shoulder-press-smith-machine": {
+      "name": "Shoulder Press (Smith Machine)",
+      "family": "press"
+    },
+    "ex-shrug-barbell": {
+      "name": "Shrug (Barbell)",
+      "family": "shrug"
+    },
+    "ex-shrug-dumbbell": {
+      "name": "Shrug (Dumbbell)",
+      "family": "shrug"
+    },
+    "ex-shrug-machine": {
+      "name": "Shrug (Machine)",
+      "family": "shrug"
+    },
+    "ex-side-bend-dumbbell": {
+      "name": "Side Bend (Dumbbell)",
+      "family": "trunk_lateral_flexion"
+    },
+    "ex-side-plank": {
+      "name": "Side Plank",
+      "family": "trunk_hold"
+    },
+    "ex-side-plank-hip-lift": {
+      "name": "Side Plank Hip Lift",
+      "family": "trunk_hold"
+    },
+    "ex-single-arm-bench-press-dumbbell": {
+      "name": "Single Arm Bench Press (Dumbbell)",
+      "family": "press"
+    },
+    "ex-single-arm-bicep-curl-cable": {
+      "name": "Single Arm Bicep Curl (Cable)",
+      "family": "elbow_curl"
+    },
+    "ex-single-arm-cable-fly": {
+      "name": "Single Arm Cable Fly",
+      "family": "chest_fly"
+    },
+    "ex-single-arm-cable-row": {
+      "name": "Single Arm Cable Row",
+      "family": "row"
+    },
+    "ex-single-arm-chest-press-machine": {
+      "name": "Single Arm Chest Press (Machine)",
+      "family": "press"
+    },
+    "ex-single-arm-lat-pulldown": {
+      "name": "Single Arm Lat Pulldown",
+      "family": "vertical_pull"
+    },
+    "ex-single-arm-overhead-tricep-extension-cable": {
+      "name": "Single Arm Overhead Tricep Extension (Cable)",
+      "family": "elbow_extension"
+    },
+    "ex-single-arm-overhead-tricep-extension-dumbbell": {
+      "name": "Single Arm Overhead Tricep Extension (Dumbbell)",
+      "family": "elbow_extension"
+    },
+    "ex-single-arm-row-machine": {
+      "name": "Single Arm Row (Machine)",
+      "family": "row"
+    },
+    "ex-single-arm-shoulder-press-dumbbell": {
+      "name": "Single Arm Shoulder Press (Dumbbell)",
+      "family": "press"
+    },
+    "ex-single-arm-shoulder-press-kettlebell": {
+      "name": "Single Arm Shoulder Press (Kettlebell)",
+      "family": "press"
+    },
+    "ex-single-arm-tricep-pushdown": {
+      "name": "Single Arm Tricep Pushdown",
+      "family": "elbow_extension"
+    },
+    "ex-single-leg-calf-press-leg-press": {
+      "name": "Single Leg Calf Press (Leg Press)",
+      "family": "calf_raise"
+    },
+    "ex-single-leg-calf-raise": {
+      "name": "Single Leg Calf Raise",
+      "family": "calf_raise"
+    },
+    "ex-single-leg-curl": {
+      "name": "Single Leg Curl",
+      "family": "leg_curl"
+    },
+    "ex-single-leg-extension": {
+      "name": "Single Leg Extension",
+      "family": "knee_extension"
+    },
+    "ex-single-leg-glute-bridge": {
+      "name": "Single Leg Glute Bridge",
+      "family": "hip_thrust"
+    },
+    "ex-single-leg-hip-thrust": {
+      "name": "Single Leg Hip Thrust",
+      "family": "hip_thrust"
+    },
+    "ex-single-leg-hip-thrust-dumbbell": {
+      "name": "Single Leg Hip Thrust (Dumbbell)",
+      "family": "hip_thrust"
+    },
+    "ex-single-leg-lying-leg-curl": {
+      "name": "Single Leg Lying Leg Curl",
+      "family": "leg_curl"
+    },
+    "ex-single-leg-press": {
+      "name": "Single Leg Press",
+      "family": "squat"
+    },
+    "ex-single-leg-romanian-deadlift-dumbbell": {
+      "name": "Single Leg Romanian Deadlift (Dumbbell)",
+      "family": "hip_hinge"
+    },
+    "ex-single-leg-romanian-deadlift-kettlebell": {
+      "name": "Single Leg Romanian Deadlift (Kettlebell)",
+      "family": "hip_hinge"
+    },
+    "ex-single-leg-seated-leg-curl": {
+      "name": "Single Leg Seated Leg Curl",
+      "family": "leg_curl"
+    },
+    "ex-sissy-squat": {
+      "name": "Sissy Squat",
+      "family": "squat"
+    },
+    "ex-sit-up": {
+      "name": "Sit Up",
+      "family": "trunk_flexion"
+    },
+    "ex-sit-up-weighted": {
+      "name": "Sit Up (Weighted)",
+      "family": "trunk_flexion"
+    },
+    "ex-skull-crusher-dumbbell": {
+      "name": "Skull Crusher (Dumbbell)",
+      "family": "elbow_extension"
+    },
+    "ex-skull-crusher-ez-bar": {
+      "name": "Skull Crusher (EZ Bar)",
+      "family": "elbow_extension"
+    },
+    "ex-sliding-leg-curl": {
+      "name": "Sliding Leg Curl",
+      "family": "leg_curl"
+    },
+    "ex-spider-curl-dumbbell": {
+      "name": "Spider Curl (Dumbbell)",
+      "family": "elbow_curl"
+    },
+    "ex-spider-curl-ez-bar": {
+      "name": "Spider Curl (EZ Bar)",
+      "family": "elbow_curl"
+    },
+    "ex-split-squat-barbell": {
+      "name": "Split Squat (Barbell)",
+      "family": "lunge"
+    },
+    "ex-split-squat-bodyweight": {
+      "name": "Split Squat (Bodyweight)",
+      "family": "lunge"
+    },
+    "ex-split-squat-dumbbell": {
+      "name": "Split Squat (Dumbbell)",
+      "family": "lunge"
+    },
+    "ex-squat-barbell": {
+      "name": "Squat (Barbell)",
+      "family": "squat"
+    },
+    "ex-squat-bodyweight": {
+      "name": "Squat (Bodyweight)",
+      "family": "squat"
+    },
+    "ex-squat-smith-machine": {
+      "name": "Squat (Smith Machine)",
+      "family": "squat"
+    },
+    "ex-squeeze-press-dumbbell": {
+      "name": "Squeeze Press (Dumbbell)",
+      "family": "press"
+    },
+    "ex-standing-alternating-bicep-curl-dumbbell": {
+      "name": "Standing Alternating Bicep Curl (Dumbbell)",
+      "family": "elbow_curl"
+    },
+    "ex-standing-cable-chest-press": {
+      "name": "Standing Cable Chest Press",
+      "family": "press"
+    },
+    "ex-standing-cable-crunch": {
+      "name": "Standing Cable Crunch",
+      "family": "trunk_flexion"
+    },
+    "ex-standing-cable-row": {
+      "name": "Standing Cable Row",
+      "family": "row"
+    },
+    "ex-standing-calf-raise-dumbbell": {
+      "name": "Standing Calf Raise (Dumbbell)",
+      "family": "calf_raise"
+    },
+    "ex-standing-calf-raise-machine": {
+      "name": "Standing Calf Raise (Machine)",
+      "family": "calf_raise"
+    },
+    "ex-standing-calf-raise-smith-machine": {
+      "name": "Standing Calf Raise (Smith Machine)",
+      "family": "calf_raise"
+    },
+    "ex-standing-leg-curl": {
+      "name": "Standing Leg Curl",
+      "family": "leg_curl"
+    },
+    "ex-step-up-barbell": {
+      "name": "Step Up (Barbell)",
+      "family": "lunge"
+    },
+    "ex-step-up-bodyweight": {
+      "name": "Step Up (Bodyweight)",
+      "family": "lunge"
+    },
+    "ex-step-up-dumbbell": {
+      "name": "Step Up (Dumbbell)",
+      "family": "lunge"
+    },
+    "ex-stiff-leg-deadlift": {
+      "name": "Stiff Leg Deadlift",
+      "family": "hip_hinge"
+    },
+    "ex-straight-arm-pulldown": {
+      "name": "Straight Arm Pulldown",
+      "family": "shoulder_extension"
+    },
+    "ex-sumo-deadlift": {
+      "name": "Sumo Deadlift",
+      "family": "hip_hinge"
+    },
+    "ex-t-bar-row": {
+      "name": "T Bar Row",
+      "family": "row"
+    },
+    "ex-tate-press": {
+      "name": "Tate Press",
+      "family": "elbow_extension"
+    },
+    "ex-trap-bar-deadlift": {
+      "name": "Trap Bar Deadlift",
+      "family": "hip_hinge"
+    },
+    "ex-tricep-extension-dumbbell": {
+      "name": "Tricep Extension (Dumbbell)",
+      "family": "elbow_extension"
+    },
+    "ex-tricep-extension-machine": {
+      "name": "Tricep Extension (Machine)",
+      "family": "elbow_extension"
+    },
+    "ex-tricep-kickback-cable": {
+      "name": "Tricep Kickback (Cable)",
+      "family": "elbow_extension"
+    },
+    "ex-tricep-kickback-dumbbell": {
+      "name": "Tricep Kickback (Dumbbell)",
+      "family": "elbow_extension"
+    },
+    "ex-tricep-pushdown": {
+      "name": "Tricep Pushdown",
+      "family": "elbow_extension"
+    },
+    "ex-underhand-barbell-row": {
+      "name": "Underhand Barbell Row",
+      "family": "row"
+    },
+    "ex-upright-row-barbell": {
+      "name": "Upright Row (Barbell)",
+      "family": "upright_row"
+    },
+    "ex-upright-row-cable": {
+      "name": "Upright Row (Cable)",
+      "family": "upright_row"
+    },
+    "ex-upright-row-dumbbell": {
+      "name": "Upright Row (Dumbbell)",
+      "family": "upright_row"
+    },
+    "ex-walking-lunge-barbell": {
+      "name": "Walking Lunge (Barbell)",
+      "family": "lunge"
+    },
+    "ex-walking-lunge-bodyweight": {
+      "name": "Walking Lunge (Bodyweight)",
+      "family": "lunge"
+    },
+    "ex-walking-lunge-dumbbell": {
+      "name": "Walking Lunge (Dumbbell)",
+      "family": "lunge"
+    },
+    "ex-wide-grip-bicep-curl-barbell": {
+      "name": "Wide Grip Bicep Curl (Barbell)",
+      "family": "elbow_curl"
+    },
+    "ex-wide-grip-pull-up": {
+      "name": "Wide Grip Pull Up",
+      "family": "vertical_pull"
+    },
+    "ex-wide-grip-push-up": {
+      "name": "Wide Grip Push Up",
+      "family": "press"
+    },
+    "ex-wide-grip-seated-cable-row": {
+      "name": "Wide Grip Seated Cable Row",
+      "family": "row"
+    },
+    "ex-wrist-curl-barbell": {
+      "name": "Wrist Curl (Barbell)",
+      "family": "wrist_flexion"
+    },
+    "ex-wrist-curl-cable": {
+      "name": "Wrist Curl (Cable)",
+      "family": "wrist_flexion"
+    },
+    "ex-wrist-curl-dumbbell": {
+      "name": "Wrist Curl (Dumbbell)",
+      "family": "wrist_flexion"
+    },
+    "ex-zercher-squat": {
+      "name": "Zercher Squat",
+      "family": "squat"
+    },
+    "ex-zottman-curl": {
+      "name": "Zottman Curl",
+      "family": "elbow_curl"
+    },
+    "ex-aerobics": {
+      "name": "Aerobics",
+      "family": "cardio"
+    },
+    "ex-air-bike": {
+      "name": "Air Bike",
+      "family": "cardio"
+    },
+    "ex-battle-ropes": {
+      "name": "Battle Ropes",
+      "family": "cardio"
+    },
+    "ex-cable-pullover": {
+      "name": "Cable Pullover",
+      "family": "shoulder_extension"
+    },
+    "ex-cycling": {
+      "name": "Cycling",
+      "family": "cardio"
+    },
+    "ex-elliptical": {
+      "name": "Elliptical",
+      "family": "cardio"
+    },
+    "ex-jump-rope": {
+      "name": "Jump Rope",
+      "family": "cardio"
+    },
+    "ex-pullover-dumbbell": {
+      "name": "Pullover (Dumbbell)",
+      "family": "shoulder_extension"
+    },
+    "ex-pullover-machine": {
+      "name": "Pullover (Machine)",
+      "family": "shoulder_extension"
+    },
+    "ex-rowing-machine": {
+      "name": "Rowing Machine",
+      "family": "cardio"
+    },
+    "ex-running": {
+      "name": "Running",
+      "family": "cardio"
+    },
+    "ex-ski-erg": {
+      "name": "Ski Erg",
+      "family": "cardio"
+    },
+    "ex-stair-climber": {
+      "name": "Stair Climber",
+      "family": "cardio"
+    },
+    "ex-stationary-bike": {
+      "name": "Stationary Bike",
+      "family": "cardio"
+    },
+    "ex-swimming": {
+      "name": "Swimming",
+      "family": "cardio"
+    },
+    "ex-treadmill-running": {
+      "name": "Treadmill Running",
+      "family": "cardio"
+    },
+    "ex-treadmill-walking": {
+      "name": "Treadmill Walking",
+      "family": "cardio"
+    },
+    "ex-walking": {
+      "name": "Walking",
+      "family": "cardio"
+    },
+    "ex-snatch": {
+      "name": "Snatch",
+      "family": "combined"
+    },
+    "ex-clean-and-jerk": {
+      "name": "Clean and Jerk",
+      "family": "combined"
+    },
+    "ex-clean": {
+      "name": "Clean",
+      "family": "combined"
+    },
+    "ex-jerk": {
+      "name": "Jerk",
+      "family": "combined"
+    },
+    "ex-power-clean": {
+      "name": "Power Clean",
+      "family": "combined"
+    },
+    "ex-power-snatch": {
+      "name": "Power Snatch",
+      "family": "combined"
+    }
+  }
+}

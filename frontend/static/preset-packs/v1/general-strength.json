@@ -1,0 +1,129 @@
+{
+  "id": "general-strength",
+  "name": "General strength",
+  "goal": "Strength",
+  "level": "Some lifting experience",
+  "equipment": "Barbell, rack, bench, dumbbells and cables",
+  "description": "Three full-body sessions with repeated practice of the main lifts.",
+  "days": [
+    {
+      "weekday": 0,
+      "name": "Strength A",
+      "exercises": [
+        {
+          "key": "ex-squat-barbell",
+          "sets": 3,
+          "min": 3,
+          "max": 5,
+          "rest": 180,
+          "rir": 2
+        },
+        {
+          "key": "ex-bench-press-barbell",
+          "sets": 3,
+          "min": 3,
+          "max": 5,
+          "rest": 180,
+          "rir": 2
+        },
+        {
+          "key": "ex-row-dumbbell",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        }
+      ]
+    },
+    {
+      "weekday": 2,
+      "name": "Strength B",
+      "exercises": [
+        {
+          "key": "ex-deadlift-barbell",
+          "sets": 2,
+          "min": 3,
+          "max": 5,
+          "rest": 180,
+          "rir": 2
+        },
+        {
+          "key": "ex-overhead-press-barbell",
+          "sets": 3,
+          "min": 4,
+          "max": 6,
+          "rest": 180,
+          "rir": 2
+        },
+        {
+          "key": "ex-lat-pulldown",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        },
+        {
+          "key": "ex-split-squat-dumbbell",
+          "sets": 2,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        }
+      ]
+    },
+    {
+      "weekday": 4,
+      "name": "Strength C",
+      "exercises": [
+        {
+          "key": "ex-bench-press-barbell",
+          "sets": 3,
+          "min": 3,
+          "max": 5,
+          "rest": 180,
+          "rir": 2
+        },
+        {
+          "key": "ex-squat-barbell",
+          "sets": 3,
+          "min": 5,
+          "max": 8,
+          "rest": 180,
+          "rir": 3
+        },
+        {
+          "key": "ex-romanian-deadlift",
+          "sets": 3,
+          "min": 6,
+          "max": 10,
+          "rest": 180,
+          "rir": 2
+        },
+        {
+          "key": "ex-row-dumbbell",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "rest": 120,
+          "rir": 2
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "weeks": 6,
+  "progression": "Weeks 1–2: establish loads with the listed reps in reserve (RIR). Weeks 3–5: add reps within each range; when all sets reach the upper end at the target RIR, increase by the smallest available load and return to the lower end. Week 6: review progress; if fatigue has accumulated, reduce working sets by about half and keep 3–4 RIR. Repeat or edit the block. Changes are manual; the app does not automatically progress loads or deload.",
+  "sources": [
+    {
+      "title": "ACSM resistance training position stand (2026)",
+      "url": "https://doi.org/10.1249/MSS.0000000000003897"
+    },
+    {
+      "title": "Resistance training prescription meta-analysis (2023)",
+      "url": "https://doi.org/10.1136/bjsports-2023-106807"
+    }
+  ]
+}

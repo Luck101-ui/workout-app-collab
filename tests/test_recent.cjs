@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const code=fs.readFileSync(require('node:path').resolve(__dirname,'..')+'/static/app.js','utf8');
+const fn=code.slice(code.indexOf('function completedExerciseUsage('),code.indexOf('function exerciseUsage('));
+const {recentExerciseUsage:recent,completedExerciseUsage:performed}=vm.runInNewContext(fn+';({recentExerciseUsage,completedExerciseUsage})');
+const now=Date.now(),day=86400000,ex=(id,completed=true)=>({exercise_id:id,sets:[{completed}]}),s=(days,exercises,status='completed')=>({started_at:new Date(now-days*day).toISOString(),status,exercises});
+const list=[s(0,[ex('a'),ex('a')]),s(30,[ex('a'),ex('b')]),s(31,[ex('old')]),s(1000,[ex('ancient')]),s(1,[ex('active')],'active'),s(1,[ex('discarded')],'discarded'),s(1,[ex('blank',false)]),s(-1,[ex('future')]),{...s(1,[ex('invalid')]),started_at:'invalid'}];
+const before=JSON.stringify(list),result=recent(list,now),all=performed(list,now);
+assert.deepEqual([...result.keys()],['a','b']);assert.equal(result.get('a').count,2);assert.equal(result.get('b').count,1);
+assert.deepEqual([...all.keys()],['a','b','old','ancient']);assert.equal(all.get('a').count,2);assert.equal(all.get('ancient').count,1);assert.equal(JSON.stringify(list),before);
+console.log('PASS: recent/all-time boundaries, workout deduplication, unfinished/active/discarded/future/invalid exclusion and immutable input.');

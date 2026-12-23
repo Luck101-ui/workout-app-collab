@@ -1,0 +1,112 @@
+/* Explanation mode uses colour plus a border, focus cue and explicit status. */
+.element-help-active .element-help-target{outline:1.5px dashed #ef6666!important;outline-offset:-1px;box-shadow:inset 0 0 0 100vmax #ed45451c!important;cursor:help!important;border-radius:var(--card-radius,6px)}
+.element-help-active .element-help-target:focus-visible{outline:3px solid #ef6666!important;outline-offset:2px}
+.element-help-active svg.element-help-target{background:#ed45451c}
+.element-help-active svg .element-help-target>rect{fill:#ed454529}
+.element-help-active .element-help-target:disabled{opacity:.8}
+:root[data-flourish-level=none] [data-action=screen-help][aria-pressed=true]{color:#f3ce45!important;background:#f3ce4526;border-radius:50%}
+.element-help-header-actions{display:flex;align-items:center;gap:2px;justify-content:flex-end}
+.sheet-header:has(.element-help-header-actions){grid-template-columns:44px minmax(0,1fr) auto}
+.settings-page .sheet-header:has(.element-help-header-actions){grid-template-columns:44px minmax(0,1fr) 90px;margin-bottom:12px}
+.sheet-header h2{min-width:0;overflow-wrap:anywhere}
+#element-help-status{position:fixed;z-index:95;bottom:calc(var(--nav-height,56px) + var(--safe-bottom,0px) + 8px);left:50%;transform:translateX(-50%);width:min(480px,calc(100vw - 24px));max-width:calc(100vw - 24px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border:1px solid #ef6666;border-radius:var(--card-radius,14px);background:var(--raised,#222e30);color:var(--text,#fff);padding:4px 8px;box-shadow:0 4px 18px #0004;font-size:.75rem}
+#element-help-status[hidden]{display:none}
+#element-help-status>span{min-width:0;line-height:1.25}
+#element-help-status>div{display:flex;align-items:center;gap:2px}
+#element-help-status button{min-height:44px;min-width:44px;padding:4px 6px;border-radius:var(--card-radius,8px);color:var(--text);white-space:nowrap}
+#element-help-status [data-help-done]{background:#ed454526;font-weight:700}
+.sheet>#element-help-status,dialog>#element-help-status,.anatomy-range-popover>#element-help-status{position:sticky;bottom:0;left:auto;transform:none;flex:none;margin:8px auto 0;max-width:100%;}
+.settings-page:has(>#element-help-status:not([hidden])) .sheet-content{padding-bottom:8px}
+#element-help-dialog{box-sizing:border-box;width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - max(40px,var(--safe-top,0px)) - var(--safe-bottom,0px));margin:auto;border:1px solid var(--line,#555);border-radius:var(--dialog-radius,22px);background:var(--raised,#222e30);color:var(--text,#fff);padding:0;box-shadow:0 16px 60px #0007;overflow:auto;overscroll-behavior:contain}
+#element-help-dialog::backdrop{background:#0008}
+#element-help-dialog header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 18px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--raised);z-index:1}
+#element-help-dialog h2{font-size:1.2rem;margin:0;line-height:1.3;overflow-wrap:anywhere}
+#element-help-dialog .element-help-kind{color:var(--muted);font-size:.75rem;margin:0 0 5px;text-transform:uppercase;letter-spacing:.08em}
+#element-help-dialog .icon-button{font-size:1.8rem;flex:none;color:var(--text)}
+.element-help-copy{padding:4px 20px 14px}
+.element-help-copy section{margin:16px 0}
+.element-help-copy h3{font-size:.85rem;margin:0 0 6px;color:var(--text)}
+.element-help-copy p{white-space:pre-line;font-size:.95rem;line-height:1.55;margin:0;color:var(--text)}
+#element-help-dialog footer{padding:6px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center;border-top:1px solid var(--line)}
+#element-help-dialog footer>[data-help-manual]{grid-column:1;grid-row:1;min-width:0;white-space:normal;text-align:center}
+#element-help-dialog footer>span{grid-column:1/-1;grid-row:2;font-size:.7rem;line-height:1.25;color:var(--muted);text-align:center}
+#element-help-dialog footer>button{grid-column:2;grid-row:1;min-height:44px;min-width:0;width:100%;padding:8px 10px;font-size:.85rem;line-height:1.25}
+.help-privacy-topic{border-bottom:1px solid var(--line);padding:12px 2px}
+.help-privacy-topic>summary{font-weight:500;cursor:pointer;min-height:32px;line-height:1.5}
+.help-privacy-topic p{font-size:.9rem;line-height:1.55}
+@media(max-width:360px){.settings-page .sheet-header h2{font-size:1rem}.element-help-header-actions{gap:0}#element-help-status{gap:4px;padding:4px 6px}#element-help-status a{font-size:.75rem}#element-help-dialog footer{column-gap:8px;padding-inline:14px}}
+
+.profile-back-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+/* Ordinary pages reserve a scrollable tail for the floating Help dock. */
+.element-help-active .screen{padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + var(--help-dock-space,112px))}
+.element-help-active .screen.has-active{padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + var(--help-dock-space,112px) + 52px)}
+/* Keep the viewport-fitted model intact; reserve the dock below that viewport.
+   The fixed dock overlays at the top and meets its empty tail at scroll end. */
+.element-help-active .training-screen:has(>.anatomy-workspace){padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + 6px)}
+.element-help-active .training-screen.has-active:has(>.anatomy-workspace){padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + 58px)}
+body.element-help-viewer-scroll:not(.modal-open){overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain}
+.element-help-viewer-scroll .training-screen:has(>.anatomy-workspace){height:calc(100dvh + var(--help-dock-space,70px));padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + 6px + var(--help-dock-space,70px))}
+.element-help-viewer-scroll .training-screen.has-active:has(>.anatomy-workspace){padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + 58px + var(--help-dock-space,70px))}
+.element-help-viewer-scroll .anatomy-stage canvas,.element-help-viewer-scroll .anatomy-navigation button,.element-help-viewer-scroll .anatomy-navigation input{touch-action:pan-y!important}
+body:has(.screen.has-active)>#element-help-status{bottom:calc(var(--nav-height) + var(--safe-bottom) + 60px)}
+
+:root[data-color-scheme=light][data-flourish-level=none] [data-action=screen-help][aria-pressed=true]{color:#916700!important;background:#efc43a33}
+.settings-feature-version{font-size:.8rem;color:var(--muted);margin:0 0 12px}
+
+/* Approved Minimal presentation. The icon has no contour, gradient or shadow. */
+[data-action=screen-help] .axo-help-icon{width:32px;height:32px;flex:none;display:block;fill:none;stroke:none!important;filter:none!important;box-shadow:none!important;animation:none;transition:none}
+.axo-help-icon *{stroke:none!important;filter:none!important;box-shadow:none!important}
+.axo-guide-stage[hidden],[data-axo-dialogue][hidden],[data-plain-help][hidden]{display:none!important}
+.element-help-surface{display:contents}
+#element-help-dialog.axo-dialogue{
+ --axo-portrait-space:108px;
+ --axo-dialogue-bottom:calc(var(--nav-height,56px) + var(--safe-bottom,0px));
+ position:fixed;inset:auto 0 var(--axo-dialogue-bottom);margin:0 auto;
+ width:min(600px,100%);height:min(700px,calc(70dvh + 60px));
+ max-height:calc(100dvh - var(--axo-dialogue-bottom) - max(16px,var(--safe-top,0px)));
+ padding:var(--axo-portrait-space) 0 0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;
+}
+#element-help-dialog.axo-dialogue[open]{display:flex;flex-direction:column}
+/* A quiet veil recedes the page without fading the guide or its artwork. */
+#element-help-dialog.axo-dialogue::backdrop{background:#17131c59;-webkit-backdrop-filter:blur(1.5px) saturate(.7);backdrop-filter:blur(1.5px) saturate(.7)}
+:root[data-color-scheme=light] #element-help-dialog.axo-dialogue::backdrop{background:#fafafb73}
+#element-help-dialog.axo-dialogue .element-help-surface{
+ display:flex;flex-direction:column;min-height:0;flex:1;
+ background:var(--raised);color:var(--text);border:1px solid var(--line);
+ border-radius:26px 26px 0 0;overflow:hidden;box-shadow:0 -5px 26px #0000000d;
+}
+.axo-guide-stage{position:absolute;top:0;right:34px;width:120px;height:120px;pointer-events:none;user-select:none;z-index:2;display:grid;place-items:end center}
+.axo-guide-stage img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:none;box-shadow:none}
+.axo-guide-stage>.axo-help-icon{width:56px;height:56px;align-self:center;stroke:none;filter:none;box-shadow:none}
+#element-help-dialog.axo-dialogue header{position:relative;top:auto;background:transparent;flex:none;padding:20px 22px 12px;border:0;gap:14px;align-items:flex-start}
+#element-help-dialog.axo-dialogue header>div{min-width:0}
+#element-help-dialog .axo-guide-label{color:var(--muted);font-size:.85rem;font-weight:600;line-height:1.3;margin:0 0 12px}
+#element-help-dialog.axo-dialogue h2{font-size:1.55rem;line-height:1.2;overflow-wrap:anywhere;letter-spacing:-.02em}
+#element-help-dialog .axo-guide-context{color:var(--muted);font-size:.8rem;margin:8px 0 0;line-height:1.35}
+#element-help-dialog.axo-dialogue header>.icon-button{width:44px;height:44px;min-width:44px;color:var(--blue);margin:-5px -10px 0 0}
+#element-help-dialog.axo-dialogue .element-help-copy{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;padding:0 22px 12px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#element-help-dialog.axo-dialogue .element-help-copy:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+#element-help-dialog.axo-dialogue .element-help-copy section{margin:10px 0 18px}
+#element-help-dialog.axo-dialogue .element-help-copy h3{font-size:1rem;line-height:1.35;margin:0 0 6px}
+#element-help-dialog.axo-dialogue .element-help-copy p{font-size:.95rem;line-height:1.55;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+#element-help-dialog.axo-dialogue footer{flex:none;background:var(--raised)}
+#element-help-dialog.axo-dialogue footer>span{font-size:.7rem}
+#element-help-dialog.axo-dialogue footer>button{width:100%;min-height:44px;border-radius:24px;background:var(--accent-fill,var(--blue));color:var(--on-accent,#fff);border:0}
+@media(min-width:620px){#element-help-dialog.axo-dialogue{width:560px}#element-help-dialog.axo-dialogue .element-help-surface{border-radius:26px}}
+@media(max-height:650px){#element-help-dialog.axo-dialogue{--axo-portrait-space:68px;height:calc(100dvh - var(--axo-dialogue-bottom) - 16px)}.axo-guide-stage{width:80px;height:80px}#element-help-dialog.axo-dialogue header{padding-top:18px}#element-help-dialog.axo-dialogue h2{font-size:1.25rem}#element-help-dialog .axo-guide-label{margin-bottom:7px}}
+@media(max-height:430px){#element-help-dialog.axo-dialogue{--axo-portrait-space:0px}.axo-dialogue .axo-guide-stage{display:none}#element-help-dialog.axo-dialogue header{padding:12px 18px 6px}#element-help-dialog.axo-dialogue .axo-guide-label{margin:0 0 3px;font-size:.75rem}#element-help-dialog.axo-dialogue .axo-guide-context{display:none}#element-help-dialog.axo-dialogue footer{padding:6px 16px}#element-help-dialog.axo-dialogue footer>span{display:none}}
+
+/* The shared manual is a normal link; no app action or draft is changed. */
+#element-help-status a,#element-help-dialog [data-help-manual]{color:var(--blue,var(--text));text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:4px 6px;box-sizing:border-box;font-size:.8rem}
+#element-help-dialog footer>[data-help-manual]{min-height:44px;padding:4px 0;white-space:normal}
+[data-search-results].element-help-target{position:relative}
+
+/* Hide covered guide controls without moving neighbouring toolbar buttons. */
+[data-action=screen-help][data-help-background]{visibility:hidden!important;pointer-events:none!important}
+.element-help-window-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.element-help-window-header>h2{min-width:0;margin:0;overflow-wrap:anywhere}
+.element-help-window-header>[data-action=screen-help]{flex:none;width:44px;height:44px;padding:6px;margin:0}
+
+/* A visibility preference, including buttons injected into later-opened dialogs. */
+:root[data-help-button-visible="false"] [data-action="screen-help"]{display:none!important}
+:root[data-help-button-visible="false"] .settings-page .sheet-header:has(.element-help-header-actions){grid-template-columns:44px minmax(0,1fr) 44px}

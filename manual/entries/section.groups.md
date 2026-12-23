@@ -1,0 +1,17 @@
+---
+id: "section.groups"
+title: "Social settings"
+category: "Social"
+help: true
+location: "Settings → Options → Core Features → Social Beta"
+---
+# Social settings
+
+Show or hide Social in bottom navigation. Use the title tabs to switch between Activity, Friends and Groups. Groups and contacts remain local to your device. Training status can be shared online between explicitly connected personal accounts. Group invitations remain unavailable.
+
+## Backups
+Groups, friends and goals are separate from workout sync. Export a Groups & goals backup to keep a copy. Restoring replaces the current local social data and turns automatic sharing off; workout history and profile settings remain unchanged.
+
+## Training status
+
+Open Activity sharing from Friends or Social settings. Sharing defaults off. A one-use connection code grants one friend access to your Training indicator and last-active day; exchange codes for both directions. Disable sharing or remove a viewer to revoke access. Training requires the workout editor to be open with a synced active workout; backgrounded or idle devices stop renewing it, and it expires after two minutes. Offline logging continues normally, but live status needs a connection.

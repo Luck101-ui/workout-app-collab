@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{webcrypto}=require('node:crypto');
+const root=require('node:path').resolve(__dirname,'..')+'/static';
+function setup(saved=new Map()){
+ let fail=false,corrupt=false,quota=false,requests=[];
+ const cache={match:async url=>saved.get(url)?.clone(),put:async(url,response)=>{if(quota){const e=Error('full');e.name='QuotaExceededError';throw e;}saved.set(url,response.clone());},delete:async url=>saved.delete(url)};
+ const context=vm.createContext({window:{},crypto:webcrypto,TextDecoder,AbortController,setTimeout,clearTimeout,Map,Response,TypeError,caches:{open:async()=>cache},fetch:async url=>{requests.push(url);if(fail)throw new TypeError('offline');return new Response(corrupt?'{}':fs.readFileSync(root+url),{status:200});}});
+ for(const f of ['split-catalogue.js','split-library.js'])vm.runInContext(fs.readFileSync(root+'/'+f,'utf8'),context);
+ return {lib:context.window.WorkoutSplitLibrary,saved,requests,flags:(f,c=false,q=false)=>{fail=f;corrupt=c;quota=q;}};
+}
+(async()=>{const data={templates:[],weekly_plans:[],exercises:JSON.parse(fs.readFileSync(require('node:path').resolve(__dirname,'..')+'/seed_exercises.json')),phases:[]},h=setup(),{lib}=h;
+await lib.init();assert.equal(h.requests.length,0);assert(lib.isReady('functional-strength'));assert(!lib.isReady('bench-strength'));assert.equal(lib.packs.length,6);assert.equal(lib.singles.length,24);assert.throws(()=>lib.prepare('bench-strength',data),/Download/);
+const before=JSON.stringify(data);for(const p of lib.packs){await lib.download(p.id);assert(lib.isReady(p.id));const batch=lib.prepare(p.id,data);assert.equal(batch.length,p.days.length+1);assert.equal(batch.at(-1).entity.id,lib.recordId(p));for(const d of lib.singles.filter(x=>x.pack.id===p.id)){const one=lib.prepareSingle(d.id,data);assert.equal(one.length,1);assert.equal(one[0].kind,'template');assert.throws(()=>lib.prepareSingle(d.id,{...data,templates:[{...one[0].entity,archived:true}]}),/already/);}}
+assert.equal(JSON.stringify(data),before);assert.equal(h.requests.length,5);assert.equal(h.saved.size,5);
+const reloaded=setup(h.saved);await reloaded.lib.init();assert(reloaded.lib.isReady('bench-strength'));assert.equal(reloaded.requests.length,0);await reloaded.lib.removeDownload('bench-strength');assert(!reloaded.lib.isReady('bench-strength'));assert.equal(JSON.stringify(data),before);await assert.rejects(()=>lib.removeDownload('functional-strength'),/included/);
+const bad=setup();bad.flags(true);await assert.rejects(()=>bad.lib.download('bench-strength'),/Connect/);assert(!bad.lib.isReady('bench-strength'));bad.flags(false,true);await assert.rejects(()=>bad.lib.download('bench-strength'),/incomplete/);assert.equal(bad.saved.size,0);bad.flags(false,false,true);await assert.rejects(()=>bad.lib.download('bench-strength'),/storage/);assert(!bad.lib.isReady('bench-strength'));bad.flags(false);await Promise.all([bad.lib.download('bench-strength'),bad.lib.download('bench-strength')]);assert(bad.lib.isReady('bench-strength'));assert.equal(bad.saved.size,1);
+const corrupt=setup(new Map([['/preset-packs/v1/bench-strength.json',new Response('{}')]]));await corrupt.lib.init();assert(!corrupt.lib.isReady('bench-strength'));assert.equal(corrupt.saved.size,0);
+console.log('PASS optional-only requests, all six pack and 24 single preparations, stable IDs, duplicates, cache reload/removal, corrupt content, offline retry, storage errors and unchanged personal data.');})().catch(e=>{console.error(e);process.exitCode=1});

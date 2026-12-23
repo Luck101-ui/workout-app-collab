@@ -1,0 +1,1022 @@
+{
+  "schema_version": 1,
+  "mapping_version": "1.1.0",
+  "catalogue_id": "workout.hypertrophy.luck101",
+  "catalogue_version": "1.1.0",
+  "source_commit": "320805e06aee51e2e6f6b22533eb2a59d43f2d4d",
+  "targets": [
+    {
+      "entity_id": "region.pectoralis_major.clavicular",
+      "display_group": "Chest",
+      "fallback_entity_id": "muscle.pectoralis_major",
+      "label": "Pectoralis major — clavicular",
+      "names": [
+        "Clavicular part of left pectoralis major",
+        "Clavicular part of right pectoralis major"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "region.pectoralis_major.sternocostal",
+      "display_group": "Chest",
+      "fallback_entity_id": "muscle.pectoralis_major",
+      "label": "Pectoralis major — sternocostal",
+      "names": [
+        "Abdominal part of left pectoralis major",
+        "Abdominal part of right pectoralis major",
+        "Sternocostal part of left pectoralis major",
+        "Sternocostal part of right pectoralis major"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "region.deltoid.anterior",
+      "display_group": "Shoulders",
+      "fallback_entity_id": "muscle.deltoid",
+      "label": "Anterior deltoid",
+      "names": [
+        "Clavicular part of left deltoid",
+        "Clavicular part of right deltoid"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "region.deltoid.lateral",
+      "display_group": "Shoulders",
+      "fallback_entity_id": "muscle.deltoid",
+      "label": "Lateral deltoid",
+      "names": [
+        "Acromial part of left deltoid",
+        "Acromial part of right deltoid"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "region.deltoid.posterior",
+      "display_group": "Shoulders",
+      "fallback_entity_id": "muscle.deltoid",
+      "label": "Posterior deltoid",
+      "names": [
+        "Spinal part of left deltoid",
+        "Spinal part of right deltoid"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "region.trapezius.upper",
+      "display_group": "Back",
+      "fallback_entity_id": "muscle.trapezius",
+      "label": "Upper trapezius",
+      "names": [
+        "Descending part of left trapezius",
+        "Descending part of right trapezius"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "region.trapezius.middle",
+      "display_group": "Back",
+      "fallback_entity_id": "muscle.trapezius",
+      "label": "Middle trapezius",
+      "names": [
+        "Transverse part of left trapezius",
+        "Transverse part of right trapezius"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "region.trapezius.lower",
+      "display_group": "Back",
+      "fallback_entity_id": "muscle.trapezius",
+      "label": "Lower trapezius",
+      "names": [
+        "Ascending part of left trapezius",
+        "Ascending part of right trapezius"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "collection.rhomboids",
+      "display_group": "Back",
+      "fallback_entity_id": null,
+      "label": "Rhomboids",
+      "names": [
+        "Left rhomboid major",
+        "Left rhomboid minor",
+        "Right rhomboid major",
+        "Right rhomboid minor"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.latissimus_dorsi",
+      "display_group": "Back",
+      "fallback_entity_id": null,
+      "label": "Latissimus dorsi (lats)",
+      "names": [
+        "Left latissimus dorsi",
+        "Right latissimus dorsi"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.teres_major",
+      "display_group": "Back",
+      "fallback_entity_id": null,
+      "label": "Teres major",
+      "names": [
+        "Left teres major",
+        "Right teres major"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.biceps_brachii",
+      "display_group": "Arms",
+      "fallback_entity_id": null,
+      "label": "Biceps brachii",
+      "names": [
+        "Long head of left biceps brachii",
+        "Long head of right biceps brachii",
+        "Short head of left biceps brachii",
+        "Short head of right biceps brachii"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.brachialis",
+      "display_group": "Arms",
+      "fallback_entity_id": null,
+      "label": "Brachialis",
+      "names": [
+        "Left brachialis",
+        "Right brachialis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.brachioradialis",
+      "display_group": "Arms",
+      "fallback_entity_id": null,
+      "label": "Brachioradialis",
+      "names": [
+        "Left brachioradialis",
+        "Right brachioradialis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.triceps_brachii",
+      "display_group": "Arms",
+      "fallback_entity_id": null,
+      "label": "Triceps brachii",
+      "names": [
+        "Lateral head of left triceps brachii",
+        "Lateral head of right triceps brachii",
+        "Long head of left triceps brachii",
+        "Long head of right triceps brachii",
+        "Medial head of left triceps brachii",
+        "Medial head of right triceps brachii"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "collection.wrist_flexors",
+      "display_group": "Forearms",
+      "fallback_entity_id": null,
+      "label": "Wrist flexors",
+      "names": [
+        "Humeral head of left flexor carpi ulnaris",
+        "Humeral head of right flexor carpi ulnaris",
+        "Left flexor carpi radialis",
+        "Left palmaris longus",
+        "Right flexor carpi radialis",
+        "Right palmaris longus",
+        "Ulnar head of left flexor carpi ulnaris",
+        "Ulnar head of right flexor carpi ulnaris"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "collection.wrist_extensors",
+      "display_group": "Forearms",
+      "fallback_entity_id": null,
+      "label": "Wrist extensors",
+      "names": [
+        "Left extensor carpi radialis brevis",
+        "Left extensor carpi radialis longus",
+        "Left extensor carpi ulnaris",
+        "Left extensor carpi ulnaris (2)",
+        "Right extensor carpi radialis brevis",
+        "Right extensor carpi radialis longus",
+        "Right extensor carpi ulnaris",
+        "Right extensor carpi ulnaris (2)"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.rectus_abdominis",
+      "display_group": "Trunk",
+      "fallback_entity_id": null,
+      "label": "Rectus abdominis",
+      "names": [
+        "Left rectus abdominis",
+        "Right rectus abdominis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "collection.obliques",
+      "display_group": "Trunk",
+      "fallback_entity_id": null,
+      "label": "Obliques",
+      "names": [
+        "Left internal oblique",
+        "Right internal oblique",
+        "Left external oblique",
+        "Right external oblique"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "collection.erector_spinae",
+      "display_group": "Trunk",
+      "fallback_entity_id": null,
+      "label": "Erector spinae",
+      "names": [
+        "Left iliocostalis cervicis",
+        "Left iliocostalis lumborum",
+        "Left iliocostalis thoracis",
+        "Left longissimus capitis",
+        "Left longissimus cervicis",
+        "Left longissimus thoracis",
+        "Left spinalis thoracis",
+        "Right iliocostalis cervicis",
+        "Right iliocostalis lumborum",
+        "Right iliocostalis thoracis",
+        "Right longissimus capitis",
+        "Right longissimus cervicis",
+        "Right longissimus thoracis",
+        "Right spinalis thoracis"
+      ],
+      "coverage": "partial",
+      "missing": [
+        "Spinalis capitis",
+        "Spinalis cervicis"
+      ]
+    },
+    {
+      "entity_id": "muscle.gluteus_maximus",
+      "display_group": "Glutes",
+      "fallback_entity_id": null,
+      "label": "Gluteus maximus",
+      "names": [
+        "Left gluteus maximus",
+        "Right gluteus maximus"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.gluteus_medius",
+      "display_group": "Glutes",
+      "fallback_entity_id": null,
+      "label": "Gluteus medius",
+      "names": [
+        "Left gluteus medius",
+        "Right gluteus medius"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.gluteus_minimus",
+      "display_group": "Glutes",
+      "fallback_entity_id": null,
+      "label": "Gluteus minimus",
+      "names": [
+        "Left gluteus minimus",
+        "Right gluteus minimus"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.rectus_femoris",
+      "display_group": "Quadriceps",
+      "fallback_entity_id": null,
+      "label": "Rectus femoris",
+      "names": [
+        "Left rectus femoris",
+        "Right rectus femoris"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "collection.vasti",
+      "display_group": "Quadriceps",
+      "fallback_entity_id": null,
+      "label": "Vasti",
+      "names": [
+        "Left vastus intermedius",
+        "Right vastus intermedius",
+        "Left vastus lateralis",
+        "Left vastus medialis",
+        "Right vastus lateralis",
+        "Right vastus medialis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.biceps_femoris",
+      "display_group": "Hamstrings",
+      "fallback_entity_id": null,
+      "label": "Biceps femoris",
+      "names": [
+        "Short head of left biceps femoris",
+        "Short head of right biceps femoris",
+        "Long head of left biceps femoris",
+        "Long head of right biceps femoris"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.semitendinosus",
+      "display_group": "Hamstrings",
+      "fallback_entity_id": null,
+      "label": "Semitendinosus",
+      "names": [
+        "Left semitendinosus",
+        "Right semitendinosus"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.semimembranosus",
+      "display_group": "Hamstrings",
+      "fallback_entity_id": null,
+      "label": "Semimembranosus",
+      "names": [
+        "Left semimembranosus",
+        "Right semimembranosus"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "collection.hip_adductors",
+      "display_group": "Adductors",
+      "fallback_entity_id": null,
+      "label": "Hip adductors",
+      "names": [
+        "Left adductor brevis",
+        "Right adductor brevis",
+        "Left adductor longus",
+        "Left adductor magnus",
+        "Left gracilis",
+        "Left pectineus",
+        "Right adductor longus",
+        "Right adductor magnus",
+        "Right gracilis",
+        "Right pectineus"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.gastrocnemius",
+      "display_group": "Calves",
+      "fallback_entity_id": null,
+      "label": "Gastrocnemius (both heads)",
+      "names": [
+        "Lateral head of left gastrocnemius",
+        "Lateral head of right gastrocnemius",
+        "Medial head of left gastrocnemius",
+        "Medial head of right gastrocnemius"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "collection.neck_flexors",
+      "display_group": "Neck",
+      "fallback_entity_id": null,
+      "label": "Neck flexors",
+      "names": [
+        "Left scalenus anterior",
+        "Left scalenus medius",
+        "Left scalenus posterior",
+        "Right scalenus anterior",
+        "Right scalenus medius",
+        "Right scalenus posterior",
+        "Left sternocleidomastoid",
+        "Right sternocleidomastoid"
+      ],
+      "coverage": "partial",
+      "missing": [
+        "Longus colli",
+        "Longus capitis",
+        "Rectus capitis anterior"
+      ]
+    },
+    {
+      "entity_id": "collection.neck_extensors",
+      "display_group": "Neck",
+      "fallback_entity_id": null,
+      "label": "Neck extensors",
+      "names": [
+        "Left longissimus capitis",
+        "Left longissimus cervicis",
+        "Left obliquus capitis superior",
+        "Left rectus capitis posterior major",
+        "Left rectus capitis posterior minor",
+        "Left semispinalis capitis",
+        "Left semispinalis cervicis",
+        "Left splenius cervicis",
+        "Right longissimus capitis",
+        "Right longissimus cervicis",
+        "Right obliquus capitis superior",
+        "Right rectus capitis posterior major",
+        "Right rectus capitis posterior minor",
+        "Right semispinalis capitis",
+        "Right semispinalis cervicis",
+        "Right splenius cervicis",
+        "Left splenius capitis",
+        "Right splenius capitis"
+      ],
+      "coverage": "partial",
+      "missing": [
+        "Spinalis capitis",
+        "Spinalis cervicis"
+      ]
+    },
+    {
+      "entity_id": "muscle.rhomboid_major",
+      "display_group": "Back",
+      "label": "Rhomboid major",
+      "names": [
+        "Left rhomboid major",
+        "Right rhomboid major"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.rhomboid_minor",
+      "display_group": "Back",
+      "label": "Rhomboid minor",
+      "names": [
+        "Left rhomboid minor",
+        "Right rhomboid minor"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.flexor_carpi_radialis",
+      "display_group": "Forearms",
+      "label": "Flexor carpi radialis",
+      "names": [
+        "Left flexor carpi radialis",
+        "Right flexor carpi radialis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.flexor_carpi_ulnaris",
+      "display_group": "Forearms",
+      "label": "Flexor carpi ulnaris",
+      "names": [
+        "Humeral head of left flexor carpi ulnaris",
+        "Humeral head of right flexor carpi ulnaris",
+        "Ulnar head of left flexor carpi ulnaris",
+        "Ulnar head of right flexor carpi ulnaris"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.palmaris_longus",
+      "display_group": "Forearms",
+      "label": "Palmaris longus",
+      "names": [
+        "Left palmaris longus",
+        "Right palmaris longus"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.extensor_carpi_radialis_longus",
+      "display_group": "Forearms",
+      "label": "Extensor carpi radialis longus",
+      "names": [
+        "Left extensor carpi radialis longus",
+        "Right extensor carpi radialis longus"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.extensor_carpi_radialis_brevis",
+      "display_group": "Forearms",
+      "label": "Extensor carpi radialis brevis",
+      "names": [
+        "Left extensor carpi radialis brevis",
+        "Right extensor carpi radialis brevis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.extensor_carpi_ulnaris",
+      "display_group": "Forearms",
+      "label": "Extensor carpi ulnaris",
+      "names": [
+        "Left extensor carpi ulnaris",
+        "Left extensor carpi ulnaris (2)",
+        "Right extensor carpi ulnaris",
+        "Right extensor carpi ulnaris (2)"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.external_oblique",
+      "display_group": "Trunk",
+      "label": "External oblique",
+      "names": [
+        "Left external oblique",
+        "Right external oblique"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.internal_oblique",
+      "display_group": "Trunk",
+      "label": "Internal oblique",
+      "names": [
+        "Left internal oblique",
+        "Right internal oblique"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.iliocostalis",
+      "display_group": "Trunk",
+      "label": "Iliocostalis",
+      "names": [
+        "Left iliocostalis cervicis",
+        "Left iliocostalis lumborum",
+        "Left iliocostalis thoracis",
+        "Right iliocostalis cervicis",
+        "Right iliocostalis lumborum",
+        "Right iliocostalis thoracis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.longissimus",
+      "display_group": "Trunk",
+      "label": "Longissimus",
+      "names": [
+        "Left longissimus capitis",
+        "Left longissimus cervicis",
+        "Left longissimus thoracis",
+        "Right longissimus capitis",
+        "Right longissimus cervicis",
+        "Right longissimus thoracis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.spinalis",
+      "display_group": "Trunk",
+      "label": "Spinalis",
+      "names": [
+        "Left spinalis thoracis",
+        "Right spinalis thoracis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.vastus_lateralis",
+      "display_group": "Quadriceps",
+      "label": "Vastus lateralis",
+      "names": [
+        "Left vastus lateralis",
+        "Right vastus lateralis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.vastus_medialis",
+      "display_group": "Quadriceps",
+      "label": "Vastus medialis",
+      "names": [
+        "Left vastus medialis",
+        "Right vastus medialis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.vastus_intermedius",
+      "display_group": "Quadriceps",
+      "label": "Vastus intermedius",
+      "names": [
+        "Left vastus intermedius",
+        "Right vastus intermedius"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.adductor_magnus",
+      "display_group": "Adductors",
+      "label": "Adductor magnus",
+      "names": [
+        "Left adductor magnus",
+        "Right adductor magnus"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.adductor_longus",
+      "display_group": "Adductors",
+      "label": "Adductor longus",
+      "names": [
+        "Left adductor longus",
+        "Right adductor longus"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.adductor_brevis",
+      "display_group": "Adductors",
+      "label": "Adductor brevis",
+      "names": [
+        "Left adductor brevis",
+        "Right adductor brevis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.gracilis",
+      "display_group": "Adductors",
+      "label": "Gracilis",
+      "names": [
+        "Left gracilis",
+        "Right gracilis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.pectineus",
+      "display_group": "Adductors",
+      "label": "Pectineus",
+      "names": [
+        "Left pectineus",
+        "Right pectineus"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.sternocleidomastoid",
+      "display_group": "Neck",
+      "label": "Sternocleidomastoid",
+      "names": [
+        "Left sternocleidomastoid",
+        "Right sternocleidomastoid"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.longus_colli",
+      "display_group": "Neck",
+      "label": "Longus colli",
+      "names": [],
+      "coverage": "unavailable",
+      "missing": [
+        "longus colli"
+      ]
+    },
+    {
+      "entity_id": "muscle.longus_capitis",
+      "display_group": "Neck",
+      "label": "Longus capitis",
+      "names": [],
+      "coverage": "unavailable",
+      "missing": [
+        "longus capitis"
+      ]
+    },
+    {
+      "entity_id": "muscle.rectus_capitis_anterior",
+      "display_group": "Neck",
+      "label": "Rectus capitis anterior",
+      "names": [],
+      "coverage": "unavailable",
+      "missing": [
+        "rectus capitis anterior"
+      ]
+    },
+    {
+      "entity_id": "muscle.anterior_scalene",
+      "display_group": "Neck",
+      "label": "Anterior scalene",
+      "names": [
+        "Left scalenus anterior",
+        "Right scalenus anterior"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.middle_scalene",
+      "display_group": "Neck",
+      "label": "Middle scalene",
+      "names": [
+        "Left scalenus medius",
+        "Right scalenus medius"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.posterior_scalene",
+      "display_group": "Neck",
+      "label": "Posterior scalene",
+      "names": [
+        "Left scalenus posterior",
+        "Right scalenus posterior"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.splenius_capitis",
+      "display_group": "Neck",
+      "label": "Splenius capitis",
+      "names": [
+        "Left splenius capitis",
+        "Right splenius capitis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.splenius_cervicis",
+      "display_group": "Neck",
+      "label": "Splenius cervicis",
+      "names": [
+        "Left splenius cervicis",
+        "Right splenius cervicis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.semispinalis_capitis",
+      "display_group": "Neck",
+      "label": "Semispinalis capitis",
+      "names": [
+        "Left semispinalis capitis",
+        "Right semispinalis capitis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.semispinalis_cervicis",
+      "display_group": "Neck",
+      "label": "Semispinalis cervicis",
+      "names": [
+        "Left semispinalis cervicis",
+        "Right semispinalis cervicis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.longissimus_capitis",
+      "display_group": "Neck",
+      "label": "Longissimus capitis",
+      "names": [
+        "Left longissimus capitis",
+        "Right longissimus capitis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.longissimus_cervicis",
+      "display_group": "Neck",
+      "label": "Longissimus cervicis",
+      "names": [
+        "Left longissimus cervicis",
+        "Right longissimus cervicis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.spinalis_capitis",
+      "display_group": "Neck",
+      "label": "Spinalis capitis",
+      "names": [],
+      "coverage": "unavailable",
+      "missing": [
+        "spinalis capitis"
+      ]
+    },
+    {
+      "entity_id": "muscle.spinalis_cervicis",
+      "display_group": "Neck",
+      "label": "Spinalis cervicis",
+      "names": [],
+      "coverage": "unavailable",
+      "missing": [
+        "spinalis cervicis"
+      ]
+    },
+    {
+      "entity_id": "muscle.rectus_capitis_posterior_major",
+      "display_group": "Neck",
+      "label": "Rectus capitis posterior major",
+      "names": [
+        "Left rectus capitis posterior major",
+        "Right rectus capitis posterior major"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.rectus_capitis_posterior_minor",
+      "display_group": "Neck",
+      "label": "Rectus capitis posterior minor",
+      "names": [
+        "Left rectus capitis posterior minor",
+        "Right rectus capitis posterior minor"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.obliquus_capitis_superior",
+      "display_group": "Neck",
+      "label": "Obliquus capitis superior",
+      "names": [
+        "Left obliquus capitis superior",
+        "Right obliquus capitis superior"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.serratus_anterior",
+      "display_group": "Serratus",
+      "label": "Serratus anterior",
+      "names": [
+        "Left serratus anterior",
+        "Right serratus anterior"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.supraspinatus",
+      "display_group": "Rotator cuff",
+      "label": "Supraspinatus",
+      "names": [
+        "Left supraspinatus",
+        "Right supraspinatus"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.infraspinatus",
+      "display_group": "Rotator cuff",
+      "label": "Infraspinatus",
+      "names": [
+        "Left infraspinatus muscle",
+        "Right infraspinatus muscle"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.teres_minor",
+      "display_group": "Rotator cuff",
+      "label": "Teres minor",
+      "names": [
+        "Left teres minor",
+        "Right teres minor"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.subscapularis",
+      "display_group": "Rotator cuff",
+      "label": "Subscapularis",
+      "names": [
+        "Left subscapularis",
+        "Right subscapularis"
+      ],
+      "coverage": "mapped",
+      "missing": []
+    },
+    {
+      "entity_id": "muscle.deltoid",
+      "label": "Deltoid — region unspecified",
+      "display_group": "Shoulders",
+      "names": [
+        "Acromial part of left deltoid",
+        "Acromial part of right deltoid",
+        "Clavicular part of left deltoid",
+        "Clavicular part of right deltoid",
+        "Spinal part of left deltoid",
+        "Spinal part of right deltoid"
+      ],
+      "coverage": "mapped",
+      "missing": [],
+      "fallback": true
+    },
+    {
+      "entity_id": "muscle.pectoralis_major",
+      "label": "Pectoralis major — region unspecified",
+      "display_group": "Chest",
+      "names": [
+        "Abdominal part of left pectoralis major",
+        "Abdominal part of right pectoralis major",
+        "Clavicular part of left pectoralis major",
+        "Clavicular part of right pectoralis major",
+        "Sternocostal part of left pectoralis major",
+        "Sternocostal part of right pectoralis major"
+      ],
+      "coverage": "mapped",
+      "missing": [],
+      "fallback": true
+    },
+    {
+      "entity_id": "muscle.trapezius",
+      "label": "Trapezius — region unspecified",
+      "display_group": "Back",
+      "names": [
+        "Ascending part of left trapezius",
+        "Ascending part of right trapezius",
+        "Descending part of left trapezius",
+        "Descending part of right trapezius",
+        "Transverse part of left trapezius",
+        "Transverse part of right trapezius"
+      ],
+      "coverage": "mapped",
+      "missing": [],
+      "fallback": true
+    }
+  ],
+  "notes": [
+    "Sternocostal display includes the asset’s separately named abdominal pectoralis part.",
+    "Collection highlights show the available constituent surfaces, not equal individual stimulus.",
+    "Region-unspecified highlights cover the whole muscle without allocating exposure to its regions.",
+    "Erector spinae and neck extensor display memberships overlap; shared surfaces are drawn once."
+  ]
+}

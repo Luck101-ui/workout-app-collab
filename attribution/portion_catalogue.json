@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "catalogue_id": "workout.hypertrophy.luck101",
+  "catalogue_version": "1.3.0",
+  "taxonomy_version": "1.0.0",
+  "groups": [
+    {
+      "id": "muscle-group.chest",
+      "label": "Chest",
+      "body_region": "Chest",
+      "targets": [
+        "region.pectoralis_major.clavicular",
+        "region.pectoralis_major.sternocostal",
+        "muscle.pectoralis_major"
+      ]
+    },
+    {
+      "id": "muscle-group.deltoids",
+      "label": "Deltoids",
+      "body_region": "Shoulders",
+      "targets": [
+        "region.deltoid.anterior",
+        "region.deltoid.lateral",
+        "region.deltoid.posterior",
+        "muscle.deltoid"
+      ]
+    },
+    {
+      "id": "muscle-group.upper_back",
+      "label": "Upper back",
+      "body_region": "Back",
+      "targets": [
+        "region.trapezius.upper",
+        "region.trapezius.middle",
+        "region.trapezius.lower",
+        "collection.rhomboids",
+        "muscle.rhomboid_major",
+        "muscle.rhomboid_minor",
+        "muscle.trapezius"
+      ]
+    },
+    {
+      "id": "muscle-group.lats",
+      "label": "Lats",
+      "body_region": "Back",
+      "targets": [
+        "muscle.latissimus_dorsi",
+        "muscle.teres_major"
+      ]
+    },
+    {
+      "id": "muscle-group.biceps",
+      "label": "Biceps",
+      "body_region": "Arms",
+      "targets": [
+        "muscle.biceps_brachii",
+        "muscle.brachialis"
+      ]
+    },
+    {
+      "id": "muscle-group.forearms",
+      "label": "Forearms",
+      "body_region": "Arms",
+      "targets": [
+        "muscle.brachioradialis",
+        "collection.wrist_flexors",
+        "collection.wrist_extensors",
+        "muscle.flexor_carpi_radialis",
+        "muscle.flexor_carpi_ulnaris",
+        "muscle.palmaris_longus",
+        "muscle.extensor_carpi_radialis_longus",
+        "muscle.extensor_carpi_radialis_brevis",
+        "muscle.extensor_carpi_ulnaris"
+      ]
+    },
+    {
+      "id": "muscle-group.triceps",
+      "label": "Triceps",
+      "body_region": "Arms",
+      "targets": [
+        "muscle.triceps_brachii"
+      ]
+    },
+    {
+      "id": "muscle-group.abdominals",
+      "label": "Abdominals",
+      "body_region": "Core",
+      "targets": [
+        "muscle.rectus_abdominis"
+      ]
+    },
+    {
+      "id": "muscle-group.obliques",
+      "label": "Obliques",
+      "body_region": "Core",
+      "targets": [
+        "collection.obliques",
+        "muscle.external_oblique",
+        "muscle.internal_oblique"
+      ]
+    },
+    {
+      "id": "muscle-group.lower_back",
+      "label": "Lower back",
+      "body_region": "Back",
+      "targets": [
+        "collection.erector_spinae",
+        "muscle.iliocostalis",
+        "muscle.longissimus",
+        "muscle.spinalis"
+      ]
+    },
+    {
+      "id": "muscle-group.glutes",
+      "label": "Glutes",
+      "body_region": "Legs",
+      "targets": [
+        "muscle.gluteus_maximus",
+        "muscle.gluteus_medius",
+        "muscle.gluteus_minimus"
+      ]
+    },
+    {
+      "id": "muscle-group.quads",
+      "label": "Quads",
+      "body_region": "Legs",
+      "targets": [
+        "muscle.rectus_femoris",
+        "collection.vasti",
+        "muscle.vastus_lateralis",
+        "muscle.vastus_medialis",
+        "muscle.vastus_intermedius"
+      ]
+    },
+    {
+      "id": "muscle-group.hamstrings",
+      "label": "Hamstrings",
+      "body_region": "Legs",
+      "targets": [
+        "muscle.biceps_femoris",
+        "muscle.semitendinosus",
+        "muscle.semimembranosus"
+      ]
+    },
+    {
+      "id": "muscle-group.adductors",
+      "label": "Adductors",
+      "body_region": "Legs",
+      "targets": [
+        "collection.hip_adductors",
+        "muscle.adductor_magnus",
+        "muscle.adductor_longus",
+        "muscle.adductor_brevis",
+        "muscle.gracilis",
+        "muscle.pectineus"
+      ]
+    },
+    {
+      "id": "muscle-group.calves",
+      "label": "Calves",
+      "body_region": "Legs",
+      "targets": [
+        "muscle.gastrocnemius"
+      ]
+    },
+    {
+      "id": "muscle-group.neck",
+      "label": "Neck",
+      "body_region": "Neck",
+      "targets": [
+        "collection.neck_flexors",
+        "collection.neck_extensors",
+        "muscle.sternocleidomastoid",
+        "muscle.longus_colli",
+        "muscle.longus_capitis",
+        "muscle.rectus_capitis_anterior",
+        "muscle.anterior_scalene",
+        "muscle.middle_scalene",
+        "muscle.posterior_scalene",
+        "muscle.splenius_capitis",
+        "muscle.splenius_cervicis",
+        "muscle.semispinalis_capitis",
+        "muscle.semispinalis_cervicis",
+        "muscle.longissimus_capitis",
+        "muscle.longissimus_cervicis",
+        "muscle.spinalis_capitis",
+        "muscle.spinalis_cervicis",
+        "muscle.rectus_capitis_posterior_major",
+        "muscle.rectus_capitis_posterior_minor",
+        "muscle.obliquus_capitis_superior"
+      ]
+    },
+    {
+      "id": "muscle-group.serratus",
+      "label": "Serratus",
+      "body_region": "Core",
+      "targets": [
+        "muscle.serratus_anterior"
+      ]
+    },
+    {
+      "id": "muscle-group.rotator_cuff",
+      "label": "Rotator cuff",
+      "body_region": "Shoulders",
+      "targets": [
+        "muscle.supraspinatus",
+        "muscle.infraspinatus",
+        "muscle.teres_minor",
+        "muscle.subscapularis"
+      ]
+    }
+  ],
+  "specific_catalogue_version": "1.1.0",
+  "specific_targets": [
+    "region.pectoralis_major.clavicular",
+    "region.pectoralis_major.sternocostal",
+    "region.deltoid.anterior",
+    "region.deltoid.lateral",
+    "region.deltoid.posterior",
+    "region.trapezius.upper",
+    "region.trapezius.middle",
+    "region.trapezius.lower",
+    "collection.rhomboids",
+    "muscle.latissimus_dorsi",
+    "muscle.teres_major",
+    "muscle.biceps_brachii",
+    "muscle.brachialis",
+    "muscle.brachioradialis",
+    "muscle.triceps_brachii",
+    "collection.wrist_flexors",
+    "collection.wrist_extensors",
+    "muscle.rectus_abdominis",
+    "collection.obliques",
+    "collection.erector_spinae",
+    "muscle.gluteus_maximus",
+    "muscle.gluteus_medius",
+    "muscle.gluteus_minimus",
+    "muscle.rectus_femoris",
+    "collection.vasti",
+    "muscle.biceps_femoris",
+    "muscle.semitendinosus",
+    "muscle.semimembranosus",
+    "collection.hip_adductors",
+    "muscle.gastrocnemius",
+    "collection.neck_flexors",
+    "collection.neck_extensors",
+    "muscle.rhomboid_major",
+    "muscle.rhomboid_minor",
+    "muscle.flexor_carpi_radialis",
+    "muscle.flexor_carpi_ulnaris",
+    "muscle.palmaris_longus",
+    "muscle.extensor_carpi_radialis_longus",
+    "muscle.extensor_carpi_radialis_brevis",
+    "muscle.extensor_carpi_ulnaris",
+    "muscle.external_oblique",
+    "muscle.internal_oblique",
+    "muscle.iliocostalis",
+    "muscle.longissimus",
+    "muscle.spinalis",
+    "muscle.vastus_lateralis",
+    "muscle.vastus_medialis",
+    "muscle.vastus_intermedius",
+    "muscle.adductor_magnus",
+    "muscle.adductor_longus",
+    "muscle.adductor_brevis",
+    "muscle.gracilis",
+    "muscle.pectineus",
+    "muscle.sternocleidomastoid",
+    "muscle.longus_colli",
+    "muscle.longus_capitis",
+    "muscle.rectus_capitis_anterior",
+    "muscle.anterior_scalene",
+    "muscle.middle_scalene",
+    "muscle.posterior_scalene",
+    "muscle.splenius_capitis",
+    "muscle.splenius_cervicis",
+    "muscle.semispinalis_capitis",
+    "muscle.semispinalis_cervicis",
+    "muscle.longissimus_capitis",
+    "muscle.longissimus_cervicis",
+    "muscle.spinalis_capitis",
+    "muscle.spinalis_cervicis",
+    "muscle.rectus_capitis_posterior_major",
+    "muscle.rectus_capitis_posterior_minor",
+    "muscle.obliquus_capitis_superior",
+    "muscle.serratus_anterior",
+    "muscle.supraspinatus",
+    "muscle.infraspinatus",
+    "muscle.teres_minor",
+    "muscle.subscapularis",
+    "muscle.pectoralis_major",
+    "muscle.deltoid",
+    "muscle.trapezius"
+  ]
+}

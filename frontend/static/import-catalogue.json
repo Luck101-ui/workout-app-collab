@@ -1,0 +1,741 @@
+{
+  "version": "exercise-import-4",
+  "rules": [
+    "Names are labels, not proof of identical exercise execution.",
+    "Clear movement identities can be matched even when recorded load still needs review. Equipment, emphasis and source variant labels are retained; ambiguous movements stay for manual review.",
+    "Unilateral, bilateral and alternating execution remain unspecified unless recorded or confirmed.",
+    "Equipment brands, attachments and positions remain source details until reviewed. Today's default setup is never copied into historical sets.",
+    "Weight units and the meaning of load are separate decisions. Bodyweight, added load and assistance are not interchangeable.",
+    "Exercise matching does not automatically authorize performance comparisons or infer muscle attribution.",
+    "Original names, values, row order and notes remain preserved with each import. Decisions are versioned and can be reviewed later.",
+    "A positive exported number on a reps-only movement stays as an unconfirmed source value until its meaning is reviewed. It is not silently treated as added weight or assistance."
+  ],
+  "strong_aliases": {
+    "Face Pull (Cable)": "Face Pull",
+    "Hip Abductor (Machine)": "Hip Abduction (Machine)",
+    "Hip Adductor (Machine)": "Hip Adduction (Machine)",
+    "Lat Pulldown (Cable)": "Lat Pulldown",
+    "Leg Extension (Machine)": "Leg Extension",
+    "Leg Extension (Single Leg)": "Single Leg Extension",
+    "Lying Leg Curl (Machine)": "Lying Leg Curl",
+    "Seated Leg Curl (Machine)": "Seated Leg Curl",
+    "Seated Row (Cable)": "Seated Cable Row",
+    "Pec Deck (Machine)": "Pec Deck",
+    "Running (Treadmill)": "Running",
+    "Cycling (Indoor)": "Cycling",
+    "Calf Press on Seated Leg Press": "Calf Press (Leg Press)",
+    "Overhead Press (Dumbbell)": "Shoulder Press (Dumbbell)",
+    "Lat Pull Down Close Grip": "Close Grip Lat Pulldown",
+    "Flat Leg Raise": "Lying Leg Raise",
+    "Glute Bridge (SL)": "Single Leg Glute Bridge",
+    "Chin up (BW)": "Chin Up",
+    "Triceps Pushdown (Cable - Straight Bar)": "Tricep Pushdown",
+    "Triceps Push Down Over Head": "Overhead Tricep Extension (Cable)",
+    "Chest Dip (Assisted)": "Dip (Assisted)",
+    "Weighted Dip": "Dip (Weighted)",
+    "Seated Calf Raise (Plate Loaded)": "Seated Calf Raise",
+    "Seated Calf Raise (Machine)": "Seated Calf Raise",
+    "Shoulder Press (Plate Loaded)": "Shoulder Press (Machine)",
+    "Shoulder Press (Nautilus)": "Shoulder Press (Machine)",
+    "Chest Press - Techno Gym": "Chest Press (Machine)",
+    "Chest Incline (Techno Gym)": "Incline Chest Press (Machine)",
+    "High Row (Hammer Strength)": "High Row (Machine)",
+    "Leg Press (Synergy)": "Leg Press",
+    "Leg Extension (Techno Gym)": "Leg Extension",
+    "Leg Curl (Techno Gym)": "Leg Curl",
+    "Chest Dip": "Dip",
+    "Chest Dips": "Dip",
+    "Dip (Chest Emphasis)": "Dip",
+    "Dip (Chest Focus)": "Dip",
+    "Chest Biased Dip": "Dip",
+    "Triceps Dip": "Dip",
+    "Tricep Dips": "Dip",
+    "Dip (Triceps Emphasis)": "Dip",
+    "Dip (Triceps Focus)": "Dip",
+    "Tricep Biased Dip": "Dip",
+    "Chest Dip (Weighted)": "Dip (Weighted)",
+    "Triceps Dip (Weighted)": "Dip (Weighted)",
+    "Weighted Chest Dip": "Dip (Weighted)",
+    "Weighted Tricep Dip": "Dip (Weighted)",
+    "Triceps Dip (Assisted)": "Dip (Assisted)",
+    "Assisted Chest Dip": "Dip (Assisted)",
+    "Assisted Triceps Dip": "Dip (Assisted)",
+    "Lat pull down (Cable Iso)": "Lat Pulldown",
+    "ISO Cable Lat Pulldown": "Lat Pulldown",
+    "Lat Pulldown (Cable, Iso-Lateral)": "Lat Pulldown",
+    "Lat Pull Down (Hammer Strength-Iso)": "Lat Pulldown (Machine)",
+    "Hammer Strength ISO Lat Pulldown": "Lat Pulldown (Machine)",
+    "Lat Pulldown (Hammer Strength Iso-Lateral)": "Lat Pulldown (Machine)",
+    "Box Jump Height": "Box Jump",
+    "Box Jump Hieght": "Box Jump"
+  },
+  "matcher_version": "strong-matcher-3",
+  "strong_matching": [
+    {
+      "aliases": [
+        "Calf Press on Seated Leg Press"
+      ],
+      "target_id": "ex-calf-press-leg-press",
+      "reason": "Equivalent Strong exercise terminology"
+    },
+    {
+      "aliases": [
+        "Overhead Press (Dumbbell)"
+      ],
+      "target_id": "ex-shoulder-press-dumbbell",
+      "reason": "Equivalent Strong exercise terminology"
+    },
+    {
+      "aliases": [
+        "Lat Pull Down Close Grip"
+      ],
+      "target_id": "ex-close-grip-lat-pulldown",
+      "reason": "Equivalent Strong exercise terminology"
+    },
+    {
+      "aliases": [
+        "Flat Leg Raise"
+      ],
+      "target_id": "ex-lying-leg-raise",
+      "reason": "Equivalent Strong exercise terminology"
+    },
+    {
+      "aliases": [
+        "Glute Bridge (SL)"
+      ],
+      "target_id": "ex-single-leg-glute-bridge",
+      "reason": "Equivalent Strong exercise terminology"
+    },
+    {
+      "aliases": [
+        "Chin up (BW)"
+      ],
+      "target_id": "ex-chin-up",
+      "reason": "Equivalent Strong exercise terminology"
+    },
+    {
+      "aliases": [
+        "Triceps Pushdown (Cable - Straight Bar)"
+      ],
+      "target_id": "ex-tricep-pushdown",
+      "reason": "Equivalent Strong exercise terminology",
+      "variant_note": "Straight-bar cable attachment; load comparisons remain unconfirmed."
+    },
+    {
+      "aliases": [
+        "Triceps Push Down Over Head"
+      ],
+      "target_id": "ex-overhead-tricep-extension-cable",
+      "reason": "Equivalent Strong exercise terminology"
+    },
+    {
+      "aliases": [
+        "Chest Dip (Assisted)"
+      ],
+      "target_id": "ex-dip-assisted",
+      "reason": "Equivalent Strong exercise terminology"
+    },
+    {
+      "aliases": [
+        "Weighted Dip"
+      ],
+      "target_id": "ex-dip-weighted",
+      "reason": "Equivalent Strong exercise terminology"
+    },
+    {
+      "aliases": [
+        "Seated Calf Raise (Plate Loaded)",
+        "Seated Calf Raise (Machine)"
+      ],
+      "target_id": "ex-seated-calf-raise",
+      "reason": "Same machine exercise; original model/setup label retained"
+    },
+    {
+      "aliases": [
+        "Shoulder Press (Plate Loaded)",
+        "Shoulder Press (Nautilus)"
+      ],
+      "target_id": "ex-shoulder-press-machine",
+      "reason": "Same machine exercise; original model/setup label retained"
+    },
+    {
+      "aliases": [
+        "Chest Press - Techno Gym"
+      ],
+      "target_id": "ex-chest-press-machine",
+      "reason": "Same machine exercise; original model/setup label retained"
+    },
+    {
+      "aliases": [
+        "Chest Incline (Techno Gym)"
+      ],
+      "target_id": "ex-incline-chest-press-machine",
+      "reason": "Same machine exercise; original model/setup label retained"
+    },
+    {
+      "aliases": [
+        "High Row (Hammer Strength)"
+      ],
+      "target_id": "ex-high-row-machine",
+      "reason": "Same machine exercise; original model/setup label retained"
+    },
+    {
+      "aliases": [
+        "Leg Press (Synergy)"
+      ],
+      "target_id": "ex-leg-press",
+      "reason": "Same machine exercise; original model/setup label retained"
+    },
+    {
+      "aliases": [
+        "Leg Extension (Techno Gym)"
+      ],
+      "target_id": "ex-leg-extension",
+      "reason": "Same machine exercise; original model/setup label retained"
+    },
+    {
+      "aliases": [
+        "Leg Curl (Techno Gym)"
+      ],
+      "target_id": "ex-leg-curl",
+      "reason": "Same machine exercise; original model/setup label retained"
+    },
+    {
+      "aliases": [
+        "Skullcrusher (Barbell)",
+        "Skull Crusher (Barbell)"
+      ],
+      "create": {
+        "name": "Skull Crusher (Barbell)",
+        "category": "Barbell",
+        "body_part": "Arms",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-skull-crusher-ez-bar"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Skull Crusher (EZ Bar)"
+    },
+    {
+      "aliases": [
+        "Preacher Curl (Barbell)"
+      ],
+      "create": {
+        "name": "Preacher Curl (Barbell)",
+        "category": "Barbell",
+        "body_part": "Arms",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-preacher-curl-ez-bar"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Preacher Curl (EZ Bar)"
+    },
+    {
+      "aliases": [
+        "Lunge (Barbell)"
+      ],
+      "create": {
+        "name": "Lunge (Barbell)",
+        "category": "Barbell",
+        "body_part": "Legs",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-lunge-dumbbell"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Lunge (Dumbbell)"
+    },
+    {
+      "aliases": [
+        "Romanian Deadlift (Trap Bar)"
+      ],
+      "create": {
+        "name": "Romanian Deadlift (Trap Bar)",
+        "category": "Other",
+        "body_part": "Legs",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-romanian-deadlift"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Romanian Deadlift"
+    },
+    {
+      "aliases": [
+        "Cable external rotation"
+      ],
+      "create": {
+        "name": "External Rotation (Cable)",
+        "category": "Cable",
+        "body_part": "Other",
+        "measurement": "weight_reps"
+      },
+      "reason": "Clearly named variant; keep a separate custom exercise"
+    },
+    {
+      "aliases": [
+        "Overhead Press (Cable)"
+      ],
+      "create": {
+        "name": "Overhead Press (Cable)",
+        "category": "Cable",
+        "body_part": "Shoulders",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-overhead-press-barbell"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Overhead Press (Barbell)"
+    },
+    {
+      "aliases": [
+        "Hammer Curl (Band)"
+      ],
+      "create": {
+        "name": "Hammer Curl (Resistance Band)",
+        "category": "Resistance Band",
+        "body_part": "Arms",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-hammer-curl"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Hammer Curl"
+    },
+    {
+      "aliases": [
+        "Bent Over One Arm Row (Dumbbell)",
+        "Single Arm Row (Dumbbell)"
+      ],
+      "create": {
+        "name": "Single Arm Row (Dumbbell)",
+        "category": "Dumbbell",
+        "body_part": "Back",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-row-dumbbell"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Row (Dumbbell)"
+    },
+    {
+      "aliases": [
+        "Torso Rotation (Machine)"
+      ],
+      "create": {
+        "name": "Torso Rotation (Machine)",
+        "category": "Machine",
+        "body_part": "Core",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-cable-wood-chop"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Cable Wood Chop"
+    },
+    {
+      "aliases": [
+        "Iso-Lateral Row (Machine)"
+      ],
+      "create": {
+        "name": "Iso-Lateral Row (Machine)",
+        "category": "Machine",
+        "body_part": "Back",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-seated-row-machine"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Seated Row (Machine)"
+    },
+    {
+      "aliases": [
+        "Single Arm Pec Dec",
+        "Single Arm Pec Deck"
+      ],
+      "create": {
+        "name": "Single Arm Pec Deck",
+        "category": "Machine",
+        "body_part": "Chest",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-pec-deck"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Pec Deck"
+    },
+    {
+      "aliases": [
+        "Single Arm Supinated Push Down"
+      ],
+      "create": {
+        "name": "Single Arm Supinated Pushdown",
+        "category": "Other",
+        "body_part": "Arms",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-reverse-grip-tricep-pushdown"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Reverse Grip Tricep Pushdown"
+    },
+    {
+      "aliases": [
+        "Single arm tricep pushdown (Rope)"
+      ],
+      "create": {
+        "name": "Single Arm Rope Tricep Pushdown",
+        "category": "Cable",
+        "body_part": "Arms",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-rope-tricep-pushdown"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Rope Tricep Pushdown"
+    },
+    {
+      "aliases": [
+        "Single Arm Rear Delt (Fly?)",
+        "Rear delt fly (Single Arm)"
+      ],
+      "create": {
+        "name": "Single Arm Rear Delt Fly",
+        "category": "Other",
+        "body_part": "Shoulders",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-reverse-fly-dumbbell"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Reverse Fly (Dumbbell)"
+    },
+    {
+      "aliases": [
+        "Single arm lateral raise"
+      ],
+      "create": {
+        "name": "Single Arm Lateral Raise",
+        "category": "Other",
+        "body_part": "Shoulders",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-lateral-raise"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Lateral Raise"
+    },
+    {
+      "aliases": [
+        "Bicep Curl (Machine)"
+      ],
+      "create": {
+        "name": "Bicep Curl (Machine)",
+        "category": "Machine",
+        "body_part": "Arms",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-seated-bicep-curl-machine"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Seated Bicep Curl (Machine)"
+    },
+    {
+      "aliases": [
+        "Chest Dip",
+        "Chest Dips",
+        "Dip (Chest Emphasis)",
+        "Dip (Chest Focus)",
+        "Chest Biased Dip"
+      ],
+      "target_id": "ex-dip",
+      "reason": "Dip movement; chest emphasis retained as a source variation",
+      "variant_note": "Chest emphasis is a technique label, not a different load convention. Lean, depth, muscle attribution and added weight remain unconfirmed."
+    },
+    {
+      "aliases": [
+        "Triceps Dip",
+        "Tricep Dips",
+        "Dip (Triceps Emphasis)",
+        "Dip (Triceps Focus)",
+        "Tricep Biased Dip"
+      ],
+      "target_id": "ex-dip",
+      "reason": "Dip movement; triceps emphasis retained as a source variation",
+      "variant_note": "Triceps emphasis is retained. This does not imply bench dips, a dip machine, assistance or added load."
+    },
+    {
+      "aliases": [
+        "Chest Dip (Weighted)",
+        "Triceps Dip (Weighted)",
+        "Weighted Chest Dip",
+        "Weighted Tricep Dip"
+      ],
+      "target_id": "ex-dip-weighted",
+      "reason": "Explicit weighted dip; emphasis label retained",
+      "variant_note": "Recorded weight is not confirmed as added load; comparisons remain off."
+    },
+    {
+      "aliases": [
+        "Triceps Dip (Assisted)",
+        "Assisted Chest Dip",
+        "Assisted Triceps Dip"
+      ],
+      "target_id": "ex-dip-assisted",
+      "reason": "Explicit assisted dip; emphasis label retained",
+      "variant_note": "Source assistance values, units and execution remain unconfirmed."
+    },
+    {
+      "aliases": [
+        "Lat pull down (Cable Iso)",
+        "ISO Cable Lat Pulldown",
+        "Lat Pulldown (Cable, Iso-Lateral)"
+      ],
+      "target_id": "ex-lat-pulldown",
+      "reason": "Cable lat-pulldown movement; ISO qualifier retained",
+      "variant_note": "ISO is retained exactly as recorded. It does not establish single-arm, bilateral or isometric execution; compare only after reviewing setup."
+    },
+    {
+      "aliases": [
+        "Lat Pull Down (Hammer Strength-Iso)",
+        "Hammer Strength ISO Lat Pulldown",
+        "Lat Pulldown (Hammer Strength Iso-Lateral)"
+      ],
+      "target_id": "ex-lat-pulldown-machine",
+      "reason": "Machine lat-pulldown movement; Hammer Strength/ISO model label retained",
+      "variant_note": "Hammer Strength ISO equipment label retained. Exact model, grip, arm execution and per-side versus combined load remain unconfirmed."
+    },
+    {
+      "aliases": [
+        "Box Jump Height",
+        "Box Jump Hieght"
+      ],
+      "target_id": "ex-box-jump",
+      "reason": "Box-jump movement; height label retained",
+      "variant_note": "The source label says height. The exported Weight value is not assumed to be mass or converted into a confirmed load. Height units remain unconfirmed."
+    },
+    {
+      "aliases": [
+        "Lat Push Down",
+        "Lat Pushdown"
+      ],
+      "create": {
+        "name": "Lat Pushdown",
+        "category": "Other",
+        "body_part": "Back",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-straight-arm-pulldown"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Straight Arm Pulldown",
+      "variant_note": "Lat pushdown label retained. Arm position, attachment and equipment are unspecified; do not assume the standard lat pulldown or triceps pushdown."
+    },
+    {
+      "aliases": [
+        "Decline Crunch"
+      ],
+      "create": {
+        "name": "Decline Crunch",
+        "category": "Bodyweight",
+        "body_part": "Core",
+        "measurement": "reps",
+        "muscle_parent_id": "ex-crunch"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Crunch",
+      "variant_note": "Decline position retained. Bodyweight versus added load remains unconfirmed."
+    },
+    {
+      "aliases": [
+        "Single Leg Box Jump"
+      ],
+      "create": {
+        "name": "Single Leg Box Jump",
+        "category": "Bodyweight",
+        "body_part": "Full Body",
+        "measurement": "reps",
+        "muscle_parent_id": "ex-box-jump"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Box Jump",
+      "variant_note": "Single-leg variant retained separately. Exported numbers may describe box height or load; units and meaning remain unconfirmed."
+    },
+    {
+      "aliases": [
+        "Hacksquat Band",
+        "Hack Squat (Band)"
+      ],
+      "create": {
+        "name": "Hack Squat (Band Variant)",
+        "category": "Other",
+        "body_part": "Legs",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-hack-squat"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Hack Squat",
+      "variant_note": "Band modifier retained; resistance versus assistance, machine model and load convention remain unconfirmed."
+    },
+    {
+      "aliases": [
+        "Incline Nordic Curl"
+      ],
+      "create": {
+        "name": "Incline Nordic Curl",
+        "category": "Bodyweight",
+        "body_part": "Legs",
+        "measurement": "reps",
+        "muscle_parent_id": "ex-nordic-hamstring-curl"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Nordic Hamstring Curl",
+      "variant_note": "Incline modifier retained separately. Exported numbers may describe angle, assistance or load; their meaning remains unconfirmed."
+    },
+    {
+      "aliases": [
+        "Overhead Skull Crusher"
+      ],
+      "create": {
+        "name": "Overhead Skull Crusher",
+        "category": "Other",
+        "body_part": "Arms",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-overhead-tricep-extension-cable"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Overhead Tricep Extension (Cable)",
+      "variant_note": "Overhead position retained. Equipment is not specified; do not equate this automatically with a lying barbell, EZ-bar or dumbbell variation."
+    },
+    {
+      "aliases": [
+        "lat pull down close grip b-side"
+      ],
+      "create": {
+        "name": "Close Grip Lat Pulldown (B-side)",
+        "category": "Other",
+        "body_part": "Back",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-close-grip-lat-pulldown"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Close Grip Lat Pulldown",
+      "variant_note": "Close-grip pulldown with a B-side qualifier. Its equipment/side meaning is not established; keep this variant separate."
+    },
+    {
+      "aliases": [
+        "Rotary Calf"
+      ],
+      "create": {
+        "name": "Rotary Calf",
+        "category": "Other",
+        "body_part": "Legs",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-calf-raise-machine"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Calf Raise (Machine)",
+      "variant_note": "Rotary calf variation retained; machine model, knee position and load convention remain unspecified."
+    },
+    {
+      "aliases": [
+        "Lateral Raise (Rear Felt Biased)",
+        "Lateral Raise (Rear Delt Biased)"
+      ],
+      "create": {
+        "name": "Lateral Raise (Rear Delt Biased)",
+        "category": "Other",
+        "body_part": "Shoulders",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-lateral-raise"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Lateral Raise",
+      "variant_note": "Source rear-delt emphasis retained. Equipment and movement plane are not inferred; do not merge with reverse fly."
+    },
+    {
+      "aliases": [
+        "Back Supported Push Down",
+        "Back Supported Pushdown"
+      ],
+      "create": {
+        "name": "Back Supported Pushdown",
+        "category": "Other",
+        "body_part": "Arms",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-tricep-pushdown"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Tricep Pushdown",
+      "variant_note": "Back-supported position retained; equipment, attachment and exact setup remain unspecified."
+    },
+    {
+      "aliases": [
+        "Overhead tricep push single arm",
+        "Single Arm Overhead Tricep Extension"
+      ],
+      "create": {
+        "name": "Single Arm Overhead Tricep Extension (Equipment Unspecified)",
+        "category": "Other",
+        "body_part": "Arms",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-single-arm-overhead-tricep-extension-cable"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Single Arm Overhead Tricep Extension (Cable)",
+      "variant_note": "Single-arm and overhead descriptors retained. Cable versus dumbbell equipment is not inferred."
+    },
+    {
+      "aliases": [
+        "Triceps Extension (Cable)",
+        "Cable Tricep Extension"
+      ],
+      "create": {
+        "name": "Tricep Extension (Cable, Position Unspecified)",
+        "category": "Cable",
+        "body_part": "Arms",
+        "measurement": "weight_reps",
+        "muscle_parent_id": "ex-tricep-extension-machine"
+      },
+      "reason": "Recognised variant; separate history with muscle guidance from Tricep Extension (Machine)",
+      "variant_note": "Cable equipment retained. Overhead, lying or pushdown arm position is not established."
+    },
+    {
+      "aliases": [
+        "Snatch (Barbell)"
+      ],
+      "target_id": "ex-snatch",
+      "reason": "Named barbell weightlifting exercise"
+    },
+    {
+      "aliases": [
+        "Clean and Jerk (Barbell)",
+        "Clean & Jerk",
+        "Clean & Jerk (Barbell)"
+      ],
+      "target_id": "ex-clean-and-jerk",
+      "reason": "Named barbell weightlifting exercise"
+    },
+    {
+      "aliases": [
+        "Clean (Barbell)"
+      ],
+      "target_id": "ex-clean",
+      "reason": "Named barbell weightlifting exercise"
+    },
+    {
+      "aliases": [
+        "Jerk (Barbell)"
+      ],
+      "target_id": "ex-jerk",
+      "reason": "Named barbell weightlifting exercise"
+    },
+    {
+      "aliases": [
+        "Power Clean (Barbell)"
+      ],
+      "target_id": "ex-power-clean",
+      "reason": "Named barbell weightlifting exercise"
+    },
+    {
+      "aliases": [
+        "Power Snatch (Barbell)"
+      ],
+      "target_id": "ex-power-snatch",
+      "reason": "Named barbell weightlifting exercise"
+    }
+  ],
+  "strong_review_hints": {
+    "Deltoid Fly": "Clarify whether this is a lateral raise or rear-delt/reverse fly, and which equipment was used.",
+    "Forearm Down Grip Cable": "Cable equipment is clear; clarify the movement (for example wrist curl versus reverse wrist curl).",
+    "Tricep On The Side Extension": "Clarify arm position and equipment to distinguish cross-body extension, kickback or another variation.",
+    "Abdominal": "This names a muscle area. Specify the movement and equipment, such as a crunch machine or bodyweight crunch.",
+    "Weird Techno Back": "The name does not identify a movement. A movement description or machine model is needed.",
+    "Horizontal Cable Pull": "Cable pulling is clear; clarify the movement, such as a row, face pull or another variation."
+  },
+  "strong_variations": {
+    "Chest Dip (Assisted)": "Chest emphasis",
+    "Chest Dip": "Chest emphasis",
+    "Chest Dips": "Chest emphasis",
+    "Dip (Chest Emphasis)": "Chest emphasis",
+    "Dip (Chest Focus)": "Chest emphasis",
+    "Chest Biased Dip": "Chest emphasis",
+    "Triceps Dip": "Triceps emphasis",
+    "Tricep Dips": "Triceps emphasis",
+    "Dip (Triceps Emphasis)": "Triceps emphasis",
+    "Dip (Triceps Focus)": "Triceps emphasis",
+    "Tricep Biased Dip": "Triceps emphasis",
+    "Chest Dip (Weighted)": "Chest emphasis",
+    "Triceps Dip (Weighted)": "Chest emphasis",
+    "Weighted Chest Dip": "Chest emphasis",
+    "Weighted Tricep Dip": "Chest emphasis",
+    "Triceps Dip (Assisted)": "Chest emphasis",
+    "Assisted Chest Dip": "Chest emphasis",
+    "Assisted Triceps Dip": "Chest emphasis",
+    "Lat pull down (Cable Iso)": "Cable ISO · execution unspecified",
+    "ISO Cable Lat Pulldown": "Cable ISO · execution unspecified",
+    "Lat Pulldown (Cable, Iso-Lateral)": "Cable ISO · execution unspecified",
+    "Lat Pull Down (Hammer Strength-Iso)": "Hammer Strength ISO · execution unspecified",
+    "Hammer Strength ISO Lat Pulldown": "Hammer Strength ISO · execution unspecified",
+    "Lat Pulldown (Hammer Strength Iso-Lateral)": "Hammer Strength ISO · execution unspecified"
+  }
+}

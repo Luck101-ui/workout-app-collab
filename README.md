@@ -1,0 +1,31 @@
+# Workout App
+
+An offline-first workout logger. Start with a disposable browser profile, or run the packaged interface in Xcode. The two clients share screens and use different storage adapters.
+
+## First run
+
+Use macOS with symlink support, Node 26 (tested with 26.13.1), npm and Python 3.14. Clone with Git so internal symlinks survive. No personal database, account, API key or signing identity is required for the browser.
+
+```sh
+git clone https://github.com/Luck101-ui/workout-app-collab.git "Workout App"
+cd "Workout App"
+npm ci
+npm run build
+python3 -B server.py --port 8515 --db "$(mktemp -d)/workouts.sqlite3"
+```
+
+Open http://127.0.0.1:8515/ in a new temporary browser profile. Stop with Ctrl-C. The server creates a disposable SQLite file with the exercise catalogue. Browser storage can outlive that file. Use a fresh browser context and database for each isolated run. Never point a development command at a personal database.
+
+## Where to work
+
+| Area | Start here |
+| --- | --- |
+| Screens, styles and offline store | [frontend/static](frontend/static), [UI contracts](ui/README.md) |
+| HTTP API and web database | [backend](backend), [data flow](docs/architecture.md) |
+| Mobile schema and exercise seeds | [database](database/README.md) |
+| Capacitor and platform projects | [native](native/README.md), [iOS](ios), [Android scaffold](android) |
+| Assets, help and exercise rules | [assets](assets), [manual](manual/README.md), [attribution](attribution/README.md) |
+| Collaboration and regression checks | [Contributing](CONTRIBUTING.md), [tests](tests), [scripts](scripts) |
+| Releases | [Workflow](SOURCE_CONTROL.md), [history](VERSION_HISTORY.md), [Apple audit](docs/apple/README.md) |
+
+Run `npm test` for the migration regression check. Read the [known test limitations](CONTRIBUTING.md) before interpreting results. Nothing in setup installs on a physical device, contacts Apple for distribution or publishes a web service.

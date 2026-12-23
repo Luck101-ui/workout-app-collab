@@ -1,0 +1,5816 @@
+[
+  {
+    "id": "ex-ab-wheel",
+    "name": "Ab Wheel",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-abdominal-crunch",
+    "name": "Abdominal Crunch",
+    "body_part": "Core",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-aerobics",
+    "name": "Aerobics",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "duration",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-air-bike",
+    "name": "Air Bike",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "distance_duration",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-archer-push-up",
+    "name": "Archer Push Up",
+    "body_part": "Chest",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-arnold-press-dumbbell",
+    "name": "Arnold Press (Dumbbell)",
+    "body_part": "Shoulders",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-around-the-world",
+    "name": "Around the World",
+    "body_part": "Chest",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-back-extension",
+    "name": "Back Extension",
+    "body_part": "Back",
+    "category": "Bodyweight",
+    "measurement": "weighted_bodyweight",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-band-pull-apart",
+    "name": "Band Pull Apart",
+    "body_part": "Shoulders",
+    "category": "Resistance Band",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "rear_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-battle-ropes",
+    "name": "Battle Ropes",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "duration",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-bayesian-cable-curl",
+    "name": "Bayesian Cable Curl",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-behind-the-back-lateral-raise-cable",
+    "name": "Behind the Back Lateral Raise (Cable)",
+    "body_part": "Shoulders",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "side_delts",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-belt-squat",
+    "name": "Belt Squat",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-bench-dip",
+    "name": "Bench Dip",
+    "body_part": "Arms",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "chest",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-bench-press-barbell",
+    "name": "Bench Press (Barbell)",
+    "body_part": "Chest",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-bench-press-dumbbell",
+    "name": "Bench Press (Dumbbell)",
+    "body_part": "Chest",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-bench-press-smith-machine",
+    "name": "Bench Press (Smith Machine)",
+    "body_part": "Chest",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-bicep-curl-barbell",
+    "name": "Bicep Curl (Barbell)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-bicep-curl-cable",
+    "name": "Bicep Curl (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-bicep-curl-dumbbell",
+    "name": "Bicep Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-bicep-curl-resistance-band",
+    "name": "Bicep Curl (Resistance Band)",
+    "body_part": "Arms",
+    "category": "Resistance Band",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-bicycle-crunch",
+    "name": "Bicycle Crunch",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-bird-dog",
+    "name": "Bird Dog",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-bodyweight-tricep-extension",
+    "name": "Bodyweight Tricep Extension",
+    "body_part": "Arms",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "chest",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-box-jump",
+    "name": "Box Jump",
+    "body_part": "Full Body",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-box-squat",
+    "name": "Box Squat",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-bulgarian-split-squat-bodyweight",
+    "name": "Bulgarian Split Squat (Bodyweight)",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-bulgarian-split-squat-smith-machine",
+    "name": "Bulgarian Split Squat (Smith Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-burpee",
+    "name": "Burpee",
+    "body_part": "Full Body",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-cable-crunch",
+    "name": "Cable Crunch",
+    "body_part": "Core",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-cable-fly",
+    "name": "Cable Fly",
+    "body_part": "Chest",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-cable-lift",
+    "name": "Cable Lift",
+    "body_part": "Core",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-cable-pull-through",
+    "name": "Cable Pull Through",
+    "body_part": "Legs",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      },
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-cable-pullover",
+    "name": "Cable Pullover",
+    "body_part": "Back",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-cable-wood-chop",
+    "name": "Cable Wood Chop",
+    "body_part": "Core",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-calf-press-leg-press",
+    "name": "Calf Press (Leg Press)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "calves",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-calf-raise-bodyweight",
+    "name": "Calf Raise (Bodyweight)",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "calves",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-calf-raise-machine",
+    "name": "Calf Raise (Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-captain-chair-knee-raise",
+    "name": "Captain Chair Knee Raise",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-captain-chair-leg-raise",
+    "name": "Captain Chair Leg Raise",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-chest-fly-dumbbell",
+    "name": "Chest Fly (Dumbbell)",
+    "body_part": "Chest",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-chest-press-machine",
+    "name": "Chest Press (Machine)",
+    "body_part": "Chest",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-chest-press-resistance-band",
+    "name": "Chest Press (Resistance Band)",
+    "body_part": "Chest",
+    "category": "Resistance Band",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-chest-supported-reverse-fly-dumbbell",
+    "name": "Chest Supported Reverse Fly (Dumbbell)",
+    "body_part": "Shoulders",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "rear_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-chest-supported-row-dumbbell",
+    "name": "Chest Supported Row (Dumbbell)",
+    "body_part": "Back",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-chest-supported-row-machine",
+    "name": "Chest Supported Row (Machine)",
+    "body_part": "Back",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-chest-supported-t-bar-row",
+    "name": "Chest Supported T Bar Row",
+    "body_part": "Back",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-chin-up",
+    "name": "Chin Up",
+    "body_part": "Back",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-chin-up-assisted",
+    "name": "Chin Up (Assisted)",
+    "body_part": "Back",
+    "category": "Assisted Bodyweight",
+    "measurement": "assisted_bodyweight",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-chin-up-weighted",
+    "name": "Chin Up (Weighted)",
+    "body_part": "Back",
+    "category": "Weighted Bodyweight",
+    "measurement": "weighted_bodyweight",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-clamshell-resistance-band",
+    "name": "Clamshell (Resistance Band)",
+    "body_part": "Legs",
+    "category": "Resistance Band",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-clean",
+    "name": "Clean",
+    "body_part": "Full Body",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-clean-and-jerk",
+    "name": "Clean and Jerk",
+    "body_part": "Full Body",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-close-grip-bench-press",
+    "name": "Close Grip Bench Press",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "chest",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-close-grip-bicep-curl-barbell",
+    "name": "Close Grip Bicep Curl (Barbell)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-close-grip-lat-pulldown",
+    "name": "Close Grip Lat Pulldown",
+    "body_part": "Back",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-close-grip-pull-up",
+    "name": "Close Grip Pull Up",
+    "body_part": "Back",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-commando-pull-up",
+    "name": "Commando Pull Up",
+    "body_part": "Back",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-concentration-curl",
+    "name": "Concentration Curl",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-cossack-squat",
+    "name": "Cossack Squat",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-cross-body-hammer-curl",
+    "name": "Cross Body Hammer Curl",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-cross-body-tricep-extension-cable",
+    "name": "Cross Body Tricep Extension (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-crunch",
+    "name": "Crunch",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-crunch-weighted",
+    "name": "Crunch (Weighted)",
+    "body_part": "Core",
+    "category": "Weighted Bodyweight",
+    "measurement": "weighted_bodyweight",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-cycling",
+    "name": "Cycling",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "distance_duration",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-dead-bug",
+    "name": "Dead Bug",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-deadlift-barbell",
+    "name": "Deadlift (Barbell)",
+    "body_part": "Back",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-deadlift-dumbbell",
+    "name": "Deadlift (Dumbbell)",
+    "body_part": "Back",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-decline-bench-press-barbell",
+    "name": "Decline Bench Press (Barbell)",
+    "body_part": "Chest",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-decline-bench-press-dumbbell",
+    "name": "Decline Bench Press (Dumbbell)",
+    "body_part": "Chest",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-decline-bench-press-smith-machine",
+    "name": "Decline Bench Press (Smith Machine)",
+    "body_part": "Chest",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-decline-chest-fly-dumbbell",
+    "name": "Decline Chest Fly (Dumbbell)",
+    "body_part": "Chest",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-decline-chest-press-machine",
+    "name": "Decline Chest Press (Machine)",
+    "body_part": "Chest",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-decline-push-up",
+    "name": "Decline Push Up",
+    "body_part": "Chest",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-decline-sit-up",
+    "name": "Decline Sit Up",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-diamond-push-up",
+    "name": "Diamond Push Up",
+    "body_part": "Arms",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "chest",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-dip",
+    "name": "Dip",
+    "body_part": "Chest",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-dip-assisted",
+    "name": "Dip (Assisted)",
+    "body_part": "Chest",
+    "category": "Assisted Bodyweight",
+    "measurement": "assisted_bodyweight",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-dip-weighted",
+    "name": "Dip (Weighted)",
+    "body_part": "Chest",
+    "category": "Weighted Bodyweight",
+    "measurement": "weighted_bodyweight",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-donkey-calf-raise-machine",
+    "name": "Donkey Calf Raise (Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "calves",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-drag-curl-barbell",
+    "name": "Drag Curl (Barbell)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-drag-curl-dumbbell",
+    "name": "Drag Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-elliptical",
+    "name": "Elliptical",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "duration",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-ez-bar-curl",
+    "name": "EZ Bar Curl",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-face-pull",
+    "name": "Face Pull",
+    "body_part": "Shoulders",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-face-pull-resistance-band",
+    "name": "Face Pull (Resistance Band)",
+    "body_part": "Shoulders",
+    "category": "Resistance Band",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "rear_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-floor-press-barbell",
+    "name": "Floor Press (Barbell)",
+    "body_part": "Chest",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-floor-press-dumbbell",
+    "name": "Floor Press (Dumbbell)",
+    "body_part": "Chest",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-flutter-kick",
+    "name": "Flutter Kick",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-front-raise-barbell",
+    "name": "Front Raise (Barbell)",
+    "body_part": "Shoulders",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-front-raise-cable",
+    "name": "Front Raise (Cable)",
+    "body_part": "Shoulders",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-front-raise-dumbbell",
+    "name": "Front Raise (Dumbbell)",
+    "body_part": "Shoulders",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-front-squat",
+    "name": "Front Squat",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-front-squat-dumbbell",
+    "name": "Front Squat (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-front-squat-smith-machine",
+    "name": "Front Squat (Smith Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-glute-bridge",
+    "name": "Glute Bridge",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      },
+      {
+        "muscle": "hamstrings",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-glute-bridge-barbell",
+    "name": "Glute Bridge (Barbell)",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      },
+      {
+        "muscle": "hamstrings",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-glute-ham-raise",
+    "name": "Glute Ham Raise",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-glute-kickback-cable",
+    "name": "Glute Kickback (Cable)",
+    "body_part": "Legs",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-glute-kickback-machine",
+    "name": "Glute Kickback (Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-goblet-squat",
+    "name": "Goblet Squat",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-goblet-squat-kettlebell",
+    "name": "Goblet Squat (Kettlebell)",
+    "body_part": "Full Body",
+    "category": "Kettlebell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      },
+      {
+        "muscle": "core",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-good-morning",
+    "name": "Good Morning",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-hack-squat",
+    "name": "Hack Squat",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-half-kneeling-pallof-press",
+    "name": "Half Kneeling Pallof Press",
+    "body_part": "Core",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-hammer-curl",
+    "name": "Hammer Curl",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-handstand-push-up",
+    "name": "Handstand Push Up",
+    "body_part": "Shoulders",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-hanging-knee-raise",
+    "name": "Hanging Knee Raise",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-hanging-leg-raise",
+    "name": "Hanging Leg Raise",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-hanging-windshield-wiper",
+    "name": "Hanging Windshield Wiper",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-heel-elevated-goblet-squat",
+    "name": "Heel Elevated Goblet Squat",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-heel-touch",
+    "name": "Heel Touch",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-high-bar-back-squat",
+    "name": "High Bar Back Squat",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-high-cable-curl",
+    "name": "High Cable Curl",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-high-row-machine",
+    "name": "High Row (Machine)",
+    "body_part": "Back",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-high-to-low-cable-fly",
+    "name": "High to Low Cable Fly",
+    "body_part": "Chest",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-hip-abduction-cable",
+    "name": "Hip Abduction (Cable)",
+    "body_part": "Legs",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-hip-abduction-machine",
+    "name": "Hip Abduction (Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-hip-adduction-machine",
+    "name": "Hip Adduction (Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "Hip adductors are not a separate group in the current muscle planner; no direct-set attribution is assigned.",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-hip-thrust-barbell",
+    "name": "Hip Thrust (Barbell)",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-hip-thrust-bodyweight",
+    "name": "Hip Thrust (Bodyweight)",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      },
+      {
+        "muscle": "hamstrings",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-hip-thrust-dumbbell",
+    "name": "Hip Thrust (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-hip-thrust-machine",
+    "name": "Hip Thrust (Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-hip-thrust-smith-machine",
+    "name": "Hip Thrust (Smith Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-hollow-body-hold",
+    "name": "Hollow Body Hold",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "duration",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-incline-bench-press-barbell",
+    "name": "Incline Bench Press (Barbell)",
+    "body_part": "Chest",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-incline-bench-press-dumbbell",
+    "name": "Incline Bench Press (Dumbbell)",
+    "body_part": "Chest",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-incline-bench-press-smith-machine",
+    "name": "Incline Bench Press (Smith Machine)",
+    "body_part": "Chest",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-incline-cable-fly",
+    "name": "Incline Cable Fly",
+    "body_part": "Chest",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-incline-chest-fly-dumbbell",
+    "name": "Incline Chest Fly (Dumbbell)",
+    "body_part": "Chest",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-incline-chest-press-machine",
+    "name": "Incline Chest Press (Machine)",
+    "body_part": "Chest",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-incline-curl-dumbbell",
+    "name": "Incline Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-incline-hammer-curl-dumbbell",
+    "name": "Incline Hammer Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-incline-push-up",
+    "name": "Incline Push Up",
+    "body_part": "Chest",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-incline-side-lying-lateral-raise-dumbbell",
+    "name": "Incline Side Lying Lateral Raise (Dumbbell)",
+    "body_part": "Shoulders",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "side_delts",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-inverted-row",
+    "name": "Inverted Row",
+    "body_part": "Back",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-jerk",
+    "name": "Jerk",
+    "body_part": "Full Body",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-jm-press",
+    "name": "JM Press",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-jump-rope",
+    "name": "Jump Rope",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "duration",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-jump-squat",
+    "name": "Jump Squat",
+    "body_part": "Full Body",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-kettlebell-swing",
+    "name": "Kettlebell Swing",
+    "body_part": "Full Body",
+    "category": "Kettlebell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      },
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "core",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-knee-push-up",
+    "name": "Knee Push Up",
+    "body_part": "Chest",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-kneeling-cable-crunch",
+    "name": "Kneeling Cable Crunch",
+    "body_part": "Core",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-l-sit",
+    "name": "L Sit",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "duration",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-landmine-press",
+    "name": "Landmine Press",
+    "body_part": "Shoulders",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "side_delts",
+        "role": "assisting"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-lat-pulldown",
+    "name": "Lat Pulldown",
+    "body_part": "Back",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-lat-pulldown-machine",
+    "name": "Lat Pulldown (Machine)",
+    "body_part": "Back",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-lat-pulldown-resistance-band",
+    "name": "Lat Pulldown (Resistance Band)",
+    "body_part": "Back",
+    "category": "Resistance Band",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-lateral-band-walk",
+    "name": "Lateral Band Walk",
+    "body_part": "Legs",
+    "category": "Resistance Band",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-lateral-lunge-dumbbell",
+    "name": "Lateral Lunge (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-lateral-raise",
+    "name": "Lateral Raise",
+    "body_part": "Shoulders",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-lateral-raise-cable",
+    "name": "Lateral Raise (Cable)",
+    "body_part": "Shoulders",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "side_delts",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-lateral-raise-machine",
+    "name": "Lateral Raise (Machine)",
+    "body_part": "Shoulders",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "side_delts",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-lateral-raise-resistance-band",
+    "name": "Lateral Raise (Resistance Band)",
+    "body_part": "Shoulders",
+    "category": "Resistance Band",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "side_delts",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-leg-curl",
+    "name": "Leg Curl",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-leg-extension",
+    "name": "Leg Extension",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-leg-press",
+    "name": "Leg Press",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-low-bar-back-squat",
+    "name": "Low Bar Back Squat",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-low-to-high-cable-fly",
+    "name": "Low to High Cable Fly",
+    "body_part": "Chest",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-lunge-dumbbell",
+    "name": "Lunge (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-lying-bicep-curl-cable",
+    "name": "Lying Bicep Curl (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-lying-lateral-raise-cable",
+    "name": "Lying Lateral Raise (Cable)",
+    "body_part": "Shoulders",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "side_delts",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-lying-leg-curl",
+    "name": "Lying Leg Curl",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-lying-leg-raise",
+    "name": "Lying Leg Raise",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-lying-tricep-extension-cable",
+    "name": "Lying Tricep Extension (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-meadows-row",
+    "name": "Meadows Row",
+    "body_part": "Back",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-mountain-climber",
+    "name": "Mountain Climber",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-neutral-grip-bench-press-dumbbell",
+    "name": "Neutral Grip Bench Press (Dumbbell)",
+    "body_part": "Chest",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-neutral-grip-lat-pulldown",
+    "name": "Neutral Grip Lat Pulldown",
+    "body_part": "Back",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-neutral-grip-pull-up",
+    "name": "Neutral Grip Pull Up",
+    "body_part": "Back",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-nordic-hamstring-curl",
+    "name": "Nordic Hamstring Curl",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-overhead-press-barbell",
+    "name": "Overhead Press (Barbell)",
+    "body_part": "Shoulders",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-overhead-tricep-extension-cable",
+    "name": "Overhead Tricep Extension (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-pallof-press",
+    "name": "Pallof Press",
+    "body_part": "Core",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-pallof-press-resistance-band",
+    "name": "Pallof Press (Resistance Band)",
+    "body_part": "Core",
+    "category": "Resistance Band",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-pec-deck",
+    "name": "Pec Deck",
+    "body_part": "Chest",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-pendlay-row",
+    "name": "Pendlay Row",
+    "body_part": "Back",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-pendulum-squat",
+    "name": "Pendulum Squat",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-pike-push-up",
+    "name": "Pike Push Up",
+    "body_part": "Shoulders",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-pistol-squat",
+    "name": "Pistol Squat",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-plank",
+    "name": "Plank",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "duration",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-plank-shoulder-tap",
+    "name": "Plank Shoulder Tap",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-power-clean",
+    "name": "Power Clean",
+    "body_part": "Full Body",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-power-snatch",
+    "name": "Power Snatch",
+    "body_part": "Full Body",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-preacher-curl-cable",
+    "name": "Preacher Curl (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-preacher-curl-dumbbell",
+    "name": "Preacher Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-preacher-curl-ez-bar",
+    "name": "Preacher Curl (EZ Bar)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-preacher-curl-machine",
+    "name": "Preacher Curl (Machine)",
+    "body_part": "Arms",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-pull-up",
+    "name": "Pull Up",
+    "body_part": "Back",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-pull-up-assisted",
+    "name": "Pull Up (Assisted)",
+    "body_part": "Back",
+    "category": "Assisted Bodyweight",
+    "measurement": "assisted_bodyweight",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-pull-up-weighted",
+    "name": "Pull Up (Weighted)",
+    "body_part": "Back",
+    "category": "Weighted Bodyweight",
+    "measurement": "weighted_bodyweight",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-pullover-dumbbell",
+    "name": "Pullover (Dumbbell)",
+    "body_part": "Back",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      },
+      {
+        "muscle": "chest",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-pullover-machine",
+    "name": "Pullover (Machine)",
+    "body_part": "Back",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-push-press",
+    "name": "Push Press",
+    "body_part": "Shoulders",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "side_delts",
+        "role": "assisting"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-push-up",
+    "name": "Push Up",
+    "body_part": "Chest",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-push-up-weighted",
+    "name": "Push Up (Weighted)",
+    "body_part": "Chest",
+    "category": "Weighted Bodyweight",
+    "measurement": "weighted_bodyweight",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-crunch",
+    "name": "Reverse Crunch",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-curl-barbell",
+    "name": "Reverse Curl (Barbell)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "forearms",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-curl-cable",
+    "name": "Reverse Curl (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-curl-dumbbell",
+    "name": "Reverse Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-fly-cable",
+    "name": "Reverse Fly (Cable)",
+    "body_part": "Shoulders",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "rear_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-fly-dumbbell",
+    "name": "Reverse Fly (Dumbbell)",
+    "body_part": "Shoulders",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "rear_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-grip-lat-pulldown",
+    "name": "Reverse Grip Lat Pulldown",
+    "body_part": "Back",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-grip-tricep-pushdown",
+    "name": "Reverse Grip Tricep Pushdown",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-lunge-barbell",
+    "name": "Reverse Lunge (Barbell)",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-lunge-bodyweight",
+    "name": "Reverse Lunge (Bodyweight)",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-lunge-dumbbell",
+    "name": "Reverse Lunge (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-lunge-smith-machine",
+    "name": "Reverse Lunge (Smith Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-nordic-curl",
+    "name": "Reverse Nordic Curl",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-pec-deck",
+    "name": "Reverse Pec Deck",
+    "body_part": "Shoulders",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "rear_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-wrist-curl-barbell",
+    "name": "Reverse Wrist Curl (Barbell)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "forearms",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-wrist-curl-cable",
+    "name": "Reverse Wrist Curl (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "forearms",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-reverse-wrist-curl-dumbbell",
+    "name": "Reverse Wrist Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "forearms",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-ring-dip",
+    "name": "Ring Dip",
+    "body_part": "Chest",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-ring-push-up",
+    "name": "Ring Push Up",
+    "body_part": "Chest",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-ring-row",
+    "name": "Ring Row",
+    "body_part": "Back",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-romanian-deadlift",
+    "name": "Romanian Deadlift",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-romanian-deadlift-dumbbell",
+    "name": "Romanian Deadlift (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-romanian-deadlift-kettlebell",
+    "name": "Romanian Deadlift (Kettlebell)",
+    "body_part": "Legs",
+    "category": "Kettlebell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-romanian-deadlift-smith-machine",
+    "name": "Romanian Deadlift (Smith Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-rope-hammer-curl",
+    "name": "Rope Hammer Curl",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-rope-tricep-pushdown",
+    "name": "Rope Tricep Pushdown",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-row-barbell",
+    "name": "Row (Barbell)",
+    "body_part": "Back",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-row-dumbbell",
+    "name": "Row (Dumbbell)",
+    "body_part": "Back",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-row-smith-machine",
+    "name": "Row (Smith Machine)",
+    "body_part": "Back",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-rowing-machine",
+    "name": "Rowing Machine",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "distance_duration",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-running",
+    "name": "Running",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "distance_duration",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-russian-twist-dumbbell",
+    "name": "Russian Twist (Dumbbell)",
+    "body_part": "Core",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-safety-bar-squat",
+    "name": "Safety Bar Squat",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-seal-row-barbell",
+    "name": "Seal Row (Barbell)",
+    "body_part": "Back",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-alternating-bicep-curl-dumbbell",
+    "name": "Seated Alternating Bicep Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-bicep-curl-cable",
+    "name": "Seated Bicep Curl (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-bicep-curl-dumbbell",
+    "name": "Seated Bicep Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-bicep-curl-machine",
+    "name": "Seated Bicep Curl (Machine)",
+    "body_part": "Arms",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-cable-fly",
+    "name": "Seated Cable Fly",
+    "body_part": "Chest",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-cable-row",
+    "name": "Seated Cable Row",
+    "body_part": "Back",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-seated-calf-raise",
+    "name": "Seated Calf Raise",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "calves",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-calf-raise-dumbbell",
+    "name": "Seated Calf Raise (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "calves",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-dip-machine",
+    "name": "Seated Dip (Machine)",
+    "body_part": "Arms",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "chest",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-hammer-curl-dumbbell",
+    "name": "Seated Hammer Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-lateral-raise-dumbbell",
+    "name": "Seated Lateral Raise (Dumbbell)",
+    "body_part": "Shoulders",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "side_delts",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-leg-curl",
+    "name": "Seated Leg Curl",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-overhead-press-barbell",
+    "name": "Seated Overhead Press (Barbell)",
+    "body_part": "Shoulders",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "side_delts",
+        "role": "assisting"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-overhead-tricep-extension-dumbbell",
+    "name": "Seated Overhead Tricep Extension (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-overhead-tricep-extension-ez-bar",
+    "name": "Seated Overhead Tricep Extension (EZ Bar)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-reverse-fly-dumbbell",
+    "name": "Seated Reverse Fly (Dumbbell)",
+    "body_part": "Shoulders",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "rear_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-row-machine",
+    "name": "Seated Row (Machine)",
+    "body_part": "Back",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-row-resistance-band",
+    "name": "Seated Row (Resistance Band)",
+    "body_part": "Back",
+    "category": "Resistance Band",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-seated-shoulder-press-dumbbell",
+    "name": "Seated Shoulder Press (Dumbbell)",
+    "body_part": "Shoulders",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "side_delts",
+        "role": "assisting"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-shoulder-press-dumbbell",
+    "name": "Shoulder Press (Dumbbell)",
+    "body_part": "Shoulders",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-shoulder-press-machine",
+    "name": "Shoulder Press (Machine)",
+    "body_part": "Shoulders",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "side_delts",
+        "role": "assisting"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-shoulder-press-smith-machine",
+    "name": "Shoulder Press (Smith Machine)",
+    "body_part": "Shoulders",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "side_delts",
+        "role": "assisting"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-shrug-barbell",
+    "name": "Shrug (Barbell)",
+    "body_part": "Back",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-shrug-dumbbell",
+    "name": "Shrug (Dumbbell)",
+    "body_part": "Back",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-shrug-machine",
+    "name": "Shrug (Machine)",
+    "body_part": "Back",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-side-bend-dumbbell",
+    "name": "Side Bend (Dumbbell)",
+    "body_part": "Core",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-side-plank",
+    "name": "Side Plank",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "duration",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-side-plank-hip-lift",
+    "name": "Side Plank Hip Lift",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-bench-press-dumbbell",
+    "name": "Single Arm Bench Press (Dumbbell)",
+    "body_part": "Chest",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-bicep-curl-cable",
+    "name": "Single Arm Bicep Curl (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-cable-fly",
+    "name": "Single Arm Cable Fly",
+    "body_part": "Chest",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-cable-row",
+    "name": "Single Arm Cable Row",
+    "body_part": "Back",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-chest-press-machine",
+    "name": "Single Arm Chest Press (Machine)",
+    "body_part": "Chest",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-kettlebell-swing",
+    "name": "Single Arm Kettlebell Swing",
+    "body_part": "Full Body",
+    "category": "Kettlebell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      },
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "core",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-lat-pulldown",
+    "name": "Single Arm Lat Pulldown",
+    "body_part": "Back",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-overhead-tricep-extension-cable",
+    "name": "Single Arm Overhead Tricep Extension (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-overhead-tricep-extension-dumbbell",
+    "name": "Single Arm Overhead Tricep Extension (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-row-machine",
+    "name": "Single Arm Row (Machine)",
+    "body_part": "Back",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-shoulder-press-dumbbell",
+    "name": "Single Arm Shoulder Press (Dumbbell)",
+    "body_part": "Shoulders",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "side_delts",
+        "role": "assisting"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-shoulder-press-kettlebell",
+    "name": "Single Arm Shoulder Press (Kettlebell)",
+    "body_part": "Shoulders",
+    "category": "Kettlebell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "side_delts",
+        "role": "assisting"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-arm-tricep-pushdown",
+    "name": "Single Arm Tricep Pushdown",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-leg-calf-press-leg-press",
+    "name": "Single Leg Calf Press (Leg Press)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "calves",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-leg-calf-raise",
+    "name": "Single Leg Calf Raise",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "calves",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-leg-curl",
+    "name": "Single Leg Curl",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-leg-extension",
+    "name": "Single Leg Extension",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-leg-glute-bridge",
+    "name": "Single Leg Glute Bridge",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      },
+      {
+        "muscle": "hamstrings",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-leg-hip-thrust",
+    "name": "Single Leg Hip Thrust",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      },
+      {
+        "muscle": "hamstrings",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-leg-hip-thrust-dumbbell",
+    "name": "Single Leg Hip Thrust (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      },
+      {
+        "muscle": "hamstrings",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-leg-lying-leg-curl",
+    "name": "Single Leg Lying Leg Curl",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-leg-press",
+    "name": "Single Leg Press",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-leg-romanian-deadlift-dumbbell",
+    "name": "Single Leg Romanian Deadlift (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-leg-romanian-deadlift-kettlebell",
+    "name": "Single Leg Romanian Deadlift (Kettlebell)",
+    "body_part": "Legs",
+    "category": "Kettlebell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-single-leg-seated-leg-curl",
+    "name": "Single Leg Seated Leg Curl",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-sissy-squat",
+    "name": "Sissy Squat",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-sit-up",
+    "name": "Sit Up",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-sit-up-weighted",
+    "name": "Sit Up (Weighted)",
+    "body_part": "Core",
+    "category": "Weighted Bodyweight",
+    "measurement": "weighted_bodyweight",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-ski-erg",
+    "name": "Ski Erg",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "distance_duration",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-skull-crusher-dumbbell",
+    "name": "Skull Crusher (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-skull-crusher-ez-bar",
+    "name": "Skull Crusher (EZ Bar)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-sliding-leg-curl",
+    "name": "Sliding Leg Curl",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-snatch",
+    "name": "Snatch",
+    "body_part": "Full Body",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-spider-curl-dumbbell",
+    "name": "Spider Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-spider-curl-ez-bar",
+    "name": "Spider Curl (EZ Bar)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-split-squat-barbell",
+    "name": "Split Squat (Barbell)",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-split-squat-bodyweight",
+    "name": "Split Squat (Bodyweight)",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-split-squat-dumbbell",
+    "name": "Split Squat (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-squat-barbell",
+    "name": "Squat (Barbell)",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-squat-bodyweight",
+    "name": "Squat (Bodyweight)",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-squat-smith-machine",
+    "name": "Squat (Smith Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-squeeze-press-dumbbell",
+    "name": "Squeeze Press (Dumbbell)",
+    "body_part": "Chest",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-stair-climber",
+    "name": "Stair Climber",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "duration",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-standing-alternating-bicep-curl-dumbbell",
+    "name": "Standing Alternating Bicep Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-standing-cable-chest-press",
+    "name": "Standing Cable Chest Press",
+    "body_part": "Chest",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-standing-cable-crunch",
+    "name": "Standing Cable Crunch",
+    "body_part": "Core",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-standing-cable-row",
+    "name": "Standing Cable Row",
+    "body_part": "Back",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-standing-calf-raise-dumbbell",
+    "name": "Standing Calf Raise (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "calves",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-standing-calf-raise-machine",
+    "name": "Standing Calf Raise (Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "calves",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-standing-calf-raise-smith-machine",
+    "name": "Standing Calf Raise (Smith Machine)",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "calves",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-standing-leg-curl",
+    "name": "Standing Leg Curl",
+    "body_part": "Legs",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-stationary-bike",
+    "name": "Stationary Bike",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "distance_duration",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-step-up-barbell",
+    "name": "Step Up (Barbell)",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-step-up-bodyweight",
+    "name": "Step Up (Bodyweight)",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-step-up-dumbbell",
+    "name": "Step Up (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-stiff-leg-deadlift",
+    "name": "Stiff Leg Deadlift",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-straight-arm-pulldown",
+    "name": "Straight Arm Pulldown",
+    "body_part": "Back",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-sumo-deadlift",
+    "name": "Sumo Deadlift",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "hamstrings",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-swimming",
+    "name": "Swimming",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "distance_duration",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-t-bar-row",
+    "name": "T Bar Row",
+    "body_part": "Back",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-tate-press",
+    "name": "Tate Press",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-thruster-dumbbell",
+    "name": "Thruster (Dumbbell)",
+    "body_part": "Full Body",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "core",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-tibialis-raise",
+    "name": "Tibialis Raise",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "Tibialis anterior is not a separate group in the current muscle planner.",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-trap-bar-deadlift",
+    "name": "Trap Bar Deadlift",
+    "body_part": "Legs",
+    "category": "Other",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "direct"
+      },
+      {
+        "muscle": "hamstrings",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-treadmill-running",
+    "name": "Treadmill Running",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "distance_duration",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-treadmill-walking",
+    "name": "Treadmill Walking",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "distance_duration",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": []
+  },
+  {
+    "id": "ex-tricep-extension-dumbbell",
+    "name": "Tricep Extension (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-tricep-extension-machine",
+    "name": "Tricep Extension (Machine)",
+    "body_part": "Arms",
+    "category": "Machine",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-tricep-kickback-cable",
+    "name": "Tricep Kickback (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-tricep-kickback-dumbbell",
+    "name": "Tricep Kickback (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "triceps",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-tricep-pushdown",
+    "name": "Tricep Pushdown",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-underhand-barbell-row",
+    "name": "Underhand Barbell Row",
+    "body_part": "Back",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-upright-row-barbell",
+    "name": "Upright Row (Barbell)",
+    "body_part": "Shoulders",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "side_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-upright-row-cable",
+    "name": "Upright Row (Cable)",
+    "body_part": "Shoulders",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "side_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-upright-row-dumbbell",
+    "name": "Upright Row (Dumbbell)",
+    "body_part": "Shoulders",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "side_delts",
+        "role": "direct"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-v-up",
+    "name": "V Up",
+    "body_part": "Core",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "core",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-walking",
+    "name": "Walking",
+    "body_part": "Cardio",
+    "category": "Cardio",
+    "measurement": "distance_duration",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-walking-lunge-barbell",
+    "name": "Walking Lunge (Barbell)",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-walking-lunge-bodyweight",
+    "name": "Walking Lunge (Bodyweight)",
+    "body_part": "Legs",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-walking-lunge-dumbbell",
+    "name": "Walking Lunge (Dumbbell)",
+    "body_part": "Legs",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-wide-grip-bicep-curl-barbell",
+    "name": "Wide Grip Bicep Curl (Barbell)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-wide-grip-pull-up",
+    "name": "Wide Grip Pull Up",
+    "body_part": "Back",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "lats",
+        "role": "direct"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "upper_back",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-wide-grip-push-up",
+    "name": "Wide Grip Push Up",
+    "body_part": "Chest",
+    "category": "Bodyweight",
+    "measurement": "reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "chest",
+        "role": "direct"
+      },
+      {
+        "muscle": "triceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "front_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-wide-grip-seated-cable-row",
+    "name": "Wide Grip Seated Cable Row",
+    "body_part": "Back",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "upper_back",
+        "role": "direct"
+      },
+      {
+        "muscle": "lats",
+        "role": "assisting"
+      },
+      {
+        "muscle": "biceps",
+        "role": "assisting"
+      },
+      {
+        "muscle": "rear_delts",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-wrist-curl-barbell",
+    "name": "Wrist Curl (Barbell)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "forearms",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-wrist-curl-cable",
+    "name": "Wrist Curl (Cable)",
+    "body_part": "Arms",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "forearms",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-wrist-curl-dumbbell",
+    "name": "Wrist Curl (Dumbbell)",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "forearms",
+        "role": "direct"
+      }
+    ]
+  },
+  {
+    "id": "ex-zercher-squat",
+    "name": "Zercher Squat",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "quads",
+        "role": "direct"
+      },
+      {
+        "muscle": "glutes",
+        "role": "assisting"
+      }
+    ]
+  },
+  {
+    "id": "ex-zottman-curl",
+    "name": "Zottman Curl",
+    "body_part": "Arms",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false,
+    "muscle_roles": [
+      {
+        "muscle": "biceps",
+        "role": "direct"
+      },
+      {
+        "muscle": "forearms",
+        "role": "assisting"
+      }
+    ]
+  }
+]

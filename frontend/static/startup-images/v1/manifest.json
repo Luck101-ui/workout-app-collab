@@ -1,0 +1,357 @@
+{
+  "artwork_sha256": "e4cb2b362425fb3064b69cc8db503d2c19313b543462aed5cd7bc3295f31da40",
+  "images": [
+    {
+      "width": 320,
+      "height": 568,
+      "scale": 2,
+      "url": "/startup-images/v1/640x1136.png",
+      "media": "(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+      "sha256": "c4bc34a3cd05ae31f512831191c8dae3131513d67f77c84e6beb7cb5133d6381"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scale": 2,
+      "url": "/startup-images/v1/1136x640.png",
+      "media": "(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)",
+      "sha256": "733ec3ef2b8d28316b1b0f5086fbf643920f31195b9b5669f95dafd3655b9951"
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "scale": 2,
+      "url": "/startup-images/v1/750x1334.png",
+      "media": "(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+      "sha256": "4ca91b01971419fc7026b5b81ddce6493832ab4a8627c400fbb3ba1d790f12cf"
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "scale": 2,
+      "url": "/startup-images/v1/1334x750.png",
+      "media": "(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)",
+      "sha256": "0206da3b4abb74d8c59811e924d8ee4191b13b1aa34ac835fa673b2088fa8e43"
+    },
+    {
+      "width": 414,
+      "height": 736,
+      "scale": 3,
+      "url": "/startup-images/v1/1242x2208.png",
+      "media": "(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+      "sha256": "5549a0ab31fe931ea60180aa4dd1f40709e5df4445410925addff95ef4e3f406"
+    },
+    {
+      "width": 736,
+      "height": 414,
+      "scale": 3,
+      "url": "/startup-images/v1/2208x1242.png",
+      "media": "(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)",
+      "sha256": "94d6d818c15cfcc705b2e97834a982a19aa04fa66a7c790a16de9d23df1e22dc"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "scale": 3,
+      "url": "/startup-images/v1/1125x2436.png",
+      "media": "(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+      "sha256": "e80a00aee3039fa0c67809aa4b5b2779f3fe10038370bd10e0bbeb8a8605baf4"
+    },
+    {
+      "width": 812,
+      "height": 375,
+      "scale": 3,
+      "url": "/startup-images/v1/2436x1125.png",
+      "media": "(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)",
+      "sha256": "9d1894f5ceae843f87a5d7e4b31188b734542dd41303e06ca24dcdb742abe59a"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 3,
+      "url": "/startup-images/v1/1170x2532.png",
+      "media": "(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+      "sha256": "d2d463c9c2b3014742e2e67e12a0630c0485e98481c48253aa7b094604d34552"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scale": 3,
+      "url": "/startup-images/v1/2532x1170.png",
+      "media": "(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)",
+      "sha256": "ad56c88ca05a6d80f8f4ab1bed7b311f3e834c5418a1dbe31e222d3c034413bb"
+    },
+    {
+      "width": 414,
+      "height": 896,
+      "scale": 2,
+      "url": "/startup-images/v1/828x1792.png",
+      "media": "(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+      "sha256": "76b2bf291d4209a97e0a3fab221e3219bf1a73103518917c14e17ce3effaa281"
+    },
+    {
+      "width": 896,
+      "height": 414,
+      "scale": 2,
+      "url": "/startup-images/v1/1792x828.png",
+      "media": "(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)",
+      "sha256": "f449bcffd260886538d79cc4cedf735bea0a0941224ae503ff6503106f363cfd"
+    },
+    {
+      "width": 414,
+      "height": 896,
+      "scale": 3,
+      "url": "/startup-images/v1/1242x2688.png",
+      "media": "(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+      "sha256": "14f842aa9b476051fbe2eced4597557b8d1f5b6fb151dfe8969d205a31c3fdf9"
+    },
+    {
+      "width": 896,
+      "height": 414,
+      "scale": 3,
+      "url": "/startup-images/v1/2688x1242.png",
+      "media": "(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)",
+      "sha256": "819893ede90de8d86417304bc9284f72d3ffe3ea4b8a982cf77347658c3abdbd"
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "scale": 3,
+      "url": "/startup-images/v1/1179x2556.png",
+      "media": "(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+      "sha256": "79bfad1e7250fe4d6179579653a4aa7d0389402a35f7d81d66ab74ec42eca9da"
+    },
+    {
+      "width": 852,
+      "height": 393,
+      "scale": 3,
+      "url": "/startup-images/v1/2556x1179.png",
+      "media": "(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)",
+      "sha256": "68e8f2e4280d9f887072b9352f368f2d2295db0c5175085d0bd653f1e11e0517"
+    },
+    {
+      "width": 402,
+      "height": 874,
+      "scale": 3,
+      "url": "/startup-images/v1/1206x2622.png",
+      "media": "(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+      "sha256": "96f448113597412705425c289ead2078208ab34da8789ec4bf64de77aba482e1"
+    },
+    {
+      "width": 874,
+      "height": 402,
+      "scale": 3,
+      "url": "/startup-images/v1/2622x1206.png",
+      "media": "(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)",
+      "sha256": "a5366b7b66bc587bfc623b1fd4ffb7d1080199756f25545f73756ccfaf54b4b3"
+    },
+    {
+      "width": 420,
+      "height": 912,
+      "scale": 3,
+      "url": "/startup-images/v1/1260x2736.png",
+      "media": "(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+      "sha256": "b6798a6f81b9fcdf67e9465d735f7bd1e3d8b538549c167b0247ca706d0026eb"
+    },
+    {
+      "width": 912,
+      "height": 420,
+      "scale": 3,
+      "url": "/startup-images/v1/2736x1260.png",
+      "media": "(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)",
+      "sha256": "2d8badc057aae876b7a30f07e2ddb23af3a930522e81eb6858e91aef17f1a9e1"
+    },
+    {
+      "width": 428,
+      "height": 926,
+      "scale": 3,
+      "url": "/startup-images/v1/1284x2778.png",
+      "media": "(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+      "sha256": "b0307efff2465018ef99f09d8c259b99f077562f9d678db5c88dd457f2675904"
+    },
+    {
+      "width": 926,
+      "height": 428,
+      "scale": 3,
+      "url": "/startup-images/v1/2778x1284.png",
+      "media": "(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)",
+      "sha256": "38b5151b36e1d0c83160f5c95d7906b09cb1d9f5567cb466d096d089e835209c"
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scale": 3,
+      "url": "/startup-images/v1/1290x2796.png",
+      "media": "(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+      "sha256": "e162c0ee46f4b7688ae4ca959c8d9610f81041d91ad689cf631bb1fc0933bcd0"
+    },
+    {
+      "width": 932,
+      "height": 430,
+      "scale": 3,
+      "url": "/startup-images/v1/2796x1290.png",
+      "media": "(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)",
+      "sha256": "9c7d8244a9074cc3108065f1ee7b5f3a2db553d8d342d843883ddf0bbd64e8bc"
+    },
+    {
+      "width": 440,
+      "height": 956,
+      "scale": 3,
+      "url": "/startup-images/v1/1320x2868.png",
+      "media": "(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+      "sha256": "456a0466e027ebeb76c30694397f2076f08ae121918f3ba2ecb0c1862911f075"
+    },
+    {
+      "width": 956,
+      "height": 440,
+      "scale": 3,
+      "url": "/startup-images/v1/2868x1320.png",
+      "media": "(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)",
+      "sha256": "5ad59b60c75334d6ebc079a3ee8a2101a8f4372245a7e4b87cd340154ea2aac2"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scale": 2,
+      "url": "/startup-images/v1/1536x2048.png",
+      "media": "(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+      "sha256": "4b2d4b118e0185ced327179f05d8d94a2fb841fbd6f91eaaf82324b8b04a3aab"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "url": "/startup-images/v1/2048x1536.png",
+      "media": "(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)",
+      "sha256": "a0789746e804942de06faf3c7f8cfee1c14d6e4c5b4a6bfa29ff4a5f3b387462"
+    },
+    {
+      "width": 810,
+      "height": 1080,
+      "scale": 2,
+      "url": "/startup-images/v1/1620x2160.png",
+      "media": "(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+      "sha256": "8244f8d42d613c8817ef6840b17513a83d2aa30031245272d0e47d34645ad299"
+    },
+    {
+      "width": 1080,
+      "height": 810,
+      "scale": 2,
+      "url": "/startup-images/v1/2160x1620.png",
+      "media": "(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)",
+      "sha256": "857473317f27aeb8a27d6f220334998abf9207411c29c93ff9219fbe77fccf67"
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "scale": 2,
+      "url": "/startup-images/v1/1640x2360.png",
+      "media": "(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+      "sha256": "c0de84636f645df3c4e11248cec7a029df7b6bbee940b85745248f520cf24735"
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "scale": 2,
+      "url": "/startup-images/v1/2360x1640.png",
+      "media": "(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)",
+      "sha256": "7e57ebade938b5749da1e83e90d3d183053b0eb1d019878f5093e727fc79eb0a"
+    },
+    {
+      "width": 834,
+      "height": 1194,
+      "scale": 2,
+      "url": "/startup-images/v1/1668x2388.png",
+      "media": "(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+      "sha256": "168ad8ff55af4118fa2c9c15bc189cb38bfde3363a998e3af5c12d459ca4f071"
+    },
+    {
+      "width": 1194,
+      "height": 834,
+      "scale": 2,
+      "url": "/startup-images/v1/2388x1668.png",
+      "media": "(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)",
+      "sha256": "19071acada03e5828ddd0116409be78c0458b80d2dc8dbda8ff87fe5dca36277"
+    },
+    {
+      "width": 834,
+      "height": 1112,
+      "scale": 2,
+      "url": "/startup-images/v1/1668x2224.png",
+      "media": "(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+      "sha256": "36a1167a5601b8f03d7b3377af01fa24ae51c44394b42fa35762af7163006ee9"
+    },
+    {
+      "width": 1112,
+      "height": 834,
+      "scale": 2,
+      "url": "/startup-images/v1/2224x1668.png",
+      "media": "(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)",
+      "sha256": "b155747b64ca6edd213628707b2aafe2da3548c636fe7dfc70a5afc3fb345de1"
+    },
+    {
+      "width": 744,
+      "height": 1133,
+      "scale": 2,
+      "url": "/startup-images/v1/1488x2266.png",
+      "media": "(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+      "sha256": "9e7b6b0bf98fc3c31231d21f3e8d685bda71302bc3bceaae47a7f1b56f536ef9"
+    },
+    {
+      "width": 1133,
+      "height": 744,
+      "scale": 2,
+      "url": "/startup-images/v1/2266x1488.png",
+      "media": "(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)",
+      "sha256": "1d198e9b9bfb073b19c30906edfefb7210c63c642101d92ff74f986443e66fd3"
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "scale": 2,
+      "url": "/startup-images/v1/2048x2732.png",
+      "media": "(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+      "sha256": "6f07475f91a7a83f362c16847624f7acb2e12cd60d538e3d808a38aa9fe671ad"
+    },
+    {
+      "width": 1366,
+      "height": 1024,
+      "scale": 2,
+      "url": "/startup-images/v1/2732x2048.png",
+      "media": "(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)",
+      "sha256": "8aea804b09a1c0143d56f7aed7e9eb04bc5da80f58cf27f2435f1a0ffedb2619"
+    },
+    {
+      "width": 1032,
+      "height": 1376,
+      "scale": 2,
+      "url": "/startup-images/v1/2064x2752.png",
+      "media": "(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+      "sha256": "92b4a63c4e6f7f6ebab4eb36537aacf87ec47e91e3708f3ed5a313872c110220"
+    },
+    {
+      "width": 1376,
+      "height": 1032,
+      "scale": 2,
+      "url": "/startup-images/v1/2752x2064.png",
+      "media": "(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)",
+      "sha256": "41850f7acc0668bc144b7b0990b5d6be099b7579526aad57bb900098eede89e3"
+    },
+    {
+      "width": 834,
+      "height": 1210,
+      "scale": 2,
+      "url": "/startup-images/v1/1668x2420.png",
+      "media": "(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+      "sha256": "a2c51202efbcd51614c573be8711d56b512850533ea455d26d36acccf210d580"
+    },
+    {
+      "width": 1210,
+      "height": 834,
+      "scale": 2,
+      "url": "/startup-images/v1/2420x1668.png",
+      "media": "(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)",
+      "sha256": "6c435058e91c590aec0739980619d1c465ad1ed1bd7e2f720fbb15f11c050045"
+    }
+  ]
+}

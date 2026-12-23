@@ -1,0 +1,22 @@
+/* Shared presentation only. Callers retain events, drafts, focus and persistence.
+ * html/body/footer/attributes accept trusted application markup; escape user text.
+ * className is the migration adapter. New controls use variant and modifiers. */
+(() => {
+  'use strict';
+  const contracts = window.WorkoutUIContracts;
+  const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function button({action, html, variant='text', modifiers=[], className, attributes='', namespace='action'}) {
+    if (!contracts.button.namespaces.includes(namespace)) throw new Error('Unknown button action namespace: '+namespace);
+    if (!Object.hasOwn(contracts.button.variants, variant)) throw new Error('Unknown button variant: '+variant);
+    if (!Array.isArray(modifiers) || modifiers.some(v => !contracts.button.modifiers.includes(v))) throw new Error('Unknown button modifier');
+    const classes = className === undefined ? [contracts.button.variants[variant], ...modifiers].join(' ') : className;
+    return `<button type="button" class="${escape(classes)}" data-${namespace}="${escape(action)}" ${attributes}>${html}</button>`;
+  }
+  function sheet({title, body, footer='', large=false, headerRight='', variant='app', className='', headingHidden=false}) {
+    if (!Object.hasOwn(contracts.sheet.variants, variant)) throw new Error('Unknown sheet variant: '+variant);
+    const c = contracts.sheet.variants[variant];
+    if (c.compact) return `<div class="modal-backdrop ${c.overlay}" data-${c.namespace}="${c.backdropAction}"><section class="sheet ${c.panel}${className?' '+escape(className):''}" role="dialog" aria-modal="true" aria-label="${escape(title)}" tabindex="-1"><${c.headingTag} class="${headingHidden?'sr-only':c.heading}"><h2>${escape(title)}</h2></${c.headingTag}><div class="${c.body}">${body}</div></section></div>`;
+    return `<div class="${c.overlay}" data-${c.namespace}="${c.backdropAction}"><section class="${c.panel} ${large?'large':''}${className?' '+escape(className):''}" role="dialog" aria-modal="true" aria-label="${escape(title)}"><div class="sheet-drag-region" data-sheet-drag-region><button type="button" class="sheet-grabber" data-${c.namespace}="${c.closeAction}" aria-label="Close sheet" title="Drag down to close"><span class="${c.handle}"></span></button><${c.headingTag} class="${c.heading} sheet-heading"><span class="sheet-heading-side"></span><h2>${escape(title)}</h2><span class="sheet-heading-side">${headerRight}</span></${c.headingTag}></div><div class="${c.body}">${body}</div>${footer?`<${c.footerTag} class="${c.footer}">${footer}</${c.footerTag}>`:''}</section></div>`;
+  }
+  window.WorkoutUI = Object.freeze({button, sheet});
+})();

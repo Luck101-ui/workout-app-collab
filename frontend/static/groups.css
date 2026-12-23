@@ -1,0 +1,459 @@
+/* Continuous forum feed. Group browsing and goal management retain their own cards. */
+.groups-page{max-width:640px;margin:0 auto;padding-bottom:20px}
+.groups-private{color:var(--muted);font-size:.78rem;line-height:1.5;margin:4px 0 18px}
+.groups-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}
+.groups-heading h2{font-size:1.15rem;margin:0}
+.groups-heading .row{gap:2px}
+.groups-back{display:flex;align-items:center;gap:4px;color:var(--blue);min-height:44px}
+.groups-back .icon{width:20px}
+.group-list-card{border:1px solid var(--line);border-radius:var(--card-radius,18px);overflow:hidden;background:var(--deep)}
+.group-list{display:grid;gap:18px}
+.group-header{background:transparent}
+.group-forum>.groups-heading{margin:0 0 8px}
+.group-banner{height:96px;overflow:hidden;background:linear-gradient(160deg,#182f49,#557f93);color:#8eb8bb}
+.group-banner.small{height:86px}
+.group-banner svg{width:100%;height:100%;display:block}
+.group-banner circle{fill:#f8e8b1;opacity:.8}
+.group-banner path:nth-of-type(1){fill:#273d50}
+.group-banner path:nth-of-type(2){fill:#afc7ce}
+.group-banner path:nth-of-type(3){fill:#182f36}
+.group-banner.ocean{background:linear-gradient(160deg,#0c4559,#68aaa6)}
+.group-banner.sunrise{background:linear-gradient(160deg,#654665,#d59a72)}
+.group-banner.forest{background:linear-gradient(160deg,#1b473c,#739673)}
+.group-intro{padding:12px 0}
+.group-intro h2{font-size:1.35rem;margin:6px 0;overflow-wrap:anywhere}
+.group-intro p{font-size:.92rem;line-height:1.45;color:var(--muted);margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.group-intro small{color:var(--muted);font-size:.78rem}
+.group-badge,.group-beta{font-size:.7rem;display:inline-block;background:var(--blue-soft);color:var(--blue);border-radius:var(--control-radius,6px);padding:4px 7px;font-weight:600;vertical-align:middle}
+.group-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0}
+.group-shortcuts button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--blue);font-size:.75rem;border-radius:var(--control-radius,10px)}
+.group-shortcuts button[aria-pressed=true]{background:var(--blue-soft)}
+.group-shortcuts .icon{width:23px;height:23px}
+.group-list-open{width:100%;text-align:left;display:flex;flex-direction:column;gap:9px;padding:17px;overflow-wrap:anywhere}
+.group-list-title{font-size:1.12rem;font-weight:650}
+.group-list-open small{color:var(--muted)}
+.group-list-card>.secondary{margin:0 16px 16px}
+.groups-demo-invite{padding:20px;border:1px dashed var(--line);border-radius:var(--card-radius,16px);margin:24px 0 12px}
+.groups-demo-invite p{color:var(--muted);line-height:1.5;font-size:.9rem}
+.group-feed-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:12px 0}
+.group-feed-tools label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.8rem}
+.group-feed-tools select{padding:10px;font-size:.85rem;border:1px solid var(--line);max-width:190px;min-height:44px}
+.group-feed-tools>span{color:var(--muted);font-size:.72rem}
+.group-feed{display:block;border-top:1px solid var(--line)}
+.group-feed>.group-post{border-bottom:1px solid var(--line)}
+.group-post{border:0;background:transparent;border-radius:0;padding:18px 0 10px;min-width:0}
+.group-post-header{display:flex;align-items:center;gap:8px;margin-bottom:6px;min-width:0}
+.group-post-header>div{flex:1;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px}
+.group-post-header strong{font-size:.85rem;display:block;overflow-wrap:anywhere}
+.group-post-header small{display:block;color:var(--muted);font-size:.72rem;line-height:1.4}
+.group-post-header .group-avatar{width:28px;height:28px;font-size:.8rem}
+.group-avatar{background:var(--blue-soft);color:var(--blue);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:.95rem;font-weight:600}
+.group-post h3,.group-goal h3{margin:8px 0;font-size:1.06rem;line-height:1.4;overflow-wrap:anywhere}
+.group-post-title{font:inherit;font-weight:650;text-align:left;color:var(--text);width:100%;min-height:34px;overflow-wrap:anywhere}
+.group-post-text{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:.94rem}
+.group-post-actions{display:flex;justify-content:flex-start;gap:12px;padding:0;margin-top:6px}
+.group-post-actions button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.78rem;min-height:32px;min-width:44px;color:var(--muted);padding:4px 8px}
+.group-post-actions .icon{width:17px;height:17px}
+.group-post-actions button[aria-pressed=true]{color:var(--blue)}
+.group-pr{display:flex;gap:9px;padding:10px 12px;border-radius:var(--card-radius,3px);background:color-mix(in srgb,#e2a833 16%,var(--deep));border-left:3px solid #d7a431;margin:12px 0;font-size:.85rem}
+.group-pr>.icon{color:#d7a431;flex:none;width:22px}
+.group-pr strong{display:block;font-size:.88rem}
+.group-pr span{display:block;font-size:.78rem;margin-top:5px;overflow-wrap:anywhere}
+.group-workout-stats{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem;color:var(--muted);margin:10px 0 12px}
+/* Workout previews keep only the summary; the post window owns the full set list. */
+.group-post-workout{padding-top:12px;padding-bottom:6px}
+.group-post-workout .group-post-header{margin-bottom:2px}
+.group-post-workout h3{margin:2px 0 4px}
+.group-post-workout .group-post-title{min-height:28px;padding:0}
+.group-post-workout .group-pr{margin:4px 0 6px;padding:8px 10px}
+.group-post-workout .group-pr span{margin-top:3px}
+.group-post-workout .group-workout-stats{margin:6px 0 0;gap:4px 12px}
+
+.group-goal-highlight{display:flex;align-items:center;gap:12px;min-height:68px;margin:12px 0;padding:12px;border-left:3px solid #48b798;border-radius:var(--card-radius,3px);background:color-mix(in srgb,#48b798 12%,var(--bg))}
+.group-goal-trophy{display:flex;align-items:center;flex:none}
+.group-goal-trophy .icon{width:32px;height:32px;color:#48b798}
+.group-achieved-title{font-size:1.07rem;font-weight:650;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.group-poll{margin:14px 0}
+.group-poll-option{position:relative;isolation:isolate;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border:1px solid var(--line);border-radius:var(--card-radius,10px);text-align:left;padding:12px;margin-bottom:8px;overflow:hidden}
+.group-poll-option:before{content:'';position:absolute;inset:0;right:auto;width:var(--vote);z-index:-1;background:var(--blue-soft)}
+.group-poll-option[aria-pressed=true]{border-color:var(--blue)}
+.group-poll-option span{overflow-wrap:anywhere;font-size:.9rem}
+.group-poll-option small{white-space:nowrap;font-size:.73rem}
+.group-chat-preview{border-left:2px solid var(--line);padding-left:12px;color:var(--muted);margin:14px 0}
+.group-chat-preview p{font-size:.87rem;line-height:1.4;overflow-wrap:anywhere}
+.group-member{display:flex;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.group-member small{display:block;color:var(--muted);margin-top:5px}
+.group-compose-types{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.group-compose-types button{flex:1;padding:10px 7px;font-size:.8rem;min-height:44px}
+.group-compose-types button[aria-pressed=true]{background:var(--blue-soft);color:var(--blue)}
+.group-replies{padding:12px 0 20px}
+.group-reply{margin:12px 0;padding:12px;background:var(--deep);border-radius:var(--card-radius,12px);overflow-wrap:anywhere}
+.group-reply strong{font-size:.8rem}
+.group-reply p{white-space:pre-wrap;line-height:1.45;margin:8px 0}
+.group-reply small{color:var(--muted);font-size:.7rem}
+.group-replies.chat .group-reply{max-width:88%;margin-right:auto}
+.group-replies.chat .group-reply.own{margin-left:auto;margin-right:0;background:var(--blue-soft)}
+.group-snapshot{padding:16px 0;border-bottom:1px solid var(--line)}
+.group-snapshot h4{margin:18px 0 8px}
+.group-snapshot li{padding:5px 0;color:var(--muted);font-size:.9rem}
+.group-workout-pick{display:block;width:100%;text-align:left;padding:16px 8px;border-bottom:1px solid var(--line)}
+.group-workout-pick small{display:block;color:var(--muted);margin-top:7px}
+.profile-goals{border-bottom:1px solid var(--line);padding:0 0 24px;margin-bottom:24px}
+.profile-goals>.groups-heading{margin:0}
+.profile-goals>.groups-heading h2{min-width:0}
+.profile-goals-toggle{display:flex;align-items:center;gap:7px;min-height:44px;padding:0;font:inherit;text-align:left}
+.profile-goals-toggle>.icon{width:18px;height:18px;color:var(--muted);transform:rotate(-90deg)}
+.profile-goals-toggle[aria-expanded="true"]>.icon{transform:none}
+.profile-goals:has(.profile-goals-toggle[aria-expanded="false"]){padding-bottom:8px}
+#profile-goals-content{padding-top:12px}
+.group-goal{border:1px solid var(--line);background:var(--deep);padding:14px;border-radius:var(--card-radius,14px);margin:14px 0;overflow-wrap:anywhere}
+.group-goal .groups-heading{margin:0}
+.group-goal small{color:var(--muted);line-height:1.4}
+.group-goal.met .icon{color:#48b798;flex:none}
+.goal-progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:14px 0 10px}
+.goal-progress span{display:block;height:100%;background:var(--blue)}
+.group-goal.met .goal-progress span{background:#48b798}
+.group-goal p{margin:8px 0}
+.group-import{position:relative;text-align:center;cursor:pointer;display:block}
+.group-import input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.group-import:focus-within{outline:2px solid var(--blue);outline-offset:3px}
+.groups-page :is(input,select,button):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.groups-page+.bottom-nav .nav-item{min-width:0}
+@media(max-width:350px){.group-shortcuts button{font-size:.66rem}
+.group-feed-tools>span{max-width:52px;text-align:right}
+.group-feed-tools select{max-width:170px}
+}
+
+
+.profile-goals+.profile-calendar{border-top:0}
+
+
+/* Compact group header and feed options. */
+.group-masthead{--group-banner-height:60px;margin:0 calc(-1 * var(--screen-gutter));max-width:760px}.group-masthead>.group-banner{height:var(--group-banner-height)}.group-navigation{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 12px;min-height:48px}.group-navigation .row{gap:0}.group-navigation .icon-button{width:44px;min-width:44px;height:44px;padding:8px}.group-navigation .groups-back{padding:0 4px;font-size:.85rem}.group-forum .group-intro{padding:4px 0 8px}.group-intro h1{font-size:1.35rem;line-height:1.2;margin:2px 0 6px;overflow-wrap:anywhere}.group-forum .group-intro p{margin:0 0 5px;font-size:.88rem;line-height:1.4}.group-forum .group-feed-tools{padding:6px 0 10px}.group-feed-options{display:flex;align-items:center;gap:7px;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:var(--card-radius,20px);font-size:.85rem;color:var(--text)}.group-feed-options .icon{width:18px;height:18px}.group-options-section{border-bottom:1px solid var(--line);padding:8px 0 12px}.group-options-section h3{font-size:.85rem;color:var(--muted);margin:4px 0 8px;font-weight:500}.group-option-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;min-height:44px;padding:10px 4px;color:var(--text)}.group-option-row .icon{width:20px;height:20px;color:var(--blue)}.group-option-row[aria-pressed=true]{color:var(--blue)}.group-options-about{margin-top:18px;color:var(--muted);font-size:.85rem}.group-options-about .group-option-row{color:var(--blue)}
+
+
+/* Banner overlays: round back control and a shared navigation capsule. */
+/* Keep the compact banner and its controls pinned below the safe area. */
+.group-masthead{position:sticky;top:var(--safe-top);z-index:30;isolation:isolate;background:var(--bg)}.group-masthead .group-navigation{position:absolute;left:12px;right:12px;bottom:6px;min-height:48px;padding:0}.group-navigation>.groups-back,.group-navigation>.row{background:var(--surface);background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid color-mix(in srgb,var(--text) 16%,transparent);box-shadow:0 3px 14px #0005;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--text)}.group-navigation>.groups-back{width:48px;height:48px;min-width:48px;min-height:48px;border-radius:50%;padding:0;justify-content:center}.group-navigation>.groups-back .icon{width:24px;height:24px}.group-navigation>.row{border-radius:var(--control-radius,28px);padding:1px 4px;gap:0}.group-navigation>.row .icon-button{width:44px;height:44px;min-width:44px;min-height:44px;padding:10px;background:transparent;color:var(--text);border-radius:50%}.group-navigation button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.group-forum .group-intro{padding-top:10px}
+
+/* Compact group-list heading. */
+.screen:has(.groups-index)>.page-top{margin-bottom:0}.groups-index>.groups-heading{margin:0 0 8px}
+
+/* The opened group banner replaces the 60px page bar; cover the status inset while scrolling. */
+.group-masthead::before{content:"";position:absolute;inset:calc(-1 * var(--safe-top)) 0 0;background:var(--bg);z-index:-1;pointer-events:none}
+
+/* Compact group introduction; expansion is temporary for this visit. */
+.group-title-row{display:flex;align-items:center;gap:8px}
+.group-title-row h1{flex:1;min-width:0;margin:2px 0}
+.group-title-row>.icon-button{width:44px;min-width:44px;flex:none}
+.group-title-row [aria-expanded="true"] .icon{transform:rotate(180deg)}
+.group-forum .group-intro{padding-bottom:0}
+.group-intro #group-description{margin-top:4px}
+.group-feed-tools>.group-member-count{max-width:none;white-space:nowrap;flex-shrink:0;font-size:.78rem}
+
+.friends-page>.groups-heading{margin-top:16px}
+.friends-list{border-top:1px solid var(--line)}
+.friend-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);width:100%;min-width:0}
+.friend-open{display:flex;align-items:center;gap:14px;min-height:82px;padding:14px 0;flex:1;min-width:0;text-align:left;color:var(--text)}
+.friend-avatar{position:relative;display:grid;place-items:center;overflow:hidden;width:48px;height:48px;border-radius:50%;flex:none;background:var(--blue-soft);color:var(--blue);font-size:1.05rem;font-weight:650}
+.friend-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.friend-identity{flex:1;min-width:0;display:grid;gap:5px;overflow-wrap:anywhere}
+.friend-identity strong{font-size:1rem;font-weight:600}
+.friend-identity small{font-size:.75rem;color:var(--muted)}
+.friend-open>.icon{width:18px;height:18px;color:var(--muted);flex:none}
+.friend-add{min-width:44px;min-height:44px}
+.group-member>.friend-row{border:0}
+.friend-profile-heading{display:flex;align-items:center;gap:18px;padding:10px 0 22px;overflow-wrap:anywhere}
+.friend-profile-heading>.friend-avatar{width:72px;height:72px;font-size:1.5rem}
+.friend-profile-heading h2{font-size:1.4rem;margin:0 0 6px}
+.friend-profile-heading p{margin:0}
+.friend-profile-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0}
+.friend-profile-tabs button{flex:1;min-height:48px;padding:8px 4px;border-radius:0;color:var(--muted)}
+.friend-profile-tabs button[aria-pressed=true]{color:var(--blue);border-bottom:2px solid var(--blue)}
+.friend-common-group{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 0;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+.friend-common-group>span{min-width:0}
+.friend-common-group>.icon{flex:none}
+.friend-workout,.friend-goal{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.friend-workout-open{display:grid;gap:7px;text-align:left;width:100%;min-height:48px}
+.friend-workout-open small{color:var(--muted);font-size:.78rem}
+
+
+.friend-open>.icon,.friend-common-group>.icon{transform:rotate(-90deg)}
+
+/* One consistent post frame gives mixed social content a readable feed rhythm. */
+.group-feed{display:grid;gap:12px;border:0;padding:2px 0 16px}
+.group-feed>.group-post{background:color-mix(in srgb,var(--raised) 80%,var(--surface));border:1px solid color-mix(in srgb,var(--line) 65%,transparent);border-radius:var(--card-radius,14px);padding:14px 14px 8px}
+.group-post .group-post-header{display:flex;align-items:center;gap:8px;margin:0 0 4px;min-width:0}
+.group-author,.group-reply-author{display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;padding:0;text-align:left;color:var(--text)}
+.group-author{flex:1}
+.group-author .person-avatar{width:36px;height:36px}
+.group-author strong{min-width:0;font-size:.85rem;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.group-post-time{font-size:.72rem;white-space:nowrap;color:var(--muted);flex:none}
+.group-post-kind{color:var(--muted);font-size:.65rem;line-height:1.4;letter-spacing:.055em;text-transform:uppercase;margin:4px 0 5px}
+.group-post h3{margin:0 0 6px;font-size:1.08rem;line-height:1.35;letter-spacing:-.01em}
+.group-post .group-post-title{font:inherit;font-weight:700;line-height:inherit;min-height:44px;padding:0}
+.group-post .group-post-text{font-size:.88rem;line-height:1.5;color:color-mix(in srgb,var(--text) 84%,var(--bg));margin:6px 0 10px}
+.group-read-more{color:var(--blue);font-size:.82rem;min-height:44px;padding:4px 0}
+.group-post .group-post-actions{flex-wrap:wrap;margin:6px 0 0;padding:0}
+.group-post-actions button{border:0;border-radius:var(--control-radius,10px);font-size:.75rem;color:var(--muted);margin:0}
+.group-post-actions button[aria-pressed=true]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.group-post-actions .icon{width:17px;height:17px;flex:none}
+.group-post .group-pr,.group-post .group-goal-highlight{margin:8px 0;padding:10px;gap:9px;border-radius:var(--control-radius,8px);border-left-width:2px;min-height:0}
+.group-post .group-pr strong{font-size:.82rem;line-height:1.35}
+.group-post .group-pr span{margin-top:3px;font-size:.77rem;line-height:1.4}
+.group-post .group-goal-trophy .icon{width:23px;height:23px}
+.group-post .group-achieved-title{font-size:.9rem;font-weight:600;line-height:1.4}
+.group-post .group-workout-stats{margin:8px 0;font-size:.75rem;gap:4px 12px;line-height:1.4}
+.group-post .group-poll{margin:10px 0 6px}
+.group-post .group-poll-option{padding:10px;min-height:44px;margin-bottom:6px}
+.group-post .group-poll-option span{font-size:.85rem}
+.group-post .group-poll>p{font-size:.72rem;margin:8px 0}
+.group-post .group-chat-preview{display:flex;gap:9px;align-items:flex-start;padding:10px;margin:10px 0;border:0;border-radius:var(--control-radius,8px);background:color-mix(in srgb,var(--bg) 65%,transparent)}
+.group-chat-preview>.person-avatar{width:26px;height:26px}
+.group-chat-preview>div{min-width:0}
+.group-chat-preview small{font-size:.74rem;color:var(--text);font-weight:600}
+.group-chat-preview p{font-size:.8rem;line-height:1.45;margin:3px 0 0;color:var(--muted)}
+.group-post-detail{padding:0;border:0;background:transparent}
+.group-reply-author .person-avatar{width:28px;height:28px}
+.group-reply-author strong{font-size:.84rem}
+.group-reply>p{margin-top:5px}
+.group-demo-label{font-weight:600}
+.friend-bio{font-size:.95rem;line-height:1.5;color:var(--muted);margin:0 0 22px}
+.friend-profile-heading>.person-avatar.friend-avatar{width:72px;height:72px}
+@media(max-width:350px){.group-feed>.group-post{padding:12px 10px 8px}.group-post-actions button{font-size:.71rem;padding-inline:8px}.group-post-kind{font-size:.62rem}}
+
+/* The title is the section navigation. Keep one set of controls available while scrolling. */
+.social-header{container-type:inline-size;grid-template-rows:minmax(60px,auto) auto;row-gap:0}
+.social-header>.header-leading{grid-column:1;grid-row:1}
+.social-header>.header-actions{grid-column:3;grid-row:1}
+.social-title-area{grid-column:1 / -1;grid-row:2;min-width:0;padding:4px 0 20px}
+.social-page-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.social-sections{--social-section-gap:12px;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:baseline;gap:4px var(--social-section-gap);margin:0;padding:0}
+.social-section{min-width:44px;min-height:48px;padding:0 0 10px;position:relative;text-align:left;font-family:var(--theme-heading-font,inherit);font-size:1.625rem;line-height:1.25;letter-spacing:var(--theme-heading-tracking,-.025em);font-weight:500;color:var(--muted);border-radius:0;background:transparent}
+.social-section>span{white-space:nowrap}
+.social-section[aria-current=page]{color:var(--text);font-weight:700}
+.social-section-underline{position:absolute;left:calc(var(--social-section-index,0)*(100% + var(--social-section-gap))/3);bottom:0;width:24px;height:3px;border-radius:2px;background:var(--blue);pointer-events:none}
+.social-section:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+/* A rem-based breakpoint respects enlarged text and wider theme lettering. */
+@container(max-width:22rem){
+ .social-page-heading{position:static;width:auto;height:auto;margin:0 0 8px;overflow:visible;clip-path:none;white-space:normal;font-size:2.125rem;line-height:1.15;letter-spacing:var(--theme-heading-tracking,-.025em)}
+ .social-sections{--social-section-gap:18px}
+ .social-section{font-size:1rem;letter-spacing:0;min-height:44px;padding-bottom:7px}
+}
+.activity-feed{display:grid;gap:12px;margin-bottom:16px}
+.friend-activity-card{min-width:0;border:1px solid var(--line);border-radius:var(--card-radius,14px);background:var(--raised);padding:10px 14px 14px}
+.friend-activity-card>header{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.friend-activity-author{display:flex;align-items:center;gap:9px;text-align:left;min-width:0;min-height:44px;padding:0;color:var(--text)}
+.friend-activity-author .person-avatar{width:32px;height:32px;flex-shrink:0}
+.friend-activity-author strong{min-width:0;font-size:.86rem;overflow-wrap:anywhere}
+.friend-activity-card time{flex-shrink:0;font-size:.72rem;color:var(--muted);white-space:nowrap}
+.friend-activity-open{display:flex;flex-direction:column;gap:6px;min-height:44px;width:100%;text-align:left;padding:7px 0 0;color:var(--text)}
+.friend-activity-open>strong{font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+.friend-activity-kind{font-size:.7rem;color:var(--muted)}
+.friend-activity-summary,.friend-activity-exercises{font-size:.82rem;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.friend-activity-summary{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.friend-activity-exercises{font-size:.76rem}
+.friend-activity-milestone{display:flex;align-items:center;gap:7px;font-size:.76rem;line-height:1.4;color:var(--blue);overflow-wrap:anywhere}
+.friend-activity-milestone .icon{width:17px;height:17px;flex-shrink:0}
+.friend-activity-open small{padding-top:3px;max-width:100%;font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.activity-empty{text-align:center;padding:12px 0}.activity-empty>.text-button{display:block;margin:8px auto}
+.friends-directory>.groups-heading{margin:0 0 10px}
+.friends-contact-count{font-size:.85rem;font-weight:400;color:var(--muted);margin-left:5px}
+.friends-contact-search{display:flex;align-items:center;gap:8px;min-height:46px;background:var(--surface);border-radius:var(--control-radius,10px);padding:0 12px;margin-bottom:14px;color:var(--muted)}
+.friends-contact-search>.icon{width:20px;height:20px}
+.friends-contact-search input{flex:1;width:100%;min-width:0;min-height:46px;background:transparent;padding:10px 0;border:0;border-radius:0}
+.friends-contact-search:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.friends-contact-search input:focus-visible{box-shadow:none}
+.friends-directory-layout{display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:2px;align-items:start;position:relative}
+.friends-contacts{border:0;min-width:0}
+.friend-letter-section{min-width:0}
+.friend-letter-heading{font-size:.85rem;font-weight:600;color:var(--muted);background:var(--bg);margin:0;padding:8px 0;position:sticky;top:calc(var(--safe-top) + 60px);z-index:2;scroll-margin-top:calc(var(--safe-top) + 60px)}
+.friend-letter-heading:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.friends-contacts .friend-row{position:relative;border:0}
+.friends-contacts .friend-row::after{content:"";position:absolute;bottom:0;left:62px;right:0;height:1px;background:color-mix(in srgb,var(--line) 72%,transparent);pointer-events:none}
+.friends-contacts .friend-open{min-height:76px;padding:12px 0;gap:14px}
+.friends-contacts .friend-identity{gap:4px}
+.friends-contacts .friend-identity strong{font-weight:600;font-size:1rem}
+.friends-contacts .friend-identity small{font-size:.78rem;line-height:1.4}
+.friends-letter-index{position:sticky;top:calc(var(--safe-top) + 74px);align-self:start;display:flex;flex-direction:column;align-items:stretch;height:min(486px,calc(100dvh - var(--safe-top) - var(--safe-bottom) - var(--nav-height) - 96px));min-height:180px;touch-action:none;user-select:none;-webkit-user-select:none}
+.screen.has-active .friends-letter-index{height:min(486px,calc(100dvh - var(--safe-top) - var(--safe-bottom) - var(--nav-height) - 156px))}
+.friends-letter-index button,.friends-letter-index>span{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;min-width:0;padding:0;font-size:.66rem;line-height:1;font-weight:650;color:var(--blue)}
+.friends-letter-index>span{color:var(--muted);opacity:.45;font-weight:400}
+.friends-letter-index button:focus-visible{outline-offset:0;border-radius:3px;background:var(--blue-soft)}
+@media(max-width:350px){.friends-directory-layout{grid-template-columns:minmax(0,1fr) 28px}.friend-activity-card{padding-inline:10px}.friends-contacts .friend-open{gap:10px}.friends-contacts .friend-row::after{left:58px}}
+
+@media(max-height:600px){.friends-directory-layout{grid-template-columns:minmax(0,1fr)}.friends-letter-index{display:none}}
+
+/* Compact group administration keeps destructive actions separate from Save. */
+.group-management{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.group-management-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.group-management-actions>button{min-height:48px;padding:12px;white-space:normal;font-size:.875rem}
+.group-management-actions span{display:inline-block;margin-left:5px;color:var(--muted)}
+.group-management-danger{margin-top:12px}.group-management-danger>button{min-height:44px}
+.group-members-list{margin:12px 0}.group-member-row{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 0;border-bottom:1px solid var(--line)}
+.group-member-row:last-child{border-bottom:0}.group-member-person{display:flex;align-items:center;gap:12px;min-width:0;flex:1;text-align:left;min-height:44px}
+.group-member-person>span{min-width:0}.group-member-person strong{display:block;font-size:.9375rem;overflow-wrap:anywhere}.group-member-person small{display:block;font-size:.75rem;line-height:1.5;color:var(--muted);margin-top:4px}
+.group-member-person .person-avatar{flex:none;width:36px;height:36px}.group-member-row>button{flex-shrink:0;min-height:44px}.group-member-row>.secondary{min-width:52px;padding:8px 12px}
+@media(max-width:350px){.group-management-actions{grid-template-columns:1fr}.group-member-row{gap:8px}}
+
+.group-management-danger .danger,[data-action="groups-member-remove-prompt"]{color:var(--red)}
+
+/* A separate button keeps card navigation and management independent. */
+.group-list-card{position:relative}
+.group-list-card>.group-card-options{position:absolute;top:8px;right:8px;width:44px;min-width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--deep);color:var(--text);box-shadow:0 2px 8px #0003}
+
+/* Keep the directory visible before the first friend, without stacking invitations. */
+.friends-directory-layout.is-empty .friends-contacts{align-self:stretch;display:grid;place-items:center;border-block:1px solid var(--line)}
+.friends-empty-copy{padding:32px 12px;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.5}
+.friends-empty-copy p{margin:0 0 4px;color:var(--text);font-size:1rem;font-weight:600}
+.friends-directory-layout.is-empty .friends-letter-index{position:static;height:clamp(324px,calc(100dvh - var(--safe-top) - var(--safe-bottom) - 370px),432px)}
+.friends-directory-layout.is-empty .friends-letter-index>span{opacity:.7}
+.friends-local-note{margin:12px 0 0;font-size:.75rem}
+@media(max-height:600px){.friends-directory-layout.is-empty{grid-template-columns:minmax(0,1fr) 28px}.friends-directory-layout.is-empty .friends-letter-index{display:flex}}
+
+/* Goals owns planning; dashboard cards show the same records in summary. */
+.goals-workspace{max-width:720px;margin:0 auto;padding:4px 0 24px}
+.goal-filters{display:flex;gap:4px;width:100%;margin:4px 0 20px}
+.goal-filters button{flex:1;min-width:0;min-height:44px;padding:10px 5px;font-size:.8rem;white-space:normal}
+.goal-filters button[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue)}
+.goal-context .small{margin:12px 0 6px}
+.goal-note{white-space:pre-wrap;font-size:.9rem;line-height:1.5;margin:8px 0;overflow-wrap:anywhere}
+.goal-tool-links{display:grid;gap:8px}
+.goal-tool-links:empty{display:none}
+.goal-tool-links button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.goal-planning-fields{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0;padding:12px 0}
+.goal-planning-fields summary{cursor:pointer;min-height:32px;line-height:1.5}
+.goal-planning-fields[open] summary{margin-bottom:18px}
+.goal-widget-choices{border:0;padding:0;margin:16px 0;min-width:0}
+.goal-widget-choices legend{font-weight:600;margin-bottom:8px}
+.goal-widget-choices .setting-toggle span{overflow-wrap:anywhere;min-width:0}
+.goals-dashboard>.groups-heading{margin:0}
+.goals-dashboard .group-goal:last-child{margin-bottom:0}
+.goals-storage-note{margin-top:24px}
+
+/* Goal switching stays compact above the contextual dashboard. */
+.goal-focus-bar{display:flex;gap:8px;align-items:center;background:var(--deep);border:1px solid var(--line);border-radius:var(--card-radius,14px);padding:8px;margin:0 0 18px;min-width:0}
+.goal-focus-select{display:flex;gap:10px;align-items:center;text-align:left;min-width:0;flex:1;padding:8px;min-height:48px}
+.goal-focus-select>span{flex:1;min-width:0}
+.goal-focus-select small{display:block;color:var(--muted);font-size:.75rem;margin-bottom:4px}
+.goal-focus-select strong{display:block;overflow-wrap:anywhere;line-height:1.35}
+.goal-focus-select>.icon{flex:none;width:22px;height:22px;color:var(--blue)}
+.goal-focus-bar>.icon-button{flex:none;min-width:44px;min-height:44px}
+.goal-picker-list{display:grid;gap:4px}
+.goal-picker-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:16px 8px;min-height:60px}
+.goal-picker-row>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.goal-picker-row strong{display:block;line-height:1.4}
+.goal-picker-row small{display:block;color:var(--muted);margin-top:6px;line-height:1.4}
+.goal-picker-row>.icon{flex:none;color:var(--blue)}
+.goal-picker-row[aria-pressed=true]{background:var(--blue-soft);border-radius:var(--control-radius,10px)}
+.goal-picker-actions{display:grid;gap:8px;margin-top:20px}
+.goal-focus-panel{margin-bottom:20px}
+.goal-focus-panel h2,.goal-exercise-panel>h2{font-size:1.05rem;margin:0;line-height:1.4;overflow-wrap:anywhere}
+.goal-focus-panel .groups-heading{margin-top:0}
+.goal-focus-panel .group-goal{margin-top:8px}
+.goal-exercise-panel{margin:0 0 20px;min-width:0}
+.goal-exercise-panel>h2{margin-bottom:12px}
+.goal-exercise-panel .exchart-filters{flex-wrap:wrap}
+.goal-exercise-panel select{max-width:100%}
+
+/* Embedded progression belongs to the selected goal, not the home dashboard. */
+.goal-example{padding:16px;margin:16px 0;background:var(--deep);border:1px solid var(--line);border-radius:var(--card-radius,14px)}
+.goal-example h3{margin:4px 0;font-size:1.1rem}.goal-example p{line-height:1.45;margin:8px 0}.goal-example>.small{font-size:.8rem}
+.goal-progression-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.goal-progression-summary article{padding:14px;background:var(--deep);border:1px solid var(--line);border-radius:var(--card-radius,14px);min-width:0}
+.goal-progression-summary h3{font-size:.8rem;font-weight:500;color:var(--muted);margin:0 0 10px;line-height:1.4}
+.goal-progression-summary strong{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.goal-progression-summary p{font-size:.75rem;color:var(--muted);line-height:1.4;margin:8px 0 0}
+.goal-progression-widgets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.goal-progression-widgets .exercise-specific-card{margin:0}.goal-progression-widgets.is-expanded{grid-template-columns:minmax(0,1fr)}
+@media(max-width:620px){.goal-progression-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.goal-progression-summary article:last-child{grid-column:1/-1}.goal-progression-widgets{grid-template-columns:minmax(0,1fr)}}
+
+/* Shared identity rows wrap the name and keep Training readable at narrow widths.
+   Presence refreshes only its own slot, preserving focus, forms and scroll. */
+.person-name-status{display:flex;align-items:center;gap:.3rem .5rem;flex-wrap:wrap;min-width:0;max-width:100%;white-space:normal}
+.person-display-name{min-width:0;overflow-wrap:anywhere}
+.friend-identity strong{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.friend-training-status{display:inline-flex;flex:none;white-space:nowrap;align-items:center;gap:.3rem;font-size:.75rem;font-weight:500;color:light-dark(#147236,#77dfa0)}
+.friend-training-status:empty{display:none}
+.friend-training-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.friend-training-label{color:light-dark(#147236,#77dfa0);display:inline-flex;align-items:center;gap:.35rem}
+.friend-presence-profile{margin:12px 0 18px;padding:14px 0;border-block:1px solid var(--line)}
+.friend-presence-detail{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.friend-presence-detail>span{color:var(--muted);font-size:.85rem}
+.friend-presence-detail strong{font-size:.9rem;font-weight:500}
+.friends-sharing-action{display:flex;justify-content:flex-end;margin:4px 0}
+.presence-viewer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* Social shares the current History/library surfaces and quieter row hierarchy. */
+.activity-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin:0 0 12px}
+.activity-heading h2{font-size:1.15rem;font-weight:650;margin:0}
+.activity-heading>.icon-button{flex:none;margin-left:auto}
+.friend-activity-card{padding:12px 16px}
+.friend-activity-author{gap:10px;flex:1}
+.friend-activity-author .person-avatar{width:36px;height:36px}
+.friend-activity-open{gap:7px;padding-top:8px;border-radius:var(--control-radius,8px)}
+.friend-activity-open>strong{font-weight:650;letter-spacing:-.01em}
+.friend-activity-kind{font-size:.7rem;line-height:1.4}
+.friend-activity-open small{padding-top:5px}
+/* A single contact surface keeps short alphabet sections visually continuous. */
+.friends-contacts.social-surface{padding:4px 14px}
+.friend-letter-section{margin:0}
+.friend-letter-section+.friend-letter-section{border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.friend-letter-heading{position:static;background:transparent;padding:6px 0 0;font-size:.7rem;line-height:1.4;font-weight:600}
+.friend-contact-group{padding:0;min-width:0}
+.friends-contacts .friend-open{padding:10px 0;gap:12px;min-height:68px}
+.friends-contacts .friend-avatar{width:40px;height:40px}
+.friends-contacts .friend-identity strong{font-size:.95rem}
+.friends-contacts .friend-identity small{font-size:.75rem}
+.friends-contacts .friend-row::after{left:52px;background:color-mix(in srgb,var(--line) 55%,transparent)}
+.friends-contacts .friend-row:last-child::after{display:none}
+.friends-directory-layout.is-empty .friends-contacts{display:block;border:0}
+.friends-empty-copy{padding:28px 16px}
+.group-list{gap:14px}
+.group-list-open{padding:16px;gap:7px;line-height:1.45}
+.group-list-title{font-size:1.05rem;line-height:1.35;letter-spacing:-.01em}
+.group-list-description{font-size:.875rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.group-list-open small{font-size:.75rem;line-height:1.4;margin-top:2px}
+.group-list-card>.group-card-options{border:0;box-shadow:none;background:color-mix(in srgb,var(--deep) 92%,transparent)}
+.group-feed>.group-post{padding:12px 16px 8px}
+.group-post-kind{letter-spacing:0;text-transform:none;font-size:.7rem}
+.group-post h3{font-size:1rem}
+.group-post .group-post-title{font-weight:650}
+
+.group-post-actions button{border:0;background:transparent;border-radius:var(--control-radius,10px);padding-inline:8px}
+.group-post-actions button[aria-pressed=true]{background:var(--blue-soft)}
+@media(max-width:350px){.friend-activity-card,.group-feed>.group-post{padding-inline:12px}.friends-contacts.social-surface{padding-inline:12px}}
+
+/* Activity combines training posts and joined communities; each thread keeps its audience. */
+.activity-heading>div>span{font-size:.72rem;color:var(--muted)}
+.activity-heading>.row{flex-shrink:0;gap:2px}
+.activity-contexts{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;color:var(--muted);font-size:.72rem;margin:0 0 4px;min-width:0}
+.activity-context{font-size:inherit;color:var(--muted);text-align:left;min-height:44px;padding:4px 0;overflow-wrap:anywhere;max-width:100%}
+.activity-context:hover{color:var(--blue)}
+.friend-activity-card>.activity-contexts{margin-top:-5px;margin-bottom:-6px}
+.activity-workout .friend-activity-summary{color:var(--text);font-variant-numeric:tabular-nums;font-weight:550}
+.activity-workout .group-pr{margin:12px 0 8px;border-left:0;border-radius:var(--control-radius,10px)}
+.activity-caption,.activity-highlight{font-size:.86rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+.activity-highlight{color:var(--blue);font-weight:550}
+.activity-photo{display:block;width:100%;max-width:100%;max-height:430px;object-fit:contain;background:var(--deep);border-radius:var(--control-radius,10px);margin:12px 0;height:auto}
+.activity-achievement .friend-activity-open>strong{color:var(--blue)}
+.activity-feed .group-post-actions{flex-wrap:wrap;margin-top:6px}
+.activity-feed .group-post-actions button{flex:0 0 auto;font-size:.75rem}
+.activity-feed .group-pr strong{font-size:.82rem;line-height:1.4}
+.workout-post-audience{border:0;padding:0;margin:0 0 18px;min-width:0}
+.workout-post-audience legend{font-weight:650;padding:0 0 6px}
+.workout-post-audience input[type=checkbox]{width:22px;height:22px;flex-shrink:0;accent-color:var(--blue)}
+.workout-post-audience .setting-toggle{min-height:48px;gap:12px}
+.workout-photo-editor{margin:16px 0}
+.workout-photo-editor .group-import{cursor:pointer}
+.activity-empty{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+@media(max-width:350px){.activity-heading h2{font-size:1rem}.friend-activity-card>header{gap:4px}.friend-activity-card time{font-size:.65rem}.activity-feed .group-post-actions button{font-size:.7rem}.friend-activity-author strong{font-size:.8rem}}
+
+/* Outgoing Social content is a short-lived, noninteractive picture only. */
+.social-content-fade{position:fixed;overflow:hidden;contain:paint;pointer-events:none;z-index:20}
+
+.activity-feed:empty{display:none}.activity-caught-up{text-align:center;padding:0 16px;color:var(--muted);margin:24px 0}.activity-caught-up strong{display:block;color:var(--text);font-size:1.1em}.activity-caught-up p{margin:8px 0 0;font-size:.9em}.activity-new-posts{position:fixed;left:50%;transform:translateX(-50%);z-index:24;box-shadow:0 4px 16px #0003;max-width:calc(100vw - 32px);min-height:44px}.activity-new-posts[hidden],.activity-caught-up [hidden]{display:none}
+
+/* The Feed row's 44px button adds space below its visible title. */
+.activity-page:has(>.activity-feed:empty)>.activity-heading{margin-bottom:8px}
+.activity-page:has(>.activity-feed:empty)>.activity-caught-up{margin-top:8px}

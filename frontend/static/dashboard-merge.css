@@ -1,0 +1,138 @@
+/* Shared composition rules; each renderer supplies a deliberate compact view. */
+.dashboard-merged{padding:0;overflow:visible}
+.dashboard-merge-parts{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));min-width:0;padding:0;gap:4px}
+.dashboard-merge-part{min-width:0;padding:12px;border:0;border-radius:var(--merge-radius,18px);background:var(--deep);box-shadow:none}
+.dashboard-merge-part+.dashboard-merge-part{border:0}
+.dashboard-merge-part .focus-heading{gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.dashboard-merge-part .focus-heading h2{flex:1 1 100px;font-size:1.05rem;line-height:1.3}
+.dashboard-merge-expand{flex:none;color:var(--muted);width:44px;min-height:44px;padding:0}
+.dashboard-merge-part .focus-options{margin-left:0}
+.dashboard-merge-part .focus-lift-title{min-height:44px}
+.dashboard-merge-part .exercise-specific-card{display:grid;grid-template-columns:minmax(5.25rem,28%) minmax(0,1fr);grid-template-rows:minmax(55px,1fr) minmax(55px,1fr);align-items:start;gap:0 10px}
+.dashboard-merge-part .exercise-specific-card>header{grid-column:1;grid-row:2;display:flex;justify-content:space-between;align-self:start;line-height:1.35;padding-top:5px;min-width:0}
+.dashboard-merge-part .exercise-specific-card>header h3{font-size:.8rem}
+.dashboard-merge-part .exchart-value{font-size:1.7rem!important;line-height:1.1!important;margin:0!important;align-self:end;min-width:0;overflow-wrap:anywhere}
+.dashboard-merge-part .exchart-value span{display:inline-block;font-size:.75rem}
+.dashboard-merge-part .exercise-specific-chart,.dashboard-merge-part .focus-weight-chart{--tile-chart-label-size:.75rem;width:100%;height:110px;min-height:110px;max-height:none;margin:0}
+.dashboard-merge-part .exercise-specific-chart text,.dashboard-merge-part .focus-weight-chart text{font-size:.75rem}
+.dashboard-merge-part .exercise-specific-chart .exchart-dot{r:3px}
+.dashboard-merge-part .exercise-specific-chart polyline{opacity:1;stroke-linecap:round;stroke-linejoin:round}
+.dashboard-merge-part .exercise-specific-chart g:not(:last-of-type) .exchart-dot{opacity:0}
+.dashboard-merge-part .exercise-specific-chart g:is(:hover,:focus) .exchart-dot{opacity:1}
+.dashboard-merge-part .focus-weight-chart circle:not(:last-of-type){opacity:0}
+.dashboard-merge-part .focus-weight-summary{grid-template-columns:minmax(0,1fr);gap:5px;align-items:start;align-self:center;min-width:0}
+.dashboard-merge-part .focus-weight-current strong{font-size:1.7rem;line-height:1.1}
+.dashboard-merge-part .focus-weight-current small{display:inline-block;font-size:.75rem}
+.dashboard-merge-part .focus-merge-log{min-height:44px;padding:0 5px;font-size:.8rem;white-space:nowrap}
+.dashboard-merge-part .focus-weigh-in{padding:0;border:0;background:transparent;text-align:left;font-size:.8rem;line-height:1.35;flex-direction:column;align-items:flex-start;gap:1px;color:var(--muted)}
+.dashboard-merge-part .focus-weigh-in .focus-weigh-in-countdown{font-size:inherit;font-weight:400;line-height:inherit}
+
+.dashboard-merge-part .focus-weigh-in time,.dashboard-merge-part .focus-weigh-in-rule{display:none}
+.dashboard-merge-part .focus-weight-values summary{font-size:.8rem;min-height:44px}
+.dashboard-merge-part .empty.compact{padding:12px 0;min-height:0;font-size:.85rem;text-align:left}
+.dashboard-merge-part .empty.compact h3{font-size:.95rem}
+.dashboard-merge-part .basic-card{padding:0;margin:0;border:0;box-shadow:none;background:transparent}
+.dashboard-merge-part .basic-card>header{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between;margin:0 0 4px}
+.dashboard-merge-part .basic-card>header h3{flex:1 1 100px;font-size:1.05rem;line-height:1.3;margin:0}
+.dashboard-merge-part .basic-card>header .basic-tools{display:contents}
+.dashboard-merge-part .basic-card .core-metrics{margin:8px 0}
+.dashboard-merge-part .basic-card .core-metrics article{padding:4px;min-width:0}
+.dashboard-merge-part .basic-card .core-metrics strong{font-size:1.65rem}
+.dashboard-merge-part .basic-card .core-metrics span{font-size:.75rem;overflow-wrap:anywhere}
+.dashboard-merge-part .basic-bars{margin-top:4px}
+.dashboard-merge-part .basic-bar-row{margin:0 0 4px}
+.dashboard-merge-part .basic-bar-heading{min-height:44px}
+.dashboard-merge-part .basic-scale-note{margin:8px 0;font-size:.75rem}
+.merge-muscle-details{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.merge-muscle-details button{min-height:44px;font-size:.75rem;padding:0;text-align:left}
+.merge-weekly-bars{height:110px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;padding-top:28px;margin-top:6px;box-sizing:content-box}
+.merge-weekly-column{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;height:100%;font-size:.75rem;font-variant-numeric:tabular-nums}
+.merge-weekly-column>span{position:relative;flex:none;line-height:22px}
+.merge-weekly-column>i{display:block;width:100%;max-width:24px;flex:none;background:var(--blue);border-radius:3px 3px 0 0}
+.merge-weekly-range{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:8px}
+.dashboard-merge-actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.dashboard-merge-actions button{min-height:44px;font-size:.8rem}
+.dashboard-merge-form{min-width:0}
+.dashboard-merge-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.dashboard-merge-fields>.field{display:grid;grid-template-rows:1fr auto;gap:6px;min-width:0;margin:0}
+.dashboard-merge-fields>.field>span{line-height:1.35}
+.dashboard-merge-form .dashboard-merge-fields select{margin-top:0;padding-inline:8px;text-overflow:ellipsis}
+.dashboard-merge-form select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;margin-top:6px}
+.dashboard-merge-form>h3{font-size:1rem;margin:18px 0 6px}
+.dashboard-merge-form>.field{display:block;margin:12px 0}
+.dashboard-merge-preview{padding:0;margin-top:12px;max-width:420px}
+.dashboard-merge-preview [inert]{pointer-events:none}
+.dashboard-merge-availability{margin:14px 0}
+.dashboard-merge-availability summary{min-height:44px;display:flex;align-items:center}
+.dashboard-merge-availability li{font-size:.85rem;margin:8px 0;overflow-wrap:anywhere}
+.dashboard-merge-footer{display:flex;justify-content:space-between;gap:12px}
+.dashboard-merge-footer button{min-height:44px}
+.dashboard-full-widget{min-width:0}
+.dashboard-full-widget .basic-card{margin:0}
+.dashboard-full-widget .dashboard-module-body{display:block}
+.sheet.training-week-detail{height:var(--training-week-detail-height,var(--dashboard-medium-height))}
+@media(max-width:359px){.dashboard-merge-part{padding-inline:12px}.dashboard-merge-part .focus-heading h2{flex-basis:100%}.dashboard-merge-part .focus-heading .focus-lift-title{min-height:32px}.dashboard-merge-part .focus-heading .dashboard-merge-expand{margin-left:auto}.merge-weekly-bars{gap:3px}}
+@media(min-width:760px){.workout-dashboard .dashboard-merge-parts{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}}
+
+.dashboard-merge-part .exercise-specific-card>.exchart-value{grid-column:1;grid-row:1}
+.dashboard-merge-part .exercise-specific-card>:is(svg,p.empty){grid-column:2;grid-row:1 / 3;align-self:stretch}
+.dashboard-merge-part .exercise-specific-card>details{grid-column:1 / -1}
+
+/* Merged volume rows keep one accessible name/total pair; a clipped visual copy follows the fill. */
+.basic-volume-inline{--inline-fill:#246b9c;--inline-ink:#8bd2ff;--inline-track:#3b4249}
+html[data-color-scheme=light] .basic-volume-inline{--inline-ink:#15577f;--inline-track:#d2d5d8}
+.basic-volume-inline .basic-inline-bars{margin:4px 0 0;gap:0}
+.basic-volume-inline .basic-inline-row{position:relative;min-height:28px;height:2.15em;font-size:.8rem;font-weight:600;line-height:1.2}
+.basic-volume-inline .basic-bar-track{position:absolute;inset-inline:0;top:50%;transform:translateY(-50%);height:1.5em;min-height:20px;background:var(--inline-track);border-radius:4px}
+.basic-volume-inline .basic-bar.volume{background:var(--inline-fill)}
+.basic-volume-inline .basic-inline-labels{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;align-items:stretch;min-height:0;font:inherit;color:var(--inline-ink)}
+.basic-volume-inline .basic-inline-labels>button,.basic-volume-inline .basic-inline-labels>span{display:flex;align-items:center;min-width:0;min-height:28px;padding:0 8px;font:inherit;line-height:1.2;text-align:left;white-space:nowrap;color:inherit}
+.basic-volume-inline .basic-inline-labels>:last-child{min-width:44px;justify-content:flex-end;text-align:right}
+.basic-volume-inline .basic-inline-highlight{color:#fff;clip-path:inset(0 calc(100% - var(--volume-fill)) 0 0);pointer-events:none;user-select:none}
+.basic-volume-inline .basic-inline-labels>button:focus-visible{outline-offset:-2px;border-radius:4px;outline-color:var(--text)}
+
+/* A muscle pair uses a compact two-column region overview above its companion chart. */
+.dashboard-merge-muscle>.dashboard-merge-part{padding-block:8px}
+.basic-volume-inline .basic-inline-bars{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+@media(max-width:359px){.basic-volume-inline .basic-inline-bars{grid-template-columns:minmax(0,1fr)}}
+
+/* A merged card is one large tile; both halves share its available height. */
+.workout-dashboard .dashboard-merged>.dashboard-merge-parts{height:100%;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
+.workout-dashboard .dashboard-merged .dashboard-merge-part{min-height:0;overflow:auto;scrollbar-width:thin}
+.workout-dashboard .dashboard-merge-part>.dashboard-module-body,.workout-dashboard .focus-widget.is-merged{height:100%;min-height:0}
+.workout-dashboard .focus-widget.is-merged{display:flex;flex-direction:column}
+.workout-dashboard .focus-widget.is-merged>.focus-heading{flex:none}
+.workout-dashboard .focus-widget.is-merged>.exercise-specific-analytics{flex:1;min-height:0}
+.workout-dashboard .focus-widget.is-merged .exercise-specific-card{height:100%;min-height:110px;grid-template-rows:minmax(55px,1fr) minmax(55px,1fr)}
+.workout-dashboard .focus-widget.is-merged .exercise-specific-chart{height:100%;min-height:110px;max-height:100%;margin:0}
+.workout-dashboard .focus-widget.is-merged .exercise-specific-analytics:has(.exchart-values[open]){flex:none}
+.workout-dashboard .focus-widget.is-merged .exercise-specific-card:has(.exchart-values[open]){height:auto;grid-template-rows:55px 55px}
+@media(min-width:760px){.workout-dashboard .dashboard-merged>.dashboard-merge-parts{grid-template-rows:minmax(0,1fr)}}
+
+/* Bodyweight uses the same narrow summary / tall plot split as lift progression. */
+.dashboard-merge-part .focus-widget.is-merged[data-focus-widget="bodyweight-trend"]{display:grid;grid-template-columns:minmax(5.25rem,28%) minmax(0,1fr);grid-template-rows:auto minmax(110px,1fr);column-gap:10px}
+.dashboard-merge-part .focus-widget.is-merged[data-focus-widget="bodyweight-trend"]>.focus-heading{grid-column:1 / -1}
+.dashboard-merge-part .focus-widget.is-merged>.focus-weight-summary{grid-column:1;grid-row:2}
+.dashboard-merge-part .focus-widget.is-merged>:is(.focus-weight-chart,.empty){grid-column:2;grid-row:2}
+.dashboard-merge-part .focus-widget.is-merged>.focus-weight-chart{height:100%;min-height:110px;max-height:100%;margin:0}
+.workout-dashboard .dashboard-merge-part>.basic-merged-weekly{height:100%;display:flex;flex-direction:column}
+.workout-dashboard .basic-merged-weekly>header,.workout-dashboard .basic-merged-weekly>.merge-weekly-range{flex:none}
+.workout-dashboard .basic-merged-weekly>.merge-weekly-bars{flex:1;min-height:32px;height:auto;padding-top:22px;margin-top:4px}
+
+/* Stacked muscle bars fill toward the join; side-by-side cards retain compact rows. */
+@media(max-width:759px){
+.workout-dashboard .dashboard-merge-part>.basic-volume-inline{display:flex;flex-direction:column;height:100%;min-height:0;overflow:visible}
+.workout-dashboard .dashboard-merge-part>.basic-volume-inline>header{flex:none}
+.workout-dashboard .basic-volume-inline .basic-inline-bars{flex:1;min-height:92px;grid-template-rows:repeat(3,minmax(28px,36px));align-content:space-between;row-gap:4px}
+.workout-dashboard .basic-volume-inline .basic-inline-row{height:auto}
+.workout-dashboard .basic-volume-inline .basic-bar-track{height:calc(100% - 8px)}
+}
+@media(max-width:359px){
+ .workout-dashboard .basic-volume-inline .basic-inline-bars{min-height:188px;grid-template-rows:repeat(6,minmax(28px,36px))}
+}
+
+/* Only Edit mode marks the pair as one movable group; outlines do not shift content. */
+.workout-dashboard.is-editing .dashboard-module.dashboard-merged{
+ outline:1px dashed color-mix(in srgb,var(--blue) 55%,transparent);
+ outline-offset:3px;
+}

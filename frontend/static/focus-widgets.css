@@ -1,0 +1,76 @@
+/* Focus presets share existing card and theme foundations. */
+.focus-widget{min-width:0}.focus-heading{margin-bottom:16px}.focus-heading h2{margin:0;font-size:1.2rem}.focus-heading p{margin:6px 0 0}.focus-controls{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}.focus-controls label{flex:1 1 140px;min-width:0;font-size:.85rem}.focus-controls select{display:block;width:100%;min-width:0;margin-top:6px}.focus-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:16px 0}.focus-day{min-width:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:.8rem}.focus-day[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--surface))}.focus-day-indicator{color:var(--blue);font-size:.65rem}.focus-day-preview{min-height:145px;padding:14px;border:1px solid var(--line);border-radius:14px}.focus-day-preview h3,.focus-planned-workout h4{margin:0 0 12px}.focus-planned-workout+.focus-planned-workout{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}.focus-planned-workout ul{padding:0;list-style:none;margin:0 0 16px}.focus-planned-workout li{display:flex;gap:10px;margin:10px 0;overflow-wrap:anywhere}.focus-set-count{flex:none;color:var(--muted);font-variant-numeric:tabular-nums}.focus-planned-workout .primary{width:100%}.focus-widget .exercise-specific-card{margin:0;box-shadow:none}.focus-widget .exercise-specific-analytics{margin-top:12px}.focus-weight-summary{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}.focus-weight-summary strong{font-size:2rem;line-height:1.2}.focus-weight-summary small{font-size:1rem;font-weight:400}.focus-weight-summary p{margin:5px 0}.focus-next-log{font-size:.9rem}.focus-weight-chart{display:block;width:100%;height:auto}.focus-weight-chart polyline{fill:none;stroke:var(--blue);stroke-width:2.5}.focus-weight-chart circle{fill:var(--blue)}.focus-chart-grid{stroke:var(--line);stroke-width:1}.focus-weight-chart text{fill:var(--muted);font:10px system-ui}.focus-weight-values summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.focus-weight-values ul{padding:0;list-style:none}.focus-weight-values li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:5px 0}#focus-weight-form label{display:block;margin-bottom:18px}#focus-weight-form input{display:block;width:100%;margin-top:8px}.focus-widget button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:360px){.focus-week,.focus-calendar{gap:3px}.focus-weight-summary{flex-wrap:wrap}.focus-controls{gap:10px}.focus-day-preview{padding:12px}}
+
+.focus-heading.has-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.focus-heading.has-options h2{min-width:0;overflow-wrap:anywhere}.focus-options{flex:0 0 44px;width:44px;height:44px;color:var(--blue)}.focus-options svg{fill:currentColor}.focus-widget-settings{min-width:0}.focus-widget-settings .focus-controls,.focus-widget-settings .exchart-filters{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.focus-widget-settings label{min-width:0;font-size:.95rem}.focus-widget-settings select{width:100%;min-width:0;min-height:44px}.focus-widget-settings .exchart-filters{margin-top:18px}.focus-heading.has-options+.focus-week{margin-top:0}
+
+/* The dashboard uses one compact card; detailed exercise analytics keeps its expanded layout. */
+.focus-widget[data-focus-widget="lift-progression"] .focus-heading{margin-bottom:6px}
+.focus-widget .exercise-specific-analytics.is-compact{margin:0;padding:0}
+.focus-widget .is-compact .exercise-specific-card{padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.focus-widget .is-compact .exercise-specific-card header{align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.focus-widget .is-compact .exercise-specific-card h3{margin:0;font-size:.85rem;font-weight:500;color:var(--muted)}
+.focus-widget .is-compact .exchart-value{margin:6px 0 0;font-size:2rem;line-height:1.2}
+.focus-widget .is-compact .exercise-specific-chart{min-height:0;height:auto;max-height:240px;margin:8px 0 0}
+.focus-widget .is-compact .exchart-dot{fill:var(--card,var(--surface))}
+
+.focus-lift-title{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:100%;padding:0;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;font-weight:inherit;text-align:left;cursor:pointer}
+.focus-lift-title span{min-width:0;overflow-wrap:anywhere}.focus-lift-title svg{flex:none;color:var(--muted)}
+.focus-lift-field{min-width:0}.focus-field-label{display:block;font-size:.95rem}
+.focus-lift-select{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.focus-lift-select span{min-width:0;overflow-wrap:anywhere}.focus-lift-select svg{flex:none}
+
+/* Bodyweight shares the compact progression chart, with logging and its next due time above it. */
+.focus-widget[data-focus-widget="bodyweight-trend"] .focus-heading{margin-bottom:6px}
+.focus-weight-summary{display:grid;grid-template-columns:minmax(min-content,1fr) minmax(0,1.35fr);gap:12px;align-items:start;margin:0}
+.focus-weight-current{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:6px}
+.focus-weight-current>.text-button{min-height:44px;padding:0;font-size:.85rem;text-align:left}
+.focus-weight-amount{white-space:nowrap}
+.focus-weight-current small{color:var(--muted)}
+.focus-weigh-in{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.72rem;overflow-wrap:anywhere}
+.focus-weigh-in-label,.focus-weigh-in-rule{color:var(--muted)}
+.focus-weigh-in .focus-weigh-in-countdown{font-size:.85rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.focus-weight-chart{min-height:0;height:auto;max-height:240px;margin:8px 0 0}
+.focus-weight-chart circle{fill:var(--card,var(--surface));stroke:var(--blue);stroke-width:2.5}
+.focus-widget-settings input[type=time]{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:44px;margin-top:6px}
+@media(max-width:360px){.focus-weight-summary{gap:8px}.focus-weigh-in{padding:8px}.focus-weight-summary strong{font-size:1.8rem}.focus-weigh-in .focus-weigh-in-countdown{font-size:.8rem}}
+
+/* Empty days separate starting a live session from planning a reusable workout. */
+.focus-day-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.focus-day-actions>button{flex:1 1 auto;min-height:44px}
+
+/* Individual trend tiles have their own layout, separate from merged cards. */
+.focus-widget[data-widget-size]:where([data-focus-widget="lift-progression"],[data-focus-widget="bodyweight-trend"]):where(:not([data-widget-size="detail"])){height:100%;min-height:0;display:flex;flex-direction:column}
+.focus-widget[data-widget-size]>.focus-heading{flex:none}
+.focus-widget[data-widget-size]:where(:not([data-widget-size="detail"]))>.exercise-specific-analytics{flex:1;min-height:0}
+.focus-widget[data-widget-size]:where(:not([data-widget-size="detail"])) .exercise-specific-card{height:100%;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:4px}
+.focus-widget[data-widget-size]:where(:not([data-widget-size="detail"])) .exercise-specific-card>header{grid-row:1}
+.focus-widget[data-widget-size]:where(:not([data-widget-size="detail"])) .exchart-value{grid-row:2;margin:0}
+.focus-widget[data-widget-size]:where(:not([data-widget-size="detail"])) .exercise-specific-chart{grid-row:3;width:100%;height:100%;min-height:0;max-height:none;margin:0}
+.focus-widget[data-widget-size]:where(:not([data-widget-size="detail"])) .exercise-specific-card>details{display:none}
+.focus-widget:is([data-widget-size="small"],[data-widget-size="medium"]) .exercise-specific-card{grid-template-columns:minmax(0,36%) minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:8px;align-items:center}
+.focus-widget:is([data-widget-size="small"],[data-widget-size="medium"]) .exercise-specific-card>header{grid-column:1;grid-row:2;align-self:start}
+.focus-widget:is([data-widget-size="small"],[data-widget-size="medium"]) .exchart-value{grid-column:1;grid-row:1;align-self:end;font-size:1.6rem;overflow-wrap:anywhere}
+.focus-widget:is([data-widget-size="small"],[data-widget-size="medium"]) .exercise-specific-chart{grid-column:2;grid-row:1/3;--tile-chart-label-size:12px}
+.focus-widget[data-widget-size="small"] .focus-heading{margin:0;gap:4px}
+.focus-widget[data-widget-size="small"] .focus-heading h2{font-size:1rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.focus-widget[data-widget-size="small"] .focus-lift-title span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.focus-widget[data-widget-size="small"] .exchart-value{font-size:1.35rem;line-height:1.1}
+.focus-widget[data-widget-size="small"] .exercise-specific-card>header h3{font-size:.65rem}
+.focus-widget[data-widget-size="small"] .exercise-specific-chart text{display:none}
+.focus-widget[data-widget-size="small"] .exercise-specific-chart .exchart-dot{r:3px}
+.focus-widget[data-widget-size="large"]>.focus-weight-chart{flex:1;width:100%;height:100%;min-height:0;max-height:none}
+.focus-widget[data-widget-size]:where(:not([data-widget-size="detail"]))>.focus-weight-values{display:none}
+.focus-widget[data-widget-size]:where(:not([data-widget-size="detail"]))>.focus-weight-values+p{display:none}
+.focus-widget:is([data-widget-size="small"],[data-widget-size="medium"])[data-focus-widget="bodyweight-trend"]{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0 8px}
+.focus-widget:is([data-widget-size="small"],[data-widget-size="medium"])[data-focus-widget="bodyweight-trend"]>.focus-heading{grid-column:1/-1}
+.focus-widget:is([data-widget-size="small"],[data-widget-size="medium"])>.focus-weight-summary{grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.focus-widget:is([data-widget-size="small"],[data-widget-size="medium"]) .focus-weight-current{gap:0}
+.focus-widget:is([data-widget-size="small"],[data-widget-size="medium"]) .focus-weight-current strong{font-size:1.5rem}
+.focus-widget:is([data-widget-size="small"],[data-widget-size="medium"]) .focus-weight-current>.text-button{font-size:.75rem;min-height:32px}
+.focus-widget:is([data-widget-size="small"],[data-widget-size="medium"])>.focus-weight-chart{grid-column:2;grid-row:2;width:100%;height:100%;min-height:0;max-height:100%;margin:0;--tile-chart-label-size:12px}
+.focus-widget:is([data-widget-size="small"],[data-widget-size="medium"])>.small.muted{display:none}
+.focus-widget[data-widget-size="medium"] .focus-weigh-in{padding:0;background:none;border:0;font-size:.65rem}
+.focus-widget[data-widget-size="medium"] .focus-weigh-in :is(time,.focus-weigh-in-rule){display:none}
+.focus-widget[data-widget-size="small"] .focus-weigh-in,.focus-widget[data-widget-size="small"] .focus-weight-chart text{display:none}
+.focus-widget[data-widget-size="small"] .focus-weight-current strong{font-size:1.25rem}

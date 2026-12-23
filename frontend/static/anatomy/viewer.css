@@ -1,0 +1,235 @@
+.anatomy-controls,.anatomy-metric-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}
+.anatomy-controls label,.anatomy-metric-controls label{display:grid;gap:6px;font-size:.8rem;color:var(--muted)}
+.anatomy-controls select,.anatomy-metric-controls select{width:100%;font-size:.9rem;min-height:44px}
+.anatomy-stage{height:420px;max-height:55dvh;min-height:280px;position:relative;background:radial-gradient(ellipse at center,#475052 0,#30383b 55%,#272f35 100%);border-radius:12px;overflow:hidden}
+.anatomy-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.anatomy-stage canvas:active{cursor:grabbing}
+.anatomy-loading{position:absolute;inset:45% 0 auto;text-align:center;pointer-events:none;color:var(--muted)}
+.anatomy-camera{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.anatomy-camera button{min-width:54px;min-height:44px;padding:8px 12px;border-radius:8px;background:var(--deep);font-size:.85rem;color:var(--blue)}
+.anatomy-gesture{font-size:.75rem;color:var(--muted);text-align:center;margin:6px 0 14px}
+.anatomy-reveal{display:flex;align-items:center;gap:10px;font-size:.85rem;min-height:44px;margin-bottom:12px}
+.anatomy-reveal input{margin:0}.anatomy-legend,.anatomy-status{font-size:.85rem;line-height:1.5;margin:12px 0}.anatomy-legend{color:var(--muted)}
+.anatomy-details{border-top:1px solid var(--line);font-size:.85rem;line-height:1.5;padding:4px 0}
+.anatomy-details summary{min-height:44px;padding:12px 0;cursor:pointer}.anatomy-details ul{padding-left:20px}.anatomy-details li{margin:8px 0}
+.anatomy-controls [hidden],.anatomy-metric-controls[hidden],.anatomy-metric-controls [hidden]{display:none}
+@media(min-width:600px){.anatomy-controls,.anatomy-metric-controls{grid-template-columns:1fr 1fr}.anatomy-stage{height:510px}}
+
+.anatomy-layers{display:flex;flex-wrap:wrap;gap:14px;border:0;padding:10px 0;margin:0}.anatomy-layers legend{font-size:.85rem;color:var(--muted)}.anatomy-layers label{display:flex;align-items:center;gap:6px;font-size:.85rem}.anatomy-controls input[type="search"]{width:100%;box-sizing:border-box;min-height:44px;margin:6px 0 10px;padding:10px;border:0;border-radius:8px;background:var(--surface);color:inherit}
+
+.anatomy-browse{margin:10px 0 0}.anatomy-browse summary{font-size:.85rem;color:var(--muted);padding:4px 0;cursor:pointer}.anatomy-controls .anatomy-reveal{display:flex;align-items:center;gap:8px}
+
+.anatomy-pickers{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}.anatomy-result-count{font-size:.75rem;color:var(--muted);margin:6px 0}.anatomy-controls input[type="search"]{margin:0 0 10px}.anatomy-controls>[data-anatomy-target-label]{min-width:0}
+
+@media(max-width:599px){.anatomy-stage{height:clamp(280px,calc(100dvh - 520px),420px)}}
+
+/* Model-first layout with camera controls independent of view options. */
+.anatomy-view-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0}.anatomy-view-tabs button{min-height:44px;padding:8px 4px;font-size:.78rem;color:var(--muted);background:var(--deep);border-radius:8px}.anatomy-view-tabs [aria-pressed=true]{background:var(--blue-soft);color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.anatomy-stage{height:clamp(340px,52dvh,540px);max-height:none;min-height:340px}.anatomy-navigation{position:absolute;inset:0;pointer-events:none}.anatomy-navigation button,.anatomy-navigation input{pointer-events:auto;touch-action:none}.anatomy-navigation button{width:44px;height:44px;border-radius:9px;background:var(--deep);color:var(--blue);font-size:1.35rem}
+.anatomy-zoom{position:absolute;left:6px;top:6px;display:flex;gap:0}
+.anatomy-navigation .anatomy-zoom button{position:relative;isolation:isolate;border:0;background:transparent;color:var(--blue);border-radius:10px;font-size:1rem;box-shadow:none;padding:0}.anatomy-navigation .anatomy-zoom button::before{content:"";position:absolute;inset:6px;z-index:-1;border:1px solid var(--line);border-radius:8px;background:var(--raised);box-shadow:0 1px 4px #0002;pointer-events:none}
+.anatomy-pan-x{position:absolute;bottom:0;left:12px;right:12px;height:44px;display:flex;align-items:center}
+.anatomy-pan-y{position:absolute;right:0;top:12px;bottom:56px;width:44px}
+.anatomy-navigation input[type="range"]{appearance:none;-webkit-appearance:none;box-sizing:border-box;min-width:0;min-height:0;height:44px;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer;touch-action:none}
+.anatomy-pan-x input{width:100%}.anatomy-pan-y input{position:absolute;left:50%;top:50%;width:var(--pan-track-length,200px);transform:translate(-50%,-50%) rotate(-90deg);writing-mode:horizontal-tb;direction:ltr}
+.anatomy-navigation input[type="range"]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:4px}
+.anatomy-navigation input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:-7px;border:2px solid var(--raised);border-radius:50%;background:var(--blue);box-shadow:0 1px 4px #0004}
+.anatomy-navigation input[type="range"]::-moz-range-track{height:4px;background:var(--line);border-radius:4px}
+.anatomy-navigation input[type="range"]::-moz-range-thumb{width:14px;height:14px;border:2px solid var(--raised);border-radius:50%;background:var(--blue)}
+.anatomy-navigation input:focus-visible{outline:2px solid var(--blue);outline-offset:-4px;border-radius:8px}.anatomy-navigation button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.anatomy-view-options{background:var(--raised);border:1px solid var(--line);padding:16px;border-radius:14px;margin:16px 0}.anatomy-view-options h3{margin:0 0 14px}.anatomy-view-options .anatomy-controls{grid-template-columns:minmax(0,1fr)}.anatomy-controls>label[hidden]{display:none}.anatomy-pickers{grid-template-columns:minmax(0,1fr)}.anatomy-browse .anatomy-camera{justify-content:flex-start}.anatomy-display-options{margin-top:12px}.anatomy-view-options .anatomy-layers{border:0;padding:8px 0;gap:10px}.anatomy-view-options .anatomy-layers label{min-height:44px;display:flex;align-items:center}.anatomy-view-options .anatomy-status{font-weight:550}.anatomy-view-options a{overflow-wrap:anywhere}.anatomy-navigation .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.anatomy-fatigue-scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0;font-size:.7rem;text-align:center}
+.anatomy-fatigue-scale[hidden]{display:none}.fatigue-swatch{display:block;height:12px;border-radius:4px;border:1px solid #ffffff40;margin-bottom:5px}
+.anatomy-fatigue-scale strong,.anatomy-fatigue-scale small{display:block;font-size:inherit;line-height:1.4;overflow-wrap:anywhere}.anatomy-fatigue-scale small{color:var(--muted)}
+.fatigue-targets strong{font-weight:550}
+
+/* Compact camera / canvas / contextual controls. Menu stays inside the model window. */
+.anatomy-camera[aria-label="Model camera"]{margin:8px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.anatomy-camera[aria-label="Model camera"] button{min-width:0;padding:8px 4px}
+.anatomy-menu{position:absolute;top:6px;right:6px;z-index:5;color:var(--text);max-width:calc(100% - 12px)}
+.anatomy-menu>summary{list-style:none;width:44px;height:44px;margin-left:auto;display:flex;justify-content:center;align-items:center;cursor:pointer;border-radius:10px;background:var(--raised);color:var(--blue);font-weight:700;letter-spacing:2px;border:1px solid var(--line)}
+.anatomy-menu>summary::-webkit-details-marker{display:none}
+.anatomy-menu>summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.anatomy-menu-content{width:310px;max-width:100%;box-sizing:border-box;max-height:calc(clamp(340px,52dvh,540px) - 62px);overflow:auto;overscroll-behavior:contain;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:4px;box-shadow:0 6px 20px #0005}
+.anatomy-menu h3{font-size:.85rem;margin:4px 0 8px}.anatomy-menu .anatomy-view-tabs{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 12px}
+.anatomy-menu .anatomy-display-options{border-top:1px solid var(--line);padding-top:12px;margin:0}
+.anatomy-menu .anatomy-layers{display:block;padding:0}.anatomy-menu .anatomy-layers legend{display:none}
+.anatomy-menu .anatomy-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:.82rem;margin:0;color:var(--text)}
+.anatomy-menu .core-switch{flex-shrink:0}.anatomy-selection-options{border-top:1px solid var(--line);margin-top:8px;padding-top:4px;font-size:.82rem}.anatomy-selection-options>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--blue)}
+.anatomy-selection-options label:has(input[type="search"]){display:grid;gap:6px}.anatomy-selection-options input[type="search"]{width:100%;min-width:0;box-sizing:border-box;font-size:.85rem}
+.anatomy-view-options{background:none;border:0;border-radius:0;padding:0;margin:8px 0 0;min-width:0}
+.anatomy-view-options .anatomy-controls{margin:0;gap:0}.anatomy-view-options .anatomy-pickers{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr) auto;align-items:end;gap:6px}
+.anatomy-pickers label{min-width:0;font-size:.7rem;gap:4px}.anatomy-pickers select{min-width:0;width:100%;font-size:.78rem;padding:8px 20px 8px 6px;text-overflow:ellipsis}
+.anatomy-muscle-steps{display:flex;gap:2px;justify-content:flex-end}.anatomy-muscle-steps button{width:44px;height:44px;padding:0;background:var(--deep);color:var(--blue);border-radius:8px;font-size:1.4rem}
+.anatomy-view-options .anatomy-status{font-size:.78rem;margin:10px 0 4px}.anatomy-view-options .anatomy-legend{font-size:.75rem;margin:4px 0 10px}
+.anatomy-pan-y{top:58px}.anatomy-menu [hidden]{display:none!important}
+.anatomy-reference{padding:16px;font-size:.85rem;line-height:1.5}.anatomy-reference summary{min-height:44px;cursor:pointer}.anatomy-reference a{overflow-wrap:anywhere}.anatomy-reference ul{padding-left:20px}
+
+.anatomy-view-options>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Compact Explore fields; retain accessible names and generous menu hit area. */
+.anatomy-pickers .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+.anatomy-view-options .anatomy-pickers{align-items:center}
+.anatomy-view-options .anatomy-pickers label{min-height:44px;display:flex;align-items:center;gap:0}
+.anatomy-view-options .anatomy-pickers select{box-sizing:border-box;height:36px;min-height:36px;line-height:normal;font-size:.78rem;padding:6px 20px 6px 8px;border-radius:8px}
+.anatomy-muscle-steps{height:44px;align-items:center}
+.anatomy-muscle-steps button{position:relative;width:36px;height:36px;min-height:36px;box-sizing:border-box;font-size:1.2rem}
+.anatomy-muscle-steps button::after{content:"";position:absolute;inset:-4px 0}
+.anatomy-view-options [hidden]{display:none!important}
+.anatomy-menu>summary{position:relative;isolation:isolate;box-sizing:border-box;border:0;background:transparent;letter-spacing:normal;border-radius:10px;padding:0}
+.anatomy-menu>summary::before{content:"";position:absolute;inset:6px;z-index:-1;border:1px solid var(--line);border-radius:8px;background:var(--raised);box-shadow:0 1px 4px #0002;pointer-events:none}
+
+/* History intervals and numeric green scale. */
+.anatomy-metric-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.anatomy-metric-controls label{display:grid;gap:6px;font-size:.78rem;min-width:0}
+.anatomy-metric-controls select{width:100%;min-width:0;min-height:44px;padding:8px;font-size:.85rem}
+.anatomy-range{grid-column:1/-1;font-size:.75rem;color:var(--muted);line-height:1.5;margin:0}
+.anatomy-history-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:.8rem;margin-top:8px}
+.anatomy-history-controls .core-switch{flex:none}
+.anatomy-volume-scale{display:flex;gap:12px;margin:14px 0;font-size:.75rem;color:var(--muted)}
+.volume-scale-zero{width:30px;text-align:center}.volume-scale-zero>span,.volume-scale-positive>div{display:block;height:14px;border:1px solid var(--line);border-radius:5px;margin-bottom:5px}
+.volume-scale-positive{flex:1;min-width:0}.volume-scale-positive>p{display:flex;justify-content:space-between;gap:12px;margin:0}.anatomy-volume-scale>p{margin:0}
+
+.anatomy-history-note{font-size:.78rem;color:var(--muted);line-height:1.5}.anatomy-history-note summary{min-height:44px;cursor:pointer;padding:10px 0;color:var(--blue)}.anatomy-history-note p{margin:0 0 12px}
+@media(max-width:380px){.anatomy-metric-controls{grid-template-columns:minmax(0,1fr)}}
+
+/* Camera presets share the compact overlay style of zoom and viewer options. */
+.anatomy-camera[aria-label="Model camera"]{position:absolute;left:6px;top:50px;bottom:48px;z-index:2;display:flex;flex-direction:column;justify-content:flex-start;gap:0;width:44px;max-height:176px;margin:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.anatomy-camera[aria-label="Model camera"] button{position:relative;isolation:isolate;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;background:transparent;border-radius:10px;font-size:.65rem;color:var(--blue)}
+.anatomy-camera[aria-label="Model camera"] button::before{content:"";position:absolute;inset:4px;z-index:-1;border:1px solid var(--line);border-radius:8px;background:var(--raised);box-shadow:0 1px 4px #0002;pointer-events:none}
+.anatomy-camera[aria-label="Model camera"] button:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.anatomy-menu-content{max-height:calc(var(--anatomy-stage-height,340px) - 62px)}
+.anatomy-context-options{border-top:1px solid var(--line);padding-top:12px;margin:0 0 12px;font-size:.8rem}
+.anatomy-context-options>[data-anatomy-exercise-label]{display:grid;gap:6px}
+.anatomy-context-options select{width:100%;min-width:0;min-height:44px;font-size:.85rem}
+.anatomy-context-options .anatomy-status{font-size:.78rem;margin:10px 0 4px}
+.anatomy-context-options .anatomy-legend{font-size:.75rem;margin:4px 0 10px}
+.anatomy-context-button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:44px;text-align:left;border-radius:8px;background:var(--deep);padding:0 10px;font-size:.78rem;color:var(--blue)}
+.anatomy-context-button>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.anatomy-context-button>span:last-child{flex:none}
+/* Use the actual remaining space, including browser chrome and safe areas. */
+.training-screen .anatomy-stage{flex:1 1 0;height:auto;min-height:0;max-height:none}
+.training-screen .anatomy-view-options{flex:none;margin-top:6px;min-height:44px}
+.training-screen .anatomy-view-options .anatomy-controls{grid-template-columns:minmax(0,1fr)}
+
+/* Short landscape views keep one full camera target available in the rail. */
+.anatomy-stage-compact .anatomy-camera[aria-label="Model camera"]{bottom:6px}
+.anatomy-stage-compact .anatomy-pan-x{left:56px}
+.anatomy-stage-compact .anatomy-pan-y{top:50px;bottom:44px}
+
+/* History modes show their scales in the bottom row, without camera presets. */
+.anatomy-camera[aria-label="Model camera"][hidden]{display:none}
+.anatomy-stage-compact:has(>.anatomy-camera[hidden]) .anatomy-pan-x{left:12px}
+.anatomy-view-options>.anatomy-fatigue-scale{margin:0;min-height:44px;align-content:center;gap:4px}
+.anatomy-view-options .fatigue-swatch{height:10px;margin-bottom:3px}
+.anatomy-view-options>.anatomy-volume-scale{margin:0;min-height:44px;align-items:center}
+@media(max-width:360px){.anatomy-view-options>.anatomy-fatigue-scale{gap:2px;font-size:.6rem}}
+
+/* Close the visual gap while preserving two separate 44px zoom targets. */
+.anatomy-navigation .anatomy-zoom button:first-child{padding-left:6px}
+.anatomy-navigation .anatomy-zoom button:last-child{padding-right:6px}
+.anatomy-navigation .anatomy-zoom button:first-child::before{inset:6px 2px 6px 6px}
+.anatomy-navigation .anatomy-zoom button:last-child::before{inset:6px 6px 6px 2px}
+.anatomy-range-rail{position:absolute;z-index:3;left:6px;top:50px;width:88px;display:flex;flex-direction:column}
+.anatomy-range-rail[hidden],.anatomy-range-popover[hidden]{display:none}
+.anatomy-range-rail>button{position:relative;isolation:isolate;min-height:44px;width:88px;padding:8px 7px;border-radius:10px;color:var(--blue);font-size:.7rem;line-height:1.15;overflow-wrap:anywhere}
+.anatomy-range-rail>button::before{content:"";position:absolute;inset:3px 6px;z-index:-1;border:1px solid var(--line);border-radius:8px;background:var(--raised);box-shadow:0 1px 4px #0002;pointer-events:none}
+.anatomy-range-rail>[data-range-open=phases]{font-size:.65rem}
+.anatomy-range-rail>[aria-pressed=true]::before{border-color:var(--blue)}
+.anatomy-range-popover{position:fixed;z-index:100;display:flex;flex-direction:column;background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0005;overflow:hidden}
+.anatomy-range-popover>header{display:flex;align-items:center;gap:4px;flex:none;border-bottom:1px solid var(--line);padding:0 4px 0 12px}
+.anatomy-range-popover h3{flex:1;min-width:0;margin:0;font-size:.9rem}
+.anatomy-range-popover>header button{width:44px;height:44px;flex:none;color:var(--blue);font-size:1.4rem}
+.anatomy-range-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:4px}
+.anatomy-range-scroll h4{margin:8px 10px 4px;font-size:.7rem;color:var(--muted);font-weight:600}
+.anatomy-range-scroll>button{display:block;width:100%;min-height:44px;text-align:left;padding:10px;border-radius:8px;font-size:.85rem;color:var(--text);overflow-wrap:anywhere}
+.anatomy-range-scroll>button[aria-pressed=true]{background:var(--blue-soft);color:var(--blue)}
+.anatomy-range-scroll>button small{display:block;color:var(--muted);font-size:.72rem;margin-top:5px}
+.anatomy-range-popover footer{flex:none;border-top:1px solid var(--line);padding:4px;background:var(--raised)}
+.anatomy-range-popover footer button{width:100%;min-height:44px;color:var(--blue);font-size:.85rem;text-align:left;padding:10px;border-radius:8px}
+.anatomy-range-popover footer .primary{color:var(--on-accent);background:var(--accent-fill);text-align:center}
+.anatomy-range-popover p{font-size:.78rem;line-height:1.5;margin:10px;color:var(--muted)}
+.anatomy-custom-range{display:flex;flex-direction:column;min-height:0}
+.anatomy-date-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:8px}
+.anatomy-date-fields label{display:grid;gap:6px;font-size:.8rem}
+.anatomy-date-fields input{width:100%;min-width:0;min-height:44px;font-size:.85rem;padding:8px}
+.anatomy-range-popover [data-range-error]{color:var(--red)}
+.anatomy-metric-controls{grid-template-columns:minmax(0,1fr)}
+
+.anatomy-stage-compact .anatomy-range-rail{max-height:calc(100% - 56px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.anatomy-range-rail>button{flex:none}
+
+.recovery-scale-caption{grid-column:1/-1;color:var(--muted)}
+.anatomy-recovery-details{font-size:.8rem;margin:8px 0}
+.anatomy-recovery-details summary{cursor:pointer;padding:8px 0}
+.anatomy-recovery-details label{display:grid;gap:4px}
+.anatomy-recovery-details select{width:100%;min-width:0;min-height:44px}
+.anatomy-recovery-details p,.anatomy-recovery-details ul{margin:8px 0;line-height:1.5}
+.anatomy-recovery-details ul{padding-left:18px}
+
+.anatomy-accounting-note{font-size:.75rem;line-height:1.35;margin:4px 0;color:var(--muted);max-width:100%;}
+
+/* Dashboard cards scroll normally until their local interaction toggle is on. */
+[data-dashboard-viewer=true][data-interactive=false] .anatomy-stage canvas{cursor:auto}
+/* Preserve track measurements while removing the inactive control from sight and focus. */
+[data-dashboard-viewer=true] .anatomy-pan-y{right:6px;top:58px;bottom:12px}
+.anatomy-navigation .anatomy-zoom button[data-camera-interactive]{width:88px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:.7rem;line-height:1.1}
+.anatomy-navigation .anatomy-zoom button[data-camera-interactive]::before{inset:3px 6px}
+[data-camera-interactive] small{font-size:.65rem;color:var(--muted)}
+.anatomy-navigation .anatomy-zoom button[data-camera-interactive][aria-pressed=true]::before{background:var(--blue-soft);border-color:var(--blue)}
+[data-camera-interactive][aria-pressed=true] small{color:var(--blue)}
+.anatomy-menu-zoom{display:flex;gap:8px}
+.anatomy-menu-zoom button{min-width:44px;min-height:44px;background:var(--deep);color:var(--blue);border-radius:8px;font-size:1.2rem}
+
+/* Non-modal inspector: compact first, details on demand, no page scrim/scroll lock. */
+.anatomy-group-dialog{position:fixed;z-index:100;inset:auto;margin:0;padding:0;width:min(290px,calc(100vw - 32px));max-width:calc(100vw - 24px);border:1px solid var(--line);border-radius:16px;background:var(--raised);color:var(--text);box-shadow:0 5px 20px #0003;display:flex;flex-direction:column;overflow:hidden}
+.anatomy-group-dialog[hidden]{display:none}
+.anatomy-group-dialog[data-expanded=true]{width:min(340px,calc(100vw - 32px))}
+.anatomy-inspection-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px 0 14px;flex:none}
+.anatomy-group-dialog h2{margin:0;font-size:1.0625rem;line-height:1.3;overflow-wrap:anywhere}
+.anatomy-group-dialog [data-inspection-close]{width:44px;height:44px;flex:none;font-size:1.6rem;color:var(--blue);padding:0}
+.anatomy-inspection-body{padding:0 14px 8px;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.anatomy-inspection-preview{display:flex;gap:12px;align-items:center;padding:4px 0 12px}
+.anatomy-inspection-preview>strong{font-size:2rem;line-height:1.1;letter-spacing:-.5px}
+.anatomy-inspection-preview>span{font-size:.8125rem;line-height:1.4}
+.anatomy-inspection-preview small{display:block;color:var(--muted);font-size:.6875rem}
+.anatomy-inspection-expand{width:100%;min-height:44px;padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--blue);font-size:.8125rem;text-align:left;border-top:1px solid var(--line)}
+.anatomy-inspection-expand>span{font-size:.75rem;color:var(--muted)}
+.anatomy-group-dialog[data-expanded=true] .anatomy-inspection-heading{padding-left:4px}
+.anatomy-inspection-back{width:44px;min-height:44px;flex:none;color:var(--blue);font-size:1.6rem;padding:0}
+.anatomy-inspection-title-picker{flex:1;min-width:0}
+.anatomy-inspection-title-picker .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.anatomy-inspection-title-picker select{width:100%;min-width:0;min-height:44px;font-size:1rem;font-weight:600}
+.anatomy-inspection-method{margin-top:8px;font-size:.75rem;color:var(--muted)}
+.anatomy-inspection-method>summary{min-height:44px;align-content:center;cursor:pointer}
+.anatomy-inspection-note{font-size:.8125rem;line-height:1.5;color:var(--muted);margin:12px 0}
+.anatomy-inspection-tabs{display:flex;gap:6px;background:var(--deep);padding:4px;border-radius:10px;margin:4px 0 10px}
+.anatomy-inspection-tabs button{flex:1;min-width:0;min-height:44px;border-radius:8px;font-size:.875rem;padding:8px}
+.anatomy-inspection-tabs [aria-selected=true]{background:var(--blue-soft);color:var(--blue)}
+.anatomy-inspection-areas{display:grid;gap:12px}
+.anatomy-inspection-areas button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;text-align:left;min-height:52px;padding:10px 0;font-size:.875rem}
+.anatomy-inspection-meter{grid-column:1/-1;height:6px;border-radius:8px;background:var(--line);overflow:hidden}
+.anatomy-inspection-meter i{display:block;height:100%;background:var(--blue);border-radius:inherit}
+.anatomy-inspection-exercise{border-bottom:1px solid var(--line)}
+.anatomy-inspection-exercise summary{display:flex;gap:12px;align-items:center;justify-content:space-between;cursor:pointer;min-height:62px;padding:12px 0;font-size:.875rem}
+.anatomy-inspection-exercise summary>span{min-width:0;overflow-wrap:anywhere}
+.anatomy-inspection-exercise summary small{display:block;color:var(--muted);font-size:.75rem;margin-top:5px}
+.anatomy-inspection-exercise summary>b{flex:none;color:var(--blue)}
+.anatomy-inspection-exercise ul{padding-left:18px;font-size:.8125rem;line-height:1.5}
+.anatomy-inspection-exercise li{margin:10px 0}
+.anatomy-inspection-exercise li>span{display:block;color:var(--muted)}
+.anatomy-inspection-earlier{margin-top:16px;font-size:.8125rem;color:var(--muted)}
+.anatomy-inspection-earlier>summary{min-height:44px;align-content:center;cursor:pointer}
+.anatomy-inspection-scope{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8125rem}
+.anatomy-inspection-scope button{min-height:44px;color:var(--blue)}
+.anatomy-inspection-empty{font-size:.875rem;color:var(--muted);padding:10px 0}
+
+/* Dashboard camera controls: one local interaction toggle and a view reset. */
+[data-dashboard-viewer=true] .anatomy-zoom{flex-direction:column;width:88px}
+[data-dashboard-viewer=true] .anatomy-navigation .anatomy-zoom button[data-anatomy-camera=reset]{width:88px;padding:0;font-size:.7rem;line-height:1.1}
+[data-dashboard-viewer=true] .anatomy-navigation .anatomy-zoom button[data-anatomy-camera=reset]::before{inset:3px 6px}
+[data-dashboard-viewer=true] .anatomy-range-rail{top:94px}
+
+/* Contextual Dashboard bars sit below the unchanged model frame. */
+/* Dashboard bar geometry lives in the core shell, including during loading. */

@@ -1,0 +1,37 @@
+{
+  "name": "workout-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first Capacitor packaging of the existing Workout interface",
+  "scripts": {
+    "build": "python3 -B build_shell.py && python3 -B build_anatomy.py && node native/prepare.mjs",
+    "native:sync": "npm run build && cap sync",
+    "test:native": "node --test native/tests/*.test.mjs",
+    "native:ios": "cap open ios",
+    "test": "python3 -B scripts/check.py",
+    "test:strict": "python3 -B scripts/check.py --strict",
+    "test:browser": "python3 -B scripts/check.py --browser"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@capacitor-community/sqlite": "9.0.0",
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/ios": "9.2.0",
+    "@capacitor/network": "9.0.2",
+    "@capacitor/share": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0",
+    "@resvg/resvg-js": "2.6.2",
+    "esbuild": "0.28.2",
+    "fake-indexeddb": "6.2.9",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0"
+  }
+}

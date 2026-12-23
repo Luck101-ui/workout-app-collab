@@ -1,0 +1,182 @@
+{
+  "form.alpha-login": {
+    "entry": "alpha.login",
+    "disposition": "shared",
+    "reason": "Access-code login form uses the same confirmed sign-in function."
+  },
+  "attribute.basicBack": {
+    "entry": "topic.navigation",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.basicDismiss": {
+    "entry": "topic.navigation",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.rangeBack": {
+    "entry": "topic.navigation",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.rangeClose": {
+    "entry": "topic.navigation",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.id.dashboard-widget-search": {
+    "entry": "attribute.dashboardSearch",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.mergeSearch": {
+    "entry": "action.dashboard-merge",
+    "disposition": "shared",
+    "reason": "The Dashboard and Profile merge sheets share this library search."
+  },
+  "attribute.libraryEquipment": {
+    "entry": "action.equipment-manage",
+    "disposition": "shared",
+    "reason": "The Setups guide covers searching and editing the equipment library."
+  },
+  "attribute.id.equipment-search": {
+    "entry": "attribute.equipmentSearch",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.id.onboarding-screen": {
+    "entry": "attribute.onboardingScreen",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.id.onboarding-start": {
+    "entry": "attribute.onboardingStart",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.id.profile-metric-period": {
+    "entry": "attribute.profilePeriod",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.id.settings-search": {
+    "entry": "topic.search",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.id.theme-browser-search": {
+    "entry": "topic.theme-search",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.id.theme-browser-sort": {
+    "entry": "topic.theme-sort",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.id.wk-template-search": {
+    "entry": "attribute.weeklySearch",
+    "disposition": "shared",
+    "reason": "Same function exposed through a DOM ID or conventional navigation control."
+  },
+  "attribute.inspectionAll": {
+    "entry": "attribute.inspectionOpen",
+    "disposition": "shared",
+    "reason": "Read-only muscle-group detail window controls and focus identities share the documented inspection flow."
+  },
+  "attribute.inspectionArea": {
+    "entry": "attribute.inspectionOpen",
+    "disposition": "shared",
+    "reason": "Read-only muscle-group detail window controls and focus identities share the documented inspection flow."
+  },
+  "attribute.inspectionClose": {
+    "entry": "attribute.inspectionOpen",
+    "disposition": "shared",
+    "reason": "Read-only muscle-group detail window controls and focus identities share the documented inspection flow."
+  },
+  "attribute.inspectionFocus": {
+    "entry": "attribute.inspectionOpen",
+    "disposition": "shared",
+    "reason": "Read-only muscle-group detail window controls and focus identities share the documented inspection flow."
+  },
+  "attribute.inspectionFocus.group": {
+    "entry": "attribute.inspectionOpen",
+    "disposition": "shared",
+    "reason": "Read-only muscle-group detail window controls and focus identities share the documented inspection flow."
+  },
+  "attribute.inspectionFocus.close": {
+    "entry": "attribute.inspectionOpen",
+    "disposition": "shared",
+    "reason": "Read-only muscle-group detail window controls and focus identities share the documented inspection flow."
+  },
+  "attribute.inspectionGroup": {
+    "entry": "attribute.inspectionOpen",
+    "disposition": "shared",
+    "reason": "Read-only muscle-group detail window controls and focus identities share the documented inspection flow."
+  },
+  "attribute.inspectionTab": {
+    "entry": "attribute.inspectionOpen",
+    "disposition": "shared",
+    "reason": "Read-only muscle-group detail window controls and focus identities share the documented inspection flow."
+  },
+  "attribute.inspectionFocus.earlier": {
+    "entry": "attribute.inspectionOpen",
+    "disposition": "shared",
+    "reason": "Focus restoration for the earlier logged work disclosure in muscle-group details."
+  },
+  "attribute.inspectionExpand": {
+    "entry": "attribute.inspectionOpen",
+    "disposition": "shared",
+    "reason": "Expand or collapse the floating muscle-group inspector while preserving the surrounding page."
+  },
+  "attribute.inspectionFocus.expand": {
+    "entry": "attribute.inspectionOpen",
+    "disposition": "shared",
+    "reason": "Expand or collapse the floating muscle-group inspector while preserving the surrounding page."
+  },
+  "attribute.inspectionFocus.method": {
+    "entry": "attribute.inspectionOpen",
+    "disposition": "shared",
+    "reason": "Optional calculation explanation within expanded floating muscle-group details."
+  },
+  "attribute.recoveryStep.-1": {
+    "entry": "attribute.recoveryMuscle",
+    "disposition": "shared",
+    "reason": "Steps through the same Recent muscle work group selector and updates its latest-work summary."
+  },
+  "attribute.recoveryStep.1": {
+    "entry": "attribute.recoveryMuscle",
+    "disposition": "shared",
+    "reason": "Steps through the same Recent muscle work group selector and updates its latest-work summary."
+  },
+  "attribute.name.code": {
+    "entry": "form.presence-connect-form",
+    "disposition": "shared",
+    "reason": "Friend activity connection-code input belongs to the explicit Connect friend form."
+  },
+  "attribute.presetCategory": {
+    "entry": "action.dashboard-preset-category",
+    "disposition": "shared",
+    "reason": "The category data attribute and action identify the same dashboard focus tab."
+  },
+  "attribute.size": {
+    "entry": "action.widget-resize",
+    "disposition": "shared",
+    "reason": "Resize controls identify the size, placement owner and widget described by the shared resize guide."
+  },
+  "attribute.sizeOwner": {
+    "entry": "action.widget-resize",
+    "disposition": "shared",
+    "reason": "Resize controls identify the size, placement owner and widget described by the shared resize guide."
+  },
+  "attribute.widget": {
+    "entry": "action.widget-resize",
+    "disposition": "shared",
+    "reason": "Resize controls identify the size, placement owner and widget described by the shared resize guide."
+  },
+  "attribute.pageSwipe.ignore": {
+    "entry": "action.widget-resize",
+    "disposition": "shared",
+    "reason": "The corner resize grip owns its drag so horizontal page navigation does not intercept it."
+  }
+}

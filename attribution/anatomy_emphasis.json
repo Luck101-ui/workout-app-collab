@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "basis_proposal_version": "3.0.0",
+  "exercises": {
+    "ex-leg-press": [
+      {
+        "target_id": "collection.vasti",
+        "level": "preferential",
+        "relative_to": [
+          "muscle.rectus_femoris"
+        ],
+        "note": "Within the quadriceps, the cited training comparison supports greater hypertrophic response in the vasti than rectus femoris for the studied leg-press execution. This is not a measured force share or a universal machine-specific ratio.",
+        "confidence": "moderate",
+        "evidence_ids": [
+          "legpress"
+        ]
+      }
+    ]
+  }
+}

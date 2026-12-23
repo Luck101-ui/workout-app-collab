@@ -1,0 +1,4356 @@
+{
+  "schema_version": 1,
+  "version": "2.0.0",
+  "catalogue_id": "workout.hypertrophy.luck101",
+  "catalogue_version": "1.2.0",
+  "taxonomy_version": "1.0.0",
+  "reviewed_date": "2026-12-08",
+  "policy": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+  "sources": {
+    "upper": {
+      "label": "UAMS · Upper-limb anatomy",
+      "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/",
+      "kind": "Anatomy",
+      "summary": "Joint actions support plausible participation; they do not quantify hypertrophy or set equivalence."
+    },
+    "lower": {
+      "label": "UAMS · Lower-limb anatomy",
+      "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/",
+      "kind": "Anatomy",
+      "summary": "Hip, knee and ankle actions inform the proposed movement roles. Exercise loading is an inference."
+    },
+    "trunk": {
+      "label": "UAMS · Abdominal anatomy",
+      "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-abdominal-region/",
+      "kind": "Anatomy",
+      "summary": "Trunk flexion, rotation and bracing inform participation, not a measured dose."
+    },
+    "back": {
+      "label": "UAMS · Back anatomy",
+      "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-back-region/",
+      "kind": "Anatomy",
+      "summary": "Spinal extension and postural support inform the lower-back proposals."
+    },
+    "legpress": {
+      "label": "Kinoshita et al. (2026) · Leg press and knee extension",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13215645/",
+      "kind": "Training study",
+      "summary": "In 17 untrained adults over 12 weeks, leg press increased gluteus maximus, adductor magnus and vasti size. Hamstring change was modest; this does not establish leg press as equivalent to curls or hinges."
+    },
+    "curl": {
+      "label": "Maeo et al. (2021) · Seated and prone leg curls",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179/",
+      "kind": "Training study",
+      "summary": "Both conditions grew hamstrings; seated training produced greater growth in the biarticular portions. This supports knee-flexion loading, not equal stimulation of every member."
+    },
+    "calf": {
+      "label": "Kinoshita et al. (2023) · Standing and seated calf raises",
+      "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2023.1272106/full",
+      "kind": "Training study",
+      "summary": "Standing training produced greater gastrocnemius growth; soleus grew similarly between conditions. Soleus is currently absent from this app’s active taxonomy."
+    },
+    "hip": {
+      "label": "Plotkin et al. (2023) · Hip thrust and squat",
+      "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2023.1279170/full",
+      "kind": "Training study",
+      "summary": "Gluteal growth was similar across nine-week hip-thrust and squat programs, with more thigh growth after squats. Acute EMG did not reliably rank hypertrophy."
+    },
+    "press": {
+      "label": "Kikuchi & Nakazato (2017) · Push-ups and bench press",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5812864/",
+      "kind": "Training study",
+      "summary": "Matched low-load training increased pectoral and triceps size in both groups. It does not establish a universal fractional-set coefficient for other pressing variations."
+    },
+    "triceps": {
+      "label": "Maeo et al. (2023) · Overhead and neutral elbow extension",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35819335/",
+      "kind": "Training study",
+      "summary": "Both positions trained the triceps; overhead training produced greater hypertrophy. Applying this to other equipment is an extrapolation."
+    },
+    "pull": {
+      "label": "Lehman et al. (2004) · Pulldown and row muscle activity",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15228624/",
+      "kind": "Acute EMG",
+      "summary": "The tested pulls recruited lats, elbow flexors and scapular retractors. Activation comparisons do not establish long-term growth or exact set credit."
+    },
+    "shoulder": {
+      "label": "2020 · Shoulder exercise activation",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7706677/",
+      "kind": "Acute EMG",
+      "summary": "Shoulder press and lateral raises showed deltoid involvement. EMG supports participation, not a hypertrophy ranking."
+    },
+    "serratus": {
+      "label": "Decker et al. (1999) · Serratus exercise activity",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10569366/",
+      "kind": "Acute EMG",
+      "summary": "Serratus recruitment varied with the task; protraction and upward-rotation exercises were relevant. Ordinary pressing is not automatically equivalent to targeted serratus work."
+    }
+  },
+  "profiles": {
+    "press": {
+      "label": "Horizontal press",
+      "roles": [
+        {
+          "target_id": "muscle-group.chest",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.chest": "Loaded horizontal adduction/pressing makes Chest a principal target.",
+        "muscle-group.triceps": "Elbow extension contributes to the compound press.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit.",
+        "muscle-group.serratus": "Scapular support is involved; targeted serratus loading is not assumed."
+      },
+      "basis": "Chest is the main target; elbow extension and shoulder flexion provide secondary contributions.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "press"
+      ],
+      "attention": ""
+    },
+    "incline": {
+      "label": "Incline press",
+      "roles": [
+        {
+          "target_id": "muscle-group.chest",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.chest": "Loaded horizontal adduction/pressing makes Chest a principal target.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.triceps": "Elbow extension contributes to the compound press.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit.",
+        "muscle-group.serratus": "Scapular support is involved; targeted serratus loading is not assumed."
+      },
+      "basis": "The incline retains Chest as a target and increases the arm-elevation component; no regional percentage is assigned.",
+      "assumptions": "An incline chest press, not a nearly vertical shoulder press.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "press"
+      ],
+      "attention": ""
+    },
+    "pushup": {
+      "label": "Push-up",
+      "roles": [
+        {
+          "target_id": "muscle-group.chest",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.chest": "Loaded horizontal adduction/pressing makes Chest a principal target.",
+        "muscle-group.triceps": "Elbow extension contributes to the compound press.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.serratus": "Scapular protraction/upward rotation contributes when the scapula can move.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.obliques": "General anti-rotation/bracing is involved without assigned working sets.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "A body-supported horizontal press allows scapular movement and requires trunk bracing.",
+      "assumptions": "Conventional push-up; deliberate plus/protraction emphasis can warrant direct Serratus credit.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "press",
+        "serratus"
+      ],
+      "attention": ""
+    },
+    "closepress": {
+      "label": "Triceps-biased press",
+      "roles": [
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.chest",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.triceps": "Elbow extension is the intended loaded action.",
+        "muscle-group.chest": "Loaded horizontal adduction/pressing makes Chest a principal target.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit.",
+        "muscle-group.serratus": "Scapular support is involved; targeted serratus loading is not assumed."
+      },
+      "basis": "The narrower/elbow-extension emphasis makes both Triceps and Chest reasonable direct proposals.",
+      "assumptions": "Close/diamond press with meaningful elbow extension; review which muscles limit your sets.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "press"
+      ],
+      "attention": ""
+    },
+    "dip": {
+      "label": "Dip",
+      "roles": [
+        {
+          "target_id": "muscle-group.chest",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.chest": "Loaded horizontal adduction/pressing makes Chest a principal target.",
+        "muscle-group.triceps": "Elbow extension is the intended loaded action.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit.",
+        "muscle-group.serratus": "Scapular support is involved; targeted serratus loading is not assumed."
+      },
+      "basis": "Shoulder motion and elbow extension both receive substantial resistance.",
+      "assumptions": "Conventional dip; torso angle and machine support affect emphasis. Bench dips may warrant less Chest credit.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "press"
+      ],
+      "attention": ""
+    },
+    "benchdip": {
+      "label": "Bench dip",
+      "roles": [
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.chest",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.triceps": "Elbow extension is the intended loaded action.",
+        "muscle-group.chest": "Chest assists this pressing or overhead-to-front arm path.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit.",
+        "muscle-group.serratus": "Scapular support is involved; targeted serratus loading is not assumed."
+      },
+      "basis": "Elbow extension is emphasized; shoulder participation is secondary.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper"
+      ],
+      "attention": ""
+    },
+    "fly": {
+      "label": "Chest fly",
+      "roles": [
+        {
+          "target_id": "muscle-group.chest",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.chest": "Loaded horizontal adduction/pressing makes Chest a principal target.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "Resisted arm adduction targets Chest while elbow angle stays approximately fixed.",
+      "assumptions": "Fly movement, not a press; cable direction changes emphasis without proving isolated regional growth.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper"
+      ],
+      "attention": ""
+    },
+    "shoulder": {
+      "label": "Overhead press",
+      "roles": [
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.deltoids": "Loaded arm elevation or horizontal abduction targets Deltoids.",
+        "muscle-group.triceps": "Elbow extension contributes to the compound press.",
+        "muscle-group.upper_back": "Scapular movement assists the main arm action.",
+        "muscle-group.serratus": "Scapular protraction/upward rotation contributes when the scapula can move.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "Arm elevation and elbow extension drive the press, with scapular upward rotation.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "shoulder",
+        "serratus"
+      ],
+      "attention": ""
+    },
+    "landmine": {
+      "label": "Landmine press",
+      "roles": [
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.chest",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.deltoids": "Loaded arm elevation or horizontal abduction targets Deltoids.",
+        "muscle-group.chest": "Chest assists this pressing or overhead-to-front arm path.",
+        "muscle-group.triceps": "Elbow extension contributes to the compound press.",
+        "muscle-group.serratus": "Scapular protraction/upward rotation contributes when the scapula can move.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.obliques": "General anti-rotation/bracing is involved without assigned working sets."
+      },
+      "basis": "The angled press combines arm elevation, elbow extension and scapular motion.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "serratus"
+      ],
+      "attention": ""
+    },
+    "lateral": {
+      "label": "Lateral raise",
+      "roles": [
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.deltoids": "Loaded arm elevation or horizontal abduction targets Deltoids.",
+        "muscle-group.upper_back": "Scapular movement assists the main arm action.",
+        "muscle-group.serratus": "Scapular protraction/upward rotation contributes when the scapula can move.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "Resisted arm abduction targets Deltoids; scapular rotators assist.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "shoulder"
+      ],
+      "attention": ""
+    },
+    "front": {
+      "label": "Front raise",
+      "roles": [
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.chest",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.deltoids": "Loaded arm elevation or horizontal abduction targets Deltoids.",
+        "muscle-group.chest": "Chest assists this pressing or overhead-to-front arm path.",
+        "muscle-group.upper_back": "Scapular movement assists the main arm action.",
+        "muscle-group.serratus": "Scapular protraction/upward rotation contributes when the scapula can move.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "Resisted shoulder flexion targets Deltoids with potential Chest assistance.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "shoulder"
+      ],
+      "attention": ""
+    },
+    "reversefly": {
+      "label": "Reverse fly / pull-apart",
+      "roles": [
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.deltoids": "Loaded arm elevation or horizontal abduction targets Deltoids.",
+        "muscle-group.upper_back": "Loaded scapular retraction/elevation targets Upper back.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "Horizontal abduction and scapular retraction load Deltoids and Upper back.",
+      "assumptions": "Retraction is actually performed; a fixed scapula reduces Upper-back credit.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper"
+      ],
+      "attention": ""
+    },
+    "facepull": {
+      "label": "Face pull",
+      "roles": [
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.deltoids": "Loaded arm elevation or horizontal abduction targets Deltoids.",
+        "muscle-group.upper_back": "Loaded scapular retraction/elevation targets Upper back.",
+        "muscle-group.rotator_cuff": "External rotation can load the cuff when actually performed.",
+        "muscle-group.biceps": "Elbow flexors assist the pull; group credit is proposed conservatively.",
+        "muscle-group.forearms": "Holding the implement loads grip without automatic hypertrophy-set credit."
+      },
+      "basis": "Retraction/horizontal abduction drive the pull; cuff credit depends on external rotation.",
+      "assumptions": "Pull toward face with external rotation. A row-only execution changes cuff involvement.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "pull"
+      ],
+      "attention": ""
+    },
+    "upright": {
+      "label": "Upright row",
+      "roles": [
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.deltoids": "Loaded arm elevation or horizontal abduction targets Deltoids.",
+        "muscle-group.upper_back": "Loaded scapular retraction/elevation targets Upper back.",
+        "muscle-group.biceps": "Elbow flexors assist the pull; group credit is proposed conservatively.",
+        "muscle-group.forearms": "Holding the implement loads grip without automatic hypertrophy-set credit.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "Arm elevation and scapular elevation target Deltoids and Upper back.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "shoulder"
+      ],
+      "attention": ""
+    },
+    "shrug": {
+      "label": "Vertical shrug",
+      "roles": [
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.upper_back": "Loaded scapular retraction/elevation targets Upper back.",
+        "muscle-group.forearms": "Holding the implement loads grip without automatic hypertrophy-set credit."
+      },
+      "basis": "Scapular elevation is the intended loaded action.",
+      "assumptions": "Vertical shrug rather than an elbow-flexion pull.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper"
+      ],
+      "attention": ""
+    },
+    "kelso": {
+      "label": "Kelso shrug",
+      "roles": [
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.upper_back": "Loaded scapular retraction/elevation targets Upper back.",
+        "muscle-group.forearms": "Holding the implement loads grip without automatic hypertrophy-set credit."
+      },
+      "basis": "Chest-supported scapular retraction loads Upper back without a full arm row.",
+      "assumptions": "Arms approximately straight; perform scapular retraction rather than elbow flexion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "pull"
+      ],
+      "attention": ""
+    },
+    "row": {
+      "label": "Supported / seated row",
+      "roles": [
+        {
+          "target_id": "muscle-group.lats",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.lats": "Loaded shoulder extension/adduction makes Lats a principal target.",
+        "muscle-group.upper_back": "Loaded scapular retraction/elevation targets Upper back.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.biceps": "Elbow flexors assist the pull; group credit is proposed conservatively.",
+        "muscle-group.forearms": "Brachioradialis assists elbow flexion; your taxonomy places it in Forearms.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "Shoulder extension and scapular retraction share the pull.",
+      "assumptions": "Elbows neither maximally flared nor completely pinned; meaningful scapular excursion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "pull"
+      ],
+      "attention": ""
+    },
+    "bentrow": {
+      "label": "Unsupported row",
+      "roles": [
+        {
+          "target_id": "muscle-group.lats",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.lats": "Loaded shoulder extension/adduction makes Lats a principal target.",
+        "muscle-group.upper_back": "Loaded scapular retraction/elevation targets Upper back.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.biceps": "Elbow flexors assist the pull; group credit is proposed conservatively.",
+        "muscle-group.forearms": "Brachioradialis assists elbow flexion; your taxonomy places it in Forearms.",
+        "muscle-group.lower_back": "Loaded spinal support can train Lower back; credit depends on support and effort.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.glutes": "Glutes support pelvis/hip position without assumed working-set credit.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "The row pattern also requires maintaining a loaded trunk position.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "pull",
+        "back"
+      ],
+      "attention": ""
+    },
+    "widerow": {
+      "label": "Wide / high row",
+      "roles": [
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.lats",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.upper_back": "Loaded scapular retraction/elevation targets Upper back.",
+        "muscle-group.deltoids": "Loaded arm elevation or horizontal abduction targets Deltoids.",
+        "muscle-group.lats": "Lats can contribute depending on elbow path and shoulder motion.",
+        "muscle-group.biceps": "Elbow flexors assist the pull; group credit is proposed conservatively.",
+        "muscle-group.forearms": "Brachioradialis assists elbow flexion; your taxonomy places it in Forearms.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "A flared-elbow path emphasizes retraction and horizontal abduction.",
+      "assumptions": "Wide/high elbow path; a tucked high-row machine can warrant direct Lats instead.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "pull"
+      ],
+      "attention": ""
+    },
+    "pulldown": {
+      "label": "Vertical pull",
+      "roles": [
+        {
+          "target_id": "muscle-group.lats",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.lats": "Loaded shoulder extension/adduction makes Lats a principal target.",
+        "muscle-group.biceps": "Elbow flexors assist the pull; group credit is proposed conservatively.",
+        "muscle-group.upper_back": "Scapular movement assists the main arm action.",
+        "muscle-group.forearms": "Brachioradialis assists elbow flexion; your taxonomy places it in Forearms.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "Shoulder adduction/extension drives the pull, with elbow-flexor and scapular assistance.",
+      "assumptions": "Conventional pulldown/pull-up. Grip alone does not establish a different group taxonomy.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "pull"
+      ],
+      "attention": ""
+    },
+    "straightpull": {
+      "label": "Straight-arm pull / machine pullover",
+      "roles": [
+        {
+          "target_id": "muscle-group.lats",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.chest",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.lats": "Loaded shoulder extension/adduction makes Lats a principal target.",
+        "muscle-group.chest": "Chest assists this pressing or overhead-to-front arm path.",
+        "muscle-group.triceps": "Elbow extension contributes to the compound press.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "Resisted shoulder extension targets Lats with possible Chest and long-head Triceps assistance.",
+      "assumptions": "Elbow angle stays nearly fixed; review the machine path and whether elbow extension occurs.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper"
+      ],
+      "attention": ""
+    },
+    "dbpullover": {
+      "label": "Dumbbell pullover",
+      "roles": [
+        {
+          "target_id": "muscle-group.lats",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.chest",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.lats": "Loaded shoulder extension/adduction makes Lats a principal target.",
+        "muscle-group.chest": "Loaded horizontal adduction/pressing makes Chest a principal target.",
+        "muscle-group.triceps": "Elbow extension contributes to the compound press.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit."
+      },
+      "basis": "Both Lats and Chest can produce shoulder extension from an overhead position. Direct credit for both is a tentative mechanical proposal.",
+      "assumptions": "Conventional bench pullover; avoid treating this as a measured Lats-versus-Chest ranking.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper"
+      ],
+      "attention": "Execution-sensitive · confirm your intended target"
+    },
+    "curl": {
+      "label": "Supinated curl",
+      "roles": [
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "assisting",
+          "volume": "indirect"
+        }
+      ],
+      "justifications": {
+        "muscle-group.biceps": "Elbow flexion targets Biceps, including brachialis in your taxonomy.",
+        "muscle-group.forearms": "Brachioradialis assists elbow flexion; your taxonomy places it in Forearms."
+      },
+      "basis": "Elbow flexion is the main action; Forearms receives secondary credit through brachioradialis.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper"
+      ],
+      "attention": ""
+    },
+    "hammer": {
+      "label": "Neutral / pronated curl",
+      "roles": [
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "direct",
+          "volume": "direct"
+        }
+      ],
+      "justifications": {
+        "muscle-group.biceps": "Elbow flexion targets Biceps, including brachialis in your taxonomy.",
+        "muscle-group.forearms": "Grip orientation or wrist motion deliberately loads Forearms, including brachioradialis."
+      },
+      "basis": "Brachialis/Biceps and brachioradialis share elbow flexion; the latter belongs to Forearms in your taxonomy.",
+      "assumptions": "Neutral/pronated curl; direct Forearms credit is a reviewable convention, not equal growth across its members.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper"
+      ],
+      "attention": ""
+    },
+    "wrist": {
+      "label": "Wrist curl / extension",
+      "roles": [
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "direct",
+          "volume": "direct"
+        }
+      ],
+      "justifications": {
+        "muscle-group.forearms": "Grip orientation or wrist motion deliberately loads Forearms, including brachioradialis."
+      },
+      "basis": "The resisted wrist action directly targets relevant Forearm members.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper"
+      ],
+      "attention": ""
+    },
+    "extension": {
+      "label": "Elbow extension",
+      "roles": [
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "direct",
+          "volume": "direct"
+        }
+      ],
+      "justifications": {
+        "muscle-group.triceps": "Elbow extension is the intended loaded action."
+      },
+      "basis": "Resisted elbow extension directly targets Triceps.",
+      "assumptions": "Extension rather than a shoulder-driven press; group mapping does not specify individual heads.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "triceps"
+      ],
+      "attention": ""
+    },
+    "squat": {
+      "label": "Squat",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.adductors",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.calves",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.adductors": "Adductors can assist hip extension and frontal-plane control.",
+        "muscle-group.hamstrings": "Knee/hip co-contraction is involved without assumed hamstring training volume.",
+        "muscle-group.lower_back": "Loaded spinal support can train Lower back; credit depends on support and effort.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.obliques": "General anti-rotation/bracing is involved without assigned working sets.",
+        "muscle-group.calves": "Ankle support/balance is recorded without calf-set credit."
+      },
+      "basis": "Knee and hip extension are primary. Hamstring co-contraction is not automatically counted as hamstring volume.",
+      "assumptions": "Meaningful knee/hip range; shallow or knee-dominant variants can reduce Glute/Adductor contribution.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "hip",
+        "back"
+      ],
+      "attention": ""
+    },
+    "machinesquat": {
+      "label": "Supported squat",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.adductors",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.calves",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.adductors": "Adductors can assist hip extension and frontal-plane control.",
+        "muscle-group.hamstrings": "Knee/hip co-contraction is involved without assumed hamstring training volume.",
+        "muscle-group.calves": "Ankle support/balance is recorded without calf-set credit."
+      },
+      "basis": "Machine support reduces the need for loaded spinal stabilization while retaining knee/hip extension.",
+      "assumptions": "Meaningful knee/hip excursion; machine geometry and depth can change the emphasis.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "hip"
+      ],
+      "attention": ""
+    },
+    "split": {
+      "label": "Split squat / lunge / step-up",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.adductors",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.calves",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes. Also supports pelvic control.",
+        "muscle-group.adductors": "Adductors can assist hip extension and frontal-plane control.",
+        "muscle-group.calves": "Ankle support/balance is recorded without calf-set credit.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.obliques": "General anti-rotation/bracing is involved without assigned working sets."
+      },
+      "basis": "Knee/hip extension drives the working leg; unilateral balance adds stabilization.",
+      "assumptions": "Stance, step height and torso angle affect emphasis. A bilateral group count is not doubled for two sides.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "hip"
+      ],
+      "attention": ""
+    },
+    "lateralleg": {
+      "label": "Lateral lunge / Cossack squat",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.adductors",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.calves",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.adductors": "Loaded adduction or deep hip extension can target members of Adductors.",
+        "muscle-group.calves": "Ankle support/balance is recorded without calf-set credit.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit."
+      },
+      "basis": "Knee/hip extension combines with substantial frontal-plane hip loading.",
+      "assumptions": "Loaded side-to-side excursion; Adductor credit is execution-sensitive.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower"
+      ],
+      "attention": ""
+    },
+    "legpress": {
+      "label": "Leg press",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.adductors",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "assisting",
+          "volume": "indirect"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.adductors": "Loaded adduction or deep hip extension can target members of Adductors.",
+        "muscle-group.hamstrings": "Hamstrings can assist hip extension; knee position limits their contribution."
+      },
+      "basis": "Knee/hip extension loads Quads, Glutes and members of Adductors. Hamstrings receive cautious indirect credit, not direct hamstring sets.",
+      "assumptions": "Meaningful hip flexion/extension with pelvis supported. Shallower range can reduce Glute/Adductor contribution.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "legpress"
+      ],
+      "attention": "Hamstring contribution is modest/uncertain; indirect does not imply half a set"
+    },
+    "legextension": {
+      "label": "Knee extension",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "direct"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads."
+      },
+      "basis": "Loaded knee extension targets Quads without a substantial hip-extension task.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "legpress"
+      ],
+      "attention": ""
+    },
+    "kneesquat": {
+      "label": "Sissy squat / reverse Nordic",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.glutes": "Glutes support pelvis/hip position without assumed working-set credit."
+      },
+      "basis": "Knee extension is emphasized while hips are held relatively extended.",
+      "assumptions": "Maintain the intended hip position; turning it into a regular squat changes the proposal.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower"
+      ],
+      "attention": ""
+    },
+    "hinge": {
+      "label": "Romanian / stiff-leg hinge",
+      "roles": [
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.adductors",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.hamstrings": "Loaded knee flexion or a hip hinge targets Hamstrings.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.adductors": "Adductors can assist hip extension and frontal-plane control.",
+        "muscle-group.lower_back": "Loaded spinal support can train Lower back; credit depends on support and effort.",
+        "muscle-group.forearms": "Holding the implement loads grip without automatic hypertrophy-set credit.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.obliques": "General anti-rotation/bracing is involved without assigned working sets."
+      },
+      "basis": "Hip extension under load targets Hamstrings and Glutes; spinal support and grip are separate.",
+      "assumptions": "Knees remain modestly bent; movement occurs mainly at the hips.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "back"
+      ],
+      "attention": ""
+    },
+    "goodmorning": {
+      "label": "Good morning",
+      "roles": [
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.adductors",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.hamstrings": "Loaded knee flexion or a hip hinge targets Hamstrings.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.adductors": "Adductors can assist hip extension and frontal-plane control.",
+        "muscle-group.lower_back": "Loaded spinal support can train Lower back; credit depends on support and effort.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.obliques": "General anti-rotation/bracing is involved without assigned working sets."
+      },
+      "basis": "A loaded hip hinge with the implement supported on the shoulders.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "back"
+      ],
+      "attention": ""
+    },
+    "deadlift": {
+      "label": "Conventional deadlift",
+      "roles": [
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.adductors",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lats",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.hamstrings": "Hamstrings can assist hip extension; knee position limits their contribution.",
+        "muscle-group.adductors": "Adductors can assist hip extension and frontal-plane control.",
+        "muscle-group.lower_back": "Loaded spinal support can train Lower back; credit depends on support and effort.",
+        "muscle-group.upper_back": "Upper back holds the shoulder girdle against the external load.",
+        "muscle-group.lats": "Lats hold the implement/arm position rather than performing a targeted pull.",
+        "muscle-group.forearms": "Holding the implement loads grip without automatic hypertrophy-set credit.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit."
+      },
+      "basis": "Knee/hip extension plus sustained trunk and grip loading; hamstring credit is lower-confidence than in a hinge.",
+      "assumptions": "Conventional pull from floor. Hip height and knee excursion change the emphasis.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "back"
+      ],
+      "attention": ""
+    },
+    "sumo": {
+      "label": "Sumo / trap-bar deadlift",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.adductors",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.adductors": "Adductors can assist hip extension and frontal-plane control.",
+        "muscle-group.hamstrings": "Hamstrings can assist hip extension; knee position limits their contribution.",
+        "muscle-group.lower_back": "Loaded spinal support can train Lower back; credit depends on support and effort.",
+        "muscle-group.upper_back": "Upper back holds the shoulder girdle against the external load.",
+        "muscle-group.forearms": "Holding the implement loads grip without automatic hypertrophy-set credit.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit."
+      },
+      "basis": "Knee/hip extension drives the lift; stance and handle height affect the balance.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "back"
+      ],
+      "attention": ""
+    },
+    "thrust": {
+      "label": "Hip thrust / bridge",
+      "roles": [
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.adductors",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.hamstrings": "Hamstrings can assist hip extension; knee position limits their contribution.",
+        "muscle-group.adductors": "Adductors can assist hip extension and frontal-plane control.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit."
+      },
+      "basis": "Hip extension is deliberately loaded with bent knees, emphasizing Glutes.",
+      "assumptions": "Full hip motion with controlled trunk; hamstring assistance depends on knee position.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "hip"
+      ],
+      "attention": ""
+    },
+    "kickback": {
+      "label": "Hip extension kickback",
+      "roles": [
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.hamstrings": "Hamstrings can assist hip extension; knee position limits their contribution.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.obliques": "General anti-rotation/bracing is involved without assigned working sets."
+      },
+      "basis": "Resisted hip extension targets Glutes; Hamstrings may assist depending on knee bend.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower"
+      ],
+      "attention": ""
+    },
+    "legcurl": {
+      "label": "Knee-flexion curl / Nordic",
+      "roles": [
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.calves",
+          "role": "assisting",
+          "volume": "indirect"
+        }
+      ],
+      "justifications": {
+        "muscle-group.hamstrings": "Loaded knee flexion or a hip hinge targets Hamstrings.",
+        "muscle-group.calves": "Gastrocnemius can contribute, but the bent knee reduces its target role."
+      },
+      "basis": "Knee flexion directly loads Hamstrings. Gastrocnemius can assist but is not the main target.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "curl"
+      ],
+      "attention": ""
+    },
+    "gluteham": {
+      "label": "Glute-ham raise / sliding curl",
+      "roles": [
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.hamstrings": "Loaded knee flexion or a hip hinge targets Hamstrings.",
+        "muscle-group.glutes": "Glutes assist hip extension or pelvic control.",
+        "muscle-group.lower_back": "Spinal positioning is involved without assumed hypertrophy-set credit.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit."
+      },
+      "basis": "Knee flexion targets Hamstrings while the hip/trunk position is maintained.",
+      "assumptions": "Conventional knee-flexion execution; deliberate hip extension adds Glute work.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "curl"
+      ],
+      "attention": ""
+    },
+    "abduction": {
+      "label": "Hip abduction / clamshell",
+      "roles": [
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        }
+      ],
+      "justifications": {
+        "muscle-group.glutes": "Loaded hip abduction/external rotation targets the relevant Glute members."
+      },
+      "basis": "Hip abduction or external rotation targets relevant Glute members.",
+      "assumptions": "Maintain the intended pelvis position. Other abductors are outside the current taxonomy.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower"
+      ],
+      "attention": ""
+    },
+    "adduction": {
+      "label": "Hip adduction",
+      "roles": [
+        {
+          "target_id": "muscle-group.adductors",
+          "role": "direct",
+          "volume": "direct"
+        }
+      ],
+      "justifications": {
+        "muscle-group.adductors": "Loaded adduction or deep hip extension can target members of Adductors."
+      },
+      "basis": "Loaded hip adduction directly targets the Adductor group.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower"
+      ],
+      "attention": ""
+    },
+    "calf": {
+      "label": "Straight-knee calf raise / press",
+      "roles": [
+        {
+          "target_id": "muscle-group.calves",
+          "role": "direct",
+          "volume": "direct"
+        }
+      ],
+      "justifications": {
+        "muscle-group.calves": "Loaded plantarflexion with a relatively straight knee targets gastrocnemius."
+      },
+      "basis": "Plantarflexion with an extended knee directly loads the gastrocnemius represented by Calves.",
+      "assumptions": "Relatively straight knee; soleus also participates but is not in your active taxonomy.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "calf"
+      ],
+      "attention": ""
+    },
+    "seatedcalf": {
+      "label": "Seated calf raise",
+      "roles": [
+        {
+          "target_id": "muscle-group.calves",
+          "role": "assisting",
+          "volume": "indirect"
+        }
+      ],
+      "justifications": {
+        "muscle-group.calves": "Gastrocnemius can contribute, but the bent knee reduces its target role."
+      },
+      "basis": "The main target is usually soleus, which is missing from the active taxonomy. Only a cautious gastrocnemius contribution is proposed.",
+      "assumptions": "Bent-knee plantarflexion; do not interpret indirect Calves credit as complete exercise coverage.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "calf"
+      ],
+      "attention": "Taxonomy gap · soleus is not included in Calves"
+    },
+    "tibialis": {
+      "label": "Tibialis raise",
+      "roles": [],
+      "justifications": {},
+      "basis": "Dorsiflexion targets tibialis anterior. There is no matching muscle group in the current taxonomy.",
+      "assumptions": "Do not relabel the anterior shin as Calves. Defer until you choose how to represent it.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower"
+      ],
+      "attention": "Taxonomy gap · no matching group; defer recommended"
+    },
+    "backextension": {
+      "label": "Back extension",
+      "roles": [
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "assisting",
+          "volume": "indirect"
+        }
+      ],
+      "justifications": {
+        "muscle-group.lower_back": "Deliberate resisted spinal extension targets Lower back.",
+        "muscle-group.glutes": "Glutes assist hip extension or pelvic control.",
+        "muscle-group.hamstrings": "Hamstrings can assist hip extension; knee position limits their contribution."
+      },
+      "basis": "Spinal extension can target Lower back; hip-driven execution instead emphasizes Glutes/Hamstrings.",
+      "assumptions": "This proposal assumes deliberate spinal extension. Use the existing setup override for a neutral-spine hip extension.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "back"
+      ],
+      "attention": "Confirm spinal versus hip extension"
+    },
+    "crunch": {
+      "label": "Crunch",
+      "roles": [
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "assisting",
+          "volume": "indirect"
+        }
+      ],
+      "justifications": {
+        "muscle-group.abdominals": "Trunk flexion or deliberately resisted extension targets Abdominals.",
+        "muscle-group.obliques": "Obliques assist trunk control or flexion."
+      },
+      "basis": "Trunk flexion deliberately loads Abdominals with Oblique assistance.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "trunk"
+      ],
+      "attention": ""
+    },
+    "situp": {
+      "label": "Sit-up / V-up",
+      "roles": [
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "assisting",
+          "volume": "indirect"
+        }
+      ],
+      "justifications": {
+        "muscle-group.abdominals": "Trunk flexion or deliberately resisted extension targets Abdominals.",
+        "muscle-group.obliques": "Obliques assist trunk control or flexion."
+      },
+      "basis": "Trunk flexion trains Abdominals; hip flexors also contribute but lack a taxonomy group.",
+      "assumptions": "Includes trunk flexion, not only lifting the thigh.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "trunk",
+        "lower"
+      ],
+      "attention": "Partial coverage · hip flexors have no group"
+    },
+    "legraise": {
+      "label": "Leg / knee raise",
+      "roles": [
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "assisting",
+          "volume": "indirect"
+        }
+      ],
+      "justifications": {
+        "muscle-group.abdominals": "Trunk flexion or deliberately resisted extension targets Abdominals.",
+        "muscle-group.obliques": "Obliques assist trunk control or flexion."
+      },
+      "basis": "Abdominal credit assumes a posterior pelvic curl, not just hip flexion.",
+      "assumptions": "Curl the pelvis toward the ribs. With a fixed pelvis, downgrade Abdominals to involvement only.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "trunk",
+        "lower"
+      ],
+      "attention": "Execution-sensitive · hip flexors are not represented"
+    },
+    "flutter": {
+      "label": "Flutter kick / L-sit",
+      "roles": [
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "assisting",
+          "volume": "indirect"
+        }
+      ],
+      "justifications": {
+        "muscle-group.abdominals": "Trunk flexion or deliberately resisted extension targets Abdominals.",
+        "muscle-group.obliques": "Obliques assist trunk control or flexion."
+      },
+      "basis": "Resisting trunk extension is deliberate; the hip-flexion task is not fully represented.",
+      "assumptions": "Maintain posterior pelvic/trunk control; assess resistance and effort.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "trunk",
+        "lower"
+      ],
+      "attention": "Partial coverage · hip flexors have no group"
+    },
+    "rotation": {
+      "label": "Trunk rotation / side bend",
+      "roles": [
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "assisting",
+          "volume": "indirect"
+        }
+      ],
+      "justifications": {
+        "muscle-group.obliques": "Rotation, lateral flexion or targeted anti-rotation loads Obliques.",
+        "muscle-group.abdominals": "Abdominals help resist trunk motion during the task."
+      },
+      "basis": "Rotation/lateral flexion is the intended resisted trunk action.",
+      "assumptions": "Move through or resist the intended trunk motion; arm-only movement changes the target.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "trunk"
+      ],
+      "attention": ""
+    },
+    "antirotation": {
+      "label": "Pallof press / anti-rotation",
+      "roles": [
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "assisting",
+          "volume": "indirect"
+        }
+      ],
+      "justifications": {
+        "muscle-group.obliques": "Rotation, lateral flexion or targeted anti-rotation loads Obliques.",
+        "muscle-group.abdominals": "Abdominals help resist trunk motion during the task."
+      },
+      "basis": "The intended load resists trunk rotation; isometric work can be direct when deliberately targeted.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "trunk"
+      ],
+      "attention": ""
+    },
+    "plank": {
+      "label": "Plank / ab wheel / hollow hold",
+      "roles": [
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.abdominals": "Trunk flexion or deliberately resisted extension targets Abdominals.",
+        "muscle-group.obliques": "Obliques assist trunk control or flexion.",
+        "muscle-group.glutes": "Glutes support pelvis/hip position without assumed working-set credit.",
+        "muscle-group.serratus": "Scapular support is involved; targeted serratus loading is not assumed."
+      },
+      "basis": "Resisting extension is the primary training task rather than incidental bracing.",
+      "assumptions": "Deliberately loaded anti-extension; ab-wheel reach additionally loads shoulders and Lats.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "trunk",
+        "upper"
+      ],
+      "attention": ""
+    },
+    "abwheel": {
+      "label": "Ab wheel",
+      "roles": [
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.lats",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.abdominals": "Trunk flexion or deliberately resisted extension targets Abdominals.",
+        "muscle-group.lats": "Lats can contribute depending on elbow path and shoulder motion.",
+        "muscle-group.obliques": "Obliques assist trunk control or flexion.",
+        "muscle-group.serratus": "Scapular support is involved; targeted serratus loading is not assumed.",
+        "muscle-group.rotator_cuff": "Shoulder stabilization is recorded without automatic volume credit."
+      },
+      "basis": "Anti-extension is primary; returning the wheel also involves shoulder extension.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "trunk",
+        "upper"
+      ],
+      "attention": ""
+    },
+    "sideplank": {
+      "label": "Side plank",
+      "roles": [
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.obliques": "Rotation, lateral flexion or targeted anti-rotation loads Obliques.",
+        "muscle-group.abdominals": "Abdominals help resist trunk motion during the task.",
+        "muscle-group.glutes": "Glutes assist hip extension or pelvic control.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.serratus": "Scapular support is involved; targeted serratus loading is not assumed."
+      },
+      "basis": "Resisting lateral trunk collapse is primary; hip and shoulder support contribute.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "trunk",
+        "upper",
+        "lower"
+      ],
+      "attention": ""
+    },
+    "birddog": {
+      "label": "Bird dog",
+      "roles": [
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        }
+      ],
+      "justifications": {
+        "muscle-group.lower_back": "Loaded spinal support can train Lower back; credit depends on support and effort.",
+        "muscle-group.glutes": "Glutes assist hip extension or pelvic control.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.obliques": "General anti-rotation/bracing is involved without assigned working sets.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified."
+      },
+      "basis": "Contralateral limb movement and trunk control load several groups modestly.",
+      "assumptions": "Usually a control/endurance drill; change volume to involvement only when it is not a challenging working set.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "trunk",
+        "lower",
+        "back"
+      ],
+      "attention": ""
+    },
+    "shouldertap": {
+      "label": "Plank shoulder tap",
+      "roles": [
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.abdominals": "Trunk flexion or deliberately resisted extension targets Abdominals.",
+        "muscle-group.obliques": "Rotation, lateral flexion or targeted anti-rotation loads Obliques.",
+        "muscle-group.serratus": "Scapular support is involved; targeted serratus loading is not assumed.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.glutes": "Glutes support pelvis/hip position without assumed working-set credit."
+      },
+      "basis": "Anti-extension and anti-rotation are deliberate while one arm supports the body.",
+      "assumptions": "Controlled resistance-training execution through the intended joint motion.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "trunk",
+        "upper"
+      ],
+      "attention": ""
+    },
+    "jump": {
+      "label": "Jump / box jump",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.calves",
+          "role": "direct",
+          "volume": "direct"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.calves": "Loaded plantarflexion with a relatively straight knee targets gastrocnemius."
+      },
+      "basis": "Explosive knee/hip/ankle extension uses these groups. Hypertrophy set equivalence is uncertain.",
+      "assumptions": "Jump practice, not assumed near-fatigue resistance sets.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower"
+      ],
+      "attention": "Power exercise · volume credit requires review"
+    },
+    "swing": {
+      "label": "Kettlebell swing",
+      "roles": [
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.hamstrings": "Loaded knee flexion or a hip hinge targets Hamstrings.",
+        "muscle-group.lower_back": "Loaded spinal support can train Lower back; credit depends on support and effort.",
+        "muscle-group.forearms": "Holding the implement loads grip without automatic hypertrophy-set credit.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit."
+      },
+      "basis": "A ballistic hip hinge loads posterior-chain groups; endurance/power doses vary.",
+      "assumptions": "Hip-driven swing; not a squat or a front raise.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower",
+        "back"
+      ],
+      "attention": "Ballistic exercise · review set credit"
+    },
+    "pushpress": {
+      "label": "Push press / thruster",
+      "roles": [
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.deltoids": "Loaded arm elevation or horizontal abduction targets Deltoids.",
+        "muscle-group.triceps": "Elbow extension contributes to the compound press.",
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.upper_back": "Scapular movement assists the main arm action.",
+        "muscle-group.serratus": "Scapular protraction/upward rotation contributes when the scapula can move.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit."
+      },
+      "basis": "Leg drive combines with an overhead press; relative loading differs between components.",
+      "assumptions": "Thrusters include a full squat; shallow push-press drive may warrant indirect leg credit.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "lower",
+        "shoulder"
+      ],
+      "attention": "Compound sequence · review lower-body credit"
+    },
+    "burpee": {
+      "label": "Burpee",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.calves",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.chest",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.calves": "Loaded plantarflexion with a relatively straight knee targets gastrocnemius.",
+        "muscle-group.chest": "Loaded horizontal adduction/pressing makes Chest a principal target.",
+        "muscle-group.triceps": "Elbow extension contributes to the compound press.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit."
+      },
+      "basis": "A squat/jump and push-up sequence involves these groups; the push-up is not universal.",
+      "assumptions": "Includes an actual push-up and jump; remove their groups if absent.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "lower"
+      ],
+      "attention": "Variant-sensitive · volume credit requires review"
+    },
+    "walk": {
+      "label": "Walking / running",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.calves",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.hamstrings": "Loaded knee flexion or a hip hinge targets Hamstrings.",
+        "muscle-group.calves": "Loaded plantarflexion with a relatively straight knee targets gastrocnemius.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.obliques": "General anti-rotation/bracing is involved without assigned working sets."
+      },
+      "basis": "Repeated gait recruits hip/knee/ankle groups; speed and incline alter demands.",
+      "assumptions": "Typical cyclic endurance execution; no assumption of challenging resistance sets.",
+      "limits": "Participation is shown, but cardio duration is not converted into hypertrophy sets. Review terrain, stroke, technique and resistance. Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower"
+      ],
+      "attention": "Endurance activity · involvement only by default"
+    },
+    "bike": {
+      "label": "Cycling / elliptical / stairs",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.calves",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.calves": "Loaded plantarflexion with a relatively straight knee targets gastrocnemius.",
+        "muscle-group.hamstrings": "Hamstrings can assist hip extension; knee position limits their contribution.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit."
+      },
+      "basis": "Cyclic leg work involves these groups; device geometry changes demands.",
+      "assumptions": "Typical cyclic endurance execution; no assumption of challenging resistance sets.",
+      "limits": "Participation is shown, but cardio duration is not converted into hypertrophy sets. Review terrain, stroke, technique and resistance. Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "lower"
+      ],
+      "attention": "Endurance activity · involvement only by default"
+    },
+    "rowerg": {
+      "label": "Rowing ergometer",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lats",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.upper_back",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.lats": "Loaded shoulder extension/adduction makes Lats a principal target.",
+        "muscle-group.upper_back": "Loaded scapular retraction/elevation targets Upper back.",
+        "muscle-group.biceps": "Elbow flexors assist the pull; group credit is proposed conservatively.",
+        "muscle-group.hamstrings": "Hamstrings can assist hip extension; knee position limits their contribution.",
+        "muscle-group.forearms": "Holding the implement loads grip without automatic hypertrophy-set credit.",
+        "muscle-group.lower_back": "Spinal positioning is involved without assumed hypertrophy-set credit.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit."
+      },
+      "basis": "Leg drive, trunk control and an arm pull form the stroke.",
+      "assumptions": "Typical cyclic endurance execution; no assumption of challenging resistance sets.",
+      "limits": "Participation is shown, but cardio duration is not converted into hypertrophy sets. Review terrain, stroke, technique and resistance. Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "lower",
+        "back"
+      ],
+      "attention": "Endurance activity · involvement only by default"
+    },
+    "skierg": {
+      "label": "Ski ergometer",
+      "roles": [
+        {
+          "target_id": "muscle-group.lats",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.lats": "Loaded shoulder extension/adduction makes Lats a principal target.",
+        "muscle-group.triceps": "Elbow extension contributes to the compound press.",
+        "muscle-group.abdominals": "Trunk flexion or deliberately resisted extension targets Abdominals.",
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.forearms": "Holding the implement loads grip without automatic hypertrophy-set credit.",
+        "muscle-group.lower_back": "Spinal positioning is involved without assumed hypertrophy-set credit."
+      },
+      "basis": "Downward arm pulls and trunk/leg action vary with technique.",
+      "assumptions": "Typical cyclic endurance execution; no assumption of challenging resistance sets.",
+      "limits": "Participation is shown, but cardio duration is not converted into hypertrophy sets. Review terrain, stroke, technique and resistance. Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "lower",
+        "trunk"
+      ],
+      "attention": "Endurance activity · involvement only by default"
+    },
+    "airbike": {
+      "label": "Air bike",
+      "roles": [
+        {
+          "target_id": "muscle-group.quads",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.calves",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.chest",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lats",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.quads": "Loaded knee extension targets Quads.",
+        "muscle-group.glutes": "Meaningful loaded hip extension targets Glutes.",
+        "muscle-group.calves": "Loaded plantarflexion with a relatively straight knee targets gastrocnemius.",
+        "muscle-group.chest": "Chest assists this pressing or overhead-to-front arm path.",
+        "muscle-group.lats": "Lats can contribute depending on elbow path and shoulder motion.",
+        "muscle-group.biceps": "Elbow flexors assist the pull; group credit is proposed conservatively.",
+        "muscle-group.triceps": "Elbow extension contributes to the compound press.",
+        "muscle-group.forearms": "Holding the implement loads grip without automatic hypertrophy-set credit.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit."
+      },
+      "basis": "Leg cycling combines with alternating push/pull handles.",
+      "assumptions": "Typical cyclic endurance execution; no assumption of challenging resistance sets.",
+      "limits": "Participation is shown, but cardio duration is not converted into hypertrophy sets. Review terrain, stroke, technique and resistance. Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "lower"
+      ],
+      "attention": "Endurance activity · involvement only by default"
+    },
+    "ropes": {
+      "label": "Battle ropes",
+      "roles": [
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.forearms",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.deltoids": "Loaded arm elevation or horizontal abduction targets Deltoids.",
+        "muscle-group.biceps": "Elbow flexors assist the pull; group credit is proposed conservatively.",
+        "muscle-group.triceps": "Elbow extension contributes to the compound press.",
+        "muscle-group.forearms": "Holding the implement loads grip without automatic hypertrophy-set credit.",
+        "muscle-group.abdominals": "General trunk bracing is recorded without automatic abdominal-set credit.",
+        "muscle-group.obliques": "General anti-rotation/bracing is involved without assigned working sets."
+      },
+      "basis": "Repeated arm waves challenge shoulders/arms and trunk support.",
+      "assumptions": "Typical cyclic endurance execution; no assumption of challenging resistance sets.",
+      "limits": "Participation is shown, but cardio duration is not converted into hypertrophy sets. Review terrain, stroke, technique and resistance. Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "trunk"
+      ],
+      "attention": "Endurance activity · involvement only by default"
+    },
+    "mountain": {
+      "label": "Mountain climber",
+      "roles": [
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.glutes",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.abdominals": "Trunk flexion or deliberately resisted extension targets Abdominals.",
+        "muscle-group.obliques": "Obliques assist trunk control or flexion.",
+        "muscle-group.deltoids": "Deltoids assist the shoulder action; exact portions are unspecified.",
+        "muscle-group.serratus": "Scapular support is involved; targeted serratus loading is not assumed.",
+        "muscle-group.glutes": "Glutes support pelvis/hip position without assumed working-set credit."
+      },
+      "basis": "Alternating hip flexion occurs in a supported plank. Hip-flexor coverage is missing.",
+      "assumptions": "Typical cyclic endurance execution; no assumption of challenging resistance sets.",
+      "limits": "Participation is shown, but cardio duration is not converted into hypertrophy sets. Review terrain, stroke, technique and resistance. Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "trunk",
+        "upper",
+        "lower"
+      ],
+      "attention": "Partial coverage · hip flexors absent; endurance default"
+    },
+    "ambiguous": {
+      "label": "Movement detail needed",
+      "roles": [],
+      "justifications": {},
+      "basis": "The name does not identify one consistent movement or loading pattern. A precise group proposal would be speculative.",
+      "assumptions": "Confirm execution in your existing setup and then assign groups.",
+      "limits": "Proposed accounting, not measured stimulus percentages. Group credit does not mean every member is equally trained. Anatomy/EMG alone cannot prove hypertrophy. Review against your actual setup and effort.",
+      "sources": [
+        "upper",
+        "lower"
+      ],
+      "attention": "Needs movement detail · defer recommended"
+    }
+  },
+  "exercises": {
+    "ex-ab-wheel": {
+      "name": "Ab Wheel",
+      "profile_id": "abwheel"
+    },
+    "ex-abdominal-crunch": {
+      "name": "Abdominal Crunch",
+      "profile_id": "crunch"
+    },
+    "ex-aerobics": {
+      "name": "Aerobics",
+      "profile_id": "ambiguous"
+    },
+    "ex-air-bike": {
+      "name": "Air Bike",
+      "profile_id": "airbike"
+    },
+    "ex-archer-push-up": {
+      "name": "Archer Push Up",
+      "profile_id": "pushup"
+    },
+    "ex-arnold-press-dumbbell": {
+      "name": "Arnold Press (Dumbbell)",
+      "profile_id": "shoulder"
+    },
+    "ex-around-the-world": {
+      "name": "Around the World",
+      "profile_id": "ambiguous"
+    },
+    "ex-back-extension": {
+      "name": "Back Extension",
+      "profile_id": "backextension"
+    },
+    "ex-band-pull-apart": {
+      "name": "Band Pull Apart",
+      "profile_id": "reversefly"
+    },
+    "ex-battle-ropes": {
+      "name": "Battle Ropes",
+      "profile_id": "ropes"
+    },
+    "ex-bayesian-cable-curl": {
+      "name": "Bayesian Cable Curl",
+      "profile_id": "curl"
+    },
+    "ex-behind-the-back-lateral-raise-cable": {
+      "name": "Behind the Back Lateral Raise (Cable)",
+      "profile_id": "lateral"
+    },
+    "ex-belt-squat": {
+      "name": "Belt Squat",
+      "profile_id": "machinesquat"
+    },
+    "ex-bench-dip": {
+      "name": "Bench Dip",
+      "profile_id": "benchdip"
+    },
+    "ex-bench-press-barbell": {
+      "name": "Bench Press (Barbell)",
+      "profile_id": "press"
+    },
+    "ex-bench-press-dumbbell": {
+      "name": "Bench Press (Dumbbell)",
+      "profile_id": "press"
+    },
+    "ex-bench-press-smith-machine": {
+      "name": "Bench Press (Smith Machine)",
+      "profile_id": "press"
+    },
+    "ex-bicep-curl-barbell": {
+      "name": "Bicep Curl (Barbell)",
+      "profile_id": "curl"
+    },
+    "ex-bicep-curl-cable": {
+      "name": "Bicep Curl (Cable)",
+      "profile_id": "curl"
+    },
+    "ex-bicep-curl-dumbbell": {
+      "name": "Bicep Curl (Dumbbell)",
+      "profile_id": "curl"
+    },
+    "ex-bicep-curl-resistance-band": {
+      "name": "Bicep Curl (Resistance Band)",
+      "profile_id": "curl"
+    },
+    "ex-bicycle-crunch": {
+      "name": "Bicycle Crunch",
+      "profile_id": "rotation"
+    },
+    "ex-bird-dog": {
+      "name": "Bird Dog",
+      "profile_id": "birddog"
+    },
+    "ex-bodyweight-tricep-extension": {
+      "name": "Bodyweight Tricep Extension",
+      "profile_id": "extension"
+    },
+    "ex-box-jump": {
+      "name": "Box Jump",
+      "profile_id": "jump"
+    },
+    "ex-box-squat": {
+      "name": "Box Squat",
+      "profile_id": "squat"
+    },
+    "ex-bulgarian-split-squat": {
+      "name": "Bulgarian Split Squat",
+      "profile_id": "split"
+    },
+    "ex-bulgarian-split-squat-bodyweight": {
+      "name": "Bulgarian Split Squat (Bodyweight)",
+      "profile_id": "split"
+    },
+    "ex-bulgarian-split-squat-smith-machine": {
+      "name": "Bulgarian Split Squat (Smith Machine)",
+      "profile_id": "split"
+    },
+    "ex-burpee": {
+      "name": "Burpee",
+      "profile_id": "burpee"
+    },
+    "ex-cable-crunch": {
+      "name": "Cable Crunch",
+      "profile_id": "crunch"
+    },
+    "ex-cable-fly": {
+      "name": "Cable Fly",
+      "profile_id": "fly"
+    },
+    "ex-cable-lift": {
+      "name": "Cable Lift",
+      "profile_id": "rotation"
+    },
+    "ex-cable-pull-through": {
+      "name": "Cable Pull Through",
+      "profile_id": "hinge"
+    },
+    "ex-cable-pullover": {
+      "name": "Cable Pullover",
+      "profile_id": "straightpull"
+    },
+    "ex-cable-wood-chop": {
+      "name": "Cable Wood Chop",
+      "profile_id": "rotation"
+    },
+    "ex-calf-press-leg-press": {
+      "name": "Calf Press (Leg Press)",
+      "profile_id": "calf"
+    },
+    "ex-calf-raise-bodyweight": {
+      "name": "Calf Raise (Bodyweight)",
+      "profile_id": "calf"
+    },
+    "ex-calf-raise-machine": {
+      "name": "Calf Raise (Machine)",
+      "profile_id": "calf"
+    },
+    "ex-captain-chair-knee-raise": {
+      "name": "Captain Chair Knee Raise",
+      "profile_id": "legraise"
+    },
+    "ex-captain-chair-leg-raise": {
+      "name": "Captain Chair Leg Raise",
+      "profile_id": "legraise"
+    },
+    "ex-chest-fly-dumbbell": {
+      "name": "Chest Fly (Dumbbell)",
+      "profile_id": "fly"
+    },
+    "ex-chest-press-machine": {
+      "name": "Chest Press (Machine)",
+      "profile_id": "press"
+    },
+    "ex-chest-press-resistance-band": {
+      "name": "Chest Press (Resistance Band)",
+      "profile_id": "press"
+    },
+    "ex-chest-supported-reverse-fly-dumbbell": {
+      "name": "Chest Supported Reverse Fly (Dumbbell)",
+      "profile_id": "reversefly"
+    },
+    "ex-chest-supported-row-dumbbell": {
+      "name": "Chest Supported Row (Dumbbell)",
+      "profile_id": "row"
+    },
+    "ex-chest-supported-row-machine": {
+      "name": "Chest Supported Row (Machine)",
+      "profile_id": "row"
+    },
+    "ex-chest-supported-t-bar-row": {
+      "name": "Chest Supported T Bar Row",
+      "profile_id": "row"
+    },
+    "ex-chin-up": {
+      "name": "Chin Up",
+      "profile_id": "pulldown"
+    },
+    "ex-chin-up-assisted": {
+      "name": "Chin Up (Assisted)",
+      "profile_id": "pulldown"
+    },
+    "ex-chin-up-weighted": {
+      "name": "Chin Up (Weighted)",
+      "profile_id": "pulldown"
+    },
+    "ex-clamshell-resistance-band": {
+      "name": "Clamshell (Resistance Band)",
+      "profile_id": "abduction"
+    },
+    "ex-close-grip-bench-press": {
+      "name": "Close Grip Bench Press",
+      "profile_id": "closepress"
+    },
+    "ex-close-grip-bicep-curl-barbell": {
+      "name": "Close Grip Bicep Curl (Barbell)",
+      "profile_id": "curl"
+    },
+    "ex-close-grip-lat-pulldown": {
+      "name": "Close Grip Lat Pulldown",
+      "profile_id": "pulldown"
+    },
+    "ex-close-grip-pull-up": {
+      "name": "Close Grip Pull Up",
+      "profile_id": "pulldown"
+    },
+    "ex-commando-pull-up": {
+      "name": "Commando Pull Up",
+      "profile_id": "pulldown"
+    },
+    "ex-concentration-curl": {
+      "name": "Concentration Curl",
+      "profile_id": "curl"
+    },
+    "ex-cossack-squat": {
+      "name": "Cossack Squat",
+      "profile_id": "lateralleg"
+    },
+    "ex-cross-body-hammer-curl": {
+      "name": "Cross Body Hammer Curl",
+      "profile_id": "hammer"
+    },
+    "ex-cross-body-tricep-extension-cable": {
+      "name": "Cross Body Tricep Extension (Cable)",
+      "profile_id": "extension"
+    },
+    "ex-crunch": {
+      "name": "Crunch",
+      "profile_id": "crunch"
+    },
+    "ex-crunch-weighted": {
+      "name": "Crunch (Weighted)",
+      "profile_id": "crunch"
+    },
+    "ex-cycling": {
+      "name": "Cycling",
+      "profile_id": "bike"
+    },
+    "ex-dead-bug": {
+      "name": "Dead Bug",
+      "profile_id": "plank"
+    },
+    "ex-deadlift-barbell": {
+      "name": "Deadlift (Barbell)",
+      "profile_id": "deadlift"
+    },
+    "ex-deadlift-dumbbell": {
+      "name": "Deadlift (Dumbbell)",
+      "profile_id": "deadlift"
+    },
+    "ex-decline-bench-press-barbell": {
+      "name": "Decline Bench Press (Barbell)",
+      "profile_id": "press"
+    },
+    "ex-decline-bench-press-dumbbell": {
+      "name": "Decline Bench Press (Dumbbell)",
+      "profile_id": "press"
+    },
+    "ex-decline-bench-press-smith-machine": {
+      "name": "Decline Bench Press (Smith Machine)",
+      "profile_id": "press"
+    },
+    "ex-decline-chest-fly-dumbbell": {
+      "name": "Decline Chest Fly (Dumbbell)",
+      "profile_id": "fly"
+    },
+    "ex-decline-chest-press-machine": {
+      "name": "Decline Chest Press (Machine)",
+      "profile_id": "press"
+    },
+    "ex-decline-push-up": {
+      "name": "Decline Push Up",
+      "profile_id": "pushup"
+    },
+    "ex-decline-sit-up": {
+      "name": "Decline Sit Up",
+      "profile_id": "situp"
+    },
+    "ex-diamond-push-up": {
+      "name": "Diamond Push Up",
+      "profile_id": "closepress"
+    },
+    "ex-dip": {
+      "name": "Dip",
+      "profile_id": "dip"
+    },
+    "ex-dip-assisted": {
+      "name": "Dip (Assisted)",
+      "profile_id": "dip"
+    },
+    "ex-dip-weighted": {
+      "name": "Dip (Weighted)",
+      "profile_id": "dip"
+    },
+    "ex-donkey-calf-raise-machine": {
+      "name": "Donkey Calf Raise (Machine)",
+      "profile_id": "calf"
+    },
+    "ex-drag-curl-barbell": {
+      "name": "Drag Curl (Barbell)",
+      "profile_id": "curl"
+    },
+    "ex-drag-curl-dumbbell": {
+      "name": "Drag Curl (Dumbbell)",
+      "profile_id": "curl"
+    },
+    "ex-ez-bar-curl": {
+      "name": "EZ Bar Curl",
+      "profile_id": "curl"
+    },
+    "ex-elliptical": {
+      "name": "Elliptical",
+      "profile_id": "bike"
+    },
+    "ex-face-pull": {
+      "name": "Face Pull",
+      "profile_id": "facepull"
+    },
+    "ex-face-pull-resistance-band": {
+      "name": "Face Pull (Resistance Band)",
+      "profile_id": "facepull"
+    },
+    "ex-floor-press-barbell": {
+      "name": "Floor Press (Barbell)",
+      "profile_id": "press"
+    },
+    "ex-floor-press-dumbbell": {
+      "name": "Floor Press (Dumbbell)",
+      "profile_id": "press"
+    },
+    "ex-flutter-kick": {
+      "name": "Flutter Kick",
+      "profile_id": "flutter"
+    },
+    "ex-front-raise-barbell": {
+      "name": "Front Raise (Barbell)",
+      "profile_id": "front"
+    },
+    "ex-front-raise-cable": {
+      "name": "Front Raise (Cable)",
+      "profile_id": "front"
+    },
+    "ex-front-raise-dumbbell": {
+      "name": "Front Raise (Dumbbell)",
+      "profile_id": "front"
+    },
+    "ex-front-squat": {
+      "name": "Front Squat",
+      "profile_id": "squat"
+    },
+    "ex-front-squat-dumbbell": {
+      "name": "Front Squat (Dumbbell)",
+      "profile_id": "squat"
+    },
+    "ex-front-squat-smith-machine": {
+      "name": "Front Squat (Smith Machine)",
+      "profile_id": "machinesquat"
+    },
+    "ex-glute-bridge": {
+      "name": "Glute Bridge",
+      "profile_id": "thrust"
+    },
+    "ex-glute-bridge-barbell": {
+      "name": "Glute Bridge (Barbell)",
+      "profile_id": "thrust"
+    },
+    "ex-glute-ham-raise": {
+      "name": "Glute Ham Raise",
+      "profile_id": "gluteham"
+    },
+    "ex-glute-kickback-cable": {
+      "name": "Glute Kickback (Cable)",
+      "profile_id": "kickback"
+    },
+    "ex-glute-kickback-machine": {
+      "name": "Glute Kickback (Machine)",
+      "profile_id": "kickback"
+    },
+    "ex-goblet-squat": {
+      "name": "Goblet Squat",
+      "profile_id": "squat"
+    },
+    "ex-goblet-squat-kettlebell": {
+      "name": "Goblet Squat (Kettlebell)",
+      "profile_id": "squat"
+    },
+    "ex-good-morning": {
+      "name": "Good Morning",
+      "profile_id": "goodmorning"
+    },
+    "ex-hack-squat": {
+      "name": "Hack Squat",
+      "profile_id": "machinesquat"
+    },
+    "ex-half-kneeling-pallof-press": {
+      "name": "Half Kneeling Pallof Press",
+      "profile_id": "antirotation"
+    },
+    "ex-hammer-curl": {
+      "name": "Hammer Curl",
+      "profile_id": "hammer"
+    },
+    "ex-handstand-push-up": {
+      "name": "Handstand Push Up",
+      "profile_id": "shoulder"
+    },
+    "ex-hanging-knee-raise": {
+      "name": "Hanging Knee Raise",
+      "profile_id": "legraise"
+    },
+    "ex-hanging-leg-raise": {
+      "name": "Hanging Leg Raise",
+      "profile_id": "legraise"
+    },
+    "ex-hanging-windshield-wiper": {
+      "name": "Hanging Windshield Wiper",
+      "profile_id": "rotation"
+    },
+    "ex-heel-elevated-goblet-squat": {
+      "name": "Heel Elevated Goblet Squat",
+      "profile_id": "squat"
+    },
+    "ex-heel-touch": {
+      "name": "Heel Touch",
+      "profile_id": "rotation"
+    },
+    "ex-high-bar-back-squat": {
+      "name": "High Bar Back Squat",
+      "profile_id": "squat"
+    },
+    "ex-high-cable-curl": {
+      "name": "High Cable Curl",
+      "profile_id": "curl"
+    },
+    "ex-high-row-machine": {
+      "name": "High Row (Machine)",
+      "profile_id": "widerow"
+    },
+    "ex-high-to-low-cable-fly": {
+      "name": "High to Low Cable Fly",
+      "profile_id": "fly"
+    },
+    "ex-hip-abduction-cable": {
+      "name": "Hip Abduction (Cable)",
+      "profile_id": "abduction"
+    },
+    "ex-hip-abduction-machine": {
+      "name": "Hip Abduction (Machine)",
+      "profile_id": "abduction"
+    },
+    "ex-hip-adduction-machine": {
+      "name": "Hip Adduction (Machine)",
+      "profile_id": "adduction"
+    },
+    "ex-hip-thrust-barbell": {
+      "name": "Hip Thrust (Barbell)",
+      "profile_id": "thrust"
+    },
+    "ex-hip-thrust-bodyweight": {
+      "name": "Hip Thrust (Bodyweight)",
+      "profile_id": "thrust"
+    },
+    "ex-hip-thrust-dumbbell": {
+      "name": "Hip Thrust (Dumbbell)",
+      "profile_id": "thrust"
+    },
+    "ex-hip-thrust-machine": {
+      "name": "Hip Thrust (Machine)",
+      "profile_id": "thrust"
+    },
+    "ex-hip-thrust-smith-machine": {
+      "name": "Hip Thrust (Smith Machine)",
+      "profile_id": "thrust"
+    },
+    "ex-hollow-body-hold": {
+      "name": "Hollow Body Hold",
+      "profile_id": "plank"
+    },
+    "ex-incline-bench-press-barbell": {
+      "name": "Incline Bench Press (Barbell)",
+      "profile_id": "incline"
+    },
+    "ex-incline-bench-press-dumbbell": {
+      "name": "Incline Bench Press (Dumbbell)",
+      "profile_id": "incline"
+    },
+    "ex-incline-bench-press-smith-machine": {
+      "name": "Incline Bench Press (Smith Machine)",
+      "profile_id": "incline"
+    },
+    "ex-incline-cable-fly": {
+      "name": "Incline Cable Fly",
+      "profile_id": "fly"
+    },
+    "ex-incline-chest-fly-dumbbell": {
+      "name": "Incline Chest Fly (Dumbbell)",
+      "profile_id": "fly"
+    },
+    "ex-incline-chest-press-machine": {
+      "name": "Incline Chest Press (Machine)",
+      "profile_id": "incline"
+    },
+    "ex-incline-curl-dumbbell": {
+      "name": "Incline Curl (Dumbbell)",
+      "profile_id": "curl"
+    },
+    "ex-incline-hammer-curl-dumbbell": {
+      "name": "Incline Hammer Curl (Dumbbell)",
+      "profile_id": "hammer"
+    },
+    "ex-incline-push-up": {
+      "name": "Incline Push Up",
+      "profile_id": "pushup"
+    },
+    "ex-incline-side-lying-lateral-raise-dumbbell": {
+      "name": "Incline Side Lying Lateral Raise (Dumbbell)",
+      "profile_id": "lateral"
+    },
+    "ex-inverted-row": {
+      "name": "Inverted Row",
+      "profile_id": "row"
+    },
+    "ex-jm-press": {
+      "name": "JM Press",
+      "profile_id": "extension"
+    },
+    "ex-jump-rope": {
+      "name": "Jump Rope",
+      "profile_id": "jump"
+    },
+    "ex-jump-squat": {
+      "name": "Jump Squat",
+      "profile_id": "jump"
+    },
+    "19213f76-96e6-46eb-ad14-7be8a90110c9": {
+      "name": "Kelso Shrugs",
+      "profile_id": "kelso"
+    },
+    "ex-kettlebell-swing": {
+      "name": "Kettlebell Swing",
+      "profile_id": "swing"
+    },
+    "ex-knee-push-up": {
+      "name": "Knee Push Up",
+      "profile_id": "pushup"
+    },
+    "ex-kneeling-cable-crunch": {
+      "name": "Kneeling Cable Crunch",
+      "profile_id": "crunch"
+    },
+    "ex-l-sit": {
+      "name": "L Sit",
+      "profile_id": "flutter"
+    },
+    "ex-landmine-press": {
+      "name": "Landmine Press",
+      "profile_id": "landmine"
+    },
+    "ex-lat-pulldown": {
+      "name": "Lat Pulldown",
+      "profile_id": "pulldown"
+    },
+    "ex-lat-pulldown-machine": {
+      "name": "Lat Pulldown (Machine)",
+      "profile_id": "pulldown"
+    },
+    "ex-lat-pulldown-resistance-band": {
+      "name": "Lat Pulldown (Resistance Band)",
+      "profile_id": "pulldown"
+    },
+    "ex-lateral-band-walk": {
+      "name": "Lateral Band Walk",
+      "profile_id": "abduction"
+    },
+    "ex-lateral-lunge-dumbbell": {
+      "name": "Lateral Lunge (Dumbbell)",
+      "profile_id": "lateralleg"
+    },
+    "ex-lateral-raise": {
+      "name": "Lateral Raise",
+      "profile_id": "lateral"
+    },
+    "ex-lateral-raise-cable": {
+      "name": "Lateral Raise (Cable)",
+      "profile_id": "lateral"
+    },
+    "ex-lateral-raise-machine": {
+      "name": "Lateral Raise (Machine)",
+      "profile_id": "lateral"
+    },
+    "ex-lateral-raise-resistance-band": {
+      "name": "Lateral Raise (Resistance Band)",
+      "profile_id": "lateral"
+    },
+    "ex-leg-curl": {
+      "name": "Leg Curl",
+      "profile_id": "legcurl"
+    },
+    "ex-leg-extension": {
+      "name": "Leg Extension",
+      "profile_id": "legextension"
+    },
+    "ex-leg-press": {
+      "name": "Leg Press",
+      "profile_id": "legpress"
+    },
+    "ex-low-bar-back-squat": {
+      "name": "Low Bar Back Squat",
+      "profile_id": "squat"
+    },
+    "ex-low-to-high-cable-fly": {
+      "name": "Low to High Cable Fly",
+      "profile_id": "fly"
+    },
+    "ex-lunge-dumbbell": {
+      "name": "Lunge (Dumbbell)",
+      "profile_id": "split"
+    },
+    "ex-lying-bicep-curl-cable": {
+      "name": "Lying Bicep Curl (Cable)",
+      "profile_id": "curl"
+    },
+    "ex-lying-lateral-raise-cable": {
+      "name": "Lying Lateral Raise (Cable)",
+      "profile_id": "lateral"
+    },
+    "ex-lying-leg-curl": {
+      "name": "Lying Leg Curl",
+      "profile_id": "legcurl"
+    },
+    "ex-lying-leg-raise": {
+      "name": "Lying Leg Raise",
+      "profile_id": "legraise"
+    },
+    "ex-lying-tricep-extension-cable": {
+      "name": "Lying Tricep Extension (Cable)",
+      "profile_id": "extension"
+    },
+    "ex-meadows-row": {
+      "name": "Meadows Row",
+      "profile_id": "bentrow"
+    },
+    "ex-mountain-climber": {
+      "name": "Mountain Climber",
+      "profile_id": "mountain"
+    },
+    "ex-neutral-grip-bench-press-dumbbell": {
+      "name": "Neutral Grip Bench Press (Dumbbell)",
+      "profile_id": "press"
+    },
+    "ex-neutral-grip-lat-pulldown": {
+      "name": "Neutral Grip Lat Pulldown",
+      "profile_id": "pulldown"
+    },
+    "ex-neutral-grip-pull-up": {
+      "name": "Neutral Grip Pull Up",
+      "profile_id": "pulldown"
+    },
+    "ex-nordic-hamstring-curl": {
+      "name": "Nordic Hamstring Curl",
+      "profile_id": "legcurl"
+    },
+    "ex-overhead-press-barbell": {
+      "name": "Overhead Press (Barbell)",
+      "profile_id": "shoulder"
+    },
+    "ex-overhead-tricep-extension-cable": {
+      "name": "Overhead Tricep Extension (Cable)",
+      "profile_id": "extension"
+    },
+    "ex-pallof-press": {
+      "name": "Pallof Press",
+      "profile_id": "antirotation"
+    },
+    "ex-pallof-press-resistance-band": {
+      "name": "Pallof Press (Resistance Band)",
+      "profile_id": "antirotation"
+    },
+    "ex-pec-deck": {
+      "name": "Pec Deck",
+      "profile_id": "fly"
+    },
+    "ex-pendlay-row": {
+      "name": "Pendlay Row",
+      "profile_id": "bentrow"
+    },
+    "ex-pendulum-squat": {
+      "name": "Pendulum Squat",
+      "profile_id": "machinesquat"
+    },
+    "ex-pike-push-up": {
+      "name": "Pike Push Up",
+      "profile_id": "shoulder"
+    },
+    "ex-pistol-squat": {
+      "name": "Pistol Squat",
+      "profile_id": "split"
+    },
+    "ex-plank": {
+      "name": "Plank",
+      "profile_id": "plank"
+    },
+    "ex-plank-shoulder-tap": {
+      "name": "Plank Shoulder Tap",
+      "profile_id": "shouldertap"
+    },
+    "ex-preacher-curl-cable": {
+      "name": "Preacher Curl (Cable)",
+      "profile_id": "curl"
+    },
+    "ex-preacher-curl-dumbbell": {
+      "name": "Preacher Curl (Dumbbell)",
+      "profile_id": "curl"
+    },
+    "ex-preacher-curl-ez-bar": {
+      "name": "Preacher Curl (EZ Bar)",
+      "profile_id": "curl"
+    },
+    "ex-preacher-curl-machine": {
+      "name": "Preacher Curl (Machine)",
+      "profile_id": "curl"
+    },
+    "ex-pull-up": {
+      "name": "Pull Up",
+      "profile_id": "pulldown"
+    },
+    "ex-pull-up-assisted": {
+      "name": "Pull Up (Assisted)",
+      "profile_id": "pulldown"
+    },
+    "ex-pull-up-weighted": {
+      "name": "Pull Up (Weighted)",
+      "profile_id": "pulldown"
+    },
+    "ex-pullover-dumbbell": {
+      "name": "Pullover (Dumbbell)",
+      "profile_id": "dbpullover"
+    },
+    "ex-pullover-machine": {
+      "name": "Pullover (Machine)",
+      "profile_id": "straightpull"
+    },
+    "ex-push-press": {
+      "name": "Push Press",
+      "profile_id": "pushpress"
+    },
+    "ex-push-up": {
+      "name": "Push Up",
+      "profile_id": "pushup"
+    },
+    "ex-push-up-weighted": {
+      "name": "Push Up (Weighted)",
+      "profile_id": "pushup"
+    },
+    "ex-reverse-crunch": {
+      "name": "Reverse Crunch",
+      "profile_id": "crunch"
+    },
+    "ex-reverse-curl-barbell": {
+      "name": "Reverse Curl (Barbell)",
+      "profile_id": "hammer"
+    },
+    "ex-reverse-curl-cable": {
+      "name": "Reverse Curl (Cable)",
+      "profile_id": "hammer"
+    },
+    "ex-reverse-curl-dumbbell": {
+      "name": "Reverse Curl (Dumbbell)",
+      "profile_id": "hammer"
+    },
+    "ex-reverse-fly-cable": {
+      "name": "Reverse Fly (Cable)",
+      "profile_id": "reversefly"
+    },
+    "ex-reverse-fly-dumbbell": {
+      "name": "Reverse Fly (Dumbbell)",
+      "profile_id": "reversefly"
+    },
+    "ex-reverse-grip-lat-pulldown": {
+      "name": "Reverse Grip Lat Pulldown",
+      "profile_id": "pulldown"
+    },
+    "ex-reverse-grip-tricep-pushdown": {
+      "name": "Reverse Grip Tricep Pushdown",
+      "profile_id": "extension"
+    },
+    "ex-reverse-lunge-barbell": {
+      "name": "Reverse Lunge (Barbell)",
+      "profile_id": "split"
+    },
+    "ex-reverse-lunge-bodyweight": {
+      "name": "Reverse Lunge (Bodyweight)",
+      "profile_id": "split"
+    },
+    "ex-reverse-lunge-dumbbell": {
+      "name": "Reverse Lunge (Dumbbell)",
+      "profile_id": "split"
+    },
+    "ex-reverse-lunge-smith-machine": {
+      "name": "Reverse Lunge (Smith Machine)",
+      "profile_id": "split"
+    },
+    "ex-reverse-nordic-curl": {
+      "name": "Reverse Nordic Curl",
+      "profile_id": "kneesquat"
+    },
+    "ex-reverse-pec-deck": {
+      "name": "Reverse Pec Deck",
+      "profile_id": "reversefly"
+    },
+    "ex-reverse-wrist-curl-barbell": {
+      "name": "Reverse Wrist Curl (Barbell)",
+      "profile_id": "wrist"
+    },
+    "ex-reverse-wrist-curl-cable": {
+      "name": "Reverse Wrist Curl (Cable)",
+      "profile_id": "wrist"
+    },
+    "ex-reverse-wrist-curl-dumbbell": {
+      "name": "Reverse Wrist Curl (Dumbbell)",
+      "profile_id": "wrist"
+    },
+    "ex-ring-dip": {
+      "name": "Ring Dip",
+      "profile_id": "dip"
+    },
+    "ex-ring-push-up": {
+      "name": "Ring Push Up",
+      "profile_id": "pushup"
+    },
+    "ex-ring-row": {
+      "name": "Ring Row",
+      "profile_id": "row"
+    },
+    "ex-romanian-deadlift": {
+      "name": "Romanian Deadlift",
+      "profile_id": "hinge"
+    },
+    "ex-romanian-deadlift-dumbbell": {
+      "name": "Romanian Deadlift (Dumbbell)",
+      "profile_id": "hinge"
+    },
+    "ex-romanian-deadlift-kettlebell": {
+      "name": "Romanian Deadlift (Kettlebell)",
+      "profile_id": "hinge"
+    },
+    "ex-romanian-deadlift-smith-machine": {
+      "name": "Romanian Deadlift (Smith Machine)",
+      "profile_id": "hinge"
+    },
+    "ex-rope-hammer-curl": {
+      "name": "Rope Hammer Curl",
+      "profile_id": "hammer"
+    },
+    "ex-rope-tricep-pushdown": {
+      "name": "Rope Tricep Pushdown",
+      "profile_id": "extension"
+    },
+    "ex-row-barbell": {
+      "name": "Row (Barbell)",
+      "profile_id": "bentrow"
+    },
+    "ex-row-dumbbell": {
+      "name": "Row (Dumbbell)",
+      "profile_id": "bentrow"
+    },
+    "ex-row-smith-machine": {
+      "name": "Row (Smith Machine)",
+      "profile_id": "bentrow"
+    },
+    "ex-rowing-machine": {
+      "name": "Rowing Machine",
+      "profile_id": "rowerg"
+    },
+    "ex-running": {
+      "name": "Running",
+      "profile_id": "walk"
+    },
+    "ex-russian-twist-dumbbell": {
+      "name": "Russian Twist (Dumbbell)",
+      "profile_id": "rotation"
+    },
+    "ex-safety-bar-squat": {
+      "name": "Safety Bar Squat",
+      "profile_id": "squat"
+    },
+    "ex-seal-row-barbell": {
+      "name": "Seal Row (Barbell)",
+      "profile_id": "row"
+    },
+    "ex-seated-alternating-bicep-curl-dumbbell": {
+      "name": "Seated Alternating Bicep Curl (Dumbbell)",
+      "profile_id": "curl",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-seated-bicep-curl-cable": {
+      "name": "Seated Bicep Curl (Cable)",
+      "profile_id": "curl"
+    },
+    "ex-seated-bicep-curl-dumbbell": {
+      "name": "Seated Bicep Curl (Dumbbell)",
+      "profile_id": "curl"
+    },
+    "ex-seated-bicep-curl-machine": {
+      "name": "Seated Bicep Curl (Machine)",
+      "profile_id": "curl"
+    },
+    "ex-seated-cable-fly": {
+      "name": "Seated Cable Fly",
+      "profile_id": "fly"
+    },
+    "ex-seated-cable-row": {
+      "name": "Seated Cable Row",
+      "profile_id": "row"
+    },
+    "ex-seated-calf-raise": {
+      "name": "Seated Calf Raise",
+      "profile_id": "seatedcalf"
+    },
+    "ex-seated-calf-raise-dumbbell": {
+      "name": "Seated Calf Raise (Dumbbell)",
+      "profile_id": "seatedcalf"
+    },
+    "ex-seated-dip-machine": {
+      "name": "Seated Dip (Machine)",
+      "profile_id": "dip"
+    },
+    "ex-seated-hammer-curl-dumbbell": {
+      "name": "Seated Hammer Curl (Dumbbell)",
+      "profile_id": "hammer"
+    },
+    "ex-seated-lateral-raise-dumbbell": {
+      "name": "Seated Lateral Raise (Dumbbell)",
+      "profile_id": "lateral"
+    },
+    "ex-seated-leg-curl": {
+      "name": "Seated Leg Curl",
+      "profile_id": "legcurl"
+    },
+    "ex-seated-overhead-press-barbell": {
+      "name": "Seated Overhead Press (Barbell)",
+      "profile_id": "shoulder"
+    },
+    "ex-seated-overhead-tricep-extension-dumbbell": {
+      "name": "Seated Overhead Tricep Extension (Dumbbell)",
+      "profile_id": "extension"
+    },
+    "ex-seated-overhead-tricep-extension-ez-bar": {
+      "name": "Seated Overhead Tricep Extension (EZ Bar)",
+      "profile_id": "extension"
+    },
+    "ex-seated-reverse-fly-dumbbell": {
+      "name": "Seated Reverse Fly (Dumbbell)",
+      "profile_id": "reversefly"
+    },
+    "ex-seated-row-machine": {
+      "name": "Seated Row (Machine)",
+      "profile_id": "row"
+    },
+    "ex-seated-row-resistance-band": {
+      "name": "Seated Row (Resistance Band)",
+      "profile_id": "row"
+    },
+    "ex-seated-shoulder-press-dumbbell": {
+      "name": "Seated Shoulder Press (Dumbbell)",
+      "profile_id": "shoulder"
+    },
+    "ex-shoulder-press-dumbbell": {
+      "name": "Shoulder Press (Dumbbell)",
+      "profile_id": "shoulder"
+    },
+    "ex-shoulder-press-machine": {
+      "name": "Shoulder Press (Machine)",
+      "profile_id": "shoulder"
+    },
+    "ex-shoulder-press-smith-machine": {
+      "name": "Shoulder Press (Smith Machine)",
+      "profile_id": "shoulder"
+    },
+    "ex-shrug-barbell": {
+      "name": "Shrug (Barbell)",
+      "profile_id": "shrug"
+    },
+    "ex-shrug-dumbbell": {
+      "name": "Shrug (Dumbbell)",
+      "profile_id": "shrug"
+    },
+    "ex-shrug-machine": {
+      "name": "Shrug (Machine)",
+      "profile_id": "shrug"
+    },
+    "ex-side-bend-dumbbell": {
+      "name": "Side Bend (Dumbbell)",
+      "profile_id": "rotation"
+    },
+    "ex-side-plank": {
+      "name": "Side Plank",
+      "profile_id": "sideplank"
+    },
+    "ex-side-plank-hip-lift": {
+      "name": "Side Plank Hip Lift",
+      "profile_id": "sideplank"
+    },
+    "ex-single-arm-bench-press-dumbbell": {
+      "name": "Single Arm Bench Press (Dumbbell)",
+      "profile_id": "press",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-arm-bicep-curl-cable": {
+      "name": "Single Arm Bicep Curl (Cable)",
+      "profile_id": "curl",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-arm-cable-fly": {
+      "name": "Single Arm Cable Fly",
+      "profile_id": "fly",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-arm-cable-row": {
+      "name": "Single Arm Cable Row",
+      "profile_id": "bentrow",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-arm-chest-press-machine": {
+      "name": "Single Arm Chest Press (Machine)",
+      "profile_id": "press",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-arm-kettlebell-swing": {
+      "name": "Single Arm Kettlebell Swing",
+      "profile_id": "swing",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-arm-lat-pulldown": {
+      "name": "Single Arm Lat Pulldown",
+      "profile_id": "pulldown",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-arm-overhead-tricep-extension-cable": {
+      "name": "Single Arm Overhead Tricep Extension (Cable)",
+      "profile_id": "extension",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-arm-overhead-tricep-extension-dumbbell": {
+      "name": "Single Arm Overhead Tricep Extension (Dumbbell)",
+      "profile_id": "extension",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "b79ed9fd-30d6-47da-b76d-6f0152f7e1e4": {
+      "name": "Single Arm Preacher Curl",
+      "profile_id": "curl",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-arm-row-machine": {
+      "name": "Single Arm Row (Machine)",
+      "profile_id": "row",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-arm-shoulder-press-dumbbell": {
+      "name": "Single Arm Shoulder Press (Dumbbell)",
+      "profile_id": "shoulder",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-arm-shoulder-press-kettlebell": {
+      "name": "Single Arm Shoulder Press (Kettlebell)",
+      "profile_id": "shoulder",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-arm-tricep-pushdown": {
+      "name": "Single Arm Tricep Pushdown",
+      "profile_id": "extension",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-leg-calf-press-leg-press": {
+      "name": "Single Leg Calf Press (Leg Press)",
+      "profile_id": "calf",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-leg-calf-raise": {
+      "name": "Single Leg Calf Raise",
+      "profile_id": "calf",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-leg-curl": {
+      "name": "Single Leg Curl",
+      "profile_id": "legcurl",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-leg-extension": {
+      "name": "Single Leg Extension",
+      "profile_id": "legextension",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-leg-glute-bridge": {
+      "name": "Single Leg Glute Bridge",
+      "profile_id": "thrust",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-leg-hip-thrust": {
+      "name": "Single Leg Hip Thrust",
+      "profile_id": "thrust",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-leg-hip-thrust-dumbbell": {
+      "name": "Single Leg Hip Thrust (Dumbbell)",
+      "profile_id": "thrust",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-leg-lying-leg-curl": {
+      "name": "Single Leg Lying Leg Curl",
+      "profile_id": "legcurl",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-leg-press": {
+      "name": "Single Leg Press",
+      "profile_id": "legpress",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-leg-romanian-deadlift-dumbbell": {
+      "name": "Single Leg Romanian Deadlift (Dumbbell)",
+      "profile_id": "hinge",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-leg-romanian-deadlift-kettlebell": {
+      "name": "Single Leg Romanian Deadlift (Kettlebell)",
+      "profile_id": "hinge",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-single-leg-seated-leg-curl": {
+      "name": "Single Leg Seated Leg Curl",
+      "profile_id": "legcurl",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-sissy-squat": {
+      "name": "Sissy Squat",
+      "profile_id": "kneesquat"
+    },
+    "ex-sit-up": {
+      "name": "Sit Up",
+      "profile_id": "situp"
+    },
+    "ex-sit-up-weighted": {
+      "name": "Sit Up (Weighted)",
+      "profile_id": "situp"
+    },
+    "ex-ski-erg": {
+      "name": "Ski Erg",
+      "profile_id": "skierg"
+    },
+    "ex-skull-crusher-dumbbell": {
+      "name": "Skull Crusher (Dumbbell)",
+      "profile_id": "extension"
+    },
+    "ex-skull-crusher-ez-bar": {
+      "name": "Skull Crusher (EZ Bar)",
+      "profile_id": "extension"
+    },
+    "ex-sliding-leg-curl": {
+      "name": "Sliding Leg Curl",
+      "profile_id": "gluteham"
+    },
+    "ex-spider-curl-dumbbell": {
+      "name": "Spider Curl (Dumbbell)",
+      "profile_id": "curl"
+    },
+    "ex-spider-curl-ez-bar": {
+      "name": "Spider Curl (EZ Bar)",
+      "profile_id": "curl"
+    },
+    "ex-split-squat-barbell": {
+      "name": "Split Squat (Barbell)",
+      "profile_id": "split"
+    },
+    "ex-split-squat-bodyweight": {
+      "name": "Split Squat (Bodyweight)",
+      "profile_id": "split"
+    },
+    "ex-split-squat-dumbbell": {
+      "name": "Split Squat (Dumbbell)",
+      "profile_id": "split"
+    },
+    "ex-squat-barbell": {
+      "name": "Squat (Barbell)",
+      "profile_id": "squat"
+    },
+    "ex-squat-bodyweight": {
+      "name": "Squat (Bodyweight)",
+      "profile_id": "squat"
+    },
+    "ex-squat-smith-machine": {
+      "name": "Squat (Smith Machine)",
+      "profile_id": "machinesquat"
+    },
+    "ex-squeeze-press-dumbbell": {
+      "name": "Squeeze Press (Dumbbell)",
+      "profile_id": "press"
+    },
+    "ex-stair-climber": {
+      "name": "Stair Climber",
+      "profile_id": "bike"
+    },
+    "ex-standing-alternating-bicep-curl-dumbbell": {
+      "name": "Standing Alternating Bicep Curl (Dumbbell)",
+      "profile_id": "curl",
+      "note": "Unilateral/alternating variation: group totals do not automatically double for two limbs. Balance/bracing may differ from the shared family proposal."
+    },
+    "ex-standing-cable-chest-press": {
+      "name": "Standing Cable Chest Press",
+      "profile_id": "press"
+    },
+    "ex-standing-cable-crunch": {
+      "name": "Standing Cable Crunch",
+      "profile_id": "crunch"
+    },
+    "ex-standing-cable-row": {
+      "name": "Standing Cable Row",
+      "profile_id": "bentrow"
+    },
+    "ex-standing-calf-raise-dumbbell": {
+      "name": "Standing Calf Raise (Dumbbell)",
+      "profile_id": "calf"
+    },
+    "ex-standing-calf-raise-machine": {
+      "name": "Standing Calf Raise (Machine)",
+      "profile_id": "calf"
+    },
+    "ex-standing-calf-raise-smith-machine": {
+      "name": "Standing Calf Raise (Smith Machine)",
+      "profile_id": "calf"
+    },
+    "ex-standing-leg-curl": {
+      "name": "Standing Leg Curl",
+      "profile_id": "legcurl"
+    },
+    "ex-stationary-bike": {
+      "name": "Stationary Bike",
+      "profile_id": "bike"
+    },
+    "ex-step-up-barbell": {
+      "name": "Step Up (Barbell)",
+      "profile_id": "split"
+    },
+    "ex-step-up-bodyweight": {
+      "name": "Step Up (Bodyweight)",
+      "profile_id": "split"
+    },
+    "ex-step-up-dumbbell": {
+      "name": "Step Up (Dumbbell)",
+      "profile_id": "split"
+    },
+    "ex-stiff-leg-deadlift": {
+      "name": "Stiff Leg Deadlift",
+      "profile_id": "hinge"
+    },
+    "ex-straight-arm-pulldown": {
+      "name": "Straight Arm Pulldown",
+      "profile_id": "straightpull"
+    },
+    "ex-sumo-deadlift": {
+      "name": "Sumo Deadlift",
+      "profile_id": "sumo"
+    },
+    "ex-swimming": {
+      "name": "Swimming",
+      "profile_id": "ambiguous"
+    },
+    "ex-t-bar-row": {
+      "name": "T Bar Row",
+      "profile_id": "bentrow"
+    },
+    "ex-tate-press": {
+      "name": "Tate Press",
+      "profile_id": "extension"
+    },
+    "ex-thruster-dumbbell": {
+      "name": "Thruster (Dumbbell)",
+      "profile_id": "pushpress"
+    },
+    "ex-tibialis-raise": {
+      "name": "Tibialis Raise",
+      "profile_id": "tibialis"
+    },
+    "ex-trap-bar-deadlift": {
+      "name": "Trap Bar Deadlift",
+      "profile_id": "sumo"
+    },
+    "ex-treadmill-running": {
+      "name": "Treadmill Running",
+      "profile_id": "walk"
+    },
+    "ex-treadmill-walking": {
+      "name": "Treadmill Walking",
+      "profile_id": "walk"
+    },
+    "ex-tricep-extension-dumbbell": {
+      "name": "Tricep Extension (Dumbbell)",
+      "profile_id": "extension"
+    },
+    "ex-tricep-extension-machine": {
+      "name": "Tricep Extension (Machine)",
+      "profile_id": "extension"
+    },
+    "ex-tricep-kickback-cable": {
+      "name": "Tricep Kickback (Cable)",
+      "profile_id": "extension"
+    },
+    "ex-tricep-kickback-dumbbell": {
+      "name": "Tricep Kickback (Dumbbell)",
+      "profile_id": "extension"
+    },
+    "ex-tricep-pushdown": {
+      "name": "Tricep Pushdown",
+      "profile_id": "extension"
+    },
+    "ex-underhand-barbell-row": {
+      "name": "Underhand Barbell Row",
+      "profile_id": "bentrow"
+    },
+    "ex-upright-row-barbell": {
+      "name": "Upright Row (Barbell)",
+      "profile_id": "upright"
+    },
+    "ex-upright-row-cable": {
+      "name": "Upright Row (Cable)",
+      "profile_id": "upright"
+    },
+    "ex-upright-row-dumbbell": {
+      "name": "Upright Row (Dumbbell)",
+      "profile_id": "upright"
+    },
+    "ex-v-up": {
+      "name": "V Up",
+      "profile_id": "situp"
+    },
+    "ex-walking": {
+      "name": "Walking",
+      "profile_id": "walk"
+    },
+    "ex-walking-lunge-barbell": {
+      "name": "Walking Lunge (Barbell)",
+      "profile_id": "split"
+    },
+    "ex-walking-lunge-bodyweight": {
+      "name": "Walking Lunge (Bodyweight)",
+      "profile_id": "split"
+    },
+    "ex-walking-lunge-dumbbell": {
+      "name": "Walking Lunge (Dumbbell)",
+      "profile_id": "split"
+    },
+    "ex-wide-grip-bicep-curl-barbell": {
+      "name": "Wide Grip Bicep Curl (Barbell)",
+      "profile_id": "curl"
+    },
+    "ex-wide-grip-pull-up": {
+      "name": "Wide Grip Pull Up",
+      "profile_id": "pulldown"
+    },
+    "ex-wide-grip-push-up": {
+      "name": "Wide Grip Push Up",
+      "profile_id": "pushup"
+    },
+    "ex-wide-grip-seated-cable-row": {
+      "name": "Wide Grip Seated Cable Row",
+      "profile_id": "widerow"
+    },
+    "ex-wrist-curl-barbell": {
+      "name": "Wrist Curl (Barbell)",
+      "profile_id": "wrist"
+    },
+    "ex-wrist-curl-cable": {
+      "name": "Wrist Curl (Cable)",
+      "profile_id": "wrist"
+    },
+    "ex-wrist-curl-dumbbell": {
+      "name": "Wrist Curl (Dumbbell)",
+      "profile_id": "wrist"
+    },
+    "ex-zercher-squat": {
+      "name": "Zercher Squat",
+      "profile_id": "squat"
+    },
+    "ex-zottman-curl": {
+      "name": "Zottman Curl",
+      "profile_id": "hammer"
+    }
+  }
+}

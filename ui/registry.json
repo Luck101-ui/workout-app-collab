@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "scope": "Workout App web UI. First phase enforces shared button and sheet renderers; other families have ownership inventory only.",
+  "runtime": {
+    "button": {
+      "variants": {
+        "primary": "primary",
+        "secondary": "secondary",
+        "text": "text-button",
+        "icon": "icon-button",
+        "danger": "danger-soft",
+        "planner": "pl-link"
+      },
+      "modifiers": [
+        "full",
+        "small"
+      ],
+      "namespaces": [
+        "action",
+        "plan-action",
+        "weekly-action",
+        "needs-action",
+        "import-action",
+        "widget-library-back",
+        "key"
+      ]
+    },
+    "sheet": {
+      "variants": {
+        "app": {
+          "overlay": "modal-backdrop",
+          "panel": "sheet",
+          "namespace": "action",
+          "backdropAction": "backdrop",
+          "closeAction": "close-modal",
+          "handle": "handle",
+          "headingTag": "div",
+          "heading": "sheet-header",
+          "body": "sheet-content",
+          "footerTag": "div",
+          "footer": "sheet-footer"
+        },
+        "planner": {
+          "overlay": "planner-modal-overlay",
+          "panel": "planner-modal",
+          "namespace": "plan-action",
+          "backdropAction": "modal-backdrop",
+          "closeAction": "modal-close",
+          "handle": "pl-modal-handle",
+          "headingTag": "header",
+          "heading": "pl-modal-heading",
+          "body": "pl-modal-body",
+          "footerTag": "footer",
+          "footer": "pl-modal-footer"
+        },
+        "quick": {
+          "overlay": "quick-backdrop",
+          "panel": "quick-card",
+          "namespace": "action",
+          "backdropAction": "backdrop",
+          "closeAction": "close-modal",
+          "handle": "handle",
+          "headingTag": "header",
+          "heading": "quick-card-heading",
+          "body": "sheet-content",
+          "footerTag": "div",
+          "footer": "sheet-footer",
+          "compact": true
+        },
+        "workout": {
+          "overlay": "workout-backdrop",
+          "panel": "workout-card",
+          "namespace": "action",
+          "backdropAction": "backdrop",
+          "closeAction": "close-modal",
+          "handle": "handle",
+          "headingTag": "header",
+          "heading": "workout-card-heading",
+          "body": "sheet-content",
+          "footerTag": "div",
+          "footer": "sheet-footer",
+          "compact": true
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "ui.button",
+      "name": "Action buttons",
+      "status": "enforced",
+      "sources": [
+        "static/ui-components.js",
+        "static/style.css"
+      ],
+      "classes": [
+        "primary",
+        "secondary",
+        "text-button",
+        "icon-button",
+        "danger-soft"
+      ],
+      "tests": [
+        "tests/test_ui_components.cjs",
+        "tests/test_ui_components_browser.cjs",
+        "tests/test_ui_app_browser.cjs",
+        "tests/test_settings_library_refinement_browser.cjs",
+        "native/test-profiles-browser.mjs"
+      ],
+      "contract": "Preserve event namespaces, caller-owned state, accessible names and current markup. New callers use WorkoutUI and registered variants."
+    },
+    {
+      "id": "ui.sheet",
+      "name": "App and planner sheets",
+      "status": "enforced",
+      "sources": [
+        "static/ui-components.js",
+        "static/style.css",
+        "static/planner.css",
+        "static/ui-overlays.js",
+        "static/themes.css"
+      ],
+      "classes": [
+        "sheet",
+        "sheet-header",
+        "sheet-content",
+        "sheet-footer",
+        "sheet-grabber",
+        "sheet-heading",
+        "sheet-heading-side",
+        "sheet-drag-region",
+        "modal-backdrop",
+        "planner-modal",
+        "planner-modal-overlay",
+        "pl-modal-heading",
+        "pl-modal-body",
+        "pl-modal-footer",
+        "pl-modal-handle"
+      ],
+      "tests": [
+        "tests/test_ui_components.cjs",
+        "tests/test_ui_components_browser.cjs",
+        "tests/test_ui_app_browser.cjs",
+        "tests/test_shared_picker_sheets_browser.cjs",
+        "tests/test_sheet_navigation_browser.cjs",
+        "tests/test_compact_menus_browser.cjs",
+        "tests/test_settings_library_refinement_browser.cjs",
+        "native/test-profiles-browser.mjs",
+        "tests/test_settings_fullscreen_browser.cjs"
+      ],
+      "contract": "Shared app, planner and anchored quick sheets. Borderless surfaces, one light modal scrim, caller-owned dismissal/drafts and visible keyboard focus; see ui/README.md."
+    },
+    {
+      "id": "ui.field",
+      "name": "Fields and settings",
+      "status": "catalogued",
+      "sources": [
+        "static/style.css",
+        "static/profile-ui.js",
+        "static/friend-profile.css"
+      ],
+      "classes": [
+        "field",
+        "search",
+        "filters",
+        "setting-toggle"
+      ],
+      "tests": [
+        "tests/test_input_browser.cjs",
+        "tests/test_settings_switches_browser.cjs",
+        "tests/test_inline_profile_library_merge_browser.cjs",
+        "tests/test_native_sync_settings_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.widget",
+      "name": "Widget frames and gallery",
+      "status": "catalogued",
+      "sources": [
+        "static/dashboard.js",
+        "static/widget-editor.js",
+        "static/style.css",
+        "static/library-browser.css",
+        "static/dashboard-browser.js",
+        "static/dashboard-merge.js",
+        "static/profile-widgets.js",
+        "static/needs-widgets.js",
+        "static/motion.css",
+        "static/reorder.js",
+        "static/gestures.js"
+      ],
+      "classes": [],
+      "tests": [
+        "tests/test_widget_sizing.cjs",
+        "tests/test_widget_size_policies_browser.cjs",
+        "tests/test_widget_gallery_motion_browser.cjs",
+        "tests/test_widget_gallery_wiggle_browser.cjs",
+        "tests/test_widget_hold_drag_browser.cjs",
+        "tests/test_inline_profile_library_merge_browser.cjs",
+        "tests/test_settings_library_refinement_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.page",
+      "name": "Pages and navigation",
+      "status": "catalogued",
+      "sources": [
+        "static/app.js",
+        "static/style.css",
+        "static/motion.css"
+      ],
+      "classes": [
+        "screen",
+        "page-top",
+        "page-title",
+        "page-title-large",
+        "bottom-nav",
+        "nav-item",
+        "active-bar"
+      ],
+      "tests": [
+        "tests/test_main_headers_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.card",
+      "name": "Cards and lists",
+      "status": "catalogued",
+      "sources": [
+        "static/style.css"
+      ],
+      "classes": [
+        "template-card",
+        "history-card",
+        "exercise-card",
+        "exercise-row",
+        "tag",
+        "pill",
+        "segmented"
+      ],
+      "tests": [
+        "tests/test_exercise_library_layout_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.logging",
+      "name": "Workout logging and keypad",
+      "status": "catalogued",
+      "sources": [
+        "static/app.js",
+        "static/set-keypad.js",
+        "static/set-keypad.css",
+        "static/gestures.js",
+        "static/motion.js"
+      ],
+      "classes": [],
+      "tests": [
+        "tests/test_set_keypad_browser.cjs",
+        "tests/test_activity_feed_browser.cjs",
+        "tests/test_workout_controls_browser.cjs",
+        "tests/test_setups_workspace_browser.cjs",
+        "tests/test_compact_menus_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.analytics",
+      "name": "Charts and records",
+      "status": "catalogued",
+      "sources": [
+        "static/analytics/basic-ui.js",
+        "static/analytics/style.css",
+        "static/record-book-ui.js"
+      ],
+      "classes": [],
+      "tests": [
+        "tests/test_record_book_ui.cjs",
+        "tests/test_basic_analytics.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.anatomy",
+      "name": "Anatomy viewer",
+      "status": "catalogued",
+      "sources": [
+        "static/anatomy/viewer.js",
+        "static/anatomy/viewer.css"
+      ],
+      "classes": [],
+      "tests": [
+        "tests/test_anatomy_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.social",
+      "name": "Profile and social",
+      "status": "catalogued",
+      "sources": [
+        "static/profile-ui.js",
+        "static/groups-ui.js",
+        "static/groups.css"
+      ],
+      "classes": [],
+      "tests": [
+        "tests/test_profile_browser.cjs",
+        "tests/test_groups_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.nutrition",
+      "name": "Nutrition",
+      "status": "catalogued",
+      "sources": [
+        "static/nutrition-ui.js",
+        "static/nutrition.css"
+      ],
+      "classes": [],
+      "tests": [
+        "tests/test_nutrition_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.planning",
+      "name": "Planning and setup",
+      "status": "catalogued",
+      "sources": [
+        "static/planner-ui.js",
+        "static/planner.css",
+        "static/setup.js"
+      ],
+      "classes": [],
+      "tests": [
+        "tests/test_planner_ui.cjs",
+        "tests/test_setups_workspace_browser.cjs",
+        "tests/test_compact_menus_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.library",
+      "name": "Libraries and imports",
+      "status": "catalogued",
+      "sources": [
+        "static/library-browser.js",
+        "static/import-ui.js",
+        "static/library-browser.css"
+      ],
+      "classes": [],
+      "tests": [
+        "tests/test_library_browser.cjs",
+        "tests/test_history_import_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.help",
+      "name": "Help and onboarding",
+      "status": "catalogued",
+      "sources": [
+        "static/element-help.js",
+        "static/onboarding.js"
+      ],
+      "classes": [],
+      "tests": [
+        "tests/test_element_help_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.appearance",
+      "name": "Themes and decoration",
+      "status": "catalogued",
+      "sources": [
+        "static/appearance.js",
+        "static/themes.css"
+      ],
+      "classes": [],
+      "tests": [
+        "tests/test_theme_consistency_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.utility",
+      "name": "Layout, states and feedback",
+      "status": "catalogued",
+      "sources": [
+        "static/style.css"
+      ],
+      "classes": [
+        "row",
+        "stack",
+        "grow",
+        "full",
+        "small",
+        "muted",
+        "selected",
+        "active",
+        "picked",
+        "complete",
+        "empty",
+        "notice",
+        "sync-line"
+      ],
+      "tests": [
+        "tests/test_theme_browser.cjs"
+      ],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    },
+    {
+      "id": "ui.legacy",
+      "name": "Other existing feature styles",
+      "status": "legacy",
+      "sources": [
+        "static/style.css"
+      ],
+      "classes": [],
+      "tests": [],
+      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+    }
+  ],
+  "adapters": {
+    "static/app.js": "const button = (action, text, cls='text-button', attrs='') => window.WorkoutUI.button({action,html:text,className:cls,attributes:attrs});",
+    "static/planner-ui.js": "const btn=(action,label,cls='pl-link',attrs='')=>window.WorkoutUI.button({action,html:label,className:cls,attributes:attrs,namespace:'plan-action'});",
+    "static/weekly-ui.js": "const button=(action,label,attrs='',cls='pl-link')=>window.WorkoutUI.button({action,html:label,className:cls,attributes:attrs,namespace:'weekly-action'});",
+    "static/onboarding.js": "const button = (action, text, cls='primary', attrs='') => window.WorkoutUI.button({action:'onboarding-'+action,html:text,className:cls,attributes:attrs});",
+    "static/library-browser.js": "const button=(action,label,attrs='',cls='secondary')=>window.WorkoutUI.button({action:'library-browser-'+action,html:label,className:cls,attributes:attrs});",
+    "static/dashboard-browser.js": "const button=(action,label,attrs='',cls='library-card-action')=>window.WorkoutUI.button({action:'dashboard-browser-'+action,html:label,className:cls,attributes:attrs});",
+    "static/dashboard-presets.js": "const button=(action,label,extra='',cls='secondary')=>window.WorkoutUI.button({action:'dashboard-preset-'+action,html:label,className:cls,attributes:extra});",
+    "static/record-book-ui.js": "const button=(action,label,attrs='',cls='secondary')=>window.WorkoutUI.button({action,html:label,className:cls,attributes:`data-help-id=\"needs.${action}\" ${attrs}`,namespace:'needs-action'});",
+    "static/nutrition-ui.js": "const button=(name,label,attrs='',style='secondary')=>window.WorkoutUI.button({action:'nutrition-'+name,html:label,className:style,attributes:`data-help-id=\"action.nutrition-${name}\" ${attrs}`});",
+    "static/import-ui.js": "const btn=(action,text,cls='secondary',extra='')=>window.WorkoutUI.button({action,html:text,className:cls,attributes:`${extra} ${busy?'disabled':''}`,namespace:'import-action'});",
+    "static/setup-preview.js": "const b=(action,text,cls='primary',attrs='')=>window.WorkoutUI.button({action:'onboarding-v2-'+action,html:text,className:cls,attributes:attrs});"
+  },
+  "sheetAdapters": {
+    "static/app.js": "function sheet(title,body,footer='',large=false,headerRight='',className=''){return window.WorkoutUI.sheet({title,body,footer,large,headerRight,className});}",
+    "static/planner-ui.js": "function sheet(title,body,footer='',large=false){return window.WorkoutUI.sheet({title,body,footer,large,variant:'planner'});}"
+  }
+}

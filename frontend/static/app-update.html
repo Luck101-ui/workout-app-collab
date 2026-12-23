@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#222e30">
+<meta name="workout-release" content="__WORKOUT_RELEASE__">
+<title>Update Workout</title>
+<style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#222e30;color:#f6f7f8}*{box-sizing:border-box}body{margin:0;padding:calc(32px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));min-height:100dvh;display:grid;place-items:center}main{width:100%;max-width:420px}h1{font-size:28px;letter-spacing:-.6px;margin:0 0 16px}p{font-size:16px;line-height:1.5;margin:0 0 20px;color:#bdc7ca}.status{color:#f6f7f8;min-height:48px}.primary{display:block;text-align:center;width:100%;min-height:48px;padding:13px 16px;background:#32a8ff;color:white;border:0;border-radius:9px;text-decoration:none;font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.back{display:block;min-height:44px;padding:14px 0;text-align:center;color:#a9bcc5;text-decoration:none;font-size:14px}.hint{font-size:14px;margin-top:20px}button{cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:4px}[hidden]{display:none!important}
+</style>
+<script src="/api/app-update.js" defer></script>
+</head>
+<body><main>
+<h1>Update Workout</h1>
+<p id="update-status" class="status" role="status" aria-live="polite">Getting the latest version…</p>
+<a id="open-workout" class="primary" href="/api/open-workout#plan">Open Workout</a>
+<button id="retry-update" class="primary" type="button" hidden>Try again</button>
+<p class="hint">Your saved workouts stay on this device. This updates the app in this browser. You can open the latest version while offline setup finishes.</p>
+<a class="back" href="/api/open-workout">Back to Workout</a>
+</main></body>
+</html>

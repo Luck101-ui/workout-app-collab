@@ -1,0 +1,487 @@
+{
+  "baseline": "v242",
+  "cases": [
+    {
+      "path": "static/app.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"text-button\" data-action=\"example\" >Label</button>"
+    },
+    {
+      "path": "static/app.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "custom",
+        "disabled aria-label=\"Example\""
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/app.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"text-button\" data-action=\"example\" >Label</button>"
+    },
+    {
+      "path": "static/app.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "custom",
+        "disabled aria-label=\"Example\""
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/planner-ui.js",
+      "fn": "btn",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"pl-link\" data-plan-action=\"example\" >Label</button>"
+    },
+    {
+      "path": "static/planner-ui.js",
+      "fn": "btn",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "custom",
+        "disabled aria-label=\"Example\""
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"custom\" data-plan-action=\"example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/planner-ui.js",
+      "fn": "btn",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"pl-link\" data-plan-action=\"example\" >Label</button>"
+    },
+    {
+      "path": "static/planner-ui.js",
+      "fn": "btn",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "custom",
+        "disabled aria-label=\"Example\""
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"custom\" data-plan-action=\"example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/weekly-ui.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"pl-link\" data-weekly-action=\"example\" >Label</button>"
+    },
+    {
+      "path": "static/weekly-ui.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "disabled aria-label=\"Example\"",
+        "custom"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"custom\" data-weekly-action=\"example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/weekly-ui.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"pl-link\" data-weekly-action=\"example\" >Label</button>"
+    },
+    {
+      "path": "static/weekly-ui.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "disabled aria-label=\"Example\"",
+        "custom"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"custom\" data-weekly-action=\"example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/onboarding.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"primary\" data-action=\"onboarding-example\" >Label</button>"
+    },
+    {
+      "path": "static/onboarding.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "custom",
+        "disabled aria-label=\"Example\""
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"onboarding-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/onboarding.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"primary\" data-action=\"onboarding-example\" >Label</button>"
+    },
+    {
+      "path": "static/onboarding.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "custom",
+        "disabled aria-label=\"Example\""
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"onboarding-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/library-browser.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"secondary\" data-action=\"library-browser-example\" >Label</button>"
+    },
+    {
+      "path": "static/library-browser.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "disabled aria-label=\"Example\"",
+        "custom"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"library-browser-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/library-browser.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"secondary\" data-action=\"library-browser-example\" >Label</button>"
+    },
+    {
+      "path": "static/library-browser.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "disabled aria-label=\"Example\"",
+        "custom"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"library-browser-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/dashboard-browser.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"library-card-action\" data-action=\"dashboard-browser-example\" >Label</button>"
+    },
+    {
+      "path": "static/dashboard-browser.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "disabled aria-label=\"Example\"",
+        "custom"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"dashboard-browser-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/dashboard-browser.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"library-card-action\" data-action=\"dashboard-browser-example\" >Label</button>"
+    },
+    {
+      "path": "static/dashboard-browser.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "disabled aria-label=\"Example\"",
+        "custom"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"dashboard-browser-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/dashboard-presets.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"secondary\" data-action=\"dashboard-preset-example\" >Label</button>"
+    },
+    {
+      "path": "static/dashboard-presets.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "disabled aria-label=\"Example\"",
+        "custom"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"dashboard-preset-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/dashboard-presets.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"secondary\" data-action=\"dashboard-preset-example\" >Label</button>"
+    },
+    {
+      "path": "static/dashboard-presets.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "disabled aria-label=\"Example\"",
+        "custom"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"dashboard-preset-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/record-book-ui.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"secondary\" data-needs-action=\"example\" data-help-id=\"needs.example\" >Label</button>"
+    },
+    {
+      "path": "static/record-book-ui.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "disabled aria-label=\"Example\"",
+        "custom"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"custom\" data-needs-action=\"example\" data-help-id=\"needs.example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/record-book-ui.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"secondary\" data-needs-action=\"example\" data-help-id=\"needs.example\" >Label</button>"
+    },
+    {
+      "path": "static/record-book-ui.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "disabled aria-label=\"Example\"",
+        "custom"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"custom\" data-needs-action=\"example\" data-help-id=\"needs.example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/nutrition-ui.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"secondary\" data-action=\"nutrition-example\" data-help-id=\"action.nutrition-example\" >Label</button>"
+    },
+    {
+      "path": "static/nutrition-ui.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "disabled aria-label=\"Example\"",
+        "custom"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"nutrition-example\" data-help-id=\"action.nutrition-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/nutrition-ui.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"secondary\" data-action=\"nutrition-example\" data-help-id=\"action.nutrition-example\" >Label</button>"
+    },
+    {
+      "path": "static/nutrition-ui.js",
+      "fn": "button",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "disabled aria-label=\"Example\"",
+        "custom"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"nutrition-example\" data-help-id=\"action.nutrition-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/import-ui.js",
+      "fn": "btn",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"secondary\" data-import-action=\"example\"  >Label</button>"
+    },
+    {
+      "path": "static/import-ui.js",
+      "fn": "btn",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "custom",
+        "disabled aria-label=\"Example\""
+      ],
+      "busy": false,
+      "expected": "<button type=\"button\" class=\"custom\" data-import-action=\"example\" disabled aria-label=\"Example\" ><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/import-ui.js",
+      "fn": "btn",
+      "args": [
+        "example",
+        "Label"
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"secondary\" data-import-action=\"example\"  disabled>Label</button>"
+    },
+    {
+      "path": "static/import-ui.js",
+      "fn": "btn",
+      "args": [
+        "example",
+        "<strong>Label</strong>",
+        "custom",
+        "disabled aria-label=\"Example\""
+      ],
+      "busy": true,
+      "expected": "<button type=\"button\" class=\"custom\" data-import-action=\"example\" disabled aria-label=\"Example\" disabled><strong>Label</strong></button>"
+    },
+    {
+      "path": "static/app.js",
+      "fn": "sheet",
+      "args": [
+        "Title",
+        "<p>Body</p>"
+      ],
+      "expected": "<div class=\"modal-backdrop\" data-action=\"backdrop\"><section class=\"sheet \" role=\"dialog\" aria-modal=\"true\" aria-label=\"Title\"><div class=\"sheet-drag-region\" data-sheet-drag-region><button type=\"button\" class=\"sheet-grabber\" data-action=\"close-modal\" aria-label=\"Close sheet\" title=\"Drag down to close\"><span class=\"handle\"></span></button><div class=\"sheet-header sheet-heading\"><span class=\"sheet-heading-side\"></span><h2>Title</h2><span class=\"sheet-heading-side\"></span></div></div><div class=\"sheet-content\"><p>Body</p></div></section></div>"
+    },
+    {
+      "path": "static/app.js",
+      "fn": "sheet",
+      "args": [
+        "A & B <test> \"quoted\"",
+        "<input aria-label=\"Example\">",
+        "<button>Done</button>",
+        true,
+        "<span>Help</span>"
+      ],
+      "expected": "<div class=\"modal-backdrop\" data-action=\"backdrop\"><section class=\"sheet large\" role=\"dialog\" aria-modal=\"true\" aria-label=\"A &amp; B &lt;test&gt; &quot;quoted&quot;\"><div class=\"sheet-drag-region\" data-sheet-drag-region><button type=\"button\" class=\"sheet-grabber\" data-action=\"close-modal\" aria-label=\"Close sheet\" title=\"Drag down to close\"><span class=\"handle\"></span></button><div class=\"sheet-header sheet-heading\"><span class=\"sheet-heading-side\"></span><h2>A &amp; B &lt;test&gt; &quot;quoted&quot;</h2><span class=\"sheet-heading-side\"><span>Help</span></span></div></div><div class=\"sheet-content\"><input aria-label=\"Example\"></div><div class=\"sheet-footer\"><button>Done</button></div></section></div>"
+    },
+    {
+      "path": "static/planner-ui.js",
+      "fn": "sheet",
+      "args": [
+        "Title",
+        "<p>Body</p>"
+      ],
+      "expected": "<div class=\"planner-modal-overlay\" data-plan-action=\"modal-backdrop\"><section class=\"planner-modal \" role=\"dialog\" aria-modal=\"true\" aria-label=\"Title\"><div class=\"sheet-drag-region\" data-sheet-drag-region><button type=\"button\" class=\"sheet-grabber\" data-plan-action=\"modal-close\" aria-label=\"Close sheet\" title=\"Drag down to close\"><span class=\"pl-modal-handle\"></span></button><header class=\"pl-modal-heading sheet-heading\"><span class=\"sheet-heading-side\"></span><h2>Title</h2><span class=\"sheet-heading-side\"></span></header></div><div class=\"pl-modal-body\"><p>Body</p></div></section></div>"
+    },
+    {
+      "path": "static/planner-ui.js",
+      "fn": "sheet",
+      "args": [
+        "A & B <test> \"quoted\"",
+        "<input aria-label=\"Example\">",
+        "<button>Done</button>",
+        true,
+        "<span>Help</span>"
+      ],
+      "expected": "<div class=\"planner-modal-overlay\" data-plan-action=\"modal-backdrop\"><section class=\"planner-modal large\" role=\"dialog\" aria-modal=\"true\" aria-label=\"A &amp; B &lt;test&gt; &quot;quoted&quot;\"><div class=\"sheet-drag-region\" data-sheet-drag-region><button type=\"button\" class=\"sheet-grabber\" data-plan-action=\"modal-close\" aria-label=\"Close sheet\" title=\"Drag down to close\"><span class=\"pl-modal-handle\"></span></button><header class=\"pl-modal-heading sheet-heading\"><span class=\"sheet-heading-side\"></span><h2>A &amp; B &lt;test&gt; &quot;quoted&quot;</h2><span class=\"sheet-heading-side\"></span></header></div><div class=\"pl-modal-body\"><input aria-label=\"Example\"></div><footer class=\"pl-modal-footer\"><button>Done</button></footer></section></div>"
+    }
+  ]
+}

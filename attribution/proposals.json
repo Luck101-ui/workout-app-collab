@@ -1,0 +1,779 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "catalogue_id": "workout.hypertrophy.luck101",
+  "catalogue_version": "1.0.0",
+  "policy": "Draft mappings for user review. Roles are accounting judgments, not measured hypertrophy. Unlisted targets are unspecified. No historical backfill or setup inference.",
+  "sources": {
+    "upper_anatomy": {
+      "label": "Upper-limb anatomy",
+      "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_upperlimb.html",
+      "kind": "anatomy"
+    },
+    "lower_anatomy": {
+      "label": "Lower-limb anatomy",
+      "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_lowerlimb.html",
+      "kind": "anatomy"
+    },
+    "trunk_anatomy": {
+      "label": "Abdominal anatomy",
+      "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_abdomen.html",
+      "kind": "anatomy"
+    },
+    "leg_press_trial": {
+      "label": "Knee extension versus leg press training",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41630124/",
+      "kind": "longitudinal"
+    },
+    "triceps_trial": {
+      "label": "Overhead versus neutral elbow-extension training",
+      "url": "https://doi.org/10.1080/17461391.2022.2100279",
+      "kind": "longitudinal"
+    },
+    "incline_trial": {
+      "label": "Horizontal versus incline bench-press training",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32922646/",
+      "kind": "longitudinal"
+    }
+  },
+  "profiles": {
+    "elbow_extension": {
+      "label": "Elbow extension",
+      "roles": [
+        {
+          "target_id": "muscle.triceps_brachii",
+          "role": "direct"
+        }
+      ],
+      "basis": "Anatomy; training evidence supports triceps involvement. Equipment variants are extrapolations.",
+      "assumptions": "The elbow extends against resistance; shoulder position is maintained.",
+      "limits": "Whole triceps only. No head split or exercise-specific growth multiplier.",
+      "sources": [
+        "upper_anatomy",
+        "triceps_trial"
+      ]
+    },
+    "supinated_curl": {
+      "label": "Supinated elbow curl",
+      "roles": [
+        {
+          "target_id": "muscle.biceps_brachii",
+          "role": "direct"
+        },
+        {
+          "target_id": "muscle.brachialis",
+          "role": "direct"
+        },
+        {
+          "target_id": "muscle.brachioradialis",
+          "role": "assisting"
+        }
+      ],
+      "basis": "Anatomical/mechanical inference; direct/assisting is a reviewable accounting choice.",
+      "assumptions": "Palm-up or predominantly supinated curl; elbow flexion is the main loaded action.",
+      "limits": "Not a measured distribution. Wrist/grip stabilization is not credited as wrist-flexor training.",
+      "sources": [
+        "upper_anatomy"
+      ]
+    },
+    "neutral_curl": {
+      "label": "Neutral-grip elbow curl",
+      "roles": [
+        {
+          "target_id": "muscle.biceps_brachii",
+          "role": "direct"
+        },
+        {
+          "target_id": "muscle.brachialis",
+          "role": "direct"
+        },
+        {
+          "target_id": "muscle.brachioradialis",
+          "role": "direct"
+        }
+      ],
+      "basis": "Anatomical/mechanical inference; relative roles require personal review.",
+      "assumptions": "Thumb-up grip maintained while flexing the elbow.",
+      "limits": "All three are elbow-flexion agonists. Direct does not mean equal contribution or equal growth; review the mapping for your execution.",
+      "sources": [
+        "upper_anatomy"
+      ]
+    },
+    "leg_press": {
+      "label": "Leg press",
+      "roles": [
+        {
+          "target_id": "collection.vasti",
+          "role": "direct"
+        },
+        {
+          "target_id": "muscle.gluteus_maximus",
+          "role": "direct"
+        },
+        {
+          "target_id": "collection.hip_adductors",
+          "role": "assisting"
+        }
+      ],
+      "basis": "Longitudinal leg-press evidence plus mechanical extrapolation to machine/unilateral variants.",
+      "assumptions": "Meaningful knee and hip flexion/extension; no calf-only pressing.",
+      "limits": "Adductor credit mainly concerns adductor magnus, not equal exposure to all collection members. Rectus femoris omitted from counted targets, not declared inactive. Shallow ROM may need an override.",
+      "sources": [
+        "leg_press_trial",
+        "lower_anatomy"
+      ]
+    },
+    "knee_extension": {
+      "label": "Knee extension",
+      "roles": [
+        {
+          "target_id": "muscle.rectus_femoris",
+          "role": "direct"
+        },
+        {
+          "target_id": "collection.vasti",
+          "role": "direct"
+        }
+      ],
+      "basis": "Longitudinal knee-extension evidence; variants use mechanical extrapolation.",
+      "assumptions": "Loaded knee extension with the thigh supported.",
+      "limits": "Hip position can change regional response; no numerical modifier is inferred.",
+      "sources": [
+        "leg_press_trial"
+      ]
+    },
+    "leg_curl": {
+      "label": "Knee-flexion curl",
+      "roles": [
+        {
+          "target_id": "muscle.biceps_femoris",
+          "role": "direct"
+        },
+        {
+          "target_id": "muscle.semitendinosus",
+          "role": "direct"
+        },
+        {
+          "target_id": "muscle.semimembranosus",
+          "role": "direct"
+        }
+      ],
+      "basis": "Anatomical/mechanical inference.",
+      "assumptions": "Knee flexion against resistance; seated or lying machine/cable variant.",
+      "limits": "Whole biceps femoris retained. Hip angle may affect stimulus but no setup multiplier is used.",
+      "sources": [
+        "lower_anatomy"
+      ]
+    },
+    "incline_press": {
+      "label": "Incline chest press",
+      "roles": [
+        {
+          "target_id": "muscle.pectoralis_major",
+          "role": "direct"
+        },
+        {
+          "target_id": "region.deltoid.anterior",
+          "role": "assisting"
+        },
+        {
+          "target_id": "muscle.triceps_brachii",
+          "role": "assisting"
+        }
+      ],
+      "basis": "Training evidence supports regional differences; coarse whole-muscle default avoids unsupported regional allocation.",
+      "assumptions": "Chest-press execution on an incline, not an overhead press.",
+      "limits": "Pectoralis remains region-unspecified. Bench position numbers are not degrees; review actual incline and arm path before assigning heads.",
+      "sources": [
+        "incline_trial",
+        "upper_anatomy"
+      ]
+    },
+    "pulldown": {
+      "label": "Elbow-flexing pulldown",
+      "roles": [
+        {
+          "target_id": "muscle.latissimus_dorsi",
+          "role": "direct"
+        },
+        {
+          "target_id": "muscle.teres_major",
+          "role": "assisting"
+        },
+        {
+          "target_id": "muscle.biceps_brachii",
+          "role": "assisting"
+        },
+        {
+          "target_id": "muscle.brachialis",
+          "role": "assisting"
+        },
+        {
+          "target_id": "muscle.brachioradialis",
+          "role": "assisting"
+        }
+      ],
+      "basis": "Anatomical/mechanical inference; roles are provisional.",
+      "assumptions": "Upper arm moves toward the torso while the elbow flexes; avoid substantial rowing/torso swing.",
+      "limits": "Scapular and grip-dependent detail remains unspecified. No wrist-flexor credit merely for holding the handle.",
+      "sources": [
+        "upper_anatomy"
+      ]
+    },
+    "kelso": {
+      "label": "Supported scapular retraction",
+      "roles": [
+        {
+          "target_id": "region.trapezius.middle",
+          "role": "direct"
+        },
+        {
+          "target_id": "collection.rhomboids",
+          "role": "direct"
+        }
+      ],
+      "basis": "Anatomical/mechanical inference from scapular retraction.",
+      "assumptions": "Chest supported; shoulder blades retract with elbows held nearly straight.",
+      "limits": "If this is an elbow-flexing row or upward shrug, edit the mapping instead.",
+      "sources": [
+        "upper_anatomy"
+      ]
+    },
+    "lateral_raise": {
+      "label": "Lateral shoulder raise",
+      "roles": [
+        {
+          "target_id": "region.deltoid.lateral",
+          "role": "direct"
+        }
+      ],
+      "basis": "Anatomical/mechanical inference.",
+      "assumptions": "Upper arm raises laterally in the intended lateral/scapular plane.",
+      "limits": "No automatic upper-trapezius credit; shrugging or changed arm path needs review.",
+      "sources": [
+        "upper_anatomy"
+      ]
+    },
+    "front_raise": {
+      "label": "Front shoulder raise",
+      "roles": [
+        {
+          "target_id": "region.deltoid.anterior",
+          "role": "direct"
+        }
+      ],
+      "basis": "Anatomical/mechanical inference.",
+      "assumptions": "Loaded shoulder flexion with upper arm raised forward.",
+      "limits": "Other involvement is uncounted, not asserted absent.",
+      "sources": [
+        "upper_anatomy"
+      ]
+    },
+    "wrist_flexion": {
+      "label": "Wrist flexion",
+      "roles": [
+        {
+          "target_id": "collection.wrist_flexors",
+          "role": "direct"
+        }
+      ],
+      "basis": "Anatomical/mechanical inference.",
+      "assumptions": "Wrist flexion itself moves against resistance.",
+      "limits": "Collection excludes finger flexors; do not substitute generic gripping work.",
+      "sources": [
+        "upper_anatomy"
+      ]
+    },
+    "wrist_extension": {
+      "label": "Wrist extension",
+      "roles": [
+        {
+          "target_id": "collection.wrist_extensors",
+          "role": "direct"
+        }
+      ],
+      "basis": "Anatomical/mechanical inference.",
+      "assumptions": "Wrist extension itself moves against resistance.",
+      "limits": "Collection-level exposure does not imply uniform member loading.",
+      "sources": [
+        "upper_anatomy"
+      ]
+    },
+    "hip_adduction": {
+      "label": "Hip adduction",
+      "roles": [
+        {
+          "target_id": "collection.hip_adductors",
+          "role": "direct"
+        }
+      ],
+      "basis": "Anatomical/mechanical inference.",
+      "assumptions": "Thigh moves toward midline against resistance.",
+      "limits": "Collection-level exposure; equal loading of every adductor is not assumed.",
+      "sources": [
+        "lower_anatomy"
+      ]
+    },
+    "calf_raise": {
+      "label": "Straight-knee calf raise",
+      "roles": [
+        {
+          "target_id": "muscle.gastrocnemius",
+          "role": "direct"
+        }
+      ],
+      "basis": "Anatomical/mechanical inference.",
+      "assumptions": "Plantarflexion under load with knee relatively extended.",
+      "limits": "Soleus also participates but is excluded by your catalogue. Bent-knee calf work is deferred.",
+      "sources": [
+        "lower_anatomy"
+      ]
+    },
+    "crunch": {
+      "label": "Trunk-flexion crunch",
+      "roles": [
+        {
+          "target_id": "muscle.rectus_abdominis",
+          "role": "direct"
+        },
+        {
+          "target_id": "collection.obliques",
+          "role": "assisting"
+        }
+      ],
+      "basis": "Anatomical/mechanical inference; assisting role is a reviewable convention.",
+      "assumptions": "Trunk flexion is the loaded action, rather than predominantly hip flexion.",
+      "limits": "No upper/lower rectus split. Other abdominal structures are outside this profile.",
+      "sources": [
+        "trunk_anatomy"
+      ]
+    }
+  },
+  "exercises": {
+    "ex-abdominal-crunch": {
+      "name": "Abdominal Crunch",
+      "profile_id": "crunch"
+    },
+    "ex-bayesian-cable-curl": {
+      "name": "Bayesian Cable Curl",
+      "profile_id": "supinated_curl"
+    },
+    "ex-behind-the-back-lateral-raise-cable": {
+      "name": "Behind the Back Lateral Raise (Cable)",
+      "profile_id": "lateral_raise"
+    },
+    "ex-bicep-curl-barbell": {
+      "name": "Bicep Curl (Barbell)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-bicep-curl-cable": {
+      "name": "Bicep Curl (Cable)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-bicep-curl-dumbbell": {
+      "name": "Bicep Curl (Dumbbell)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-bicep-curl-resistance-band": {
+      "name": "Bicep Curl (Resistance Band)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-bodyweight-tricep-extension": {
+      "name": "Bodyweight Tricep Extension",
+      "profile_id": "elbow_extension"
+    },
+    "ex-cable-crunch": {
+      "name": "Cable Crunch",
+      "profile_id": "crunch"
+    },
+    "ex-calf-press-leg-press": {
+      "name": "Calf Press (Leg Press)",
+      "profile_id": "calf_raise"
+    },
+    "ex-calf-raise-bodyweight": {
+      "name": "Calf Raise (Bodyweight)",
+      "profile_id": "calf_raise"
+    },
+    "ex-calf-raise-machine": {
+      "name": "Calf Raise (Machine)",
+      "profile_id": "calf_raise"
+    },
+    "ex-close-grip-bicep-curl-barbell": {
+      "name": "Close Grip Bicep Curl (Barbell)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-close-grip-lat-pulldown": {
+      "name": "Close Grip Lat Pulldown",
+      "profile_id": "pulldown"
+    },
+    "ex-concentration-curl": {
+      "name": "Concentration Curl",
+      "profile_id": "supinated_curl"
+    },
+    "ex-cross-body-hammer-curl": {
+      "name": "Cross Body Hammer Curl",
+      "profile_id": "neutral_curl"
+    },
+    "ex-cross-body-tricep-extension-cable": {
+      "name": "Cross Body Tricep Extension (Cable)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-crunch": {
+      "name": "Crunch",
+      "profile_id": "crunch"
+    },
+    "ex-crunch-weighted": {
+      "name": "Crunch (Weighted)",
+      "profile_id": "crunch"
+    },
+    "ex-drag-curl-barbell": {
+      "name": "Drag Curl (Barbell)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-drag-curl-dumbbell": {
+      "name": "Drag Curl (Dumbbell)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-ez-bar-curl": {
+      "name": "EZ Bar Curl",
+      "profile_id": "supinated_curl"
+    },
+    "ex-front-raise-barbell": {
+      "name": "Front Raise (Barbell)",
+      "profile_id": "front_raise"
+    },
+    "ex-front-raise-cable": {
+      "name": "Front Raise (Cable)",
+      "profile_id": "front_raise"
+    },
+    "ex-front-raise-dumbbell": {
+      "name": "Front Raise (Dumbbell)",
+      "profile_id": "front_raise"
+    },
+    "ex-hammer-curl": {
+      "name": "Hammer Curl",
+      "profile_id": "neutral_curl"
+    },
+    "ex-high-cable-curl": {
+      "name": "High Cable Curl",
+      "profile_id": "supinated_curl"
+    },
+    "ex-hip-adduction-machine": {
+      "name": "Hip Adduction (Machine)",
+      "profile_id": "hip_adduction"
+    },
+    "ex-incline-bench-press-barbell": {
+      "name": "Incline Bench Press (Barbell)",
+      "profile_id": "incline_press"
+    },
+    "ex-incline-bench-press-dumbbell": {
+      "name": "Incline Bench Press (Dumbbell)",
+      "profile_id": "incline_press"
+    },
+    "ex-incline-bench-press-smith-machine": {
+      "name": "Incline Bench Press (Smith Machine)",
+      "profile_id": "incline_press"
+    },
+    "ex-incline-chest-press-machine": {
+      "name": "Incline Chest Press (Machine)",
+      "profile_id": "incline_press"
+    },
+    "ex-incline-curl-dumbbell": {
+      "name": "Incline Curl (Dumbbell)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-incline-hammer-curl-dumbbell": {
+      "name": "Incline Hammer Curl (Dumbbell)",
+      "profile_id": "neutral_curl"
+    },
+    "ex-incline-side-lying-lateral-raise-dumbbell": {
+      "name": "Incline Side Lying Lateral Raise (Dumbbell)",
+      "profile_id": "lateral_raise"
+    },
+    "ex-kneeling-cable-crunch": {
+      "name": "Kneeling Cable Crunch",
+      "profile_id": "crunch"
+    },
+    "ex-lat-pulldown": {
+      "name": "Lat Pulldown",
+      "profile_id": "pulldown"
+    },
+    "ex-lat-pulldown-machine": {
+      "name": "Lat Pulldown (Machine)",
+      "profile_id": "pulldown"
+    },
+    "ex-lat-pulldown-resistance-band": {
+      "name": "Lat Pulldown (Resistance Band)",
+      "profile_id": "pulldown"
+    },
+    "ex-lateral-raise": {
+      "name": "Lateral Raise",
+      "profile_id": "lateral_raise"
+    },
+    "ex-lateral-raise-cable": {
+      "name": "Lateral Raise (Cable)",
+      "profile_id": "lateral_raise"
+    },
+    "ex-lateral-raise-machine": {
+      "name": "Lateral Raise (Machine)",
+      "profile_id": "lateral_raise"
+    },
+    "ex-lateral-raise-resistance-band": {
+      "name": "Lateral Raise (Resistance Band)",
+      "profile_id": "lateral_raise"
+    },
+    "ex-leg-curl": {
+      "name": "Leg Curl",
+      "profile_id": "leg_curl"
+    },
+    "ex-leg-extension": {
+      "name": "Leg Extension",
+      "profile_id": "knee_extension"
+    },
+    "ex-leg-press": {
+      "name": "Leg Press",
+      "profile_id": "leg_press"
+    },
+    "ex-lying-bicep-curl-cable": {
+      "name": "Lying Bicep Curl (Cable)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-lying-lateral-raise-cable": {
+      "name": "Lying Lateral Raise (Cable)",
+      "profile_id": "lateral_raise"
+    },
+    "ex-lying-leg-curl": {
+      "name": "Lying Leg Curl",
+      "profile_id": "leg_curl"
+    },
+    "ex-lying-tricep-extension-cable": {
+      "name": "Lying Tricep Extension (Cable)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-neutral-grip-lat-pulldown": {
+      "name": "Neutral Grip Lat Pulldown",
+      "profile_id": "pulldown"
+    },
+    "ex-overhead-tricep-extension-cable": {
+      "name": "Overhead Tricep Extension (Cable)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-preacher-curl-cable": {
+      "name": "Preacher Curl (Cable)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-preacher-curl-dumbbell": {
+      "name": "Preacher Curl (Dumbbell)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-preacher-curl-ez-bar": {
+      "name": "Preacher Curl (EZ Bar)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-preacher-curl-machine": {
+      "name": "Preacher Curl (Machine)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-reverse-grip-lat-pulldown": {
+      "name": "Reverse Grip Lat Pulldown",
+      "profile_id": "pulldown"
+    },
+    "ex-reverse-grip-tricep-pushdown": {
+      "name": "Reverse Grip Tricep Pushdown",
+      "profile_id": "elbow_extension"
+    },
+    "ex-reverse-wrist-curl-barbell": {
+      "name": "Reverse Wrist Curl (Barbell)",
+      "profile_id": "wrist_extension"
+    },
+    "ex-reverse-wrist-curl-cable": {
+      "name": "Reverse Wrist Curl (Cable)",
+      "profile_id": "wrist_extension"
+    },
+    "ex-reverse-wrist-curl-dumbbell": {
+      "name": "Reverse Wrist Curl (Dumbbell)",
+      "profile_id": "wrist_extension"
+    },
+    "ex-rope-hammer-curl": {
+      "name": "Rope Hammer Curl",
+      "profile_id": "neutral_curl"
+    },
+    "ex-rope-tricep-pushdown": {
+      "name": "Rope Tricep Pushdown",
+      "profile_id": "elbow_extension"
+    },
+    "ex-seated-alternating-bicep-curl-dumbbell": {
+      "name": "Seated Alternating Bicep Curl (Dumbbell)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-seated-bicep-curl-cable": {
+      "name": "Seated Bicep Curl (Cable)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-seated-bicep-curl-dumbbell": {
+      "name": "Seated Bicep Curl (Dumbbell)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-seated-bicep-curl-machine": {
+      "name": "Seated Bicep Curl (Machine)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-seated-hammer-curl-dumbbell": {
+      "name": "Seated Hammer Curl (Dumbbell)",
+      "profile_id": "neutral_curl"
+    },
+    "ex-seated-lateral-raise-dumbbell": {
+      "name": "Seated Lateral Raise (Dumbbell)",
+      "profile_id": "lateral_raise"
+    },
+    "ex-seated-leg-curl": {
+      "name": "Seated Leg Curl",
+      "profile_id": "leg_curl"
+    },
+    "ex-seated-overhead-tricep-extension-dumbbell": {
+      "name": "Seated Overhead Tricep Extension (Dumbbell)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-seated-overhead-tricep-extension-ez-bar": {
+      "name": "Seated Overhead Tricep Extension (EZ Bar)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-single-arm-bicep-curl-cable": {
+      "name": "Single Arm Bicep Curl (Cable)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-single-arm-lat-pulldown": {
+      "name": "Single Arm Lat Pulldown",
+      "profile_id": "pulldown"
+    },
+    "ex-single-arm-overhead-tricep-extension-cable": {
+      "name": "Single Arm Overhead Tricep Extension (Cable)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-single-arm-overhead-tricep-extension-dumbbell": {
+      "name": "Single Arm Overhead Tricep Extension (Dumbbell)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-single-arm-tricep-pushdown": {
+      "name": "Single Arm Tricep Pushdown",
+      "profile_id": "elbow_extension"
+    },
+    "ex-single-leg-calf-press-leg-press": {
+      "name": "Single Leg Calf Press (Leg Press)",
+      "profile_id": "calf_raise"
+    },
+    "ex-single-leg-calf-raise": {
+      "name": "Single Leg Calf Raise",
+      "profile_id": "calf_raise"
+    },
+    "ex-single-leg-curl": {
+      "name": "Single Leg Curl",
+      "profile_id": "leg_curl"
+    },
+    "ex-single-leg-extension": {
+      "name": "Single Leg Extension",
+      "profile_id": "knee_extension"
+    },
+    "ex-single-leg-lying-leg-curl": {
+      "name": "Single Leg Lying Leg Curl",
+      "profile_id": "leg_curl"
+    },
+    "ex-single-leg-press": {
+      "name": "Single Leg Press",
+      "profile_id": "leg_press"
+    },
+    "ex-single-leg-seated-leg-curl": {
+      "name": "Single Leg Seated Leg Curl",
+      "profile_id": "leg_curl"
+    },
+    "ex-skull-crusher-dumbbell": {
+      "name": "Skull Crusher (Dumbbell)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-skull-crusher-ez-bar": {
+      "name": "Skull Crusher (EZ Bar)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-spider-curl-dumbbell": {
+      "name": "Spider Curl (Dumbbell)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-spider-curl-ez-bar": {
+      "name": "Spider Curl (EZ Bar)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-standing-alternating-bicep-curl-dumbbell": {
+      "name": "Standing Alternating Bicep Curl (Dumbbell)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-standing-cable-crunch": {
+      "name": "Standing Cable Crunch",
+      "profile_id": "crunch"
+    },
+    "ex-standing-calf-raise-dumbbell": {
+      "name": "Standing Calf Raise (Dumbbell)",
+      "profile_id": "calf_raise"
+    },
+    "ex-standing-calf-raise-machine": {
+      "name": "Standing Calf Raise (Machine)",
+      "profile_id": "calf_raise"
+    },
+    "ex-standing-calf-raise-smith-machine": {
+      "name": "Standing Calf Raise (Smith Machine)",
+      "profile_id": "calf_raise"
+    },
+    "ex-standing-leg-curl": {
+      "name": "Standing Leg Curl",
+      "profile_id": "leg_curl"
+    },
+    "ex-tricep-extension-dumbbell": {
+      "name": "Tricep Extension (Dumbbell)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-tricep-extension-machine": {
+      "name": "Tricep Extension (Machine)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-tricep-kickback-cable": {
+      "name": "Tricep Kickback (Cable)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-tricep-kickback-dumbbell": {
+      "name": "Tricep Kickback (Dumbbell)",
+      "profile_id": "elbow_extension"
+    },
+    "ex-tricep-pushdown": {
+      "name": "Tricep Pushdown",
+      "profile_id": "elbow_extension"
+    },
+    "ex-wide-grip-bicep-curl-barbell": {
+      "name": "Wide Grip Bicep Curl (Barbell)",
+      "profile_id": "supinated_curl"
+    },
+    "ex-wrist-curl-barbell": {
+      "name": "Wrist Curl (Barbell)",
+      "profile_id": "wrist_flexion"
+    },
+    "ex-wrist-curl-cable": {
+      "name": "Wrist Curl (Cable)",
+      "profile_id": "wrist_flexion"
+    },
+    "ex-wrist-curl-dumbbell": {
+      "name": "Wrist Curl (Dumbbell)",
+      "profile_id": "wrist_flexion"
+    },
+    "19213f76-96e6-46eb-ad14-7be8a90110c9": {
+      "name": "Kelso Shrugs",
+      "profile_id": "kelso"
+    },
+    "b79ed9fd-30d6-47da-b76d-6f0152f7e1e4": {
+      "name": "Single Arm Preacher Curl",
+      "profile_id": "supinated_curl"
+    },
+    "ex-back-extension": {
+      "name": "Back Extension",
+      "profile_id": null,
+      "needs_detail": "Execution varies: review manually for each intended technique. No default mapping is assigned."
+    }
+  }
+}

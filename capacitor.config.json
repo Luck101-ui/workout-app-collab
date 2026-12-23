@@ -1,0 +1,15 @@
+{
+  "appId": "com.luck101.workout.local",
+  "appName": "Workout Local",
+  "webDir": "native/dist",
+  "loggingBehavior": "none",
+  "ios": { "contentInset": "never", "preferredContentMode": "mobile" },
+  "plugins": {
+    "CapacitorSQLite": {
+      "iosDatabaseLocation": "Library/CapacitorDatabase",
+      "iosExcludeFromBackup": false,
+      "iosIsEncryption": false,
+      "androidIsEncryption": false
+    }
+  }
+}

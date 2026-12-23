@@ -1,0 +1,197 @@
+/* Standard themes: Graphite, Midnight, Performance, Typewriter and Axo.
+   Retired theme definitions and styles are preserved in Infrastructure/Archive/Workout Themes.
+   Typewriter uses locally bundled iA Writer fonts; see typewriter-fonts.css.
+   Theme shape tokens span all app surfaces; original themes retain component defaults. */
+html[data-theme-collection=new] :is(h1,h2,h3,.page-title,.group-list-title){font-family:var(--theme-heading-font);font-weight:var(--theme-heading-weight);letter-spacing:var(--theme-heading-tracking)}
+html[data-theme-collection=new] :is(.primary,.secondary,.danger-soft,.pl-button,.add-set,.finish-button,.timer-button,.segmented,.segmented button,.planner-nav,.planner-nav button,.pl-view-switch,.pl-view-switch button,.appearance-theme-controls button,.group-poll-option){border-radius:var(--theme-radius)}
+html[data-theme-collection=new] :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),select,textarea,.settings-search){border-radius:var(--theme-radius)}
+html[data-theme-collection=new] :is(.template-card,.history-card,.dashboard-module,.dashboard-editor-module,.split-card,.pl-phase-card,.wk-detail-panel,.settings-group,.settings-page .settings-card,.exercise-chart-card,.profile-metric-grid article,.core-metrics article,.mapping-review-card,.group-list-card,.group-goal,.basic-pinned,.basic-main,.basic-weekly,.basic-overview){border-radius:var(--theme-card-radius);border-color:var(--line)}
+html[data-theme-collection=new] :is(.bottom-nav,.exercise-row,.letter-heading){border-color:var(--line)}
+html[data-theme-collection=new] :is(.settings-page.sheet,.sheet,.planner-modal){border-radius:var(--dialog-radius,calc(var(--theme-card-radius) + 8px)) var(--dialog-radius,calc(var(--theme-card-radius) + 8px)) 0 0}
+html[data-theme-collection=new] #basic-chart-dialog{border-radius:var(--dialog-radius,calc(var(--theme-card-radius) + 4px))}
+html[data-theme-collection=new] :is(.template-card,.history-card){background:var(--raised)}
+html[data-theme-collection=new] :is(.history-metrics,.group-workout-stats,.set-row input,.set-pad-readout,.summary-grid strong,.core-metrics strong,.profile-metric-grid strong){font-variant-numeric:tabular-nums lining-nums}
+
+/* Performance: deliberate geometry and strong, easily scanned numbers. */
+html[data-appearance-theme=performance] :is(.set-row input,.set-pad-readout,.summary-grid strong,.core-metrics strong,.profile-metric-grid strong,.history-metrics,.group-workout-stats){font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+html[data-appearance-theme=performance] :is(.summary-grid strong,.core-metrics strong,.profile-metric-grid strong){font-weight:750;letter-spacing:-.04em}
+html[data-appearance-theme=performance] :is(.dashboard-module,.template-card,.history-card){border-top:2px solid var(--line);box-shadow:none}
+html[data-appearance-theme=performance] :is(.settings-index-group>h3,.appearance-heading,.set-labels){letter-spacing:.05em}
+
+/* Typewriter: light paper, black ink and restrained rules. */
+html[data-appearance-theme=typewriter] :is(.page-title,.page-title-large,.profile-name h1){letter-spacing:-.035em}
+html[data-appearance-theme=typewriter] :is(.template-card,.history-card,.dashboard-module){box-shadow:none}
+html[data-appearance-theme=typewriter] :is(.section-heading,.home-template-section>summary,.history-month,.profile-history-heading){border-bottom:1px solid var(--line);padding-bottom:8px}
+html[data-appearance-theme=typewriter] .home-template-section>summary{margin-bottom:8px}
+html[data-appearance-theme=typewriter] :is(.set-row input,.set-pad-readout,.summary-grid strong,.core-metrics strong,.profile-metric-grid strong,textarea){font-family:var(--theme-mono-font);font-variant-numeric:tabular-nums}
+html[data-appearance-theme=typewriter] :is(.settings-group,.settings-page .settings-card){background:var(--bg)}
+html[data-appearance-theme=typewriter] .bottom-nav{background:var(--bg);border-top:1px solid var(--line);backdrop-filter:none;box-shadow:none}
+html[data-appearance-theme=typewriter] .nav-item{color:var(--muted)}
+html[data-appearance-theme=typewriter] .nav-item.selected{color:var(--blue)}
+html[data-appearance-theme=typewriter] .nav-item.selected>.nav-label{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+html[data-appearance-theme=typewriter] :is(.bottom-nav,.page-top) .icon{stroke-width:1.65}
+html[data-appearance-theme=typewriter] .screen>.page-top{background:var(--bg);--header-divider:var(--line)}
+html[data-appearance-theme=typewriter] .planner-nav{background:transparent;border-radius:0;border-bottom:1px solid var(--line);padding:0 0 4px}
+html[data-appearance-theme=typewriter] .planner-nav button{background:transparent;border-radius:0;border-bottom:2px solid transparent}
+html[data-appearance-theme=typewriter] .planner-nav button[aria-pressed=true]{background:transparent;border-bottom-color:var(--blue);color:var(--blue)}
+html[data-appearance-theme=typewriter] .active-bar{box-shadow:none}
+html[data-appearance-theme=typewriter] .planner{--pl-line:var(--line)}
+html[data-appearance-theme=typewriter] .group-post-title{font-weight:600}
+html[data-appearance-theme=typewriter] :is(input,textarea):focus-visible{caret-color:var(--blue)}
+
+/* Theme manager previews use each candidate's own palette and typography,
+   keeping the same sample content and the current user's primary accent. */
+.appearance-row p.appearance-current-description{margin:12px 0 0;font-size:.8rem}
+/* Built-in theme catalogue: one compact, tappable row per theme with a separate preview switch. */
+.theme-browser-toolbar{display:flex;align-items:center;gap:8px}
+.theme-browser-search.settings-search{flex:1;min-width:0;margin:0;border-radius:var(--control-radius,26px);background:var(--surface)}
+.theme-browser-search input{min-width:0}
+.theme-browser-sort{position:relative;display:grid;place-items:center;flex:0 0 44px;min-height:48px;color:var(--muted);border-radius:var(--control-radius,12px)}
+.theme-browser-sort>.icon{width:23px;height:23px}
+.theme-browser-sort select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.theme-browser-sort:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.theme-browser-note{margin:14px 4px 0;color:var(--muted);font-size:.84rem;line-height:1.5}
+.theme-browser-count{margin:12px 4px 16px;color:var(--muted);font-size:.9rem;line-height:1.5}
+.theme-browser-list{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.theme-browser-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 48%;align-items:center;gap:12px;min-width:0;width:100%;padding:16px;text-align:left;border:1px solid var(--catalogue-card-line,transparent);border-radius:var(--card-radius,22px);background:var(--catalogue-card-bg,color-mix(in srgb,var(--surface) 45%,var(--raised)));color:var(--text);font:inherit;cursor:pointer}
+.theme-browser-card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(hover:hover){.theme-browser-card:hover{border-color:var(--line)}}
+.theme-browser-info{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:4px}
+.theme-browser-title{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;font-size:1rem;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.theme-browser-badge{display:inline-block;padding:2px 5px;border-radius:var(--control-radius,4px);background:var(--blue-soft);color:var(--blue);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.6rem;line-height:1.3;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.theme-browser-source,.theme-browser-modes{color:var(--muted);font-size:.8rem;line-height:1.4}
+.theme-browser-modes{font-size:.7rem}
+.theme-browser-empty{padding:32px 16px;text-align:center;color:var(--text)}
+.theme-browser-empty p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.appearance-theme-preview{display:block;min-width:0;padding:10px;background:var(--preview-bg);color:var(--preview-text);border:1px solid var(--preview-line);border-radius:min(var(--preview-card-radius),10px);font-family:var(--preview-body-font);box-shadow:none;overflow:hidden}
+.appearance-preview-label{display:block;color:var(--preview-muted);font-size:6px;line-height:1.3;letter-spacing:.09em;margin-bottom:6px}
+.appearance-preview-title{display:block;font-family:var(--preview-heading-font);font-weight:var(--preview-heading-weight);letter-spacing:var(--preview-heading-tracking);font-size:12px;line-height:1.25;margin-bottom:3px}
+.appearance-preview-meta{display:block;color:var(--preview-muted);font-size:7px;line-height:1.5;white-space:nowrap}
+.appearance-preview-exercise{display:flex;justify-content:space-between;gap:4px;background:var(--preview-raised);border-top:1px solid var(--preview-line);padding:7px 0;margin-top:7px;font-size:8px;line-height:1.3}
+.appearance-preview-exercise strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.appearance-preview-action{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px;color:var(--preview-accent);background:var(--preview-soft);border-radius:min(var(--preview-radius),6px);font-size:8px;line-height:1.3;font-weight:600}
+.appearance-preview-action .icon{width:10px;height:10px;flex-shrink:0}
+[data-preview-theme=typewriter] .appearance-preview-exercise{border-bottom:1px solid var(--preview-line);margin-bottom:6px}
+[data-preview-theme=typewriter] .appearance-preview-exercise strong{font-family:"iA Writer Mono S",ui-monospace,monospace}
+[data-preview-theme=performance] :is(.appearance-preview-meta,.appearance-preview-exercise strong){font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+@media(max-width:360px){.theme-browser-card{padding:12px;gap:10px}.appearance-theme-preview{padding:8px}.appearance-preview-meta{font-size:6px}}
+
+/* Keep full section names readable with Journal headings on small phones. */
+
+
+/* Planned themes share a neutral placeholder, never an invented palette. */
+.theme-browser-card.theme-browser-planned{opacity:1;cursor:default}
+.theme-browser-placeholder{display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:116px;padding:14px 10px;border:1px dashed var(--line);border-radius:var(--card-radius,10px);background:var(--bg);color:var(--muted);font-size:.65rem;line-height:1.5;text-align:center}
+.theme-placeholder-lines{display:flex;flex-direction:column;gap:7px}
+.theme-placeholder-lines i{display:block;height:5px;border-radius:var(--card-radius,3px);background:var(--line);opacity:.5}
+.theme-placeholder-lines i:nth-child(2){width:80%}.theme-placeholder-lines i:nth-child(3){width:60%}
+
+.appearance-lock-note{line-height:1.5}
+
+/* Catalogue rows use the same crisp, deep surface as Performance's settings. */
+html[data-appearance-theme=performance] :is(.theme-browser-card,.library-browser-card){border-top-width:2px;box-shadow:none}
+/* Desktop windows retain four corners; mobile bottom sheets retain square bases. */
+@media(min-width:700px){html[data-theme-collection=new] :is(.sheet:not(.settings-page):not(.onboarding-preview),.planner-modal){border-radius:var(--dialog-radius)}}
+/* Optional anatomy loads its CSS later; these scoped shapes still inherit the theme. */
+html[data-theme-collection=new] :is(.anatomy-stage,.anatomy-menu-content,.anatomy-range-popover){border-radius:var(--card-radius)}
+html[data-theme-collection=new] :is(.anatomy-camera button,.anatomy-controls input[type=search],.anatomy-view-tabs button,.anatomy-navigation button,.anatomy-navigation .anatomy-zoom button,.anatomy-navigation input:focus-visible,.anatomy-menu>summary,.anatomy-muscle-steps button,.anatomy-view-options .anatomy-pickers select,.anatomy-camera[aria-label="Model camera"] button,.anatomy-context-button,.anatomy-range-rail>button,.anatomy-range-scroll>button,.anatomy-range-popover footer button){border-radius:var(--control-radius)}
+
+/* Pseudo-elements sit outside :is(): they draw the visible control surfaces. */
+html[data-theme-collection=new] :is(.anatomy-navigation .anatomy-zoom button,.anatomy-menu>summary,.anatomy-camera[aria-label="Model camera"] button,.anatomy-range-rail>button)::before{border-radius:var(--control-radius)}
+
+/* Training's secondary controls and card outlines stay quiet without changing layout. */
+.training-screen .home-template-section>summary [data-action=new-folder],
+.training-screen .wk-section-heading>.row [data-weekly-action=toggle-folders]{color:var(--muted)}
+.training-screen .home-template-section .template-card{border-color:color-mix(in srgb,#465053aa 75%,transparent)}
+html[data-theme-collection=new] .training-screen .home-template-section .template-card{border-color:color-mix(in srgb,var(--line) 75%,transparent)}
+
+/* Axo: the reference board's matte neutrals and mauve, applied to existing surfaces.
+   These are theme treatments, not extra illustration/mascot placements. */
+html[data-appearance-theme=axo] :is(.dashboard-module,.template-card,.history-card,.friends-activity,.profile-metric-grid article){background:linear-gradient(135deg,var(--raised),color-mix(in srgb,var(--raised) 94%,#a97ca6));box-shadow:0 5px 20px rgba(31,33,38,.055)}
+html[data-appearance-theme=axo][data-color-scheme=dark] :is(.dashboard-module,.template-card,.history-card,.friends-activity,.profile-metric-grid article){box-shadow:0 5px 20px rgba(0,0,0,.14)}
+html[data-appearance-theme=axo] :is(.page-title-large,.profile-name h1){letter-spacing:-.035em}
+html[data-appearance-theme=axo] .avatar-axolotl{color:var(--blue)}
+html[data-appearance-theme=axo][data-increase-contrast=true] :is(.dashboard-module,.template-card,.history-card,.friends-activity,.profile-metric-grid article){background:var(--raised);box-shadow:none}
+
+/* Sibling controls avoid nesting an interactive switch inside the card's apply button. */
+.theme-browser-select{position:absolute;inset:0;width:100%;height:100%;padding:0;background:transparent;border:0;border-radius:inherit;color:inherit;cursor:pointer}
+.theme-browser-select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.theme-browser-card[data-theme-status=available]>.theme-browser-info,.theme-browser-card[data-theme-status=available]>.appearance-theme-preview{pointer-events:none}
+.theme-browser-preview-mode{position:relative;z-index:1;pointer-events:auto;display:flex;align-items:center;gap:3px;max-width:100%;font-size:.7rem;color:var(--muted)}
+.theme-browser-preview-mode>.is-selected{color:var(--text);font-weight:650}
+.theme-preview-switch{display:grid;place-items:center;flex:0 0 44px;width:44px;min-height:44px;padding:0;background:transparent;border:0;border-radius:var(--control-radius,8px);color:inherit}
+.theme-preview-track{display:block;position:relative;width:34px;height:22px;border:1px solid var(--line);border-radius:20px;background:var(--deep)}
+.theme-preview-track>span{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--text)}
+.theme-preview-switch[aria-checked=true] .theme-preview-track{background:var(--blue-soft);border-color:var(--blue)}
+.theme-preview-switch[aria-checked=true] .theme-preview-track>span{transform:translateX(12px);background:var(--blue)}
+
+/* Light widget surfaces follow History: a bright card over the page canvas.
+   Scoped tokens keep nested controls quiet and merged content on bright surfaces. */
+html[data-color-scheme=light] :is(.workout-dashboard,.analytics-widgets,.profile-widgets,.profile-widget-browser,.dashboard-merge-preview,.dashboard-full-widget){
+ --deep:var(--raised);
+ --surface:color-mix(in srgb,var(--raised) 45%,var(--bg));
+ --panel:var(--raised);
+ --card:var(--raised);
+}
+html[data-color-scheme=light] :is(.workout-dashboard,.dashboard-merge-preview) .dashboard-module{background:var(--raised)}
+html[data-color-scheme=light] :is(.workout-dashboard,.dashboard-merge-preview,.dashboard-full-widget) .basic-bar-track{background:var(--surface)}
+html[data-color-scheme=light] :is(.workout-dashboard,.dashboard-merge-preview,.dashboard-full-widget) .basic-volume-inline{--inline-track:var(--surface)}
+
+/* Merged widgets use close spacing on the page canvas, with no enclosing surface. */
+html[data-color-scheme] .dashboard-module:is(.dashboard-merged,.dashboard-merge-preview){
+ --merge-radius:var(--card-radius,18px);
+ border-radius:var(--merge-radius);
+ background:transparent;
+ border:0;
+ box-shadow:none;
+ padding:0;
+}
+html[data-theme-collection=new] .dashboard-module:is(.dashboard-merged,.dashboard-merge-preview){
+ --merge-radius:var(--theme-card-radius);
+}
+html[data-appearance-theme=axo][data-color-scheme] .dashboard-module:is(.dashboard-merged,.dashboard-merge-preview){
+ background:transparent;
+ box-shadow:none;
+}
+
+/* Widget surfaces share the Dashboard treatment across their owning sections. */
+html[data-color-scheme] :is(.workout-dashboard,.analytics-widgets) .dashboard-modules>.dashboard-module:not(.dashboard-merged),
+html[data-color-scheme] .profile-widget-grid>.profile-widget:not(.profile-merged),
+html[data-color-scheme] .profile-widget-browser .widget-preview-canvas>.profile-widget,
+html[data-color-scheme] .profile-merge-part{
+ border:0;
+ background:var(--deep);
+ box-shadow:none;
+}
+
+/* History, library and Social cards share flat surfaces and theme corners. */
+html[data-color-scheme][data-appearance-theme] :is(.history-card.history-menu-card,.library-group,.social-surface){
+ border:0;
+ border-radius:var(--card-radius,18px);
+ background:var(--deep);
+ box-shadow:none;
+}
+html[data-color-scheme=light][data-appearance-theme] :is(.history-card.history-menu-card,.library-group,.social-surface){
+ background:var(--raised);
+}
+html[data-theme-collection=new][data-color-scheme] :is(.history-card.history-menu-card,.library-group,.social-surface){
+ border-radius:var(--theme-card-radius);
+}
+.history-card.history-menu-card>.history-card-open{border-radius:inherit}
+
+html[data-color-scheme] .analytics-widgets .basic-pinned{border:0;background:transparent}
+html[data-color-scheme] .profile-widgets .dashboard-inline-controls{background:var(--deep)}
+html[data-color-scheme] .profile-widget,html[data-color-scheme] .profile-merge-part{border-radius:var(--card-radius,18px)}
+html[data-theme-collection=new][data-color-scheme] :is(.profile-widget,.profile-merge-part){border-radius:var(--theme-card-radius)}
+
+/* Shared popup surfaces: quiet depth, one scrim, no decorative outlines. */
+html[data-color-scheme] :is(.sheet,.planner-modal,dialog,.alpha-dialog,#basic-chart-dialog,#element-help-dialog,.anatomy-range-popover){border:0}
+html[data-color-scheme] :is(.quick-card,.alpha-dialog,#basic-chart-dialog,#element-help-dialog:not(.axo-dialogue)){background:var(--raised);box-shadow:var(--popup-shadow)}
+html[data-color-scheme][data-appearance-theme] .quick-card{border-radius:var(--dialog-radius,22px)}
+html[data-color-scheme] #element-help-dialog .element-help-surface{border:0}
+html[data-color-scheme] :is(.sheet-footer,.pl-modal-footer,#element-help-dialog header,#element-help-dialog footer){border:0}
+html[data-color-scheme] :is(dialog,#basic-chart-dialog,#element-help-dialog,.alpha-dialog)::backdrop{background:var(--modal-scrim);backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-color-scheme] :is(.modal-backdrop,.planner-modal-overlay)[data-modal-covered],
+html[data-color-scheme] .gesture-background :is(.modal-backdrop,.planner-modal-overlay){background:transparent}
+html[data-color-scheme] :is(dialog,#basic-chart-dialog,#element-help-dialog,.alpha-dialog)[data-modal-covered]::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-color-scheme=light] .equipment-results,html[data-color-scheme=light] .equipment-group{background:var(--deep)}
