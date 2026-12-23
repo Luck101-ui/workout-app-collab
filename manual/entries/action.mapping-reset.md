@@ -3,7 +3,7 @@ id: "action.mapping-reset"
 title: "Reset all mappings"
 category: "Muscle mapping"
 help: true
-location: "Muscle Mapping Beta → Muscle groups & volume rules"
+location: "Muscle Mapping → More → Mapping rules"
 ---
 # Reset all mappings
 

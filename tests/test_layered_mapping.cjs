@@ -7,3 +7,23 @@ test('anatomy can be reviewed first and deferred edits preserve accepted detail 
 test('setup review, legacy detail, history snapshots, restoration and emphasis validation retain scope',()=>{const old={catalogue_id:M.catalogue.catalogue_id,catalogue_version:'1.3.0',source:'manual',reviewed_at:at,roles:G.proposal(e()).roles,basis_proposal:{id:e().id,version:'3.0.0'}},ex={...e(),muscle_attribution:old},before=structuredClone(ex),d=M.draft(ex);assert.equal(d.anatomy.status,'reviewed');assert.deepEqual(d.anatomy.roles,old.roles);assert.deepEqual(ex,before);const setup={equipment_id:'x',equipment_name:'Machine',adjustments:[]};let n=M.changeAnatomy(ex,setup,d.anatomy,true,at);assert.deepEqual(n.muscle_attribution,old);assert(n.setup_mappings[0].muscle_attribution.anatomy_review);assert.deepEqual(M.restore(n,n.mapping_history[0],at).muscle_attribution,old);const snap={muscle_attribution:old,sets:[{completed:true,muscle_attribution:old},{completed:false}]};n=M.change(ex,null,d,false,at,'g');const updated=M.refreshInstance(snap,n);assert.deepEqual(updated.sets[0].muscle_attribution,old);assert.equal(updated.sets[1].muscle_attribution.mapping_version,2);
  const detail=M.detailDraft(M.draft(e()));detail.emphasis[0].relative_to=['muscle.brachioradialis'];assert.throws(()=>M.validateAnatomy(detail));detail.emphasis[0].relative_to=['muscle.rectus_femoris'];detail.emphasis[0].note='';assert.throws(()=>M.validateAnatomy(detail));});
 test('3D shading requires reviewed detail, and proposed emphasis has no intensity multiplier',async()=>{const metrics=await import('../static/anatomy/metrics.js'),targets=M.options;let ex=M.change(e(),null,M.draft(e()),false,at,'g');assert.deepEqual(metrics.exerciseHighlights(ex,targets).targets,{});assert.equal(metrics.exposure([session(ex.muscle_attribution)],targets,now).targets['collection.vasti'].direct,0);ex=M.changeAnatomy(ex,null,M.detailDraft(ex.muscle_attribution),false,at);assert.equal(metrics.exerciseHighlights(ex,targets).targets['collection.vasti'].intensity,1);assert.equal(metrics.exposure([session(ex.muscle_attribution)],targets,now).targets['collection.vasti'].direct,1);const state={sessions:[session(ex.muscle_attribution)],exercises:[],plans:[],phases:[]};assert.equal(P.summary(state,'2026-12-08','muscle-group.quads','completed').directSets,1);assert.equal(P.summary(state,'2026-12-08','collection.vasti','completed').directSets,1);});
+
+test('personal mappings compare active decisions, ignoring draft and review metadata',()=>{
+ const exercise=e(),base=M.proposalDraft(exercise);
+ const info=row=>M.personalisation(row,row.muscle_attribution);
+ const confirmed=M.change(exercise,null,base);
+ assert.equal(info(confirmed).custom,false);
+ const edited=M.draft(confirmed);
+ edited.roles[0].volume='none';
+ assert.equal(info(M.change(confirmed,null,edited,true)).custom,false);
+ const changed=M.change(confirmed,null,edited);
+ assert.equal(info(changed).custom,true);
+ assert.equal(info(M.change(changed,null,base,true)).custom,true);
+ assert.equal(info(M.change(changed,null,base)).custom,false);
+ const detail=M.detailDraft(base);
+ assert.equal(info(M.changeAnatomy(confirmed,null,detail)).custom,false);
+ detail.assumptions='Changed execution';
+ assert.equal(info(M.changeAnatomy(confirmed,null,detail,true)).custom,false);
+ assert.equal(info(M.changeAnatomy(confirmed,null,detail)).custom,true);
+ assert.equal(info({id:'local-new',name:'No matching proposal'}).available,false);
+});

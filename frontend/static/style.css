@@ -1657,3 +1657,38 @@ html[data-color-scheme=light] [data-exercise-about]{--deep:var(--raised)}
 .workout-card .workout-success{flex:1;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--green)}
 .workout-card .workout-success .icon{width:56px;height:56px;padding:12px;border-radius:50%;background:color-mix(in srgb,var(--green) 14%,transparent)}
 .workout-card .primary.full{margin-top:auto;min-height:44px}
+
+/* Personal mappings and the optional guided review. */
+.training-title-area.mapping-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.mapping-title .training-title{font-size:clamp(1.35rem,6.9vw,1.85rem);flex:0 1 auto;min-width:0}
+.mapping-title .icon-button{margin-left:auto;color:var(--blue)}
+.mapping-pro,.mapping-list-row .mapping-custom{background:var(--blue-soft);color:var(--blue);font-size:.73rem;font-weight:650;border-radius:8px;padding:4px 7px}
+.mapping-pro{letter-spacing:.035em;font-size:.68rem}
+[data-mapping-page]{padding:0 0 40px}
+.mapping-home-actions{margin-bottom:10px;gap:5px}
+.mapping-home-actions select{font:inherit;font-weight:550;font-size:.9rem;color:var(--blue);width:auto;max-width:100%;min-height:44px;border:0;background-color:transparent;padding:2px 4px}
+.mapping-home-actions option{color:var(--text);background:var(--raised)}
+.mapping-home-actions .text-button{display:inline-flex;align-items:center;gap:6px;padding-inline:0;min-height:44px}
+.mapping-home-actions .icon,.mapping-find .icon{width:18px;height:18px;flex:none}
+.mapping-summary{display:flex;align-items:center;gap:13px;background:var(--surface);padding:15px;border-radius:var(--theme-card-radius,16px);margin:0 0 14px}
+.mapping-summary svg{width:48px;height:48px;padding:9px;flex:none;border-radius:50%;background:var(--blue-soft);color:var(--blue)}
+.mapping-summary small{display:block;margin-top:4px;color:var(--muted);line-height:1.35}
+.mapping-find{display:flex;align-items:center;gap:8px;border-radius:var(--theme-radius,12px);padding:0 12px;color:var(--muted);background:var(--surface);margin:0 0 12px}
+.mapping-find input[type=search]{width:100%;min-width:0;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--text);font-size:max(16px,1rem)}
+.mapping-find:focus-within{outline:2px solid var(--blue)}
+[data-mapping-page] .segmented button{min-height:44px;min-width:0;overflow-wrap:anywhere}
+[data-mapping-page] .segmented{margin-bottom:0}
+.mapping-progress{display:grid;gap:8px;font-size:.85rem;color:var(--muted);margin:0 0 16px}
+.mapping-progress progress{accent-color:var(--blue);height:7px;width:100%}
+.mapping-tabs button{overflow-wrap:anywhere}
+.mapping-list{margin-top:6px}
+.mapping-list-row{gap:8px;padding:13px 0;border-color:var(--popup-divider)}
+.mapping-list-row>span{flex:1;overflow-wrap:anywhere}
+.mapping-list-row small{font-size:.81rem;line-height:1.35;color:var(--muted)}
+.mapping-list-row>small{font-size:.74rem;max-width:30%}
+.mapping-list-row>small.mapping-custom{color:var(--blue)}
+#modal-root .quick-card.mapping-options{max-width:230px}
+@media(max-width:360px){.mapping-title .training-title{font-size:1.25rem}.mapping-title{gap:5px}}
+.mapping-list-row .icon{width:16px;height:16px;color:var(--muted)}
+.mapping-card-tools{gap:8px}
+.mapping-card-tools button{min-height:44px}

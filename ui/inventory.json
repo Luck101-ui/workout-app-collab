@@ -8,6 +8,7 @@
       "references": [
         "static/app.js",
         "static/groups-ui.js",
+        "static/mapping-ui.js",
         "static/style.css",
         "static/weekly-ui.js"
       ]
@@ -8675,6 +8676,7 @@
       "owner": "ui.sheet",
       "references": [
         "static/app.js",
+        "static/mapping-ui.js",
         "static/style.css"
       ]
     },
@@ -9339,6 +9341,16 @@
         "static/style.css"
       ]
     },
+    "mapping-custom": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.planning",
+      "references": [
+        "static/mapping-ui.js",
+        "static/style.css"
+      ]
+    },
     "mapping-decision-row": {
       "definitions": [
         "static/style.css"
@@ -9370,6 +9382,16 @@
       ]
     },
     "mapping-evidence": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.planning",
+      "references": [
+        "static/mapping-ui.js",
+        "static/style.css"
+      ]
+    },
+    "mapping-find": {
       "definitions": [
         "static/style.css"
       ],
@@ -9508,6 +9530,16 @@
         "static/style.css"
       ]
     },
+    "mapping-options": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.planning",
+      "references": [
+        "static/mapping-ui.js",
+        "static/style.css"
+      ]
+    },
     "mapping-portion-choice": {
       "definitions": [
         "static/style.css"
@@ -9549,6 +9581,26 @@
       ]
     },
     "mapping-portion-tools": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.planning",
+      "references": [
+        "static/mapping-ui.js",
+        "static/style.css"
+      ]
+    },
+    "mapping-pro": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.planning",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "mapping-progress": {
       "definitions": [
         "static/style.css"
       ],
@@ -9600,6 +9652,16 @@
         "static/style.css"
       ]
     },
+    "mapping-summary": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.planning",
+      "references": [
+        "static/mapping-ui.js",
+        "static/style.css"
+      ]
+    },
     "mapping-tabs": {
       "definitions": [
         "static/style.css"
@@ -9607,6 +9669,16 @@
       "owner": "ui.planning",
       "references": [
         "static/mapping-ui.js",
+        "static/style.css"
+      ]
+    },
+    "mapping-title": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.planning",
+      "references": [
+        "static/app.js",
         "static/style.css"
       ]
     },
@@ -16110,6 +16182,7 @@
       "references": [
         "static/element-help.js",
         "static/manual-reader.js",
+        "static/mapping-ui.js",
         "static/style.css"
       ]
     },
@@ -16493,7 +16566,6 @@
       "references": [
         "static/dashboard.js",
         "static/group-proposals.js",
-        "static/mapping-ui.js",
         "static/profile-ui.js",
         "static/style.css"
       ]
@@ -19048,6 +19120,7 @@
         "tests/test_activity_feed_browser.cjs",
         "tests/test_workout_controls_browser.cjs",
         "tests/test_setups_workspace_browser.cjs",
+        "tests/test_mapping_workspace_browser.cjs",
         "tests/test_compact_menus_browser.cjs"
       ]
     },
@@ -19130,7 +19203,7 @@
       ]
     },
     "ui.planning": {
-      "classCount": 297,
+      "classCount": 304,
       "classes": [],
       "consumers": [
         "static/accounts.css",
@@ -19164,12 +19237,15 @@
       "sources": [
         "static/planner-ui.js",
         "static/planner.css",
-        "static/setup.js"
+        "static/setup.js",
+        "static/mapping-ui.js",
+        "static/style.css"
       ],
       "status": "catalogued",
       "tests": [
         "tests/test_planner_ui.cjs",
         "tests/test_setups_workspace_browser.cjs",
+        "tests/test_mapping_workspace_browser.cjs",
         "tests/test_compact_menus_browser.cjs"
       ]
     },
@@ -19524,8 +19600,8 @@
       ]
     }
   },
-  "legacyExceptions": 157,
-  "legacyMarkupCount": 172,
+  "legacyExceptions": 156,
+  "legacyMarkupCount": 171,
   "schemaVersion": 1,
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {
@@ -20054,6 +20130,7 @@
     "--theme-card-radius": [
       "static/needs-widgets.css",
       "static/onboarding.css",
+      "static/style.css",
       "static/themes.css"
     ],
     "--theme-heading-font": [
@@ -20076,6 +20153,7 @@
     "--theme-radius": [
       "static/onboarding.css",
       "static/set-keypad.css",
+      "static/style.css",
       "static/themes.css"
     ],
     "--tile-chart-label-size": [

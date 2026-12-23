@@ -909,13 +909,6 @@
     "path": "static/mapping-ui.js",
     "reason": "Existing button in static/mapping-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/mapping-ui.js:button:a7109575913fad788a70": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"mapping-list-row\" data-action=\"mapping-open\" data-id=\"${esc(r.e.id)}\" data-setup-key=\"${esc(M.setupKey(r.setup))}\">",
-    "path": "static/mapping-ui.js",
-    "reason": "Existing button in static/mapping-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/needs-widgets.js:button:54c84ec6a7a64f305de4": {
     "count": 1,
     "kind": "button",

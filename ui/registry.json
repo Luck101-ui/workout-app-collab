@@ -263,6 +263,7 @@
         "tests/test_activity_feed_browser.cjs",
         "tests/test_workout_controls_browser.cjs",
         "tests/test_setups_workspace_browser.cjs",
+        "tests/test_mapping_workspace_browser.cjs",
         "tests/test_compact_menus_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
@@ -334,12 +335,15 @@
       "sources": [
         "static/planner-ui.js",
         "static/planner.css",
-        "static/setup.js"
+        "static/setup.js",
+        "static/mapping-ui.js",
+        "static/style.css"
       ],
       "classes": [],
       "tests": [
         "tests/test_planner_ui.cjs",
         "tests/test_setups_workspace_browser.cjs",
+        "tests/test_mapping_workspace_browser.cjs",
         "tests/test_compact_menus_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."

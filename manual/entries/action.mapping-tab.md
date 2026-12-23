@@ -7,4 +7,4 @@ location: "Muscle mapping review"
 ---
 # Mapping review lists
 
-Choose Needs review, Deferred or Mapped to filter by review status. My exercises shows exercises with completed sets in your finished workouts. The selected review level determines each list’s status.
+On the main page, choose All, Custom or Default. In Review mappings, choose To review, Deferred or Reviewed. Muscle groups and anatomical detail have separate review queues. My exercises uses completed sets in finished workouts.

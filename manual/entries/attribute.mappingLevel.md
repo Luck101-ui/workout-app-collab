@@ -7,4 +7,4 @@ location: "Muscle mapping review"
 ---
 # Review muscle groups or anatomy
 
-Choose which review level the exercise lists show. Muscle groups and anatomical detail have separate approval states; changing this selector returns to Needs review.
+Choose which review level the exercise lists show. Muscle groups and anatomical detail have separate approval states. Changing this selector returns to the To review list.

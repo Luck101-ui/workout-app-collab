@@ -76,6 +76,22 @@ function proposalChanges(before,after){
  const a=new Map((before.roles||[]).map(r=>[r.target_id,r])),b=new Map((after.roles||[]).map(r=>[r.target_id,r]));
  return [...new Set([...a.keys(),...b.keys()])].filter(id=>a.get(id)?.role!==b.get(id)?.role||a.get(id)?.volume!==b.get(id)?.volume).map(id=>({target_id:id,before:clone(a.get(id)||null),after:clone(b.get(id)||null)}));
 }
+// Compare only active decisions with their own proposal, never pending drafts or timestamps.
+function personalisation(e,a){
+ const proposalNow=proposal(e),defaults=proposalNow&&layered(null,proposalNow);
+ const saved=a&&layered(a,evidence(a,e),reviewed(a));
+ const hasGroups=reviewed(a),hasDetail=saved?.anatomy.status==='reviewed';
+ function differs(value,detail){
+  const original=evidence(value,e)||proposalNow;
+  if(!original)return true;
+  const base=layered(null,original),ref=detail?base.anatomy:base;
+  return proposalChanges(ref,value).length>0||!!(detail&&(
+   value.assumptions!==ref.assumptions||stable(value.emphasis)!==stable(ref.emphasis)));
+ }
+ const custom=!!((hasGroups&&differs(saved,false))||(hasDetail&&differs(saved.anatomy,true)));
+ const contributions=hasGroups?saved.roles:defaults?.roles||[];
+ return {custom,contributions,available:hasGroups||hasDetail||!!defaults?.roles.length};
+}
 function evidence(a,e){const ref=a?.basis_proposal||a?.proposal;return ref?(G.evidence(ref)||C.referenceEvidence(ref)):a?null:proposal(e);}
 function descendants(id,seen=new Set()){if(seen.has(id))return seen;seen.add(id);for(const child of nodes.get(id)?.members||[])descendants(child,seen);for(const n of nodes.values())if(n.part_of===id)descendants(n.id,seen);return seen;}
 function groupFor(id){return G.byTarget.get(id)||null;}
@@ -157,5 +173,5 @@ function volume(sessions,now=Date.now(),days=7){
  for(const [id,v] of targetRoles)out[id][v]++;for(const [id,v] of groupRoles)rollups[id][v]++;
  }}return {targets:out,groups:rollups,eligible,unknown,explicitNone};
 }
-return {parent,resolution,setupStatus,layered,anatomyFrom,detailDraft,anatomicalRows,accountingRows,analysisRows,anatomyStatus,validateAnatomy,changeAnatomy,catalogue,groupCatalogue,reviewCatalogue,groupOptions,groupFor,portionOptions,portionLabel,groupRows,overlaps,setPortion,useUnspecified,nodes,targets,options,groups,roles,proposalDraft,proposalUpdate,proposalChanges,volumes,setupKey,scope,resolve,reviewed,status,proposal,draft,evidence,descendants,validate,stable,unchanged,change,restore,hasMapping,resetExercise,rows,myRows,refreshInstance,snapshotSet,volume};
+return {personalisation,parent,resolution,setupStatus,layered,anatomyFrom,detailDraft,anatomicalRows,accountingRows,analysisRows,anatomyStatus,validateAnatomy,changeAnatomy,catalogue,groupCatalogue,reviewCatalogue,groupOptions,groupFor,portionOptions,portionLabel,groupRows,overlaps,setPortion,useUnspecified,nodes,targets,options,groups,roles,proposalDraft,proposalUpdate,proposalChanges,volumes,setupKey,scope,resolve,reviewed,status,proposal,draft,evidence,descendants,validate,stable,unchanged,change,restore,hasMapping,resetExercise,rows,myRows,refreshInstance,snapshotSet,volume};
 });

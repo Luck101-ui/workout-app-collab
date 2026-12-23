@@ -118,3 +118,9 @@ A successful widget addition dismisses the sheet using the shared exit, then foc
 `tests/test_settings_library_refinement_browser.cjs` covers grouped Settings, shared sheet height, toolbar placement, theme parity, anatomy controls, collection navigation and saved insertion. `tests/test_social_swipe_browser.cjs` verifies real main-tab gestures, Social selection preservation, custom ordering, cancellation, native-control ownership, reduced motion and offline behaviour. Existing Profile merge and Dashboard header suites cover composition and preset persistence.
 
 The transition follows [Apple’s Motion guidance](https://developer.apple.com/design/human-interface-guidelines/motion) and [Sheets guidance](https://developer.apple.com/design/human-interface-guidelines/sheets): brief task feedback, dismissal to the parent context, and motion alternatives. Durations and styling are this app’s implementation choices, not a claim of native UIKit presentation.
+
+## Muscle Mapping in Training
+
+The Training title keeps the workspace selector and adds a More menu. The menu uses the shared quick sheet. Review mappings opens a large bottom sheet with its own filters, search and progress. The exercise card uses the shared tall sheet, drag handle, motion preferences and decision footer. Single exercise selection returns to the personal list. Review next advances a snapshot of the selected queue. Only a matching exercise and setup in the selected queue can resume. Later stores edits through the existing review contract. The local view preference contains only the last review selection, search and position, separate from workout records.
+
+Run `node tests/test_mapping_workspace_browser.cjs` with a disposable server and Chrome. The test exercises both entry paths, actual vertical entry frames, independent levels, performed sets, default restoration, the queue and the inline About editor.
