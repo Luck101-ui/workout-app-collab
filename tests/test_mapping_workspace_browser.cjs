@@ -83,6 +83,53 @@ async function run() {
     }
     await page.setViewportSize({width:390,height:844});
     await capture('landing');
+    const card=home.locator('.mapping-list.library-group');
+    assert(await card.locator('.row > .exercise-row').count()>5);
+    const bg=await card.evaluate(el=>getComputedStyle(el).backgroundColor);
+    const initialRecords=await records();
+    await card.locator('[data-id="ex-hip-abduction-machine"]').first().click();
+    const group=sheet.locator('[data-mapping-group="muscle-group.glutes"]');
+    const groupToggle=group.locator('.mapping-breakdown > summary');
+    assert.equal(await sheet.locator('.mapping-review-card').evaluate(el=>getComputedStyle(el).backgroundColor),bg);
+    assert.equal(await group.locator('.mapping-parts').isVisible(),false);
+    await groupToggle.click();
+    assert.match(await group.locator('.mapping-parts small').innerText(),/Proposed/);
+    assert.deepEqual(await group.locator('.mapping-parts li').evaluateAll(rows=>rows.map(row=>[...row.children].map(c=>c.textContent))),
+      [['Gluteus medius','Direct'],['Gluteus minimus','Direct']]);
+    assert.equal(await group.locator('.mapping-parts :is(input,button,select)').count(),0);
+    await capture('hip');
+    for(const width of [320,390,430])for(const scheme of ['light','dark']){
+      await page.evaluate(scheme=>WorkoutAppearance.apply({theme:'graphite',scheme,textSize:120}),scheme);
+      await page.setViewportSize({width,height:844});
+      assert(await sheet.locator('.sheet-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      assert(await sheet.locator('.mapping-decision-row').isVisible());
+      assert(await sheet.locator('.mapping-decision-row button').evaluateAll(buttons=>buttons.every(b=>b.scrollWidth<=b.clientWidth+1)));
+      assert(await group.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      if(width===320&&scheme==='light')await capture('hip-small-light');
+    }
+    await page.evaluate(()=>WorkoutAppearance.apply(WorkoutPreferences.get()));
+    await page.setViewportSize({width:390,height:844});
+    await groupToggle.press('Enter');
+    assert.equal(await group.locator('.mapping-parts').isVisible(),false);
+    await group.locator('.mapping-group-reason summary').click();
+    assert(await group.locator('.mapping-group-reason p').isVisible());
+    await sheet.locator('.mapping-level-tabs [data-layer=anatomy]').click();
+    await modalAction('mapping-edit');
+    await sheet.locator('[data-mapping-volume="muscle.gluteus_medius"]').selectOption('indirect');
+    await sheet.locator('[data-layer=groups]').click();
+    await groupToggle.click();
+    assert.match(await group.locator('.mapping-parts small').innerText(),/Unsaved/);
+    assert.equal(await group.locator('.mapping-parts li').first().locator('span').last().innerText(),'Indirect');
+    assert.equal(await group.locator('.mapping-volume-kind').innerText(),'Direct');
+    await modalAction('close-modal');
+    await card.locator('[data-id="ex-ab-wheel"]').first().click();
+    await sheet.locator('[data-mapping-group="muscle-group.abdominals"] .mapping-breakdown summary').click();
+    assert.match(await sheet.locator('.mapping-breakdown[open]').innerText(),/No specific muscles selected/);
+    await modalAction('close-modal');
+    assert.equal(await records(),initialRecords);
+    await home.locator('[data-tab=default]').click();
+    await capture('default');
+    await home.locator('[data-tab=all]').click();
     await page.locator('[data-mapping-search]').fill('bench press');
     await click('[data-action="mapping-open"][data-id="ex-bench-press-dumbbell"]');
     await click('[data-action="mapping-layer"][data-layer="anatomy"]');
@@ -109,6 +156,8 @@ async function run() {
     await sheet.locator('[data-tab=pending]').click();
     await sheet.locator('[data-mapping-search]').fill('crunch');
     await capture('queue');
+    assert.equal(await sheet.locator('[data-mapping-level]').evaluate(el=>getComputedStyle(el).appearance),'none');
+    assert(await sheet.locator('.mapping-list.library-group .exercise-row').count()>1);
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.evaluate(()=>{
       window.reviewEntry=[];
@@ -158,13 +207,16 @@ async function run() {
     await home.locator('[data-tab=custom]').click();
     assert.equal(await home.locator('[data-action=mapping-open]').count(),1);
     await crunch.click();
+    await sheet.locator('.mapping-evidence summary').filter({hasText:'Revision history'}).click();
+    assert(await sheet.locator('.mapping-history-row').first().isVisible());
     await modalAction('mapping-edit');
     await modalAction('mapping-default');
     await modalAction('mapping-accept');
     await sheet.waitFor({state:'hidden'});
     assert.equal(await home.locator('[data-action=mapping-open]').count(),0);
     await home.locator('[data-tab=default]').click();
-    assert.match(await crunch.innerText(),/Default/);
+    assert.doesNotMatch(await crunch.innerText(),/Default/);
+    assert.match(await crunch.innerText(),/Abdominal Crunch/);
     await action('mapping-volume');
     await modalAction('close-modal');
     await click('[data-tab="exercises"]');

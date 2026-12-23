@@ -4875,6 +4875,7 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/mapping-ui.js",
         "static/style.css"
       ]
     },
@@ -4905,6 +4906,7 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/mapping-ui.js",
         "static/needs-widgets.css",
         "static/record-book-ui.js",
         "static/style.css"
@@ -4953,6 +4955,7 @@
       "references": [
         "static/app.js",
         "static/element-help.js",
+        "static/mapping-ui.js",
         "static/needs-widgets.css",
         "static/record-book-ui.js",
         "static/style.css",
@@ -5271,6 +5274,7 @@
         "static/focus-widgets.js",
         "static/library-browser.css",
         "static/library-browser.js",
+        "static/mapping-ui.js",
         "static/style.css"
       ]
     },
@@ -7255,6 +7259,7 @@
       "owner": "ui.utility",
       "references": [
         "static/app.js",
+        "static/mapping-ui.js",
         "static/needs-widgets.css",
         "static/record-book-ui.js",
         "static/setup.js",
@@ -9054,6 +9059,7 @@
       "owner": "ui.library",
       "references": [
         "static/app.js",
+        "static/mapping-ui.js",
         "static/needs-widgets.css",
         "static/record-book-ui.js",
         "static/style.css",
@@ -9301,6 +9307,16 @@
         "static/style.css"
       ]
     },
+    "mapping-breakdown": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.planning",
+      "references": [
+        "static/mapping-ui.js",
+        "static/style.css"
+      ]
+    },
     "mapping-card-arrow": {
       "definitions": [
         "static/style.css"
@@ -9531,6 +9547,16 @@
       ]
     },
     "mapping-options": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.planning",
+      "references": [
+        "static/mapping-ui.js",
+        "static/style.css"
+      ]
+    },
+    "mapping-parts": {
       "definitions": [
         "static/style.css"
       ],
@@ -19033,6 +19059,7 @@
         "static/index.html",
         "static/library-browser.css",
         "static/library-browser.js",
+        "static/mapping-ui.js",
         "static/needs-widgets.css",
         "static/planner-ui.js",
         "static/profile-widgets.js",
@@ -19203,7 +19230,7 @@
       ]
     },
     "ui.planning": {
-      "classCount": 304,
+      "classCount": 306,
       "classes": [],
       "consumers": [
         "static/accounts.css",
@@ -20153,7 +20180,6 @@
     "--theme-radius": [
       "static/onboarding.css",
       "static/set-keypad.css",
-      "static/style.css",
       "static/themes.css"
     ],
     "--tile-chart-label-size": [
