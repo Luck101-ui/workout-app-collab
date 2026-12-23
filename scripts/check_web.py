@@ -1,0 +1,20 @@
+"""Shared web release checks. Add browser regressions specific to the change."""
+from pathlib import Path
+import os
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[1]
+env = os.environ.copy()
+env['PYTHONPATH'] = os.pathsep.join(str(root / folder) for folder in ('.', 'backend', 'tests'))
+python = (sys.executable, '-B')
+for command in [
+    (*python, 'scripts/audit.py'),
+    ('npm', 'run', 'build:web'),
+    (*python, 'build_shell.py', '--check'),
+    (*python, 'build_anatomy.py', '--check'),
+    (*python, 'ui/check.py'),
+    (*python, '-m', 'unittest', 'test_static_delivery', 'test_direct_update', 'test_backend', 'test_accounts'),
+    ('node', '--test', 'tests/test_direct_update.cjs', 'tests/test_updates.cjs', 'tests/test_store_http.cjs'),
+]:
+    subprocess.run(command, cwd=root, env=env, check=True)

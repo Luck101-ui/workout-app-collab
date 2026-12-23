@@ -15,7 +15,7 @@ Use a fresh disposable simulator for persistence testing. Never use a physical d
 python3 -B native/test-ios.py --simulator SIMULATOR_UUID
 ```
 
-## Owner workflow
+## Owner workflow on explicit device request
 
 Supply the existing development team through local Xcode build settings at invocation. Never commit team-specific overrides, credentials or profiles. Choose a fresh CURRENT_PROJECT_VERSION using the device and TestFlight ledger. See [Apple readiness](../docs/apple/README.md).
 
@@ -29,4 +29,4 @@ Supply the existing development team through local Xcode build settings at invoc
 
 ### TestFlight is a separate request
 
-The daily workflow ends on the paired iPhone. Do not automatically upload an archive, assign an internal or external group, submit for review or notify testers. Follow the [TestFlight batch procedure](../SOURCE_CONTROL.md#testflight-batches) only for an explicit request covering that collection of changes. Git backups and the Mac mini web deployment are independent of Apple distribution.
+The default workflow publishes the web app. Install Workout Local only on request. Do not automatically upload an archive, assign an internal or external group, submit for review or notify testers. Follow the [TestFlight batch procedure](../SOURCE_CONTROL.md#testflight-batches) only for an explicit request covering that collection of changes. Git backups and the Mac mini web deployment are independent of Apple distribution.

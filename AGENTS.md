@@ -2,21 +2,19 @@
 
 The user wants the current app preserved as **Version 1** and future completed batches of app changes saved as **Version 2, Version 3, ...**, so any earlier version can be recovered. Apply this to authorized app changes; discussion and competitor research alone do not request implementation.
 
-## Default workflow for Workout Local
+## Default workflow for the owner's web app
 
-In the owner’s local development environment, for an authorized mobile app change, **automatically take the completed, tested batch from source to the owner's paired iPhone, then stop**. Follow any narrower request such as “source only”. Discussion, documentation, experiments and unfinished edits do not trigger an install.
+For an authorized, completed change, develop once in `~/Documents/Workout App`. Test with disposable data, checkpoint the reviewed source, publish compatible changes to the existing private Workout web app on the Mac mini and verify the release. Then stop. Apply narrower instructions such as “source only”. No deployment for discussion, documentation alone, unfinished work, or experiments.
 
-1. Start from the latest reviewed mobile source in `Documents/Workout App`. Work in an isolated branch or worktree. Use disposable data for browser and simulator tests. Edit authored source only. Check the selected source for private files as described in `SOURCE_CONTROL.md`. Verify this clean repository and the latest reviewed checkpoint. Never merge legacy history.
-2. Run the checks in `SOURCE_CONTROL.md` and the mobile checkout's `native/README.md`. Keep a recoverable source checkpoint. Build and sign one local update per completed batch. Allocate each new build a unique number from one increasing sequence across device installs and TestFlight uploads.
-3. Verify the package and a consistent private backup before installing **in place** over Workout Local. Preserve personal and demo data, active workouts, settings and queued changes. Verify the installed build, data and launch separately. Do not interrupt an in-progress edit or uninstall to fix a failure.
-4. If tests, data safety, signing or device access block the update, preserve the last working installation, finish the safe source work and report the exact step still pending. Resume from the verified commit when possible. Never use TestFlight to bypass a device issue.
+1. Use an isolated branch or worktree of the independent repository. Run `npm run test:web` plus affected browser tests. Exercise data and contract changes with appropriate migration and compatibility tests. Keep personal data out of source and test fixtures. No edits or testing on live records.
+2. Keep the core, manual, worker and asset versions aligned. Use the owner's local operations runbook and publish the checked web assets from a clean pinned source, never native/dist. Retain older releases and preserve the existing origin, account access, time projection and offline queues. Verify the server and private HTTPS release and report the actual result. No background watcher or deployment from a collaborator clone.
+3. Native-only changes stay in tested source until requested. Do not run a routine native build, signing, backup or device installation for web iterations. If a change does not work in a browser or needs unavailable services, identify the pending work. Never silently deploy incompatible schema or API changes, replace private integrations, or bypass failing checks.
+4. **Only on an explicit request to update Workout Local**, select the requested checkpoint or latest completed batch. Review cumulative changes since the last device build. Follow `native/README.md` in the independent project. Run relevant native tests, verify the signed package, allocate an unused build number, check a consistent backup and update in place. Verify installed version, data and launch. Protect personal and demo profiles, settings, active workouts and pending edits. If blocked, preserve the working installation. Never uninstall or substitute a TestFlight upload.
 
 ### Separate release decisions
 
-- **TestFlight always requires an explicit request for the selected collection of changes**, including internal testing. No automatic Apple upload, review submission, tester assignment or notification. A Git push, tag, phone install or successful test grants no release permission. “Prepare a beta” stops before upload.
-- On request, identify the approved source and changes since the previous TestFlight build. Release only that source to the requested destination. Check group and notification settings before upload. Clarify only unresolved scope. Approval applies to that batch and those actions alone.
-- App Store publication and deployment to the Mac mini web service each require their own explicit instruction.
-- Report the source checkpoint, checks and backup, iPhone build and verification, TestFlight and Mac mini status separately. Say “unchanged by this task” for untouched destinations. Distinguish device launch from hands-on acceptance.
+- TestFlight requires explicit approval for each batch, including internal testing. Preparing a beta stops before upload. Check intended groups, review and notifications. Public App Store publication is separate.
+- Keep source checkpoint, web release, physical device and Apple states distinct. A commit, tag or web deployment does not imply any device installation or Apple upload.
 
 ## Source and version history
 

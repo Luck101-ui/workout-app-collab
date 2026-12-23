@@ -3,22 +3,25 @@
 Use the clean private repository and [contribution guide](CONTRIBUTING.md). Check `git status`, review the exact staged diff and run the index and history audit before packaging or publishing. Legacy tags through v269 stay outside this repository. Keep all personal state outside source control.
 
 
-Use this repository for mobile work. The web service operates independently.
+Use this repository for the shared web and mobile source. The private web host has a separate service controller and data store.
 
 | Request | Action during the task | Stop point |
 | --- | --- | --- |
-| Discuss, document or prototype | Answer, document or test in isolation | No device install or release |
-| Implement a mobile change | Test the complete batch, checkpoint it, package it and update the paired phone in place | Verify data, installed build and launch |
-| Source only | Test and save the requested source | Leave the iPhone unchanged |
-| Prepare a beta | Compare approved source with the last TestFlight upload, draft notes and validate locally | Before any Apple upload |
-| Push a chosen batch to TestFlight | Follow the explicit upload and distribution scope below | No wider audience or public release |
-| Deploy the web app | Follow the Mac mini runbook only when requested | Verify the served release independently |
+| Discuss, document or prototype | Review or test in isolation | No deployment |
+| Implement a shared app change | Check the source, test, checkpoint and publish the web release | Verify the served app and private URL |
+| Source only | Test and save the requested source | No web or device update |
+| Implement native-only behaviour | Test the relevant native code and record the checkpoint | Report what cannot be previewed on the web |
+| Push to Workout Local | Review the batch since the last install and update the paired iPhone in place | Verify the backup, data, build and launch |
+| Prepare a beta | Compare the selected source with the last upload and validate locally | Before any Apple upload |
+| Push a selected batch to TestFlight | Use only the specified release scope | No wider distribution |
 
 ### Daily development
 
-Use the source commit as the input to each build. Keep generated assets and device storage out of source edits. Test with disposable fixtures. Check the affected UI and browser flows, native tests, manual and immutable assets. For native storage, plugin or lifecycle changes, verify save and reopen in the simulator before the device update. Failed checks block installation until resolved. Save unfinished work separately from completed versions.
+Run `npm run test:web` from the independent project and select browser regressions for the change. Use fresh runtime IDs for changed assets. Test upgrades with synthetic data, including offline changes. Retain prior releases. Verify the web app using the owner's local operating guide. Never run the hosted update against native SQLite data. This policy applies during owner-authorized implementation tasks. A Git push alone does not deploy anything.
 
-Before installing, verify the signed package, the paired device and a consistent private backup. Preserve the existing bundle ID, team, profile data and unsynced work. Follow the mobile installation checklist in `native/README.md`. Record any blocked step against the exact commit and build. Never claim an installed build based on a successful compile or a Git tag.
+### Workout Local on demand
+
+Only an explicit device request starts the installation procedure. Confirm the selected source and cumulative changes, rerun appropriate browser and native checks, and verify storage, plugin and lifecycle changes in the simulator. Check the identity, next unique build, signing, consistent private backup, data and launch as described in the independent project's `native/README.md`. Stop on a blocker without replacing the working install. Apple distribution is a separate decision.
 
 ### TestFlight batches
 
