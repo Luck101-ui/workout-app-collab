@@ -328,6 +328,7 @@
       ],
       "classes": [],
       "tests": [
+        "tests/test_plan_sharing.py",
         "tests/test_profile_browser.cjs",
         "tests/test_groups_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",

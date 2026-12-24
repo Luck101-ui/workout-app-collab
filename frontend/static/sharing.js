@@ -33,7 +33,7 @@ function now(){
  return `<div class="groups-heading"><h2>Working out now${people.length?' ('+people.length+')':''}</h2>${pins?action('map','Map ›'):''}</div>${people.length?`<div class="social-surface">${people.map(p=>b('groups-person',`<span class="friend-training-dot"></span><strong>${esc(p.name)}</strong><small>${p.gym?esc(p.gym[0]):'Training now'}</small>`,'training-contact',attr(p.id))).join('')}</div>`:'<p class="small muted">No friends sharing a workout right now.</p>'}`;
 }
 function header(){
- return action('inbox','Inbox <span data-share-count></span>','','text-button social-inbox');
+ return action('inbox',api.icon('chat')+'<span data-share-count aria-hidden="true"></span>','aria-label="Messages" title="Messages"','icon-button social-inbox' );
 }
 function settings(){
  return connection.eligible()?`<div class="settings-group">${action('preferences',api.icon('settings')+'<span>Plan & gym sharing</span>'+api.icon('chevron'),'','settings-link')}</div>`:'';
@@ -66,7 +66,10 @@ function update(){
  const area=document.querySelector('[data-working-now]');
  if(area)replace(area,now());
  const count=document.querySelector('[data-share-count]');
- if(count)replace(count,s?.unread?String(s.unread):'');
+ if(count){
+  replace(count,s?.unread?String(s.unread):'');
+  count.closest('button').setAttribute('aria-label',s?.unread?'Messages, '+s.unread+' unread':'Messages');
+ }
  const control=document.querySelector('[data-gym-control]');
  if(control){
   const own=last?.checkin;
@@ -124,9 +127,9 @@ function copyPlan(card,previewOnly=false){
 const reasonField='<label class="field">Reason<select data-report-reason><option>Harassment</option><option>Spam</option><option>Unsafe content</option><option>Privacy</option><option>Other</option></select></label>';
 function options(m){
  const peer=peerId(m.id),p=friend(peer),online=p||live()?.viewers.some(v=>v.id===peer);
- return `<div class="sharing-actions">${p?.mutual?action('compose','Send plan',attr(m.id))+action('inbox','Shared plans',attr(m.id)):''}
+ return `<div class="sharing-actions">${p?.mutual?action('compose','Send plan',attr(m.id))+action('inbox','Messages',attr(m.id)):''}
  ${b('groups-person-photo','Choose contact photo','text-button',attr(m.id))}
- ${p?.mutual?action('mute',p.muted?'Unmute plan notifications':'Mute plan notifications',attr(m.id)):''}
+ ${p?.mutual?action('mute',p.muted?'Unmute message notifications':'Mute message notifications',attr(m.id)):''}
  ${p?action('disconnect','Disconnect activity',attr(m.id)):''}
  ${online?action('report','Report friend',attr(m.id))+action('block','Block friend',attr(m.id)):''}
  ${b('groups-friend-remove','Remove friend','text-button red',attr(m.id))}</div>`;
@@ -134,7 +137,7 @@ function options(m){
 function preferences(s){
  const pref=(key,label)=>action('pref',`<span>${label}</span><strong>${s.options[key]?'On':'Off'}</strong>`,`role="switch" aria-checked="${!!s.options[key]}" data-key="${key}"`,'training-contact');
  return `<p>Exchange activity codes both ways to connect. You can then turn activity status off separately.</p>
- ${pref('inbox','Send and receive plans')}${pref('counts','Show connected friend count to friends')}${pref('venues','Allow gym check-ins')}
+ ${pref('inbox','Send and receive plans and replies')}${pref('counts','Show connected friend count to friends')}${pref('venues','Allow gym check-ins')}
  <p class="small muted">Choose your gym and audience each workout. Friends may keep a screenshot. Maps load a public gym area from OpenStreetMap when opened.</p>
  ${s.checkin?action('stop','Stop sharing gym'):''}${b('presence-open','Activity sharing','text-button full')}
  ${s.blocked.map(p=>action('unblock','Unblock '+esc(p.name),attr(p.id),'text-button full')).join('')}
@@ -147,17 +150,70 @@ function checkin(s){
  <p>Share this gym until you stop or leave this workout. If offline, it may remain visible for up to two minutes. Friends can take screenshots.</p>
  ${action('start','Share gym','','primary full')}`:'<p>Exchange activity codes both ways to choose friends.</p>';
 }
-function inbox(m,s){
- const rows=(m.items||[]).filter(x=>(!m.peer||[x.sender,x.recipient].includes(m.peer))&&
-  (!m.kind||(x.recipient===s.me.id&&JSON.parse(x.card).kind===m.kind)));
- return `${m.kind?b('close-modal','‹ Back to library','text-button'):''}<div class="row">${action('compose','Send plan',m.peer?attr('presence:'+m.peer):'')}${action('preferences','Sharing options')}</div>
- ${s.friends.some(p=>p.mutual)?'':'<p>Exchange activity codes both ways with a friend to share plans.</p>'}
- ${rows.map(x=>{
-  const card=JSON.parse(x.card),mine=x.sender===s.me.id,p=friend(mine?x.recipient:x.sender,s);
+const messageTime=value=>{
+ const date=new Date(value*1000),today=new Date();
+ return date.toDateString()===today.toDateString()?date.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):
+  date.toLocaleDateString([],{month:'short',day:'numeric',...(date.getFullYear()!==today.getFullYear()?{year:'numeric'}:{})});
+};
+function conversations(m,s){
+ const contacts=window.WorkoutGroups.people(window.WorkoutGroupsStore.get());
+ return (m.threads||[]).map(row=>{
+  const p=friend(row.peer,s);
   if(!p)return '';
-  return action('preview',`<small>${mine?'To':'From'} ${esc(p.name)} · ${new Date(x.created*1000).toLocaleDateString()}${x.saved?' · Saved':!mine&&!x.opened?' · New':''}</small><strong>${esc(card.name)}</strong><span>${card.kind==='weekly'?'Weekly plan':'Template'} · ${card.days.length} workout${card.days.length===1?'':'s'}</span>`,attr(x.id),'sharing-card');
- }).join('')||'<p>No shared plans here yet.</p>'}${m.more?action('more','Load older plans'):''}`;
+  const id='presence:'+p.id,person=contacts.find(v=>v.id===id)||{id,name:p.name};
+  const avatar=window.WorkoutAvatars.markup(window.WorkoutContactPhotos.display(person),'friend-avatar');
+  const snippet=(row.sender===s.me.id?'You · ':'')+(row.kind?(row.kind==='weekly'?'Weekly plan · ':'Template · '):'')+row.snippet;
+  return action('thread',avatar+`<span class="friend-identity"><strong>${esc(p.name)}</strong><small>${esc(snippet)}</small></span><span class="message-meta">${esc(messageTime(row.created))}${row.unread?`<strong>${row.unread} unread</strong>`:''}</span>`,attr(id),'message-row');
+ }).join('')||'<p>Send a template or weekly plan to start a conversation with a friend.</p>';
 }
+function timeline(m,s){
+ return (m.more?action('older','Load older messages'):'')+m.items.map(x=>{
+  const mine=x.sender===s.me.id,card=x.card&&JSON.parse(x.card);
+  const stamp=new Date(x.created*1000).toLocaleString();
+  const content=card?action('preview',`<small>${card.kind==='weekly'?'Weekly plan':'Template'}</small><strong>${esc(card.name)}</strong>${card.message?`<span>${esc(card.message)}</span>`:''}<span>${x.saved?'Saved to library':'Preview'}</span>`,attr(x.id),'sharing-card')+
+   action('quote','Reply to this plan',attr(x.id)):
+   (x.quote?`<small>${x.quoted?'Re: '+esc(x.quoted.name)+' · '+esc(new Date(x.quoted.created*1000).toLocaleString()):'Shared plan unavailable'}</small>`:'')+`<p>${esc(x.body)}</p>`+
+   (mine?'':action('report','Report',attr('presence:'+m.peer)+` data-item="${esc(x.id)}"`));
+  return `<article class="message-entry" data-side="${mine?'out':'in'}"><small>${mine?'You':esc(friend(m.peer,s)?.name||'Friend')} · ${esc(stamp)}</small>${content}</article>`;
+ }).join('')||'<p>Send a template or weekly plan to start this conversation.</p>';
+}
+function composer(m,s){
+ if(!m.items?.length||!friend(m.peer,s)?.accepts||!s.options.inbox)return '';
+ return `<div class="message-compose">${m.quote?`<small>Replying to ${esc(m.quote.name)} · ${esc(messageTime(m.quote.created))} ${action('unquote','Cancel')}</small>`:''}
+ <label class="field">Reply<input id="friend-message-draft" maxlength="1000" autocomplete="off" value="${esc(m.draft||'')}"></label>${action('reply','Send','aria-label="Send reply"','primary')}</div>`;
+}
+const messageList=m=>m?.type==='share-inbox'&&!m.kind;
+let refreshingMessages=false,interaction=0;
+async function refreshMessages(){
+ const m=api?.getModal();
+ if(busy||refreshingMessages||!live()||(!messageList(m)&&m?.type!=='share-thread'))return;
+ const isThread=m.type==='share-thread';
+ if(isThread&&!friend(m.peer)?.mutual){m.items=[];api.renderModal();return;}
+ if(isThread&&m.history)return;
+ const started=interaction;
+ refreshingMessages=true;
+ try{
+  const result=await call(isThread?{action:'thread',peer:m.peer}:{action:'threads'});
+  if(api.getModal()!==m||started!==interaction||!live())return;
+  if(isThread){
+   Object.assign(m,{items:result.items,more:result.more});
+   const timelineNode=document.querySelector('[data-message-timeline]');
+   const scroll=timelineNode?.closest('.sheet-content');
+   const atEnd=scroll&&scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop<30;
+   replace(timelineNode,timeline(m,live()));
+   if(atEnd)scroll.scrollTop=scroll.scrollHeight;
+  }else{
+   m.threads=result.threads;
+   replace(document.querySelector('[data-message-list]'),conversations(m,live()));
+  }
+ }catch{/* A later presence refresh retries while the screen stays open. */}
+ finally{refreshingMessages=false;}
+}
+document.addEventListener('input',event=>{
+ if(event.target.id==='friend-message-draft'){
+  const m=api.getModal();if(m?.type==='share-thread'){m.draft=event.target.value;m.nonce=null;}
+ }
+});
 function dismissedShares(){
  try{
   const ids=JSON.parse(localStorage.getItem('workout.dismissedShares')||'[]');
@@ -217,11 +273,16 @@ function modal(m){
  if(m.type==='share-options')return sheet('Friend options',options(m));
  if(m.type==='share-map')return sheet('Working out now','<div data-gym-list>'+mapContent(m)+'</div>');
  if(m.type==='share-inbox'&&m.kind)return sheet(m.kind==='weekly'?'Weekly-plan library':'Template library',receivedLibrary(m,s));
- if(!s)return sheet(m.kind?'Shared with you':'Inbox','<p>Open your personal account online to share plans and gym check-ins. Local demo contacts cannot receive plans.</p>');
+ if(!s)return sheet(m.kind?'Shared with you':'Messages','<p>Open your personal account online to share plans and gym check-ins. Local demo contacts cannot receive plans.</p>');
  switch(m.type){
  case 'share-preferences':return sheet('Sharing options',preferences(s));
  case 'share-checkin':return sheet('Share gym',checkin(s));
- case 'share-inbox':return sheet(m.kind?'Shared with you · '+(m.kind==='weekly'?'Weekly plans':'Templates'):'Inbox',inbox(m,s));
+ case 'share-inbox':return sheet('Messages',`<div class="row">${action('compose','Send plan')}${action('preferences','Sharing options')}</div><div data-message-list>${conversations(m,s)}</div>`);
+ case 'share-thread':return window.WorkoutUI.sheet({title:friend(m.peer,s)?.name||'Conversation',large:true,
+  headerLeft:b('close-modal','‹ Back','text-button'),
+  headerRight:friend(m.peer,s)?.mutual?action('compose','Send plan',attr('presence:'+m.peer)):'',
+  body:friend(m.peer,s)?.mutual?`<div class="message-timeline" data-message-timeline>${timeline(m,s)}</div>`:'<p>This conversation is unavailable.</p>',
+  footer:composer(m,s)});
  case 'share-compose':return sheet('Send to friend',compose(m,s));
  case 'share-review':return sheet('Review plan',preview(m.card)+action('send','Send to '+esc(friend(m.peer)?.name||'friend'),'','primary full'));
  case 'share-preview':{
@@ -235,8 +296,8 @@ function modal(m){
   action('report','Report plan',attr('presence:'+m.item.sender)):''),true,'','library-destination');}
  case 'share-report':return sheet('Report',reasonField+'<p>The owner can review this report and the reported content.</p>'+action('submit','Send report','','primary full'));
  case 'share-block':return sheet('Block friend?',`<p>Stop both connections and hide exchanged plans. Previously saved copies remain. Unblocking requires a new connection.</p>${action('confirm','Block friend','','danger-soft full')}`);
- case 'share-reports':return sheet('Review reports',m.reports.map(r=>`<article class="sharing-card"><strong>${esc(r.name)} · ${esc(r.reason)}</strong>${r.card?preview(JSON.parse(r.card)):''}
- ${['Dismiss',...(r.card?['Remove item']:[]),'Suspend sharing'].map(v=>action('decide',v,attr(r.id)+` data-decision="${v}"`)).join('')}</article>`).join('')||'<p>No open reports.</p>');
+ case 'share-reports':return sheet('Review reports',m.reports.map(r=>`<article class="sharing-card"><strong>${esc(r.name)} · ${esc(r.reason)}</strong>${r.card?preview(JSON.parse(r.card)):r.body?'<p>'+esc(r.body)+'</p>':''}
+ ${['Dismiss',...(r.card||r.body?['Remove item']:[]),'Suspend sharing'].map(v=>action('decide',v,attr(r.id)+` data-decision="${v}"`)).join('')}</article>`).join('')||'<p>No open reports.</p>');
  }
 }
 let busy=false;
@@ -244,7 +305,7 @@ async function handle(key,d){
  if(!key.startsWith('share-'))return false;
  if(busy)return true;
  const op=key.slice(6),m=api.getModal(),peer=peerId(d.id),get=selector=>document.querySelector('#modal-root '+selector);
- busy=true;
+ busy=true;interaction++;
  try{
   if(op==='options'){show('options',{id:d.id});return true;}
   if(op==='map'){show('map',{view:'Map'});return true;}
@@ -285,13 +346,55 @@ async function handle(key,d){
    if(m.session!==api.getTraining()){connection.stop();await call({action:'stop'});}
    if(m===api.getModal())api.closeModal();break;
   }
+  case 'thread':
   case 'inbox':{
+   if(!d.kind){
+    if(peer){
+     const page=await call({action:'thread',peer});
+     if(api.getModal()===m){
+      if(messageList(m)){const row=m.threads.find(x=>x.peer===peer);if(row)row.unread=page.peer_unread;}
+      show('thread',{peer,items:page.items,more:page.more});
+      const scroll=get('.sheet-content');if(scroll)scroll.scrollTop=scroll.scrollHeight;
+     }
+    }else{
+     const {threads}=await call({action:'threads'});
+     if(api.getModal()===m)show('inbox',{threads});
+    }
+    break;
+   }
    let {items,more}=await call({action:'inbox'});
    while(d.kind&&more&&api.getModal()===m){
     const page=await call({action:'inbox',before:items.at(-1).cursor});
     items.push(...page.items);more=page.more;
    }
    if(api.getModal()===m)show('inbox',{peer,items,more,kind:d.kind});break;
+  }
+  case 'older':{
+   const page=await call({action:'thread',peer:m.peer,before:m.items[0].id});
+   if(api.getModal()!==m)break;
+   const scroll=get('.sheet-content'),height=scroll.scrollHeight;
+   m.items.unshift(...page.items);m.more=page.more;m.history=true;api.renderModal();
+   get('.sheet-content').scrollTop=get('.sheet-content').scrollHeight-height;
+   break;
+  }
+  case 'quote':
+  case 'unquote':{
+   const item=m.items.find(x=>x.id===d.id&&x.card);
+   m.quote=item?{id:item.id,name:JSON.parse(item.card).name,created:item.created}:null;
+   m.nonce=null;api.renderModal();get('#friend-message-draft')?.focus();break;
+  }
+  case 'reply':{
+   const body=(m.draft||'').trim();
+   if(!body)throw Error('Write a reply first.');
+   m.nonce||=crypto.randomUUID();
+   const page=await call({action:'reply',peer:m.peer,nonce:m.nonce,body,quote:m.quote?.id||null});
+   if(api.getModal()!==m)break;
+   if(body===(m.draft||'').trim())Object.assign(m,{draft:'',quote:null});
+   Object.assign(m,{items:page.items,more:page.more,nonce:null,history:false});
+   api.renderModal();
+   get('.sheet-content').scrollTop=get('.sheet-content').scrollHeight;
+   if(messageList(m.returnTo))m.returnTo.threads=(await call({action:'threads'})).threads;
+   break;
   }
   case 'more':{
    const page=await call({action:'inbox',before:m.items.at(-1).cursor});
@@ -314,8 +417,16 @@ async function handle(key,d){
    await call({action:'share',card:m.card,peer:m.peer});
    if(m===api.getModal()){
     const parent=m.returnTo?.returnTo;
-    if(parent?.type==='share-inbox'){
-     const {items,more}=await call({action:'inbox'});Object.assign(parent,{items,more});
+    if(messageList(parent)||parent?.type==='share-thread'){
+     m.returnTo=parent;api.closeModal();
+     if(messageList(parent))parent.threads=(await call({action:'threads'})).threads;
+     const page=await call({action:'thread',peer:m.peer});
+     if(api.getModal()===parent){
+      if(parent.type==='share-thread'&&parent.peer===m.peer){Object.assign(parent,{items:page.items,more:page.more,history:false});api.renderModal();}
+      else show('thread',{peer:m.peer,items:page.items,more:page.more});
+      const scroll=get('.sheet-content');if(scroll)scroll.scrollTop=scroll.scrollHeight;
+     }
+     api.toast('Plan sent');break;
     }
     m.returnTo=parent;api.closeModal();
    }
@@ -339,7 +450,7 @@ async function handle(key,d){
   case 'block':show('block',{peer});break;
   case 'confirm':await call({action:'block',peer:m.peer});await window.WorkoutGroupsStore.command('friend-remove',{id:'presence:'+m.peer},[]);api.closeModal(true);api.render();break;
   case 'unblock':await call({action:'unblock',peer:d.id});api.renderModal();break;
-  case 'report':show('report',{peer,item:m?.item?.id});break;
+  case 'report':show('report',{peer,item:d.item||m?.item?.id});break;
   case 'submit':await call({action:'report',peer:m.peer,item:m.item,reason:get('[data-report-reason]').value});api.closeModal();api.toast('Report sent');break;
   case 'reports':show('reports',{reports:(await call({action:'reports'})).reports});break;
   case 'decide':
@@ -350,5 +461,5 @@ async function handle(key,d){
  finally{busy=false;}
  return true;
 }
-window.WorkoutSharing={init,header,now,gym,friendCount,sendButton,settings,modal,update,handle};
+window.WorkoutSharing={init,header,now,gym,friendCount,sendButton,settings,modal,update,refreshMessages,handle};
 })();

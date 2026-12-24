@@ -21,7 +21,7 @@ VENUES = {
 }
 LEASE = 120
 ACTIONS = {'inbox', 'share', 'read', 'saved', 'mute', 'block', 'unblock', 'report',
-           'reports', 'resolve', 'preferences', 'checkin', 'stop', 'unfriend'}
+           'threads', 'thread', 'reply', 'reports', 'resolve', 'preferences', 'checkin', 'stop', 'unfriend'}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS social_preferences(
  person TEXT PRIMARY KEY, inbox INTEGER DEFAULT 1, venues INTEGER DEFAULT 0, counts INTEGER DEFAULT 0);
@@ -33,6 +33,17 @@ CREATE TABLE IF NOT EXISTS social_items(
  opened INTEGER DEFAULT 0, saved INTEGER DEFAULT 0, hidden INTEGER DEFAULT 0);
 CREATE INDEX IF NOT EXISTS received_items ON social_items(recipient,created);
 CREATE INDEX IF NOT EXISTS sent_items ON social_items(sender,created);
+CREATE TABLE IF NOT EXISTS social_replies(
+ id TEXT PRIMARY KEY, sender TEXT NOT NULL, recipient TEXT NOT NULL, created REAL NOT NULL,
+ body TEXT NOT NULL, quote TEXT, nonce TEXT NOT NULL, opened INTEGER DEFAULT 0,
+ hidden INTEGER DEFAULT 0, UNIQUE(sender,nonce));
+CREATE INDEX IF NOT EXISTS received_replies ON social_replies(recipient,sender,created);
+CREATE INDEX IF NOT EXISTS sent_replies ON social_replies(sender,recipient,created);
+CREATE VIEW IF NOT EXISTS social_messages AS
+ SELECT id,sender,recipient,created,opened,card,saved,NULL AS body,NULL AS quote
+ FROM social_items WHERE NOT hidden
+ UNION ALL
+ SELECT id,sender,recipient,created,opened,NULL,0,body,quote FROM social_replies WHERE NOT hidden;
 CREATE TABLE IF NOT EXISTS social_reports(
  id TEXT PRIMARY KEY, created REAL, reporter TEXT, subject TEXT, item TEXT,
  reason TEXT, decision TEXT, decided REAL, reviewer TEXT);
@@ -89,6 +100,48 @@ def prescription(data, catalog):
 def blocked(c, a, b):
     return c.execute('''SELECT 1 FROM social_rules WHERE blocked AND
         ((owner=? AND peer=?) OR (owner=? AND peer=?))''', (a,b,b,a)).fetchone()
+
+
+def thread_list(c, me, mutual):
+    rows = c.execute("""WITH messages AS (
+        SELECT CASE WHEN sender=:me THEN recipient ELSE sender END AS peer, id, created,
+               sender, recipient, opened, coalesce(body,json_extract(card,'$.name')) AS snippet,
+               json_extract(card,'$.kind') AS kind FROM social_messages
+        WHERE sender=:me OR recipient=:me
+    ), ranked AS (
+        SELECT *, row_number() OVER (PARTITION BY peer ORDER BY created DESC,id DESC) AS rank,
+               sum(recipient=:me AND NOT opened) OVER (PARTITION BY peer) AS unread FROM messages
+    ) SELECT peer,created,sender,snippet,kind,unread FROM ranked WHERE rank=1 ORDER BY created DESC,id DESC""", {'me':me})
+    return [dict(r) for r in rows if r['peer'] in mutual]
+
+
+def thread_page(c, me, peer, before):
+    pair = {'me':me, 'peer':peer}
+    where = '((sender=:me AND recipient=:peer) OR (sender=:peer AND recipient=:me))'
+    cursor = ''
+    if before:
+        row = c.execute('SELECT created,id FROM social_messages WHERE '+where+' AND id=:id',
+                        dict(pair,id=ident(before,'Message'))).fetchone()
+        require(row, 'Reopen this conversation to load its history.', 409)
+        pair.update(row)
+        cursor = ' AND (created,id)<(:created,:id)'
+    rows = c.execute('SELECT * FROM social_messages WHERE '+where+cursor+
+                     ' ORDER BY created DESC,id DESC LIMIT 21',pair).fetchall()
+    items = []
+    for row in reversed(rows[:20]):
+        item = dict(row)
+        if item['quote']:
+            quoted = c.execute("SELECT created,json_extract(card,'$.name') AS name FROM social_items WHERE "+
+                               where+' AND NOT hidden AND id=:id',dict(pair,id=item['quote'])).fetchone()
+            item['quoted'] = dict(quoted) if quoted else None
+        if item['recipient']==me and not item['opened']:
+            table = 'social_items' if item['card'] else 'social_replies'
+            c.execute('UPDATE '+table+' SET opened=1 WHERE id=?',(item['id'],))
+            item['opened'] = 1
+        items.append(item)
+    unread = c.execute('SELECT count(*) FROM social_messages WHERE sender=? AND recipient=? AND NOT opened',
+                       (peer, me)).fetchone()[0]
+    return {'items':items, 'more':len(rows)>20, 'peer_unread':unread}
 
 
 class Sharing:
@@ -182,7 +235,7 @@ class Sharing:
             if action == 'report':
                 item = data.get('item')
                 if item is not None:
-                    require(c.execute('SELECT 1 FROM social_items WHERE id=? AND recipient=? AND sender=?',
+                    require(c.execute('SELECT 1 FROM social_messages WHERE id=? AND recipient=? AND sender=?',
                                       (ident(item,'Item'),me,peer)).fetchone())
                 reason = data.get('reason')
                 require(reason in ('Harassment','Spam','Unsafe content','Privacy','Other'),'Select a reason.',400)
@@ -190,6 +243,35 @@ class Sharing:
                         'Report limit reached. Contact the owner.',429)
                 c.execute('INSERT INTO social_reports(id,created,reporter,subject,item,reason) VALUES(?,?,?,?,?,?)',
                           (str(uuid.uuid4()),now,me,peer,item,reason))
+        if action == 'threads':
+            extra['threads'] = thread_list(c, me, mutual)
+        if action in ('thread','reply'):
+            peer = ident(data.get('peer'), 'Friend')
+            require(peer in mutual and not blocked(c, me, peer))
+            if action == 'reply':
+                require(options['inbox'] and prefs(peer)['inbox'], 'Both friends must allow messages.')
+                require(c.execute("""SELECT 1 FROM social_items WHERE NOT hidden AND
+                    ((sender=? AND recipient=?) OR (sender=? AND recipient=?)) LIMIT 1""",
+                    (me,peer,peer,me)).fetchone(), 'Share a template or weekly plan to start this conversation.')
+                body = clean(data.get('body'), 1000)
+                require(body, 'Write a reply first.', 400)
+                nonce = ident(data.get('nonce'), 'Message identifier')
+                quote = data.get('quote')
+                if quote is not None:
+                    require(c.execute("""SELECT 1 FROM social_items WHERE id=? AND NOT hidden AND
+                        ((sender=? AND recipient=?) OR (sender=? AND recipient=?))""",
+                        (ident(quote,'Shared plan'),me,peer,peer,me)).fetchone())
+                prior = c.execute('SELECT recipient,body,quote FROM social_replies WHERE sender=? AND nonce=?',
+                                  (me,nonce)).fetchone()
+                if prior:
+                    require(tuple(prior)==(peer,body,quote), 'This reply identifier is already used.',409)
+                else:
+                    recent = c.execute('SELECT count(*) FROM social_replies WHERE sender=? AND created>?',
+                                       (me,now-3600)).fetchone()[0]
+                    require(recent<120, 'Reply limit reached. Try again later.',429)
+                    c.execute('INSERT INTO social_replies(id,sender,recipient,created,body,quote,nonce) VALUES(?,?,?,?,?,?,?)',
+                              (str(uuid.uuid4()),me,peer,now,body,quote,nonce))
+            extra.update(thread_page(c,me,peer,data.get('before')))
         if action in ('reports','resolve'):
             require(row['kind']=='owner')
             if action=='resolve':
@@ -201,6 +283,7 @@ class Sharing:
                 if choice=='Remove item':
                     require(rec['item'])
                     c.execute("UPDATE social_items SET hidden=1,card='{}' WHERE id=?",(rec['item'],))
+                    c.execute("UPDATE social_replies SET hidden=1,body='' WHERE id=?",(rec['item'],))
                 if choice=='Suspend sharing':
                     subject=rec['subject']
                     require(subject!=me)
@@ -214,9 +297,9 @@ class Sharing:
                     for key in ('friends','viewers'):
                         snapshot[key]=[p for p in snapshot[key] if p['id']!=subject]
                 c.execute('UPDATE social_reports SET decision=?,decided=?,reviewer=? WHERE id=?',(choice,now,me,report))
-            extra['reports']=[dict(r) for r in c.execute('''SELECT r.id,r.reason,r.created,p.name,i.card
+            extra['reports']=[dict(r) for r in c.execute('''SELECT r.id,r.reason,r.created,p.name,i.card,i.body
                 FROM social_reports r JOIN presence_people p ON p.id=r.subject
-                LEFT JOIN social_items i ON i.id=r.item AND NOT i.hidden
+                LEFT JOIN social_messages i ON i.id=r.item
                 WHERE r.decision IS NULL ORDER BY r.created LIMIT 20''')]
         if action in ('read','saved'):
             key = ident(data.get('item'),'Plan')
@@ -233,8 +316,11 @@ class Sharing:
                     if len(page)==21:
                         break
             extra.update(items=page[:20],more=len(page)>20)
-        unread = sum(r['n'] for r in c.execute('''SELECT sender,count(*) n FROM social_items
-                    WHERE recipient=? AND NOT opened AND NOT hidden GROUP BY sender''',(me,))
+        # Older clients can only display shared plans.
+        messages = data.get('messages') is True or action in ('threads','thread','reply')
+        source = 'social_messages' if messages else '(SELECT * FROM social_items WHERE NOT hidden)'
+        unread = sum(r['n'] for r in c.execute('SELECT sender,count(*) n FROM '+source+
+                     ' WHERE recipient=? AND NOT opened GROUP BY sender',(me,))
                      if r['sender'] in mutual and not rules.get(r['sender'],{}).get('muted'))
         for p in snapshot['friends']:
             key=p['id']

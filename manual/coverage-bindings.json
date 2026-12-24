@@ -189,6 +189,11 @@
     "disposition": "shared",
     "reason": "Control is explained with its surrounding mapping-row workflow."
   },
+  "attribute.id.friend-message-draft": {
+    "entry": "action.share-inbox",
+    "disposition": "shared",
+    "reason": "The reply field is explained in the Messages guide."
+  },
   "attribute.planChoice": {
     "entry": "action.share-inbox",
     "disposition": "shared",

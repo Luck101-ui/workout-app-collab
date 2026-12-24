@@ -31,11 +31,47 @@ class Sharing(unittest.TestCase):
         owner,_=self.connect()
         self.assertEqual(403,self.presence('share','jess',peer=owner,card=self.card())[0])
         with self.a.connect() as c:
-            for t in ['social_items','social_reports','social_preferences','social_rules']:
+            c.execute('DROP VIEW social_messages')
+            for t in ['social_replies','social_items','social_reports','social_preferences','social_rules']:
                 c.execute('DROP TABLE '+t)
         self.server.presence=Presence(self.a)
         self.assertEqual(owner,self.presence('state','jess')[1]['friends'][0]['id'])
         self.assertEqual([],self.presence('inbox','jess')[1]['items'])
+
+    def test_conversation_access_quotes_paging_and_moderation(self):
+        self.mutual()
+        reply = dict(peer=self.peer,body='Thursday?',nonce='first-reply')
+        self.assertEqual(403,self.presence('reply',**reply)[0])
+        self.presence('share',peer=self.peer,card=self.card())
+        item = self.presence('inbox')[1]['items'][0]
+        self.assertEqual(403,self.presence('reply',**reply,quote='unknown')[0])
+        for _ in range(2):
+            page = self.presence('reply',**reply,quote=item['id'])[1]
+            self.assertEqual(2,len(page['items']))
+        self.assertEqual(409,self.presence('reply',**dict(reply,body='Different'))[0])
+        self.assertEqual('Split',page['items'][-1]['quoted']['name'])
+        self.assertEqual(2,self.presence('threads','jess')[1]['threads'][0]['unread'])
+        self.assertEqual(1,len(self.presence('inbox','jess')[1]['items']))
+        self.assertEqual(403,self.presence('thread',peer='unknown')[0])
+        page=self.presence('thread','jess',peer=self.owner_id)[1]
+        self.assertEqual(0,page['unread'])
+        msg=page['items'][-1]['id']
+        self.presence('report','jess',peer=self.owner_id,item=msg,reason='Spam')
+        report=self.presence('reports')[1]['reports'][0]
+        self.assertEqual('Thursday?',report['body'])
+        self.presence('resolve',id=report['id'],decision='Remove item')
+        for i in range(22):
+            self.presence('reply',**dict(reply,nonce='reply-'+str(i)))
+        latest=self.presence('thread','jess',peer=self.owner_id)[1]
+        self.assertTrue(latest['more'])
+        older=self.presence('thread','jess',peer=self.owner_id,before=latest['items'][0]['id'])[1]
+        self.assertEqual(3,len(older['items']))
+        self.assertFalse(older['more'])
+        self.presence('preferences','jess',key='inbox',enabled=False)
+        self.assertEqual(403,self.presence('reply',**reply)[0])
+        self.presence('block','jess',peer=self.owner_id)
+        self.assertEqual([],self.presence('threads')[1]['threads'])
+        self.assertEqual(403,self.presence('thread',peer=self.peer)[0])
 
     def test_count_is_optional_and_never_exposes_a_directory(self):
         self.mutual()

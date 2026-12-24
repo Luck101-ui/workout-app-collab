@@ -44,19 +44,19 @@ function live(){
 }
 async function request(payload){
  const seq=++sequence;
- const r=await fetch('/api/accounts/presence',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify(payload),cache:'no-store',signal:AbortSignal.timeout(10000)});
+ const r=await fetch('/api/accounts/presence',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify({...payload,messages:true}),cache:'no-store',signal:AbortSignal.timeout(10000)});
  const d=await r.json();if(!r.ok)throw Error(d.message||'Activity is unavailable. Try again online.');return {...d,seq};
 }
 function accept(d){if(d.seq<(snapshot?.seq||0))return;
  if(d.venues)venues=d.venues;
  if(d.lease)lease=d.lease;
  if(!d.checkin)lease='';
- const {items,reports,...summary}=d;snapshot=summary;received=performance.now();wallReceived=Date.now();failed=false;update();}
+ const {items,reports,threads,...summary}=d;snapshot=summary;received=performance.now();wallReceived=Date.now();failed=false;update();}
 async function refresh(force=false){
  update();if(!eligible()||!visible())return;
  if(busy){rerun=rerun||force;return;}if(!force&&Date.now()<next)return;
  busy=true;next=Date.now()+interval;
- try{accept(await request(snapshot?.me.enabled||lease?{action:'pulse',device,session:api.getTraining()||null,lease}:{action:'state'}));}
+ try{accept(await request(snapshot?.me.enabled||lease?{action:'pulse',device,session:api.getTraining()||null,lease}:{action:'state'}));await window.WorkoutSharing.refreshMessages();}
  catch{failed=true;update();}finally{busy=false;if(rerun){rerun=false;refresh(true);}}
 }
 function changed(){if(!api)return;const value=api.getTraining();if(value!==lastTraining){lastTraining=value;if(snapshot?.me.enabled||lease)refresh(true);}}

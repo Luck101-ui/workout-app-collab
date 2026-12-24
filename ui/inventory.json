@@ -2901,6 +2901,7 @@
         "static/app.js",
         "static/groups-ui.js",
         "static/groups.css",
+        "static/sharing.js",
         "static/social-demo.js"
       ]
     },
@@ -5763,7 +5764,8 @@
       "owner": "ui.social",
       "references": [
         "static/groups-ui.js",
-        "static/groups.css"
+        "static/groups.css",
+        "static/sharing.js"
       ]
     },
     "friend-bio": {
@@ -5871,7 +5873,8 @@
       "owner": "ui.social",
       "references": [
         "static/groups-ui.js",
-        "static/groups.css"
+        "static/groups.css",
+        "static/sharing.js"
       ]
     },
     "friend-letter-heading": {
@@ -7919,6 +7922,7 @@
         "static/profile-widgets.js",
         "static/record-book-ui.js",
         "static/setup-preview.js",
+        "static/sharing.js",
         "static/style.css",
         "static/weekly-ui.js"
       ]
@@ -8704,6 +8708,7 @@
         "static/motion.js",
         "static/planner-ui.js",
         "static/planner.css",
+        "static/sharing.js",
         "static/style.css",
         "static/ui-components.js"
       ]
@@ -9855,6 +9860,56 @@
       "references": [
         "static/analytics/basic-ui.js",
         "static/dashboard-merge.css"
+      ]
+    },
+    "message-compose": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
+      ]
+    },
+    "message-entry": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
+      ]
+    },
+    "message-meta": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
+      ]
+    },
+    "message-row": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
+      ]
+    },
+    "message-timeline": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
       ]
     },
     "met": {
@@ -14140,6 +14195,7 @@
         "static/profile-ui.js",
         "static/set-keypad.css",
         "static/setup-preview.js",
+        "static/sharing.js",
         "static/startup.js",
         "static/store.js",
         "static/style.css",
@@ -15768,6 +15824,7 @@
         "static/record-book-ui.js",
         "static/setup-preview.js",
         "static/setup.js",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -15922,6 +15979,7 @@
         "static/record-book-ui.js",
         "static/set-keypad.js",
         "static/setup-preview.js",
+        "static/sharing.js",
         "static/social-demo.js",
         "static/style.css",
         "static/time-periods.js",
@@ -19416,6 +19474,7 @@
         "static/profile-ui.js",
         "static/set-keypad.css",
         "static/setup-preview.js",
+        "static/sharing.js",
         "static/startup.js",
         "static/store.js",
         "static/style.css",
@@ -19586,7 +19645,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 213,
+      "classCount": 218,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",
@@ -19628,6 +19687,7 @@
       ],
       "status": "catalogued",
       "tests": [
+        "tests/test_plan_sharing.py",
         "tests/test_profile_browser.cjs",
         "tests/test_groups_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
@@ -19853,6 +19913,7 @@
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {
     "--accent": [
+      "static/groups.css",
       "static/manual.css",
       "static/style.css"
     ],

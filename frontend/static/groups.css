@@ -487,3 +487,23 @@
 .profile-page.friend-profile-page .profile-name .friend-profile-name{flex:none}
 .profile-page.friend-profile-page .profile-name .profile-privacy-link{min-height:44px;margin-bottom:-6px}
 .training-contact .friend-training-dot{color:var(--green,#49c879)}
+
+/* Friend conversations share the contact list and plan-preview surfaces. */
+.social-inbox{position:relative;min-width:44px}
+.social-inbox [data-share-count]:not(:empty){position:absolute;top:0;right:-.4em}
+.message-row{display:flex;align-items:center;gap:12px;padding:12px 4px;width:100%;text-align:left;color:var(--text);background:transparent;border-bottom:1px solid var(--popup-divider)}
+.message-row .friend-identity{flex:1;min-width:0}
+.message-row .friend-identity small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.message-meta,.message-entry>small{font-size:.78rem;color:var(--muted)}
+.message-meta{display:grid;justify-items:end;gap:4px}
+.message-meta strong{color:var(--accent,var(--blue))}
+.message-timeline{display:grid;gap:14px}
+.message-entry{max-width:min(88%,32rem);min-width:0;justify-self:start;background:var(--deep);border-radius:var(--card-radius,16px);padding:10px 14px;overflow-wrap:anywhere}
+.message-entry[data-side=out]{justify-self:end;background:var(--raised)}
+.message-entry>small{display:block}
+.message-entry p{margin:6px 0;white-space:pre-wrap}
+.message-entry .sharing-card{background:transparent;padding:8px 0}
+.message-entry .text-button{font-size:.8rem}
+.message-compose{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;width:100%}
+.message-compose small{grid-column:1/-1}
+.message-compose label{min-width:0;margin:0}
