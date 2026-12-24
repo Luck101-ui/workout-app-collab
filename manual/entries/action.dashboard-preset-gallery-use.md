@@ -7,4 +7,4 @@ location: "Training → Edit → Presets → Explore layouts"
 ---
 # Use a starter layout
 
-Use this layout opens New preset with the selected starter and an unused suggested name. Review the name, then Create preset to save and select a new copy. Existing presets remain saved. Back or Cancel returns to the visual preview without saving.
+Add to My layouts opens the naming form. Saving creates a personal layout. Select the saved layout to apply it.

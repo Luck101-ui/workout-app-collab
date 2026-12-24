@@ -17,7 +17,7 @@ Expand My Templates to browse reusable workouts. Start Workout begins a session 
 
 ## Add templates
 
-Use the plus beside My Templates to create a template or browse pre-made templates. Preview a pack, download it if needed, then choose what to add.
+Use the plus beside My Templates to create a template or browse pre-made templates. Choose Explore for the catalogue or Shared for items from friends. Preview opens the full workout. Optional catalogue packs download when needed. Add saves an editable copy.
 
 ## Organise your library
 

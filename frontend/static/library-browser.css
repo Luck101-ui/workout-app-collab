@@ -296,3 +296,26 @@ html[data-color-scheme=light] .widget-gallery-track{--deep:var(--raised)}
 .widget-model-scale{display:flex;align-items:center;gap:6px;font-size:.65rem;min-height:24px;flex:none}
 .widget-model-gradient{flex:1;height:9px;border-radius:3px;background:linear-gradient(90deg,#a9dabc,#238a53)}
 .widget-model-scale.is-recent{justify-content:space-between}.widget-model-scale.is-recent span{padding-top:5px;border-top:7px solid #cb3c44}.widget-model-scale.is-recent span:nth-child(2){border-color:#b06c72}.widget-model-scale.is-recent span:nth-child(3){border-color:#928186}.widget-model-scale.is-recent span:nth-child(4){border-color:#85888b}
+
+#modal-root .sheet.library-destination {
+ position:fixed; inset:0; margin:0; width:100%; max-width:none;
+ height:100dvh; max-height:100dvh; border-radius:0; background:var(--bg);
+}
+#modal-root .library-destination .sheet-drag-region {display:none}
+#modal-root .library-destination>.sheet-content {
+ flex:1; min-height:0; overflow:auto; padding:max(16px,var(--safe-top)) max(16px,calc((100vw - 860px)/2)) calc(120px + var(--safe-bottom));
+}
+#modal-root .library-destination>.sheet-footer {
+ position:absolute; inset:auto max(8px,calc((100vw - 640px)/2)) max(8px,var(--safe-bottom));
+ display:flex; align-items:center; justify-content:center; gap:8px;
+ background:var(--raised); color:var(--text); border-radius:var(--card-radius,16px);
+ box-shadow:var(--popup-shadow); padding:8px;
+}
+#modal-root .library-destination>.sheet-footer button {min-height:44px}
+#modal-root .library-destination .editor {position:static; height:auto; overflow:visible}
+#modal-root .library-destination .dashboard-modules {width:100%}
+
+.library-destination .workout-dashboard {pointer-events:none}
+.library-destination .sheet-footer .full {width:auto; flex:1}
+.library-destination .wk-session-main:has(details) {display:block}
+.library-destination .wk-session-main details>summary {padding-block:10px; cursor:pointer}

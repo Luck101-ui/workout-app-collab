@@ -131,7 +131,8 @@
         "static/style.css",
         "static/planner.css",
         "static/ui-overlays.js",
-        "static/themes.css"
+        "static/themes.css",
+        "static/library-browser.css"
       ],
       "classes": [
         "sheet",
@@ -148,7 +149,8 @@
         "pl-modal-heading",
         "pl-modal-body",
         "pl-modal-footer",
-        "pl-modal-handle"
+        "pl-modal-handle",
+        "library-destination"
       ],
       "tests": [
         "tests/test_ui_components.cjs",
@@ -159,7 +161,8 @@
         "tests/test_compact_menus_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs",
-        "tests/test_settings_fullscreen_browser.cjs"
+        "tests/test_settings_fullscreen_browser.cjs",
+        "tests/test_preset_gallery_browser.cjs"
       ],
       "contract": "Shared app, planner and anchored quick sheets. Borderless surfaces, one light modal scrim, caller-owned dismissal/drafts and visible keyboard focus; see ui/README.md."
     },
@@ -373,12 +376,16 @@
       "sources": [
         "static/library-browser.js",
         "static/import-ui.js",
-        "static/library-browser.css"
+        "static/library-browser.css",
+        "static/sharing.js",
+        "static/dashboard-presets.js"
       ],
       "classes": [],
       "tests": [
         "tests/test_library_browser.cjs",
-        "tests/test_history_import_browser.cjs"
+        "tests/test_history_import_browser.cjs",
+        "tests/test_friend_presence_browser.cjs",
+        "tests/test_library_mine_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

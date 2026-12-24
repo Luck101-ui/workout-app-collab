@@ -158,5 +158,5 @@ function handleAction(action,d={}){
  return true;
 }
 function calendarAction(action,d,view,rows,shared){if(!view)return;rows=rows||[];if(action==='month-prev')view.month=P.shiftMonth(view.month,-1);else if(action==='month-next'&&view.month<P.monthKey(Date.now()))view.month=P.shiftMonth(view.month,1);else if(action==='month-current')view.month=P.monthKey(Date.now());else if(action==='day'){if(P.calendar(rows,view.month).days.some(v=>v.key===d.day&&!v.future))api.openModal({type:'profile-widget-day',day:d.day,rows,shared});return;}else return;api.render();}
-window.WorkoutProfileWidgets={isEditing:()=>editing,toggleEditing,init,normalize,read,catalogue,units,render,history,activity,modalMarkup,handleAction,afterRender,layoutControls};
+window.WorkoutProfileWidgets={sampleData,isEditing:()=>editing,toggleEditing,init,normalize,read,catalogue,units,render,history,activity,modalMarkup,handleAction,afterRender,layoutControls};
 })();

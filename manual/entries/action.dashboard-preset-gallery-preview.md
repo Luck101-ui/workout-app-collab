@@ -7,4 +7,4 @@ location: "Training → Edit → Presets → Explore layouts"
 ---
 # Preview a starter layout
 
-Tap a visual card in Explore layouts to see all its widgets, their order, header shortcut and merged cards using illustrative sample data. These are examples, not your workout values. Archived widgets stay excluded. Your exercises, targets and settings apply after creation.
+Preview the full dashboard using sample data. Use Back to layouts to return to your place, or Add to My layouts to save a copy.

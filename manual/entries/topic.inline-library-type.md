@@ -7,4 +7,4 @@ location: "Templates and weekly plans"
 ---
 # Library type
 
-Choose reusable workout templates or weekly plans. Created holds your own work, Browse has the catalogue and Archive holds saved items set aside.
+Choose reusable workout templates or weekly plans. Your collection includes all saved copies. Explore opens the catalogue. Shared shows items friends sent you.

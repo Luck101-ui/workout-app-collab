@@ -7,4 +7,4 @@ location: "Templates and weekly plans"
 ---
 # Template library
 
-Open Created for your own templates; Browse lets you preview and download more. Archive holds hidden items you can restore or delete.
+My templates contains all your saved workouts. Explore offers ready-made templates. Shared with you opens templates received from friends. Preview the exercises and targets before adding an editable copy. Archive is available from the library.

@@ -7,4 +7,4 @@ location: "Templates and weekly plans"
 ---
 # Template & weekly-plan library
 
-Open Created, Browse and Archive. Manage saved items on the main Templates and weekly-plan pages. Archive keeps items for later; Delete removes saved items and keeps recorded workouts.
+Open your saved collection, Explore, Shared or Archive. Manage saved items on the main Templates and weekly-plan pages. Archive keeps items for later; Delete removes saved items and keeps recorded workouts.

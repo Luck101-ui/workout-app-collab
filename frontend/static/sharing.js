@@ -103,13 +103,13 @@ function preview(card){
  return `<h3>${esc(card.name)}</h3>${card.message?`<p>${esc(card.message)}</p>`:''}${card.days.map(day=>`<section class="sharing-card">${card.kind==='weekly'?`<strong>${days[day.weekday]} · ${esc(day.name)}</strong>`:''}
  ${day.exercises.map(e=>`<details><summary>${esc(e.name||exerciseList.find(x=>x.id===e.key)?.name||'Unavailable exercise')} · ${e.sets.length} set${e.sets.length===1?'':'s'}</summary><small>Rest ${e.rest}s${e.pair?' · Superset '+e.pair:''}</small><ol>${e.sets.map(v=>`<li>${esc(describe(v))}</li>`).join('')}</ol></details>`).join('')}</section>`).join('')}`;
 }
-function copyPlan(card){
+function copyPlan(card,previewOnly=false){
  const uid=()=>crypto.randomUUID(),catalogue=api.getData().exercises;
  const workouts=card.days.map(day=>{
   const pairs=new Map();
   return {id:uid(),version:0,name:day.name,folder:'',notes:'',archived:false,pinned:false,
    exercises:day.exercises.map(spec=>{
-    const exercise=catalogue.find(e=>e.id===spec.key&&!e.archived&&e.measurement===spec.measurement);
+    const exercise=catalogue.find(e=>e.id===spec.key&&!e.archived&&e.measurement===spec.measurement) || (previewOnly && {...spec,id:spec.key});
     if(!exercise)throw Error('Restore or sync '+spec.name+' before saving.');
     if(spec.pair&&!pairs.has(spec.pair))pairs.set(spec.pair,uid());
     const {id,name,body_part,category,measurement}=exercise;
@@ -148,8 +148,9 @@ function checkin(s){
  ${action('start','Share gym','','primary full')}`:'<p>Exchange activity codes both ways to choose friends.</p>';
 }
 function inbox(m,s){
- const rows=m.items.filter(x=>!m.peer||[x.sender,x.recipient].includes(m.peer));
- return `<div class="row">${action('compose','Send plan',m.peer?attr('presence:'+m.peer):'')}${action('preferences','Sharing options')}</div>
+ const rows=(m.items||[]).filter(x=>(!m.peer||[x.sender,x.recipient].includes(m.peer))&&
+  (!m.kind||(x.recipient===s.me.id&&JSON.parse(x.card).kind===m.kind)));
+ return `${m.kind?b('close-modal','‹ Back to library','text-button'):''}<div class="row">${action('compose','Send plan',m.peer?attr('presence:'+m.peer):'')}${action('preferences','Sharing options')}</div>
  ${s.friends.some(p=>p.mutual)?'':'<p>Exchange activity codes both ways with a friend to share plans.</p>'}
  ${rows.map(x=>{
   const card=JSON.parse(x.card),mine=x.sender===s.me.id,p=friend(mine?x.recipient:x.sender,s);
@@ -157,6 +158,48 @@ function inbox(m,s){
   return action('preview',`<small>${mine?'To':'From'} ${esc(p.name)} · ${new Date(x.created*1000).toLocaleDateString()}${x.saved?' · Saved':!mine&&!x.opened?' · New':''}</small><strong>${esc(card.name)}</strong><span>${card.kind==='weekly'?'Weekly plan':'Template'} · ${card.days.length} workout${card.days.length===1?'':'s'}</span>`,attr(x.id),'sharing-card');
  }).join('')||'<p>No shared plans here yet.</p>'}${m.more?action('more','Load older plans'):''}`;
 }
+function dismissedShares(){
+ try{
+  const ids=JSON.parse(localStorage.getItem('workout.dismissedShares')||'[]');
+  return new Set(Array.isArray(ids)?ids:[]);
+ }catch{return new Set();}
+}
+function receivedRows(m,s){
+ const dismissed=dismissedShares(),query=(m.query||'').trim().toLocaleLowerCase();
+ const matching=m.items.filter(item=>item.recipient===s.me.id&&JSON.parse(item.card).kind===m.kind);
+ const sections=[[false,'Received'],[true,'Previously added']];
+ const groups=sections.map(([saved,title])=>{
+  const rows=matching.filter(item=>{
+   const card=JSON.parse(item.card),sender=friend(item.sender,s)?.name||'Friend';
+   return !!item.saved===saved && dismissed.has(item.id)===!!m.showDismissed &&
+    (card.name+' '+sender).toLocaleLowerCase().includes(query);
+  });
+  if(!rows.length)return '';
+  return '<h3>'+title+'</h3>'+rows.map(item=>{
+   const card=JSON.parse(item.card),sender=friend(item.sender,s)?.name||'Friend';
+   const description=`<small>From ${esc(sender)} · ${new Date(item.created*1000).toLocaleDateString()}</small><strong>${esc(card.name)}</strong><span>${item.saved?'Added':item.opened?'Preview':'New · Preview'}</span>`;
+   const copyId='shared-'+item.id;
+   const hasCopy=api.getData()[m.kind==='weekly'?'weekly_plans':'templates'].some(x=>x.id===copyId&&!x.archived&&!x.deleted);
+   return '<article>'+action('preview',description,attr(item.id),'sharing-card')+
+    (hasCopy?action('open-copy','Open your copy',attr(item.id)):'')+
+    action('dismiss',m.showDismissed?'Restore to inbox':'Dismiss',attr(item.id))+'</article>';
+  }).join('');
+ }).join('');
+ return (groups||'<p>No matching items.</p>')+(matching.some(item=>dismissed.has(item.id))?action('show-dismissed',m.showDismissed?'Back to received items':'Show dismissed items'):'');
+}
+function receivedLibrary(m,s){
+ const kind=m.kind,dismissed=dismissedShares();
+ const unseen=(m.items||[]).filter(item=>s&&item.recipient===s.me.id&&!item.opened&&!dismissed.has(item.id)&&JSON.parse(item.card).kind===kind).length;
+ if(m.returnTo?.kind===kind)m.returnTo.unseen=unseen;
+ const controls=window.WorkoutLibraryBrowser.tabs({kind,tab:'shared',unseen});
+ if(!s)return controls+'<p>Open your personal account online to see items from friends.</p>';
+ return controls+`<label class="settings-search"><input type="search" aria-label="Search shared items" placeholder="Search items or friends…" data-share-query value="${esc(m.query||'')}"></label><div data-received-items>${receivedRows(m,s)}</div>`+action('preferences','Sharing options');
+}
+document.addEventListener('input',event=>{
+ const m=api?.getModal(),s=live();
+ if(!event.target.matches('[data-share-query]')||m?.type!=='share-inbox'||!s)return;
+ m.query=event.target.value;document.querySelector('[data-received-items]').innerHTML=receivedRows(m,s);
+});
 function compose(m,s){
  if(!s.options.inbox)return '<p>Turn on plan sharing in Sharing options first.</p>';
  const choices=planChoices(),friends=s.friends.filter(p=>p.accepts);
@@ -173,16 +216,23 @@ function modal(m){
  const s=live(),sheet=(title,body)=>api.sheet(title,`<div class="sharing-panel">${body}</div>`,'',true);
  if(m.type==='share-options')return sheet('Friend options',options(m));
  if(m.type==='share-map')return sheet('Working out now','<div data-gym-list>'+mapContent(m)+'</div>');
- if(!s)return sheet('Inbox','<p>Open your personal account online to share plans and gym check-ins. Local demo contacts cannot receive plans.</p>');
+ if(m.type==='share-inbox'&&m.kind)return sheet(m.kind==='weekly'?'Weekly-plan library':'Template library',receivedLibrary(m,s));
+ if(!s)return sheet(m.kind?'Shared with you':'Inbox','<p>Open your personal account online to share plans and gym check-ins. Local demo contacts cannot receive plans.</p>');
  switch(m.type){
  case 'share-preferences':return sheet('Sharing options',preferences(s));
  case 'share-checkin':return sheet('Share gym',checkin(s));
- case 'share-inbox':return sheet('Inbox',inbox(m,s));
+ case 'share-inbox':return sheet(m.kind?'Shared with you · '+(m.kind==='weekly'?'Weekly plans':'Templates'):'Inbox',inbox(m,s));
  case 'share-compose':return sheet('Send to friend',compose(m,s));
  case 'share-review':return sheet('Review plan',preview(m.card)+action('send','Send to '+esc(friend(m.peer)?.name||'friend'),'','primary full'));
- case 'share-preview':return sheet('Shared plan',preview(JSON.parse(m.item.card))+(m.item.recipient===s.me.id?
-  action('save',m.item.saved?'Saved to library':'Save to my library',m.item.saved?'disabled':'','primary full')+
-  action('report','Report plan',attr('presence:'+m.item.sender)):''));
+ case 'share-preview':{
+  const card=JSON.parse(m.item.card),sender=friend(m.item.sender,s);
+  let body;
+  try{body=window.WorkoutDestinationPreview.training(card.kind,copyPlan(card,true).entity);}
+  catch(error){body='<p role="status">'+esc(error.message)+'</p>'+preview(card);}
+  return api.sheet(card.name,(sender?'<p>From '+esc(sender.name)+'</p>':'')+(card.message?'<p>'+esc(card.message)+'</p>':'')+body,
+  b('close-modal','Back','secondary')+(m.item.recipient===s.me.id?
+  action('save',m.item.saved?'Saved to library':card.kind==='weekly'?'Add to My plans':'Add to My templates',m.item.saved?'disabled':'','primary full')+
+  action('report','Report plan',attr('presence:'+m.item.sender)):''),true,'','library-destination');}
  case 'share-report':return sheet('Report',reasonField+'<p>The owner can review this report and the reported content.</p>'+action('submit','Send report','','primary full'));
  case 'share-block':return sheet('Block friend?',`<p>Stop both connections and hide exchanged plans. Previously saved copies remain. Unblocking requires a new connection.</p>${action('confirm','Block friend','','danger-soft full')}`);
  case 'share-reports':return sheet('Review reports',m.reports.map(r=>`<article class="sharing-card"><strong>${esc(r.name)} · ${esc(r.reason)}</strong>${r.card?preview(JSON.parse(r.card)):''}
@@ -203,11 +253,27 @@ async function handle(key,d){
    connection.stop();
    await call({action:'stop'});api.toast('Gym sharing stopped');if(m)api.renderModal();return true;
   }
-  if(!connection.eligible()){show('inbox');return true;}
+  if(!connection.eligible()){show('inbox',{kind:d.kind,items:[]});return true;}
   if(!live())await call({action:'state'});
   if(!live())throw Error('Reconnect to share with friends.');
   const s=live();
   switch(op){
+  case 'open-copy':{
+   const recordId='shared-'+d.id;
+   if(m.type!=='share-inbox'||!m.kind||!m.items.some(x=>x.id===d.id&&x.recipient===s.me.id))break;
+   api.openModal({type:'library-browser',kind:m.kind,tab:'created',query:'',sort:'default',filter:'all',
+    returnTo:m,receiptCopy:true,detail:{id:recordId,origin:'saved'}});
+   break;
+  }
+  case 'dismiss':{
+   if(m.type!=='share-inbox'||!m.kind||!m.items.some(x=>x.id===d.id&&x.recipient===s.me.id))break;
+   const ids=dismissedShares();
+   if(m.showDismissed)ids.delete(d.id);else ids.add(d.id);
+   localStorage.setItem('workout.dismissedShares',JSON.stringify([...ids]));
+   if(!ids.size)m.showDismissed=false;
+   api.renderModal();break;
+  }
+  case 'show-dismissed':m.showDismissed=!m.showDismissed;api.renderModal();break;
   case 'preferences':show('preferences');break;
   case 'pref':await call({action:'preferences',key:d.key,enabled:!s.options[d.key]});api.renderModal();break;
   case 'checkin':show('checkin',{session:api.getTraining()});break;
@@ -220,8 +286,12 @@ async function handle(key,d){
    if(m===api.getModal())api.closeModal();break;
   }
   case 'inbox':{
-   const {items,more}=await call({action:'inbox'});
-   if(api.getModal()===m)show('inbox',{peer,items,more});break;
+   let {items,more}=await call({action:'inbox'});
+   while(d.kind&&more&&api.getModal()===m){
+    const page=await call({action:'inbox',before:items.at(-1).cursor});
+    items.push(...page.items);more=page.more;
+   }
+   if(api.getModal()===m)show('inbox',{peer,items,more,kind:d.kind});break;
   }
   case 'more':{
    const page=await call({action:'inbox',before:m.items.at(-1).cursor});
@@ -254,7 +324,11 @@ async function handle(key,d){
   case 'save':{
    if(m.item.saved||m.item.recipient!==s.me.id)break;
    await call({action:'read',item:m.item.id});
-   await window.WorkoutStore.saveBatch([copyPlan(JSON.parse(m.item.card))]);
+   const entry=copyPlan(JSON.parse(m.item.card));
+   entry.entity.id='shared-'+m.item.id;
+   entry.entity.notes='Shared by '+(friend(m.item.sender,s)?.name||'a friend');
+   const records=api.getData()[entry.kind==='template'?'templates':'weekly_plans'];
+   if(!records.some(record=>record.id===entry.entity.id))await window.WorkoutStore.saveBatch([entry]);
    m.item.saved=true;api.renderModal();
    try{await call({action:'saved',item:m.item.id});api.toast('Independent copy saved');}
    catch{api.toast('Saved on device. Receipt could not be sent.');}

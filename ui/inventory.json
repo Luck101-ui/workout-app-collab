@@ -54,6 +54,7 @@
         "static/import-model.js",
         "static/import-ui.js",
         "static/library-browser.css",
+        "static/library-browser.js",
         "static/mapping-ui.js",
         "static/mapping.js",
         "static/motion.css",
@@ -4015,6 +4016,7 @@
     },
     "editor": {
       "definitions": [
+        "static/library-browser.css",
         "static/set-keypad.css",
         "static/style.css"
       ],
@@ -4027,6 +4029,7 @@
         "static/flourish-studio.js",
         "static/friend-profile.css",
         "static/gestures.js",
+        "static/library-browser.css",
         "static/library-browser.js",
         "static/mapping-ui.js",
         "static/motion.css",
@@ -6178,6 +6181,7 @@
     },
     "full": {
       "definitions": [
+        "static/library-browser.css",
         "static/style.css"
       ],
       "owner": "ui.utility",
@@ -6202,6 +6206,7 @@
         "static/groups-ui.js",
         "static/groups.css",
         "static/import-ui.js",
+        "static/library-browser.css",
         "static/library-browser.js",
         "static/mapping-ui.js",
         "static/onboarding.js",
@@ -8783,6 +8788,7 @@
         "static/library-browser.css",
         "static/library-browser.js",
         "static/planner-ui.js",
+        "static/sharing.js",
         "static/sw.js",
         "static/weekly-ui.js"
       ]
@@ -8989,6 +8995,19 @@
       "references": [
         "static/library-browser.css",
         "static/library-browser.js"
+      ]
+    },
+    "library-destination": {
+      "definitions": [
+        "static/library-browser.css"
+      ],
+      "owner": "ui.sheet",
+      "references": [
+        "static/app.js",
+        "static/dashboard-presets.js",
+        "static/library-browser.css",
+        "static/library-browser.js",
+        "static/sharing.js"
       ]
     },
     "library-detail-actions": {
@@ -14168,6 +14187,7 @@
         "static/mapping-ui.js",
         "static/planner-ui.js",
         "static/setup.js",
+        "static/sharing.js",
         "static/style.css",
         "static/themes.css",
         "static/weekly-ui.js",
@@ -14217,6 +14237,7 @@
         "static/setup-application.js",
         "static/setup-preview.js",
         "static/setup.js",
+        "static/sharing.js",
         "static/style.css",
         "static/themes.css",
         "static/weekly-review.js",
@@ -14988,6 +15009,7 @@
         "static/element-help.js",
         "static/library-browser.css",
         "static/library-browser.js",
+        "static/sharing.js",
         "static/style.css",
         "static/themes.css",
         "static/widget-editor.js"
@@ -15724,6 +15746,7 @@
       "definitions": [
         "static/effort.css",
         "static/element-help.css",
+        "static/library-browser.css",
         "static/onboarding.css",
         "static/style.css"
       ],
@@ -15737,6 +15760,7 @@
         "static/friend-profile.js",
         "static/gestures.js",
         "static/import-ui.js",
+        "static/library-browser.css",
         "static/library-browser.js",
         "static/mapping-ui.js",
         "static/onboarding.css",
@@ -15767,6 +15791,7 @@
       ],
       "owner": "ui.sheet",
       "references": [
+        "static/app.js",
         "static/dashboard-browser.js",
         "static/library-browser.css",
         "static/style.css",
@@ -18216,6 +18241,7 @@
       ],
       "owner": "ui.planning",
       "references": [
+        "static/app.js",
         "static/planner.css",
         "static/style.css",
         "static/weekly-ui.js"
@@ -18566,10 +18592,12 @@
     },
     "wk-session-main": {
       "definitions": [
+        "static/library-browser.css",
         "static/planner.css"
       ],
       "owner": "ui.planning",
       "references": [
+        "static/library-browser.css",
         "static/planner.css",
         "static/weekly-ui.js"
       ]
@@ -19238,6 +19266,7 @@
         "static/planner-ui.js",
         "static/profile-widgets.js",
         "static/record-book-ui.js",
+        "static/sharing.js",
         "static/style.css",
         "static/sw.js",
         "static/themes.css",
@@ -19249,12 +19278,16 @@
       "sources": [
         "static/library-browser.js",
         "static/import-ui.js",
-        "static/library-browser.css"
+        "static/library-browser.css",
+        "static/sharing.js",
+        "static/dashboard-presets.js"
       ],
       "status": "catalogued",
       "tests": [
         "tests/test_library_browser.cjs",
-        "tests/test_history_import_browser.cjs"
+        "tests/test_history_import_browser.cjs",
+        "tests/test_friend_presence_browser.cjs",
+        "tests/test_library_mine_browser.cjs"
       ]
     },
     "ui.logging": {
@@ -19420,6 +19453,7 @@
         "static/element-help.js",
         "static/groups.js",
         "static/index.html",
+        "static/library-browser.css",
         "static/mapping-ui.js",
         "static/onboarding.css",
         "static/planner-ui.js",
@@ -19452,7 +19486,7 @@
       ]
     },
     "ui.sheet": {
-      "classCount": 20,
+      "classCount": 21,
       "classes": [
         "sheet",
         "sheet-header",
@@ -19468,7 +19502,8 @@
         "pl-modal-heading",
         "pl-modal-body",
         "pl-modal-footer",
-        "pl-modal-handle"
+        "pl-modal-handle",
+        "library-destination"
       ],
       "consumers": [
         "static/accounts.css",
@@ -19533,7 +19568,8 @@
         "static/style.css",
         "static/planner.css",
         "static/ui-overlays.js",
-        "static/themes.css"
+        "static/themes.css",
+        "static/library-browser.css"
       ],
       "status": "enforced",
       "tests": [
@@ -19545,7 +19581,8 @@
         "tests/test_compact_menus_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs",
-        "tests/test_settings_fullscreen_browser.cjs"
+        "tests/test_settings_fullscreen_browser.cjs",
+        "tests/test_preset_gallery_browser.cjs"
       ]
     },
     "ui.social": {
@@ -20157,6 +20194,7 @@
       "static/style.css"
     ],
     "--popup-shadow": [
+      "static/library-browser.css",
       "static/style.css",
       "static/themes.css"
     ],
@@ -20241,6 +20279,7 @@
       "static/flourish-studio.css",
       "static/groups.css",
       "static/index.html",
+      "static/library-browser.css",
       "static/onboarding.css",
       "static/planner.css",
       "static/set-keypad.css",
@@ -20254,6 +20293,7 @@
       "static/groups-ui.js",
       "static/groups.css",
       "static/index.html",
+      "static/library-browser.css",
       "static/motion.css",
       "static/onboarding.css",
       "static/planner.css",

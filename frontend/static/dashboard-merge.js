@@ -16,11 +16,11 @@ const fingerprint=d=>JSON.stringify([d.activePresetId,d.modules,d.mergedWidgets]
 function libraryButton(){return command('open',api.icon('merge')+'<span>Merge</span>','id="dashboard-library-merge" aria-label="Merge widgets" aria-haspopup="dialog"','secondary widget-library-merge');}
 function groupControls(group,{compact=false}={}){return `<div class="dashboard-merge-actions">${command('edit',compact?api.icon('edit'):'Edit merge',`data-merge-id="${esc(group.id)}" aria-label="Edit merge: ${esc(group.name)}" title="Edit merge"`,compact?'icon-button':'text-button')}${command('unmerge',compact?api.icon('unmerge'):'Unmerge',`data-merge-id="${esc(group.id)}" aria-label="Unmerge ${esc(group.name)}" title="Unmerge"`,compact?'icon-button':'text-button')}</div>`;}
 const expandIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
-function parts(group,{preview=false}={}){
+function parts(group,{preview=false,widget=api.widget}={}){
  const musclePair=group.widgets.includes('muscle-volume-bars');
  const contents=group.widgets.map(id=>{
   const expand=command('expand',expandIcon,`data-merge-widget="${id}" aria-label="Expand ${esc(label(id))}"`,'icon-button dashboard-merge-expand');
-  let html=api.widget(id,{merged:true,musclePair});
+  let html=widget(id,{merged:true,musclePair});
   // The existing heading stays the single control row. No extra group heading in normal use.
   html=html.replace(/(<\/h[23]>)/,`$1${expand}`);
   if(preview)html=html.replace(/\s(?:id|for)="[^"]*"/g,'');
