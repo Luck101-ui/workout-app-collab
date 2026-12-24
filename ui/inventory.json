@@ -6023,8 +6023,7 @@
       "owner": "ui.social",
       "references": [
         "static/friend-presence.js",
-        "static/groups.css",
-        "static/sharing.js"
+        "static/groups.css"
       ]
     },
     "friend-training-label": {
@@ -7192,7 +7191,8 @@
       "owner": "ui.social",
       "references": [
         "static/groups-ui.js",
-        "static/groups.css"
+        "static/groups.css",
+        "static/sharing.js"
       ]
     },
     "group-title-row": {
@@ -16902,6 +16902,16 @@
         "static/sharing.js"
       ]
     },
+    "training-detail-link": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
+      ]
+    },
     "training-header": {
       "definitions": [
         "static/style.css"
@@ -19714,7 +19724,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 220,
+      "classCount": 221,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",

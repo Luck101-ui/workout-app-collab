@@ -33,17 +33,39 @@ function training(){
    const venue=gym(p.id,s),status=connection.status(p.id);
    if(!venue&&status.kind!=='training')return [];
    const startedAt=venue?friend(peerId(p.id),s).venue_started_at:status.startedAt;
-   return [{...p,gym:venue,startedAt}];
+   return [{...p,demo:status.demo===true,gym:venue,gymName:venue?.[0]||status.gymName||'',startedAt,
+    canViewLiveWorkout:status.demo===true&&status.canViewLiveWorkout===true}];
   });
 }
 function sessionClock(p){
  if(!Number.isFinite(p.startedAt))return '';
  const label=p.demo?'Simulated workout duration':'Elapsed workout time';
- return `<span class="friend-workout-clock" role="timer" aria-live="off" aria-label="${label}" title="${label}" data-clock-start="${p.startedAt}"${p.demo?' data-demo-clock':''}>${p.demo?'Demo · ':''}<span></span></span>`;
+ return `<span class="friend-workout-clock" role="timer" aria-live="off" aria-label="${label}" title="${label}" data-clock-start="${p.startedAt}"${p.demo?' data-demo-clock':''}><span></span></span>`;
+}
+function trainingRow(p){
+ const identity=`<span class="friend-identity"><strong>${esc(p.name)}</strong>${p.gymName?`<small>${esc(p.gymName)}</small>`:''}</span>`;
+ const profile=b('groups-person',identity+sessionClock(p),'training-contact',attr(p.id)+' aria-haspopup="dialog"');
+ const detail=p.canViewLiveWorkout?b('share-live-workout','View live workout','text-button training-detail-link',attr(p.id)+' aria-haspopup="dialog"'):'';
+ return `<div class="friend-row training-message-row">${profile}${messageButton(p)}${detail}</div>`;
+}
+function trainingSection(title,people){
+ const pins=people.some(p=>p.gym);
+ return `<div class="groups-heading"><h2>${title}</h2>${pins?action('map','Map ›'):''}</div><div class="social-surface">${people.map(trainingRow).join('')}</div>`;
 }
 function now(){
- const people=training(),pins=people.some(p=>p.gym);
- return `<div class="groups-heading"><h2>Working out now${people.length?' ('+people.length+')':''}</h2>${pins?action('map','Map ›'):''}</div>${people.length?`<div class="social-surface">${people.map(p=>`<div class="friend-row training-message-row">${b('groups-person',`<span class="friend-training-dot" aria-hidden="true"></span><strong>${esc(p.name)}</strong>${sessionClock(p)}`,'training-contact',attr(p.id)+' aria-haspopup="dialog"')}${messageButton(p)}</div>`).join('')}</div>`:'<p class="small muted">No friends sharing a workout right now.</p>'}`;
+ const people=training(),real=people.filter(p=>!p.demo),demo=people.filter(p=>p.demo);
+ if(!people.length)return '<div class="groups-heading"><h2>Working out now</h2></div><p class="small muted">No friends sharing a workout right now.</p>';
+ return (real.length?trainingSection('Working out now ('+real.length+')',real):'')+
+  (demo.length?trainingSection('Working out now (demo)',demo):'');
+}
+function accessibleWorkout(id){
+ const person=training().find(p=>p.id===id&&p.canViewLiveWorkout);
+ return person&&window.WorkoutSocialDemo.liveWorkout(person);
+}
+function liveWorkoutDetails(id){
+ const workout=accessibleWorkout(id);
+ if(!workout)return '<p class="sheet-note">This workout is no longer shared with you.</p>';
+ return `<section class="group-snapshot" aria-label="Current exercise"><p class="sheet-note">Current exercise</p><h3>${esc(workout.exercise)}</h3><p>Set ${workout.completedReps.length+1} of ${workout.plannedSets}</p><h4>Completed sets</h4><ol>${workout.completedReps.map(reps=>`<li>${esc(reps)} reps per side</li>`).join('')}</ol></section>`;
 }
 function messageButton(person){
  return action('thread',api.icon('friendChat'),attr(person.id)+` aria-label="Message ${esc(person.name)}"`,'icon-button friend-message-button');
@@ -119,6 +141,7 @@ function update(){
   const stop=action('stop','Stop');
   replace(control,own?`<div class="sharing-live"><span>${s&&own.until>s.now?'Sharing '+esc(s.venues[own.venue]?.[0]||'gym'):'Check-in unverified · Reconnect to stop'}</span>${stop}</div>`:enabled()&&s?.options?.venues?action('checkin','Share gym for this workout ›'):'');
  }
+ if(m?.type==='share-live-workout')replace(document.querySelector('[data-live-workout-details]'),liveWorkoutDetails(m.id));
  if(m?.type==='share-map')replace(document.querySelector('[data-gym-list]'),mapContent(m));
 }
 function planChoices(){
@@ -313,6 +336,7 @@ function compose(m,s){
 function modal(m){
  if(!m?.type.startsWith('share-'))return null;
  const s=live(),sheet=(title,body)=>api.sheet(title,`<div class="sharing-panel">${body}</div>`,'',true);
+ if(m.type==='share-live-workout')return api.sheet(m.name+'’s live workout (demo)',`<div data-live-workout-details>${liveWorkoutDetails(m.id)}</div>`);
  if(m.type==='share-local-thread')return previewThread(m);
  if(m.type==='share-inbox'&&!m.kind&&!s)return sheet('Messages',previewRows()||'<p>Tap the message bubble beside a friend to start a conversation.</p>');
  if(m.type==='share-options')return sheet('Friend options',options(m));
@@ -352,6 +376,11 @@ async function handle(key,d){
  const op=key.slice(6),m=api.getModal(),peer=peerId(d.id),get=selector=>document.querySelector('#modal-root '+selector);
  busy=true;interaction++;
  try{
+  if(op==='live-workout'){
+   const p=training().find(person=>person.id===d.id&&person.canViewLiveWorkout);
+   if(p)show('live-workout',{id:p.id,name:p.name,restoreSelector:`[data-action="share-live-workout"][data-id="${CSS.escape(p.id)}"]`});
+   return true;
+  }
   if(op==='thread'&&!peer){
    if(localFriends().some(person=>person.id===d.id))await show('local-thread',{id:d.id});
    return true;

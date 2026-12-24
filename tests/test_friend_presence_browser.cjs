@@ -108,6 +108,25 @@ const {chromium}=require('playwright');
   assert(await clock.evaluate(el=>el===window.clockNode&&el.closest('button')===document.activeElement));
   await jess.c.setOffline(true);await clock.waitFor({state:'detached'});
   await jess.c.setOffline(false);await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));await clock.waitFor();
+  const working=jess.p.locator('[data-working-now]');
+  assert.equal(await working.locator('.training-contact small').count(),1);
+  assert.equal(await working.locator('.training-contact small').innerText(),await jess.p.evaluate(()=>{
+   const friend=WorkoutGroups.people(WorkoutGroupsStore.get()).find(p=>p.name==='Alex');
+   return WorkoutSharing.gym(friend.id)[0];
+  }));
+  assert.equal(await working.getByRole('button',{name:'View live workout'}).count(),0);
+  await jess.p.evaluate(()=>WorkoutSharing.handle('share-live-workout',{id:document.querySelector('[data-working-now] .training-contact').dataset.id}));
+  assert.equal(await jess.p.getByRole('dialog').count(),0);
+  // Demo gyms are illustrative. Only the connected person's permitted venue feeds the map.
+  const saved=await jess.p.evaluate(()=>WorkoutGroupsStore.backup());
+  await jess.p.locator('[data-action=groups-find-friends]').click();
+  await jess.p.locator('[data-action=groups-demo-friends]').click();
+  await jess.p.getByRole('dialog',{name:'Add friends',exact:true}).waitFor({state:'detached'});
+  await working.getByRole('heading',{name:'Working out now (demo)',exact:true}).waitFor();
+  assert.deepEqual(await working.getByRole('heading').allTextContents(),['Working out now (1)','Working out now (demo)']);
+  assert.equal(await working.locator('[data-action=share-map]').count(),1);
+  assert.equal(await working.locator('[data-action=share-live-workout]').count(),1);
+  assert.equal(await working.locator('[data-action=share-live-workout]').getAttribute('data-id'),await working.locator('.training-contact').filter({hasText:'Jess'}).getAttribute('data-id'));
   await jess.p.route('https://www.openstreetmap.org/**',r=>r.fulfill({contentType:'text/html',body:'Map fixture'}));
   await click(jess.p,'map');assert.match(await jess.p.locator('.gym-map').getAttribute('src'),/marker=-31.9652,115.9336/);
   await jess.p.locator('[data-action=share-view][data-view=List]').click();
@@ -115,6 +134,8 @@ const {chromium}=require('playwright');
   await click(alex.p,'stop');await alex.p.locator('[data-action=share-stop]').waitFor({state:'hidden'});
   await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
   await jess.p.getByText('No gyms are currently shared with you.').waitFor();await close(jess.p);
+  await jess.p.evaluate(saved=>WorkoutGroupsStore.restore(saved),saved);
+  await working.getByRole('heading',{name:'Working out now (demo)',exact:true}).waitFor({state:'detached'});
   // Shared identity slots follow real presence across Activity, posts, replies and members.
   const fixture=await jess.p.evaluate(async()=>{
    const friend=WorkoutGroups.people(WorkoutGroupsStore.get()).find(p=>p.name==='Alex');
