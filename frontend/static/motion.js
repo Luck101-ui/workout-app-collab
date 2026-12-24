@@ -5,6 +5,43 @@ const tracks=new Map();
 const motionQuery=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 let preference='system';
 const activeAnimations=new Set();
+const pageDuration=300,pageEasing='cubic-bezier(.22,.7,.2,1)';
+let pageChange=null;
+// Capture the visible viewport on either side of the feature-owned navigation.
+// Browser snapshots preserve sticky headers, scroll offsets, canvases and focus
+// without putting a second copy of the application's controls in the document.
+async function navigatePage(direction,change,identity){
+ const root=document.documentElement;
+ if(reduced()||pageChange)return change();
+ const before=identity();
+ const run={transition:null};
+ pageChange=run;
+ root.dataset.pageSlide=direction<0?'back':'forward';
+ const clear=()=>{if(pageChange===run){pageChange=null;delete root.dataset.pageSlide;}};
+ if(!document.startViewTransition){
+  try{
+   const result=await change();
+   const node=document.querySelector('#modal-root .sheet')||document.querySelector('#app>.screen');
+   if(node?.animate&&before!==identity()&&!reduced())
+    animate(node,[{translate:(direction*100)+'vw 0'},{translate:'0 0'}],{duration:pageDuration,easing:pageEasing});
+   return result;
+  }finally{clear();}
+ }
+ let result;
+ try{
+  const transition=document.startViewTransition(async()=>{
+   result=await change();
+   if(before===identity()||reduced())run.transition.skipTransition();
+  });
+  run.transition=transition;
+  // A skipped transition still executes its update callback exactly once.
+  transition.ready.catch(()=>{});
+  transition.finished.then(clear,clear);
+  await transition.updateCallbackDone;
+  return result;
+ }catch(error){clear();throw error;}
+}
+function releasePageSnapshot(){pageChange?.transition?.skipTransition();}
 const dismissals=new Map();
 const sheetDuration=440;
 function sheetFrames(distance){
@@ -25,12 +62,13 @@ function moveMenu(card,top,opening){
 function cancelDismiss(node){const pending=dismissals.get(node);if(!pending)return;dismissals.delete(node);pending.cancelled=true;for(const animation of pending.animations)animation.cancel();}
 function sheetBusy(){return dismissals.size>0;}
 const reduced=()=>preference==='reduce'||!!motionQuery?.matches;
-function applyPreference(){const root=document.documentElement;if(root)root.dataset.reducedMotion=String(reduced());if(reduced()){for(const animation of activeAnimations)animation.cancel?.();if(tabTransition)finishTab(tabTransition,!!tabTransition.destination);}if(header)scheduleHeader();}
+function applyPreference(){const root=document.documentElement;if(root)root.dataset.reducedMotion=String(reduced());if(reduced()){releasePageSnapshot();for(const animation of activeAnimations)animation.cancel?.();if(tabTransition)finishTab(tabTransition,!!tabTransition.destination);}if(header)scheduleHeader();}
 function configure(value){preference=value==='reduce'?'reduce':'system';applyPreference();}
 function animate(node,frames,options){const animation=node.animate(frames,options);activeAnimations.add(animation);animation.finished.then(()=>activeAnimations.delete(animation),()=>activeAnimations.delete(animation));return animation;}
 const clock=()=>performance.now();
 function enter(node,key,channel='screen'){
  if(!node)return;
+ if(pageChange && (channel==='screen'||channel==='sheet')){settle(node,key,channel);return;}
  if(channel==='screen'&&tabTransition){settle(node,key,channel);return;}
  const old=tracks.get(channel),now=clock(),sheet=channel.endsWith('sheet'),duration=sheet?sheetDuration:220;
  const closing=sheet&&dismissals.has(node),held=closing?new DOMMatrix(getComputedStyle(node).transform).m42:null;
@@ -226,7 +264,7 @@ async function endTab(commit,velocity=0,{tap=false}={}){
  const distance=Math.abs(target-start);
  if(!reduced()&&distance>.001){
   // Taps have a brief response; finger releases retain their velocity spring.
-  const push=tap||t.navigation==='profile',spring=push?{duration:(tap?180:300)*distance,frames:[{progress:start,offset:0},{progress:target,offset:1}]}:tabSpring(start,target,velocity,t.width),options={duration:spring.duration,easing:push?'cubic-bezier(.22,.7,.2,1)':'linear',fill:'both'},startTime=document.timeline.currentTime;
+  const push=tap||t.navigation==='profile',spring=push?{duration:(tap?180:pageDuration)*distance,frames:[{progress:start,offset:0},{progress:target,offset:1}]}:tabSpring(start,target,velocity,t.width),options={duration:spring.duration,easing:push?pageEasing:'linear',fill:'both'},startTime=document.timeline.currentTime;
   t.animation=animate(t.rail,spring.frames.map(f=>({transform:`translate3d(${-t.direction*t.width*f.progress}px,0,0)`,offset:f.offset})),options);t.animation.startTime=startTime;
   // A brief fade for contextual controls, independent of the longer page slide.
   for(const slot of t.toolbar?.contexts||[]){
@@ -330,5 +368,5 @@ window.visualViewport?.addEventListener('resize',scheduleHeader,{passive:true});
 motionQuery?.addEventListener?.('change',applyPreference);
 document.fonts?.ready.then(scheduleHeader);
 try{configure(JSON.parse(localStorage.getItem('workout.settings')||'{}').motion);}catch{configure('system');}
-window.WorkoutMotion=Object.freeze({enter,moveMenu,settle,insert,revealWidget,reset,dismiss,cancelDismiss,sheetBusy,bindHeader,configure,reduced,beginTab,moveTab,endTab,holdTab,tabState,tabBusy,cancelTab,completeTab,dashboardEdit,cancelDashboardEdit});
+window.WorkoutMotion=Object.freeze({navigatePage,releasePageSnapshot,enter,moveMenu,settle,insert,revealWidget,reset,dismiss,cancelDismiss,sheetBusy,bindHeader,configure,reduced,beginTab,moveTab,endTab,holdTab,tabState,tabBusy,cancelTab,completeTab,dashboardEdit,cancelDashboardEdit});
 })();

@@ -39,5 +39,5 @@ async function handleAction(action,d){if(!action.startsWith('groups-person-'))re
  default:return false;}return true;
 }
 document.addEventListener('change',async event=>{const m=api?.getModal();if(!event.target.matches('[data-contact-photo-upload]')||m?.type!=='friend-contact-photo')return;const file=event.target.files[0];if(!file)return;const token=m.token=(m.token||0)+1;m.uploading=true;m.error='';api.renderModal();try{const photo=await window.WorkoutProfileUI.prepareImage(file);if(api.getModal()===m&&m.token===token)m.draft={photo,mode:'personal'};}catch(e){if(api.getModal()===m&&m.token===token)m.error=e.message;}finally{if(api.getModal()===m&&m.token===token){m.uploading=false;api.renderModal();document.querySelector('[data-action=groups-person-photo-save]')?.focus();}}});
-window.WorkoutFriendProfile={init,open,header,render,modalMarkup,handleAction,active:()=>!!current,clear:()=>{current=null;}};
+window.WorkoutFriendProfile={init,open,header,render,modalMarkup,handleAction,pageKey:()=>current&&'person:'+current.id,active:()=>!!current,clear:()=>{current=null;}};
 })();

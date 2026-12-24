@@ -127,6 +127,7 @@ window.addEventListener('scroll',()=>{if(socialContentMotion&&scrollY!==0)cancel
 window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change',()=>{if(window.WorkoutMotion?.reduced())cancelSocialContent();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelSocialContent();});
 
+function pageKey(){return F.pageKey()||[socialView,groupId,archived].join(':');}
 function swipeState(){return {view:socialView,views:socialViews.map(([id])=>id),root:!groupId&&!F.active()};}
 function previewView(view,renderPage){
  const saved={socialView,groupId,archived,descriptionExpanded,previewing};
@@ -510,5 +511,5 @@ document.addEventListener('change',async event=>{const el=event.target;try{
  if(el.matches('#groups-goal-widget-form [name=goal]'))el.form.elements.mode.value='selected';
  if(el.matches('[data-groups-restore]')){const file=el.files[0];if(!file)return;if(file.size>10*1024*1024)throw Error('Choose a backup smaller than 10 MB');const value=JSON.parse(await file.text());D.validateBackup(value);restoreDraft=value;open('restore-confirm');}
  }catch(e){api.toast(e.message);if(el.matches('[data-friends-auto]'))el.checked=data()?.finishFriends!==false;else if(el.matches('[data-group-feed]'))el.checked=!data()?.feedHiddenGroups.includes(el.dataset.groupFeed);else el.value='';}});
-window.WorkoutGroupsUI={tabToggle,swipeState,previewView,finishAudience,prepareFinish,init,render,header,syncSocialUnderline,syncSocialContent,cancelSocialContent,goalsWorkspace,goalDetails,goalsDashboard,dashboardFocus,goalBar,goalFocusPanel,goalExercisePanel,setSocialView,settingsContent,resetDescription,resetProfileGoals,modalMarkup,handleAction,submit,profileGoals,reconcile,enabled};
+window.WorkoutGroupsUI={tabToggle,pageKey,swipeState,previewView,finishAudience,prepareFinish,init,render,header,syncSocialUnderline,syncSocialContent,cancelSocialContent,goalsWorkspace,goalDetails,goalsDashboard,dashboardFocus,goalBar,goalFocusPanel,goalExercisePanel,setSocialView,settingsContent,resetDescription,resetProfileGoals,modalMarkup,handleAction,submit,profileGoals,reconcile,enabled};
 })();

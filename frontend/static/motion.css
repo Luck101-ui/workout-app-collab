@@ -35,3 +35,24 @@ html[data-reduced-motion="true"] .page-title{transform:none}
 .widget-editable:nth-child(3n){animation-duration:.34s;animation-delay:-.1s}
 .widget-editable:is(:active,:focus-within,.is-resizing,.is-resize-settling,.widget-hold-pending,.widget-dragging),body.is-reordering .widget-editable,body.modal-open .widget-editable,[data-reorder-list]:has(.is-resizing,.is-resize-settling,.widget-hold-pending,.widget-dragging)>.widget-editable,html[data-widget-motion-hidden="true"] .widget-editable,html[data-reduced-motion="true"] .widget-editable{animation:none;rotate:none}
 @media(prefers-reduced-motion:reduce){.widget-editable.widget-wiggle-visible{animation:none;rotate:none}}
+
+/* The viewport snapshots use the same displacement and curve as Profile. */
+html[data-page-slide]::view-transition-group(root){animation:none}
+html[data-page-slide]::view-transition-image-pair(root){isolation:isolate}
+html[data-page-slide]::view-transition-old(root),html[data-page-slide]::view-transition-new(root){
+ animation-duration:300ms;animation-timing-function:cubic-bezier(.22,.7,.2,1);
+ animation-fill-mode:both;mix-blend-mode:normal;
+}
+html[data-page-slide="forward"]::view-transition-old(root){animation-name:page-leave-left}
+html[data-page-slide="forward"]::view-transition-new(root){animation-name:page-enter-right}
+html[data-page-slide="back"]::view-transition-old(root){animation-name:page-leave-right}
+html[data-page-slide="back"]::view-transition-new(root){animation-name:page-enter-left}
+@keyframes page-leave-left{to{transform:translateX(-100%)}}
+@keyframes page-enter-right{from{transform:translateX(100%)}}
+@keyframes page-leave-right{to{transform:translateX(100%)}}
+@keyframes page-enter-left{from{transform:translateX(-100%)}}
+html[data-page-fixed] #app>.bottom-nav{view-transition-name:workout-nav}
+html[data-page-fixed] #app>.active-bar{view-transition-name:workout-resume}
+html[data-page-fixed]::view-transition-group(workout-nav),html[data-page-fixed]::view-transition-group(workout-resume){animation-duration:0s}
+html[data-page-fixed]::view-transition-old(workout-nav),html[data-page-fixed]::view-transition-old(workout-resume){display:none}
+html[data-page-fixed]::view-transition-new(workout-nav),html[data-page-fixed]::view-transition-new(workout-resume){animation:none}
