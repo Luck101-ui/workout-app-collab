@@ -76,6 +76,7 @@
     },
     "active-bar": {
       "definitions": [
+        "static/motion.css",
         "static/style.css",
         "static/themes.css"
       ],
@@ -83,6 +84,7 @@
       "references": [
         "static/app.js",
         "static/gestures.js",
+        "static/motion.css",
         "static/style.css",
         "static/themes.css"
       ]
@@ -4044,6 +4046,7 @@
         "static/library-browser.js",
         "static/mapping-ui.js",
         "static/motion.css",
+        "static/motion.js",
         "static/planner-ui.js",
         "static/set-keypad.css",
         "static/set-keypad.js",
@@ -7231,6 +7234,7 @@
       ],
       "owner": "ui.social",
       "references": [
+        "static/app.js",
         "static/groups-ui.js",
         "static/groups.css"
       ]
@@ -9951,6 +9955,7 @@
         "static/app.js",
         "static/dashboard-presets.js",
         "static/gestures.js",
+        "static/motion.js",
         "static/onboarding.js",
         "static/planner-ui.js",
         "static/setup-preview.js",
@@ -10811,6 +10816,7 @@
       ],
       "owner": "ui.help",
       "references": [
+        "static/app.js",
         "static/onboarding.css",
         "static/onboarding.js",
         "static/setup-preview.js"
@@ -10900,6 +10906,7 @@
       ],
       "owner": "ui.help",
       "references": [
+        "static/app.js",
         "static/onboarding.css",
         "static/onboarding.js",
         "static/setup-preview.js",
@@ -11221,7 +11228,8 @@
         "static/split-library.js",
         "static/store.js",
         "static/style.css",
-        "static/sw.js"
+        "static/sw.js",
+        "static/weekly-ui.js"
       ]
     },
     "permalink": {
@@ -12375,6 +12383,7 @@
       "owner": "ui.sheet",
       "references": [
         "static/gestures.js",
+        "static/motion.js",
         "static/planner-ui.js",
         "static/planner.css",
         "static/themes.css",
@@ -15877,6 +15886,7 @@
       "owner": "ui.sheet",
       "references": [
         "static/accounts.css",
+        "static/app.js",
         "static/dashboard-presets.js",
         "static/element-help.css",
         "static/element-help.js",
@@ -19283,6 +19293,7 @@
       "classCount": 57,
       "classes": [],
       "consumers": [
+        "static/app.js",
         "static/element-help.css",
         "static/element-help.js",
         "static/onboarding.css",
@@ -19500,11 +19511,13 @@
       "sources": [
         "static/app.js",
         "static/style.css",
-        "static/motion.css"
+        "static/motion.css",
+        "static/motion.js"
       ],
       "status": "catalogued",
       "tests": [
-        "tests/test_main_headers_browser.cjs"
+        "tests/test_main_headers_browser.cjs",
+        "tests/test_page_slides_browser.cjs"
       ]
     },
     "ui.planning": {

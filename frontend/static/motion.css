@@ -37,6 +37,7 @@ html[data-reduced-motion="true"] .page-title{transform:none}
 @media(prefers-reduced-motion:reduce){.widget-editable.widget-wiggle-visible{animation:none;rotate:none}}
 
 /* The viewport snapshots use the same displacement and curve as Profile. */
+html[data-page-slide]::view-transition{pointer-events:none}
 html[data-page-slide]::view-transition-group(root){animation:none}
 html[data-page-slide]::view-transition-image-pair(root){isolation:isolate}
 html[data-page-slide]::view-transition-old(root),html[data-page-slide]::view-transition-new(root){

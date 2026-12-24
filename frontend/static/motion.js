@@ -12,12 +12,15 @@ let pageChange=null;
 // without putting a second copy of the application's controls in the document.
 async function navigatePage(direction,change,identity){
  const root=document.documentElement;
- if(reduced()||pageChange)return change();
+ if(reduced()||pageChange?.updating)return change();
+ if(pageChange)releasePageSnapshot();
  const before=identity();
- const run={transition:null};
+ const run={transition:null,updating:true};
  pageChange=run;
+ const hasFixedBars=()=>!document.querySelector('.modal-backdrop,.planner-modal-overlay,.screen.editor')&&!!document.querySelector('#app>.bottom-nav');
+ root.toggleAttribute('data-page-fixed',hasFixedBars());
  root.dataset.pageSlide=direction<0?'back':'forward';
- const clear=()=>{if(pageChange===run){pageChange=null;delete root.dataset.pageSlide;}};
+ const clear=()=>{if(pageChange===run){pageChange=null;delete root.dataset.pageSlide;root.removeAttribute('data-page-fixed');}};
  if(!document.startViewTransition){
   try{
    const result=await change();
@@ -31,6 +34,8 @@ async function navigatePage(direction,change,identity){
  try{
   const transition=document.startViewTransition(async()=>{
    result=await change();
+   run.updating=false;
+   if(!hasFixedBars())root.removeAttribute('data-page-fixed');
    if(before===identity()||reduced())run.transition.skipTransition();
   });
   run.transition=transition;
@@ -68,7 +73,7 @@ function animate(node,frames,options){const animation=node.animate(frames,option
 const clock=()=>performance.now();
 function enter(node,key,channel='screen'){
  if(!node)return;
- if(pageChange && (channel==='screen'||channel==='sheet')){settle(node,key,channel);return;}
+ if(pageChange?.updating && (channel==='screen'||channel==='sheet')){settle(node,key,channel);return;}
  if(channel==='screen'&&tabTransition){settle(node,key,channel);return;}
  const old=tracks.get(channel),now=clock(),sheet=channel.endsWith('sheet'),duration=sheet?sheetDuration:220;
  const closing=sheet&&dismissals.has(node),held=closing?new DOMMatrix(getComputedStyle(node).transform).m42:null;
@@ -368,5 +373,5 @@ window.visualViewport?.addEventListener('resize',scheduleHeader,{passive:true});
 motionQuery?.addEventListener?.('change',applyPreference);
 document.fonts?.ready.then(scheduleHeader);
 try{configure(JSON.parse(localStorage.getItem('workout.settings')||'{}').motion);}catch{configure('system');}
-window.WorkoutMotion=Object.freeze({navigatePage,releasePageSnapshot,enter,moveMenu,settle,insert,revealWidget,reset,dismiss,cancelDismiss,sheetBusy,bindHeader,configure,reduced,beginTab,moveTab,endTab,holdTab,tabState,tabBusy,cancelTab,completeTab,dashboardEdit,cancelDashboardEdit});
+window.WorkoutMotion=Object.freeze({changingPage:()=>!!pageChange?.updating,navigatePage,releasePageSnapshot,enter,moveMenu,settle,insert,revealWidget,reset,dismiss,cancelDismiss,sheetBusy,bindHeader,configure,reduced,beginTab,moveTab,endTab,holdTab,tabState,tabBusy,cancelTab,completeTab,dashboardEdit,cancelDashboardEdit});
 })();

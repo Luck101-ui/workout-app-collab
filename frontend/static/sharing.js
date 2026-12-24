@@ -14,7 +14,10 @@ const peerId=id=>id?.startsWith('presence:')?id.slice(9):'';
 const friend=(id,s=live())=>s?.friends.find(p=>p.id===id);
 const enabled=()=>connection?.eligible()&&window.WorkoutGroupsUI.enabled();
 const call=payload=>connection.command(payload);
-const show=(type,values={})=>api.openModal({type:'share-'+type,returnTo:api.getModal(),...values});
+function show(type,values={}){
+ const parent=api.getModal(),open=()=>api.openModal({type:'share-'+type,returnTo:parent,...values});
+ return ['inbox','thread','local-thread','preview'].includes(type)?api.navigatePage(1,open):open();
+}
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 function gym(id,s=live()){
  const p=friend(peerId(id),s);
@@ -332,7 +335,7 @@ async function handle(key,d){
  busy=true;interaction++;
  try{
   if(op==='thread'&&!peer){
-   if(localFriends().some(person=>person.id===d.id))show('local-thread',{id:d.id});
+   if(localFriends().some(person=>person.id===d.id))await show('local-thread',{id:d.id});
    return true;
   }
   if(op==='preview-message'){
@@ -353,7 +356,7 @@ async function handle(key,d){
    connection.stop();
    await call({action:'stop'});api.toast('Gym sharing stopped');if(m)api.renderModal();return true;
   }
-  if(!connection.eligible()){show('inbox',{kind:d.kind,items:[]});return true;}
+  if(!connection.eligible()){await show('inbox',{kind:d.kind,items:[]});return true;}
   if(!live())await call({action:'state'});
   if(!live())throw Error('Reconnect to share with friends.');
   const s=live();
@@ -392,12 +395,12 @@ async function handle(key,d){
      const page=await call({action:'thread',peer});
      if(api.getModal()===m){
       if(messageList(m)){const row=m.threads.find(x=>x.peer===peer);if(row)row.unread=page.peer_unread;}
-      show('thread',{peer,items:page.items,more:page.more});
+      await show('thread',{peer,items:page.items,more:page.more});
       const scroll=get('.sheet-content');if(scroll)scroll.scrollTop=scroll.scrollHeight;
      }
     }else{
      const {threads}=await call({action:'threads'});
-     if(api.getModal()===m)show('inbox',{threads});
+     if(api.getModal()===m)await show('inbox',{threads});
     }
     break;
    }
@@ -406,7 +409,7 @@ async function handle(key,d){
     const page=await call({action:'inbox',before:items.at(-1).cursor});
     items.push(...page.items);more=page.more;
    }
-   if(api.getModal()===m)show('inbox',{peer,items,more,kind:d.kind});break;
+   if(api.getModal()===m)await show('inbox',{peer,items,more,kind:d.kind});break;
   }
   case 'older':{
    const page=await call({action:'thread',peer:m.peer,before:m.items[0].id});
@@ -442,7 +445,7 @@ async function handle(key,d){
   case 'preview':{
    const item=m.items.find(x=>x.id===d.id);
    if(item.recipient===s.me.id){await call({action:'read',item:item.id});item.opened=true;}
-   if(m===api.getModal())show('preview',{item});break;
+   if(m===api.getModal())await show('preview',{item});break;
   }
   case 'compose':show('compose',{id:d.id,kind:d.kind,peer});break;
   case 'review':{
@@ -462,7 +465,7 @@ async function handle(key,d){
      const page=await call({action:'thread',peer:m.peer});
      if(api.getModal()===parent){
       if(parent.type==='share-thread'&&parent.peer===m.peer){Object.assign(parent,{items:page.items,more:page.more,history:false});api.renderModal();}
-      else show('thread',{peer:m.peer,items:page.items,more:page.more});
+      else await show('thread',{peer:m.peer,items:page.items,more:page.more});
       const scroll=get('.sheet-content');if(scroll)scroll.scrollTop=scroll.scrollHeight;
      }
      api.toast('Plan sent');break;

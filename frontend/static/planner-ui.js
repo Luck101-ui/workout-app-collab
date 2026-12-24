@@ -101,7 +101,9 @@ function blankSet(source={}){return{id:uid(),type:source.type||'normal',tempo:so
 function newInstance(exercise){return{id:uid(),exercise_id:exercise.id,name:exercise.name,body_part:exercise.body_part,category:exercise.category,measurement:exercise.measurement,notes:'',rest_seconds:90,superset_id:null,muscle_roles:null,sets:[blankSet()]};}
 function findSet(exId,setId){const d=getDraft(),ex=d.entity.exercises.find(e=>e.id===exId),set=ex?.sets.find(s=>s.id===setId);return{d,ex,set};}
 async function selectDay(date){if(!M().validDate(date)||!await flushPlans())return;state.day=date;state.week=M().weekStart(date);refresh();}
-async function setView(view){if(view==='goals')return host.openGoals?.();if(!window.WorkoutPreferences.workspaces().some(f=>f.coreEnabled&&f.key===(view==='weekly'?'templates':view))||!await beforeLeave())return;state.detailView=!workspaceTabs().some(t=>t[0]===(view==='weekly'?'templates':view));state.view=view;refresh();}
+async function setView(view){if(view==='goals')return host.openGoals?.();if(!window.WorkoutPreferences.workspaces().some(f=>f.coreEnabled&&f.key===(view==='weekly'?'templates':view))||!await beforeLeave())return;return host.navigatePage(1,()=>{
+ state.detailView=!workspaceTabs().some(t=>t[0]===(view==='weekly'?'templates':view));state.view=view;refresh();
+});}
 async function handleAction(action,el){const d=el.dataset,m=modal;
  switch(action){
  case'view':await setView(d.view);break;
@@ -147,8 +149,9 @@ async function handleAction(action,el){const d=el.dataset,m=modal;
  default:break;
  }
 }
-function onClick(event){const el=event.target.closest('[data-plan-action]');if(!el||el.disabled)return;if(el.dataset.planAction==='modal-backdrop'){if(event.target===el)dismissModal();return;}event.preventDefault();(()=>{const action=el.dataset.planAction,change=()=>handleAction(action,el);
- return ['view','open-week','edit-day','phase-context','select-phase','new-phase'].includes(action)?host.navigatePage(1,change):change();})().catch(e=>{host.toast(e.message||'Could not save this change.');updateSaveStatus();});}
+function onClick(event){const el=event.target.closest('[data-plan-action]');if(!el||el.disabled)return;if(el.dataset.planAction==='modal-backdrop'){if(event.target===el)dismissModal();return;}event.preventDefault();const action=el.dataset.planAction,change=()=>handleAction(action,el);
+ const pending=['open-week','edit-day','phase-context','select-phase','new-phase'].includes(action)?host.navigatePage(1,change):change();
+ pending.catch(e=>{host.toast(e.message||'Could not save this change.');updateSaveStatus();});}
 function onInput(event){const el=event.target,d=el.dataset;
  if(el.hasAttribute('data-pl-modal-search')&&modal){modal.query=el.value;const next=document.createElement('template');next.innerHTML=modalMarkup();const results=$('#planner-modal-root [data-pl-search-results]');if(results)results.innerHTML=next.content.querySelector('[data-pl-search-results]').innerHTML;return;}
  if(d.plDayField){const draft=getDraft();draft.entity[d.plDayField]=d.plDayField==='time'?(el.value||null):el.value;queueSave(draft).catch(()=>{});return;}
