@@ -371,7 +371,7 @@ This source review inventories static control identities, including reusable hel
 | `action.profile-edit` | self-evident | [action.profile-edit](entries/action.profile-edit.md) | `static/profile-ui.js:32` |
 | `action.profile-friends` | covered | [action.profile-friends](entries/action.profile-friends.md) | `static/app.js:1585` |
 | `action.profile-groups` | covered | [action.profile-groups](entries/action.profile-groups.md) | `static/app.js:1585` |
-| `action.profile-open` | self-evident | [action.profile-open](entries/action.profile-open.md) | `static/app.js:1582`, `static/app.js:535`, `static/friend-profile.js:12`, `static/groups-ui.js:20`, `static/groups-ui.js:24`, `static/motion.js:85` |
+| `action.profile-open` | self-evident | [action.profile-open](entries/action.profile-open.md) | `static/app.js:1582`, `static/app.js:535`, `static/groups-ui.js:20`, `static/groups-ui.js:24`, `static/motion.js:85` |
 | `action.profile-sessions` | covered | [action.profile-sessions](entries/action.profile-sessions.md) | `static/app.js:1586` |
 | `action.profile-widget-add` | covered | [action.profile-widget-add](entries/action.profile-widget-add.md) | `static/profile-ui.js:33` |
 | `action.profile-widget-details` | covered | [action.profile-widget-details](entries/action.profile-widget-details.md) | `static/profile-widgets.js:55` |
@@ -403,7 +403,7 @@ This source review inventories static control identities, including reusable hel
 | `action.set-options` | covered | [action.set-options](entries/action.set-options.md) | `static/app.js:1171`, `static/app.js:1770`, `static/app.js:1863` |
 | `action.set-tempo` | covered | [action.set-tempo](entries/action.set-tempo.md) | `static/app.js:1764` |
 | `action.set-type` | covered | [action.set-type](entries/action.set-type.md) | `static/app.js:1416`, `static/app.js:1771` |
-| `action.settings` | self-evident | [action.settings](entries/action.settings.md) | `static/app.js:1589`, `static/app.js:536`, `static/friend-profile.js:12`, `static/groups-ui.js:20`, `static/groups-ui.js:24`, `static/profile-ui.js:33` |
+| `action.settings` | self-evident | [action.settings](entries/action.settings.md) | `static/app.js:1589`, `static/app.js:536`, `static/groups-ui.js:20`, `static/groups-ui.js:24`, `static/profile-ui.js:33` |
 | `action.settings-back` | self-evident | [action.settings-back](entries/action.settings-back.md) | `static/app.js:1240`, `static/app.js:1610`, `static/app.js:1869`, `static/app.js:493` |
 | `action.settings-bottom-move` | self-evident | [action.settings-bottom-move](entries/action.settings-bottom-move.md) | `static/app.js:1626`, `static/app.js:178` |
 | `action.settings-bottom-reset` | covered | [action.settings-bottom-reset](entries/action.settings-bottom-reset.md) | `static/app.js:1634`, `static/app.js:178` |

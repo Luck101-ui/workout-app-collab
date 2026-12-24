@@ -18,7 +18,7 @@ function statsMarkup(shared){
  if(shared){
   const item=(label,n,action,description)=>button(action,`<strong>${n==null?'—':n.toLocaleString()}</strong><span>${label}</span>`,'profile-stat',`aria-label="${description}${n==null?'':': '+n}"${n==null?' disabled':''}`);
   const count=window.WorkoutSharing.friendCount(shared.person.id);
-  return `<nav class="profile-stats" aria-label="Shared profile statistics"><div class="profile-stat" data-friend-count="${esc(shared.person.id)}" aria-label="${count==null?'Friend count private':'Connected friends: '+count}"><strong>${count==null?'—':count.toLocaleString()}</strong><span>Friends</span></div>${item('Groups',shared.groups.length,'groups-person-common','Groups in common')}${item('Sessions',shared.workouts.length,'groups-person-sessions','Shared sessions')}</nav><small class="shared-stat-note">Groups in common · Sessions shared with you</small>`;
+  return `<nav class="profile-stats" aria-label="Shared profile statistics"><div class="profile-stat" data-friend-count="${esc(shared.person.id)}" aria-label="${count==null?'Friend count private':'Connected friends: '+count}"><strong>${count==null?'—':count.toLocaleString()}</strong><span>Friends</span></div>${item('Groups',shared.groups.length,'groups-person-common','Groups in common')}${item('Sessions',shared.workouts.length,'groups-person-sessions','Shared sessions')}</nav>`;
  }
  const social=window.WorkoutGroupsStore.get(),G=window.WorkoutGroups;
  const friends=social?G.friendDirectory(social).total:null,groups=social?social.groups.filter(g=>!g.archived&&G.membership(social,g.id)).length:null;

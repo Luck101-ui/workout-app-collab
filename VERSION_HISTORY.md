@@ -46,3 +46,9 @@ Verified with the web gate, UI audit and contracts, four disposable Chrome suite
 Core and manual `20261224-friend-messages-1`, viewer `20261219-shared-periods-viewer-1`. Social opens Messages with one thread per connected friend. A template or weekly plan starts the exchange. Friends can reply, quote a particular share, open its full-screen preview and save an independent library copy. Previous shares appear in their original conversations.
 
 The account registry adds a replies table, indexes and a combined view. Existing plan receipts, legacy plan inboxes, workout schema 8, native schema 6 and local queues remain compatible. The web gate, two-account Chrome flow, Social header layouts and a disposable v273 upgrade exercise messaging, access, moderation, plan saving and offline edit recovery. This checkpoint precedes web publication. The owner operations guide records the deployed commit and backup verification.
+
+## v275 · 24 December 2026 · Friend profile cleanup
+
+The shared profile omits the Profile and Settings shortcuts, the caption below the counts and the About biography. Back, Friend options, counts, calendar and Groups in common remain available. The owner's profile uses its existing presentation. Core and manual use `20261224-friend-profile-1`, with viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6 and APIs stay compatible.
+
+The web gate, UI checks, friend-profile browser regression and owner-profile counts across 19 layouts passed. A disposable upgrade from v274 preserved an active set and a queued edit through sync. Two older tests reproduce their v274 failures in owner profile editing: the community suite expects a form submit button and the navigation suite expects an edge swipe to exit edit mode. This checkpoint precedes web publication. The owner operations guide records observed publication and recovery verification.

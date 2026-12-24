@@ -18,7 +18,7 @@
 .friend-history-stats,.friend-history-source{font-size:.78rem;color:var(--muted)}
 .friend-history-exercises{display:grid;gap:5px;font-size:.92rem;line-height:1.4}
 .friend-history-exercises small{color:var(--muted)}
-.friend-profile-about{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+.friend-profile-about{margin-top:30px}
 .friend-profile-about h2{font-size:1.15rem}
 .contact-photo-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
 .contact-photo-choice{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;padding:16px 8px;border:2px solid transparent;border-radius:var(--card-radius,12px)}

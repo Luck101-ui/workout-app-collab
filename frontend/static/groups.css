@@ -218,7 +218,6 @@
 .group-reply-author strong{font-size:.84rem}
 .group-reply>p{margin-top:5px}
 .group-demo-label{font-weight:600}
-.friend-bio{font-size:.95rem;line-height:1.5;color:var(--muted);margin:0 0 22px}
 .friend-profile-heading>.person-avatar.friend-avatar{width:72px;height:72px}
 @media(max-width:350px){.group-feed>.group-post{padding:12px 10px 8px}.group-post-actions button{font-size:.71rem;padding-inline:8px}.group-post-kind{font-size:.62rem}}
 
@@ -480,7 +479,6 @@
 .friend-profile-heading .friend-presence-profile{border:none;margin:4px 0 0;padding:0;color:var(--muted);font-size:.875rem}
 .friend-profile-heading .friend-presence-detail{justify-content:start;gap:4px}
 .friend-profile-heading .friend-presence-detail span{text-transform:lowercase}
-.shared-stat-note{grid-column:1/-1;text-align:center;color:var(--muted);margin-top:-12px;line-height:1.4}
 
 
 .profile-page.friend-profile-page .profile-identity .profile-name{height:auto;min-height:var(--profile-avatar-size);gap:2px}

@@ -5768,16 +5768,6 @@
         "static/sharing.js"
       ]
     },
-    "friend-bio": {
-      "definitions": [
-        "static/groups.css"
-      ],
-      "owner": "ui.social",
-      "references": [
-        "static/friend-profile.js",
-        "static/groups.css"
-      ]
-    },
     "friend-calendar-note": {
       "definitions": [
         "static/friend-profile.css"
@@ -15694,16 +15684,6 @@
         "static/themes.css"
       ]
     },
-    "shared-stat-note": {
-      "definitions": [
-        "static/groups.css"
-      ],
-      "owner": "ui.social",
-      "references": [
-        "static/groups.css",
-        "static/profile-ui.js"
-      ]
-    },
     "sharing-actions": {
       "definitions": [
         "static/groups.css"
@@ -16051,7 +16031,6 @@
         "static/onboarding.js",
         "static/planner-ui.js",
         "static/planner.css",
-        "static/profile-ui.js",
         "static/profile-widgets.js",
         "static/record-book-ui.js",
         "static/set-keypad.css",
@@ -19645,7 +19624,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 218,
+      "classCount": 216,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",
