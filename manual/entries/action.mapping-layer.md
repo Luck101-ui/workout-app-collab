@@ -7,4 +7,4 @@ location: "Muscle mapping review"
 ---
 # Mapping review level
 
-Switch between Muscle groups and Anatomical detail. Each level is reviewed separately: accepting groups does not approve individual muscles, and accepting anatomical detail does not change group totals.
+Open anatomical detail from a group’s information, then use Back to muscle groups to return. Each level is reviewed separately: accepting groups does not approve individual muscles, and accepting anatomical detail does not change group totals.

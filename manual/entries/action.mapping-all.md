@@ -7,4 +7,4 @@ location: "Muscle mapping review"
 ---
 # Show all exercises
 
-Remove the current workout’s exercise restriction from the review list. Your selected review level, tab and search still apply.
+Remove the current workout’s exercise restriction from the review list. Your tab and search still apply.

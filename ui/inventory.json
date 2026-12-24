@@ -9597,16 +9597,6 @@
         "static/style.css"
       ]
     },
-    "mapping-level-tabs": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.anatomy",
-      "references": [
-        "static/mapping-ui.js",
-        "static/style.css"
-      ]
-    },
     "mapping-line": {
       "definitions": [
         "static/style.css"
@@ -19049,7 +19039,7 @@
       ]
     },
     "ui.anatomy": {
-      "classCount": 76,
+      "classCount": 75,
       "classes": [],
       "consumers": [
         "static/anatomy-launcher.js",
@@ -19076,11 +19066,13 @@
       "name": "Anatomy viewer",
       "sources": [
         "static/anatomy/viewer.js",
-        "static/anatomy/viewer.css"
+        "static/anatomy/viewer.css",
+        "static/mapping-ui.js"
       ],
       "status": "catalogued",
       "tests": [
-        "tests/test_anatomy_browser.cjs"
+        "tests/test_anatomy_browser.cjs",
+        "tests/test_mapping_workspace_browser.cjs"
       ]
     },
     "ui.appearance": {

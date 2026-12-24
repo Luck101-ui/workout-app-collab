@@ -545,7 +545,7 @@ This is not a general JavaScript interpreter: an arbitrary future UI generator c
 - [attribute.importTargetSearch](entries/attribute.importTargetSearch.md)
 - [attribute.librarySelect](entries/attribute.librarySelect.md)
 - [attribute.mappingEmpty](entries/attribute.mappingEmpty.md)
-- [attribute.mappingLevel](entries/attribute.mappingLevel.md)
+- attribute.mappingLevel (retired in v289; [current mapping guide](entries/action.mapping-layer.md))
 - [attribute.mappingMineFilter](entries/attribute.mappingMineFilter.md)
 - [attribute.mappingScope](entries/attribute.mappingScope.md)
 - [attribute.mappingSearch](entries/attribute.mappingSearch.md)

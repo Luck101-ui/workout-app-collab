@@ -89,6 +89,12 @@ async function run() {
     const initialRecords=await records();
     await card.locator('[data-id="ex-hip-abduction-machine"]').first().click();
     const group=sheet.locator('[data-mapping-group="muscle-group.glutes"]');
+    async function verifyOrder(row,selectors){
+      const boxes=await Promise.all(selectors.map(selector=>row.locator(selector).boundingBox()));
+      assert(boxes.every(Boolean));
+      for(let i=1;i<boxes.length;i++)assert(boxes[i].x>=boxes[i-1].x+boxes[i-1].width-1,JSON.stringify(boxes));
+    }
+    assert.equal(await sheet.getByRole('group',{name:'Mapping review level'}).count(),0);
     const groupToggle=group.locator('.mapping-breakdown > summary');
     assert.equal(await sheet.locator('.mapping-review-card').evaluate(el=>getComputedStyle(el).backgroundColor),bg);
     assert.equal(await group.locator('.mapping-parts').isVisible(),false);
@@ -104,6 +110,7 @@ async function run() {
       assert(await sheet.locator('.sheet-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       assert(await sheet.locator('.mapping-decision-row').isVisible());
       assert(await sheet.locator('.mapping-decision-row button').evaluateAll(buttons=>buttons.every(b=>b.scrollWidth<=b.clientWidth+1)));
+      await verifyOrder(group,['summary strong','.mapping-volume-kind','.mapping-group-reason summary','.mapping-breakdown summary>.icon']);
       assert(await group.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       if(width===320&&scheme==='light')await capture('hip-small-light');
     }
@@ -113,7 +120,8 @@ async function run() {
     assert.equal(await group.locator('.mapping-parts').isVisible(),false);
     await group.locator('.mapping-group-reason summary').click();
     assert(await group.locator('.mapping-group-reason p').isVisible());
-    await sheet.locator('.mapping-level-tabs [data-layer=anatomy]').click();
+    assert.equal(await group.locator('.mapping-breakdown').getAttribute('open'),null);
+    await group.locator('[data-layer=anatomy]').click();
     await modalAction('mapping-edit');
     await sheet.locator('[data-mapping-volume="muscle.gluteus_medius"]').selectOption('indirect');
     await sheet.locator('[data-layer=groups]').click();
@@ -132,22 +140,22 @@ async function run() {
     await home.locator('[data-tab=all]').click();
     await page.locator('[data-mapping-search]').fill('bench press');
     await click('[data-action="mapping-open"][data-id="ex-bench-press-dumbbell"]');
-    await click('[data-action="mapping-layer"][data-layer="anatomy"]');
+    await sheet.locator('.mapping-group-reason summary').first().click();
+    await sheet.locator('[data-layer=anatomy]:visible').first().click();
     await click('[data-action="mapping-layer"][data-layer="groups"]');
     await action('mapping-defer');
     await page.locator('#modal-root .sheet').waitFor({state:'hidden'});
     await action('mapping-menu');
     await capture('menu');
+    await page.evaluate(()=>localStorage.setItem('workout.mappingView',JSON.stringify({review:{reviewLayer:'anatomy',tab:'pending',mine:true}})));
     await modalAction('mapping-review');
     assert.equal(await sheet.locator('[data-mapping-library]').inputValue(),'mine');
     assert.equal(await sheet.locator('[data-action=mapping-open]').count(),1);
-    await sheet.locator('[data-mapping-level]').selectOption('anatomy');
+    assert.equal(await sheet.getByLabel('Review level').count(),0);
     await modalAction('mapping-next');
-    assert.equal(await sheet.getAttribute('aria-label'),'Review anatomical detail');
+    assert.equal(await sheet.getAttribute('aria-label'),'Review muscle groups');
     await modalAction('mapping-accept');
     await sheet.locator('[data-tab=mapped]').click();
-    assert.equal(await sheet.locator('[data-action=mapping-open]').count(),1);
-    await sheet.locator('[data-mapping-level]').selectOption('groups');
     assert.equal(await sheet.locator('[data-action=mapping-open]').count(),1);
     assert.equal(await history(),snapshots);
     await sheet.locator('[data-mapping-library]').selectOption('all');
@@ -156,7 +164,7 @@ async function run() {
     await sheet.locator('[data-tab=pending]').click();
     await sheet.locator('[data-mapping-search]').fill('crunch');
     await capture('queue');
-    assert.equal(await sheet.locator('[data-mapping-level]').evaluate(el=>getComputedStyle(el).appearance),'none');
+    assert.equal(await sheet.locator('[data-mapping-library]').evaluate(el=>getComputedStyle(el).appearance),'none');
     assert(await sheet.locator('.mapping-list.library-group .exercise-row').count()>1);
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.evaluate(()=>{
@@ -227,6 +235,16 @@ async function run() {
     assert.match(await page.locator('[data-about-setup] option:checked').innerText(),/Test bench/);
     assert.equal(await page.locator('[data-exercise-about] .settings-card, [data-movement-preview]').evaluateAll(
       cards=>cards.every(card=>getComputedStyle(card).borderTopWidth==='0px')),true);
+    assert.equal(await widget.getByRole('group',{name:'Mapping review level'}).count(),0);
+    const row=widget.locator('.mapping-line').first();
+    for(const width of [320,390,430]){
+      await page.setViewportSize({width,height:844});
+      await verifyOrder(row,['strong','label','[data-action=mapping-why]','[data-action=mapping-row]']);
+    }
+    await row.locator('label').click();
+    assert.equal(await row.locator('[data-action=mapping-row]').getAttribute('aria-expanded'),'true');
+    await row.locator('[data-action=mapping-row]').click();
+    await page.setViewportSize({width:390,height:844});
     const height=await widget.evaluate(e=>e.offsetHeight);
     await inlineAction('mapping-why');
     assert(await widget.locator('.mapping-group-reason').isVisible());
@@ -254,12 +272,13 @@ async function run() {
     const savedRole=await page.evaluate(target=>WorkoutStore.getState().exercises.find(e=>e.id==='ex-bench-press-dumbbell')
       .setup_mappings[0].muscle_attribution.roles.find(r=>r.target_id===target)?.role,target);
     assert.equal(savedRole,'stabilizing');
-    await widget.locator('[data-layer="anatomy"]').first().click();
+    await inlineAction('mapping-why');
+    await widget.locator('[data-layer="anatomy"]:visible').first().click();
     await inlineAction('mapping-defer');
     await page.waitForFunction(()=>document.querySelector('[data-inline-mapping] .mapping-status')?.textContent==='Deferred');
     await inlineAction('mapping-undo');
     await page.waitForFunction(()=>document.querySelector('[data-inline-mapping] .mapping-status')?.textContent!=='Deferred');
-    assert.equal(await widget.locator('[data-layer="anatomy"]').first().getAttribute('aria-pressed'),'true');
+    assert(await widget.getByRole('button',{name:'Back to muscle groups'}).isVisible());
     await page.locator('[data-about-setup]').selectOption('');
     assert.equal(await widget.locator('.mapping-status').innerText(),'Proposed');
     for (const width of [320,390,430]) {

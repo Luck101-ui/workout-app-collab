@@ -132,3 +132,9 @@ Core and manual use `20261224-compact-view-1`, with optional viewer `20261219-sh
 Other people’s profiles open in the standard tall sheet with themed corners and a shaded backdrop. The person’s avatar, name and activity sit below the dismissal handle. The visible Shared profile heading, Done button and demo subtitle are gone. Tapping or dragging the handle returns to the opening context.
 
 Core and manual use `20261224-rounded-profile-2`, with optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, APIs and offline queues remain compatible. The web gate, UI checks and disposable profile, presence, Settings and sheet motion browser tests passed. A v287 upgrade retained an active set and synced a queued edit. This source checkpoint precedes publication. The owner operations guide records the deployed release and backup verification.
+
+## v289 · 24 December 2026 · Muscle mapping review controls
+
+Muscles worked and the standalone review card open on muscle groups. Each group shows its involvement label, information icon and disclosure arrow in that order. The review queue lists group decisions. Group explanations still open the separate anatomical editor.
+
+Source tag v289. Core and manual use `20261224-mapping-controls-2`, with optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, existing APIs and stored mappings remain compatible. The web and UI gates and disposable workspace, layered review and equipment setup browser tests passed. Phone-width checks covered disclosure order, separate actions and large text. A disposable v288 upgrade preserved an active set and synced an offline mapping edit. This checkpoint precedes publication. The owner operations guide records deployment and backup verification.

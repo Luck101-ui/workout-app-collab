@@ -312,11 +312,13 @@
       "status": "catalogued",
       "sources": [
         "static/anatomy/viewer.js",
-        "static/anatomy/viewer.css"
+        "static/anatomy/viewer.css",
+        "static/mapping-ui.js"
       ],
       "classes": [],
       "tests": [
-        "tests/test_anatomy_browser.cjs"
+        "tests/test_anatomy_browser.cjs",
+        "tests/test_mapping_workspace_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

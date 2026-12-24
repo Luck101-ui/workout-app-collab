@@ -7,4 +7,4 @@ location: "Muscle mapping review"
 ---
 # My exercises mapping status
 
-Limit the current status list to exercises from completed workouts. Status follows the currently selected review level.
+Limit the current status list to exercises from completed workouts. Status reflects the muscle group review.

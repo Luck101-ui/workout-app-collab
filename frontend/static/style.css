@@ -688,13 +688,17 @@ html[data-color-scheme=light][data-appearance-theme] .sheet .library-group:is(.m
 
 /* Muscle-group review keeps one decision per taxonomy group. */
 .mapping-group-row{padding:10px 0;border-bottom:1px solid var(--popup-divider);min-width:0}
-.mapping-group-row:has(>.mapping-breakdown){padding:2px 0}
+.mapping-group-row:has(>.mapping-breakdown){padding:2px 0;position:relative}
+.mapping-review-card .mapping-breakdown>summary,.mapping-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) 44px 44px;align-items:center;gap:0}
+.mapping-review-card .mapping-breakdown>summary>.icon{grid-column:4;justify-self:center;margin:0}
+.mapping-breakdown+.mapping-group-reason>summary{position:absolute;top:2px;right:44px;width:44px;display:grid;place-items:center}
+.mapping-review-card .mapping-breakdown+.mapping-group-reason>summary>.icon{width:17px;height:17px;margin:0;color:var(--blue);transform:none}
 .mapping-review-card details>summary{display:flex;gap:10px;align-items:center;min-height:44px;line-height:1.35;list-style:none;cursor:pointer;overflow-wrap:anywhere}
 .mapping-review-card details>summary::-webkit-details-marker{display:none}
 .mapping-review-card details>summary>.icon{margin-left:auto;width:16px;height:16px;flex:none;color:var(--muted);transform:rotate(-90deg);transition:transform .18s ease}
 .mapping-review-card details[open]>summary>.icon{transform:rotate(0)}
 .mapping-breakdown summary strong{flex:1;min-width:0;font-weight:600}
-.mapping-breakdown .mapping-volume-kind{max-width:42%;text-align:right}
+.mapping-breakdown .mapping-volume-kind,.mapping-line .mapping-volume-kind{text-align:right;padding-left:6px;cursor:pointer}
 .mapping-parts{padding:3px 0 6px 12px;font-size:.875rem}
 .mapping-parts small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
 .mapping-parts ul{padding:0;margin:4px 0 0;list-style:none}
@@ -1730,15 +1734,14 @@ html[data-color-scheme=light] [data-exercise-about]{--deep:var(--raised)}
 .settings-page .settings-reset,.settings-page .sheet-content>.text-button{min-height:44px;text-align:left;padding-inline:14px}
 .settings-page .sheet-content>.settings-group>p{overflow-wrap:anywhere}
 [data-inline-mapping] .mapping-review-card{padding:2px 0 8px;margin:0}
-[data-inline-mapping] .mapping-level-tabs{margin-bottom:0}
 [data-inline-mapping] .mapping-card-tools{margin:2px 0;min-height:44px;justify-content:space-between}
 [data-inline-mapping] .mapping-card-tools .mapping-status{margin:0}
 [data-inline-mapping] .mapping-review-card>.mapping-group-row{padding:2px 0}
-.mapping-line{display:flex;align-items:center;min-width:0;overflow-wrap:anywhere}
+.mapping-line{min-width:0;overflow-wrap:anywhere}
 .mapping-line strong{font-weight:600;min-width:0}
 .mapping-line .icon-button{flex:none;width:44px;height:44px;color:var(--blue)}
 .mapping-line .icon{width:17px;height:17px}
-.mapping-line .text-button{margin-left:auto;min-height:44px;max-width:50%;text-align:right;padding:0;display:flex;align-items:center;gap:4px;font-size:.9rem}
+.mapping-line .text-button{width:100%;min-height:44px;padding:0;display:grid;place-items:center}
 .mapping-line .text-button .icon{color:var(--muted);transform:rotate(-90deg);flex:none}
 .mapping-line .text-button[aria-expanded=true] .icon{transform:none}
 [data-inline-mapping] .mapping-card-tools .icon-button{margin-left:auto;color:var(--blue)}
