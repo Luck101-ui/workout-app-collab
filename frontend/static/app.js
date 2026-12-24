@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261224-friend-profile-1';
+const APP_RELEASE='20261224-friend-shortcuts-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -30,6 +30,7 @@ const num = n => Number(n || 0);
 const fmt = n => Number(n || 0).toLocaleString(undefined, {maximumFractionDigits:2});
 const icons = {
  filter:'<path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ envelope:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
  chat:'<path d="M4 4h16v12H9l-5 4Z"/>',
  privacy:'<path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/>',
  accessibility:'<circle cx="12" cy="4" r="2"/><path d="m4 9 8 2 8-2M12 11v5m0 0-5 6m5-6 5 6"/>',

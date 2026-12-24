@@ -5887,6 +5887,16 @@
         "static/groups.css"
       ]
     },
+    "friend-message-button": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
+      ]
+    },
     "friend-open": {
       "definitions": [
         "static/groups.css"
@@ -5988,7 +5998,8 @@
       "owner": "ui.social",
       "references": [
         "static/groups-ui.js",
-        "static/groups.css"
+        "static/groups.css",
+        "static/sharing.js"
       ]
     },
     "friend-shared-goal": {
@@ -15926,6 +15937,7 @@
         "static/record-book-ui.js",
         "static/setup-preview.js",
         "static/setup.js",
+        "static/sharing.js",
         "static/style.css",
         "static/weekly-review.js",
         "static/widget-editor.js"
@@ -16841,6 +16853,16 @@
       "references": [
         "static/app.js",
         "static/style.css"
+      ]
+    },
+    "training-message-row": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
       ]
     },
     "training-screen": {
@@ -19624,7 +19646,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 216,
+      "classCount": 218,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",

@@ -1,8 +1,23 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require('node:child_process'),{chromium}=require('playwright');
 (async()=>{const tmp=fs.mkdtempSync('/tmp/friend-profiles-'),out='/tmp/friend-profiles-qa';fs.mkdirSync(out,{recursive:true});const server=spawn('python3',['-B',require('node:path').resolve(__dirname,'..')+'/server.py','--port','18871','--db',tmp+'/qa.db']);let browser;try{
  await new Promise((ok,no)=>{server.stdout.once('data',ok);server.once('exit',c=>no(Error('server '+c)))});browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'}),p=await context.newPage(),errors=[];p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(e.message));let writes=0;await context.route('**/api/**',r=>{if(!['GET','HEAD'].includes(r.request().method())){writes++;return r.abort();}return r.continue()});await p.goto('http://127.0.0.1:18871');await p.waitForFunction(()=>WorkoutStore.getState().initialized&&!WorkoutStore.getState().syncing&&WorkoutGroupsStore.get());await p.waitForFunction(()=>navigator.serviceWorker.controller);
- const records=()=>p.evaluate(()=>JSON.stringify(['sessions','templates','weekly_plans','exercises'].map(k=>WorkoutStore.getState()[k]))),baseline=await records(),own=await p.evaluate(()=>JSON.stringify(WorkoutProfile.read())),close=()=>p.locator('#modal-root [data-action=close-modal]').click(),back=()=>p.locator('[data-action=groups-person-back]').click(),photo=()=>p.locator('[data-action=groups-person-photo]').click();
+ const records=()=>p.evaluate(()=>JSON.stringify(['sessions','templates','weekly_plans','exercises'].map(k=>WorkoutStore.getState()[k]))),baseline=await records(),own=await p.evaluate(()=>JSON.stringify(WorkoutProfile.read())),close=()=>p.getByRole('button',{name:'Close sheet',exact:true}).click(),back=()=>p.locator('[data-action=groups-person-back]').click(),photo=()=>p.locator('[data-action=groups-person-photo]').click();
  await p.locator('[data-tab=groups]').click();await p.locator('[data-view=friends][data-action=groups-section]').click();await p.locator('[data-action=groups-find-friends]').click();await p.locator('[data-action=groups-demo-friends]').click();await p.waitForFunction(()=>{const s=WorkoutGroupsStore.get();return s.friends.length===9&&JSON.stringify(s.friends)===JSON.stringify(WorkoutGroups.people(s).map(p=>p.id))});const social=await p.evaluate(()=>JSON.stringify(WorkoutGroupsStore.backup().data));
+ // Both row shortcuts and the inbox open the same local preview without a shared plan.
+ const messageJess=p.getByRole('button',{name:'Message Jess',exact:true});
+ assert.equal(await messageJess.count(),2);
+ await messageJess.first().click();
+ await p.getByLabel('Message',{exact:true}).fill('Still at the gym?');
+ await p.getByRole('button',{name:'Send',exact:true}).click();
+ assert.equal(await p.locator('.message-entry p').innerText(),'Still at the gym?');
+ await close();
+ await messageJess.last().click();
+ assert.equal(await p.locator('.message-entry p').innerText(),'Still at the gym?');
+ await close();
+ await p.locator('[data-action=share-inbox]').click();
+ await p.locator('.message-row').filter({hasText:'Jess'}).click();
+ assert.equal(await p.locator('.message-entry p').innerText(),'Still at the gym?');
+ await close();await close();
  const row=p.locator('.friends-contacts .friend-open').filter({hasText:'Jess'});await row.evaluate(e=>e.scrollIntoView({block:'center'}));await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const listScroll=await p.evaluate(()=>scrollY);await row.click();await p.locator('.friend-profile-page').waitFor();assert.equal(await p.locator('#modal-root .sheet').count(),0);assert.equal(await p.locator('.friend-profile-name').innerText(),'Jess');
  assert.equal(await p.locator('.friend-profile-toolbar [data-action=profile-open], .friend-profile-toolbar [data-action=settings]').count(),0);
  assert.equal(await p.getByRole('heading',{name:'About',exact:true}).count(),0);

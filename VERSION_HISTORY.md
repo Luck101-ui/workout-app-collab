@@ -52,3 +52,9 @@ The account registry adds a replies table, indexes and a combined view. Existing
 The shared profile omits the Profile and Settings shortcuts, the caption below the counts and the About biography. Back, Friend options, counts, calendar and Groups in common remain available. The owner's profile uses its existing presentation. Core and manual use `20261224-friend-profile-1`, with viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6 and APIs stay compatible.
 
 The web gate, UI checks, friend-profile browser regression and owner-profile counts across 19 layouts passed. A disposable upgrade from v274 preserved an active set and a queued edit through sync. Two older tests reproduce their v274 failures in owner profile editing: the community suite expects a form submit button and the navigation suite expects an edge swipe to exit edit mode. This checkpoint precedes web publication. The owner operations guide records observed publication and recovery verification.
+
+## v276 · 24 December 2026 · Friend message shortcuts
+
+The Social envelope opens Messages. A separate bubble beside each friend in Working out now and All friends opens their conversation directly. Local friends accept a text-first preview held in memory until reload. Connected accounts use the existing authenticated plan and reply contracts. Core and manual use `20261224-friend-shortcuts-1`, with viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, and offline queues remain compatible.
+
+The web gate and UI checks passed. Disposable Chrome tests covered both shortcut locations, returning through the inbox, profile navigation, two connected accounts, existing plan replies and responsive layouts. A v275 upgrade preserved an active set and synced a queued edit. This checkpoint precedes publication. The owner operations guide records the web deployment and backup verification.

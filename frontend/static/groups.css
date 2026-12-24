@@ -463,6 +463,9 @@
 .friends-page [data-working-now]{margin-bottom:22px}
 .training-contact,.sharing-live{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 12px;overflow-wrap:anywhere}
 .training-contact{color:var(--text);text-align:left;border-bottom:1px solid var(--popup-divider)}
+.training-message-row{gap:0;border-color:var(--popup-divider)}
+.training-message-row .training-contact{flex:1;min-width:0;border:0}
+.friend-message-button{flex:0 0 44px;min-height:44px;color:var(--blue)}
 .training-contact strong{flex:1}
 .training-contact small,.training-contact span:last-child{max-width:52%;text-align:right;color:var(--muted)}
 .training-contact[aria-pressed=true],.sharing-live{background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:var(--control-radius,12px)}

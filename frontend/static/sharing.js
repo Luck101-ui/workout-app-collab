@@ -30,10 +30,32 @@ function training(){
 }
 function now(){
  const people=training(),pins=people.some(p=>p.gym);
- return `<div class="groups-heading"><h2>Working out now${people.length?' ('+people.length+')':''}</h2>${pins?action('map','Map ›'):''}</div>${people.length?`<div class="social-surface">${people.map(p=>b('groups-person',`<span class="friend-training-dot"></span><strong>${esc(p.name)}</strong><small>${p.gym?esc(p.gym[0]):'Training now'}</small>`,'training-contact',attr(p.id))).join('')}</div>`:'<p class="small muted">No friends sharing a workout right now.</p>'}`;
+ return `<div class="groups-heading"><h2>Working out now${people.length?' ('+people.length+')':''}</h2>${pins?action('map','Map ›'):''}</div>${people.length?`<div class="social-surface">${people.map(p=>`<div class="friend-row training-message-row">${b('groups-person',`<span class="friend-training-dot"></span><strong>${esc(p.name)}</strong><small>${p.gym?esc(p.gym[0]):'Training now'}</small>`,'training-contact',attr(p.id))}${messageButton(p)}</div>`).join('')}</div>`:'<p class="small muted">No friends sharing a workout right now.</p>'}`;
+}
+function messageButton(person){
+ return action('thread',api.icon('chat'),attr(person.id)+` aria-label="Message ${esc(person.name)}"`,'icon-button friend-message-button');
+}
+// Preview conversations belong only to this open app instance.
+const previews=new Map();
+function localFriends(){
+ const social=window.WorkoutGroupsStore.get();
+ return social?window.WorkoutGroups.friendDirectory(social).sections.flatMap(section=>section.people).filter(person=>!peerId(person.id)):[];
+}
+function previewRows(){
+ return localFriends().filter(person=>previews.has(person.id))
+  .sort((a,b)=>previews.get(b.id).at(-1).time-previews.get(a.id).at(-1).time)
+  .map(person=>action('thread',`<span class="friend-identity"><strong>${esc(person.name)}</strong><small>Preview · ${esc(previews.get(person.id).at(-1).body)}</small></span>`,attr(person.id),'message-row')).join('');
+}
+function previewThread(m){
+ const person=localFriends().find(p=>p.id===m.id);
+ if(!person)return api.sheet('Messages','<p>Friend unavailable.</p>');
+ const items=previews.get(m.id)||[];
+ return window.WorkoutUI.sheet({title:person.name,large:true,headerLeft:b('close-modal','‹ Back','text-button'),
+  body:'<p class="sheet-note">Local preview. Messages stay on this device until you reload the app.</p>'+items.map(item=>`<article class="message-entry" data-side="out"><small>You · ${esc(messageTime(item.time/1000))}</small><p>${esc(item.body)}</p></article>`).join(''),
+  footer:`<div class="message-compose"><label class="field">Message<input id="friend-message-draft" maxlength="1000" autocomplete="off"></label>${action('preview-message','Send','','primary')}</div>`});
 }
 function header(){
- return action('inbox',api.icon('chat')+'<span data-share-count aria-hidden="true"></span>','aria-label="Messages" title="Messages"','icon-button social-inbox' );
+ return action('inbox',api.icon('envelope')+'<span data-share-count aria-hidden="true"></span>','aria-label="Messages" title="Messages"','icon-button social-inbox' );
 }
 function settings(){
  return connection.eligible()?`<div class="settings-group">${action('preferences',api.icon('settings')+'<span>Plan & gym sharing</span>'+api.icon('chevron'),'','settings-link')}</div>`:'';
@@ -164,7 +186,7 @@ function conversations(m,s){
   const avatar=window.WorkoutAvatars.markup(window.WorkoutContactPhotos.display(person),'friend-avatar');
   const snippet=(row.sender===s.me.id?'You · ':'')+(row.kind?(row.kind==='weekly'?'Weekly plan · ':'Template · '):'')+row.snippet;
   return action('thread',avatar+`<span class="friend-identity"><strong>${esc(p.name)}</strong><small>${esc(snippet)}</small></span><span class="message-meta">${esc(messageTime(row.created))}${row.unread?`<strong>${row.unread} unread</strong>`:''}</span>`,attr(id),'message-row');
- }).join('')||'<p>Send a template or weekly plan to start a conversation with a friend.</p>';
+ }).join('')||(previewRows()?'':'<p>Tap a message bubble in Friends to open a conversation.</p>');
 }
 function timeline(m,s){
  return (m.more?action('older','Load older messages'):'')+m.items.map(x=>{
@@ -270,6 +292,8 @@ function compose(m,s){
 function modal(m){
  if(!m?.type.startsWith('share-'))return null;
  const s=live(),sheet=(title,body)=>api.sheet(title,`<div class="sharing-panel">${body}</div>`,'',true);
+ if(m.type==='share-local-thread')return previewThread(m);
+ if(m.type==='share-inbox'&&!m.kind&&!s)return sheet('Messages',previewRows()||'<p>Tap the message bubble beside a friend to start a conversation.</p>');
  if(m.type==='share-options')return sheet('Friend options',options(m));
  if(m.type==='share-map')return sheet('Working out now','<div data-gym-list>'+mapContent(m)+'</div>');
  if(m.type==='share-inbox'&&m.kind)return sheet(m.kind==='weekly'?'Weekly-plan library':'Template library',receivedLibrary(m,s));
@@ -277,7 +301,7 @@ function modal(m){
  switch(m.type){
  case 'share-preferences':return sheet('Sharing options',preferences(s));
  case 'share-checkin':return sheet('Share gym',checkin(s));
- case 'share-inbox':return sheet('Messages',`<div class="row">${action('compose','Send plan')}${action('preferences','Sharing options')}</div><div data-message-list>${conversations(m,s)}</div>`);
+ case 'share-inbox':return sheet('Messages',`<div class="row">${action('compose','Send plan')}${action('preferences','Sharing options')}</div><div data-message-list>${conversations(m,s)}</div>${previewRows()}`);
  case 'share-thread':return window.WorkoutUI.sheet({title:friend(m.peer,s)?.name||'Conversation',large:true,
   headerLeft:b('close-modal','‹ Back','text-button'),
   headerRight:friend(m.peer,s)?.mutual?action('compose','Send plan',attr('presence:'+m.peer)):'',
@@ -307,6 +331,21 @@ async function handle(key,d){
  const op=key.slice(6),m=api.getModal(),peer=peerId(d.id),get=selector=>document.querySelector('#modal-root '+selector);
  busy=true;interaction++;
  try{
+  if(op==='thread'&&!peer){
+   if(localFriends().some(person=>person.id===d.id))show('local-thread',{id:d.id});
+   return true;
+  }
+  if(op==='preview-message'){
+   if(m?.type!=='share-local-thread'||!localFriends().some(person=>person.id===m.id))return true;
+   const body=get('#friend-message-draft').value.trim();
+   if(!body)throw Error('Write a message first.');
+   const items=previews.get(m.id)||[];
+   items.push({body,time:Date.now()});previews.set(m.id,items);
+   api.renderModal();get('#friend-message-draft')?.focus();
+   const scroll=get('.sheet-content');if(scroll)scroll.scrollTop=scroll.scrollHeight;
+   return true;
+  }
+  if(op==='thread'&&peer&&!connection.eligible())throw Error('Open your connected account to message this friend.');
   if(op==='options'){show('options',{id:d.id});return true;}
   if(op==='map'){show('map',{view:'Map'});return true;}
   if(op==='pin'||op==='view'){m.id=d.id||m.id;m.view=d.view||'Map';update();return true;}
@@ -461,5 +500,5 @@ async function handle(key,d){
  finally{busy=false;}
  return true;
 }
-window.WorkoutSharing={init,header,now,gym,friendCount,sendButton,settings,modal,update,refreshMessages,handle};
+window.WorkoutSharing={init,header,messageButton,now,gym,friendCount,sendButton,settings,modal,update,refreshMessages,handle};
 })();
