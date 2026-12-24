@@ -19429,6 +19429,7 @@
       ],
       "status": "catalogued",
       "tests": [
+        "tests/test_resume_layout_browser.cjs",
         "tests/test_main_headers_browser.cjs",
         "tests/test_page_slides_browser.cjs",
         "tests/test_saved_layouts_browser.cjs"
@@ -19851,8 +19852,8 @@
       ]
     }
   },
-  "legacyExceptions": 153,
-  "legacyMarkupCount": 168,
+  "legacyExceptions": 152,
+  "legacyMarkupCount": 167,
   "schemaVersion": 1,
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {

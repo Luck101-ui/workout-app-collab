@@ -9,4 +9,4 @@ location: "Above the bottom tabs"
 
 Tap Resume above the bottom tabs to return to your active workout. Its timer shows elapsed workout time and keeps running while you browse. The button appears only while a workout is active and is hidden while you are in an editor.
 
-The same compact pill stays in the lower-right corner on History and the other main screens, with a blue-tinted background, a clear accent border and a 48px minimum touch target. The list has space at its end so the last card can scroll clear of the pill. It stays visible while you browse, including when the large Resume Workout button in the Dashboard starter or the small Start/Resume pill beside the title is on screen. Scrolling does not hide it or move keyboard focus away from it. All Resume controls return to the same active workout. Your exercises, sets and progress are retained.
+In Settings → Navigation & layout → Resume workout control, choose Floating pill for a lower-right shortcut or Slim bottom bar for a full-width row directly above the tabs. The floating pill is the default. Both show elapsed time and return to the same workout. The Training dashboard starter can also resume it.

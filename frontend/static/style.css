@@ -90,6 +90,12 @@ a{color:var(--blue)}
 .nav-item.selected{color:var(--blue)}
 /* A floating resume control leaves the page visible beside it. End padding lets the last row scroll clear. */
 .active-bar{position:fixed;z-index:21;bottom:calc(var(--nav-height) + var(--safe-bottom) + 12px);right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:center;gap:10px;background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue);box-shadow:0 3px 10px #0003;border-radius:999px;text-align:center;max-width:calc(100% - 32px);padding:10px 14px;min-height:48px;line-height:1.25;white-space:nowrap}
+/* The dock meets the tab bar edge to edge, including on wide screens. */
+body[data-resume-layout=bar] #app>.active-bar{
+ left:0;right:0;bottom:calc(var(--nav-height) + var(--safe-bottom));
+ width:100%;max-width:760px;margin-inline:auto;min-height:44px;padding:6px max(16px,env(safe-area-inset-right),env(safe-area-inset-left));
+ border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:var(--raised)
+}
 .active-bar[hidden]{display:none}
 .active-bar .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .active-bar:active{background:var(--surface)}

@@ -174,3 +174,9 @@ Source tag v294. Core and manual `20261224-view-before-clock-1`, optional viewer
 All friends now follows Working out now directly. Partner selection is available in Settings → Social Beta. Existing partner choices continue to control live workout access.
 
 Source tag v295. Core and manual `20261224-friends-directory-1`, optional viewer `20261219-shared-periods-viewer-1`. No changes to schemas, APIs or stored choices. The web and UI gates and both Friends browser suites passed with demo and connected accounts, including changing and removing a partner through Settings. A disposable v294 upgrade retained an active set and synced a queued edit. This checkpoint precedes web publication. The owner operations guide records deployment and recovery verification.
+
+## v296 · 24 December 2026 · Resume workout layout
+
+Settings → Navigation & layout → Resume workout control offers Floating pill and Slim bottom bar. Existing profiles use the floating pill by default. The bar sits directly above the bottom tabs. Either control resumes the current workout and shows its elapsed time.
+
+Source tag v296. Core and manual `20261224-resume-layout-3`, optional viewer `20261219-shared-periods-viewer-1`. The preference is local to the device. Web schema 8, native schema 6 and sync contracts remain compatible. The web gate, UI checks, floating Resume and layout browser suites passed, including mobile and desktop geometry, safe areas, keyboard access and offline persistence. A disposable v295 upgrade retained an active set and synced a queued edit. This checkpoint precedes web publication. The owner operations guide records publication and backup verification.

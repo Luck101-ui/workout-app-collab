@@ -510,13 +510,6 @@
     "path": "static/app.js",
     "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/app.js:button:8c6296cbffa884546d22": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"active-bar\" data-action=\"resume\" aria-label=\"Resume workout: ${esc(a.name)}\" aria-describedby=\"active-workout-elapsed\">",
-    "path": "static/app.js",
-    "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/app.js:button:b9284ab5a2c751bedff6": {
     "count": 2,
     "kind": "button",

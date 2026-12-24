@@ -10,7 +10,7 @@ location: "Settings → Navigation & layout"
 Choose the starting tab and which tabs appear. Arrange navigation, spacing and visible content. Changes save on this device.
 
 ## Navigation
-Drag a six-dot handle or use arrows to order bottom tabs from left to right. Hidden tabs keep their saved position.
+Choose Floating pill or Slim bottom bar under Resume workout control to set how the timer appears above the tabs during a workout. Drag a six-dot handle or use arrows to order bottom tabs from left to right. Hidden tabs keep their saved position.
 
 ## Training views
 Drag handles to reorder views here or directly in the Training views menu. Hidden views retain their saved positions. Choose which enabled tools appear in the labelled Training title switcher. Keep at least one selected; a single selected view needs no switcher. Opening Training screen selects the destination for your next fresh launch. Plugin settings remain available when a view is hidden.
