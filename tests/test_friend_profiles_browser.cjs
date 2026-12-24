@@ -79,7 +79,11 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
   }
   const row=await training.boundingBox(),target=await view.boundingBox(),pill=await view.locator('span').boundingBox();
   const message=await view.locator('..').locator('.friend-message-button').boundingBox();
-  assert(target.x>=row.x+row.width-1&&message.x>=target.x+target.width-1);
+  const gym=await training.locator('small').boundingBox(),clock=await demoClock.boundingBox();
+  assert(gym.x+gym.width<=target.x+1&&target.x+target.width<=clock.x+1);
+  assert(clock.x+clock.width<=message.x+1);
+  assert(await view.evaluate(el=>el.contains(document.elementFromPoint(
+   el.getBoundingClientRect().x+el.offsetWidth/2,el.getBoundingClientRect().y+el.offsetHeight/2))));
   assert(Math.abs((target.y+target.height/2)-(row.y+row.height/2))<=2);
   assert(target.height>=44&&target.width>=44&&pill.height<target.height);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
