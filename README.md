@@ -4,6 +4,8 @@ An offline-first workout logger. Start with a disposable browser profile, or run
 
 Use the plus beside My Templates or Weekly plans to open its library. Explore offers catalogue items and Shared opens the incoming collection for that type. Preview the workout or week, then use the floating controls to go back or save a copy. In Training → Edit → Presets, Explore layouts previews the dashboard. Add to My layouts saves a named copy for later selection.
 
+In Social → Friends, tap a name or avatar to preview shared activity and the latest shared workout. Choose View full profile for more detail. Back returns to your place in Friends. The message bubble opens the conversation directly.
+
 ## Development workflow
 
 Use `npm run build:web` for a browser preview and `npm run test:web` for focused checks. The [release policy](SOURCE_CONTROL.md) makes the web app the default destination during owner-authorized tasks. Updating Workout Local requires a separate request. A browser update does not sync workouts with the iPhone database.

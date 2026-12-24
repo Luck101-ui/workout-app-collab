@@ -144,7 +144,7 @@ function friendRow(person,add=false){return `<div class="friend-row">${b('groups
 const friendLetters='ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
 function contactRow(person){
  const s=data(),groups=s.groups.filter(g=>!g.archived&&D.membership(s,g.id,person.id)),shared=groups.length?groups[0].title+(groups.length>1?` +${groups.length-1}`:''):'No active shared groups';
- return `<div class="friend-row">${b('groups-person',`<span class="contact-status-avatar">${avatar(person)}${window.WorkoutFriendPresence.badge(person.id,true)}</span><span class="friend-identity"><strong class="person-display-name">${esc(person.name)}</strong><small>${person.demo?'Demo · ':''}${esc(shared)}</small></span>`,'friend-open',`${attr(person.id)} data-contact="true"`)}${window.WorkoutSharing.messageButton(person)}</div>`;
+ return `<div class="friend-row">${b('groups-person-preview',`<span class="contact-status-avatar">${avatar(person)}${window.WorkoutFriendPresence.badge(person.id,true)}</span><span class="friend-identity"><strong class="person-display-name">${esc(person.name)}</strong><small>${person.demo?'Demo · ':''}${esc(shared)}</small></span>`,'friend-open',`${attr(person.id)} data-contact="true" aria-haspopup="dialog"`)}${window.WorkoutSharing.messageButton(person)}</div>`;
 }
 function contactsMarkup(directory){
  const letters=new Set(directory.sections.map(v=>v.letter));
@@ -407,7 +407,7 @@ async function handleAction(action,d={},origin){
  if(window.WorkoutActivityFeed.handle(action))return true;
  if(await window.WorkoutSharing.handle(action,d))return true;
  if(await window.WorkoutFriendPresence.handle(action,d))return true;
- if(await F.handleAction(action,d))return true;
+ if(await F.handleAction(action,d,origin))return true;
  if(!action.startsWith('groups-'))return false;
  if(['groups-members','groups-add-friends','groups-delete-prompt','groups-member-manage'].includes(action))saveGroupDraft();
  if(api.getModal()?.type==='groups-feed-options'&&['groups-members','groups-goals','groups-compose','groups-edit'].includes(action))api.closeModal(true);

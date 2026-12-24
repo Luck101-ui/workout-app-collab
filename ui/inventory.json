@@ -5776,6 +5776,7 @@
       ],
       "owner": "ui.social",
       "references": [
+        "static/friend-profile.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/sharing.js"
@@ -5939,6 +5940,26 @@
       "references": [
         "static/friend-presence.js",
         "static/groups.css"
+      ]
+    },
+    "friend-preview-identity": {
+      "definitions": [
+        "static/friend-profile.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/friend-profile.css",
+        "static/friend-profile.js"
+      ]
+    },
+    "friend-preview-workout": {
+      "definitions": [
+        "static/friend-profile.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/friend-profile.css",
+        "static/friend-profile.js"
       ]
     },
     "friend-profile-about": {
@@ -14149,6 +14170,7 @@
         "static/exercise-details.js",
         "static/exercise-records.js",
         "static/flourish-studio.js",
+        "static/friend-profile.js",
         "static/gestures.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
@@ -16864,6 +16886,7 @@
       ],
       "owner": "ui.social",
       "references": [
+        "static/friend-profile.js",
         "static/groups.css",
         "static/sharing.js"
       ]
@@ -19674,7 +19697,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 219,
+      "classCount": 221,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",

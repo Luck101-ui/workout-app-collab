@@ -26,7 +26,7 @@ const {chromium} = require('playwright');
   await p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);
   const click = action => p.locator('[data-action="'+action+'"]').first().click();
   const settled = () => p.waitForFunction(()=>!document.documentElement.dataset.pageSlide&&!WorkoutMotion.tabBusy());
-  async function slide(control,back,fixed) {
+  async function slide(control,back,fixed,fromSheet=false) {
    await settled();
    await control.evaluate(button=>button.click());
    const name = back?'page-enter-left':'page-enter-right';
@@ -45,9 +45,10 @@ const {chromium} = require('playwright');
      old:getComputedStyle(document.documentElement,'::view-transition-old(root)').animationName};
    },name);
    assert.equal(observed.duration,300);
-   assert.equal(observed.old,back?'page-leave-right':'page-leave-left');
+   assert.equal(observed.old,fromSheet?'none':back?'page-leave-right':'page-leave-left');
    assert.equal(observed.fixed,fixed);
-   assert(Math.abs(observed.offset-(back?-1:1)*observed.width)<1,'pages stay one viewport apart');
+   if(fromSheet)assert(observed.offset>0&&observed.offset<observed.width);
+   else assert(Math.abs(observed.offset-(back?-1:1)*observed.width)<1,'pages stay one viewport apart');
    if(fixed){assert.equal(observed.nav,'workout-nav');assert.equal(observed.resume,'workout-resume');}
    await settled();
   }
@@ -57,7 +58,9 @@ const {chromium} = require('playwright');
   const jess=p.locator('.friends-contacts .friend-open').filter({hasText:'Jess'});
   await p.waitForFunction(()=>WorkoutGroupsStore.get().friends.length===9&&!document.querySelector('#modal-root .sheet'));
   await jess.evaluate(e=>e.scrollIntoView({block:'center'})); const scroll=await p.evaluate(()=>scrollY);
-  await slide(jess,false,true);
+  await jess.click();
+  await p.getByRole('dialog',{name:'Jess',exact:true}).waitFor();
+  await slide(p.getByRole('button',{name:'View full profile'}),false,false,true);
   assert.equal(await p.locator('.friend-profile-name').innerText(),'Jess');
   await slide(p.locator('[data-action=groups-person-back]'),true,true);
   assert.equal(await p.evaluate(()=>scrollY),scroll);
@@ -113,6 +116,7 @@ const {chromium} = require('playwright');
   const close=()=>p.getByRole('button',{name:'Close sheet',exact:true}).click();
   for(const native of [true,false]){
    await p.evaluate(enabled=>enableSnapshotTest(enabled),native);
+   await checkSheet(()=>jess.click(),'Jess',close);
    await checkSheet(()=>click('share-inbox'),'Messages',close);
    await checkSheet(()=>p.getByRole('button',{name:'Message Jess',exact:true}).first().click(),'Jess',
     ()=>panel.locator('[data-action=close-modal]').filter({hasText:'Back'}).click());

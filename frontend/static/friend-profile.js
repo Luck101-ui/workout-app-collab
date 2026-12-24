@@ -5,8 +5,9 @@ const esc=v=>api.esc(v),b=(...args)=>api.button(...args),ic=(action,icon,label,a
 const shared=()=>current?D.sharedProfile(api.getSocial(),current.id):null;
 function init(context){api=context;}
 function open(id,origin){const person=D.people(api.getSocial()).find(p=>p.id===id);if(!person)return api.toast('Profile unavailable');if(current?.id===id){api.closeModal(true);api.render();window.scrollTo(0,0);return;}
- const selector=`[data-action="groups-person"][data-id="${CSS.escape(id)}"]${origin?.dataset.contact?'[data-contact="true"]':origin?.classList.contains('friend-open')?'.friend-open':origin?.classList.contains('friend-activity-author')?'.friend-activity-author':origin?.classList.contains('group-reply-author')?'.group-reply-author':'.group-author'}`;
- current={id,month:P.monthKey(Date.now()),day:null,limit:20,goals:false,returnTo:{profile:current,tab:api.getTab(),modal:api.getModal(),scroll:window.scrollY,modalScroll:document.querySelector('#modal-root .sheet-content')?.scrollTop||0,selector}};api.closeModal(true);api.setTab('groups');api.render();window.scrollTo(0,0);document.querySelector('.friend-profile-name')?.focus({preventScroll:true});
+ const preview=api.getModal()?.type==='groups-friend-preview'?api.getModal():null;
+ const selector=preview?.restoreSelector||`[data-action="groups-person"][data-id="${CSS.escape(id)}"]${origin?.dataset.contact?'[data-contact="true"]':origin?.classList.contains('friend-open')?'.friend-open':origin?.classList.contains('friend-activity-author')?'.friend-activity-author':origin?.classList.contains('group-reply-author')?'.group-reply-author':'.group-author'}`;
+ current={id,month:P.monthKey(Date.now()),day:null,limit:20,goals:false,returnTo:{profile:current,tab:api.getTab(),modal:preview?null:api.getModal(),scroll:preview?.scroll??window.scrollY,modalScroll:document.querySelector('#modal-root .sheet-content')?.scrollTop||0,selector}};api.closeModal(true);api.setTab('groups');api.render();window.scrollTo(0,0);document.querySelector('.friend-profile-name')?.focus({preventScroll:true});
 }
 function back(){const restore=current?.returnTo;current=restore?.profile||null;if(restore?.tab)api.setTab(restore.tab);api.render();window.scrollTo(0,restore?.scroll||0);if(restore?.modal){api.openModal(restore.modal);const content=document.querySelector('#modal-root .sheet-content');if(content)content.scrollTop=restore.modalScroll;}if(restore?.selector)(restore.modal?document.querySelector('#modal-root'):document.querySelector('#app'))?.querySelector(restore.selector)?.focus({preventScroll:true});}
 function header(){return `<nav class="profile-back-row friend-profile-toolbar" aria-label="Friend profile navigation">${b('groups-person-back',`${api.icon('back')}<span>Back</span>`,'text-button','aria-label="Back"')}<div class="header-actions">${ic('screen-help','bulb','Explain this screen')}</div></nav>`;}
@@ -16,11 +17,31 @@ function render(){const s=shared();if(!s)return `<div class="empty"><h1>Profile 
  return `<div class="profile-page friend-profile friend-profile-page"><section class="profile-identity friend-profile-heading">${b('groups-person-photo',`${A.markup(C.display(p))}<span class="profile-avatar-edit-mark">${api.icon('edit')}</span>`,'profile-avatar-button',`aria-label="Choose a photo for ${esc(p.name)}"`)}<div class="profile-name"><h1 class="friend-profile-name" tabindex="-1">${esc(p.name)}</h1><p>${p.demo?'Demo · Fictional profile':'Shared profile'}</p>${window.WorkoutFriendPresence.profile(p.id,p.demo)}${b(friend?'share-options':'groups-friend-add',friend?'Friend options ›':'Add friend','text-button profile-privacy-link',`data-id="${esc(p.id)}"`)}</div>${window.WorkoutProfileUI.statsMarkup(s)}</section>${window.WorkoutProfileWidgets.render({shared:s})}<section class="friend-profile-about"><h2>Groups in common</h2>${s.groups.map(g=>b('groups-person-group',`<span>${esc(g.title)}</span>${api.icon('chevron')}`,'friend-common-group',`data-id="${esc(g.id)}"`)).join('')||'<p class="sheet-note">No active groups in common.</p>'}</section></div>`;
 }
 function photoMarkup(m){const p=D.people(api.getSocial()).find(p=>p.id===m.id);if(!p)return api.sheet('Contact photo','<p>Profile unavailable.</p>');const d=m.draft;return api.sheet('Photo for '+p.name,`<p class="sheet-note">Your personal image is visible only to you. Their profile image stays unchanged.</p><div class="contact-photo-choices" role="group" aria-label="Image to display">${b('groups-person-photo-mode',`${A.markup(p)}<strong>Their image</strong>`,'contact-photo-choice',`data-mode="profile" aria-pressed="${d.mode==='profile'}"`)}${b('groups-person-photo-mode',`${d.photo?A.markup({...p,photo:d.photo}):`<span class="contact-photo-placeholder">${api.icon('profile')}</span>`}<strong>My image</strong>`,'contact-photo-choice',`data-mode="personal" aria-pressed="${d.mode==='personal'}" ${d.photo?'':'disabled'}`)}</div><label class="secondary avatar-upload">${d.photo?'Replace my image':'Upload my image'}<input type="file" accept="image/jpeg,image/png,image/webp" data-contact-photo-upload aria-label="Upload personal contact image" ${m.uploading?'disabled':''}></label>${d.photo?b('groups-person-photo-remove','Remove my image','text-button full'):''}<p class="sheet-note">JPG, PNG or WebP, up to 10 MB. Saved only on this device; not included in shared profiles or Social backups.</p>${m.error?`<p class="avatar-upload-error" role="alert">${esc(m.error)}</p>`:''}<p class="avatar-save-status" role="status">${m.uploading?'Preparing image…':'Your choice changes after you save.'}</p>${b('groups-person-photo-save','Save photo choice','primary full',m.uploading?'disabled':'')}`,'',true);}
+function previewMarkup(id){
+ const social=api.getSocial(),shared=D.friendIds(social).includes(id)&&D.sharedProfile(social,id);
+ if(!shared)return api.sheet('Profile unavailable','<p class="sheet-note">This friend is no longer available.</p>');
+ const person=shared.person,latest=P.completed(shared.workouts)[0];
+ const activity=`<div class="friend-preview-identity">${A.markup(C.display(person),'friend-avatar')}${window.WorkoutFriendPresence.profile(id,person.demo)}</div>`;
+ const workout=latest?`<strong>${esc(latest.name)}</strong><p class="sheet-note">${esc(new Date(latest.started_at).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}))}${latest.minutes!=null?' · '+esc(latest.minutes)+' min':''}</p>`:'<p class="sheet-note">No shared workouts yet.</p>';
+ return api.sheet(person.name,activity+`<section class="friend-preview-workout"><h3>Latest shared workout</h3>${workout}</section>`,b('groups-person-full','View full profile','primary full'));
+}
 function modalMarkup(m){
+ if(m.type==='groups-friend-preview')return previewMarkup(m.id);
  if(m.type==='friend-sessions')return api.sheet('Shared sessions',shared()?.workouts.map(workoutCard).join('')||'<p>No sessions shared with you.</p>','',true);
  if(m.type==='friend-contact-photo')return photoMarkup(m);if(m.type==='friend-shared-goals')return api.sheet('Shared goals',goalCards(shared()?.goals||[]),'',true);return null;}
-async function handleAction(action,d){if(!action.startsWith('groups-person-'))return false;
- switch(action){case 'groups-person-back':back();break;
+async function handleAction(action,d,origin){if(!action.startsWith('groups-person-'))return false;
+ switch(action){
+ case 'groups-person-preview':{
+  const row=origin?.dataset.contact?'[data-contact="true"]':'.training-contact';
+  api.openModal({type:'groups-friend-preview',id:d.id,scroll:window.scrollY,restoreSelector:`[data-action="groups-person-preview"][data-id="${CSS.escape(d.id)}"]${row}`});
+  break;
+ }
+ case 'groups-person-full':{
+  const m=api.getModal();
+  if(m?.type==='groups-friend-preview'&&D.friendIds(api.getSocial()).includes(m.id))open(m.id);
+  break;
+ }
+ case 'groups-person-back':back();break;
  case 'groups-person-common':document.querySelector('.friend-profile-about')?.scrollIntoView({block:'start'});break;
  case 'groups-person-sessions':api.openModal({type:'friend-sessions'});break;
  case 'groups-person-photo':api.openModal({type:'friend-contact-photo',id:current.id,draft:C.read(current.id)});break;

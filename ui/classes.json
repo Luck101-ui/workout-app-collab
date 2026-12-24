@@ -511,6 +511,8 @@
   "friend-presence-detail": "ui.social",
   "friend-presence-profile": "ui.social",
   "friend-profile-about": "ui.social",
+  "friend-preview-identity": "ui.social",
+  "friend-preview-workout": "ui.social",
   "friend-profile-heading": "ui.social",
   "friend-profile-name": "ui.social",
   "friend-profile-page": "ui.social",

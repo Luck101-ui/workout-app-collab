@@ -116,3 +116,7 @@
 .profile-widget-grid>.profile-widget>.profile-widget-heading{flex:none}
 .profile-widget-grid>.profile-widget>.profile-widget-body{flex:1;min-height:0;max-height:none}
 .profile-widget-grid>.profile-merged{display:block;overflow:hidden}
+.friend-preview-identity{display:flex;align-items:center;gap:12px}
+.friend-preview-workout{margin-top:18px;overflow-wrap:anywhere}
+.friend-preview-workout h3{color:var(--muted);font-size:.85rem;margin:0 0 5px}
+.friend-preview-workout p{margin:4px 0 0}

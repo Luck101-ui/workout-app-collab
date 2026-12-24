@@ -18,6 +18,6 @@ Open Activity sharing from Friends or Social settings. Sharing defaults off. A o
 
 ## Friends and sharing
 
-Working out now appears above All friends. Open a profile to see the number of friends they choose to show, your groups in common and sessions shared with you. A dash means a count is unavailable. Friend options contains contact and sharing actions. From Plan & gym sharing you can choose to show your connected friend count, allow plan exchange or enable gym check-ins. Hiding the Social tab leaves these permissions unchanged.
+In Working out now or All friends, tap a friend’s name or avatar for a preview of their activity and latest shared workout. Dismiss the sheet to keep browsing, or choose View full profile. Back returns to your place in Friends. Tap the message bubble to open the conversation. Open a full profile to see the number of friends they choose to show, your groups in common and sessions shared with you. A dash means a count is unavailable. Friend options contains contact and sharing actions. From Plan & gym sharing you can choose to show your connected friend count, allow plan exchange or enable gym check-ins. Hiding the Social tab leaves these permissions unchanged.
 
 Open Inbox to exchange template and weekly plan copies with mutual connections. Check-ins use a listed public gym, a synced active workout and the specific friends you choose for that workout. The map appears only while someone is sharing a gym with you. Check-ins and online exchanges are separate from the local backup.

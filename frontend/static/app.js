@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261224-sheet-motion-2';
+const APP_RELEASE='20261224-friend-preview-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1561,7 +1561,7 @@ function navigationIdentity(){
  return JSON.stringify([main,panel]);
 }
 const pageForwards=new Set([
- 'groups-person','groups-person-group','groups-open',
+ 'groups-person','groups-person-full','groups-person-group','groups-open',
  'profile-friends','profile-groups','profile-sessions','show-history','training-view','exercises-view','exercise-collection',
  'training-customise','settings-configure','library-browser-edit',
  'library-browser-detail','library-browser-open-added','split-preview','share-open-copy',
