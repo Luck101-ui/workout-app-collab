@@ -281,6 +281,7 @@
   "compact": "ui.utility",
   "complete": "ui.utility",
   "completed": "ui.utility",
+  "contact-status-avatar": "ui.social",
   "contact-photo-choice": "ui.social",
   "contact-photo-choices": "ui.social",
   "contact-photo-placeholder": "ui.social",

@@ -6,6 +6,20 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  // Both row shortcuts and the inbox open the same local preview without a shared plan.
  const messageJess=p.getByRole('button',{name:'Message Jess',exact:true});
  assert.equal(await messageJess.count(),2);
+ const avatar=p.locator('.friends-contacts .friend-open').filter({hasText:'Jess'}).locator('.contact-status-avatar');
+ const face=await avatar.boundingBox(),dot=await avatar.getByRole('img',{name:'Training now'}).boundingBox();
+ assert(dot.x>=face.x+face.width/2 && dot.y>=face.y+face.height/2);
+ for(const shortcut of await messageJess.all()){
+  const box=await shortcut.boundingBox();
+  assert(box.width>=44 && box.height>=44);
+  assert(await shortcut.evaluate(el=>{
+   const sample=document.createElement('span');
+   sample.style.color='var(--muted)';el.append(sample);
+   const matches=getComputedStyle(el).color===getComputedStyle(sample).color;
+   sample.remove();return matches;
+  }));
+ }
+
  await messageJess.first().click();
  await p.getByLabel('Message',{exact:true}).fill('Still at the gym?');
  await p.getByRole('button',{name:'Send',exact:true}).click();

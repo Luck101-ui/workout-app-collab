@@ -24,7 +24,11 @@ function lastActive(value){
  const days=Math.max(0,Math.round((day(now)-day(d))/86400000));
  return dayLabel(days);
 }
-function badge(id){return `<span class="friend-training-status" data-training-status="${esc(id)}">${status(id).kind==='training'?'<span class="friend-training-dot" aria-hidden="true"></span><span>Training</span>':''}</span>`;}
+function badgeContent(id,compact){
+ if(status(id).kind!=='training')return '';
+ return compact?'<span class="friend-training-dot" role="img" aria-label="Training now"></span>':'<span class="friend-training-dot" aria-hidden="true"></span><span>Training</span>';
+}
+function badge(id,compact=false){return `<span class="friend-training-status" data-training-status="${esc(id)}"${compact?' data-compact':''}>${badgeContent(id,compact)}</span>`;}
 function profileContent(id,demo=false){
  const s=status(id),gym=window.WorkoutSharing.gym(id);
  const label=s.kind==='unconnected'?(demo?'Demo profile':'Not connected'):s.kind==='unavailable'?'Status unavailable':s.kind==='private'?'Not shared':s.demo?dayLabel(s.days):lastActive(s.last);
@@ -35,7 +39,7 @@ function profile(id,demo){return `<section class="friend-presence-profile" aria-
 function update(){
  if(!api)return;
  window.WorkoutSharing.update();
- document.querySelectorAll('[data-training-status]').forEach(el=>{const text=status(el.dataset.trainingStatus).kind==='training'?'<span class="friend-training-dot" aria-hidden="true"></span><span>Training</span>':'';if(el.innerHTML!==text)el.innerHTML=text;});
+ document.querySelectorAll('[data-training-status]').forEach(el=>{const text=badgeContent(el.dataset.trainingStatus,el.hasAttribute('data-compact'));if(el.innerHTML!==text)el.innerHTML=text;});
  document.querySelectorAll('[data-presence-profile]').forEach(el=>{const text=profileContent(el.dataset.presenceProfile,el.dataset.demo==='true');if(el.innerHTML!==text)el.innerHTML=text;});
 }
 function live(){

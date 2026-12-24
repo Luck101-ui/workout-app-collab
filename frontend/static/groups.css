@@ -465,7 +465,10 @@
 .training-contact{color:var(--text);text-align:left;border-bottom:1px solid var(--popup-divider)}
 .training-message-row{gap:0;border-color:var(--popup-divider)}
 .training-message-row .training-contact{flex:1;min-width:0;border:0}
-.friend-message-button{flex:0 0 44px;min-height:44px;color:var(--blue)}
+.friend-row .friend-message-button{flex:0 0 44px;min-height:44px;color:var(--muted)}
+.contact-status-avatar{position:relative;display:inline-grid;flex:none}
+.contact-status-avatar .friend-training-status{position:absolute;right:1px;bottom:1px}
+.contact-status-avatar .friend-training-dot{width:9px;height:9px;background:var(--green,#49c879);box-shadow:0 0 0 2px var(--surface)}
 .training-contact strong{flex:1}
 .training-contact small,.training-contact span:last-child{max-width:52%;text-align:right;color:var(--muted)}
 .training-contact[aria-pressed=true],.sharing-live{background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:var(--control-radius,12px)}

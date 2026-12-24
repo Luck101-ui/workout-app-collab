@@ -143,7 +143,7 @@ function friendRow(person,add=false){return `<div class="friend-row">${b('groups
 const friendLetters='ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
 function contactRow(person){
  const s=data(),groups=s.groups.filter(g=>!g.archived&&D.membership(s,g.id,person.id)),shared=groups.length?groups[0].title+(groups.length>1?` +${groups.length-1}`:''):'No active shared groups';
- return `<div class="friend-row">${b('groups-person',`${avatar(person)}<span class="friend-identity"><strong>${personName(person.id,person.name)}</strong><small>${person.demo?'Demo · ':''}${esc(shared)}</small></span>`,'friend-open',`${attr(person.id)} data-contact="true"`)}${window.WorkoutSharing.messageButton(person)}</div>`;
+ return `<div class="friend-row">${b('groups-person',`<span class="contact-status-avatar">${avatar(person)}${window.WorkoutFriendPresence.badge(person.id,true)}</span><span class="friend-identity"><strong class="person-display-name">${esc(person.name)}</strong><small>${person.demo?'Demo · ':''}${esc(shared)}</small></span>`,'friend-open',`${attr(person.id)} data-contact="true"`)}${window.WorkoutSharing.messageButton(person)}</div>`;
 }
 function contactsMarkup(directory){
  const letters=new Set(directory.sections.map(v=>v.letter));

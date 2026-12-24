@@ -95,13 +95,13 @@ const {chromium}=require('playwright');
   // A forgotten active workout is not Training until its editor is opened.
   await alex.p.evaluate(async()=>{await WorkoutStore.save('session',{id:'presence-test-session',name:'Bench session',status:'active',notes:'',template_id:null,started_at:new Date().toISOString(),ended_at:null,version:0,exercises:[]});await WorkoutStore.sync();});
   await alex.p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));assert.equal(await row.locator('.friend-training-status').innerText(),'');
-  await alex.p.locator('[data-action=resume]').click();await alex.p.locator('[data-editor-elapsed]').waitFor();await alex.p.evaluate(()=>WorkoutFriendPresence.refresh(true));await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));await row.getByText('Training',{exact:true}).waitFor();
+  await alex.p.locator('[data-action=resume]').click();await alex.p.locator('[data-editor-elapsed]').waitFor();await alex.p.evaluate(()=>WorkoutFriendPresence.refresh(true));await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));await row.locator('.contact-status-avatar').getByRole('img',{name:'Training now'}).waitFor();assert.doesNotMatch(await row.innerText(),/Training/);
   await click(alex.p,'checkin');
   await alex.p.locator('[data-share-venue]').selectOption('belmont');
   await alex.p.locator('[data-share-peer]').check();await click(alex.p,'start');
   await alex.p.locator('[data-action=share-stop]').waitFor();
   await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
-  await jess.p.locator('[data-working-now]').getByText('Revo Fitness Belmont').waitFor();
+  await jess.p.locator('[data-working-now] .training-contact').getByText('Alex',{exact:true}).waitFor();assert.equal(await jess.p.locator('[data-working-now] .training-contact').innerText(),'Alex');
   await jess.p.route('https://www.openstreetmap.org/**',r=>r.fulfill({contentType:'text/html',body:'Map fixture'}));
   await click(jess.p,'map');assert.match(await jess.p.locator('.gym-map').getAttribute('src'),/marker=-31.9652,115.9336/);
   await jess.p.locator('[data-action=share-view][data-view=List]').click();

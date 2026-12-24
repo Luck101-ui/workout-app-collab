@@ -2901,7 +2901,6 @@
         "static/app.js",
         "static/groups-ui.js",
         "static/groups.css",
-        "static/sharing.js",
         "static/social-demo.js"
       ]
     },
@@ -3139,6 +3138,7 @@
         "static/exercise-records.js",
         "static/focus-widgets.css",
         "static/focus-widgets.js",
+        "static/friend-presence.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/import-ui.js",
@@ -3260,6 +3260,16 @@
       "references": [
         "static/friend-profile.css",
         "static/friend-profile.js"
+      ]
+    },
+    "contact-status-avatar": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
       ]
     },
     "core-analytics": {
@@ -19646,7 +19656,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 218,
+      "classCount": 219,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",

@@ -30,10 +30,10 @@ function training(){
 }
 function now(){
  const people=training(),pins=people.some(p=>p.gym);
- return `<div class="groups-heading"><h2>Working out now${people.length?' ('+people.length+')':''}</h2>${pins?action('map','Map ›'):''}</div>${people.length?`<div class="social-surface">${people.map(p=>`<div class="friend-row training-message-row">${b('groups-person',`<span class="friend-training-dot"></span><strong>${esc(p.name)}</strong><small>${p.gym?esc(p.gym[0]):'Training now'}</small>`,'training-contact',attr(p.id))}${messageButton(p)}</div>`).join('')}</div>`:'<p class="small muted">No friends sharing a workout right now.</p>'}`;
+ return `<div class="groups-heading"><h2>Working out now${people.length?' ('+people.length+')':''}</h2>${pins?action('map','Map ›'):''}</div>${people.length?`<div class="social-surface">${people.map(p=>`<div class="friend-row training-message-row">${b('groups-person',`<span class="friend-training-dot" aria-hidden="true"></span><strong>${esc(p.name)}</strong>`,'training-contact',attr(p.id))}${messageButton(p)}</div>`).join('')}</div>`:'<p class="small muted">No friends sharing a workout right now.</p>'}`;
 }
 function messageButton(person){
- return action('thread',api.icon('chat'),attr(person.id)+` aria-label="Message ${esc(person.name)}"`,'icon-button friend-message-button');
+ return action('thread',api.icon('friendChat'),attr(person.id)+` aria-label="Message ${esc(person.name)}"`,'icon-button friend-message-button');
 }
 // Preview conversations belong only to this open app instance.
 const previews=new Map();

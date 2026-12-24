@@ -58,3 +58,9 @@ The web gate, UI checks, friend-profile browser regression and owner-profile cou
 The Social envelope opens Messages. A separate bubble beside each friend in Working out now and All friends opens their conversation directly. Local friends accept a text-first preview held in memory until reload. Connected accounts use the existing authenticated plan and reply contracts. Core and manual use `20261224-friend-shortcuts-1`, with viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, and offline queues remain compatible.
 
 The web gate and UI checks passed. Disposable Chrome tests covered both shortcut locations, returning through the inbox, profile navigation, two connected accounts, existing plan replies and responsive layouts. A v275 upgrade preserved an active set and synced a queued edit. This checkpoint precedes publication. The owner operations guide records the web deployment and backup verification.
+
+## v277 · 24 December 2026 · Friends list status and message icons
+
+Working out now shows a green dot, the name and a rounded grey message shortcut. Shared gym details remain available through Map and the friend profile. All friends anchors the training dot at the avatar’s lower-right corner and exposes its meaning to screen readers. Both shortcuts retain a 44-pixel tap target. Core and manual use `20261224-friend-rows-1`, with viewer `20261219-shared-periods-viewer-1`.
+
+The web and UI checks passed. Disposable browser tests measured avatar dot placement, icon colour and tap targets, opened both messaging shortcuts, and checked two-account presence updates, privacy and offline behavior. A v276 upgrade preserved an active set and synced a queued edit. Web schema 8, native schema 6 and APIs remain compatible. This source checkpoint precedes publication. The owner operations guide records deployment and backup verification.
