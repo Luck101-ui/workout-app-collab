@@ -515,6 +515,21 @@
 .message-entry p{margin:6px 0;white-space:pre-wrap}
 .message-entry .sharing-card{background:transparent;padding:8px 0}
 .message-entry .text-button{font-size:.8rem}
-.message-compose{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;width:100%}
-.message-compose small{grid-column:1/-1}
-.message-compose label{min-width:0;margin:0}
+.message-sheet .sheet-content{min-height:0}
+.message-sheet :is([data-message-list],.message-timeline):has(>.message-empty){height:100%;display:grid;place-items:center}
+.message-empty{width:min(100%,24rem);display:grid;justify-items:center;text-align:center;gap:10px;padding:20px 12px}
+.message-empty>.icon,.message-empty>.friend-avatar{width:68px;height:68px;margin-bottom:6px;border-radius:50%;background:var(--deep)}
+.message-empty>.icon{padding:16px;color:var(--blue);background:var(--blue-soft)}
+.message-empty h3{margin:0;font-size:1.28rem;letter-spacing:-.025em;overflow-wrap:anywhere}
+.message-empty p{margin:0;color:var(--muted);font-size:.91rem;line-height:1.45}
+.message-empty .secondary{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:44px;padding-inline:18px;border-radius:999px}
+.message-sheet .message-entry[data-side=out]{background:var(--blue-soft);border-bottom-right-radius:5px}
+.message-entry a{color:var(--text);text-decoration:underline}
+.message-compose{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;width:100%}
+.message-compose small{grid-column:1/-1;overflow-wrap:anywhere}
+.message-compose input{width:100%;min-width:0;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--deep);color:var(--text)}
+.message-compose button:is(.primary,.icon-button){display:grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;border-radius:50%}
+.message-compose .icon-button{color:var(--text);background:var(--deep)}
+.message-compose .primary{font-size:1.4rem}
+.message-compose .primary:disabled{color:var(--muted);background:var(--deep);opacity:1}
+.message-sheet .sheet-footer{padding-top:8px;margin-top:4px}

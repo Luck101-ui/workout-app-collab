@@ -3,6 +3,7 @@ import json
 import re
 import uuid
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from database import APIError, boolean, integer, ident, obj, string, validate_set
 
@@ -58,11 +59,21 @@ def require(ok, message='This connection is unavailable.', status=403):
         raise APIError(status, 'sharing', message)
 
 
-def clean(value, limit=160, optional=False):
+def clean(value, limit=160, optional=False, web_links=False):
     text = string(value, 'Shared text', limit, empty=optional).strip()
-    require(not re.search(r'://|www\.|\b\w+\.(?:com|net|org|io|au)\b|[\x00-\x1f\u202a-\u202e]|'
-                          r'\b(?:fuck|cunt|nigger|kys|kill yourself|rape)\b', text, re.I),
-            'Remove links or offensive language before sharing.', 400)
+    require(not re.search(r'[\x00-\x1f\u202a-\u202e]|\b(?:fuck|cunt|nigger|kys|kill yourself|rape)\b',
+                          text, re.I), 'Remove offensive language or control characters before sharing.', 400)
+    for word in text.split():
+        if web_links and re.match(r'https?://', word, re.I):
+            try:
+                parsed = urlsplit(word)
+                valid = parsed.hostname and parsed.port != 0 and parsed.username is None
+            except ValueError:
+                valid = False
+            require(valid and not re.search(r'[<>"\\]', word), 'Enter a valid web link.', 400)
+        else:
+            require(not re.search(r'://|www\.|\b\w+\.(?:com|net|org|io|au)\b', word, re.I),
+                    'Use a full http or https link in a message.' if web_links else 'Remove links before sharing.', 400)
     return text
 
 
@@ -257,11 +268,8 @@ class Sharing:
             require(peer in mutual and not blocked(c, me, peer))
             if action == 'reply':
                 require(options['inbox'] and prefs(peer)['inbox'], 'Both friends must allow messages.')
-                require(c.execute("""SELECT 1 FROM social_items WHERE NOT hidden AND
-                    ((sender=? AND recipient=?) OR (sender=? AND recipient=?)) LIMIT 1""",
-                    (me,peer,peer,me)).fetchone(), 'Share a template or weekly plan to start this conversation.')
-                body = clean(data.get('body'), 1000)
-                require(body, 'Write a reply first.', 400)
+                body = clean(data.get('body'), 1000, web_links=True)
+                require(body, 'Write a message first.', 400)
                 nonce = ident(data.get('nonce'), 'Message identifier')
                 quote = data.get('quote')
                 if quote is not None:

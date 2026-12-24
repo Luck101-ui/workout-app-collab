@@ -110,18 +110,42 @@ function localFriends(){
  const social=window.WorkoutGroupsStore.get();
  return social?window.WorkoutGroups.friendDirectory(social).sections.flatMap(section=>section.people).filter(person=>!peerId(person.id)):[];
 }
-function previewRows(){
- return localFriends().filter(person=>previews.has(person.id))
-  .sort((a,b)=>previews.get(b.id).at(-1).time-previews.get(a.id).at(-1).time)
-  .map(person=>action('thread',`<span class="friend-identity"><strong>${esc(person.name)}</strong><small>Preview · ${esc(previews.get(person.id).at(-1).body)}</small></span>`,attr(person.id),'message-row')).join('');
+function avatar(person){
+ return window.WorkoutAvatars.markup(window.WorkoutContactPhotos.display(person),'friend-avatar');
 }
+function contact(id,name){
+ const social=window.WorkoutGroupsStore.get();
+ return (social&&window.WorkoutGroups.people(social).find(p=>p.id===id))||{id,name};
+}
+function httpLink(text){
+ if(!/^https?:\/\/[^\s<>"\\]+$/i.test(text))return '';
+ try{const url=new URL(text);return url.hostname&&!url.username&&!url.password?url.href:'';}catch{return '';}
+}
+function messageText(body){
+ return body.split(/(\s+)/).map(word=>{
+  const href=httpLink(word);
+  return href?`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(word)}</a>`:esc(word);
+ }).join('');
+}
+function emptyMessage(mark,title,detail,control=''){
+ return `<div class="message-empty">${mark}<h3>${esc(title)}</h3>${detail?`<p>${esc(detail)}</p>`:''}${control}</div>`;
+}
+const newMessage=()=>action('new-message',api.icon('edit')+'New message','','secondary');
+const backButton=()=>b('close-modal',api.icon('back'),'icon-button','aria-label="Back"');
 function previewThread(m){
  const person=localFriends().find(p=>p.id===m.id);
  if(!person)return api.sheet('Messages','<p>Friend unavailable.</p>');
  const items=previews.get(m.id)||[];
- return window.WorkoutUI.sheet({title:person.name,large:true,headerLeft:b('close-modal','‹ Back','text-button'),
-  body:'<p class="sheet-note">Local preview. Messages stay on this device until you reload the app.</p>'+items.map(item=>`<article class="message-entry" data-side="out"><small>You · ${esc(messageTime(item.time/1000))}</small><p>${esc(item.body)}</p></article>`).join(''),
-  footer:`<div class="message-compose"><label class="field">Message<input id="friend-message-draft" maxlength="1000" autocomplete="off"></label>${action('preview-message','Send','','primary')}</div>`});
+ const note='Local preview · Clears on reload';
+ const body=items.length?`<p class="sheet-note">${note}</p>`+items.map((item,i)=>
+  `<article class="message-entry" data-side="out"><small>You · ${esc(messageTime(item.time/1000))}</small>${item.card?
+   action('local-card',esc(item.card.name)+' ›',`data-index="${i}"`,'sharing-card'):`<p>${messageText(item.body)}</p>`}</article>`).join(''):
+  emptyMessage(avatar(person),'Message '+person.name,note);
+ return threadSheet(person.name,body,composer(m));
+}
+function threadSheet(name,body,footer){
+ return window.WorkoutUI.sheet({title:name,large:true,className:'message-sheet',headerLeft:backButton(),
+  body:`<div class="message-timeline" data-message-timeline>${body}</div>`,footer});
 }
 function header(){
  return action('inbox',api.icon('envelope')+'<span data-share-count aria-hidden="true"></span>','aria-label="Messages" title="Messages"','icon-button social-inbox' );
@@ -258,31 +282,61 @@ const messageTime=value=>{
   date.toLocaleDateString([],{month:'short',day:'numeric',...(date.getFullYear()!==today.getFullYear()?{year:'numeric'}:{})});
 };
 function conversations(m,s){
- const contacts=window.WorkoutGroups.people(window.WorkoutGroupsStore.get());
- return (m.threads||[]).map(row=>{
+ const rows=(s?m.threads||[]:[]).flatMap(row=>{
   const p=friend(row.peer,s);
-  if(!p)return '';
-  const id='presence:'+p.id,person=contacts.find(v=>v.id===id)||{id,name:p.name};
-  const avatar=window.WorkoutAvatars.markup(window.WorkoutContactPhotos.display(person),'friend-avatar');
+  if(!p)return [];
   const snippet=(row.sender===s.me.id?'You · ':'')+(row.kind?(row.kind==='weekly'?'Weekly plan · ':'Template · '):'')+row.snippet;
-  return action('thread',avatar+`<span class="friend-identity"><strong>${esc(p.name)}</strong><small>${esc(snippet)}</small></span><span class="message-meta">${esc(messageTime(row.created))}${row.unread?`<strong>${row.unread} unread</strong>`:''}</span>`,attr(id),'message-row');
- }).join('')||(previewRows()?'':'<p>Tap a message bubble in Friends to open a conversation.</p>');
+  return [{person:contact('presence:'+p.id,p.name),time:row.created,snippet,unread:row.unread}];
+ });
+ for(const person of localFriends()){
+  const last=previews.get(person.id)?.at(-1);
+  if(last)rows.push({person,time:last.time/1000,snippet:'Preview · '+(last.card?.name||last.body)});
+ }
+ return rows.sort((a,b)=>b.time-a.time).map(({person,time,snippet,unread})=>
+  action('thread',avatar(person)+`<span class="friend-identity"><strong>${esc(person.name)}</strong><small>${esc(snippet)}</small></span><span class="message-meta">${esc(messageTime(time))}${unread?`<strong>${unread} unread</strong>`:''}</span>`,attr(person.id),'message-row')).join('')||
+  emptyMessage(api.icon('friendChat'),'No conversations yet','Choose a friend to send your first message.',newMessage());
+}
+function inbox(m,s){
+ return window.WorkoutUI.sheet({title:'Messages',large:true,className:'message-sheet',
+  headerLeft:s?action('preferences',api.icon('settings'),'aria-label="Sharing options"','icon-button'):'',
+  headerRight:action('new-message',api.icon('edit'),'aria-label="Compose message"','icon-button'),
+  body:`<div data-message-list>${conversations(m,s)}</div>`});
+}
+function recipients(s){
+ const connected=(s?.friends||[]).filter(p=>p.mutual).map(p=>contact('presence:'+p.id,p.name));
+ const row=p=>action('thread',avatar(p)+`<span class="friend-identity"><strong>${esc(p.name)}</strong></span>`,attr(p.id),'message-row');
+ const group=(name,people)=>people.length?`<h3>${name}</h3>${people.map(row).join('')}`:'';
+ return group('Friends',connected)+group('Local previews',localFriends())||'<p>Add a friend in Friends to start a conversation.</p>';
 }
 function timeline(m,s){
+ if(!m.items.length){
+  const p=friend(m.peer,s);
+  return emptyMessage(avatar(contact('presence:'+m.peer,p.name)),'Message '+p.name,'');
+ }
  return (m.more?action('older','Load older messages'):'')+m.items.map(x=>{
   const mine=x.sender===s.me.id,card=x.card&&JSON.parse(x.card);
   const stamp=new Date(x.created*1000).toLocaleString();
   const content=card?action('preview',`<small>${card.kind==='weekly'?'Weekly plan':'Template'}</small><strong>${esc(card.name)}</strong>${card.message?`<span>${esc(card.message)}</span>`:''}<span>${x.saved?'Saved to library':'Preview'}</span>`,attr(x.id),'sharing-card')+
    action('quote','Reply to this plan',attr(x.id)):
-   (x.quote?`<small>${x.quoted?'Re: '+esc(x.quoted.name)+' · '+esc(new Date(x.quoted.created*1000).toLocaleString()):'Shared plan unavailable'}</small>`:'')+`<p>${esc(x.body)}</p>`+
+   (x.quote?`<small>${x.quoted?'Re: '+esc(x.quoted.name)+' · '+esc(new Date(x.quoted.created*1000).toLocaleString()):'Shared plan unavailable'}</small>`:'')+`<p>${messageText(x.body)}</p>`+
    (mine?'':action('report','Report',attr('presence:'+m.peer)+` data-item="${esc(x.id)}"`));
   return `<article class="message-entry" data-side="${mine?'out':'in'}"><small>${mine?'You':esc(friend(m.peer,s)?.name||'Friend')} · ${esc(stamp)}</small>${content}</article>`;
- }).join('')||'<p>Send a template or weekly plan to start this conversation.</p>';
+ }).join('');
 }
 function composer(m,s){
- if(!m.items?.length||!friend(m.peer,s)?.accepts||!s.options.inbox)return '';
- return `<div class="message-compose">${m.quote?`<small>Replying to ${esc(m.quote.name)} · ${esc(messageTime(m.quote.created))} ${action('unquote','Cancel')}</small>`:''}
- <label class="field">Reply<input id="friend-message-draft" maxlength="1000" autocomplete="off" value="${esc(m.draft||'')}"></label>${action('reply','Send','aria-label="Send reply"','primary')}</div>`;
+ const local=m.type==='share-local-thread';
+ if(!local&&(!friend(m.peer,s)?.accepts||!s?.options.inbox))return '<p class="sheet-note">Both friends need to allow messages in Sharing options.</p>';
+ const quote=m.quote?`<small>Replying to ${esc(m.quote.name)} ${action('unquote','Cancel')}</small>`:'';
+ const link=m.link?`<small>${esc(m.link)} ${action('unlink','Remove link')}</small>`:'';
+ const plus=action('attachments',api.icon('plus'),'aria-label="Add attachment" aria-haspopup="dialog"','icon-button');
+ const send=action(local?'preview-message':'reply','↑','aria-label="Send"'+(m.draft?.trim()||m.link?'':' disabled'),'primary');
+ return `<div class="message-compose">${quote}${link}${plus}<input id="friend-message-draft" aria-label="Message" placeholder="Message…" maxlength="1000" autocomplete="off" value="${esc(m.draft||'')}">${send}</div>`;
+}
+function outgoing(m){
+ const body=[m.draft?.trim(),m.link].filter(Boolean).join(' ');
+ if(!body)throw Error('Write a message first.');
+ if(body.length>1000)throw Error('Keep the message and link within 1,000 characters.');
+ return body;
 }
 const messageList=m=>m?.type==='share-inbox'&&!m.kind;
 let refreshingMessages=false,interaction=0;
@@ -313,7 +367,10 @@ async function refreshMessages(){
 }
 document.addEventListener('input',event=>{
  if(event.target.id==='friend-message-draft'){
-  const m=api.getModal();if(m?.type==='share-thread'){m.draft=event.target.value;m.nonce=null;}
+  const m=api.getModal();if(m?.type==='share-thread'||m?.type==='share-local-thread'){
+   m.draft=event.target.value;m.nonce=null;
+   event.target.parentElement.querySelector('.primary').disabled=!m.draft.trim()&&!m.link;
+  }
  }
 });
 function dismissedShares(){
@@ -359,11 +416,11 @@ document.addEventListener('input',event=>{
  m.query=event.target.value;document.querySelector('[data-received-items]').innerHTML=receivedRows(m,s);
 });
 function compose(m,s){
- if(!s.options.inbox)return '<p>Turn on plan sharing in Sharing options first.</p>';
- const choices=planChoices(),friends=s.friends.filter(p=>p.accepts);
- if(!friends.length)return '<p>Both friends need to exchange activity codes and allow plan sharing.</p>'+b('presence-open','Activity sharing','text-button');
+ if(s&&!s.options.inbox)return '<p>Turn on plan sharing in Sharing options first.</p>';
+ const choices=planChoices(),locked=m.returnTo?.type.endsWith('thread'),friends=s?.friends.filter(p=>p.accepts)||[];
+ if(!locked&&!friends.length)return '<p>Both friends need to exchange activity codes and allow plan sharing.</p>'+b('presence-open','Activity sharing','text-button');
  if(!choices.length)return '<p>Save a template or weekly plan to your library first.</p>';
- return `<label class="field">Friend<select data-plan-friend><option value="">Choose a friend</option>${friends.map(p=>`<option value="${esc(p.id)}" ${p.id===m.peer?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
+ return (locked?'':`<label class="field">Friend<select data-plan-friend><option value="">Choose a friend</option>${friends.map(p=>`<option value="${esc(p.id)}" ${p.id===m.peer?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`)+`
  <label class="field">Training plan<select data-plan-choice>${choices.map(({kind,x},i)=>`<option value="${i}" ${x.id===m.id&&kind===m.kind?'selected':''}>${kind==='weekly'?'Weekly plan':'Template'} · ${esc(x.name)}</option>`).join('')}</select></label>
  <label class="field">Message (optional)<textarea maxlength="240" data-plan-message>${esc(m.note||'')}</textarea></label>
  <p>Includes exercise and set targets, loads, rest and schedule. Private notes and equipment stay here. Recipients can keep their own copy. Share only plans you have permission to send.</p>
@@ -375,7 +432,13 @@ function modal(m){
  if(m.type==='share-partner')return partnerPicker(m,s);
  if(m.type==='share-live-workout')return api.sheet(m.name+'’s live workout'+(peerId(m.id)?'':' (demo)'),`<div data-live-workout-details>${liveWorkoutDetails(m.id)}</div>`);
  if(m.type==='share-local-thread')return previewThread(m);
- if(m.type==='share-inbox'&&!m.kind&&!s)return sheet('Messages',previewRows()||'<p>Tap the message bubble beside a friend to start a conversation.</p>');
+ if(m.type==='share-inbox'&&!m.kind)return inbox(m,s);
+ if(m.type==='share-recipients')return window.WorkoutUI.sheet({title:'New message',large:true,headerLeft:backButton(),body:recipients(s)});
+ if(m.type==='share-attachments')return api.sheet('Add attachment',action('link','Web link','','settings-link')+action('compose','Workout template or weekly plan','','settings-link'));
+ if(m.type==='share-link')return api.sheet('Web link','<label class="field">Link<input data-message-url type="url" placeholder="https://example.com" autocomplete="off"></label>',action('attach-link','Add to message','','primary full'));
+ if(m.type==='share-compose'&&m.local)return sheet('Choose a plan',compose(m,null));
+ if(m.type==='share-review'&&m.local)return sheet('Review plan',preview(m.card)+action('local-send','Add to preview','','primary full'));
+ if(m.type==='share-local-card')return sheet(m.card.name,preview(m.card));
  if(m.type==='share-options')return sheet('Friend options',options(m));
  if(m.type==='share-map')return sheet('Working out now','<div data-gym-list>'+mapContent(m)+'</div>');
  if(m.type==='share-inbox'&&m.kind)return sheet(m.kind==='weekly'?'Weekly-plan library':'Template library',receivedLibrary(m,s));
@@ -383,12 +446,8 @@ function modal(m){
  switch(m.type){
  case 'share-preferences':return sheet('Sharing options',preferences(s));
  case 'share-checkin':return sheet('Share gym',checkin(s));
- case 'share-inbox':return sheet('Messages',`<div class="row">${action('compose','Send plan')}${action('preferences','Sharing options')}</div><div data-message-list>${conversations(m,s)}</div>${previewRows()}`);
- case 'share-thread':return window.WorkoutUI.sheet({title:friend(m.peer,s)?.name||'Conversation',large:true,
-  headerLeft:b('close-modal','‹ Back','text-button'),
-  headerRight:friend(m.peer,s)?.mutual?action('compose','Send plan',attr('presence:'+m.peer)):'',
-  body:friend(m.peer,s)?.mutual?`<div class="message-timeline" data-message-timeline>${timeline(m,s)}</div>`:'<p>This conversation is unavailable.</p>',
-  footer:composer(m,s)});
+ case 'share-thread':return friend(m.peer,s)?.mutual?threadSheet(friend(m.peer,s).name,timeline(m,s),composer(m,s)):
+  sheet('Messages','<p>This conversation is unavailable.</p>');
  case 'share-compose':return sheet('Send to friend',compose(m,s));
  case 'share-review':return sheet('Review plan',preview(m.card)+action('send','Send to '+esc(friend(m.peer)?.name||'friend'),'','primary full'));
  case 'share-preview':{
@@ -436,13 +495,44 @@ async function handle(key,d){
    return true;
   }
   if(op==='thread'&&!peer){
-   if(localFriends().some(person=>person.id===d.id))await show('local-thread',{id:d.id});
+   if(localFriends().some(person=>person.id===d.id))await show('local-thread',{id:d.id,returnTo:m?.type==='share-recipients'?m.returnTo:m});
+   return true;
+  }
+  if(op==='new-message'){show('recipients');return true;}
+  if(op==='attachments'){show('attachments');return true;}
+  if(op==='link'){show('link',{returnTo:m.returnTo});return true;}
+  if(op==='attach-link'){
+   const value=get('[data-message-url]').value.trim();
+   if(!httpLink(value)||value.length>1000)throw Error('Enter a full http or https link, up to 1,000 characters.');
+   Object.assign(m.returnTo,{link:value,nonce:null});api.closeModal();get('#friend-message-draft')?.focus();return true;
+  }
+  if(op==='unlink'){m.link='';m.nonce=null;api.renderModal();get('#friend-message-draft')?.focus();return true;}
+  if(op==='compose'&&m?.type==='share-attachments'){
+   const thread=m.returnTo;
+   show('compose',{returnTo:thread,local:thread.type==='share-local-thread',peer:thread.peer});return true;
+  }
+  if(op==='review'){
+   const to=get('[data-plan-friend]')?.value??m.peer;
+   if(!m.local&&!to)throw Error('Choose a friend.');
+   const selected=planChoices()[Number(get('[data-plan-choice]').value)];
+   if(!selected)throw Error('Choose a saved plan.');
+   const {kind,x}=selected,card=makeCard(kind,x);
+   card.message=get('[data-plan-message]').value.trim();
+   Object.assign(m,{id:x.id,kind,note:card.message,peer:to});
+   show('review',{card,local:m.local,peer:to});return true;
+  }
+  if(op==='local-card'){show('local-card',{card:previews.get(m.id)[Number(d.index)].card});return true;}
+  if(op==='local-send'){
+   const thread=m.returnTo.returnTo,items=previews.get(thread.id)||[];
+   items.push({card:m.card,time:Date.now()});previews.set(thread.id,items);
+   m.returnTo=thread;api.closeModal();
+   const scroll=get('.sheet-content');if(scroll)scroll.scrollTop=scroll.scrollHeight;
    return true;
   }
   if(op==='preview-message'){
    if(m?.type!=='share-local-thread'||!localFriends().some(person=>person.id===m.id))return true;
-   const body=get('#friend-message-draft').value.trim();
-   if(!body)throw Error('Write a message first.');
+   const body=outgoing(m);
+   Object.assign(m,{draft:'',link:''});
    const items=previews.get(m.id)||[];
    items.push({body,time:Date.now()});previews.set(m.id,items);
    api.renderModal();get('#friend-message-draft')?.focus();
@@ -495,8 +585,9 @@ async function handle(key,d){
     if(peer){
      const page=await call({action:'thread',peer});
      if(api.getModal()===m){
-      if(messageList(m)){const row=m.threads.find(x=>x.peer===peer);if(row)row.unread=page.peer_unread;}
-      await show('thread',{peer,items:page.items,more:page.more});
+      const list=m?.type==='share-recipients'?m.returnTo:m;
+      if(messageList(list)){const row=list.threads?.find(x=>x.peer===peer);if(row)row.unread=page.peer_unread;}
+      await show('thread',{peer,items:page.items,more:page.more,returnTo:m?.type==='share-recipients'?m.returnTo:m});
       const scroll=get('.sheet-content');if(scroll)scroll.scrollTop=scroll.scrollHeight;
      }
     }else{
@@ -527,12 +618,12 @@ async function handle(key,d){
    m.nonce=null;api.renderModal();get('#friend-message-draft')?.focus();break;
   }
   case 'reply':{
-   const body=(m.draft||'').trim();
-   if(!body)throw Error('Write a reply first.');
+   const body=outgoing(m),sentDraft=m.draft;
    m.nonce||=crypto.randomUUID();
    const page=await call({action:'reply',peer:m.peer,nonce:m.nonce,body,quote:m.quote?.id||null});
    if(api.getModal()!==m)break;
-   if(body===(m.draft||'').trim())Object.assign(m,{draft:'',quote:null});
+   if(sentDraft===m.draft)Object.assign(m,{draft:'',quote:null});
+   m.link='';
    Object.assign(m,{items:page.items,more:page.more,nonce:null,history:false});
    api.renderModal();
    get('.sheet-content').scrollTop=get('.sheet-content').scrollHeight;
@@ -549,20 +640,14 @@ async function handle(key,d){
    if(m===api.getModal())await show('preview',{item});break;
   }
   case 'compose':show('compose',{id:d.id,kind:d.kind,peer});break;
-  case 'review':{
-   const to=get('[data-plan-friend]').value;
-   if(!to)throw Error('Choose a friend.');
-   const {kind,x}=planChoices()[Number(get('[data-plan-choice]').value)];
-   const card=makeCard(kind,x);card.message=get('[data-plan-message]').value.trim();
-   Object.assign(m,{note:card.message,id:x.id,kind,peer:to});show('review',{card,peer:to});break;
-  }
   case 'send':{
    await call({action:'share',card:m.card,peer:m.peer});
    if(m===api.getModal()){
     const parent=m.returnTo?.returnTo;
     if(messageList(parent)||parent?.type==='share-thread'){
      m.returnTo=parent;api.closeModal();
-     if(messageList(parent))parent.threads=(await call({action:'threads'})).threads;
+     const list=messageList(parent)?parent:parent.returnTo;
+     if(messageList(list))list.threads=(await call({action:'threads'})).threads;
      const page=await call({action:'thread',peer:m.peer});
      if(api.getModal()===parent){
       if(parent.type==='share-thread'&&parent.peer===m.peer){Object.assign(parent,{items:page.items,more:page.more,history:false});api.renderModal();}

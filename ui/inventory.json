@@ -8266,6 +8266,7 @@
         "static/reorder.js",
         "static/search-keyboard.js",
         "static/setup.js",
+        "static/sharing.js",
         "static/split-library.js",
         "static/store.js",
         "static/sw.js",
@@ -9896,6 +9897,16 @@
         "static/sharing.js"
       ]
     },
+    "message-empty": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
+      ]
+    },
     "message-entry": {
       "definitions": [
         "static/groups.css"
@@ -9917,6 +9928,16 @@
       ]
     },
     "message-row": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
+      ]
+    },
+    "message-sheet": {
       "definitions": [
         "static/groups.css"
       ],
@@ -12954,6 +12975,7 @@
         "static/anatomy/viewer.css",
         "static/effort.css",
         "static/focus-widgets.css",
+        "static/groups.css",
         "static/motion.css",
         "static/onboarding.css",
         "static/planner.css",
@@ -12979,6 +13001,7 @@
         "static/friend-profile.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
+        "static/groups.css",
         "static/groups.js",
         "static/import-ui.js",
         "static/library-browser.js",
@@ -15682,6 +15705,7 @@
       "definitions": [
         "static/effort.css",
         "static/element-help.css",
+        "static/groups.css",
         "static/library-browser.css",
         "static/onboarding.css",
         "static/style.css"
@@ -15694,6 +15718,7 @@
         "static/effort.css",
         "static/element-help.css",
         "static/gestures.js",
+        "static/groups.css",
         "static/import-ui.js",
         "static/library-browser.css",
         "static/library-browser.js",
@@ -15721,6 +15746,7 @@
     },
     "sheet-footer": {
       "definitions": [
+        "static/groups.css",
         "static/library-browser.css",
         "static/style.css",
         "static/themes.css"
@@ -15729,6 +15755,7 @@
       "references": [
         "static/app.js",
         "static/dashboard-browser.js",
+        "static/groups.css",
         "static/library-browser.css",
         "static/style.css",
         "static/themes.css"
@@ -18611,6 +18638,7 @@
         "static/manual-reader.js",
         "static/set-keypad.css",
         "static/set-keypad.js",
+        "static/sharing.js",
         "static/startup.js"
       ]
     },
@@ -19499,6 +19527,7 @@
         "static/friend-profile.js",
         "static/gestures.js",
         "static/groups-ui.js",
+        "static/groups.css",
         "static/import-ui.js",
         "static/index.html",
         "static/library-browser.css",
@@ -19548,6 +19577,7 @@
         "tests/test_ui_app_browser.cjs",
         "tests/test_shared_picker_sheets_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
+        "tests/test_friend_presence_browser.cjs",
         "tests/test_sheet_navigation_browser.cjs",
         "tests/test_compact_menus_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
@@ -19557,7 +19587,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 220,
+      "classCount": 222,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",

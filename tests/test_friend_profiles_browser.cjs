@@ -20,6 +20,19 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
   }));
  }
 
+ await p.locator('[data-action=share-inbox]').click();
+ await p.getByText('No conversations yet').waitFor();
+ await p.screenshot({path:out+'/empty-inbox.png'});
+ await p.getByRole('button',{name:'New message',exact:true}).click();
+ await p.locator('#modal-root .message-row').filter({hasText:'Jess'}).click();
+ assert(await p.getByRole('button',{name:'Send',exact:true}).isDisabled());
+ await p.screenshot({path:out+'/empty-thread.png'});
+ await p.getByRole('button',{name:'Add attachment'}).click();
+ await p.getByRole('button',{name:'Web link'}).click();
+ await p.locator('[data-message-url]').fill('https://example.org/preview');
+ await p.getByRole('button',{name:'Add to message'}).click();
+ await p.getByRole('button',{name:'Remove link'}).click();
+ await close();await close();
  await messageJess.first().click();
  await p.getByLabel('Message',{exact:true}).fill('Still at the gym?');
  await p.getByRole('button',{name:'Send',exact:true}).click();

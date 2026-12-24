@@ -98,10 +98,20 @@ class Sharing(unittest.TestCase):
         self.assertEqual(owner,self.presence('state','jess')[1]['friends'][0]['id'])
         self.assertEqual([],self.presence('inbox','jess')[1]['items'])
 
+    def test_first_message_and_web_links(self):
+        self.mutual()
+        for i, body in enumerate(('Hello!', 'Try https://example.org/plan?a=1&b=2')):
+            request = dict(peer=self.peer, body=body, nonce='first-'+str(i))
+            for _ in range(2):
+                page = self.presence('reply', **request)[1]
+                self.assertEqual(i+1, len(page['items']))
+        self.assertEqual(2, self.presence('threads','jess')[1]['threads'][0]['unread'])
+        for url in ('ftp://example.org', 'https://', 'https://user@example.org/path'):
+            self.assertEqual(400,self.presence('reply',peer=self.peer,body=url,nonce='bad-url')[0])
+
     def test_conversation_access_quotes_paging_and_moderation(self):
         self.mutual()
         reply = dict(peer=self.peer,body='Thursday?',nonce='first-reply')
-        self.assertEqual(403,self.presence('reply',**reply)[0])
         self.presence('share',peer=self.peer,card=self.card())
         item = self.presence('inbox')[1]['items'][0]
         self.assertEqual(403,self.presence('reply',**reply,quote='unknown')[0])

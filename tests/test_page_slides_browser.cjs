@@ -127,7 +127,7 @@ const {chromium} = require('playwright');
    await p.locator('[data-action=groups-section][data-view=friends]').click();
    await checkSheet(()=>click('share-inbox'),'Messages',close);
    await checkSheet(()=>p.getByRole('button',{name:'Message Jess',exact:true}).first().click(),'Jess',
-    ()=>panel.locator('[data-action=close-modal]').filter({hasText:'Back'}).click());
+    ()=>panel.getByRole('button',{name:'Back',exact:true}).click());
    // A future caller mistakenly nominates an ordinary sheet as a page.
    // Wait for the real inbox render inside the nominated update.
    await checkSheet(()=>p.evaluate(()=>WorkoutMotion.navigatePage(1,()=>new Promise(resolve=>{

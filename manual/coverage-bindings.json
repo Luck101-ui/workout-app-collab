@@ -1,4 +1,9 @@
 {
+  "attribute.messageUrl": {
+    "entry": "action.share-inbox",
+    "disposition": "shared",
+    "reason": "The attachment field adds a web link to a message draft."
+  },
   "form.alpha-login": {
     "entry": "alpha.login",
     "disposition": "shared",
