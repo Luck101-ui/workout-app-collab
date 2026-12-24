@@ -16,7 +16,7 @@ const enabled=()=>connection?.eligible()&&window.WorkoutGroupsUI.enabled();
 const call=payload=>connection.command(payload);
 function show(type,values={}){
  const parent=api.getModal(),open=()=>api.openModal({type:'share-'+type,returnTo:parent,...values});
- return ['inbox','thread','local-thread','preview'].includes(type)?api.navigatePage(1,open):open();
+ return type==='preview'?api.navigatePage(1,open):open();
 }
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 function gym(id,s=live()){

@@ -239,7 +239,8 @@
       ],
       "tests": [
         "tests/test_main_headers_browser.cjs",
-        "tests/test_page_slides_browser.cjs"
+        "tests/test_page_slides_browser.cjs",
+        "tests/test_preset_gallery_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

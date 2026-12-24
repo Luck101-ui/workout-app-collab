@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261224-page-slides-3';
+const APP_RELEASE='20261224-sheet-motion-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1255,9 +1255,7 @@ function prepareTaskSheet(m){
  return owner;
 }
 function navigateSettings(m,section){
- if(section!==m.section)return navigatePage(1,()=>showSettingsSection(m,section));
-}
-function showSettingsSection(m,section){
+ if(section===m.section)return;
  (m.sectionTrail??=[]).push({from:m.section,to:section,scroll:$('.settings-page .sheet-content')?.scrollTop||0});
 
  m.section=section;normalizeSettingsDestination(m);
@@ -1567,14 +1565,13 @@ const pageForwards=new Set([
  'profile-friends','profile-groups','profile-sessions','show-history','training-view','exercises-view','exercise-collection',
  'training-customise','settings-configure','library-browser-edit',
  'library-browser-detail','library-browser-open-added','split-preview','share-open-copy',
- 'dashboard-preset-preview','dashboard-preset-gallery-preview','privacy-open','privacy-data',
- 'open-template-settings','dashboard-feature-settings',
+ 'dashboard-preset-preview','dashboard-preset-gallery-preview',
  'onboarding-launch','onboarding-continue','onboarding-jump','onboarding-guest','onboarding-v2-configure',
  'onboarding-v2-quick-next','onboarding-v2-next','onboarding-v2-jump','onboarding-v2-detailed',
  'onboarding-v2-experience-skip','onboarding-v2-goals-skip'
 ]);
 const pageBacks=new Set(['groups-person-back','groups-back','goal-manager-back','exercise-collections-back',
- 'dashboard-home','library-browser-back','settings-back','onboarding-exit','onboarding-v2-back','onboarding-v2-exit','onboarding-v2-finish']);
+ 'dashboard-home','library-browser-back','onboarding-exit','onboarding-v2-back','onboarding-v2-exit','onboarding-v2-finish']);
 function pageActionDirection(action,el){
  if(pageBacks.has(action))return -1;
  if(pageForwards.has(action))return 1;
@@ -1582,8 +1579,7 @@ function pageActionDirection(action,el){
  if(action==='onboarding-move'||action==='dashboard-preset-gallery-step')return Number(el.dataset.direction||el.dataset.presetStep);
  if(action==='minimize-editor'||action==='save-editor')return state.editor&&!$('.active-workout')?-1:0;
  if(['close-modal','backdrop','task-back','split-browse','dashboard-preset-cancel'].includes(action)){
-  return $('#modal-root .library-destination,#modal-root .onboarding-preview')||
-   ['share-thread','share-local-thread','share-inbox'].includes(state.modal?.type)?-1:0;
+  return $('#modal-root .library-destination,#modal-root .onboarding-preview')?-1:0;
  }
  return 0;
 }

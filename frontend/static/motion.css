@@ -57,3 +57,8 @@ html[data-page-fixed] #app>.active-bar{view-transition-name:workout-resume}
 html[data-page-fixed]::view-transition-group(workout-nav),html[data-page-fixed]::view-transition-group(workout-resume){animation-duration:0s}
 html[data-page-fixed]::view-transition-old(workout-nav),html[data-page-fixed]::view-transition-old(workout-resume){display:none}
 html[data-page-fixed]::view-transition-new(workout-nav),html[data-page-fixed]::view-transition-new(workout-resume){animation:none}
+
+/* A sheet stays anchored while a real page opens above it or slides back off it. */
+html[data-page-underlay="old"]::view-transition-old(root),
+html[data-page-underlay="new"]::view-transition-new(root){animation:none}
+html[data-page-underlay="new"]::view-transition-old(root){z-index:1}

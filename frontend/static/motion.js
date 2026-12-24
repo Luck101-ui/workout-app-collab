@@ -7,28 +7,53 @@ let preference='system';
 const activeAnimations=new Set();
 const pageDuration=300,pageEasing='cubic-bezier(.22,.7,.2,1)';
 let pageChange=null;
+// Classify the mounted presentation, including tall bottom sheets. Only the
+// two explicitly full-screen panels are page destinations in the modal host.
+const fullScreenPanel='.sheet:is(.library-destination,.onboarding-preview)';
+function popupSurface(){
+ return document.querySelector('#modal-root>:not(:has(>'+fullScreenPanel+')), '+
+  '#planner-modal-root>*, #app>.active-workout, .set-pad-dock, dialog[open]');
+}
+function interruptPageForPopup(){
+ if(!pageChange)return;
+ const popup=popupSurface();
+ if(!popup)return;
+ // Back from a full-screen preview can uncover its parent sheet. Only the
+ // outgoing preview moves; a different popup arriving mid-slide interrupts it.
+ if(pageChange.returningPanel&&pageChange.updating&&popup.parentElement.id==='modal-root'){
+  pageChange.underlay=popup;
+ }else if(popup!==pageChange.underlay)releasePageSnapshot();
+}
+function changingPage(){return !!pageChange?.updating&&!pageChange.cancelled&&!popupSurface();}
 // Capture the visible viewport on either side of the feature-owned navigation.
 // Browser snapshots preserve sticky headers, scroll offsets, canvases and focus
 // without putting a second copy of the application's controls in the document.
 async function navigatePage(direction,change,identity){
  const root=document.documentElement;
- if(reduced()||pageChange?.updating)return change();
+ interruptPageForPopup();
+ const fromPopup=popupSurface();
+ if(reduced()||pageChange?.updating||(fromPopup&&direction<0))return change();
  if(pageChange)releasePageSnapshot();
  const before=identity();
- const run={transition:null,updating:true};
+ const returningPanel=direction<0&&!!document.querySelector('#modal-root '+fullScreenPanel);
+ const run={transition:null,animation:null,updating:true,cancelled:false,returningPanel,underlay:null};
  pageChange=run;
  const hasFixedBars=()=>!document.querySelector('.modal-backdrop,.planner-modal-overlay,.screen.editor')&&!!document.querySelector('#app>.bottom-nav');
  root.toggleAttribute('data-page-fixed',hasFixedBars());
  root.dataset.pageSlide=direction<0?'back':'forward';
- const clear=()=>{if(pageChange===run){pageChange=null;delete root.dataset.pageSlide;root.removeAttribute('data-page-fixed');}};
+ if(fromPopup)root.dataset.pageUnderlay='old';else delete root.dataset.pageUnderlay;
+ const clear=()=>{if(pageChange===run){pageChange=null;delete root.dataset.pageSlide;delete root.dataset.pageUnderlay;root.removeAttribute('data-page-fixed');}};
  if(!document.startViewTransition){
   try{
    const result=await change();
-   const node=document.querySelector('#modal-root .sheet')||document.querySelector('#app>.screen');
-   if(node?.animate&&before!==identity()&&!reduced())
-    animate(node,[{translate:(direction*100)+'vw 0'},{translate:'0 0'}],{duration:pageDuration,easing:pageEasing});
+   run.updating=false;
+   const node=document.querySelector('#modal-root '+fullScreenPanel)||document.querySelector('#app>.screen');
+   if(!run.cancelled&&!popupSurface()&&node?.animate&&before!==identity()&&!reduced()){
+    run.animation=animate(node,[{translate:(direction*100)+'vw 0'},{translate:'0 0'}],{duration:pageDuration,easing:pageEasing});
+    run.animation.finished.then(clear,clear);
+   }
    return result;
-  }finally{clear();}
+  }finally{if(!run.animation)clear();}
  }
  let result;
  try{
@@ -36,7 +61,9 @@ async function navigatePage(direction,change,identity){
    result=await change();
    run.updating=false;
    if(!hasFixedBars())root.removeAttribute('data-page-fixed');
-   if(before===identity()||reduced())run.transition.skipTransition();
+   const popup=popupSurface();
+   if(run.cancelled||(popup&&popup!==run.underlay)||before===identity()||reduced())run.transition.skipTransition();
+   else if(popup)root.dataset.pageUnderlay='new';
   });
   run.transition=transition;
   // A skipped transition still executes its update callback exactly once.
@@ -46,7 +73,12 @@ async function navigatePage(direction,change,identity){
   return result;
  }catch(error){clear();throw error;}
 }
-function releasePageSnapshot(){pageChange?.transition?.skipTransition();}
+function releasePageSnapshot(){
+ if(!pageChange)return;
+ pageChange.cancelled=true;
+ pageChange.transition?.skipTransition();
+ pageChange.animation?.cancel();
+}
 const dismissals=new Map();
 const sheetDuration=440;
 function sheetFrames(distance){
@@ -73,7 +105,8 @@ function animate(node,frames,options){const animation=node.animate(frames,option
 const clock=()=>performance.now();
 function enter(node,key,channel='screen'){
  if(!node)return;
- if(pageChange?.updating && (channel==='screen'||channel==='sheet')){settle(node,key,channel);return;}
+ interruptPageForPopup();
+ if((changingPage()||pageChange?.updating&&pageChange.underlay?.contains(node)) && (channel==='screen'||channel==='sheet')){settle(node,key,channel);return;}
  if(channel==='screen'&&tabTransition){settle(node,key,channel);return;}
  const old=tracks.get(channel),now=clock(),sheet=channel.endsWith('sheet'),duration=sheet?sheetDuration:220;
  const closing=sheet&&dismissals.has(node),held=closing?new DOMMatrix(getComputedStyle(node).transform).m42:null;
@@ -373,5 +406,5 @@ window.visualViewport?.addEventListener('resize',scheduleHeader,{passive:true});
 motionQuery?.addEventListener?.('change',applyPreference);
 document.fonts?.ready.then(scheduleHeader);
 try{configure(JSON.parse(localStorage.getItem('workout.settings')||'{}').motion);}catch{configure('system');}
-window.WorkoutMotion=Object.freeze({changingPage:()=>!!pageChange?.updating,navigatePage,releasePageSnapshot,enter,moveMenu,settle,insert,revealWidget,reset,dismiss,cancelDismiss,sheetBusy,bindHeader,configure,reduced,beginTab,moveTab,endTab,holdTab,tabState,tabBusy,cancelTab,completeTab,dashboardEdit,cancelDashboardEdit});
+window.WorkoutMotion=Object.freeze({changingPage,interruptPageForPopup,navigatePage,releasePageSnapshot,enter,moveMenu,settle,insert,revealWidget,reset,dismiss,cancelDismiss,sheetBusy,bindHeader,configure,reduced,beginTab,moveTab,endTab,holdTab,tabState,tabBusy,cancelTab,completeTab,dashboardEdit,cancelDashboardEdit});
 })();

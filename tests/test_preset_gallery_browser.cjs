@@ -21,6 +21,21 @@ const {chromium}=require('playwright');
   await p.goto('http://127.0.0.1:18963');await ready();const original=await prefs(),records=await data();
   await open();assert.equal(await p.locator('.preset-row').count(),1);await explore();assert.equal(await p.locator('[data-starter-card]').count(),31);assert.equal(await prefs(),original);
   const starters=await p.evaluate(()=>[...WorkoutDashboard.starters.filter(s=>s.needsStarter),...WorkoutDashboard.starters.filter(s=>!s.needsStarter)].map(s=>({id:s.id,name:s.name,widgets:WorkoutDashboard.dashboardUnits(s).flatMap(u=>u.widgets)})));
+  // The list is a bottom sheet. Its viewport snapshot stays anchored while
+  // the genuinely full-screen preview slides over it, in either direction.
+  await p.emulateMedia({reducedMotion:'no-preference'});
+  for(const [navigate,stationary,moving] of [
+   [()=>card(starters[0].id).click(),'old','page-enter-right'],
+   [back,'new','page-leave-right']
+  ]){
+   await navigate();
+   await p.waitForFunction(name=>document.getAnimations().some(a=>a.animationName===name),moving);
+   assert.equal(await p.evaluate(side=>{
+    return getComputedStyle(document.documentElement,'::view-transition-'+side+'(root)').animationName;
+   },stationary),'none');
+   await p.waitForFunction(()=>!document.documentElement.dataset.pageSlide);
+  }
+  await p.emulateMedia({reducedMotion:'reduce'});
   // Every full layout preview has the exact ordered widget set and remains non-mutating.
   await card(starters[0].id).focus();await p.keyboard.press('Enter');
   for(let i=0;i<starters.length;i++){

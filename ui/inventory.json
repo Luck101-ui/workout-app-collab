@@ -9027,6 +9027,7 @@
         "static/dashboard-presets.js",
         "static/library-browser.css",
         "static/library-browser.js",
+        "static/motion.js",
         "static/sharing.js"
       ]
     },
@@ -10907,6 +10908,7 @@
       "owner": "ui.help",
       "references": [
         "static/app.js",
+        "static/motion.js",
         "static/onboarding.css",
         "static/onboarding.js",
         "static/setup-preview.js",
@@ -15787,6 +15789,7 @@
         "static/library-browser.css",
         "static/library-browser.js",
         "static/mapping-ui.js",
+        "static/motion.css",
         "static/motion.js",
         "static/needs-widgets.js",
         "static/nutrition-ui.js",
@@ -19296,6 +19299,7 @@
         "static/app.js",
         "static/element-help.css",
         "static/element-help.js",
+        "static/motion.js",
         "static/onboarding.css",
         "static/onboarding.js",
         "static/setup-preview.js",
@@ -19517,7 +19521,8 @@
       "status": "catalogued",
       "tests": [
         "tests/test_main_headers_browser.cjs",
-        "tests/test_page_slides_browser.cjs"
+        "tests/test_page_slides_browser.cjs",
+        "tests/test_preset_gallery_browser.cjs"
       ]
     },
     "ui.planning": {

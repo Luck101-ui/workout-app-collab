@@ -56,7 +56,7 @@ Use `WorkoutUI.sheet({variant:'quick', title, body, className, headingHidden})` 
 
 A child page enters from the right and its parent exits to the left. Back reverses both movements. Use the shared `navigatePage(direction, change)` navigation transaction for new destinations. Pass +1 to open and −1 to return. Commit the route, restore scroll and move keyboard focus inside the callback. Complete remote lookups and save checks before starting the transition. Keep in-place edits, filtering and background refreshes outside it. The device and in-app Reduce Motion settings apply to both directions.
 
-Profile keeps its interactive edge gesture. Bottom navigation and Social section tabs keep their peer navigation behavior. Draggable sheets retain their vertical presentation. A full-screen preview reached through a sheet uses page navigation.
+Profile keeps its interactive edge gesture. Bottom navigation and Social section tabs keep their peer navigation behavior. Messages, conversations, Settings, pickers, and other bottom sheets use the shared sheet spring and downward dismissal. Changing sections inside an open sheet keeps the background stationary. The page-motion coordinator checks the mounted presentation before and after a navigation and cancels an in-flight page slide when a popup opens. This includes the fallback for browsers without viewport snapshots. When a full-screen preview opens above a sheet or Back reveals that sheet, only the full-screen view travels sideways.
 
 ## Profile widget picker
 

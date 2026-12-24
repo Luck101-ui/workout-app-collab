@@ -4,6 +4,7 @@
   const selector='.modal-backdrop:not(.onboarding-backdrop),.planner-modal-overlay,dialog';
   let dialogs=[];
   function sync(changed=[]) {
+    window.WorkoutMotion?.interruptPageForPopup();
     const native=[...document.querySelectorAll('dialog')].filter(d=>d.matches(':modal'));
     dialogs=dialogs.filter(d=>native.includes(d)&&!changed.includes(d));
     for(const d of [...native.filter(d=>!changed.includes(d)),...changed.filter(d=>native.includes(d))])if(!dialogs.includes(d))dialogs.push(d);

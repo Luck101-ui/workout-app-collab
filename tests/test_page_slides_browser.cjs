@@ -72,12 +72,75 @@ const {chromium} = require('playwright');
   assert.equal(await p.locator('html[data-page-slide]').count(),0);
   await click('groups-back');
   await p.emulateMedia({reducedMotion:'no-preference'});
-  await click('settings');
-  const section=p.locator('[data-action=settings-section]').first();
-  await slide(section,false,false);
-  await slide(p.locator('[data-action=settings-back]').first(),true,false);
+  await p.locator('[data-action=groups-section][data-view=friends]').click();
+  // Observe actual vertical keyframes, presented browser snapshots and the
+  // horizontal Web Animations fallback. A skipped snapshot never reaches ready.
+  await p.evaluate(()=>{
+   const native=document.startViewTransition.bind(document),animate=Element.prototype.animate;
+   window.sheetTrace={entries:0,exits:0,slides:0};
+   window.enableSnapshotTest=enabled=>{
+    document.startViewTransition=enabled?callback=>{
+     const transition=native(callback);
+     transition.ready.then(()=>sheetTrace.slides++,()=>{});
+     return transition;
+    }:undefined;
+   };
+   Element.prototype.animate=function(frames,options){
+    const animation=animate.call(this,frames,options);
+    if(frames.some(frame=>String(frame.translate).includes('vw')))sheetTrace.slides++;
+    if(this.matches('.sheet')&&frames[0].transform&&frames.at(-1).transform){
+     const offset=frame=>new DOMMatrix(frame.transform==='none'?undefined:frame.transform).m42;
+     const distance=offset(frames.at(-1))-offset(frames[0]);
+     if(distance < -1)sheetTrace.entries++;
+     if(distance > 1)sheetTrace.exits++;
+    }
+    return animation;
+   };
+  });
+  const panel=p.locator('#modal-root .sheet');
+  async function checkSheet(open,title,back){
+   const before=await p.evaluate(()=>({...sheetTrace}));
+   await open();
+   await p.getByRole('dialog',{name:title,exact:true}).waitFor();
+   await panel.evaluate(el=>Promise.allSettled(el.getAnimations().map(a=>a.finished)));
+   await back();
+   await panel.waitFor({state:'detached'});
+   const after=await p.evaluate(()=>({...sheetTrace}));
+   assert(after.entries>before.entries,title+' rises');
+   assert(after.exits>before.exits,title+' dismisses down');
+   assert.equal(after.slides,before.slides,title+' keeps the viewport stationary');
+  }
+  const close=()=>p.getByRole('button',{name:'Close sheet',exact:true}).click();
+  for(const native of [true,false]){
+   await p.evaluate(enabled=>enableSnapshotTest(enabled),native);
+   await checkSheet(()=>click('share-inbox'),'Messages',close);
+   await checkSheet(()=>p.getByRole('button',{name:'Message Jess',exact:true}).first().click(),'Jess',
+    ()=>panel.locator('[data-action=close-modal]').filter({hasText:'Back'}).click());
+   // A future caller mistakenly nominates an ordinary sheet as a page.
+   // Wait for the real inbox render inside the nominated update.
+   await checkSheet(()=>p.evaluate(()=>WorkoutMotion.navigatePage(1,()=>new Promise(resolve=>{
+    const root=document.getElementById('modal-root');
+    const observer=new MutationObserver(()=>{if(root.querySelector('.sheet')){observer.disconnect();resolve();}});
+    observer.observe(root,{childList:true,subtree:true});
+    document.querySelector('[data-action=share-inbox]').click();
+   }),()=>document.querySelector('#modal-root .sheet')?.getAttribute('aria-label'))),'Messages',close);
+   await click('settings');
+   const section=p.locator('[data-action=settings-section]').first();
+   const title=await panel.getAttribute('aria-label');
+   await section.click();
+   await p.locator('[data-action=settings-back]').first().click();
+   assert.equal(await panel.getAttribute('aria-label'),title);
+   await p.locator('[data-action=settings-close]').last().click();
+   await panel.waitFor({state:'detached'});
+   await click('resume');
+   await p.locator('.active-workout').waitFor();
+   await checkSheet(()=>click('add-exercises'),'Choose exercises',close);
+   await click('minimize-editor');
+   await p.locator('.active-workout').waitFor({state:'detached'});
+   assert.equal(await p.evaluate(()=>sheetTrace.slides),0);
+  }
   assert.deepEqual(errors,[]);
-  console.log('Friend, group and Settings push/back, stationary navigation, scroll return and Reduce Motion passed.');
+  console.log('Friend and group page slides, stationary Messages, Settings and exercise-picker backgrounds, vertical sheet entry/exit, snapshot and fallback guards, scroll return and Reduce Motion passed.');
  } finally {
   await browser?.close();
   server.kill();
