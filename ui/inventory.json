@@ -16922,7 +16922,7 @@
         "static/sharing.js"
       ]
     },
-    "training-detail-link": {
+    "training-detail-button": {
       "definitions": [
         "static/groups.css"
       ],

@@ -52,10 +52,20 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  assert.match(await demoClock.innerText(),/^24:\d{2}$/);
  const sample=await demoClock.innerText();
  await p.waitForFunction(value=>document.querySelector('[data-demo-clock]').textContent!==value,sample);
- const nameBox=await training.locator('strong').boundingBox(),clockBox=await demoClock.boundingBox();
- assert(clockBox.x>=nameBox.x+nameBox.width);
- const gymBox=await training.locator('small').boundingBox();
- assert(gymBox.y>=nameBox.y+nameBox.height-1&&Math.abs(gymBox.x-nameBox.x)<2);
+ assert.equal(await view.innerText(),'View');
+ for(const width of [320,390,430]){
+  await p.setViewportSize({width,height:844});
+  for(const contact of await now.locator('.training-contact').all()){
+   const name=await contact.locator('strong').boundingBox(),gym=await contact.locator('small').boundingBox(),clock=await contact.getByRole('timer').boundingBox();
+   assert(gym.x>=name.x+name.width&&gym.y<name.y+name.height&&name.y<gym.y+gym.height);
+   assert(clock.x>=gym.x+gym.width);
+  }
+  const row=await training.boundingBox(),target=await view.boundingBox(),pill=await view.locator('span').boundingBox();
+  assert(target.y>=row.y+row.height-1&&target.height>=44&&target.width>=44);
+  assert(pill.height<target.height);
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }
+ await p.setViewportSize({width:390,height:844});
  await training.click();
  const profile=p.getByRole('dialog',{name:'Shared profile',exact:true});
  assert(await profile.getByText('Training now',{exact:false}).isVisible());

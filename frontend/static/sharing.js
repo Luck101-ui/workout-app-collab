@@ -43,9 +43,9 @@ function sessionClock(p){
  return `<span class="friend-workout-clock" role="timer" aria-live="off" aria-label="${label}" title="${label}" data-clock-start="${p.startedAt}"${p.demo?' data-demo-clock':''}><span></span></span>`;
 }
 function trainingRow(p){
- const identity=`<span class="friend-identity"><strong>${esc(p.name)}</strong>${p.gymName?`<small>${esc(p.gymName)}</small>`:''}</span>`;
+ const identity=`<span class="friend-identity"><strong>${esc(p.name)}</strong>${p.gymName?`<small title="${esc(p.gymName)}">${esc(p.gymName)}</small>`:''}</span>`;
  const profile=b('groups-person',identity+sessionClock(p),'training-contact',attr(p.id)+' aria-haspopup="dialog"');
- const detail=p.canViewLiveWorkout?b('share-live-workout','View live workout','text-button training-detail-link',attr(p.id)+' aria-haspopup="dialog"'):'';
+ const detail=p.canViewLiveWorkout?b('share-live-workout','<span>View</span>','text-button training-detail-button',attr(p.id)+' aria-label="View live workout" aria-haspopup="dialog"'):'';
  return `<div class="friend-row training-message-row">${profile}${messageButton(p)}${detail}</div>`;
 }
 function trainingSection(title,people){

@@ -114,3 +114,9 @@ Execution opens the current set’s ROM and primary Focus. Each row opens an in-
 Core and manual use `20261224-execution-lists-3`, with viewer `20261219-shared-periods-viewer-1`. The web validator accepts two additional control values in the existing execution field. Web schema 8 and native schema 6 are unchanged. Older sets, strict cues, notes and queued writes retain their values. Use the updated client to edit the new cues. Code recovery must retain a validator that accepts both values.
 
 The web gate, UI audit, execution model and database checks and disposable Chrome keypad, compact-menu and workout-controls tests passed. A v284 upgrade retained an active set with a strict cue and synced a queued edit. The standalone legacy effort fixture also fails before its assertions on the prior source because its mock omits the widget editor. This checkpoint precedes web publication. The owner operating guide records the observed deployment and recovery checks.
+
+## v286 · 24 December 2026 · Inline gym names in Friends
+
+Working out now places each gym beside the person’s name, with the ticking duration and message control to the right. The workout action on the line below is a compact View pill with a 44-pixel minimum touch target and a descriptive accessible name.
+
+Core and manual use `20261224-inline-gym-1`, with viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, existing APIs and offline queues are compatible. The web and UI gates and disposable friend profile and presence browsers passed, including inline alignment at 320, 390 and 430 pixels, direct workout access, focus restoration and messaging. A v285 upgrade retained an active set and synced a queued edit. This source checkpoint precedes web publication. The owner operations guide records the deployed release and backup verification.
