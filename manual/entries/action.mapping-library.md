@@ -1,10 +1,10 @@
 ---
 id: "action.mapping-library"
-title: "Browse full library"
+title: "Choose an exercise library"
 category: "Muscle mapping"
 help: true
 location: "Training → Muscle Mapping"
 ---
-# Browse full library
+# Choose an exercise library
 
-Include all available exercises, including ones you have not performed.
+My exercises shows exercises with completed sets in finished workouts. Switch to Full library to include all available exercises.

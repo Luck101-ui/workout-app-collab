@@ -59,7 +59,12 @@ function homeRows(m,data=api.getData()){
   .filter(r=>m.tab==='all'||r.status===m.tab);
 }
 function scopePicker(m){
- return `<select data-mapping-library aria-label="Exercise library"><option value="mine" ${m.mine?'selected':''}>My exercises</option><option value="all" ${m.mine?'':'selected'}>Full library</option></select>`;
+ const choices=[['mine','My exercises'],['all','Full library']];
+ const controls=choices.map(([scope,label])=>{
+  const selected=m.mine===(scope==='mine');
+  return b('mapping-library',label,selected?'selected':'',`data-scope="${scope}" aria-pressed="${selected}"`);
+ });
+ return `<div class="segmented mapping-home-actions" role="group" aria-label="Exercise library">${controls.join('')}</div>`;
 }
 function search(m){
  return `<label class="search mapping-find">${api.icon('search')}<input type="search" data-mapping-search aria-label="Search exercises" value="${esc(m.query)}" placeholder="Search exercises" autocomplete="off" data-focus="mapping-query"></label>`;
@@ -92,22 +97,20 @@ function personalRow(r,tab){
  return listRow(r,contributionLabel(r),tag);
 }
 function landing(m){
- const all=personalRows(m,api.getData()),rows=visibleRows(m,all),count=all.filter(r=>r.custom).length;
- const heading=count?count+' custom mapping'+(count===1?'':'s'):'Muscle mappings';
- const hint=count?'Your edits take priority over library defaults.':'Tap an exercise to personalise its mapping.';
- const stamp='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5a10 10 0 0 1 14 0M2 12a10 10 0 0 1 1-4m18 0a10 10 0 0 1 1 5M4 17c2-2 1-5 2-7a6.5 6.5 0 0 1 12.5 2c0 3 1 5 2 6M7 20c2-3 2-5 2-8a3 3 0 0 1 6 0q0 6 3 9m-6-9q0 6-2 10m3-4 1.5 4"/></svg>';
- const tabs=[['all','All'],['custom','Custom'],['default','Default']].map(([key,label])=>b('mapping-tab',label,m.tab===key?'selected':'',`data-tab="${key}" aria-pressed="${m.tab===key}"`)).join('');
+ const all=personalRows(m,api.getData()),rows=visibleRows(m,all);
+ const types=['All','Custom','Default'].map(label=>{
+  const value=label.toLowerCase();
+  return `<option value="${value}" ${m.tab===value?'selected':''}>${label}</option>`;
+ }).join('');
  const empty=m.mine&&!all.length?'Exercises appear here after you finish a workout with completed sets.':m.query?'No matching exercises.':m.tab==='custom'?'No custom mappings in this view.':'No exercises in this view.';
  return `<section data-mapping-page>
-  <div class="filters exercise-library-quick-filters mapping-home-actions">${scopePicker(m)}${b('mapping-volume',api.icon('bars')+' Training volume','text-button')}</div>
-  <div class="mapping-summary">${stamp}<div><strong>${heading}</strong><small>${hint}</small></div></div>
-  ${search(m)}<div class="segmented" role="group" aria-label="Mapping type">${tabs}</div>
+  ${scopePicker(m)}
+  <div class="exercise-library-search">
+   ${search(m)}
+   <label class="mapping-type"><select data-mapping-type aria-label="Mapping type">${types}</select>${api.icon('chevron')}</label>
+  </div>
   <div class="mapping-list library-group">${rows.map(r=>personalRow(r,m.tab)).join('')||`<p class="empty compact">${empty}</p>${m.mine?b('mapping-library','Browse full library','text-button full'):''}`}</div>
  </section>`;
-}
-function menu(){
- const body=`<div class="action-list">${b('mapping-review',api.icon('check')+'<span>Review mappings</span>','')}${b('mapping-rules',api.icon('settings')+'<span>Mapping rules</span>','')}</div>`;
- return window.WorkoutUI.sheet({title:'Mapping options',body,variant:'quick',className:'mapping-options',headingHidden:true});
 }
 // Resume only a matching queue in this profile. Never persist unsaved edits here.
 function remember(m,row){
@@ -121,7 +124,7 @@ function openQueue(){
  api.openModal({type:'mapping-home',queue:true,returnTo:page,query:typeof saved.cursor?.query==='string'?saved.cursor.query:'',mine:saved.mine!==false,
   reviewLayer:'groups',
   tab:['pending','deferred','mapped'].includes(saved.tab)?saved.tab:'pending',
-  restoreSelector:'[data-action="mapping-menu"]'});
+  restoreSelector:'[data-action="mapping-review"]'});
 }
 function resumeIndex(m,rows){
  const saved=prefs()?.review;
@@ -134,7 +137,7 @@ function home(m){
  const counts=Object.fromEntries(['pending','deferred','mapped'].map(key=>[key,all.filter(r=>r.status===key).length]));
  const tabs=[['pending','To review'],['deferred','Deferred'],['mapped','Reviewed']].map(([key,label])=>b('mapping-tab',`${label}<span>${counts[key]}</span>`,key===m.tab?'selected':'',`data-tab="${key}" aria-pressed="${m.tab===key}"`)).join('');
  const next=resumeIndex(m,rows)>=0?'Resume review':m.tab==='deferred'?'Review deferred':m.tab==='mapped'?'Revisit reviewed':'Review next';
- const body=`<div class="filters exercise-library-quick-filters mapping-home-actions">${scopePicker(m)}</div>
+ const body=`${scopePicker(m)}
   ${m.mine?'<p class="sheet-note">Exercises with completed sets in finished workouts.</p>':''}
   ${m.onlyIds?b('mapping-all','Show all exercises','text-button'):''}
   <div class="mapping-tabs" role="group" aria-label="Mapping review lists">${tabs}</div>
@@ -142,8 +145,9 @@ function home(m){
   ${search(m)}
   ${rows.length?b('mapping-next',next,'primary full'):''}
   <div class="mapping-list library-group">${rows.map(r=>listRow(r,r.status==='deferred'?(M.reviewed(r.record.muscle_attribution)?'Accepted · deferred edits':'Deferred'):M.proposal(r.e)?.attention&&r.status==='pending'?'Check details':contributionLabel(M.personalisation(r.e,r.record.muscle_attribution)))).join('')||'<p class="empty compact">No exercises in this list.</p>'}</div>`;
+ const rules=m.queue?b('mapping-rules','Mapping rules','text-button full','aria-haspopup="dialog"'):'';
  const footer=undo&&(withSetups()||undo.setupKey===M.setupKey(null))?b('mapping-undo','Undo last review','text-button full'):'';
- return api.sheet('Review mappings',body,footer,true,'','large-task-sheet');
+ return api.sheet('Review mappings',body,footer+rules,true,'','large-task-sheet');
 }
 function makeNavigation(id,setup,parent,continuous){
  const data=api.getData(),home=parent?.type==='mapping-home'?parent:null;
@@ -297,7 +301,7 @@ function rules(){const p=prefs(),data=api.getData();return api.sheet('Muscle gro
 function volumeContent(m,data=api.getData()){const v=M.volume(data.sessions,Date.now(),m.days||7),fractional=prefs().fractional;return `<div class="segmented" role="group" aria-label="Mapping volume period">${[7,30].map(d=>b('mapping-period',`${d} days`,m.days===d?'selected':'',`data-days="${d}"`)).join('')}</div><p class="sheet-note">${v.eligible-v.unknown} of ${v.eligible} working sets have reviewed volume mappings. ${v.unknown} remain unknown.</p>${window.WorkoutTaxonomy.groups.map(g=>{const r=v.groups[g.id];if(!r.direct&&!r.indirect&&!r.none)return '';return `<details class="mapping-muscle-group"><summary><strong>${esc(g.body_region)} → ${esc(g.label)}</strong><span>${r.direct} direct · ${r.indirect} indirect</span></summary>${fractional?`<p>${r.direct+r.indirect*.5} estimated equivalent sets</p>`:''}${r.none?`<p>${r.none} involvement-only sets</p>`:''}${v.targets[g.id]&&(v.targets[g.id].direct||v.targets[g.id].indirect||v.targets[g.id].none)?`<p>Group accounting: ${v.targets[g.id].direct} direct · ${v.targets[g.id].indirect} indirect · ${v.targets[g.id].none} involvement only. See separately reviewed anatomical detail below; group credit is never distributed to members.</p>`:''}<ul>${g.targets.filter(id=>{const t=v.targets[id];return t&&(t.direct||t.indirect||t.none);}).map(id=>{const t=v.targets[id];return `<li>${esc(M.options.find(t=>t.entity_id===id)?.label)}: ${t.direct} direct · ${t.indirect} indirect${t.none?` · ${t.none} involvement only`:''}</li>`;}).join('')}</ul></details>`;}).join('')||'<p class="empty compact">No reviewed training volume in this period.</p>'}<p class="small muted">Group totals count sets involving any member, without distributing collection-level credit to individual muscles. Older role-only records remain unknown until separately reviewed; current library edits do not rewrite history.</p>${api.enabled()?b('mapping-review-volume','Review exercises','secondary full'):''}`;}
 function volumeView(m){return api.sheet('Training volume',volumeContent(m),'',true);}
 function volumePanel(data){return `<h2>Reviewed muscle volume</h2>${volumeContent({days:7},data)}<button type="button" class="text-button" data-analytics-mode="legacy-volume">Previous broad-role charts</button>`;}
-function markup(m){return m.type==='mapping-menu'?menu():m.type==='mapping-proposal-preview'?proposalPreview(m):m.type==='mapping-reset-confirm'?resetWarning(m):m.type==='mapping-home'?home(m):m.type==='mapping-card'?card(m):m.type==='mapping-rules'?rules():m.type==='mapping-volume'?volumeView(m):null;}
+function markup(m){return m.type==='mapping-proposal-preview'?proposalPreview(m):m.type==='mapping-reset-confirm'?resetWarning(m):m.type==='mapping-home'?home(m):m.type==='mapping-card'?card(m):m.type==='mapping-rules'?rules():m.type==='mapping-volume'?volumeView(m):null;}
 function inline(ex,readonly,isTemplate){if(!api.enabled()||readonly||isTemplate)return '';const e=getExercise(ex.exercise_id);if(!e)return '';const setup=window.WorkoutSetup.commonSetup(ex)||ex.setup;const estimated=window.WorkoutMuscleAccounting?.resolve(ex,{setup},new Map([[e.id,e]]),M,{defaults:window.WorkoutBasicAnalyticsUI?.libraryDefaults()!==false}).estimated;return `<div class="mapping-inline">${b('mapping-workout',estimated?'Muscles · Library estimate':M.setupStatus(e,setup),'text-button',`data-id="${esc(e.id)}" data-ex-id="${esc(ex.id)}"`)}</div>`;}
 function remaining(session){return [...new Set((session?.exercises||[]).filter(ex=>{const e=getExercise(ex.exercise_id);return e&&!M.reviewed(M.resolve(e,ex.setup));}).map(e=>e.exercise_id))];}
 function finished(session){if(!api.enabled())return '';const ids=remaining(session);return ids.length?`<div class="mapping-finish-note">${b('mapping-session',`${ids.length} exercise${ids.length===1?'':'s'} available for mapping review`,'text-button',`data-session="${esc(session.id)}"`)}</div>`:'';}
@@ -326,9 +330,15 @@ async function handleAction(action,d){
  if(!action.startsWith('mapping-')&&action!=='review-attributions')return false;const m=current();if(m?.saving||m?.navigating)return true;
  if(action==='review-attributions'||action==='mapping-home'){await api.openWorkspace();if(action==='review-attributions'&&api.enabled())openQueue();return true;}
  if(action==='mapping-workout'){const ex=api.getEditor()?.entity.exercises.find(e=>e.id===d.exId),set=d.setId&&ex?.sets.find(s=>s.id===d.setId),setup=set?(set.setup||ex.setup):(window.WorkoutSetup.commonSetup(ex)||ex?.setup);await openCard(d.id||ex.exercise_id,setup||null,{returnTo:null,exId:d.exId,contextSetup:setup||null});return true;}
- if(action==='mapping-menu'){api.openQuickMenu({type:'mapping-menu'},document.querySelector('[data-action="mapping-menu"]'));return true;}
  if(action==='mapping-review'){openQueue();return true;}
- if(action==='mapping-library'){m.mine=false;m.tab='all';refreshHome(m);return true;}
+ if(action==='mapping-library'){
+  m.mine=d.scope==='mine';
+  if(!d.scope)m.tab='all';
+  refreshHome(m);
+  const root=m.workspace?document.querySelector('[data-mapping-page]'):document.getElementById('modal-root');
+  root?.querySelector('[data-action="mapping-library"][aria-pressed="true"]')?.focus({preventScroll:true});
+  return true;
+ }
  if(action==='mapping-session'){const s=api.getData().sessions.find(s=>s.id===d.session);openHome(m,remaining(s));return true;}
  if(action==='mapping-all'){m.onlyIds=null;redrawReview();return true;}
  if(action==='mapping-tab'){m.tab=d.tab;refreshHome(m);return true;}
@@ -369,15 +379,20 @@ async function handleAction(action,d){
  if(action==='mapping-edit'){m.inspect=m.editGroup=null;m.adding=false;m.editing=!m.editing;redrawReview();return true;}
  if(action==='mapping-accept'||action==='mapping-defer'){await saveDecision(action==='mapping-defer');return true;}
  if(action==='mapping-undo'){await undoLast();return true;}
- if(action==='mapping-rules'){api.openModal({type:'mapping-rules',returnTo:m?.type==='mapping-menu'?page:m,restoreSelector:'[data-action="mapping-menu"]'});return true;}
- if(action==='mapping-volume'){api.openModal({type:'mapping-volume',days:7,returnTo:m});return true;}
+ if(action==='mapping-rules'){api.openModal({type:'mapping-rules',returnTo:m,restoreSelector:'[data-action="mapping-rules"]'});return true;}
  if(action==='mapping-period'){if(m?.type==='mapping-volume'){m.days=Number(d.days);redrawReview();}else api.openModal({type:'mapping-volume',days:Number(d.days),returnTo:m});return true;}
  if(action==='mapping-review-volume'){await api.openWorkspace();if(api.enabled())openQueue();return true;}
  if(action==='mapping-restore'){const e=getExercise(m.id),entry=e.mapping_history.find(h=>h.id===d.revision);if(!M.unchanged(e,m.base))throw Error('Reopen this card to load the latest mapping.');if(api.getData().conflict)throw Error('Resolve the sync conflict first.');m.saving=true;try{await api.saveBatch([{kind:'exercise',entity:M.restore(e,entry)}]);undo=null;await openCard(e.id,m.setup,{returnTo:m.returnTo});api.toast('Previous mapping restored for future use');}finally{m.saving=false;}return true;}
  return false;
 }
 document.addEventListener('input',event=>{if(!api)return;const m=current(),el=event.target;if(el.matches('[data-mapping-find]')){for(const item of document.querySelectorAll('.mapping-choices button'))item.hidden=!item.textContent.toLowerCase().includes(el.value.trim().toLowerCase());}if(m?.type==='mapping-home'&&el.matches('[data-mapping-search]')){m.query=el.value;refreshHome(m);}});
-document.addEventListener('change',event=>{if(!api)return;const m=current(),el=event.target;if(el.matches('[data-mapping-fractional]')){try{localStorage.setItem('workout.mappingView',JSON.stringify({...prefs(),fractional:el.checked}));}catch{api.toast('Could not save this preference');}return;}if(m?.type==='mapping-home'&&el.matches('[data-mapping-library]')){m.mine=el.value==='mine';refreshHome(m);return;}if(m?.type!=='mapping-card'||m.saving)return;
+document.addEventListener('change',event=>{if(!api)return;const m=current(),el=event.target;if(el.matches('[data-mapping-fractional]')){try{localStorage.setItem('workout.mappingView',JSON.stringify({...prefs(),fractional:el.checked}));}catch{api.toast('Could not save this preference');}return;}if(m?.workspace&&el.matches('[data-mapping-type]')){
+  m.tab=el.value;
+  refreshHome(m);
+  document.querySelector('[data-mapping-type]')?.focus({preventScroll:true});
+  return;
+ }
+ if(m?.type!=='mapping-card'||m.saving)return;
  if(el.matches('[data-mapping-scope]')){m.scopeDrafts[M.setupKey(m.setup)]={draft:clone(m.draft),detailDraft:clone(m.detailDraft),emptyConfirmed:m.emptyConfirmed,portionGroups:[...(m.portionGroups||[])]};m.setup=el.value==='default'?null:clone(m.setups[Number(el.value)]);const saved=m.scopeDrafts[M.setupKey(m.setup)];m.draft=saved?.draft||M.draft(m.base,m.setup);m.detailDraft=saved?.detailDraft||M.detailDraft(m.draft);m.portionGroups=saved?.portionGroups||[];m.emptyConfirmed=saved?saved.emptyConfirmed:!!M.scope(m.base,m.setup).muscle_attribution&&!m.draft.roles.length;redrawReview();return;}
  if(el.matches('[data-mapping-portion]')){m.detailDraft.roles=M.setPortion({roles:m.detailDraft.roles},el.dataset.mappingPortion,el.checked).roles;m.detailDraft.emphasis=m.detailDraft.emphasis.filter(x=>m.detailDraft.roles.some(r=>r.target_id===x.target_id));m.emptyConfirmed=false;const scroll=document.querySelector('.sheet-content')?.scrollTop||0;redrawReview();const content=document.querySelector('.sheet-content');if(content)content.scrollTop=scroll;document.querySelector(`[data-mapping-portion="${CSS.escape(el.dataset.mappingPortion)}"]`)?.focus({preventScroll:true});return;}
  if(el.matches('[data-anatomy-assumptions]')){m.detailDraft.assumptions=el.value;return;}

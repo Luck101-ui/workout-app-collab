@@ -27,7 +27,7 @@ Choose a date range to see estimated set equivalents from eligible logged sets. 
 
 ## Exercise mapping
 
-Use Exercise mapping to inspect muscle contributions. Open Training → Muscle Mapping → More → Review mappings to work through a list.
+Use Exercise mapping to inspect muscle contributions. Open Training → Muscle Mapping → Review to work through a list.
 
 Estimated sets use the same mapping source and library-estimate preference as Basic Analytics: direct sets count as 1 and indirect sets as 0.5. Groups without anatomical detail are not divided into individual muscle counts. Missing mappings are unknown, not zero muscle activity. Unconfirmed imported dates, exercise comparisons and measurements remain excluded. Recent muscle work uses elapsed time since eligible exposure; it is not a readiness score.
 

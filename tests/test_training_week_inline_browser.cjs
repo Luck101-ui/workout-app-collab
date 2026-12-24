@@ -37,7 +37,7 @@ const {chromium} = require('playwright');
         category:source.category,body_part:source.body_part,notes:'',rest_seconds:60,
         sets:[{id:'week-set-'+i,type:'normal',reps:8,weight:40,completed:false}]
       }));
-      const template={id:'fixture-long',name:'Thursday strength',exercises,notes:'',folder:'',archived:false};
+      const template={id:'fixture-long',name:'Bench practice + lower body strength',exercises,notes:'',folder:'',archived:false};
       const short={...template,id:'fixture-short',name:'Technique',exercises:exercises.slice(0,1)};
       const slots = [[3,template],[0,short],[0,template]].map(([weekday,t],i)=>({id:'slot-'+i,weekday,template_id:t.id,template:t}));
       await WorkoutStore.save('weekly_plan',{id:'fixture-week',name:'Fixture week',pinned:true,archived:false,slots});
@@ -57,6 +57,10 @@ const {chromium} = require('playwright');
       await page.waitForTimeout(150);
       const size=await card.evaluate(el=>[el.getBoundingClientRect().height,parseFloat(getComputedStyle(el).getPropertyValue('--dashboard-medium-height'))]);
       assert(Math.abs(size[0]-size[1])<=1,String(size));
+      const title=preview.locator('h4');
+      assert(await title.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1));
+      assert(await preview.locator('footer').getByRole('button',{name:'Start workout'}).isVisible());
+      if(process.env.QA_OUT)await page.screenshot({path:process.env.QA_OUT+'/week-'+width+'.png'});
       const count=await preview.locator('li:visible').count();
       assert(count>0&&count<14,'visible exercise count '+count);
       assert.equal(await note.innerText(),'+'+(14-count)+' more exercises');
@@ -64,7 +68,7 @@ const {chromium} = require('playwright');
       assert(clipped<=1,'single workout requires scrolling by '+clipped);
     }
     await note.click();
-    const dialog=page.getByRole('dialog',{name:'Thursday strength'});
+    const dialog=page.getByRole('dialog',{name:'Bench practice + lower body strength'});
     assert.equal(await dialog.locator('li').count(),14);
     await dialog.locator('.sheet-grabber').click();
     assert.equal(await day(3).getAttribute('aria-expanded'),'true');

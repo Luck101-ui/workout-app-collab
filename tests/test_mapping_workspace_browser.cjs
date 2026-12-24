@@ -60,7 +60,7 @@ async function run() {
     const capture = async name => {
       if(process.env.QA_OUT) await page.screenshot({path:process.env.QA_OUT+'/'+name+'.png'});
     };
-    assert.equal(await home.locator('[data-mapping-library]').inputValue(),'mine');
+    assert.equal(await home.locator('[data-action=mapping-library][aria-pressed=true]').getAttribute('data-scope'),'mine');
     assert.equal(await home.locator('[data-action=mapping-open],[data-action=mapping-next]').count(),0);
     await page.evaluate(async()=>{
       const e=WorkoutStore.getState().exercises.find(x=>x.id==='ex-leg-press');
@@ -72,10 +72,10 @@ async function run() {
     await page.evaluate(()=>WorkoutStore.sync());
     await page.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);
     const snapshots=await history();
-    await home.locator('[data-mapping-library]').selectOption('all');
-    await home.locator('[data-mapping-library]').selectOption('mine');
+    await home.locator('[data-action=mapping-library][data-scope=all]').click();
+    await home.locator('[data-action=mapping-library][data-scope=mine]').click();
     assert.deepEqual(await home.locator('[data-action=mapping-open]').evaluateAll(els=>els.map(el=>el.dataset.id)),['ex-leg-press']);
-    await home.locator('[data-mapping-library]').selectOption('all');
+    await home.locator('[data-action=mapping-library][data-scope=all]').click();
     for(const width of [320,390,430]){
       await page.setViewportSize({width,height:844});
       assert(await home.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
@@ -135,9 +135,9 @@ async function run() {
     assert.match(await sheet.locator('.mapping-breakdown[open]').innerText(),/No specific muscles selected/);
     await modalAction('close-modal');
     assert.equal(await records(),initialRecords);
-    await home.locator('[data-tab=default]').click();
+    await home.locator('[data-mapping-type]').selectOption('default');
     await capture('default');
-    await home.locator('[data-tab=all]').click();
+    await home.locator('[data-mapping-type]').selectOption('all');
     await page.locator('[data-mapping-search]').fill('bench press');
     await click('[data-action="mapping-open"][data-id="ex-bench-press-dumbbell"]');
     await sheet.locator('.mapping-group-reason summary').first().click();
@@ -145,11 +145,9 @@ async function run() {
     await click('[data-action="mapping-layer"][data-layer="groups"]');
     await action('mapping-defer');
     await page.locator('#modal-root .sheet').waitFor({state:'hidden'});
-    await action('mapping-menu');
-    await capture('menu');
     await page.evaluate(()=>localStorage.setItem('workout.mappingView',JSON.stringify({review:{reviewLayer:'anatomy',tab:'pending',mine:true}})));
-    await modalAction('mapping-review');
-    assert.equal(await sheet.locator('[data-mapping-library]').inputValue(),'mine');
+    await action('mapping-review');
+    assert.equal(await sheet.locator('[data-action=mapping-library][aria-pressed=true]').getAttribute('data-scope'),'mine');
     assert.equal(await sheet.locator('[data-action=mapping-open]').count(),1);
     assert.equal(await sheet.getByLabel('Review level').count(),0);
     await modalAction('mapping-next');
@@ -158,13 +156,13 @@ async function run() {
     await sheet.locator('[data-tab=mapped]').click();
     assert.equal(await sheet.locator('[data-action=mapping-open]').count(),1);
     assert.equal(await history(),snapshots);
-    await sheet.locator('[data-mapping-library]').selectOption('all');
+    await sheet.locator('[data-action=mapping-library][data-scope=all]').click();
     await sheet.locator('[data-tab=deferred]').click();
     assert(await sheet.locator('[data-id="ex-bench-press-dumbbell"]').count());
     await sheet.locator('[data-tab=pending]').click();
     await sheet.locator('[data-mapping-search]').fill('crunch');
     await capture('queue');
-    assert.equal(await sheet.locator('[data-mapping-library]').evaluate(el=>getComputedStyle(el).appearance),'none');
+    assert.equal(await sheet.locator('[data-scope=all]').getAttribute('aria-pressed'),'true');
     assert(await sheet.locator('.mapping-list.library-group .exercise-row').count()>1);
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.evaluate(()=>{
@@ -189,16 +187,16 @@ async function run() {
     const resumed = await cardName();
     await modalAction('close-modal');
     await modalAction('close-modal');
-    await action('mapping-menu');
-    await modalAction('mapping-review');
+    await action('mapping-review');
     assert.equal(await sheet.locator('[data-action=mapping-next]').innerText(),'Resume review');
     await modalAction('mapping-next');
     assert.equal(await cardName(),resumed);
     await modalAction('close-modal');
     await modalAction('mapping-undo');
     await modalAction('close-modal');
-    await action('mapping-menu');
-    await action('mapping-rules');
+    await action('mapping-review');
+    await modalAction('mapping-rules');
+    await modalAction('close-modal');
     await action('close-modal');
     await home.locator('[data-mapping-search]').fill('abdominal crunch');
     const crunch=home.locator('[data-action=mapping-open]').first();
@@ -212,7 +210,7 @@ async function run() {
     await modalAction('mapping-accept');
     await sheet.waitFor({state:'hidden'});
     assert.match(await crunch.innerText(),/Custom/);
-    await home.locator('[data-tab=custom]').click();
+    await home.locator('[data-mapping-type]').selectOption('custom');
     assert.equal(await home.locator('[data-action=mapping-open]').count(),1);
     await crunch.click();
     await sheet.locator('.mapping-evidence summary').filter({hasText:'Revision history'}).click();
@@ -222,11 +220,10 @@ async function run() {
     await modalAction('mapping-accept');
     await sheet.waitFor({state:'hidden'});
     assert.equal(await home.locator('[data-action=mapping-open]').count(),0);
-    await home.locator('[data-tab=default]').click();
+    await home.locator('[data-mapping-type]').selectOption('default');
     assert.doesNotMatch(await crunch.innerText(),/Default/);
     assert.match(await crunch.innerText(),/Abdominal Crunch/);
-    await action('mapping-volume');
-    await modalAction('close-modal');
+    assert.equal(await home.locator('.mapping-summary,[data-action=mapping-volume]').count(),0);
     await click('[data-tab="exercises"]');
     await click('[data-action="exercise-detail"][data-id="ex-bench-press-dumbbell"]');
     assert.equal(await page.locator('[data-movement-preview]').innerHTML(),'');

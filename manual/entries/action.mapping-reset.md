@@ -3,7 +3,7 @@ id: "action.mapping-reset"
 title: "Reset all mappings"
 category: "Muscle mapping"
 help: true
-location: "Muscle Mapping → More → Mapping rules"
+location: "Muscle Mapping → Review → Mapping rules"
 ---
 # Reset all mappings
 

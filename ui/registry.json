@@ -270,7 +270,8 @@
         "segmented"
       ],
       "tests": [
-        "tests/test_exercise_library_layout_browser.cjs"
+        "tests/test_exercise_library_layout_browser.cjs",
+        "tests/test_history_preview_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

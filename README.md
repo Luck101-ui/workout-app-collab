@@ -8,6 +8,8 @@ Tap another person in Friends, Activity, a post, a reply or a member list to ope
 
 Tap a day in Training week to open its workout below the weekday buttons. Tap another day to switch, or tap the open day to collapse the card. The expanded card uses the dashboard’s Medium height. For a longer workout, tap the blue “+N more exercises” count to see the full exercise list.
 
+Training → Muscle Mapping has My exercises and Full library tabs. Filter by All, Custom or Default beside search. Tap Review to open the queue and Mapping rules. In a completed workout, W marks a warm-up, D a drop set and F a failure set.
+
 ## Development workflow
 
 Use `npm run build:web` for a browser preview and `npm run test:web` for focused checks. The [release policy](SOURCE_CONTROL.md) makes the web app the default destination during owner-authorized tasks. Updating Workout Local requires a separate request. A browser update does not sync workouts with the iPhone database.

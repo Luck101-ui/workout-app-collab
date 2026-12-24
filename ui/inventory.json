@@ -8,7 +8,6 @@
       "references": [
         "static/app.js",
         "static/groups-ui.js",
-        "static/mapping-ui.js",
         "static/style.css",
         "static/weekly-ui.js"
       ]
@@ -4918,7 +4917,6 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
-        "static/mapping-ui.js",
         "static/style.css"
       ]
     },
@@ -4929,6 +4927,7 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/mapping-ui.js",
         "static/style.css"
       ]
     },
@@ -5320,7 +5319,6 @@
         "static/focus-widgets.js",
         "static/library-browser.css",
         "static/library-browser.js",
-        "static/mapping-ui.js",
         "static/search-keyboard.js",
         "static/style.css"
       ]
@@ -9660,16 +9658,6 @@
         "static/style.css"
       ]
     },
-    "mapping-options": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.anatomy",
-      "references": [
-        "static/mapping-ui.js",
-        "static/style.css"
-      ]
-    },
     "mapping-parts": {
       "definitions": [
         "static/style.css"
@@ -9792,16 +9780,6 @@
         "static/style.css"
       ]
     },
-    "mapping-summary": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.planning",
-      "references": [
-        "static/mapping-ui.js",
-        "static/style.css"
-      ]
-    },
     "mapping-tabs": {
       "definitions": [
         "static/style.css"
@@ -9819,6 +9797,16 @@
       "owner": "ui.planning",
       "references": [
         "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "mapping-type": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.planning",
+      "references": [
+        "static/mapping-ui.js",
         "static/style.css"
       ]
     },
@@ -14038,6 +14026,7 @@
         "static/exercise-details.js",
         "static/exercise-records.js",
         "static/flourish-studio.js",
+        "static/focus-widgets.js",
         "static/friend-profile.js",
         "static/gestures.js",
         "static/group-proposals.js",
@@ -18923,7 +18912,7 @@
       ]
     },
     "ui.anatomy": {
-      "classCount": 75,
+      "classCount": 74,
       "classes": [],
       "consumers": [
         "static/anatomy-launcher.js",
@@ -19130,7 +19119,8 @@
       ],
       "status": "catalogued",
       "tests": [
-        "tests/test_exercise_library_layout_browser.cjs"
+        "tests/test_exercise_library_layout_browser.cjs",
+        "tests/test_history_preview_browser.cjs"
       ]
     },
     "ui.field": {
@@ -20414,7 +20404,6 @@
     "--theme-card-radius": [
       "static/needs-widgets.css",
       "static/onboarding.css",
-      "static/style.css",
       "static/themes.css"
     ],
     "--theme-heading-font": [

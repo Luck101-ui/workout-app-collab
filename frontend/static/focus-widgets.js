@@ -20,11 +20,11 @@ function exerciseRows(exercises){
 }
 function plannedWorkout(entry,plan,compact){
  const template=entry.template,exercises=template?.exercises||[],attrs=`data-plan="${esc(plan.id)}" data-slot="${esc(entry.id)}"`;
- const start=exercises.length?action('start','Start this workout',attrs,'primary'):'';
- const heading=`<header><h4>${esc(template?.name||'Workout unavailable')}</h4>${start}</header>`;
+ const start=exercises.length?action('start','Start workout',attrs,'primary'):'';
+ const heading=`<header><h4>${esc(template?.name||'Workout unavailable')}</h4></header>`;
  if(!exercises.length)return `<article class="focus-planned-workout">${heading}<p class="muted">${template?'No exercises yet.':'Workout details are unavailable.'}</p>${template?action('edit-workout','Edit workout',attrs):''}</article>`;
  const more=compact?window.WorkoutUI.button({namespace:'focus-action',action:'more-exercises',html:'',className:'text-button history-more',attributes:`${attrs} hidden aria-label="View all exercises in ${esc(template.name)}"`}):'';
- return `<article class="focus-planned-workout">${heading}<ul>${exerciseRows(exercises)}</ul>${more}</article>`;
+ return `<article class="focus-planned-workout">${heading}<ul>${exerciseRows(exercises)}</ul><footer>${more}${start}</footer></article>`;
 }
 function trainingWeek(options={}){
  const opts=settings('training-week'),plan=selectedPlan(opts),day=selectedDay(opts),compact=options.size==='small';
@@ -55,10 +55,11 @@ function fitTrainingWeek(grid){
   if(!more)continue;
   const list=article.querySelector('ul'),rows=list.children;
   const rowHeight=parseFloat(getComputedStyle(list).lineHeight);
-  const available=preview.clientHeight-article.querySelector('header').offsetHeight;
-  const overflows=rows.length*rowHeight>available;
-  more.hidden=!overflows;
-  const visible=overflows?Math.max(0,Math.floor((available-more.offsetHeight)/rowHeight)):rows.length;
+  // Reserve the full title, inset frame and action row before counting exercises.
+  const frame=article.getBoundingClientRect().height-list.getBoundingClientRect().height;
+  const capacity=Math.floor((preview.clientHeight-frame)/rowHeight);
+  const visible=Math.max(0,Math.min(rows.length,capacity));
+  more.hidden=visible===rows.length;
   for(let i=0;i<rows.length;i++)rows[i].hidden=i>=visible;
   const hidden=rows.length-visible;
   const label=hidden?`+${hidden} more exercise${hidden===1?'':'s'}`:'';
