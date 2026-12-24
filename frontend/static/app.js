@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261224-mapping-controls-2';
+const APP_RELEASE='20261224-saved-layouts-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1557,7 +1557,7 @@ function navigationIdentity(){
   state.tab==='start'&&window.WorkoutPlanningUI?.getMotionKey(),
   state.tab==='exercises'&&[state.exerciseView,state.collectionId],
   state.tab==='goals'&&state.goalManagerId];
- const panel=m&&[m.type,m.section,m.id,m.peer,m.mode,m.detail?.id,m.step,m.quickStart,m.galleryPreviewId,
+ const panel=m&&[m.type,m.section,m.id,m.peer,m.mode,m.detail?.id,m.step,m.quickStart,
   $('#modal-root .sheet-header h2')?.textContent];
  return JSON.stringify([main,panel]);
 }
@@ -1566,7 +1566,7 @@ const pageForwards=new Set([
  'profile-friends','profile-groups','profile-sessions','show-history','training-view','exercises-view','exercise-collection',
  'training-customise','settings-configure','library-browser-edit',
  'library-browser-detail','library-browser-open-added','split-preview','share-open-copy',
- 'dashboard-preset-preview','dashboard-preset-gallery-preview',
+ 'dashboard-preset-preview',
  'onboarding-launch','onboarding-continue','onboarding-jump','onboarding-guest','onboarding-v2-configure',
  'onboarding-v2-quick-next','onboarding-v2-next','onboarding-v2-jump','onboarding-v2-detailed',
  'onboarding-v2-experience-skip','onboarding-v2-goals-skip'
@@ -1577,7 +1577,7 @@ function pageActionDirection(action,el){
  if(pageBacks.has(action))return -1;
  if(pageForwards.has(action))return 1;
  if(action==='groups-archived')return window.WorkoutGroupsUI.showingArchived()?-1:1;
- if(action==='onboarding-move'||action==='dashboard-preset-gallery-step')return Number(el.dataset.direction||el.dataset.presetStep);
+ if(action==='onboarding-move')return Number(el.dataset.direction);
  if(action==='minimize-editor'||action==='save-editor')return state.editor&&!$('.active-workout')?-1:0;
  if(['close-modal','backdrop','task-back','split-browse','dashboard-preset-cancel'].includes(action)){
   return $('#modal-root .library-destination,#modal-root .onboarding-preview')?-1:0;

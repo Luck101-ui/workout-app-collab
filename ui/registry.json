@@ -163,7 +163,7 @@
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs",
         "tests/test_settings_fullscreen_browser.cjs",
-        "tests/test_preset_gallery_browser.cjs"
+        "tests/test_saved_layouts_browser.cjs"
       ],
       "contract": "Shared app, planner and anchored quick sheets. Borderless surfaces, one light modal scrim, caller-owned dismissal/drafts and visible keyboard focus; see ui/README.md."
     },
@@ -243,7 +243,7 @@
       "tests": [
         "tests/test_main_headers_browser.cjs",
         "tests/test_page_slides_browser.cjs",
-        "tests/test_preset_gallery_browser.cjs"
+        "tests/test_saved_layouts_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

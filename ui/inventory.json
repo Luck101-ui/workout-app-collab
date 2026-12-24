@@ -3884,15 +3884,13 @@
     "dashboard-widget-preview": {
       "definitions": [
         "static/library-browser.css",
-        "static/nutrition.css",
-        "static/style.css"
+        "static/nutrition.css"
       ],
       "owner": "ui.widget",
       "references": [
         "static/dashboard-browser.js",
         "static/library-browser.css",
-        "static/nutrition.css",
-        "static/style.css"
+        "static/nutrition.css"
       ]
     },
     "detail-copy": {
@@ -5315,7 +5313,6 @@
         "static/app.js",
         "static/classification.js",
         "static/dashboard-browser.js",
-        "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/element-help.js",
         "static/exercise-analytics.js",
@@ -8249,7 +8246,6 @@
         "static/app.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.js",
-        "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/exercise-analytics.js",
         "static/exercise-records.js",
@@ -12457,16 +12453,6 @@
         "static/style.css"
       ]
     },
-    "preset-browse-views": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
     "preset-bulk-bar": {
       "definitions": [
         "static/style.css"
@@ -12607,86 +12593,6 @@
         "static/style.css"
       ]
     },
-    "preset-gallery-card": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
-    "preset-gallery-copy": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
-    "preset-gallery-filters": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
-    "preset-gallery-grid": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
-    "preset-gallery-includes": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
-    "preset-gallery-meta": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
-    "preset-gallery-mini": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
-    "preset-gallery-open": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
     "preset-goal": {
       "definitions": [
         "static/style.css"
@@ -12713,16 +12619,6 @@
       "owner": "ui.widget",
       "references": [
         "static/app.js",
-        "static/style.css"
-      ]
-    },
-    "preset-layout-preview": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
         "static/style.css"
       ]
     },
@@ -12776,16 +12672,6 @@
         "static/style.css"
       ]
     },
-    "preset-merge-label": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
     "preset-meta": {
       "definitions": [
         "static/style.css"
@@ -12793,16 +12679,6 @@
       "owner": "ui.widget",
       "references": [
         "static/app.js",
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
-    "preset-mini-layout": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
         "static/dashboard-presets.js",
         "static/style.css"
       ]
@@ -12856,36 +12732,6 @@
         "static/style.css"
       ]
     },
-    "preset-preview-nav": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
-    "preset-preview-unit": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
-    "preset-preview-widget": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
     "preset-row": {
       "definitions": [
         "static/style.css"
@@ -12907,16 +12753,6 @@
       ]
     },
     "preset-sample-note": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-presets.js",
-        "static/style.css"
-      ]
-    },
-    "preset-sample-widget": {
       "definitions": [
         "static/style.css"
       ],
@@ -18157,14 +17993,12 @@
     },
     "widget-sample-heading": {
       "definitions": [
-        "static/library-browser.css",
-        "static/style.css"
+        "static/library-browser.css"
       ],
       "owner": "ui.widget",
       "references": [
         "static/dashboard-browser.js",
-        "static/library-browser.css",
-        "static/style.css"
+        "static/library-browser.css"
       ]
     },
     "widget-sample-legend": {
@@ -19563,7 +19397,7 @@
       "tests": [
         "tests/test_main_headers_browser.cjs",
         "tests/test_page_slides_browser.cjs",
-        "tests/test_preset_gallery_browser.cjs"
+        "tests/test_saved_layouts_browser.cjs"
       ]
     },
     "ui.planning": {
@@ -19713,7 +19547,7 @@
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs",
         "tests/test_settings_fullscreen_browser.cjs",
-        "tests/test_preset_gallery_browser.cjs"
+        "tests/test_saved_layouts_browser.cjs"
       ]
     },
     "ui.social": {
@@ -19921,7 +19755,7 @@
       ]
     },
     "ui.widget": {
-      "classCount": 197,
+      "classCount": 181,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",
