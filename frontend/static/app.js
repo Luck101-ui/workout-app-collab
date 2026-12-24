@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261224-resume-layout-3';
+const APP_RELEASE='20261224-slim-resume-row-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -588,7 +588,7 @@ function render(prepared=null) {
   nextNav.remove();
  }else if(!retainedFixed.includes(nav))nav=null;
  const nextResume=next.content.querySelector('.active-bar');
- const reuseResume=retainedResume&&nextResume&&retainedResume.querySelector('[data-elapsed]')?.dataset.elapsed===nextResume.querySelector('[data-elapsed]')?.dataset.elapsed;
+ const reuseResume=retainedResume&&nextResume&&retainedResume.className===nextResume.className&&retainedResume.querySelector('[data-elapsed]')?.dataset.elapsed===nextResume.querySelector('[data-elapsed]')?.dataset.elapsed;
  if(reuseResume){retainedResume.setAttribute('aria-label',nextResume.getAttribute('aria-label'));nextResume.remove();}
  const keepResume=reuseResume||retainedFixed.includes(retainedResume);
  // Keep the actual fixed bar attached: removing/reinserting it can drop its
@@ -719,7 +719,9 @@ async function navigateProfile(back=false,interactive=false){
 function renderBottom() {
  const a=active();
  const elapsedMarkup=a?`<span id="active-workout-elapsed"><span class="sr-only">Elapsed time </span><span class="elapsed" data-elapsed="${esc(a.id)}">${duration(elapsed(a))}</span></span>`:'';
- const resume=a?button('resume',`<strong>Resume</strong>${elapsedMarkup}`,'active-bar',`aria-label="Resume workout: ${esc(a.name)}" aria-describedby="active-workout-elapsed"`):'';
+ const docked=document.body.dataset.resumeLayout==='bar';
+ const content=docked?`${icon('dumbbell')}<strong>Resume workout</strong>${elapsedMarkup}${icon('chevron')}`:`<strong>Resume</strong>${elapsedMarkup}`;
+ const resume=a?button('resume',content,docked?'active-bar resume-dock':'active-bar',`aria-label="Resume workout: ${esc(a.name)}" aria-describedby="active-workout-elapsed"`):'';
  return `${resume}<nav class="bottom-nav" aria-label="Main navigation">${bottomTabs().map(([key,im,label])=>button('tab',`<span class="nav-icon" aria-hidden="true">${icon(im)}<span class="nav-highlight">${icon(im)}</span></span><span class="nav-label">${label}</span>`,'nav-item'+(state.tab===key?' selected':''),`data-tab="${key}" aria-current="${state.tab===key?'page':'false'}"`)).join('')}</nav>`;
 }
 // Replace corner content controls without changing header or widget geometry.

@@ -180,3 +180,9 @@ Source tag v295. Core and manual `20261224-friends-directory-1`, optional viewer
 Settings → Navigation & layout → Resume workout control offers Floating pill and Slim bottom bar. Existing profiles use the floating pill by default. The bar sits directly above the bottom tabs. Either control resumes the current workout and shows its elapsed time.
 
 Source tag v296. Core and manual `20261224-resume-layout-3`, optional viewer `20261219-shared-periods-viewer-1`. The preference is local to the device. Web schema 8, native schema 6 and sync contracts remain compatible. The web gate, UI checks, floating Resume and layout browser suites passed, including mobile and desktop geometry, safe areas, keyboard access and offline persistence. A disposable v295 upgrade retained an active set and synced a queued edit. This checkpoint precedes web publication. The owner operations guide records publication and backup verification.
+
+## v297 · 24 December 2026 · Slim Resume workout row
+
+The slim bar uses the app’s dumbbell icon and primary text for Resume workout, with a muted elapsed timer and an upward chevron. The full row opens the active session. The saved layout preference and floating pill carry forward.
+
+Source tag v297. Core and manual `20261224-slim-resume-row-1`, optional viewer `20261219-shared-periods-viewer-1`. No schema, storage or API changes. Web and UI gates and both Resume browser suites passed, including the Friends layout in light and dark modes, larger text, safe areas, switching styles and keyboard resume offline. A synthetic v296 upgrade retained an active set and synced a pending edit. This checkpoint precedes web publication. The owner operations guide records publication and recovery verification.

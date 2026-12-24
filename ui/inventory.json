@@ -13978,6 +13978,16 @@
         "static/style.css"
       ]
     },
+    "resume-dock": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "rir-editing": {
       "definitions": [
         "static/set-keypad.css"
@@ -19374,7 +19384,7 @@
       ]
     },
     "ui.page": {
-      "classCount": 63,
+      "classCount": 64,
       "classes": [
         "screen",
         "page-top",
@@ -19382,7 +19392,8 @@
         "page-title-large",
         "bottom-nav",
         "nav-item",
-        "active-bar"
+        "active-bar",
+        "resume-dock"
       ],
       "consumers": [
         "static/accounts.js",

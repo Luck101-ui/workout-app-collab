@@ -1229,6 +1229,7 @@
   "rest-banner": "ui.logging",
   "rest-divider": "ui.logging",
   "rest-link": "ui.logging",
+  "resume-dock": "ui.page",
   "rir-editing": "ui.logging",
   "rir-numbers": "ui.logging",
   "row": "ui.utility",

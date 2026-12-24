@@ -91,17 +91,25 @@ a{color:var(--blue)}
 /* A floating resume control leaves the page visible beside it. End padding lets the last row scroll clear. */
 .active-bar{position:fixed;z-index:21;bottom:calc(var(--nav-height) + var(--safe-bottom) + 12px);right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:center;gap:10px;background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue);box-shadow:0 3px 10px #0003;border-radius:999px;text-align:center;max-width:calc(100% - 32px);padding:10px 14px;min-height:48px;line-height:1.25;white-space:nowrap}
 /* The dock meets the tab bar edge to edge, including on wide screens. */
-body[data-resume-layout=bar] #app>.active-bar{
+#app>.resume-dock{
  left:0;right:0;bottom:calc(var(--nav-height) + var(--safe-bottom));
- width:100%;max-width:760px;margin-inline:auto;min-height:44px;padding:6px max(16px,env(safe-area-inset-right),env(safe-area-inset-left));
+ width:100%;max-width:760px;margin-inline:auto;min-height:44px;
+ padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));
+ justify-content:flex-start;gap:10px;text-align:start;color:var(--text);
  border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:var(--raised)
 }
+.resume-dock>.icon:first-child{width:28px;height:28px;padding:5px;border-radius:var(--control-radius,8px);color:var(--blue);background:var(--blue-soft)}
+.resume-dock>strong{flex:1;min-width:0;white-space:normal}
+.resume-dock>.icon:last-child{width:15px;height:15px;color:var(--muted);transform:rotate(180deg)}
+#app>.resume-dock:active{background:var(--surface)}
+#app>.resume-dock:focus-visible{outline-offset:-3px}
 .active-bar[hidden]{display:none}
 .active-bar .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .active-bar:active{background:var(--surface)}
 .handle{display:block;width:34px;height:4px;border-radius:8px;background:var(--muted);margin:0 auto 6px}
 .active-bar strong{font-size:.9375rem;font-weight:650}
 .active-bar span.elapsed{font-size:.875rem;color:var(--blue);font-variant-numeric:tabular-nums}
+.resume-dock span.elapsed{color:var(--muted);font-weight:500}
 .search{position:relative;margin:12px 0}
 .search .icon{position:absolute;left:12px;top:12px;color:var(--muted);width:20px;height:20px}
 .search input{width:100%;padding-left:40px;background:var(--surface);height:44px}

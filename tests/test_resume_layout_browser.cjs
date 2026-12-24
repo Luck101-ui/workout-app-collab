@@ -35,7 +35,7 @@ const { chromium } = require('playwright');
     assert.equal(await resume.count(), 0);
     await page.evaluate(async () => {
       await WorkoutStore.save('session', {id:'layout-qa', name:'Layout test', status:'active',
-        started_at:new Date().toISOString(), ended_at:null, template_id:null, version:0, exercises:[], notes:''});
+        started_at:new Date(Date.now() - 5070000).toISOString(), ended_at:null, template_id:null, version:0, exercises:[], notes:''});
       await WorkoutStore.sync();
     });
     const checkBar = async () => {
@@ -44,6 +44,11 @@ const { chromium } = require('playwright');
       assert.equal(bar.width, tabs.width);
       assert.equal(bar.y + bar.height, tabs.y);
       assert(bar.height >= 44 && bar.height < 48);
+      assert.equal(await resume.locator('strong').innerText(), 'Resume workout');
+      const [badge, title, elapsed, arrow] = await resume.locator(':scope > *').evaluateAll(nodes =>
+        nodes.map(node => { const {left, right} = node.getBoundingClientRect(); return {left, right}; }));
+      assert(badge.left < badge.right && badge.right <= title.left);
+      assert(title.right <= elapsed.left && elapsed.right <= arrow.left && arrow.right < bar.x + bar.width);
     };
     await page.locator('[data-tab=groups]').click();
     for (const width of [320, 390, 960]) {
@@ -53,6 +58,15 @@ const { chromium } = require('playwright');
     }
     await page.locator('.social-section[data-view=friends]').click();
     await checkBar();
+    await page.setViewportSize({width:390, height:844});
+    for (const scheme of ['light','dark']) {
+      await page.evaluate(scheme => WorkoutAppearance.apply({...WorkoutPreferences.get(), scheme, textSize:120}), scheme);
+      await checkBar();
+    }
+    if (process.env.QA_RESUME_PREVIEW) {
+      await page.evaluate(() => WorkoutAppearance.apply({...WorkoutPreferences.get(), scheme:'dark', textSize:100}));
+      await page.screenshot({path:process.env.QA_RESUME_PREVIEW, clip:{x:0,y:642,width:390,height:202}});
+    }
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     const directory = await page.locator('.friends-directory').boundingBox();
     assert(directory.y + directory.height <= (await resume.boundingBox()).y);
@@ -73,6 +87,12 @@ const { chromium } = require('playwright');
     await close();
     const pill = await resume.boundingBox(), tabs = await page.locator('.bottom-nav').boundingBox();
     assert(pill.width < tabs.width / 2 && pill.y + pill.height < tabs.y);
+    assert.equal(await resume.locator('strong').innerText(), 'Resume');
+    assert.equal(await resume.locator('svg').count(), 0);
+    await openLayout();
+    await choice.selectOption('bar');
+    await close();
+    await checkBar();
     assert.deepEqual(errors, []);
     console.log('Resume layouts passed: settings search, default, both choices, active-only visibility, three widths, safe area, offline reload and keyboard resume.');
   } finally {

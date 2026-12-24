@@ -239,7 +239,8 @@
         "page-title-large",
         "bottom-nav",
         "nav-item",
-        "active-bar"
+        "active-bar",
+        "resume-dock"
       ],
       "tests": [
         "tests/test_resume_layout_browser.cjs",
