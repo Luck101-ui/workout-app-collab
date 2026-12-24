@@ -60,8 +60,10 @@ const { chromium } = require('playwright');
     await checkBar();
     await page.setViewportSize({width:390, height:844});
     for (const scheme of ['light','dark']) {
-      await page.evaluate(scheme => WorkoutAppearance.apply({...WorkoutPreferences.get(), scheme, textSize:120}), scheme);
+      await page.evaluate(scheme => WorkoutAppearance.apply({...WorkoutPreferences.get(), theme:'graphite', scheme, textSize:120}), scheme);
       await checkBar();
+      const background = await resume.evaluate(node => getComputedStyle(node).backgroundColor);
+      assert.equal(background, scheme === 'dark' ? 'rgb(25, 25, 25)' : 'rgb(255, 255, 255)');
     }
     if (process.env.QA_RESUME_PREVIEW) {
       await page.evaluate(() => WorkoutAppearance.apply({...WorkoutPreferences.get(), scheme:'dark', textSize:100}));

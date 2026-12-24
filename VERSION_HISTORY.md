@@ -186,3 +186,9 @@ Source tag v296. Core and manual `20261224-resume-layout-3`, optional viewer `20
 The slim bar uses the app’s dumbbell icon and primary text for Resume workout, with a muted elapsed timer and an upward chevron. The full row opens the active session. The saved layout preference and floating pill carry forward.
 
 Source tag v297. Core and manual `20261224-slim-resume-row-1`, optional viewer `20261219-shared-periods-viewer-1`. No schema, storage or API changes. Web and UI gates and both Resume browser suites passed, including the Friends layout in light and dark modes, larger text, safe areas, switching styles and keyboard resume offline. A synthetic v296 upgrade retained an active set and synced a pending edit. This checkpoint precedes web publication. The owner operations guide records publication and recovery verification.
+
+## v298 · 24 December 2026 · Darker slim Resume bar
+
+The slim Resume bar uses the deep surface from the active dark theme. In Graphite it is charcoal (#191919) above the #252525 tab bar. The light-mode surface, touch feedback and timer follow their existing styles.
+
+Source tag v298. Core and manual `20261224-darker-resume-1`, optional viewer `20261219-shared-periods-viewer-1`. This styling change needs no data, schema or API migration. The web and UI gates and both Resume browser suites passed, including a computed-colour check in dark and light Graphite and offline resume. A disposable v297 upgrade retained an active set and synced a pending edit. This checkpoint precedes web publication. The owner operations guide records publication and recovery verification.
