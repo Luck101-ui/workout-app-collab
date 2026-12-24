@@ -8727,7 +8727,6 @@
     },
     "large": {
       "definitions": [
-        "static/friend-profile.css",
         "static/planner.css",
         "static/style.css"
       ],
@@ -8738,7 +8737,7 @@
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/focus-widgets.css",
-        "static/friend-profile.css",
+        "static/friend-profile.js",
         "static/library-browser.css",
         "static/motion.js",
         "static/planner-ui.js",
@@ -8755,6 +8754,7 @@
       "owner": "ui.sheet",
       "references": [
         "static/app.js",
+        "static/friend-profile.js",
         "static/mapping-ui.js",
         "static/style.css"
       ]
@@ -9968,7 +9968,6 @@
     },
     "modal-backdrop": {
       "definitions": [
-        "static/friend-profile.css",
         "static/style.css",
         "static/themes.css"
       ],
@@ -9976,7 +9975,6 @@
       "references": [
         "static/app.js",
         "static/dashboard-presets.js",
-        "static/friend-profile.css",
         "static/gestures.js",
         "static/motion.js",
         "static/onboarding.js",
@@ -15752,17 +15750,6 @@
         "static/themes.css"
       ]
     },
-    "shared-profile-window": {
-      "definitions": [
-        "static/friend-profile.css"
-      ],
-      "owner": "ui.social",
-      "references": [
-        "static/app.js",
-        "static/friend-profile.css",
-        "static/friend-profile.js"
-      ]
-    },
     "sharing-actions": {
       "definitions": [
         "static/groups.css"
@@ -15808,7 +15795,6 @@
         "static/dashboard-merge.css",
         "static/effort.css",
         "static/element-help.css",
-        "static/friend-profile.css",
         "static/library-browser.css",
         "static/onboarding.css",
         "static/style.css",
@@ -15829,7 +15815,6 @@
         "static/flourish-studio.js",
         "static/focus-widgets.js",
         "static/friend-presence.js",
-        "static/friend-profile.css",
         "static/friend-profile.js",
         "static/gestures.js",
         "static/groups-ui.js",
@@ -15865,7 +15850,6 @@
       "definitions": [
         "static/effort.css",
         "static/element-help.css",
-        "static/friend-profile.css",
         "static/library-browser.css",
         "static/onboarding.css",
         "static/style.css"
@@ -15877,7 +15861,6 @@
         "static/dashboard-presets.js",
         "static/effort.css",
         "static/element-help.css",
-        "static/friend-profile.css",
         "static/gestures.js",
         "static/import-ui.js",
         "static/library-browser.css",
@@ -15894,13 +15877,11 @@
     },
     "sheet-drag-region": {
       "definitions": [
-        "static/friend-profile.css",
         "static/library-browser.css",
         "static/style.css"
       ],
       "owner": "ui.sheet",
       "references": [
-        "static/friend-profile.css",
         "static/library-browser.css",
         "static/style.css",
         "static/ui-components.js"
@@ -19683,7 +19664,6 @@
         "static/flourish-studio.js",
         "static/focus-widgets.js",
         "static/friend-presence.js",
-        "static/friend-profile.css",
         "static/friend-profile.js",
         "static/gestures.js",
         "static/groups-ui.js",
@@ -19735,6 +19715,7 @@
         "tests/test_ui_components_browser.cjs",
         "tests/test_ui_app_browser.cjs",
         "tests/test_shared_picker_sheets_browser.cjs",
+        "tests/test_friend_profiles_browser.cjs",
         "tests/test_sheet_navigation_browser.cjs",
         "tests/test_compact_menus_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
@@ -19744,7 +19725,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 221,
+      "classCount": 220,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",
@@ -20040,7 +20021,6 @@
     "--bg": [
       "static/appearance.js",
       "static/flourish-studio.css",
-      "static/friend-profile.css",
       "static/groups.css",
       "static/index.html",
       "static/library-browser.css",
@@ -20439,7 +20419,6 @@
     "--safe-bottom": [
       "static/element-help.css",
       "static/flourish-studio.css",
-      "static/friend-profile.css",
       "static/groups.css",
       "static/index.html",
       "static/library-browser.css",
@@ -20452,7 +20431,6 @@
       "static/anatomy/range-picker.js",
       "static/app.js",
       "static/element-help.css",
-      "static/friend-profile.css",
       "static/groups-ui.js",
       "static/groups.css",
       "static/index.html",

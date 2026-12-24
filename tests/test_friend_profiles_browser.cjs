@@ -74,7 +74,13 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  assert(await profile.getByRole('heading',{name:'Jess',exact:true}).isVisible());
  assert(await profile.getByRole('heading',{name:'Groups in common'}).isVisible());
  assert.equal(await profile.getByRole('button',{name:'View full profile'}).count(),0);
- assert(Math.abs((await profile.boundingBox()).height-await p.evaluate(()=>innerHeight))<2);
+ const panel=await profile.boundingBox(), grip=await profile.getByRole('button',{name:'Close sheet'}).boundingBox();
+ assert(panel.y>0 && Math.abs(panel.y+panel.height-844)<2);
+ assert(await profile.evaluate(el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)>0 &&
+  getComputedStyle(el.parentElement).backgroundColor==='rgba(0, 0, 0, 0.48)'));
+ assert.doesNotMatch(await profile.innerText(),/Shared profile|Fictional profile|\bDone\b/i);
+ const profileAvatar=await profile.locator('.profile-avatar-button').boundingBox();
+ assert(profileAvatar.y>=grip.y+grip.height && profileAvatar.y-grip.y-grip.height<28);
  await close();
  assert(await training.evaluate(el=>el===document.activeElement));
  await training.click();
@@ -106,7 +112,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  await back();assert.equal(await row.locator('img').getAttribute('src'),custom);assert.equal(await p.locator('.friends-contacts .friend-open').filter({hasText:'Ben'}).locator('img').count(),0);await p.locator('.social-section[data-view=activity]').click();await p.locator('.friend-activity-author').filter({hasText:'Jess'}).first().scrollIntoViewIfNeeded();assert.equal(await p.locator('.friend-activity-author').filter({hasText:'Jess'}).first().locator('img').getAttribute('src'),custom);await p.locator('.social-section[data-view=friends]').click();await row.click();
  // Theme/layout and safe-area checks apply to the page and photo chooser.
  for(const theme of ['graphite','midnight','performance','typewriter'])for(const width of [320,390,960]){await p.setViewportSize({width,height:844});await p.evaluate(v=>WorkoutAppearance.apply({...WorkoutPreferences.get(),...v,textSize:120,scheme:'light'}),{theme});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await photo();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await close();if(width===390){await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:out+'/profile-'+theme+'-large.png'});}}
- await p.setViewportSize({width:390,height:844});await p.evaluate(()=>{WorkoutAppearance.apply(WorkoutPreferences.get());document.documentElement.style.setProperty('--safe-top','47px')});await p.evaluate(()=>scrollTo(0,250));assert.equal((await p.locator('.shared-profile-window .sheet-drag-region').boundingBox()).y,47);await p.evaluate(()=>document.documentElement.style.removeProperty('--safe-top'));
+ await p.setViewportSize({width:390,height:844});await p.evaluate(()=>{WorkoutAppearance.apply(WorkoutPreferences.get());document.documentElement.style.setProperty('--safe-top','47px')});await p.evaluate(()=>scrollTo(0,250));assert((await profile.boundingBox()).y>=47);await p.evaluate(()=>document.documentElement.style.removeProperty('--safe-top'));
  // Removing/re-adding a friendship changes only that relationship; the shared profile remains read-only.
  await p.locator('[data-action=share-options]').click();await p.locator('[data-action=groups-friend-remove]').click();await p.locator('[data-action=groups-friend-add]').waitFor();await back();
  await p.locator('[data-action=groups-find-friends]').click();

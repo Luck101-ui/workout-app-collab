@@ -18,7 +18,7 @@ const {chromium}=require('playwright');
   const settle=()=>p.waitForFunction(()=>!WorkoutMotion.tabBusy());
   const profile=async()=>{await p.locator('#app>.screen [data-action=profile-open]').first().click();await settle();await p.locator('.profile-back-row [data-action=settings]').waitFor();};
   const back=async()=>{await p.locator('.profile-back-row [data-action=profile-back]').click();await settle();};
-  const settings=async()=>{await p.locator('.profile-back-row [data-action=settings]').click();await p.getByRole('dialog',{name:'Settings',exact:true}).waitFor();await p.locator('[data-action=settings-data]').click();await p.getByRole('dialog',{name:'App & data',exact:true}).waitFor();await p.locator('[data-action=settings-close]').click();await p.locator('.settings-page').waitFor({state:'detached'});assert.equal(await p.locator('.profile-page:not(.friend-profile)').count(),1);};
+  const settings=async()=>{await p.locator('.profile-back-row [data-action=settings]').click();await p.getByRole('dialog',{name:'Settings',exact:true}).waitFor();await p.locator('[data-action=settings-data]').click();await p.getByRole('dialog',{name:'Data & sync',exact:true}).waitFor();await p.locator('[data-action=settings-close]').click();await p.locator('.settings-page').waitFor({state:'detached'});assert.equal(await p.locator('.profile-page:not(.friend-profile)').count(),1);};
   for(const tab of ['history','start','exercises','groups']){
    await p.locator(`[data-tab=${tab}]`).click();await settle();
    assert.deepEqual(await p.locator('#app>.screen>.page-top>.header-actions button').evaluateAll(es=>es.map(e=>e.dataset.action)),['profile-open','settings']);
@@ -27,16 +27,16 @@ const {chromium}=require('playwright');
   }
   // Activity preferences remain reachable after removing their feed heading button.
   await profile();await p.locator('.profile-back-row [data-action=settings]').click();
-  await p.locator('[data-action=settings-section][data-section=core-features]').click();
+  await p.locator('[data-action=settings-section][data-section=groups]').click();
   await p.locator('[data-action=groups-feed-settings]').click();await p.getByRole('dialog',{name:'Activity settings',exact:true}).waitFor();
   assert(await p.locator('[data-friends-auto]').isVisible());await p.getByRole('button',{name:'Close sheet',exact:true}).click();
-  await p.getByRole('dialog',{name:'Core Features',exact:true}).waitFor();await p.locator('[data-action=settings-close]').click();await p.locator('.settings-page').waitFor({state:'detached'});await back();
+  await p.getByRole('dialog',{name:'Social Beta',exact:true}).waitFor();await p.locator('[data-action=settings-close]').click();await p.locator('.settings-page').waitFor({state:'detached'});await back();
   await p.locator('.social-section[data-view=groups]').click();await p.locator('.group-list-open').first().click();
-  assert.equal(await p.locator('.group-navigation [data-action=settings]').count(),1);
-  await p.locator('[data-action=groups-edit]').click();await p.locator('#groups-group-form').waitFor();await p.locator('[data-action=close-modal]').click();await p.locator('#groups-group-form').waitFor({state:'detached'});
+  await p.locator('.group-navigation [data-action=settings]').waitFor();
+  await p.locator('[data-action=groups-edit]').click();await p.locator('#groups-group-form').waitFor();await p.getByRole('button',{name:'Close sheet',exact:true}).click();await p.locator('#groups-group-form').waitFor({state:'detached'});
   await profile();await settings();await back();assert.equal(await p.locator('.group-masthead').count(),1);
   await p.locator('.group-author[data-action=groups-person]').first().click();await p.locator('.shared-profile-window .friend-profile-name').waitFor();
-  await p.getByRole('button',{name:'Dismiss profile'}).click();await p.locator('.group-masthead').waitFor();
+  await p.locator('.shared-profile-window').getByRole('button',{name:'Close sheet'}).click();await p.locator('.group-masthead').waitFor();
   await p.locator('[data-action=groups-back]').click();
   await p.screenshot({path:out+'/social-groups-390-dark.png'});
   await p.locator('.social-section[data-view=activity]').click();await p.waitForTimeout(300);await p.screenshot({path:out+'/social-activity-390-dark.png'});
@@ -61,7 +61,7 @@ const {chromium}=require('playwright');
   await c.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized&&!document.getElementById('app-launch'));
   await profile();await settings();await back();
   assert.equal(await records(),baseline);assert.equal(writes,0);assert.deepEqual(errors,[]);
-  fs.writeFileSync(out+'/verification.json',JSON.stringify({passed:true,frames,checks:['four main tabs','group contextual options','friend profile return','Settings App & data','direct header Settings and focus return','anchored Settings during tab transition','offline Settings','unchanged records'],writes,errors},null,2));
+  fs.writeFileSync(out+'/verification.json',JSON.stringify({passed:true,frames,checks:['four main tabs','group contextual options','friend profile return','Settings Data & sync','direct header Settings and focus return','anchored Settings during tab transition','offline Settings','unchanged records'],writes,errors},null,2));
   console.log(JSON.stringify({passed:true,sequences:frames.length,frames:frames.reduce((n,r)=>n+r.samples.length,0),writes,errors}));
  }finally{server.kill();if(browser)await Promise.race([browser.close(),new Promise(r=>setTimeout(r,5000))]);fs.rmSync(tmp,{recursive:true,force:true});}
 })().then(()=>process.exit(0),e=>{console.error(e);process.exit(1)});

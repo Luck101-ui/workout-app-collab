@@ -12,11 +12,12 @@
     const classes = className === undefined ? [contracts.button.variants[variant], ...modifiers].join(' ') : className;
     return `<button type="button" class="${escape(classes)}" data-${namespace}="${escape(action)}" ${attributes}>${html}</button>`;
   }
-  function sheet({title, body, footer='', large=false, headerRight='', headerLeft='', variant='app', className='', headingHidden=false}) {
+  function sheet({title, body, footer='', large=false, headerRight='', headerLeft='', variant='app', className='', headingHidden=false, closeAction}) {
     if (!Object.hasOwn(contracts.sheet.variants, variant)) throw new Error('Unknown sheet variant: '+variant);
     const c = contracts.sheet.variants[variant];
     if (c.compact) return `<div class="modal-backdrop ${c.overlay}" data-${c.namespace}="${c.backdropAction}"><section class="sheet ${c.panel}${className?' '+escape(className):''}" role="dialog" aria-modal="true" aria-label="${escape(title)}" tabindex="-1"><${c.headingTag} class="${headingHidden?'sr-only':c.heading}"><h2>${escape(title)}</h2></${c.headingTag}><div class="${c.body}">${body}</div></section></div>`;
-    return `<div class="${c.overlay}" data-${c.namespace}="${c.backdropAction}"><section class="${c.panel} ${large?'large':''}${className?' '+escape(className):''}" role="dialog" aria-modal="true" aria-label="${escape(title)}"><div class="sheet-drag-region" data-sheet-drag-region><button type="button" class="sheet-grabber" data-${c.namespace}="${c.closeAction}" aria-label="${variant==='settings'?'Close Settings sheet':'Close sheet'}" title="Drag down to close"><span class="${c.handle}"></span></button><${c.headingTag} class="${c.heading} sheet-heading"><span class="sheet-heading-side">${headerLeft}</span><h2>${escape(title)}</h2><span class="sheet-heading-side">${headerRight}</span></${c.headingTag}></div><div class="${c.body}">${body}</div>${footer?`<${c.footerTag} class="${c.footer}">${footer}</${c.footerTag}>`:''}</section></div>`;
+    const heading = headingHidden ? '' : `<${c.headingTag} class="${c.heading} sheet-heading"><span class="sheet-heading-side">${headerLeft}</span><h2>${escape(title)}</h2><span class="sheet-heading-side">${headerRight}</span></${c.headingTag}>`;
+    return `<div class="${c.overlay}" data-${c.namespace}="${c.backdropAction}"><section class="${c.panel} ${large?'large':''}${className?' '+escape(className):''}" role="dialog" aria-modal="true" aria-label="${escape(title)}"><div class="sheet-drag-region" data-sheet-drag-region><button type="button" class="sheet-grabber" data-${c.namespace}="${escape(closeAction ?? c.closeAction)}" aria-label="${variant==='settings'?'Close Settings sheet':'Close sheet'}" title="Drag down to close"><span class="${c.handle}"></span></button>${heading}</div><div class="${c.body}">${body}</div>${footer?`<${c.footerTag} class="${c.footer}">${footer}</${c.footerTag}>`:''}</section></div>`;
   }
   window.WorkoutUI = Object.freeze({button, sheet});
 })();

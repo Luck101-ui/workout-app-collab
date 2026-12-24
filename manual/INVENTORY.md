@@ -192,24 +192,24 @@ This source review inventories static control identities, including reusable hel
 | `action.groups-my-goals` | covered | [action.groups-my-goals](entries/action.groups-my-goals.md) | `static/groups-ui.js:336`, `static/groups-ui.js:452`, `static/profile-widgets.js:55` |
 | `action.groups-new` | covered | [action.groups-new](entries/action.groups-new.md) | `static/groups-ui.js:436` |
 | `action.groups-open` | self-evident | [action.groups-open](entries/action.groups-open.md) | `static/groups-ui.js:320`, `static/groups-ui.js:434` |
-| `action.groups-person` | covered | [action.groups-person](entries/action.groups-person.md) | `static/friend-profile.js:34`, `static/groups-ui.js:143`, `static/groups-ui.js:147`, `static/groups-ui.js:361`, `static/sharing.js:47` |
-| `action.groups-person-back` | self-evident | [action.groups-person-back](entries/action.groups-person-back.md) | `static/friend-profile.js:28`, `static/friend-profile.js:35` |
-| `action.groups-person-clear-day` | self-evident | [action.groups-person-clear-day](entries/action.groups-person-clear-day.md) | `static/friend-profile.js:46` |
-| `action.groups-person-common` | covered | [action.groups-person-common](entries/action.groups-person-common.md) | `static/friend-profile.js:36` |
-| `action.groups-person-day` | covered | [action.groups-person-day](entries/action.groups-person-day.md) | `static/friend-profile.js:45` |
-| `action.groups-person-goals` | covered | [action.groups-person-goals](entries/action.groups-person-goals.md) | `static/friend-profile.js:50` |
-| `action.groups-person-goals-toggle` | covered | [action.groups-person-goals-toggle](entries/action.groups-person-goals-toggle.md) | `static/friend-profile.js:49` |
+| `action.groups-person` | covered | [action.groups-person](entries/action.groups-person.md) | `static/friend-profile.js:37`, `static/groups-ui.js:143`, `static/groups-ui.js:147`, `static/groups-ui.js:361`, `static/sharing.js:47` |
+| `action.groups-person-back` | self-evident | [action.groups-person-back](entries/action.groups-person-back.md) | `static/friend-profile.js:38` |
+| `action.groups-person-clear-day` | self-evident | [action.groups-person-clear-day](entries/action.groups-person-clear-day.md) | `static/friend-profile.js:49` |
+| `action.groups-person-common` | covered | [action.groups-person-common](entries/action.groups-person-common.md) | `static/friend-profile.js:39` |
+| `action.groups-person-day` | covered | [action.groups-person-day](entries/action.groups-person-day.md) | `static/friend-profile.js:48` |
+| `action.groups-person-goals` | covered | [action.groups-person-goals](entries/action.groups-person-goals.md) | `static/friend-profile.js:53` |
+| `action.groups-person-goals-toggle` | covered | [action.groups-person-goals-toggle](entries/action.groups-person-goals-toggle.md) | `static/friend-profile.js:52` |
 | `action.groups-person-group` | self-evident | [action.groups-person-group](entries/action.groups-person-group.md) | `static/friend-profile.js:24`, `static/groups-ui.js:428` |
-| `action.groups-person-month-current` | self-evident | [action.groups-person-month-current](entries/action.groups-person-month-current.md) | `static/friend-profile.js:44` |
-| `action.groups-person-month-next` | self-evident | [action.groups-person-month-next](entries/action.groups-person-month-next.md) | `static/friend-profile.js:43` |
-| `action.groups-person-month-prev` | self-evident | [action.groups-person-month-prev](entries/action.groups-person-month-prev.md) | `static/friend-profile.js:42` |
-| `action.groups-person-more` | self-evident | [action.groups-person-more](entries/action.groups-person-more.md) | `static/friend-profile.js:47` |
-| `action.groups-person-photo` | covered | [action.groups-person-photo](entries/action.groups-person-photo.md) | `static/friend-profile.js:24`, `static/friend-profile.js:38`, `static/sharing.js:197` |
-| `action.groups-person-photo-mode` | covered | [action.groups-person-photo-mode](entries/action.groups-person-photo-mode.md) | `static/friend-profile.js:26`, `static/friend-profile.js:39` |
-| `action.groups-person-photo-remove` | covered | [action.groups-person-photo-remove](entries/action.groups-person-photo-remove.md) | `static/friend-profile.js:26`, `static/friend-profile.js:40` |
-| `action.groups-person-photo-save` | covered | [action.groups-person-photo-save](entries/action.groups-person-photo-save.md) | `static/friend-profile.js:26`, `static/friend-profile.js:41` |
-| `action.groups-person-sessions` | covered | [action.groups-person-sessions](entries/action.groups-person-sessions.md) | `static/friend-profile.js:37` |
-| `action.groups-person-workout` | covered | [action.groups-person-workout](entries/action.groups-person-workout.md) | `static/friend-profile.js:22`, `static/friend-profile.js:48` |
+| `action.groups-person-month-current` | self-evident | [action.groups-person-month-current](entries/action.groups-person-month-current.md) | `static/friend-profile.js:47` |
+| `action.groups-person-month-next` | self-evident | [action.groups-person-month-next](entries/action.groups-person-month-next.md) | `static/friend-profile.js:46` |
+| `action.groups-person-month-prev` | self-evident | [action.groups-person-month-prev](entries/action.groups-person-month-prev.md) | `static/friend-profile.js:45` |
+| `action.groups-person-more` | self-evident | [action.groups-person-more](entries/action.groups-person-more.md) | `static/friend-profile.js:50` |
+| `action.groups-person-photo` | covered | [action.groups-person-photo](entries/action.groups-person-photo.md) | `static/friend-profile.js:24`, `static/friend-profile.js:41`, `static/sharing.js:197` |
+| `action.groups-person-photo-mode` | covered | [action.groups-person-photo-mode](entries/action.groups-person-photo-mode.md) | `static/friend-profile.js:26`, `static/friend-profile.js:42` |
+| `action.groups-person-photo-remove` | covered | [action.groups-person-photo-remove](entries/action.groups-person-photo-remove.md) | `static/friend-profile.js:26`, `static/friend-profile.js:43` |
+| `action.groups-person-photo-save` | covered | [action.groups-person-photo-save](entries/action.groups-person-photo-save.md) | `static/friend-profile.js:26`, `static/friend-profile.js:44` |
+| `action.groups-person-sessions` | covered | [action.groups-person-sessions](entries/action.groups-person-sessions.md) | `static/friend-profile.js:40` |
+| `action.groups-person-workout` | covered | [action.groups-person-workout](entries/action.groups-person-workout.md) | `static/friend-profile.js:22`, `static/friend-profile.js:51` |
 | `action.groups-photo-remove` | covered | [action.groups-photo-remove](entries/action.groups-photo-remove.md) | `static/groups-ui.js:183`, `static/groups-ui.js:418` |
 | `action.groups-post-delete` | covered | [action.groups-post-delete](entries/action.groups-post-delete.md) | `static/groups-ui.js:393`, `static/groups-ui.js:459` |
 | `action.groups-post-open` | self-evident | [action.groups-post-open](entries/action.groups-post-open.md) | `static/groups-ui.js:155`, `static/groups-ui.js:160`, `static/groups-ui.js:331`, `static/groups-ui.js:457` |

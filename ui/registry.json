@@ -157,6 +157,7 @@
         "tests/test_ui_components_browser.cjs",
         "tests/test_ui_app_browser.cjs",
         "tests/test_shared_picker_sheets_browser.cjs",
+        "tests/test_friend_profiles_browser.cjs",
         "tests/test_sheet_navigation_browser.cjs",
         "tests/test_compact_menus_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",

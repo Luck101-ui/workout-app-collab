@@ -115,8 +115,3 @@
 .profile-widget-grid>.profile-widget>.profile-widget-heading{flex:none}
 .profile-widget-grid>.profile-widget>.profile-widget-body{flex:1;min-height:0;max-height:none}
 .profile-widget-grid>.profile-merged{display:block;overflow:hidden}
-.modal-backdrop:has(>.shared-profile-window){align-items:flex-end;padding:0}
-.sheet.large.shared-profile-window{width:100%;max-width:none;height:100dvh;max-height:100dvh;border-radius:0;padding:var(--safe-top) max(16px,env(safe-area-inset-right)) var(--safe-bottom) max(16px,env(safe-area-inset-left));background:var(--bg)}
-.shared-profile-window>.sheet-drag-region,.shared-profile-window>.sheet-content{width:100%;max-width:760px;margin-inline:auto}
-.shared-profile-window>.sheet-drag-region{margin-top:0}
-.shared-profile-window>.sheet-content{min-height:0}

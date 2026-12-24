@@ -126,3 +126,9 @@ Core and manual use `20261224-inline-gym-1`, with viewer `20261219-shared-period
 In Working out now, the View pill sits directly beneath the name and gym. The two demo venues are Revo Innaloo for Jess and Revo Scarborough for Theo. Phone-width browser checks verify a gap of at most six CSS pixels between the name and pill and a separate touch target of at least 44 by 44 pixels.
 
 Core and manual use `20261224-compact-view-1`, with optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, APIs and offline queues remain compatible. The web gate, UI audit and checks, disposable profile and connected-presence browser tests passed. A disposable v286 upgrade preserved an active set and synced a queued edit. This checkpoint precedes publication. The owner operations guide records the deployed release and backup verification.
+
+## v288 · 24 December 2026 · Rounded shared profiles
+
+Other people’s profiles open in the standard tall sheet with themed corners and a shaded backdrop. The person’s avatar, name and activity sit below the dismissal handle. The visible Shared profile heading, Done button and demo subtitle are gone. Tapping or dragging the handle returns to the opening context.
+
+Core and manual use `20261224-rounded-profile-2`, with optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, APIs and offline queues remain compatible. The web gate, UI checks and disposable profile, presence, Settings and sheet motion browser tests passed. A v287 upgrade retained an active set and synced a queued edit. This source checkpoint precedes publication. The owner operations guide records the deployed release and backup verification.
