@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require('node:child_process'),{chromium}=require('playwright');
-(async()=>{const tmp=fs.mkdtempSync('/tmp/friend-profiles-'),out='/tmp/friend-profiles-qa';fs.mkdirSync(out,{recursive:true});const server=spawn('python3',['-B',require('node:path').resolve(__dirname,'..')+'/server.py','--port','18871','--db',tmp+'/qa.db']);let browser;try{
+(async()=>{const tmp=fs.mkdtempSync('/tmp/friend-profiles-'),out=process.env.QA_OUT||'/tmp/friend-profiles-qa';fs.mkdirSync(out,{recursive:true});const server=spawn('python3',['-B',require('node:path').resolve(__dirname,'..')+'/server.py','--port','18871','--db',tmp+'/qa.db']);let browser;try{
  await new Promise((ok,no)=>{server.stdout.once('data',ok);server.once('exit',c=>no(Error('server '+c)))});browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'}),p=await context.newPage(),errors=[];p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(e.message));let writes=0;await context.route('**/api/**',r=>{if(!['GET','HEAD'].includes(r.request().method())){writes++;return r.abort();}return r.continue()});await p.goto('http://127.0.0.1:18871');await p.waitForFunction(()=>WorkoutStore.getState().initialized&&!WorkoutStore.getState().syncing&&WorkoutGroupsStore.get());await p.waitForFunction(()=>navigator.serviceWorker.controller);
  const records=()=>p.evaluate(()=>JSON.stringify(['sessions','templates','weekly_plans','exercises'].map(k=>WorkoutStore.getState()[k]))),baseline=await records(),own=await p.evaluate(()=>JSON.stringify(WorkoutProfile.read())),close=()=>p.getByRole('button',{name:'Close sheet',exact:true}).click(),back=()=>p.locator('[data-action=groups-person-back]').click(),photo=()=>p.locator('[data-action=groups-person-photo]').click();
  await p.locator('[data-tab=groups]').click();await p.locator('[data-view=friends][data-action=groups-section]').click();await p.locator('[data-action=groups-find-friends]').click();await p.locator('[data-action=groups-demo-friends]').click();await p.waitForFunction(()=>{const s=WorkoutGroupsStore.get();return s.friends.length===9&&JSON.stringify(s.friends)===JSON.stringify(WorkoutGroups.people(s).map(p=>p.id))});const social=await p.evaluate(()=>JSON.stringify(WorkoutGroupsStore.backup().data));
@@ -24,14 +24,45 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  await p.getByText('No conversations yet').waitFor();
  await p.screenshot({path:out+'/empty-inbox.png'});
  await p.locator('[data-message-list]').getByRole('button',{name:'New message',exact:true}).click();
- await p.locator('#modal-root .message-row').filter({hasText:'Jess'}).click();
+ {
+ const picker=p.locator('#modal-root [data-recipients]'),search=picker.locator('[data-friends-search]');
+ const rows=picker.locator('.friends-contacts .friend-open');
+ assert.equal(await rows.count(),9);
+ await p.screenshot({path:out+'/recipient-list.png'});
+ await picker.locator('button[data-letter="T"]').press('Enter');
+ assert(await picker.evaluate(el=>el.closest('.sheet-content').scrollTop>0));
+ await search.fill('unknown');
+ await picker.getByText('No friends found').waitFor();
+ await search.fill('jEss');
+ assert.equal(await rows.count(),1);
+ assert.match(await rows.innerText(),/Local preview/);
+ assert.equal(await p.locator('.friends-page [data-friends-search]').inputValue(),'');
+ assert.equal(await p.locator('.friends-page .friends-contacts .friend-open').count(),9);
+ await rows.filter({hasText:'Jess'}).click();
  assert(await p.getByRole('button',{name:'Send',exact:true}).isDisabled());
  await p.screenshot({path:out+'/empty-thread.png'});
- await p.getByRole('button',{name:'Add attachment'}).click();
+ const plus=p.locator('[data-action=share-attachments]'),card=p.locator('dialog.attachment-menu'),draft=p.locator('#friend-message-draft');
+ await draft.fill('Unfinished message');
+ const original=await draft.elementHandle();
+ await plus.tap();
+ await p.screenshot({path:out+'/attachment-menu.png'});
+ const anchor=await plus.boundingBox(),menu=await card.boundingBox();
+ assert(Math.abs(anchor.x-menu.x)<2&&anchor.y-menu.y-menu.height>=8&&menu.width<270&&menu.height<200);
+ assert(await card.evaluate(el=>el.matches(':modal')));
+ await p.touchscreen.tap(310,320);
+ await card.waitFor({state:'hidden'});
+ assert(await original.evaluate(el=>el.isConnected));
+ assert.equal(await draft.inputValue(),'Unfinished message');
+ await plus.click();
+ await p.keyboard.press('Escape');
+ await card.waitFor({state:'hidden'});
+ assert(await plus.evaluate(el=>el===document.activeElement));
+ await plus.click();
  await p.getByRole('button',{name:'Web link'}).click();
  await p.locator('[data-message-url]').fill('https://example.org/preview');
  await p.getByRole('button',{name:'Add to message'}).click();
  await p.getByRole('button',{name:'Remove link'}).click();
+ }
  await close();await close();
  await messageJess.first().click();
  await p.getByLabel('Message',{exact:true}).fill('Still at the gym?');

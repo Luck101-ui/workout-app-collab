@@ -101,7 +101,8 @@ function liveWorkoutDetails(id){
  }
  return `<section class="group-snapshot" aria-label="Current exercise"><p class="sheet-note">Current exercise</p><h3>${esc(workout.exercise)}</h3><p>Set ${workout.completedReps.length+1} of ${workout.plannedSets}</p><h4>Completed sets</h4><ol>${workout.completedReps.map(reps=>`<li>${esc(reps)} ${esc(workout.unit)}</li>`).join('')}</ol></section>`;
 }
-function messageButton(person){
+function messageButton(person,identity){
+ if(identity)return action('thread',identity+api.icon('friendChat'),attr(person.id),'friend-open');
  return action('thread',api.icon('friendChat'),attr(person.id)+` aria-label="Message ${esc(person.name)}"`,'icon-button friend-message-button');
 }
 // Preview conversations belong only to this open app instance.
@@ -302,11 +303,10 @@ function inbox(m,s){
   headerRight:action('new-message',api.icon('newMessage'),'aria-label="New message" title="New message"','icon-button'),
   body:`<div data-message-list>${conversations(m,s)}</div>`});
 }
-function recipients(s){
- const connected=(s?.friends||[]).filter(p=>p.mutual).map(p=>contact('presence:'+p.id,p.name));
- const row=p=>action('thread',avatar(p)+`<span class="friend-identity"><strong>${esc(p.name)}</strong></span>`,attr(p.id),'message-row');
- const group=(name,people)=>people.length?`<h3>${name}</h3>${people.map(row).join('')}`:'';
- return group('Friends',connected)+group('Local previews',localFriends())||'<p>Add a friend in Friends to start a conversation.</p>';
+function recipientDirectory(query){
+ const connected=(live()?.friends||[]).filter(p=>p.mutual).map(p=>contact('presence:'+p.id,p.name));
+ const previews=localFriends().map(p=>({...p,localPreview:true}));
+ return window.WorkoutGroups.contactDirectory([...connected,...previews],query);
 }
 function timeline(m,s){
  if(!m.items.length){
@@ -323,12 +323,53 @@ function timeline(m,s){
   return `<article class="message-entry" data-side="${mine?'out':'in'}"><small>${mine?'You':esc(friend(m.peer,s)?.name||'Friend')} · ${esc(stamp)}</small>${content}</article>`;
  }).join('');
 }
+function attachmentMenu(){
+ const item=(key,icon,title)=>action(key,api.icon(icon)+`<span>${title}</span>`,'','');
+ return window.WorkoutUI.sheet({variant:'quick',nativeDialog:true,className:'attachment-menu',title:'Add attachment',headingHidden:true,
+  body:`<div class="action-list">${item('link','link','Web link')}${item('compose','dumbbell','Workout template or weekly plan')}</div>`});
+}
+function openAttachments(button){
+ const footer=button?.closest('.sheet-footer');
+ if(!footer||footer.querySelector('.attachment-menu[open]'))return;
+ footer.insertAdjacentHTML('beforeend',attachmentMenu());
+ const menu=footer.lastElementChild;
+ const viewport=window.visualViewport,events=new AbortController(),options={signal:events.signal};
+ function position(){
+  if(!button.isConnected){cleanup();return;}
+  const anchor=button.getBoundingClientRect(),left=(viewport?.offsetLeft||0)+12,top=(viewport?.offsetTop||0)+12;
+  const width=(viewport?.width||innerWidth)-24,bottom=Math.min(anchor.top-10,top+(viewport?.height||innerHeight)-24);
+  menu.style.maxWidth=width+'px';
+  menu.style.maxHeight=Math.max(44,bottom-top)+'px';
+  menu.style.left=Math.max(left,Math.min(anchor.left,left+width-menu.offsetWidth))+'px';
+  menu.style.top=Math.max(top,bottom-menu.offsetHeight)+'px';
+ }
+ const observer=new ResizeObserver(position);
+ function cleanup(){
+  observer.disconnect();events.abort();menu.remove();
+  if(!footer.querySelector('.attachment-menu[open]'))button.setAttribute('aria-expanded','false');
+ }
+ menu.addEventListener('close',cleanup,options);
+ menu.addEventListener('click',event=>{
+  if(event.target.closest('button'))menu.close();
+  else if(event.target===menu){
+   const r=menu.getBoundingClientRect();
+   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)menu.close();
+  }
+ },options);
+ button.focus({preventScroll:true});button.setAttribute('aria-expanded','true');
+ menu.showModal();position();
+ observer.observe(button);observer.observe(menu);
+ window.addEventListener('resize',position,options);
+ viewport?.addEventListener('resize',position,options);
+ viewport?.addEventListener('scroll',position,options);
+ if(!window.WorkoutMotion.reduced())menu.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}],{duration:145,easing:'ease-out'});
+}
 function composer(m,s){
  const local=m.type==='share-local-thread';
  if(!local&&(!friend(m.peer,s)?.accepts||!s?.options.inbox))return '<p class="sheet-note">Both friends need to allow messages in Sharing options.</p>';
  const quote=m.quote?`<small>Replying to ${esc(m.quote.name)} ${action('unquote','Cancel')}</small>`:'';
  const link=m.link?`<small>${esc(m.link)} ${action('unlink','Remove link')}</small>`:'';
- const plus=action('attachments',api.icon('plus'),'aria-label="Add attachment" aria-haspopup="dialog"','icon-button');
+ const plus=action('attachments',api.icon('plus'),'aria-label="Add attachment" aria-haspopup="dialog" aria-expanded="false"','icon-button');
  const send=action(local?'preview-message':'reply','↑','aria-label="Send"'+(m.draft?.trim()||m.link?'':' disabled'),'primary');
  return `<div class="message-compose">${quote}${link}${plus}<input id="friend-message-draft" aria-label="Message" placeholder="Message…" maxlength="1000" autocomplete="off" value="${esc(m.draft||'')}">${send}</div>`;
 }
@@ -433,8 +474,7 @@ function modal(m){
  if(m.type==='share-live-workout')return api.sheet(m.name+'’s live workout'+(peerId(m.id)?'':' (demo)'),`<div data-live-workout-details>${liveWorkoutDetails(m.id)}</div>`);
  if(m.type==='share-local-thread')return previewThread(m);
  if(m.type==='share-inbox'&&!m.kind)return inbox(m,s);
- if(m.type==='share-recipients')return window.WorkoutUI.sheet({title:'New message',large:true,headerLeft:backButton(),body:recipients(s)});
- if(m.type==='share-attachments')return api.sheet('Add attachment',action('link','Web link','','settings-link')+action('compose','Workout template or weekly plan','','settings-link'));
+ if(m.type==='share-recipients')return window.WorkoutUI.sheet({title:'New message',large:true,headerLeft:backButton(),body:window.WorkoutGroupsUI.recipientPicker(m.query)});
  if(m.type==='share-link')return api.sheet('Web link','<label class="field">Link<input data-message-url type="url" placeholder="https://example.com" autocomplete="off"></label>',action('attach-link','Add to message','','primary full'));
  if(m.type==='share-compose'&&m.local)return sheet('Choose a plan',compose(m,null));
  if(m.type==='share-review'&&m.local)return sheet('Review plan',preview(m.card)+action('local-send','Add to preview','','primary full'));
@@ -499,17 +539,16 @@ async function handle(key,d){
    return true;
   }
   if(op==='new-message'){show('recipients');return true;}
-  if(op==='attachments'){show('attachments');return true;}
-  if(op==='link'){show('link',{returnTo:m.returnTo});return true;}
+  if(op==='attachments'){openAttachments(get('[data-action=share-attachments]'));return true;}
+  if(op==='link'){show('link');return true;}
   if(op==='attach-link'){
    const value=get('[data-message-url]').value.trim();
    if(!httpLink(value)||value.length>1000)throw Error('Enter a full http or https link, up to 1,000 characters.');
    Object.assign(m.returnTo,{link:value,nonce:null});api.closeModal();get('#friend-message-draft')?.focus();return true;
   }
   if(op==='unlink'){m.link='';m.nonce=null;api.renderModal();get('#friend-message-draft')?.focus();return true;}
-  if(op==='compose'&&m?.type==='share-attachments'){
-   const thread=m.returnTo;
-   show('compose',{returnTo:thread,local:thread.type==='share-local-thread',peer:thread.peer});return true;
+  if(op==='compose'&&['share-thread','share-local-thread'].includes(m?.type)){
+   show('compose',{local:m.type==='share-local-thread',peer:m.peer});return true;
   }
   if(op==='review'){
    const to=get('[data-plan-friend]')?.value??m.peer;
@@ -689,5 +728,5 @@ async function handle(key,d){
  finally{busy=false;}
  return true;
 }
-window.WorkoutSharing={init,header,messageButton,now,gym,friendCount,sendButton,settings,modal,update,refreshMessages,handle};
+window.WorkoutSharing={init,header,messageButton,recipientDirectory,now,gym,friendCount,sendButton,settings,modal,update,refreshMessages,handle};
 })();

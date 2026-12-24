@@ -20,7 +20,11 @@ function demoPartner(s){
 // Friends views only derive from explicit local relationships and shared active groups.
 const friendSearchKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().trim();
 function friendDirectory(s,query=''){
- const ids=new Set(friendIds(s)),all=people(s).filter(p=>ids.has(p.id)),q=friendSearchKey(query),sections=new Map();
+ const ids=new Set(friendIds(s));
+ return contactDirectory(people(s).filter(p=>ids.has(p.id)),query);
+}
+function contactDirectory(all,query=''){
+ const q=friendSearchKey(query),sections=new Map();
  for(const person of all.filter(p=>friendSearchKey(p.name).includes(q))){const first=friendSearchKey(person.name).charAt(0).toUpperCase(),letter=/^[A-Z]$/.test(first)?first:'#';if(!sections.has(letter))sections.set(letter,[]);sections.get(letter).push(person);}
  return {total:all.length,count:[...sections.values()].reduce((n,ps)=>n+ps.length,0),sections:[...sections].sort(([a],[b])=>a==='#'?1:b==='#'?-1:a.localeCompare(b)).map(([letter,people])=>({letter,people:people.sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base',numeric:true}))}))};
 }
@@ -298,5 +302,5 @@ function validateBackup(value){
  s.workoutAudiences=s.workoutAudiences.map(v=>({...v,friends:false,groupIds:[]}));
  if(!s.suppressed.every(k=>typeof k==='string'&&k.length<600))throw Error('Invalid share history');return s;
 }
-return {canViewPost,activityFeed,workoutSharing,membership,role,permissions,canManageMember,people,photo,friendIds,demoPartner,friendDirectory,friendActivity,activityTime,sharedProfile,initial,apply,reconcile,records,snapshot,progress,goalContext,ownGoals,goalIntent,goalModules,focusGoal,completed,day,themes,setupKey,validateBackup,memberName,migrate,ensureAvatars};
+return {canViewPost,activityFeed,workoutSharing,membership,role,permissions,canManageMember,people,photo,friendIds,demoPartner,friendDirectory,contactDirectory,friendActivity,activityTime,sharedProfile,initial,apply,reconcile,records,snapshot,progress,goalContext,ownGoals,goalIntent,goalModules,focusGoal,completed,day,themes,setupKey,validateBackup,memberName,migrate,ensureAvatars};
 });

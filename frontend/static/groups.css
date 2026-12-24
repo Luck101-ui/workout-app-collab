@@ -529,6 +529,13 @@
 .message-empty .secondary{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:44px;padding-inline:18px;border-radius:999px}
 .message-sheet .message-entry[data-side=out]{background:var(--blue-soft);border-bottom-right-radius:5px}
 .message-entry a{color:var(--text);text-decoration:underline}
+[data-recipients] .friends-letter-index{top:0}
+[data-recipients] .friend-open>.icon{width:24px;height:24px}
+dialog.attachment-menu:not([open]){display:none}
+dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8px;background:var(--raised);color:var(--text);transform-origin:22px bottom}
+.attachment-menu.quick-card .action-list>button{min-height:54px;padding:10px 12px;line-height:1.35;font-size:.95rem;border-radius:var(--control-radius,10px)}
+.attachment-menu .action-list .icon{color:var(--blue);flex:none}
+.attachment-menu .action-list button:is(:active,:focus-visible){background:var(--blue-soft)}
 .message-compose{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;width:100%}
 .message-compose small{grid-column:1/-1;overflow-wrap:anywhere}
 .message-compose input{width:100%;min-width:0;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--deep);color:var(--text)}

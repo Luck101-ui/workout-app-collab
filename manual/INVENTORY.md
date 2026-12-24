@@ -38,7 +38,7 @@ This source review inventories static control identities, including reusable hel
 | `action.cancel-workout-prompt` | covered | [action.cancel-workout-prompt](entries/action.cancel-workout-prompt.md) | `static/app.js:1181`, `static/app.js:1847` |
 | `action.check-app-update` | covered | [action.check-app-update](entries/action.check-app-update.md) | `static/app.js:1477`, `static/app.js:1709`, `static/app.js:1936` |
 | `action.choose-parent-exercise` | covered | [action.choose-parent-exercise](entries/action.choose-parent-exercise.md) | `static/app.js:1513`, `static/app.js:1799` |
-| `action.close-modal` | self-evident | [action.close-modal](entries/action.close-modal.md) | `static/app.js:1345`, `static/app.js:1411`, `static/app.js:1703`, `static/groups-ui.js:388`, `static/groups-ui.js:389`, `static/mapping-ui.js:289`, `static/sharing.js:134`, `static/sharing.js:459` |
+| `action.close-modal` | self-evident | [action.close-modal](entries/action.close-modal.md) | `static/app.js:1345`, `static/app.js:1411`, `static/app.js:1703`, `static/groups-ui.js:417`, `static/groups-ui.js:418`, `static/mapping-ui.js:289`, `static/sharing.js:135`, `static/sharing.js:499` |
 | `action.close-workout-note` | self-evident | [action.close-workout-note](entries/action.close-workout-note.md) | `static/app.js:1176`, `static/app.js:1772` |
 | `action.collection-clear` | covered | [action.collection-clear](entries/action.collection-clear.md) | `static/app.js:1104`, `static/app.js:1634` |
 | `action.complexity-apply` | self-evident | [action.complexity-apply](entries/action.complexity-apply.md) | `static/app.js:1657`, `static/app.js:1659`, `static/app.js:1662`, `static/app.js:442` |
@@ -84,7 +84,7 @@ This source review inventories static control identities, including reusable hel
 | `action.dashboard-preset-undo` | covered | [action.dashboard-preset-undo](entries/action.dashboard-preset-undo.md) | `static/dashboard-presets.js:130` |
 | `action.delete-set` | covered | [action.delete-set](entries/action.delete-set.md) | `static/app.js:1188`, `static/app.js:1831` |
 | `action.delete-template-prompt` | covered | [action.delete-template-prompt](entries/action.delete-template-prompt.md) | `static/app.js:1747` |
-| `action.detail-chart-expand` | covered | [action.detail-chart-expand](entries/action.detail-chart-expand.md) | `static/app.js:1807`, `static/exercise-analytics.js:76`, `static/exercise-analytics.js:81`, `static/groups-ui.js:408` |
+| `action.detail-chart-expand` | covered | [action.detail-chart-expand](entries/action.detail-chart-expand.md) | `static/app.js:1807`, `static/exercise-analytics.js:76`, `static/exercise-analytics.js:81`, `static/groups-ui.js:437` |
 | `action.detail-records-back` | self-evident | [action.detail-records-back](entries/action.detail-records-back.md) | `static/app.js:1806`, `static/exercise-records.js:58` |
 | `action.detail-records-history` | covered | [action.detail-records-history](entries/action.detail-records-history.md) | `static/app.js:1805`, `static/exercise-records.js:59` |
 | `action.detail-tab` | self-evident | [action.detail-tab](entries/action.detail-tab.md) | `static/app.js:1548`, `static/app.js:1804` |
@@ -127,98 +127,98 @@ This source review inventories static control identities, including reusable hel
 | `action.folder-options` | covered | [action.folder-options](entries/action.folder-options.md) | `static/app.js:1737`, `static/app.js:222` |
 | `action.go-start` | self-evident | [action.go-start](entries/action.go-start.md) | `static/app.js:1647`, `static/app.js:926` |
 | `action.goal-manager-back` | covered | [action.goal-manager-back](entries/action.goal-manager-back.md) | `static/app.js:1642`, `static/app.js:904` |
-| `action.groups-activity-more` | covered | [action.groups-activity-more](entries/action.groups-activity-more.md) | `static/groups-ui.js:172` |
-| `action.groups-activity-new` | covered | [action.groups-activity-new](entries/action.groups-activity-new.md) | `static/groups-ui.js:172` |
-| `action.groups-activity-older` | covered | [action.groups-activity-older](entries/action.groups-activity-older.md) | `static/groups-ui.js:172` |
-| `action.groups-activity-unread` | covered | [action.groups-activity-unread](entries/action.groups-activity-unread.md) | `static/groups-ui.js:171` |
-| `action.groups-add-friends` | covered | [action.groups-add-friends](entries/action.groups-add-friends.md) | `static/groups-ui.js:357`, `static/groups-ui.js:361`, `static/groups-ui.js:439` |
-| `action.groups-archive` | covered | [action.groups-archive](entries/action.groups-archive.md) | `static/groups-ui.js:320`, `static/groups-ui.js:357`, `static/groups-ui.js:447` |
-| `action.groups-archived` | self-evident | [action.groups-archived](entries/action.groups-archived.md) | `static/app.js:1585`, `static/groups-ui.js:320`, `static/groups-ui.js:448` |
-| `action.groups-back` | self-evident | [action.groups-back](entries/action.groups-back.md) | `static/groups-ui.js:20`, `static/groups-ui.js:435` |
-| `action.groups-backup` | covered | [action.groups-backup](entries/action.groups-backup.md) | `static/groups-ui.js:346`, `static/groups-ui.js:485` |
-| `action.groups-card-options` | covered | [action.groups-card-options](entries/action.groups-card-options.md) | `static/groups-ui.js:320`, `static/groups-ui.js:429`, `static/groups-ui.js:492` |
-| `action.groups-compose` | covered | [action.groups-compose](entries/action.groups-compose.md) | `static/groups-ui.js:172`, `static/groups-ui.js:374`, `static/groups-ui.js:455` |
-| `action.groups-compose-kind` | self-evident | [action.groups-compose-kind](entries/action.groups-compose-kind.md) | `static/groups-ui.js:391`, `static/groups-ui.js:456` |
-| `action.groups-create` | covered | [action.groups-create](entries/action.groups-create.md) | `static/groups-ui.js:320`, `static/groups-ui.js:445` |
-| `action.groups-delete` | covered | [action.groups-delete](entries/action.groups-delete.md) | `static/groups-ui.js:389`, `static/groups-ui.js:438` |
-| `action.groups-delete-prompt` | covered | [action.groups-delete-prompt](entries/action.groups-delete-prompt.md) | `static/groups-ui.js:357`, `static/groups-ui.js:373`, `static/groups-ui.js:437` |
-| `action.groups-demo` | covered | [action.groups-demo](entries/action.groups-demo.md) | `static/groups-ui.js:449` |
-| `action.groups-demo-friends` | covered | [action.groups-demo-friends](entries/action.groups-demo-friends.md) | `static/groups-ui.js:372`, `static/groups-ui.js:426` |
-| `action.groups-demo-remove` | covered | [action.groups-demo-remove](entries/action.groups-demo-remove.md) | `static/groups-ui.js:371`, `static/groups-ui.js:420` |
-| `action.groups-demo-remove-prompt` | covered | [action.groups-demo-remove-prompt](entries/action.groups-demo-remove-prompt.md) | `static/groups-ui.js:357`, `static/groups-ui.js:419` |
-| `action.groups-description` | self-evident | [action.groups-description](entries/action.groups-description.md) | `static/groups-ui.js:323`, `static/groups-ui.js:433` |
-| `action.groups-edit` | covered | [action.groups-edit](entries/action.groups-edit.md) | `static/groups-ui.js:20`, `static/groups-ui.js:373`, `static/groups-ui.js:374`, `static/groups-ui.js:446` |
-| `action.groups-feed-options` | self-evident | [action.groups-feed-options](entries/action.groups-feed-options.md) | `static/groups-ui.js:323`, `static/groups-ui.js:430` |
-| `action.groups-feed-settings` | covered | [action.groups-feed-settings](entries/action.groups-feed-settings.md) | `static/groups-ui.js:351`, `static/groups-ui.js:417` |
-| `action.groups-filter` | self-evident | [action.groups-filter](entries/action.groups-filter.md) | `static/groups-ui.js:374`, `static/groups-ui.js:453` |
-| `action.groups-find-friends` | covered | [action.groups-find-friends](entries/action.groups-find-friends.md) | `static/groups-ui.js:172`, `static/groups-ui.js:212`, `static/groups-ui.js:422` |
-| `action.groups-friend-activity` | covered | [action.groups-friend-activity](entries/action.groups-friend-activity.md) | `static/groups-ui.js:166`, `static/groups-ui.js:425` |
-| `action.groups-friend-add` | covered | [action.groups-friend-add](entries/action.groups-friend-add.md) | `static/groups-ui.js:143`, `static/groups-ui.js:427` |
-| `action.groups-friend-remove` | covered | [action.groups-friend-remove](entries/action.groups-friend-remove.md) | `static/groups-ui.js:427`, `static/sharing.js:262` |
-| `action.groups-friends-letter` | covered | [action.groups-friends-letter](entries/action.groups-friends-letter.md) | `static/groups-ui.js:151`, `static/groups-ui.js:424` |
-| `action.groups-goal-archive` | covered | [action.groups-goal-archive](entries/action.groups-goal-archive.md) | `static/groups-ui.js:297`, `static/groups-ui.js:482` |
-| `action.groups-goal-archived` | self-evident | [action.groups-goal-archived](entries/action.groups-goal-archived.md) | `static/groups-ui.js:397`, `static/groups-ui.js:483` |
-| `action.groups-goal-bench-example` | covered | [action.groups-goal-bench-example](entries/action.groups-goal-bench-example.md) | `static/groups-ui.js:271`, `static/groups-ui.js:467` |
-| `action.groups-goal-choose-exercise` | covered | [action.groups-goal-choose-exercise](entries/action.groups-goal-choose-exercise.md) | `static/groups-ui.js:259`, `static/groups-ui.js:466` |
-| `action.groups-goal-collapse` | covered | [action.groups-goal-collapse](entries/action.groups-goal-collapse.md) | `static/groups-ui.js:276`, `static/groups-ui.js:471` |
-| `action.groups-goal-create` | covered | [action.groups-goal-create](entries/action.groups-goal-create.md) | `static/groups-ui.js:304`, `static/groups-ui.js:309`, `static/groups-ui.js:336`, `static/groups-ui.js:350`, `static/groups-ui.js:397`, `static/groups-ui.js:477` |
-| `action.groups-goal-custom` | covered | [action.groups-goal-custom](entries/action.groups-goal-custom.md) | `static/groups-ui.js:266`, `static/groups-ui.js:468` |
-| `action.groups-goal-dashboard` | covered | [action.groups-goal-dashboard](entries/action.groups-goal-dashboard.md) | `static/groups-ui.js:292`, `static/groups-ui.js:470` |
-| `action.groups-goal-edit` | covered | [action.groups-goal-edit](entries/action.groups-goal-edit.md) | `static/groups-ui.js:297`, `static/groups-ui.js:478` |
-| `action.groups-goal-exercise` | covered | [action.groups-goal-exercise](entries/action.groups-goal-exercise.md) | `static/groups-ui.js:292`, `static/groups-ui.js:476` |
-| `action.groups-goal-filter` | covered | [action.groups-goal-filter](entries/action.groups-goal-filter.md) | `static/groups-ui.js:304`, `static/groups-ui.js:473` |
-| `action.groups-goal-join` | covered | [action.groups-goal-join](entries/action.groups-goal-join.md) | `static/groups-ui.js:297`, `static/groups-ui.js:335`, `static/groups-ui.js:480` |
-| `action.groups-goal-leave` | covered | [action.groups-goal-leave](entries/action.groups-goal-leave.md) | `static/groups-ui.js:297`, `static/groups-ui.js:481` |
-| `action.groups-goal-open` | self-evident | [action.groups-goal-open](entries/action.groups-goal-open.md) | `static/groups-ui.js:253`, `static/groups-ui.js:276`, `static/groups-ui.js:335`, `static/groups-ui.js:479` |
-| `action.groups-goal-picker` | covered | [action.groups-goal-picker](entries/action.groups-goal-picker.md) | `static/groups-ui.js:253`, `static/groups-ui.js:464` |
-| `action.groups-goal-select` | covered | [action.groups-goal-select](entries/action.groups-goal-select.md) | `static/groups-ui.js:257`, `static/groups-ui.js:469` |
-| `action.groups-goal-start` | covered | [action.groups-goal-start](entries/action.groups-goal-start.md) | `static/groups-ui.js:304`, `static/groups-ui.js:465` |
-| `action.groups-goal-template` | covered | [action.groups-goal-template](entries/action.groups-goal-template.md) | `static/groups-ui.js:292`, `static/groups-ui.js:475` |
-| `action.groups-goal-widget-settings` | covered | [action.groups-goal-widget-settings](entries/action.groups-goal-widget-settings.md) | `static/groups-ui.js:309`, `static/groups-ui.js:474` |
-| `action.groups-goal-workspace` | covered | [action.groups-goal-workspace](entries/action.groups-goal-workspace.md) | `static/groups-ui.js:253`, `static/groups-ui.js:257`, `static/groups-ui.js:309`, `static/groups-ui.js:350`, `static/groups-ui.js:472` |
-| `action.groups-goals` | self-evident | [action.groups-goals](entries/action.groups-goals.md) | `static/groups-ui.js:374`, `static/groups-ui.js:451` |
-| `action.groups-member-add` | covered | [action.groups-member-add](entries/action.groups-member-add.md) | `static/groups-ui.js:381`, `static/groups-ui.js:440` |
-| `action.groups-member-manage` | covered | [action.groups-member-manage](entries/action.groups-member-manage.md) | `static/groups-ui.js:361`, `static/groups-ui.js:441` |
-| `action.groups-member-remove` | covered | [action.groups-member-remove](entries/action.groups-member-remove.md) | `static/groups-ui.js:388`, `static/groups-ui.js:444` |
-| `action.groups-member-remove-prompt` | covered | [action.groups-member-remove-prompt](entries/action.groups-member-remove-prompt.md) | `static/groups-ui.js:386`, `static/groups-ui.js:443` |
-| `action.groups-member-role` | covered | [action.groups-member-role](entries/action.groups-member-role.md) | `static/groups-ui.js:386`, `static/groups-ui.js:442` |
-| `action.groups-members` | self-evident | [action.groups-members](entries/action.groups-members.md) | `static/groups-ui.js:356`, `static/groups-ui.js:357`, `static/groups-ui.js:374`, `static/groups-ui.js:450` |
-| `action.groups-more` | self-evident | [action.groups-more](entries/action.groups-more.md) | `static/groups-ui.js:323`, `static/groups-ui.js:454` |
-| `action.groups-my-goals` | covered | [action.groups-my-goals](entries/action.groups-my-goals.md) | `static/groups-ui.js:336`, `static/groups-ui.js:452`, `static/profile-widgets.js:55` |
-| `action.groups-new` | covered | [action.groups-new](entries/action.groups-new.md) | `static/groups-ui.js:436` |
-| `action.groups-open` | self-evident | [action.groups-open](entries/action.groups-open.md) | `static/groups-ui.js:320`, `static/groups-ui.js:434` |
-| `action.groups-person` | covered | [action.groups-person](entries/action.groups-person.md) | `static/friend-profile.js:37`, `static/groups-ui.js:143`, `static/groups-ui.js:147`, `static/groups-ui.js:361`, `static/sharing.js:75` |
+| `action.groups-activity-more` | covered | [action.groups-activity-more](entries/action.groups-activity-more.md) | `static/groups-ui.js:175` |
+| `action.groups-activity-new` | covered | [action.groups-activity-new](entries/action.groups-activity-new.md) | `static/groups-ui.js:175` |
+| `action.groups-activity-older` | covered | [action.groups-activity-older](entries/action.groups-activity-older.md) | `static/groups-ui.js:175` |
+| `action.groups-activity-unread` | covered | [action.groups-activity-unread](entries/action.groups-activity-unread.md) | `static/groups-ui.js:174` |
+| `action.groups-add-friends` | covered | [action.groups-add-friends](entries/action.groups-add-friends.md) | `static/groups-ui.js:386`, `static/groups-ui.js:390`, `static/groups-ui.js:468` |
+| `action.groups-archive` | covered | [action.groups-archive](entries/action.groups-archive.md) | `static/groups-ui.js:349`, `static/groups-ui.js:386`, `static/groups-ui.js:476` |
+| `action.groups-archived` | self-evident | [action.groups-archived](entries/action.groups-archived.md) | `static/app.js:1585`, `static/groups-ui.js:349`, `static/groups-ui.js:477` |
+| `action.groups-back` | self-evident | [action.groups-back](entries/action.groups-back.md) | `static/groups-ui.js:20`, `static/groups-ui.js:464` |
+| `action.groups-backup` | covered | [action.groups-backup](entries/action.groups-backup.md) | `static/groups-ui.js:375`, `static/groups-ui.js:514` |
+| `action.groups-card-options` | covered | [action.groups-card-options](entries/action.groups-card-options.md) | `static/groups-ui.js:349`, `static/groups-ui.js:458`, `static/groups-ui.js:521` |
+| `action.groups-compose` | covered | [action.groups-compose](entries/action.groups-compose.md) | `static/groups-ui.js:175`, `static/groups-ui.js:403`, `static/groups-ui.js:484` |
+| `action.groups-compose-kind` | self-evident | [action.groups-compose-kind](entries/action.groups-compose-kind.md) | `static/groups-ui.js:420`, `static/groups-ui.js:485` |
+| `action.groups-create` | covered | [action.groups-create](entries/action.groups-create.md) | `static/groups-ui.js:349`, `static/groups-ui.js:474` |
+| `action.groups-delete` | covered | [action.groups-delete](entries/action.groups-delete.md) | `static/groups-ui.js:418`, `static/groups-ui.js:467` |
+| `action.groups-delete-prompt` | covered | [action.groups-delete-prompt](entries/action.groups-delete-prompt.md) | `static/groups-ui.js:386`, `static/groups-ui.js:402`, `static/groups-ui.js:466` |
+| `action.groups-demo` | covered | [action.groups-demo](entries/action.groups-demo.md) | `static/groups-ui.js:478` |
+| `action.groups-demo-friends` | covered | [action.groups-demo-friends](entries/action.groups-demo-friends.md) | `static/groups-ui.js:401`, `static/groups-ui.js:455` |
+| `action.groups-demo-remove` | covered | [action.groups-demo-remove](entries/action.groups-demo-remove.md) | `static/groups-ui.js:400`, `static/groups-ui.js:449` |
+| `action.groups-demo-remove-prompt` | covered | [action.groups-demo-remove-prompt](entries/action.groups-demo-remove-prompt.md) | `static/groups-ui.js:386`, `static/groups-ui.js:448` |
+| `action.groups-description` | self-evident | [action.groups-description](entries/action.groups-description.md) | `static/groups-ui.js:352`, `static/groups-ui.js:462` |
+| `action.groups-edit` | covered | [action.groups-edit](entries/action.groups-edit.md) | `static/groups-ui.js:20`, `static/groups-ui.js:402`, `static/groups-ui.js:403`, `static/groups-ui.js:475` |
+| `action.groups-feed-options` | self-evident | [action.groups-feed-options](entries/action.groups-feed-options.md) | `static/groups-ui.js:352`, `static/groups-ui.js:459` |
+| `action.groups-feed-settings` | covered | [action.groups-feed-settings](entries/action.groups-feed-settings.md) | `static/groups-ui.js:380`, `static/groups-ui.js:446` |
+| `action.groups-filter` | self-evident | [action.groups-filter](entries/action.groups-filter.md) | `static/groups-ui.js:403`, `static/groups-ui.js:482` |
+| `action.groups-find-friends` | covered | [action.groups-find-friends](entries/action.groups-find-friends.md) | `static/groups-ui.js:175`, `static/groups-ui.js:222`, `static/groups-ui.js:451` |
+| `action.groups-friend-activity` | covered | [action.groups-friend-activity](entries/action.groups-friend-activity.md) | `static/groups-ui.js:169`, `static/groups-ui.js:454` |
+| `action.groups-friend-add` | covered | [action.groups-friend-add](entries/action.groups-friend-add.md) | `static/groups-ui.js:143`, `static/groups-ui.js:456` |
+| `action.groups-friend-remove` | covered | [action.groups-friend-remove](entries/action.groups-friend-remove.md) | `static/groups-ui.js:456`, `static/sharing.js:263` |
+| `action.groups-friends-letter` | covered | [action.groups-friends-letter](entries/action.groups-friends-letter.md) | `static/groups-ui.js:154`, `static/groups-ui.js:453` |
+| `action.groups-goal-archive` | covered | [action.groups-goal-archive](entries/action.groups-goal-archive.md) | `static/groups-ui.js:326`, `static/groups-ui.js:511` |
+| `action.groups-goal-archived` | self-evident | [action.groups-goal-archived](entries/action.groups-goal-archived.md) | `static/groups-ui.js:426`, `static/groups-ui.js:512` |
+| `action.groups-goal-bench-example` | covered | [action.groups-goal-bench-example](entries/action.groups-goal-bench-example.md) | `static/groups-ui.js:300`, `static/groups-ui.js:496` |
+| `action.groups-goal-choose-exercise` | covered | [action.groups-goal-choose-exercise](entries/action.groups-goal-choose-exercise.md) | `static/groups-ui.js:288`, `static/groups-ui.js:495` |
+| `action.groups-goal-collapse` | covered | [action.groups-goal-collapse](entries/action.groups-goal-collapse.md) | `static/groups-ui.js:305`, `static/groups-ui.js:500` |
+| `action.groups-goal-create` | covered | [action.groups-goal-create](entries/action.groups-goal-create.md) | `static/groups-ui.js:333`, `static/groups-ui.js:338`, `static/groups-ui.js:365`, `static/groups-ui.js:379`, `static/groups-ui.js:426`, `static/groups-ui.js:506` |
+| `action.groups-goal-custom` | covered | [action.groups-goal-custom](entries/action.groups-goal-custom.md) | `static/groups-ui.js:295`, `static/groups-ui.js:497` |
+| `action.groups-goal-dashboard` | covered | [action.groups-goal-dashboard](entries/action.groups-goal-dashboard.md) | `static/groups-ui.js:321`, `static/groups-ui.js:499` |
+| `action.groups-goal-edit` | covered | [action.groups-goal-edit](entries/action.groups-goal-edit.md) | `static/groups-ui.js:326`, `static/groups-ui.js:507` |
+| `action.groups-goal-exercise` | covered | [action.groups-goal-exercise](entries/action.groups-goal-exercise.md) | `static/groups-ui.js:321`, `static/groups-ui.js:505` |
+| `action.groups-goal-filter` | covered | [action.groups-goal-filter](entries/action.groups-goal-filter.md) | `static/groups-ui.js:333`, `static/groups-ui.js:502` |
+| `action.groups-goal-join` | covered | [action.groups-goal-join](entries/action.groups-goal-join.md) | `static/groups-ui.js:326`, `static/groups-ui.js:364`, `static/groups-ui.js:509` |
+| `action.groups-goal-leave` | covered | [action.groups-goal-leave](entries/action.groups-goal-leave.md) | `static/groups-ui.js:326`, `static/groups-ui.js:510` |
+| `action.groups-goal-open` | self-evident | [action.groups-goal-open](entries/action.groups-goal-open.md) | `static/groups-ui.js:282`, `static/groups-ui.js:305`, `static/groups-ui.js:364`, `static/groups-ui.js:508` |
+| `action.groups-goal-picker` | covered | [action.groups-goal-picker](entries/action.groups-goal-picker.md) | `static/groups-ui.js:282`, `static/groups-ui.js:493` |
+| `action.groups-goal-select` | covered | [action.groups-goal-select](entries/action.groups-goal-select.md) | `static/groups-ui.js:286`, `static/groups-ui.js:498` |
+| `action.groups-goal-start` | covered | [action.groups-goal-start](entries/action.groups-goal-start.md) | `static/groups-ui.js:333`, `static/groups-ui.js:494` |
+| `action.groups-goal-template` | covered | [action.groups-goal-template](entries/action.groups-goal-template.md) | `static/groups-ui.js:321`, `static/groups-ui.js:504` |
+| `action.groups-goal-widget-settings` | covered | [action.groups-goal-widget-settings](entries/action.groups-goal-widget-settings.md) | `static/groups-ui.js:338`, `static/groups-ui.js:503` |
+| `action.groups-goal-workspace` | covered | [action.groups-goal-workspace](entries/action.groups-goal-workspace.md) | `static/groups-ui.js:282`, `static/groups-ui.js:286`, `static/groups-ui.js:338`, `static/groups-ui.js:379`, `static/groups-ui.js:501` |
+| `action.groups-goals` | self-evident | [action.groups-goals](entries/action.groups-goals.md) | `static/groups-ui.js:403`, `static/groups-ui.js:480` |
+| `action.groups-member-add` | covered | [action.groups-member-add](entries/action.groups-member-add.md) | `static/groups-ui.js:410`, `static/groups-ui.js:469` |
+| `action.groups-member-manage` | covered | [action.groups-member-manage](entries/action.groups-member-manage.md) | `static/groups-ui.js:390`, `static/groups-ui.js:470` |
+| `action.groups-member-remove` | covered | [action.groups-member-remove](entries/action.groups-member-remove.md) | `static/groups-ui.js:417`, `static/groups-ui.js:473` |
+| `action.groups-member-remove-prompt` | covered | [action.groups-member-remove-prompt](entries/action.groups-member-remove-prompt.md) | `static/groups-ui.js:415`, `static/groups-ui.js:472` |
+| `action.groups-member-role` | covered | [action.groups-member-role](entries/action.groups-member-role.md) | `static/groups-ui.js:415`, `static/groups-ui.js:471` |
+| `action.groups-members` | self-evident | [action.groups-members](entries/action.groups-members.md) | `static/groups-ui.js:385`, `static/groups-ui.js:386`, `static/groups-ui.js:403`, `static/groups-ui.js:479` |
+| `action.groups-more` | self-evident | [action.groups-more](entries/action.groups-more.md) | `static/groups-ui.js:352`, `static/groups-ui.js:483` |
+| `action.groups-my-goals` | covered | [action.groups-my-goals](entries/action.groups-my-goals.md) | `static/groups-ui.js:365`, `static/groups-ui.js:481`, `static/profile-widgets.js:55` |
+| `action.groups-new` | covered | [action.groups-new](entries/action.groups-new.md) | `static/groups-ui.js:465` |
+| `action.groups-open` | self-evident | [action.groups-open](entries/action.groups-open.md) | `static/groups-ui.js:349`, `static/groups-ui.js:463` |
+| `action.groups-person` | covered | [action.groups-person](entries/action.groups-person.md) | `static/friend-profile.js:37`, `static/groups-ui.js:143`, `static/groups-ui.js:149`, `static/groups-ui.js:390`, `static/sharing.js:75` |
 | `action.groups-person-back` | self-evident | [action.groups-person-back](entries/action.groups-person-back.md) | `static/friend-profile.js:38` |
 | `action.groups-person-clear-day` | self-evident | [action.groups-person-clear-day](entries/action.groups-person-clear-day.md) | `static/friend-profile.js:49` |
 | `action.groups-person-common` | covered | [action.groups-person-common](entries/action.groups-person-common.md) | `static/friend-profile.js:39` |
 | `action.groups-person-day` | covered | [action.groups-person-day](entries/action.groups-person-day.md) | `static/friend-profile.js:48` |
 | `action.groups-person-goals` | covered | [action.groups-person-goals](entries/action.groups-person-goals.md) | `static/friend-profile.js:53` |
 | `action.groups-person-goals-toggle` | covered | [action.groups-person-goals-toggle](entries/action.groups-person-goals-toggle.md) | `static/friend-profile.js:52` |
-| `action.groups-person-group` | self-evident | [action.groups-person-group](entries/action.groups-person-group.md) | `static/friend-profile.js:24`, `static/groups-ui.js:428` |
+| `action.groups-person-group` | self-evident | [action.groups-person-group](entries/action.groups-person-group.md) | `static/friend-profile.js:24`, `static/groups-ui.js:457` |
 | `action.groups-person-month-current` | self-evident | [action.groups-person-month-current](entries/action.groups-person-month-current.md) | `static/friend-profile.js:47` |
 | `action.groups-person-month-next` | self-evident | [action.groups-person-month-next](entries/action.groups-person-month-next.md) | `static/friend-profile.js:46` |
 | `action.groups-person-month-prev` | self-evident | [action.groups-person-month-prev](entries/action.groups-person-month-prev.md) | `static/friend-profile.js:45` |
 | `action.groups-person-more` | self-evident | [action.groups-person-more](entries/action.groups-person-more.md) | `static/friend-profile.js:50` |
-| `action.groups-person-photo` | covered | [action.groups-person-photo](entries/action.groups-person-photo.md) | `static/friend-profile.js:24`, `static/friend-profile.js:41`, `static/sharing.js:258` |
+| `action.groups-person-photo` | covered | [action.groups-person-photo](entries/action.groups-person-photo.md) | `static/friend-profile.js:24`, `static/friend-profile.js:41`, `static/sharing.js:259` |
 | `action.groups-person-photo-mode` | covered | [action.groups-person-photo-mode](entries/action.groups-person-photo-mode.md) | `static/friend-profile.js:26`, `static/friend-profile.js:42` |
 | `action.groups-person-photo-remove` | covered | [action.groups-person-photo-remove](entries/action.groups-person-photo-remove.md) | `static/friend-profile.js:26`, `static/friend-profile.js:43` |
 | `action.groups-person-photo-save` | covered | [action.groups-person-photo-save](entries/action.groups-person-photo-save.md) | `static/friend-profile.js:26`, `static/friend-profile.js:44` |
 | `action.groups-person-sessions` | covered | [action.groups-person-sessions](entries/action.groups-person-sessions.md) | `static/friend-profile.js:40` |
 | `action.groups-person-workout` | covered | [action.groups-person-workout](entries/action.groups-person-workout.md) | `static/friend-profile.js:22`, `static/friend-profile.js:51` |
-| `action.groups-photo-remove` | covered | [action.groups-photo-remove](entries/action.groups-photo-remove.md) | `static/groups-ui.js:183`, `static/groups-ui.js:418` |
-| `action.groups-post-delete` | covered | [action.groups-post-delete](entries/action.groups-post-delete.md) | `static/groups-ui.js:393`, `static/groups-ui.js:459` |
-| `action.groups-post-open` | self-evident | [action.groups-post-open](entries/action.groups-post-open.md) | `static/groups-ui.js:155`, `static/groups-ui.js:160`, `static/groups-ui.js:331`, `static/groups-ui.js:457` |
-| `action.groups-post-options` | covered | [action.groups-post-options](entries/action.groups-post-options.md) | `static/groups-ui.js:166`, `static/groups-ui.js:331`, `static/groups-ui.js:458` |
-| `action.groups-profile-goals-toggle` | self-evident | [action.groups-profile-goals-toggle](entries/action.groups-profile-goals-toggle.md) | `static/groups-ui.js:336`, `static/groups-ui.js:432` |
-| `action.groups-react` | covered | [action.groups-react](entries/action.groups-react.md) | `static/groups-ui.js:160`, `static/groups-ui.js:460` |
-| `action.groups-restore-confirm` | covered | [action.groups-restore-confirm](entries/action.groups-restore-confirm.md) | `static/groups-ui.js:404`, `static/groups-ui.js:486` |
-| `action.groups-section` | covered | [action.groups-section](entries/action.groups-section.md) | `static/groups-ui.js:172`, `static/groups-ui.js:24`, `static/groups-ui.js:421` |
-| `action.groups-settings` | covered | [action.groups-settings](entries/action.groups-settings.md) | `static/groups-ui.js:484` |
-| `action.groups-share` | covered | [action.groups-share](entries/action.groups-share.md) | `static/groups-ui.js:393`, `static/groups-ui.js:394`, `static/groups-ui.js:463` |
-| `action.groups-share-pick` | covered | [action.groups-share-pick](entries/action.groups-share-pick.md) | `static/groups-ui.js:172`, `static/groups-ui.js:391`, `static/groups-ui.js:462` |
-| `action.groups-sort` | self-evident | [action.groups-sort](entries/action.groups-sort.md) | `static/groups-ui.js:374`, `static/groups-ui.js:431` |
-| `action.groups-view` | covered | [action.groups-view](entries/action.groups-view.md) | `static/groups-ui.js:421` |
-| `action.groups-vote` | covered | [action.groups-vote](entries/action.groups-vote.md) | `static/groups-ui.js:326`, `static/groups-ui.js:461` |
+| `action.groups-photo-remove` | covered | [action.groups-photo-remove](entries/action.groups-photo-remove.md) | `static/groups-ui.js:186`, `static/groups-ui.js:447` |
+| `action.groups-post-delete` | covered | [action.groups-post-delete](entries/action.groups-post-delete.md) | `static/groups-ui.js:422`, `static/groups-ui.js:488` |
+| `action.groups-post-open` | self-evident | [action.groups-post-open](entries/action.groups-post-open.md) | `static/groups-ui.js:158`, `static/groups-ui.js:163`, `static/groups-ui.js:360`, `static/groups-ui.js:486` |
+| `action.groups-post-options` | covered | [action.groups-post-options](entries/action.groups-post-options.md) | `static/groups-ui.js:169`, `static/groups-ui.js:360`, `static/groups-ui.js:487` |
+| `action.groups-profile-goals-toggle` | self-evident | [action.groups-profile-goals-toggle](entries/action.groups-profile-goals-toggle.md) | `static/groups-ui.js:365`, `static/groups-ui.js:461` |
+| `action.groups-react` | covered | [action.groups-react](entries/action.groups-react.md) | `static/groups-ui.js:163`, `static/groups-ui.js:489` |
+| `action.groups-restore-confirm` | covered | [action.groups-restore-confirm](entries/action.groups-restore-confirm.md) | `static/groups-ui.js:433`, `static/groups-ui.js:515` |
+| `action.groups-section` | covered | [action.groups-section](entries/action.groups-section.md) | `static/groups-ui.js:175`, `static/groups-ui.js:24`, `static/groups-ui.js:450` |
+| `action.groups-settings` | covered | [action.groups-settings](entries/action.groups-settings.md) | `static/groups-ui.js:513` |
+| `action.groups-share` | covered | [action.groups-share](entries/action.groups-share.md) | `static/groups-ui.js:422`, `static/groups-ui.js:423`, `static/groups-ui.js:492` |
+| `action.groups-share-pick` | covered | [action.groups-share-pick](entries/action.groups-share-pick.md) | `static/groups-ui.js:175`, `static/groups-ui.js:420`, `static/groups-ui.js:491` |
+| `action.groups-sort` | self-evident | [action.groups-sort](entries/action.groups-sort.md) | `static/groups-ui.js:403`, `static/groups-ui.js:460` |
+| `action.groups-view` | covered | [action.groups-view](entries/action.groups-view.md) | `static/groups-ui.js:450` |
+| `action.groups-vote` | covered | [action.groups-vote](entries/action.groups-vote.md) | `static/groups-ui.js:355`, `static/groups-ui.js:490` |
 | `action.history-copy` | covered | [action.history-copy](entries/action.history-copy.md) | `static/app.js:1396`, `static/app.js:1766` |
 | `action.history-delete` | covered | [action.history-delete](entries/action.history-delete.md) | `static/app.js:1764` |
 | `action.history-duration` | covered | [action.history-duration](entries/action.history-duration.md) | `static/app.js:1762` |
@@ -348,7 +348,7 @@ This source review inventories static control identities, including reusable hel
 | `action.planner-roles` | covered | [action.planner-roles](entries/action.planner-roles.md) | `static/app.js:1714` |
 | `action.presence-copy` | covered | [action.presence-copy](entries/action.presence-copy.md) | `static/friend-presence.js:73` |
 | `action.presence-invite` | covered | [action.presence-invite](entries/action.presence-invite.md) | `static/friend-presence.js:73` |
-| `action.presence-open` | covered | [action.presence-open](entries/action.presence-open.md) | `static/friend-presence.js:68`, `static/friend-presence.js:69`, `static/sharing.js:269`, `static/sharing.js:421` |
+| `action.presence-open` | covered | [action.presence-open](entries/action.presence-open.md) | `static/friend-presence.js:68`, `static/friend-presence.js:69`, `static/sharing.js:270`, `static/sharing.js:462` |
 | `action.presence-revoke` | covered | [action.presence-revoke](entries/action.presence-revoke.md) | `static/friend-presence.js:73` |
 | `action.preset-templates` | covered | [action.preset-templates](entries/action.preset-templates.md) | `static/app.js:1718` |
 | `action.previous-set` | covered | [action.previous-set](entries/action.previous-set.md) | `static/app.js:1022`, `static/app.js:1828` |
@@ -412,7 +412,7 @@ This source review inventories static control identities, including reusable hel
 | `action.setup-reuse-muscles` | covered | [action.setup-reuse-muscles](entries/action.setup-reuse-muscles.md) | `static/setup.js:151` |
 | `action.setup-use-confirm` | covered | [action.setup-use-confirm](entries/action.setup-use-confirm.md) | `static/app.js:1424`, `static/app.js:1808` |
 | `action.share-` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:10` |
-| `action.share-live-workout` | covered | [action.share-live-workout](entries/action.share-live-workout.md) | `static/sharing.js:494`, `static/sharing.js:76` |
+| `action.share-live-workout` | covered | [action.share-live-workout](entries/action.share-live-workout.md) | `static/sharing.js:534`, `static/sharing.js:76` |
 | `action.share-partner` | covered | [action.share-partner](entries/action.share-partner.md) | `static/sharing.js:41` |
 | `action.share-partner-save` | shared | [action.share-partner](entries/action.share-partner.md) | `static/sharing.js:52` |
 | `action.show-history` | self-evident | [action.show-history](entries/action.show-history.md) | `static/app.js:1459`, `static/app.js:1850` |
@@ -557,15 +557,15 @@ This source review inventories static control identities, including reusable hel
 | `attribute.focusSetting.metric` | covered | [attribute.focusSetting.metric](entries/attribute.focusSetting.metric.md) | `static/focus-widgets.js:97` |
 | `attribute.focusSetting.planId` | covered | [attribute.focusSetting.planId](entries/attribute.focusSetting.planId.md) | `static/focus-widgets.js:90` |
 | `attribute.focusSetting.smooth` | covered | [attribute.focusSetting.smooth](entries/attribute.focusSetting.smooth.md) | `static/focus-widgets.js:94` |
-| `attribute.friendsAuto` | covered | [attribute.friendsAuto](entries/attribute.friendsAuto.md) | `static/groups-ui.js:176` |
-| `attribute.friendsSearch` | self-evident | [attribute.friendsSearch](entries/attribute.friendsSearch.md) | `static/groups-ui.js:212` |
-| `attribute.goalIntent` | covered | [attribute.goalIntent](entries/attribute.goalIntent.md) | `static/groups-ui.js:262` |
-| `attribute.goalKind` | covered | [attribute.goalKind](entries/attribute.goalKind.md) | `static/groups-ui.js:343` |
-| `attribute.groupFeed` | covered | [attribute.groupFeed](entries/attribute.groupFeed.md) | `static/groups-ui.js:178` |
-| `attribute.groupsEnabled` | covered | [attribute.groupsEnabled](entries/attribute.groupsEnabled.md) | `static/groups-ui.js:347` |
-| `attribute.groupsRestore` | covered | [attribute.groupsRestore](entries/attribute.groupsRestore.md) | `static/groups-ui.js:346` |
+| `attribute.friendsAuto` | covered | [attribute.friendsAuto](entries/attribute.friendsAuto.md) | `static/groups-ui.js:179` |
+| `attribute.friendsSearch` | self-evident | [attribute.friendsSearch](entries/attribute.friendsSearch.md) | `static/groups-ui.js:214` |
+| `attribute.goalIntent` | covered | [attribute.goalIntent](entries/attribute.goalIntent.md) | `static/groups-ui.js:291` |
+| `attribute.goalKind` | covered | [attribute.goalKind](entries/attribute.goalKind.md) | `static/groups-ui.js:372` |
+| `attribute.groupFeed` | covered | [attribute.groupFeed](entries/attribute.groupFeed.md) | `static/groups-ui.js:181` |
+| `attribute.groupsEnabled` | covered | [attribute.groupsEnabled](entries/attribute.groupsEnabled.md) | `static/groups-ui.js:376` |
+| `attribute.groupsRestore` | covered | [attribute.groupsRestore](entries/attribute.groupsRestore.md) | `static/groups-ui.js:375` |
 | `attribute.id.equipment-search` | shared | [attribute.equipmentSearch](entries/attribute.equipmentSearch.md) | `static/setup.js:116` |
-| `attribute.id.friend-message-draft` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:333` |
+| `attribute.id.friend-message-draft` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:374` |
 | `attribute.id.native-demo-name` | covered | [attribute.id.native-demo-name](entries/attribute.id.native-demo-name.md) | `static/app.js:409` |
 | `attribute.id.onboarding-screen` | shared | [attribute.onboardingScreen](entries/attribute.onboardingScreen.md) | `static/onboarding.js:64` |
 | `attribute.id.settings-search` | shared | [topic.search](entries/topic.search.md) | `static/app.js:341` |
@@ -633,18 +633,18 @@ This source review inventories static control identities, including reusable hel
 | `attribute.mergeOperation.expand` | shared | [attribute.mergeOperation](entries/attribute.mergeOperation.md) | `static/focus-widgets.js:134` |
 | `attribute.mergeSearch` | shared | [action.dashboard-merge](entries/action.dashboard-merge.md) | `static/widget-editor.js:53` |
 | `attribute.mergeWidget` | covered | [attribute.mergeWidget](entries/attribute.mergeWidget.md) | `static/focus-widgets.js:134` |
-| `attribute.messageUrl` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:438` |
+| `attribute.messageUrl` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:478` |
 | `attribute.name.adaptive_day` | covered | [attribute.name.adaptive_day](entries/attribute.name.adaptive_day.md) | `static/adaptive-ui.js:8` |
 | `attribute.name.adaptive_source` | covered | [attribute.name.adaptive_source](entries/attribute.name.adaptive_source.md) | `static/adaptive-ui.js:8` |
 | `attribute.name.adaptive_targets` | covered | [attribute.name.adaptive_targets](entries/attribute.name.adaptive_targets.md) | `static/adaptive-ui.js:8` |
 | `attribute.name.attribution_status` | covered | [attribute.name.attribution_status](entries/attribute.name.attribution_status.md) | `static/classification.js:47` |
-| `attribute.name.auto` | covered | [attribute.name.auto](entries/attribute.name.auto.md) | `static/groups-ui.js:357` |
-| `attribute.name.body` | self-evident | [attribute.name.body](entries/attribute.name.body.md) | `static/groups-ui.js:183`, `static/groups-ui.js:334`, `static/groups-ui.js:391` |
+| `attribute.name.auto` | covered | [attribute.name.auto](entries/attribute.name.auto.md) | `static/groups-ui.js:386` |
+| `attribute.name.body` | self-evident | [attribute.name.body](entries/attribute.name.body.md) | `static/groups-ui.js:186`, `static/groups-ui.js:363`, `static/groups-ui.js:420` |
 | `attribute.name.bodyweight_date` | covered | [attribute.name.bodyweight_date](entries/attribute.name.bodyweight_date.md) | `static/focus-widgets.js:136` |
 | `attribute.name.bodyweight_value` | covered | [attribute.name.bodyweight_value](entries/attribute.name.bodyweight_value.md) | `static/focus-widgets.js:136` |
 | `attribute.name.code` | shared | [form.presence-connect-form](entries/form.presence-connect-form.md) | `static/friend-presence.js:73` |
 | `attribute.name.date` | covered | [attribute.name.date](entries/attribute.name.date.md) | `static/nutrition-ui.js:24` |
-| `attribute.name.description` | self-evident | [attribute.name.description](entries/attribute.name.description.md) | `static/groups-ui.js:357` |
+| `attribute.name.description` | self-evident | [attribute.name.description](entries/attribute.name.description.md) | `static/groups-ui.js:386` |
 | `attribute.name.discipline_mode` | covered | [attribute.name.discipline_mode](entries/attribute.name.discipline_mode.md) | `static/disciplines.js:32` |
 | `attribute.name.disciplines` | covered | [attribute.name.disciplines](entries/attribute.name.disciplines.md) | `static/disciplines.js:32` |
 | `attribute.name.duration_minutes` | covered | [attribute.name.duration_minutes](entries/attribute.name.duration_minutes.md) | `static/app.js:1473` |
@@ -656,52 +656,52 @@ This source review inventories static control identities, including reusable hel
 | `attribute.name.execution_note` | covered | [attribute.name.execution_note](entries/attribute.name.execution_note.md) | `static/app.js:1421` |
 | `attribute.name.execution_pattern` | covered | [attribute.name.execution_pattern](entries/attribute.name.execution_pattern.md) | `static/app.js:1421` |
 | `attribute.name.execution_range` | covered | [attribute.name.execution_range](entries/attribute.name.execution_range.md) | `static/app.js:1421` |
-| `attribute.name.exerciseId` | covered | [attribute.name.exerciseId](entries/attribute.name.exerciseId.md) | `static/groups-ui.js:259`, `static/needs-widgets.js:31` |
+| `attribute.name.exerciseId` | covered | [attribute.name.exerciseId](entries/attribute.name.exerciseId.md) | `static/groups-ui.js:288`, `static/needs-widgets.js:31` |
 | `attribute.name.folder` | self-evident | [attribute.name.folder](entries/attribute.name.folder.md) | `static/app.js:1402` |
-| `attribute.name.friends` | covered | [attribute.name.friends](entries/attribute.name.friends.md) | `static/groups-ui.js:183` |
+| `attribute.name.friends` | covered | [attribute.name.friends](entries/attribute.name.friends.md) | `static/groups-ui.js:186` |
 | `attribute.name.full_name` | self-evident | [attribute.name.full_name](entries/attribute.name.full_name.md) | `static/profile-ui.js:38`, `static/profile-ui.js:55` |
-| `attribute.name.goal` | covered | [attribute.name.goal](entries/attribute.name.goal.md) | `static/groups-ui.js:313` |
-| `attribute.name.group` | covered | [attribute.name.group](entries/attribute.name.group.md) | `static/groups-ui.js:183` |
-| `attribute.name.highlight` | covered | [attribute.name.highlight](entries/attribute.name.highlight.md) | `static/groups-ui.js:183` |
-| `attribute.name.intent` | covered | [attribute.name.intent](entries/attribute.name.intent.md) | `static/groups-ui.js:262` |
-| `attribute.name.join` | covered | [attribute.name.join](entries/attribute.name.join.md) | `static/groups-ui.js:344` |
-| `attribute.name.kind` | covered | [attribute.name.kind](entries/attribute.name.kind.md) | `static/groups-ui.js:343` |
+| `attribute.name.goal` | covered | [attribute.name.goal](entries/attribute.name.goal.md) | `static/groups-ui.js:342` |
+| `attribute.name.group` | covered | [attribute.name.group](entries/attribute.name.group.md) | `static/groups-ui.js:186` |
+| `attribute.name.highlight` | covered | [attribute.name.highlight](entries/attribute.name.highlight.md) | `static/groups-ui.js:186` |
+| `attribute.name.intent` | covered | [attribute.name.intent](entries/attribute.name.intent.md) | `static/groups-ui.js:291` |
+| `attribute.name.join` | covered | [attribute.name.join](entries/attribute.name.join.md) | `static/groups-ui.js:373` |
+| `attribute.name.kind` | covered | [attribute.name.kind](entries/attribute.name.kind.md) | `static/groups-ui.js:372` |
 | `attribute.name.layoutTitle` | covered | [attribute.name.layoutTitle](entries/attribute.name.layoutTitle.md) | `static/dashboard-presets.js:118` |
 | `attribute.name.measurement` | covered | [attribute.name.measurement](entries/attribute.name.measurement.md) | `static/app.js:1515` |
-| `attribute.name.minReps` | covered | [attribute.name.minReps](entries/attribute.name.minReps.md) | `static/groups-ui.js:343` |
-| `attribute.name.mode` | covered | [attribute.name.mode](entries/attribute.name.mode.md) | `static/groups-ui.js:313` |
+| `attribute.name.minReps` | covered | [attribute.name.minReps](entries/attribute.name.minReps.md) | `static/groups-ui.js:372` |
+| `attribute.name.mode` | covered | [attribute.name.mode](entries/attribute.name.mode.md) | `static/groups-ui.js:342` |
 | `attribute.name.movement_family` | covered | [attribute.name.movement_family](entries/attribute.name.movement_family.md) | `static/classification.js:42`, `static/classification.js:47` |
 | `attribute.name.muscle_parent_id` | covered | [attribute.name.muscle_parent_id](entries/attribute.name.muscle_parent_id.md) | `static/app.js:1513` |
 | `attribute.name.name` | self-evident | [attribute.name.name](entries/attribute.name.name.md) | `static/accounts.js:111`, `static/adaptive-ui.js:8`, `static/app.js:1402`, `static/app.js:1403`, `static/app.js:1405`, `static/app.js:1461`, `static/app.js:1515`, `static/nutrition-ui.js:24`, `static/weekly-ui.js:50` |
-| `attribute.name.note` | covered | [attribute.name.note](entries/attribute.name.note.md) | `static/groups-ui.js:288`, `static/needs-widgets.js:44` |
+| `attribute.name.note` | covered | [attribute.name.note](entries/attribute.name.note.md) | `static/groups-ui.js:317`, `static/needs-widgets.js:44` |
 | `attribute.name.notes` | self-evident | [attribute.name.notes](entries/attribute.name.notes.md) | `static/app.js:1515`, `static/weekly-ui.js:50` |
-| `attribute.name.options` | covered | [attribute.name.options](entries/attribute.name.options.md) | `static/groups-ui.js:391` |
+| `attribute.name.options` | covered | [attribute.name.options](entries/attribute.name.options.md) | `static/groups-ui.js:420` |
 | `attribute.name.phase_id` | covered | [attribute.name.phase_id](entries/attribute.name.phase_id.md) | `static/weekly-ui.js:50` |
 | `attribute.name.plan_id` | covered | [attribute.name.plan_id](entries/attribute.name.plan_id.md) | `static/weekly-ui.js:51` |
 | `attribute.name.presetBulkOperation` | self-evident | [attribute.name.presetBulkOperation](entries/attribute.name.presetBulkOperation.md) | `static/dashboard-presets.js:52` |
 | `attribute.name.presetBulkReplacement` | self-evident | [attribute.name.presetBulkReplacement](entries/attribute.name.presetBulkReplacement.md) | `static/dashboard-presets.js:48` |
 | `attribute.name.presetBulkWidget` | self-evident | [attribute.name.presetBulkWidget](entries/attribute.name.presetBulkWidget.md) | `static/dashboard-presets.js:52` |
 | `attribute.name.presetStart` | covered | [attribute.name.presetStart](entries/attribute.name.presetStart.md) | `static/dashboard-presets.js:118` |
-| `attribute.name.priority` | covered | [attribute.name.priority](entries/attribute.name.priority.md) | `static/groups-ui.js:288` |
+| `attribute.name.priority` | covered | [attribute.name.priority](entries/attribute.name.priority.md) | `static/groups-ui.js:317` |
 | `attribute.name.profile_name` | self-evident | [attribute.name.profile_name](entries/attribute.name.profile_name.md) | `static/profile-ui.js:38`, `static/profile-ui.js:55` |
-| `attribute.name.records` | covered | [attribute.name.records](entries/attribute.name.records.md) | `static/groups-ui.js:183` |
-| `attribute.name.reviewDay` | covered | [attribute.name.reviewDay](entries/attribute.name.reviewDay.md) | `static/groups-ui.js:288` |
+| `attribute.name.records` | covered | [attribute.name.records](entries/attribute.name.records.md) | `static/groups-ui.js:186` |
+| `attribute.name.reviewDay` | covered | [attribute.name.reviewDay](entries/attribute.name.reviewDay.md) | `static/groups-ui.js:317` |
 | `attribute.name.save_template` | covered | [attribute.name.save_template](entries/attribute.name.save_template.md) | `static/app.js:1465` |
 | `attribute.name.seconds` | covered | [attribute.name.seconds](entries/attribute.name.seconds.md) | `static/app.js:1416` |
 | `attribute.name.setup-dashboard` | covered | [attribute.name.setup-dashboard](entries/attribute.name.setup-dashboard.md) | `static/setup-preview.js:35` |
-| `attribute.name.social_audience` | covered | [attribute.name.social_audience](entries/attribute.name.social_audience.md) | `static/groups-ui.js:197` |
+| `attribute.name.social_audience` | covered | [attribute.name.social_audience](entries/attribute.name.social_audience.md) | `static/groups-ui.js:200` |
 | `attribute.name.source` | covered | [attribute.name.source](entries/attribute.name.source.md) | `static/nutrition-ui.js:31` |
 | `attribute.name.start` | covered | [attribute.name.start](entries/attribute.name.start.md) | `static/anatomy/range-picker.js:25` |
-| `attribute.name.startDay` | covered | [attribute.name.startDay](entries/attribute.name.startDay.md) | `static/groups-ui.js:344` |
+| `attribute.name.startDay` | covered | [attribute.name.startDay](entries/attribute.name.startDay.md) | `static/groups-ui.js:373` |
 | `attribute.name.started` | covered | [attribute.name.started](entries/attribute.name.started.md) | `static/app.js:1447` |
-| `attribute.name.target` | covered | [attribute.name.target](entries/attribute.name.target.md) | `static/groups-ui.js:343` |
-| `attribute.name.templateId` | covered | [attribute.name.templateId](entries/attribute.name.templateId.md) | `static/groups-ui.js:288` |
+| `attribute.name.target` | covered | [attribute.name.target](entries/attribute.name.target.md) | `static/groups-ui.js:372` |
+| `attribute.name.templateId` | covered | [attribute.name.templateId](entries/attribute.name.templateId.md) | `static/groups-ui.js:317` |
 | `attribute.name.template_action` | covered | [attribute.name.template_action](entries/attribute.name.template_action.md) | `static/app.js:1465` |
 | `attribute.name.tempo` | covered | [attribute.name.tempo](entries/attribute.name.tempo.md) | `static/app.js:1423` |
-| `attribute.name.theme` | self-evident | [attribute.name.theme](entries/attribute.name.theme.md) | `static/groups-ui.js:357` |
-| `attribute.name.title` | self-evident | [attribute.name.title](entries/attribute.name.title.md) | `static/groups-ui.js:343`, `static/groups-ui.js:357`, `static/groups-ui.js:391` |
-| `attribute.name.unit` | covered | [attribute.name.unit](entries/attribute.name.unit.md) | `static/groups-ui.js:343` |
-| `attribute.name.value` | covered | [attribute.name.value](entries/attribute.name.value.md) | `static/groups-ui.js:297` |
+| `attribute.name.theme` | self-evident | [attribute.name.theme](entries/attribute.name.theme.md) | `static/groups-ui.js:386` |
+| `attribute.name.title` | self-evident | [attribute.name.title](entries/attribute.name.title.md) | `static/groups-ui.js:372`, `static/groups-ui.js:386`, `static/groups-ui.js:420` |
+| `attribute.name.unit` | covered | [attribute.name.unit](entries/attribute.name.unit.md) | `static/groups-ui.js:372` |
+| `attribute.name.value` | covered | [attribute.name.value](entries/attribute.name.value.md) | `static/groups-ui.js:326` |
 | `attribute.name.view` | covered | [attribute.name.view](entries/attribute.name.view.md) | `static/nutrition-ui.js:31` |
 | `attribute.name.week_start` | covered | [attribute.name.week_start](entries/attribute.name.week_start.md) | `static/weekly-ui.js:50` |
 | `attribute.name.weekday` | covered | [attribute.name.weekday](entries/attribute.name.weekday.md) | `static/weekly-ui.js:51` |
@@ -738,9 +738,9 @@ This source review inventories static control identities, including reusable hel
 | `attribute.plSetScale` | covered | [attribute.plSetScale](entries/attribute.plSetScale.md) | `static/planner-ui.js:65` |
 | `attribute.plTempo` | covered | [attribute.plTempo](entries/attribute.plTempo.md) | `static/planner-ui.js:65` |
 | `attribute.plWeek` | self-evident | [attribute.plWeek](entries/attribute.plWeek.md) | `static/planner-ui.js:59` |
-| `attribute.planChoice` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:424` |
-| `attribute.planFriend` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:423` |
-| `attribute.planMessage` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:425` |
+| `attribute.planChoice` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:465` |
+| `attribute.planFriend` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:464` |
+| `attribute.planMessage` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:466` |
 | `attribute.presenceCode` | covered | [attribute.presenceCode](entries/attribute.presenceCode.md) | `static/friend-presence.js:73` |
 | `attribute.presenceSharing` | covered | [attribute.presenceSharing](entries/attribute.presenceSharing.md) | `static/friend-presence.js:73` |
 | `attribute.presetFilter` | self-evident | [attribute.presetFilter](entries/attribute.presetFilter.md) | `static/dashboard-presets.js:30` |
@@ -763,7 +763,7 @@ This source review inventories static control identities, including reusable hel
 | `attribute.recoveryStep.-1` | shared | [attribute.recoveryMuscle](entries/attribute.recoveryMuscle.md) | `static/anatomy/viewer.js:99` |
 | `attribute.recoveryStep.1` | shared | [attribute.recoveryMuscle](entries/attribute.recoveryMuscle.md) | `static/anatomy/viewer.js:99` |
 | `attribute.reorderHandle` | covered | [attribute.reorderHandle](entries/attribute.reorderHandle.md) | `static/reorder.js:13` |
-| `attribute.reportReason` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:254` |
+| `attribute.reportReason` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:255` |
 | `attribute.search.collection` | covered | [attribute.search.collection](entries/attribute.search.collection.md) | `static/app.js:1110` |
 | `attribute.search.library` | self-evident | [attribute.search.library](entries/attribute.search.library.md) | `static/app.js:1115` |
 | `attribute.search.picker` | self-evident | [attribute.search.picker](entries/attribute.search.picker.md) | `static/app.js:1085` |
@@ -786,9 +786,9 @@ This source review inventories static control identities, including reusable hel
 | `attribute.setupTool` | covered | [attribute.setupTool](entries/attribute.setupTool.md) | `static/setup-preview.js:114`, `static/setup-preview.js:131` |
 | `attribute.setupUnit` | covered | [attribute.setupUnit](entries/attribute.setupUnit.md) | `static/setup.js:128` |
 | `attribute.setupValue` | covered | [attribute.setupValue](entries/attribute.setupValue.md) | `static/setup.js:155` |
-| `attribute.sharePeer` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:276` |
-| `attribute.shareQuery` | covered | [attribute.shareQuery](entries/attribute.shareQuery.md) | `static/sharing.js:411` |
-| `attribute.shareVenue` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:275` |
+| `attribute.sharePeer` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:277` |
+| `attribute.shareQuery` | covered | [attribute.shareQuery](entries/attribute.shareQuery.md) | `static/sharing.js:452` |
+| `attribute.shareVenue` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:276` |
 | `attribute.size` | shared | [action.widget-resize](entries/action.widget-resize.md) | `static/widget-editor.js:132` |
 | `attribute.sizeOwner` | shared | [action.widget-resize](entries/action.widget-resize.md) | `static/widget-editor.js:56` |
 | `attribute.supersetEx` | covered | [attribute.supersetEx](entries/attribute.supersetEx.md) | `static/app.js:1418` |
@@ -810,7 +810,7 @@ This source review inventories static control identities, including reusable hel
 | `attribute.widgetPreviewOpen` | covered | [attribute.widgetPreviewOpen](entries/attribute.widgetPreviewOpen.md) | `static/dashboard-browser.js:139` |
 | `attribute.widgetSource` | covered | [attribute.widgetSource](entries/attribute.widgetSource.md) | `static/app.js:877` |
 | `attribute.widgetVisible` | covered | [attribute.widgetVisible](entries/attribute.widgetVisible.md) | `static/app.js:877` |
-| `attribute.workoutPhoto` | covered | [attribute.workoutPhoto](entries/attribute.workoutPhoto.md) | `static/groups-ui.js:183` |
+| `attribute.workoutPhoto` | covered | [attribute.workoutPhoto](entries/attribute.workoutPhoto.md) | `static/groups-ui.js:186` |
 | `attribute.workspaceVisible` | covered | [attribute.workspaceVisible](entries/attribute.workspaceVisible.md) | `static/app.js:181` |
 | `focus.add-workout` | covered | [focus.add-workout](entries/focus.add-workout.md) | `static/focus-widgets.js:44` |
 | `focus.choose-lift` | covered | [focus.choose-lift](entries/focus.choose-lift.md) | `static/focus-widgets.js:14`, `static/focus-widgets.js:72`, `static/focus-widgets.js:97` |
@@ -836,14 +836,14 @@ This source review inventories static control identities, including reusable hel
 | `form.finish-form` | covered | [form.finish-form](entries/form.finish-form.md) | `static/app.js:1460` |
 | `form.focus-weight-form` | covered | [form.focus-weight-form](entries/form.focus-weight-form.md) | `static/focus-widgets.js:136` |
 | `form.folder-form` | covered | [form.folder-form](entries/form.folder-form.md) | `static/app.js:1403` |
-| `form.groups-goal-form` | covered | [form.groups-goal-form](entries/form.groups-goal-form.md) | `static/groups-ui.js:343` |
-| `form.groups-goal-start-form` | covered | [form.groups-goal-start-form](entries/form.groups-goal-start-form.md) | `static/groups-ui.js:266` |
-| `form.groups-goal-widget-form` | covered | [form.groups-goal-widget-form](entries/form.groups-goal-widget-form.md) | `static/groups-ui.js:313` |
-| `form.groups-group-form` | covered | [form.groups-group-form](entries/form.groups-group-form.md) | `static/groups-ui.js:357` |
-| `form.groups-post-form` | covered | [form.groups-post-form](entries/form.groups-post-form.md) | `static/groups-ui.js:391` |
-| `form.groups-progress-form` | covered | [form.groups-progress-form](entries/form.groups-progress-form.md) | `static/groups-ui.js:297` |
-| `form.groups-reply-form` | covered | [form.groups-reply-form](entries/form.groups-reply-form.md) | `static/groups-ui.js:334` |
-| `form.groups-share-form` | covered | [form.groups-share-form](entries/form.groups-share-form.md) | `static/groups-ui.js:183` |
+| `form.groups-goal-form` | covered | [form.groups-goal-form](entries/form.groups-goal-form.md) | `static/groups-ui.js:372` |
+| `form.groups-goal-start-form` | covered | [form.groups-goal-start-form](entries/form.groups-goal-start-form.md) | `static/groups-ui.js:295` |
+| `form.groups-goal-widget-form` | covered | [form.groups-goal-widget-form](entries/form.groups-goal-widget-form.md) | `static/groups-ui.js:342` |
+| `form.groups-group-form` | covered | [form.groups-group-form](entries/form.groups-group-form.md) | `static/groups-ui.js:386` |
+| `form.groups-post-form` | covered | [form.groups-post-form](entries/form.groups-post-form.md) | `static/groups-ui.js:420` |
+| `form.groups-progress-form` | covered | [form.groups-progress-form](entries/form.groups-progress-form.md) | `static/groups-ui.js:326` |
+| `form.groups-reply-form` | covered | [form.groups-reply-form](entries/form.groups-reply-form.md) | `static/groups-ui.js:363` |
+| `form.groups-share-form` | covered | [form.groups-share-form](entries/form.groups-share-form.md) | `static/groups-ui.js:186` |
 | `form.needs-journal-form` | covered | [form.needs-journal-form](entries/form.needs-journal-form.md) | `static/needs-widgets.js:44` |
 | `form.needs-settings-form` | covered | [form.needs-settings-form](entries/form.needs-settings-form.md) | `static/needs-widgets.js:43` |
 | `form.nutrition-entry-form` | covered | [form.nutrition-entry-form](entries/form.nutrition-entry-form.md) | `static/nutrition-ui.js:24` |

@@ -2,12 +2,15 @@
   "classes": {
     "action-list": {
       "definitions": [
+        "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.utility",
       "references": [
         "static/app.js",
         "static/groups-ui.js",
+        "static/groups.css",
+        "static/sharing.js",
         "static/style.css",
         "static/weekly-ui.js"
       ]
@@ -49,6 +52,7 @@
         "static/gestures.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
+        "static/groups.css",
         "static/groups.js",
         "static/import-model.js",
         "static/import-ui.js",
@@ -1824,6 +1828,16 @@
         "static/planner.css",
         "static/planner.js",
         "static/weekly-ui.js"
+      ]
+    },
+    "attachment-menu": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
       ]
     },
     "attention": {
@@ -5937,7 +5951,8 @@
       "owner": "ui.social",
       "references": [
         "static/groups-ui.js",
-        "static/groups.css"
+        "static/groups.css",
+        "static/sharing.js"
       ]
     },
     "friend-presence-detail": {
@@ -13610,12 +13625,14 @@
     },
     "quick-card": {
       "definitions": [
+        "static/groups.css",
         "static/style.css",
         "static/themes.css"
       ],
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/groups.css",
         "static/set-keypad.js",
         "static/style.css",
         "static/themes.css"
@@ -15722,6 +15739,7 @@
         "static/effort.css",
         "static/element-help.css",
         "static/gestures.js",
+        "static/groups-ui.js",
         "static/groups.css",
         "static/import-ui.js",
         "static/library-browser.css",
@@ -15761,6 +15779,7 @@
         "static/dashboard-browser.js",
         "static/groups.css",
         "static/library-browser.css",
+        "static/sharing.js",
         "static/style.css",
         "static/themes.css"
       ]
@@ -19596,7 +19615,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 222,
+      "classCount": 223,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",
@@ -19631,6 +19650,7 @@
       "sources": [
         "static/profile-ui.js",
         "static/groups-ui.js",
+        "static/groups.js",
         "static/groups.css",
         "static/sharing.js",
         "static/friend-profile.js",
@@ -19642,6 +19662,7 @@
         "tests/test_plan_sharing.py",
         "tests/test_profile_browser.cjs",
         "tests/test_groups_browser.cjs",
+        "tests/test_friends_directory_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_friend_presence_browser.cjs"
       ]

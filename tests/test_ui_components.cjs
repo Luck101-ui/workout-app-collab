@@ -23,3 +23,10 @@ test('quick sheets retain dialog semantics without a grabber or visible title wh
  assert(html.includes('class="sheet quick-card set-options-sheet"'));
  assert(html.includes('class="sr-only"'));assert(!html.includes('sheet-grabber'));assert(!html.includes('sheet-footer'));
 });
+
+test('a native quick card leaves focus and backdrop handling to the dialog',()=>{
+ const html=U.sheet({variant:'quick',nativeDialog:true,title:'Add attachment',headingHidden:true,body:'Choices'});
+ assert(html.startsWith('<dialog class="quick-card" aria-label="Add attachment">'));
+ assert(html.includes('<div class="sheet-content">Choices</div>'));
+ assert(!html.includes('data-action="backdrop"'));
+});

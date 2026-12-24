@@ -142,13 +142,16 @@ function authorButton(id,cls='group-author'){return b(id===data().actorId?'profi
 function relativeStamp(value){const minutes=Math.max(0,Math.floor((Date.now()-Date.parse(value))/60000));return minutes<1?'Just now':minutes<60?`${minutes}m`:minutes<1440?`${Math.floor(minutes/60)}h`:minutes<10080?`${Math.floor(minutes/1440)}d`:new Date(value).toLocaleDateString(undefined,{day:'numeric',month:'short'});}
 function friendRow(person,add=false){return `<div class="friend-row">${b('groups-person',`${avatar(person)}<span class="friend-identity"><strong>${personName(person.id,person.name)}</strong>${person.demo?'<small>Demo · Fictional profile</small>':''}</span>${api.icon('chevron')}`,'friend-open',attr(person.id)+' aria-haspopup="dialog"')}${add?b('groups-friend-add','Add','text-button friend-add',`${attr(person.id)} aria-label="Add ${esc(person.name)} to friends"`):''}</div>`;}
 const friendLetters='ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
-function contactRow(person){
+function contactRow(person,recipient){
  const s=data(),groups=s.groups.filter(g=>!g.archived&&D.membership(s,g.id,person.id)),shared=groups.length?groups[0].title+(groups.length>1?` +${groups.length-1}`:''):'No active shared groups';
- return `<div class="friend-row">${b('groups-person',`<span class="contact-status-avatar">${avatar(person)}${window.WorkoutFriendPresence.badge(person.id,true)}</span><span class="friend-identity"><strong class="person-display-name">${esc(person.name)}</strong><small>${person.demo?'Demo · ':''}${esc(shared)}</small></span>`,'friend-open',`${attr(person.id)} data-contact="true" aria-haspopup="dialog"`)}${window.WorkoutSharing.messageButton(person)}</div>`;
+ const identity=`<span class="contact-status-avatar">${avatar(person)}${window.WorkoutFriendPresence.badge(person.id,true)}</span><span class="friend-identity"><strong class="person-display-name">${esc(person.name)}</strong><small>${person.localPreview?'Local preview · ':person.demo?'Demo · ':''}${esc(shared)}</small></span>`;
+ if(recipient)return `<div class="friend-row">${window.WorkoutSharing.messageButton(person,identity)}</div>`;
+ return `<div class="friend-row">${b('groups-person',identity,'friend-open',`${attr(person.id)} data-contact="true" aria-haspopup="dialog"`)}${window.WorkoutSharing.messageButton(person)}</div>`;
 }
-function contactsMarkup(directory){
+function contactsMarkup(directory,recipient=false){
+ const prefix=recipient?'recipient-letter-':'friends-letter-';
  const letters=new Set(directory.sections.map(v=>v.letter));
- return `<div class="friends-directory-layout${directory.count?'':' is-empty'}"><div class="friends-list friends-contacts${directory.count?' social-surface':''}">${!directory.count?`<div class="friends-empty-copy social-surface"><p>${directory.total?'No friends found':'No friends yet'}</p><span>${directory.total?'Try another name.':'Added friends will appear here.'}</span></div>`:''}${directory.sections.map(section=>`<section class="friend-letter-section" aria-labelledby="friends-letter-${section.letter==='#'?'other':section.letter}"><h3 class="friend-letter-heading" id="friends-letter-${section.letter==='#'?'other':section.letter}" tabindex="-1">${section.letter}</h3><div class="friend-contact-group">${section.people.map(contactRow).join('')}</div></section>`).join('')}</div><nav class="friends-letter-index" data-friends-index data-page-swipe="ignore" aria-label="Friends alphabet index">${friendLetters.map(letter=>letters.has(letter)?b('groups-friends-letter',letter,'',`data-letter="${letter}" aria-label="Jump to ${letter==='#'?'other names':letter}"`):`<span data-letter="${letter}" aria-hidden="true">${letter}</span>`).join('')}</nav></div>`;
+ return `<div class="friends-directory-layout${directory.count?'':' is-empty'}"><div class="friends-list friends-contacts${directory.count?' social-surface':''}">${!directory.count?`<div class="friends-empty-copy social-surface"><p>${directory.total?'No friends found':'No friends yet'}</p><span>${directory.total?'Try another name.':'Added friends will appear here.'}</span></div>`:''}${directory.sections.map(section=>`<section class="friend-letter-section" aria-labelledby="${prefix}${section.letter==='#'?'other':section.letter}"><h3 class="friend-letter-heading" id="${prefix}${section.letter==='#'?'other':section.letter}" tabindex="-1">${section.letter}</h3><div class="friend-contact-group">${section.people.map(person=>contactRow(person,recipient)).join('')}</div></section>`).join('')}</div><nav class="friends-letter-index" data-friends-index data-page-swipe="ignore" aria-label="Friends alphabet index">${friendLetters.map(letter=>letters.has(letter)?b('groups-friends-letter',letter,'',`data-letter="${letter}" aria-label="Jump to ${letter==='#'?'other names':letter}"`):`<span data-letter="${letter}" aria-hidden="true">${letter}</span>`).join('')}</nav></div>`;
 }
 function activityContexts(post){
  const entries=post.kind==='workout'?data().posts.filter(p=>p.kind==='workout'&&p.authorId===post.authorId&&p.snapshot?.sessionId===post.snapshot?.sessionId&&D.canViewPost(data(),p)&&(!p.groupId||!data().feedHiddenGroups.includes(p.groupId))):[post];
@@ -207,15 +210,41 @@ async function prepareFinish(session,choice){
  const friends=enabled()&&(choice==='friends'||automatic&&s.finishFriends!==false);
  await run('workout-audience',{sessionId:session.id,friends,groupIds});
 }
+function directoryControls(directory,query,recipient=false){
+ return `<label class="friends-contact-search">${api.icon('search')}<input type="search" aria-label="Search friends" placeholder="Search friends" data-friends-search data-focus="${recipient?'recipient':'friends'}-search" value="${esc(query)}" autocomplete="off" autocapitalize="none" spellcheck="false"></label><div class="friends-directory-results">${contactsMarkup(directory,recipient)}</div><p class="visually-hidden" data-friends-search-status role="status">${directory.count} friends</p>`;
+}
+function recipientPicker(query=''){
+ const directory=window.WorkoutSharing.recipientDirectory(query);
+ return `<section class="friends-directory" data-recipients aria-label="Choose a friend">${directoryControls(directory,query,true)}</section>`;
+}
 function renderFriends(){
  const directory=D.friendDirectory(data(),friendsQuery);
- return `<section class="groups-page friends-page" aria-label="Friends list"><div data-working-now>${window.WorkoutSharing.now()}</div><section class="friends-directory" aria-labelledby="friends-contacts-title"><div class="groups-heading"><h2 id="friends-contacts-title">All friends <span class="friends-contact-count" aria-live="polite">${directory.total}</span></h2>${ic('groups-find-friends','plus','Add friends')}</div><label class="friends-contact-search">${api.icon('search')}<input type="search" aria-label="Search friends" placeholder="Search friends" data-friends-search data-focus="friends-search" value="${esc(friendsQuery)}" autocomplete="off" autocapitalize="none" spellcheck="false"></label><div class="friends-directory-results">${contactsMarkup(directory)}</div><p class="visually-hidden" data-friends-search-status role="status">${directory.count} friends</p></section><div class="friends-sharing-action">${window.WorkoutFriendPresence.link()}</div><p class="groups-private friends-local-note">Contacts saved on this device · Connected activity updates online</p></section>`;
+ return `<section class="groups-page friends-page" aria-label="Friends list"><div data-working-now>${window.WorkoutSharing.now()}</div><section class="friends-directory" aria-labelledby="friends-contacts-title"><div class="groups-heading"><h2 id="friends-contacts-title">All friends <span class="friends-contact-count" aria-live="polite">${directory.total}</span></h2>${ic('groups-find-friends','plus','Add friends')}</div>${directoryControls(directory,friendsQuery)}</section><div class="friends-sharing-action">${window.WorkoutFriendPresence.link()}</div><p class="groups-private friends-local-note">Contacts saved on this device · Connected activity updates online</p></section>`;
 }
-function jumpToFriends(letter,focus=true){const el=document.getElementById('friends-letter-'+(letter==='#'?'other':letter));if(!el)return;const bar=document.querySelector('.social-header'),top=(bar?.getBoundingClientRect().height||60)+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-top'))||0);window.scrollTo({top:window.scrollY+el.parentElement.getBoundingClientRect().top-top,behavior:'instant'});if(focus)el.focus({preventScroll:true});}
+function jumpToFriends(letter,focus=true){
+ const recipient=api.getModal()?.type==='share-recipients';
+ const el=document.getElementById((recipient?'recipient-letter-':'friends-letter-')+(letter==='#'?'other':letter));
+ if(!el)return;
+ const scroller=el.closest('.sheet-content'),sectionTop=el.parentElement.getBoundingClientRect().top;
+ if(scroller)scroller.scrollTop+=sectionTop-scroller.getBoundingClientRect().top;
+ else{
+  const bar=document.querySelector('.social-header'),top=(bar?.getBoundingClientRect().height||60)+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-top'))||0);
+  window.scrollTo({top:window.scrollY+sectionTop-top,behavior:'instant'});
+ }
+ if(focus)el.focus({preventScroll:true});
+}
 document.addEventListener('input',event=>{
  if(event.target.matches('#groups-reply-form textarea')&&api.getModal()?.type==='groups-post')api.getModal().replyDraft=event.target.value;
 });
-document.addEventListener('input',event=>{if(!event.target.matches('[data-friends-search]'))return;friendsQuery=event.target.value;const directory=D.friendDirectory(data(),friendsQuery);document.querySelector('.friends-directory-results').innerHTML=contactsMarkup(directory);document.querySelector('[data-friends-search-status]').textContent=`${directory.count} friend${directory.count===1?'':'s'} found`;});
+document.addEventListener('input',event=>{
+ if(!event.target.matches('[data-friends-search]'))return;
+ const root=event.target.closest('.friends-directory'),recipient=root.hasAttribute('data-recipients'),query=event.target.value;
+ if(recipient)api.getModal().query=query;
+ else friendsQuery=query;
+ const directory=recipient?window.WorkoutSharing.recipientDirectory(query):D.friendDirectory(data(),query);
+ root.querySelector('.friends-directory-results').innerHTML=contactsMarkup(directory,recipient);
+ root.querySelector('[data-friends-search-status]').textContent=`${directory.count} friend${directory.count===1?'':'s'} found`;
+});
 document.addEventListener('keydown',event=>{
  if(event.target.matches('[data-action=groups-friends-letter]')&&['ArrowUp','ArrowDown','Home','End'].includes(event.key)){event.preventDefault();const buttons=[...event.target.closest('nav').querySelectorAll('button')],i=buttons.indexOf(event.target),next=buttons[event.key==='Home'?0:event.key==='End'?buttons.length-1:Math.max(0,Math.min(buttons.length-1,i+(event.key==='ArrowUp'?-1:1)))];next.focus({preventScroll:true});jumpToFriends(next.dataset.letter,false);}
 });
@@ -512,5 +541,5 @@ document.addEventListener('change',async event=>{const el=event.target;try{
  if(el.matches('#groups-goal-widget-form [name=goal]'))el.form.elements.mode.value='selected';
  if(el.matches('[data-groups-restore]')){const file=el.files[0];if(!file)return;if(file.size>10*1024*1024)throw Error('Choose a backup smaller than 10 MB');const value=JSON.parse(await file.text());D.validateBackup(value);restoreDraft=value;open('restore-confirm');}
  }catch(e){api.toast(e.message);if(el.matches('[data-friends-auto]'))el.checked=data()?.finishFriends!==false;else if(el.matches('[data-group-feed]'))el.checked=!data()?.feedHiddenGroups.includes(el.dataset.groupFeed);else el.value='';}});
-window.WorkoutGroupsUI={tabToggle,showingArchived:()=>archived,pageKey,swipeState,previewView,finishAudience,prepareFinish,init,render,header,syncSocialUnderline,syncSocialContent,cancelSocialContent,goalsWorkspace,goalDetails,goalsDashboard,dashboardFocus,goalBar,goalFocusPanel,goalExercisePanel,setSocialView,settingsContent,resetDescription,resetProfileGoals,modalMarkup,handleAction,submit,profileGoals,reconcile,enabled};
+window.WorkoutGroupsUI={recipientPicker,tabToggle,showingArchived:()=>archived,pageKey,swipeState,previewView,finishAudience,prepareFinish,init,render,header,syncSocialUnderline,syncSocialContent,cancelSocialContent,goalsWorkspace,goalDetails,goalsDashboard,dashboardFocus,goalBar,goalFocusPanel,goalExercisePanel,setSocialView,settingsContent,resetDescription,resetProfileGoals,modalMarkup,handleAction,submit,profileGoals,reconcile,enabled};
 })();

@@ -38,7 +38,7 @@ const {chromium}=require('playwright');
   const header=alex.p.locator('.message-sheet .sheet-heading');
   assert.equal(await header.getByRole('button',{name:'Sharing options',exact:true}).count(),0);
   await header.getByRole('button',{name:'New message',exact:true}).click();
-  await alex.p.locator('#modal-root .message-row').filter({hasText:'Jess'}).click();
+  await alex.p.locator('#modal-root .friends-contacts .friend-open').filter({hasText:'Jess'}).click();
   await alex.p.locator('#friend-message-draft').fill('Training guide');
   await click(alex.p,'attachments');await click(alex.p,'link');
   await alex.p.locator('[data-message-url]').fill('https://example.org/guide');
