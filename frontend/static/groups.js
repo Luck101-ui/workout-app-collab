@@ -13,6 +13,10 @@ function initial(){return {schema:1,actorId:uuid(),groups:[],members:[],friends:
 function people(s){const found=new Map();for(const m of [...s.members,...(s.contacts||[]).map(p=>({...p,userId:p.id}))]){if(m.userId===s.actorId||found.has(m.userId))continue;found.set(m.userId,{id:m.userId,name:String(m.name||'Member').slice(0,80),photo:photo(m.photo),avatar:A.valid(m.avatar)?m.avatar:A.fallback(m.userId),bio:String(m.bio||'').slice(0,240),demo:!!m.demo});}return [...found.values()].sort((a,b)=>a.name.localeCompare(b.name));}
 function photo(value){return A.photo(value);}
 function friendIds(s){return Array.isArray(s.friends)?s.friends:[];}
+function demoPartner(s){
+ const friends=people(s).filter(p=>p.demo&&!p.id.startsWith('presence:')&&friendIds(s).includes(p.id));
+ return (s.demoPartnerId===undefined?friends.find(p=>p.name==='Jess'):friends.find(p=>p.id===s.demoPartnerId))||null;
+}
 // Friends views only derive from explicit local relationships and shared active groups.
 const friendSearchKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().trim();
 function friendDirectory(s,query=''){
@@ -175,7 +179,11 @@ function apply(s,command,args={},rows=[]){
   const values={id:a.id,name:text(a.name,80,'Friend name'),demo:false};
   const existing=(s.contacts||[]).find(p=>p.id===a.id);if(existing)Object.assign(existing,values);else s.contacts.push(values);
   if(!friendIds(s).includes(a.id))s.friends.push(a.id);result=a.id;
+ }else if(command==='demo-partner'){
+  if(a.id!==null&&!people(s).some(p=>p.demo&&!p.id.startsWith('presence:')&&p.id===a.id&&friendIds(s).includes(p.id)))throw Error('Choose a demo friend.');
+  s.demoPartnerId=a.id;
  }else if(command==='friend-add'||command==='friend-remove'){
+  if(command==='friend-remove'&&demoPartner(s)?.id===a.id)s.demoPartnerId=null;
   if(!people(s).some(p=>p.id===a.id))throw Error('Profile unavailable');
   s.friends=friendIds(s).filter(id=>id!==a.id);if(command==='friend-add')s.friends.push(a.id);
  }else if(command==='group-save'){
@@ -290,5 +298,5 @@ function validateBackup(value){
  s.workoutAudiences=s.workoutAudiences.map(v=>({...v,friends:false,groupIds:[]}));
  if(!s.suppressed.every(k=>typeof k==='string'&&k.length<600))throw Error('Invalid share history');return s;
 }
-return {canViewPost,activityFeed,workoutSharing,membership,role,permissions,canManageMember,people,photo,friendIds,friendDirectory,friendActivity,activityTime,sharedProfile,initial,apply,reconcile,records,snapshot,progress,goalContext,ownGoals,goalIntent,goalModules,focusGoal,completed,day,themes,setupKey,validateBackup,memberName,migrate,ensureAvatars};
+return {canViewPost,activityFeed,workoutSharing,membership,role,permissions,canManageMember,people,photo,friendIds,demoPartner,friendDirectory,friendActivity,activityTime,sharedProfile,initial,apply,reconcile,records,snapshot,progress,goalContext,ownGoals,goalIntent,goalModules,focusGoal,completed,day,themes,setupKey,validateBackup,memberName,migrate,ensureAvatars};
 });

@@ -332,7 +332,8 @@
         "static/groups.css",
         "static/sharing.js",
         "static/friend-profile.js",
-        "static/friend-presence.js"
+        "static/friend-presence.js",
+        "static/social-demo.js"
       ],
       "classes": [],
       "tests": [

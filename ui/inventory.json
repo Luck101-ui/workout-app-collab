@@ -3177,6 +3177,7 @@
         "static/motion.js",
         "static/onboarding.js",
         "static/setup-preview.js",
+        "static/sharing.js",
         "static/style.css",
         "static/time-periods.js"
       ]
@@ -11234,6 +11235,7 @@
         "static/mapping.js",
         "static/motion.js",
         "static/planner-ui.js",
+        "static/sharing.js",
         "static/split-library.js",
         "static/store.js",
         "static/style.css",
@@ -12889,6 +12891,7 @@
         "static/setup-application.js",
         "static/setup-preview.js",
         "static/setup.js",
+        "static/sharing.js",
         "static/social-demo.js",
         "static/style.css",
         "static/time-periods.js",
@@ -14020,6 +14023,7 @@
         "static/setup-preview.js",
         "static/setup.js",
         "static/sharing.js",
+        "static/social-demo.js",
         "static/store.js",
         "static/style.css",
         "static/themes.css",
@@ -14263,6 +14267,7 @@
         "static/exercise-records.js",
         "static/flourish-studio.js",
         "static/focus-widgets.js",
+        "static/friend-presence.js",
         "static/friend-profile.css",
         "static/groups-ui.js",
         "static/groups.css",
@@ -19589,7 +19594,8 @@
         "static/groups.css",
         "static/sharing.js",
         "static/friend-profile.js",
-        "static/friend-presence.js"
+        "static/friend-presence.js",
+        "static/social-demo.js"
       ],
       "status": "catalogued",
       "tests": [

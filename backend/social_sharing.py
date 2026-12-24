@@ -21,8 +21,11 @@ VENUES = {
 }
 LEASE = 120
 ACTIONS = {'inbox', 'share', 'read', 'saved', 'mute', 'block', 'unblock', 'report',
-           'threads', 'thread', 'reply', 'reports', 'resolve', 'preferences', 'checkin', 'stop', 'unfriend'}
+           'threads', 'thread', 'reply', 'reports', 'resolve', 'preferences', 'checkin', 'stop', 'unfriend', 'training-partner'}
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS training_partner_choices(
+ owner TEXT PRIMARY KEY, peer TEXT NOT NULL, CHECK(owner != peer));
+CREATE INDEX IF NOT EXISTS training_partner_requests ON training_partner_choices(peer);
 CREATE TABLE IF NOT EXISTS social_preferences(
  person TEXT PRIMARY KEY, inbox INTEGER DEFAULT 1, venues INTEGER DEFAULT 0, counts INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS social_rules(
@@ -164,7 +167,7 @@ class Sharing:
             if self.live[owner]['until'] <= now:
                 del self.live[owner]
 
-    def handle(self, c, row, me, data, now, snapshot):
+    def handle(self, c, row, me, data, now, snapshot, training_sessions):
         self.expire(now)
         action = data['action']
         peers = {p['id']:p for p in snapshot['friends']}
@@ -175,6 +178,10 @@ class Sharing:
             return dict(rec) if rec else {'inbox':1,'venues':0,'counts':0}
         options = prefs(me)
         extra = {}
+        if action in ('disconnect','revoke','block','unfriend'):
+            peer = ident(data.get('id') if action in ('disconnect','revoke') else data.get('peer'), 'Friend')
+            c.execute('DELETE FROM training_partner_choices WHERE (owner=? AND peer=?) OR (owner=? AND peer=?)',
+                      (me,peer,peer,me))
         if action in ('disconnect','revoke'):
             self.revoke(me, data['id'])
         if action == 'preferences':
@@ -290,6 +297,7 @@ class Sharing:
                     c.execute('UPDATE presence_people SET enabled=0,last_active=NULL WHERE id=?',(subject,))
                     c.execute('DELETE FROM presence_links WHERE owner=? OR viewer=?',(subject,subject))
                     c.execute('DELETE FROM presence_invites WHERE owner=?',(subject,))
+                    c.execute('DELETE FROM training_partner_choices WHERE owner=? OR peer=?',(subject,subject))
                     self.live.pop(subject,None)
                     for grant in self.live.values():
                         grant['audience'].discard(subject)
@@ -322,8 +330,33 @@ class Sharing:
         unread = sum(r['n'] for r in c.execute('SELECT sender,count(*) n FROM '+source+
                      ' WHERE recipient=? AND NOT opened GROUP BY sender',(me,))
                      if r['sender'] in mutual and not rules.get(r['sender'],{}).get('muted'))
+        selected = c.execute('SELECT peer FROM training_partner_choices WHERE owner=?',(me,)).fetchone()
+        selected = selected[0] if selected else None
+        if selected and selected not in mutual:
+            c.execute('DELETE FROM training_partner_choices WHERE (owner=? AND peer=?) OR (owner=? AND peer=?)',
+                      (me,selected,selected,me))
+            selected = None
+        if action == 'training-partner':
+            peer = data.get('peer')
+            require('peer' in data and (peer is None or isinstance(peer,str) and peer in mutual and not blocked(c,me,peer)),
+                    'Choose a mutually connected friend.')
+            require('previous' in data and data['previous'] == selected, 'Your partner choice changed. Refresh and try again.', 409)
+            if selected != peer:
+                c.execute('DELETE FROM training_partner_choices WHERE owner=? OR (owner=? AND peer=?)',
+                          (me,selected,me))
+                if peer:
+                    c.execute('INSERT INTO training_partner_choices(owner,peer) VALUES(?,?)',(me,peer))
+                selected = peer
+        extra['partner_choice'] = selected
+        requested = {r[0] for r in c.execute('SELECT owner FROM training_partner_choices WHERE peer=?',(me,))}
         for p in snapshot['friends']:
             key=p['id']
+            if key in mutual and key in requested and not blocked(c,me,key):
+                p['partner_requested'] = True
+                if selected == key:
+                    p['training_partner'] = True
+                    if key == data.get('partner_view') and key in training_sessions:
+                        p['workout_progress'] = self.presence.workout_progress(*training_sessions[key])
             p.update(mutual=key in mutual, muted=bool(rules.get(key,{}).get('muted')),
                      accepts=key in mutual and bool(prefs(key)['inbox']))
             if key in mutual and prefs(key)['counts']:

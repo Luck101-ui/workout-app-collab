@@ -135,6 +135,24 @@ const {chromium}=require('playwright');
   await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
   await jess.p.getByText('No gyms are currently shared with you.').waitFor();await close(jess.p);
   await jess.p.evaluate(saved=>WorkoutGroupsStore.restore(saved),saved);
+  const connectedId=await working.locator('.training-contact').getAttribute('data-id');
+  const choosePartner=async(p,id)=>{
+   await click(p,'partner');await p.locator('[data-training-partner]').selectOption(id);
+   await click(p,'partner-save');await p.locator('[data-training-partner]').waitFor({state:'detached'});
+  };
+  await choosePartner(jess.p,connectedId);
+  assert.equal(await working.locator('[data-action=share-live-workout]').count(),0);
+  await alex.p.locator('[data-action=minimize-editor]').click();
+  await alex.p.locator('[data-tab=groups]').click();
+  await alex.p.locator('.social-section[data-view=friends]').click();
+  const jessId=await alex.p.locator('.friends-contacts .friend-open').filter({hasText:'Jess'}).getAttribute('data-id');
+  await choosePartner(alex.p,jessId);
+  await alex.p.locator('[data-action=resume]').first().click();
+  await alex.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
+  await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
+  await click(jess.p,'live-workout');await jess.p.getByText('No exercises added yet.').waitFor();
+  await close(jess.p);await choosePartner(jess.p,'');
+  assert.equal(await working.locator('[data-action=share-live-workout]').count(),0);
   await working.getByRole('heading',{name:'Working out now (demo)',exact:true}).waitFor({state:'detached'});
   // Shared identity slots follow real presence across Activity, posts, replies and members.
   const fixture=await jess.p.evaluate(async()=>{

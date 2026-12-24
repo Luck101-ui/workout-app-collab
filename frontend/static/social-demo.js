@@ -7,17 +7,17 @@ const roster=[
 // Fictional sessions start partway through a workout each time the app opens.
 const demoOpened=Date.now()/1000;
 const sessions=new Map([
- ['Jess',{minutes:24,gym:'Revo Innaloo',viewers:['demo-viewer'],exercise:'Step-ups',plannedSets:3,completedReps:[12,10]}],
- ['Maya',{minutes:12,gym:'Goodlife Malawa',viewers:[]}],
- ['Theo',{minutes:68,gym:'Revo Scarborough',viewers:[]}]
+ ['Jess',{minutes:24,gym:'Revo Innaloo',exercise:'Step-ups',plannedSets:3,completedReps:[12,10]}],
+ ['Maya',{minutes:12,gym:'Goodlife Malawa',exercise:'Leg press',plannedSets:4,completedReps:[10]}],
+ ['Theo',{minutes:68,gym:'Revo Scarborough',exercise:'Cable row',plannedSets:3,completedReps:[12,12]}]
 ]);
 function demoSession(person){
  return person?.demo===true&&!person.id?.startsWith('presence:')?sessions.get(person.name):null;
 }
-function liveWorkout(person){
+function liveWorkout(person,partnerId){
  const session=demoSession(person);
- if(!session?.viewers.includes('demo-viewer'))return null;
- return {exercise:session.exercise,plannedSets:session.plannedSets,completedReps:[...session.completedReps]};
+ if(!session||person.id!==partnerId)return null;
+ return {exercise:session.exercise,unit:person.name==='Jess'?'reps per side':'reps',plannedSets:session.plannedSets,completedReps:[...session.completedReps]};
 }
 const activityDays=new Map([['Jess',null],['Luis',0],['Maya',null],['Theo',null],['Amara',1],['Ben',2],['Zoe',3],['Kai',5],['Nora',7]]);
 function presence(person){
@@ -25,7 +25,7 @@ function presence(person){
  const days=activityDays.has(person.name)?activityDays.get(person.name):2;
  const session=demoSession(person);
  return session?{kind:'training',demo:true,startedAt:demoOpened-session.minutes*60,
-  gymName:session.gym,canViewLiveWorkout:session.viewers.includes('demo-viewer')}:{kind:'past',demo:true,days};
+  gymName:session.gym}:{kind:'past',demo:true,days};
 }
 function expand(s,g,addPost,uuid){
  if(!g.demo||g.demoVersion>=2)return;

@@ -3,8 +3,8 @@ id: "action.share-live-workout"
 title: "View live workout"
 category: "Social"
 help: true
-location: "Social → Friends → Working out now (demo)"
+location: "Social → Friends → Working out now"
 ---
 # View live workout
 
-Tap View beneath Jess’s name and gym to open her fictional session to see her current exercise and completed sets. Close the sheet to return to Friends. Tapping a name opens the person’s profile. Activity status and gym sharing are separate from permission to see workout details.
+Tap View in your training partner’s row to see their exercises and completed set counts during a shared workout. The demo shows fictional exercises and reps. Tap the name to open a profile.

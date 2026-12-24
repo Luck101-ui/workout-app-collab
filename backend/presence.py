@@ -1,6 +1,7 @@
 """Opt-in training presence, separate from workouts and administrator telemetry.
 One-use invitations grant a signed-in friend read access to status only. No
-account directory or automatic matching. Plan and gym sharing need mutual grants.
+account directory or automatic matching. Live exercises require a reciprocal
+partner selection in addition to mutual connections and a fresh workout pulse.
 """
 from social_sharing import Sharing, ACTIONS, blocked, clean
 import secrets
@@ -115,15 +116,26 @@ class Presence:
                           'DO UPDATE SET session=excluded.session,seen=excluded.seen',
                           (my_id, device, session, now))
                 c.execute('UPDATE presence_people SET last_active=? WHERE id=?', (now, my_id))
-            snapshot = self.snapshot(c, my_id, now)
-            return snapshot | self.sharing.handle(c, row, my_id, payload, now, snapshot) | extra
+            training_sessions = {}
+            snapshot = self.snapshot(c, my_id, now, training_sessions)
+            return snapshot | self.sharing.handle(c, row, my_id, payload, now, snapshot, training_sessions) | extra
 
     def active_sessions(self, row):
         with self.accounts.database(row).connect() as c:
             return dict(c.execute("""SELECT id, CAST(strftime('%s',started_at) AS INTEGER)
                                      FROM sessions WHERE status='active'"""))
 
-    def snapshot(self, c, my_id, now):
+    def workout_progress(self, person, session):
+        db = self.accounts.database({'id': person['space'], 'generation': person['generation']})
+        with db.connect() as c:
+            rows = c.execute("""SELECT e.name, COUNT(t.id) AS planned, SUM(COALESCE(t.completed,0)) AS completed
+                FROM sessions s JOIN session_exercises e ON e.session_id=s.id
+                LEFT JOIN session_sets t ON t.session_id=e.session_id AND t.exercise_instance_id=e.id
+                WHERE s.id=? AND s.status='active'
+                GROUP BY e.id,e.position,e.name ORDER BY e.position""", (session,))
+            return [dict(r) for r in rows]
+
+    def snapshot(self, c, my_id, now, training_sessions):
         me = dict(c.execute('SELECT id,name,enabled FROM presence_people WHERE id=?', (my_id,)).fetchone())
         friends = []
         for p in c.execute('''SELECT p.* FROM presence_links l
@@ -139,6 +151,7 @@ class Presence:
                     if pulse['session'] in active:
                         until = pulse['seen'] + TTL
                         started = active[pulse['session']]
+                        training_sessions[p['id']] = (p, pulse['session'])
                         break
             friends.append({'id':p['id'], 'name':p['name'], 'shared':bool(p['enabled']),
                             'training_until':until, 'training_started_at':started, 'last_active':p['last_active'] if p['enabled'] else None})

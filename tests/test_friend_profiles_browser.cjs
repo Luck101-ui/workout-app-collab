@@ -61,13 +61,24 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
    assert(clock.x>=gym.x+gym.width);
   }
   const row=await training.boundingBox(),target=await view.boundingBox(),pill=await view.locator('span').boundingBox();
-  assert(target.y>=row.y+row.height-1&&target.height>=44&&target.width>=44);
-  const name=await training.locator('strong').boundingBox(),gap=pill.y-(name.y+name.height);
-  assert(gap>=0&&gap<=6,'Expected the View pill directly below the name at '+width+'px, got '+gap+'px');
-  assert(Math.abs(pill.x-name.x)<=1&&pill.height<target.height);
+  const message=await view.locator('..').locator('.friend-message-button').boundingBox();
+  assert(target.x>=row.x+row.width-1&&message.x>=target.x+target.width-1);
+  assert(Math.abs((target.y+target.height/2)-(row.y+row.height/2))<=2);
+  assert(target.height>=44&&target.width>=44&&pill.height<target.height);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
  await p.setViewportSize({width:390,height:844});
+ const partner=p.locator('[data-action=share-partner]');
+ const choosePartner=async id=>{
+  await partner.click();await p.locator('[data-training-partner]').selectOption(id);
+  await p.locator('[data-action=share-partner-save]').click();
+  await p.getByRole('dialog',{name:'Training partner'}).waitFor({state:'detached'});
+ };
+ const jessId=await training.getAttribute('data-id');
+ await choosePartner(mayaId);assert.equal(await view.getAttribute('data-id'),mayaId);
+ await view.click();assert(await p.getByRole('heading',{name:'Leg press'}).isVisible());await close();
+ await choosePartner('');assert.equal(await view.count(),0);
+ await choosePartner(jessId);
  await training.click();
  const profile=p.getByRole('dialog',{name:'Shared profile',exact:true});
  assert(await profile.getByText('Training now',{exact:false}).isVisible());
@@ -103,7 +114,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  await back();assert(Math.abs(await p.evaluate(()=>scrollY)-listScroll)<3,`List scroll expected ${listScroll}, got ${await p.evaluate(()=>scrollY)}`);assert(await row.evaluate(e=>e===document.activeElement));await row.click();
  // Original and personal images remain distinct, with explicit save/cancel and no export leakage.
  await photo();assert.equal(await p.locator('.contact-photo-choice').count(),2);assert(await p.locator('[data-mode=personal]').isDisabled());const image=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=700;c.height=300;const x=c.getContext('2d');x.fillStyle='#33aabb';x.fillRect(0,0,700,300);x.fillStyle='#e74466';x.fillRect(200,0,300,300);return c.toDataURL('image/png').split(',')[1]});await p.locator('[data-contact-photo-upload]').setInputFiles({name:'contact.png',mimeType:'image/png',buffer:Buffer.from(image,'base64')});await p.waitForFunction(()=>document.querySelector('[data-mode=personal] img')||document.querySelector('.avatar-upload-error'));assert.equal(await p.locator('.avatar-upload-error').count(),0);await close();assert.equal(await p.locator('.friend-profile-heading img').count(),0);
- await photo();await p.locator('[data-contact-photo-upload]').setInputFiles({name:'contact.png',mimeType:'image/png',buffer:Buffer.from(image,'base64')});await p.locator('[data-mode=personal] img').waitFor();await p.locator('[data-action=groups-person-photo-save]').click();await p.locator('.friend-profile-heading img').waitFor();const custom=await p.locator('.friend-profile-heading img').getAttribute('src');assert(custom.startsWith('data:image/jpeg;base64,'));assert.deepEqual(await p.locator('.friend-profile-heading img').evaluate(async e=>{await e.decode();return [e.naturalWidth,e.naturalHeight]}),[256,256]);assert.equal(await p.evaluate(()=>JSON.stringify(WorkoutGroupsStore.backup().data)),social);assert.equal(await p.evaluate(()=>JSON.stringify(WorkoutProfile.read())),own);
+ await photo();await p.locator('[data-contact-photo-upload]').setInputFiles({name:'contact.png',mimeType:'image/png',buffer:Buffer.from(image,'base64')});await p.locator('[data-mode=personal] img').waitFor();await p.locator('[data-action=groups-person-photo-save]').click();await p.locator('.friend-profile-heading img').waitFor();const custom=await p.locator('.friend-profile-heading img').getAttribute('src');assert(custom.startsWith('data:image/jpeg;base64,'));assert.deepEqual(await p.locator('.friend-profile-heading img').evaluate(async e=>{await e.decode();return [e.naturalWidth,e.naturalHeight]}),[256,256]);assert.deepEqual(await p.evaluate(()=>WorkoutGroupsStore.backup().data),{...JSON.parse(social),demoPartnerId:jessId});assert.equal(await p.evaluate(()=>JSON.stringify(WorkoutProfile.read())),own);
  // A second tab sees saved choices without changing shared records.
  const second=await context.newPage();second.on('pageerror',e=>errors.push(e.message));await second.goto('http://127.0.0.1:18871');await second.waitForFunction(()=>WorkoutGroupsStore.get()&&WorkoutStore.getState().initialized);await second.locator('[data-tab=groups]').click();await second.locator('.friends-contacts .friend-open').filter({hasText:'Jess'}).click();assert.equal(await second.locator('.friend-profile-heading img').getAttribute('src'),custom);
  await photo();await p.screenshot({path:out+'/photo-choices.png'});await p.locator('[data-mode=profile]').click();await p.locator('[data-action=groups-person-photo-save]').click();await p.locator('.shared-profile-window').waitFor();assert.equal(await p.locator('.friend-profile-heading img').count(),0);await second.waitForFunction(()=>!document.querySelector('.friend-profile-heading img'));await second.close();await photo();assert(await p.locator('[data-mode=personal] img').isVisible());await p.locator('[data-mode=personal]').click();await p.locator('[data-action=groups-person-photo-save]').click();await p.locator('.friend-profile-heading img').waitFor();

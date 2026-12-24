@@ -22,6 +22,66 @@ class Sharing(unittest.TestCase):
         code = self.presence('invite','jess')[1]['invite']
         self.assertTrue(self.presence('connect',code=code,name='Alex')[1]['friends'][0]['mutual'])
 
+    def test_training_partner_consent_progress_and_revocation(self):
+        self.mutual()
+        self.active()
+        with self.owner.connect() as c:
+            c.execute("INSERT INTO session_exercises VALUES('s1','instance','ex-ab-wheel',0,'Ab Wheel','Core','core','reps','private note',60,NULL)")
+            c.execute("INSERT INTO session_sets(session_id,exercise_instance_id,id,position,type,reps,completed) VALUES('s1','instance','set',0,'normal',8,0)")
+        self.presence('pulse',device='phone',session='s1')
+        def view():
+            return self.presence('state','jess',partner_view=self.owner_id)[1]['friends'][0]
+        def choose(who,peer,previous=None):
+            return self.presence('training-partner',who,peer=peer,previous=previous)[0]
+        self.assertEqual(403,choose('jess','unknown'))
+        self.assertEqual(200,choose('jess',self.owner_id))
+        self.assertNotIn('workout_progress',view())
+        self.assertEqual(200,choose('owner',self.peer))
+        self.assertEqual([{'name':'Ab Wheel','planned':1,'completed':0}],view()['workout_progress'])
+        self.assertNotIn('workout_progress',self.presence('state','jess')[1]['friends'][0])
+        with self.owner.connect() as c:
+            c.execute("UPDATE session_sets SET completed=1 WHERE id='set'")
+        self.assertEqual(1,view()['workout_progress'][0]['completed'])
+        with patch('presence.time.time',return_value=time.time()+121):
+            self.assertNotIn('workout_progress',view())
+        self.presence('pulse',device='phone',session='s1')
+        self.assertEqual(409,choose('owner',None))
+        self.assertEqual(200,choose('owner',None,self.peer))
+        self.assertNotIn('workout_progress',view())
+        self.assertIsNone(self.presence('state','jess')[1]['partner_choice'])
+        self.assertEqual(200,choose('owner',self.peer))
+        self.assertEqual(200,choose('jess',self.owner_id))
+        self.presence('sharing',enabled=False,name='Alex')
+        self.assertNotIn('workout_progress',view())
+        self.presence('unfriend',peer=self.peer)
+        self.assertEqual([],self.presence('state','jess',partner_view=self.owner_id)[1]['friends'])
+
+    def test_replacing_partner_has_only_one_recipient(self):
+        self.mutual()
+        created = self.a.admin({'kind':'owner'},{'action':'create','kind':'real','name':'Maya'})
+        token,space = created['code'],created['account']['id']
+        self.req('/api/accounts/update',token,space,data={'action':'setup','draft':{'name':'Maya'},'consent':base.CONSENT})
+        def maya(action,**kwargs):
+            status,result = self.req('/api/accounts/presence',token,space,data={'action':action,**kwargs})
+            self.assertEqual(status,200)
+            return result
+        maya('sharing',enabled=True,name='Maya')
+        maya('connect',code=self.presence('invite')[1]['invite'],name='Maya')
+        third = self.presence('connect',code=maya('invite')['invite'],name='Alex')[1]['connected']['id']
+        maya('training-partner',peer=self.owner_id,previous=None)
+        self.presence('training-partner','jess',peer=self.owner_id,previous=None)
+        self.presence('training-partner',peer=self.peer,previous=None)
+        self.active()
+        self.presence('pulse',device='one',session='s1')
+        self.assertNotIn('workout_progress',maya('state',partner_view=self.owner_id)['friends'][0])
+        self.assertEqual(200,self.presence('training-partner',peer=third,previous=self.peer)[0])
+        self.assertIn('workout_progress',maya('state',partner_view=self.owner_id)['friends'][0])
+        old = self.presence('state','jess',partner_view=self.owner_id)[1]
+        self.assertIsNone(old['partner_choice'])
+        self.assertNotIn('workout_progress',old['friends'][0])
+        self.presence('block',peer=third)
+        self.assertEqual([],maya('state',partner_view=self.owner_id)['friends'])
+
     def card(self):
         return dict(kind='weekly',name='Split',message='Try these',
                     days=[dict(name='Core',weekday=2,exercises=[
