@@ -5505,12 +5505,14 @@
     },
     "focus-planned-workout": {
       "definitions": [
-        "static/focus-widgets.css"
+        "static/focus-widgets.css",
+        "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/focus-widgets.css",
-        "static/focus-widgets.js"
+        "static/focus-widgets.js",
+        "static/style.css"
       ]
     },
     "focus-set-count": {
@@ -6625,6 +6627,7 @@
         "static/element-help.css",
         "static/flourish-studio.css",
         "static/focus-widgets.css",
+        "static/focus-widgets.js",
         "static/friend-profile.css",
         "static/groups.css",
         "static/library-browser.css",
@@ -7607,6 +7610,7 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/focus-widgets.js",
         "static/style.css"
       ]
     },
@@ -7673,6 +7677,7 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/focus-widgets.js",
         "static/style.css"
       ]
     },
@@ -16978,6 +16983,7 @@
         "static/element-help.css",
         "static/element-help.js",
         "static/exercise-analytics.js",
+        "static/focus-widgets.js",
         "static/friend-presence.js",
         "static/friend-profile.js",
         "static/group-proposals.js",
@@ -19091,6 +19097,7 @@
         "static/exercise-analytics.js",
         "static/exercise-records.js",
         "static/focus-widgets.css",
+        "static/focus-widgets.js",
         "static/friend-profile.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -19840,6 +19847,7 @@
       "name": "Widget frames and gallery",
       "sources": [
         "static/dashboard.js",
+        "static/focus-widgets.js",
         "static/widget-editor.js",
         "static/style.css",
         "static/library-browser.css",
@@ -19855,6 +19863,7 @@
       "tests": [
         "tests/test_widget_sizing.cjs",
         "tests/test_widget_size_policies_browser.cjs",
+        "tests/test_training_week_inline_browser.cjs",
         "tests/test_widget_gallery_motion_browser.cjs",
         "tests/test_widget_gallery_wiggle_browser.cjs",
         "tests/test_widget_hold_drag_browser.cjs",
@@ -19863,8 +19872,8 @@
       ]
     }
   },
-  "legacyExceptions": 152,
-  "legacyMarkupCount": 167,
+  "legacyExceptions": 150,
+  "legacyMarkupCount": 165,
   "schemaVersion": 1,
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {

@@ -40,23 +40,18 @@ const {chromium}=require('playwright');
   await p.setViewportSize({width:390,height:844});await p.evaluate(()=>WorkoutAppearance.apply({...WorkoutPreferences.get(),textSize:100}));
   await layout(['training-week','exercise-watchlist'],{'exercise-watchlist':'medium'});
   assert.equal(await card('exercise-watchlist').locator('.record-book>li').count(),2);
-  assert.equal(await card('training-week').locator('.focus-day-preview').count(),0);
-  const detail=p.getByRole('dialog',{name:'Training week'});
+  const week=card('training-week'),preview=week.locator('.focus-day-preview');
+  assert(await preview.isHidden());
   for(const viewport of [{width:320,height:640},{width:900,height:700},{width:760,height:280},{width:390,height:844}]){
    await p.setViewportSize(viewport);
-   await card('training-week').locator('[data-focus-action=day][data-day="0"]').click();
-   assert(await detail.locator('.focus-day-preview').isVisible());
-   const medium=await card('exercise-watchlist').evaluate(card=>parseFloat(getComputedStyle(card).getPropertyValue('--widget-height')));
-   const {y:top,height}=await detail.boundingBox(),bottom=top+height;
-   assert(height<=medium+1&&top>=0&&bottom<=viewport.height+1,JSON.stringify({viewport,height,medium,top,bottom}));
-   if(viewport.height>=640)assert(Math.abs(height-medium)<1,`Training week preview at ${viewport.width}px: ${height}px vs ${medium}px medium card`);
-   await detail.locator('[data-focus-action=day][data-day="1"]').click();
-   assert.equal(await detail.locator('.focus-day-preview>h3').innerText(),'Tue');
-   const add=detail.getByRole('button',{name:'Add workout',exact:true});
-   await add.scrollIntoViewIfNeeded();
-   const button=await add.boundingBox(),content=await detail.locator('.sheet-content').boundingBox();
-   assert(button.y>=content.y-1&&button.y+button.height<=content.y+content.height+1,'Add workout can be scrolled into view');
-   await close();
+   await week.locator('[data-focus-action=day][data-day="0"]').click();
+   assert(await preview.isVisible());
+   const medium=await card('exercise-watchlist').boundingBox();
+   assert(Math.abs((await week.boundingBox()).height-medium.height)<=1);
+   await week.locator('[data-focus-action=day][data-day="1"]').click();
+   assert(await preview.getByRole('button',{name:'Add workout'}).isVisible());
+   await week.locator('[data-focus-action=day][data-day="1"]').click();
+   assert(await preview.isHidden());
   }
   // Earlier four-record books retain the fourth entry in Previous records.
   await layout(['exercise-watchlist'],{'exercise-watchlist':'large'});assert.equal(await card('exercise-watchlist').locator('.record-book>li').count(),3);

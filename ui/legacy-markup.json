@@ -783,20 +783,6 @@
     "path": "static/flourish-studio.js",
     "reason": "Existing button in static/flourish-studio.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/focus-widgets.js:button:4a8ecbf0eb4dc53a518e": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"primary\" data-action=\"start-empty\">",
-    "path": "static/focus-widgets.js",
-    "reason": "Existing button in static/focus-widgets.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/focus-widgets.js:button:7f58df0c49321249ac20": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"${style}\" data-focus-action=\"${name}\" data-help-id=\"focus.${name}\" ${attrs}>",
-    "path": "static/focus-widgets.js",
-    "reason": "Existing button in static/focus-widgets.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/focus-widgets.js:button:9e278f82c47190c5c2f6": {
     "count": 1,
     "kind": "button",

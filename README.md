@@ -6,6 +6,8 @@ Use the plus beside My Templates or Weekly plans to open its library. Explore of
 
 Tap another person in Friends, Activity, a post, a reply or a member list to open their full shared profile from the bottom. Tap the handle or drag it down to return to where you were. The message bubble opens the conversation directly. In Messages, tap the speech bubble with a plus to pick a friend. Use + beside the message field to attach a web link, template or weekly plan. Local preview chats clear on reload. In Working out now, a green dot beside each name marks an active session. The gym follows the dot and the elapsed time appears on the right. In Settings → Social Beta → Training partner, choose one friend. Connected friends exchange activity codes and select each other. With activity sharing enabled and the workout active, the partner can tap View to the left of the elapsed time to see exercise names and set progress. Removing or changing a partner revokes that access. Jess is the initial fictional partner in the demo.
 
+Tap a day in Training week to open its workout below the weekday buttons. Tap another day to switch, or tap the open day to collapse the card. The expanded card uses the dashboard’s Medium height. For a longer workout, tap the blue “+N more exercises” count to see the full exercise list.
+
 ## Development workflow
 
 Use `npm run build:web` for a browser preview and `npm run test:web` for focused checks. The [release policy](SOURCE_CONTROL.md) makes the web app the default destination during owner-authorized tasks. Updating Workout Local requires a separate request. A browser update does not sync workouts with the iPhone database.
