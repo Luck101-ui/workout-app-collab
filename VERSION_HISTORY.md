@@ -192,3 +192,9 @@ Source tag v297. Core and manual `20261224-slim-resume-row-1`, optional viewer `
 The slim Resume bar uses the deep surface from the active dark theme. In Graphite it is charcoal (#191919) above the #252525 tab bar. The light-mode surface, touch feedback and timer follow their existing styles.
 
 Source tag v298. Core and manual `20261224-darker-resume-1`, optional viewer `20261219-shared-periods-viewer-1`. This styling change needs no data, schema or API migration. The web and UI gates and both Resume browser suites passed, including a computed-colour check in dark and light Graphite and offline resume. A disposable v297 upgrade retained an active set and synced a pending edit. This checkpoint precedes web publication. The owner operations guide records publication and recovery verification.
+
+## v299 · 24 December 2026 · New message button
+
+Messages uses a speech bubble with a plus for New message in the header and empty inbox. Both buttons open the friend picker. The header cogwheel is gone. Connected accounts can open Plan & gym sharing from Settings → Social Beta. The plain bubble beside a friend opens their chat directly.
+
+Source tag v299. Core and manual use `20261224-new-message-bubble-1`, with optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, APIs and offline queues are compatible. Web and UI checks and disposable Chrome profile and connected-account tests passed, including both compose entry points and the Settings route. A disposable upgrade from v298 retained an active set and synced a queued edit. This checkpoint precedes web publication. The owner operations guide records the release and recovery checks.

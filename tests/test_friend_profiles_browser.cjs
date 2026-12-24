@@ -23,7 +23,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  await p.locator('[data-action=share-inbox]').click();
  await p.getByText('No conversations yet').waitFor();
  await p.screenshot({path:out+'/empty-inbox.png'});
- await p.getByRole('button',{name:'New message',exact:true}).click();
+ await p.locator('[data-message-list]').getByRole('button',{name:'New message',exact:true}).click();
  await p.locator('#modal-root .message-row').filter({hasText:'Jess'}).click();
  assert(await p.getByRole('button',{name:'Send',exact:true}).isDisabled());
  await p.screenshot({path:out+'/empty-thread.png'});

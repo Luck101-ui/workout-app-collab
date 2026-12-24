@@ -130,7 +130,7 @@ function messageText(body){
 function emptyMessage(mark,title,detail,control=''){
  return `<div class="message-empty">${mark}<h3>${esc(title)}</h3>${detail?`<p>${esc(detail)}</p>`:''}${control}</div>`;
 }
-const newMessage=()=>action('new-message',api.icon('edit')+'New message','','secondary');
+const newMessage=()=>action('new-message',api.icon('newMessage')+'New message','','secondary');
 const backButton=()=>b('close-modal',api.icon('back'),'icon-button','aria-label="Back"');
 function previewThread(m){
  const person=localFriends().find(p=>p.id===m.id);
@@ -299,8 +299,7 @@ function conversations(m,s){
 }
 function inbox(m,s){
  return window.WorkoutUI.sheet({title:'Messages',large:true,className:'message-sheet',
-  headerLeft:s?action('preferences',api.icon('settings'),'aria-label="Sharing options"','icon-button'):'',
-  headerRight:action('new-message',api.icon('edit'),'aria-label="Compose message"','icon-button'),
+  headerRight:action('new-message',api.icon('newMessage'),'aria-label="New message" title="New message"','icon-button'),
   body:`<div data-message-list>${conversations(m,s)}</div>`});
 }
 function recipients(s){
