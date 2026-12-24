@@ -118,13 +118,17 @@ class Sharing(unittest.TestCase):
         def other():return self.presence('state','jess')[1]['friends'][0]
         self.assertFalse(other()['shared'])
         self.assertEqual(other()['venue'],'belmont')
+        self.assertEqual(other()['venue_started_at'],1797328800)
+        self.assertIsNone(other()['training_started_at'])
         with patch('presence.time.time',return_value=time.time()+121):
             self.presence('pulse',device='one',session='s1',lease=lease)
             self.assertNotIn('venue',other())
+        self.assertNotIn('venue_started_at',other())
         self.presence('checkin',**check)
         self.presence('stop')
         self.presence('pulse',device='one',session='s1',lease=lease)
         self.assertNotIn('venue',other())
+        self.assertNotIn('venue_started_at',other())
         self.presence('checkin',**check)
         with self.owner.connect() as c:c.execute("UPDATE sessions SET status='completed'")
         self.assertNotIn('venue',other())

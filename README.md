@@ -4,7 +4,7 @@ An offline-first workout logger. Start with a disposable browser profile, or run
 
 Use the plus beside My Templates or Weekly plans to open its library. Explore offers catalogue items and Shared opens the incoming collection for that type. Preview the workout or week, then use the floating controls to go back or save a copy. In Training → Edit → Presets, Explore layouts previews the dashboard. Add to My layouts saves a named copy for later selection.
 
-Tap another person in Friends, Activity, a post, a reply or a member list to open their full shared profile from the bottom. Tap Done or drag the handle down to return to where you were. The message bubble opens the conversation directly.
+Tap another person in Friends, Activity, a post, a reply or a member list to open their full shared profile from the bottom. Tap Done or drag the handle down to return to where you were. The message bubble opens the conversation directly. Working out now shows a ticking duration beside each name. Demo clocks are labelled and restart with sample times each time the app opens.
 
 ## Development workflow
 

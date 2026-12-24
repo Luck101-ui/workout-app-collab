@@ -335,8 +335,9 @@ class Sharing:
             live=self.live.get(key)
             if key in mutual and live and me in live['audience']:
                 person=c.execute('SELECT space,generation FROM presence_people WHERE id=?',(key,)).fetchone()
-                if live['session'] in self.presence.active_sessions({'id':person['space'],'generation':person['generation']}):
-                    p.update(venue=live['venue'],venue_until=live['until'])
+                active=self.presence.active_sessions({'id':person['space'],'generation':person['generation']})
+                if live['session'] in active:
+                    p.update(venue=live['venue'],venue_until=live['until'],venue_started_at=active[live['session']])
                 else:
                     self.live.pop(key,None)
         own=self.live.get(me)

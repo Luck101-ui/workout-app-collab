@@ -33,6 +33,12 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  assert.equal(await p.locator('.message-entry p').innerText(),'Still at the gym?');
  await close();await close();
  const training=p.locator('[data-action=groups-person].training-contact').filter({hasText:'Jess'});
+ const demoClock=training.getByRole('timer',{name:'Simulated workout duration'});
+ assert.match(await demoClock.innerText(),/^Demo · 24:\d{2}$/);
+ const sample=await demoClock.innerText();
+ await p.waitForFunction(value=>document.querySelector('[data-demo-clock]').textContent!==value,sample);
+ const nameBox=await training.locator('strong').boundingBox(),clockBox=await demoClock.boundingBox();
+ assert(clockBox.x>=nameBox.x+nameBox.width);
  await training.click();
  const profile=p.getByRole('dialog',{name:'Shared profile',exact:true});
  assert(await profile.getByText('Training now',{exact:false}).isVisible());

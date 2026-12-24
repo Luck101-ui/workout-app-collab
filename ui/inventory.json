@@ -4300,6 +4300,7 @@
         "static/groups-ui.js",
         "static/groups.js",
         "static/needs-widgets.js",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -6053,6 +6054,16 @@
       "owner": "ui.social",
       "references": [
         "static/groups.css"
+      ]
+    },
+    "friend-workout-clock": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
       ]
     },
     "friend-workout-open": {
@@ -19703,7 +19714,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 219,
+      "classCount": 220,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",

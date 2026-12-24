@@ -29,11 +29,21 @@ function training(){
  if(!social)return [];
  const s=live();
  return window.WorkoutGroups.friendDirectory(social).sections.flatMap(v=>v.people)
-  .map(p=>({...p,gym:gym(p.id,s)})).filter(p=>p.gym||connection.status(p.id).kind==='training');
+  .flatMap(p=>{
+   const venue=gym(p.id,s),status=connection.status(p.id);
+   if(!venue&&status.kind!=='training')return [];
+   const startedAt=venue?friend(peerId(p.id),s).venue_started_at:status.startedAt;
+   return [{...p,gym:venue,startedAt}];
+  });
+}
+function sessionClock(p){
+ if(!Number.isFinite(p.startedAt))return '';
+ const label=p.demo?'Simulated workout duration':'Elapsed workout time';
+ return `<span class="friend-workout-clock" role="timer" aria-live="off" aria-label="${label}" title="${label}" data-clock-start="${p.startedAt}"${p.demo?' data-demo-clock':''}>${p.demo?'Demo · ':''}<span></span></span>`;
 }
 function now(){
  const people=training(),pins=people.some(p=>p.gym);
- return `<div class="groups-heading"><h2>Working out now${people.length?' ('+people.length+')':''}</h2>${pins?action('map','Map ›'):''}</div>${people.length?`<div class="social-surface">${people.map(p=>`<div class="friend-row training-message-row">${b('groups-person',`<span class="friend-training-dot" aria-hidden="true"></span><strong>${esc(p.name)}</strong>`,'training-contact',attr(p.id)+' aria-haspopup="dialog"')}${messageButton(p)}</div>`).join('')}</div>`:'<p class="small muted">No friends sharing a workout right now.</p>'}`;
+ return `<div class="groups-heading"><h2>Working out now${people.length?' ('+people.length+')':''}</h2>${pins?action('map','Map ›'):''}</div>${people.length?`<div class="social-surface">${people.map(p=>`<div class="friend-row training-message-row">${b('groups-person',`<span class="friend-training-dot" aria-hidden="true"></span><strong>${esc(p.name)}</strong>${sessionClock(p)}`,'training-contact',attr(p.id)+' aria-haspopup="dialog"')}${messageButton(p)}</div>`).join('')}</div>`:'<p class="small muted">No friends sharing a workout right now.</p>'}`;
 }
 function messageButton(person){
  return action('thread',api.icon('friendChat'),attr(person.id)+` aria-label="Message ${esc(person.name)}"`,'icon-button friend-message-button');
@@ -89,7 +99,15 @@ function update(){
   stat.setAttribute('aria-label',n==null?'Friend count private':'Connected friends: '+n);
  }
  const area=document.querySelector('[data-working-now]');
- if(area)replace(area,now());
+ if(area){
+  replace(area,now());
+  for(const clock of area.querySelectorAll('[data-clock-start]')){
+   const nowSeconds=clock.hasAttribute('data-demo-clock')?Date.now()/1000:s?.now;
+   if(!Number.isFinite(nowSeconds))continue;
+   const text=api.duration(nowSeconds-Number(clock.dataset.clockStart));
+   if(clock.lastElementChild.textContent!==text)clock.lastElementChild.textContent=text;
+  }
+ }
  const count=document.querySelector('[data-share-count]');
  if(count){
   replace(count,s?.unread?String(s.unread):'');
@@ -172,7 +190,7 @@ function checkin(s){
  const list=s.friends.filter(p=>p.mutual);
  return list.length?`<label class="field">Public gym<select data-share-venue><option value="">Choose a gym</option>${Object.entries(s.venues).map(([id,v])=>`<option value="${id}">${esc(v[0])}</option>`).join('')}</select></label>
  <h3>Visible to</h3>${list.map(p=>`<label class="setting-toggle">${esc(p.name)}<input type="checkbox" data-share-peer value="${esc(p.id)}"></label>`).join('')}
- <p>Share this gym until you stop or leave this workout. If offline, it may remain visible for up to two minutes. Friends can take screenshots.</p>
+ <p>The friends you select can see this gym and your elapsed workout time until you stop or leave this workout. If offline, it may remain visible for up to two minutes. Friends can take screenshots.</p>
  ${action('start','Share gym','','primary full')}`:'<p>Exchange activity codes both ways to choose friends.</p>';
 }
 const messageTime=value=>{

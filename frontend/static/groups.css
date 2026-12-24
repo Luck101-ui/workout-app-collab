@@ -469,7 +469,8 @@
 .contact-status-avatar{position:relative;display:inline-grid;flex:none}
 .contact-status-avatar .friend-training-status{position:absolute;right:1px;bottom:1px}
 .contact-status-avatar .friend-training-dot{width:9px;height:9px;background:var(--green,#49c879);box-shadow:0 0 0 2px var(--surface)}
-.training-contact strong{flex:1}
+.training-contact strong{flex:1;min-width:0}
+.training-contact .friend-workout-clock{white-space:nowrap;font-size:.85rem;font-variant-numeric:tabular-nums;flex:none}
 .training-contact small,.training-contact span:last-child{max-width:52%;text-align:right;color:var(--muted)}
 .training-contact[aria-pressed=true],.sharing-live{background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:var(--control-radius,12px)}
 .sharing-panel,.sharing-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start;overflow-wrap:anywhere}

@@ -42,7 +42,9 @@ class FriendPresence(unittest.TestCase):
   self.connect();self.active();before=self.owner.path.read_bytes()
   self.presence('pulse',device='phone',session='s1')
   friend=self.presence('state','jess')[1]['friends'][0];self.assertGreater(friend['training_until'],time.time());self.assertIsNotNone(friend['last_active'])
+  self.assertEqual(friend['training_started_at'],1797328800)
   with patch('presence.time.time',return_value=time.time()+121):
+   self.assertIsNone(self.presence('state','jess')[1]['friends'][0]['training_started_at'])
    self.assertIsNone(self.presence('state','jess')[1]['friends'][0]['training_until'])
   self.assertEqual(self.owner.path.read_bytes(),before)
   self.presence('pulse',device='phone',session='missing')
@@ -52,10 +54,11 @@ class FriendPresence(unittest.TestCase):
   self.assertIsNotNone(self.presence('state','jess')[1]['friends'][0]['training_until'])
   with self.owner.connect() as c:c.execute("UPDATE sessions SET status='completed' WHERE id='s1'")
   self.assertIsNone(self.presence('state','jess')[1]['friends'][0]['training_until'])
+  self.assertIsNone(self.presence('state','jess')[1]['friends'][0]['training_started_at'])
  def test_disable_and_revoke_remove_access(self):
   peer,_=self.connect();self.presence('pulse',device='phone',session=None)
   self.presence('sharing',enabled=False,name='Alex')
-  f=self.presence('state','jess')[1]['friends'][0];self.assertFalse(f['shared']);self.assertIsNone(f['last_active'])
+  f=self.presence('state','jess')[1]['friends'][0];self.assertFalse(f['shared']);self.assertIsNone(f['last_active']);self.assertIsNone(f['training_started_at'])
   viewer=self.presence('state')[1]['viewers'][0]['id']
   self.presence('revoke',id=viewer);self.assertEqual(self.presence('state','jess')[1]['friends'],[])
   self.assertEqual(self.presence('state')[1]['viewers'],[])

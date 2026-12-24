@@ -120,7 +120,8 @@ class Presence:
 
     def active_sessions(self, row):
         with self.accounts.database(row).connect() as c:
-            return {r[0] for r in c.execute("SELECT id FROM sessions WHERE status='active'")}
+            return dict(c.execute("""SELECT id, CAST(strftime('%s',started_at) AS INTEGER)
+                                     FROM sessions WHERE status='active'"""))
 
     def snapshot(self, c, my_id, now):
         me = dict(c.execute('SELECT id,name,enabled FROM presence_people WHERE id=?', (my_id,)).fetchone())
@@ -129,14 +130,18 @@ class Presence:
           JOIN presence_people p ON p.id=l.owner
           JOIN spaces s ON s.id=p.space AND s.generation=p.generation
           WHERE l.viewer=? AND s.active=1''', (my_id,)).fetchall():
-            until = None
+            until = started = None
             if p['enabled']:
                 active = self.active_sessions({'id':p['space'], 'generation':p['generation']})
-                pulses = c.execute('SELECT session,seen FROM presence_devices WHERE owner=? AND seen>?',
+                pulses = c.execute('SELECT session,seen FROM presence_devices WHERE owner=? AND seen>? ORDER BY seen DESC,device',
                                    (p['id'], now-TTL)).fetchall()
-                until = max((d['seen']+TTL for d in pulses if d['session'] in active), default=None)
+                for pulse in pulses:
+                    if pulse['session'] in active:
+                        until = pulse['seen'] + TTL
+                        started = active[pulse['session']]
+                        break
             friends.append({'id':p['id'], 'name':p['name'], 'shared':bool(p['enabled']),
-                            'training_until':until, 'last_active':p['last_active'] if p['enabled'] else None})
+                            'training_until':until, 'training_started_at':started, 'last_active':p['last_active'] if p['enabled'] else None})
         viewers = [dict(r) for r in c.execute('''SELECT p.id,p.name FROM presence_links l
           JOIN presence_people p ON p.id=l.viewer
           JOIN spaces s ON s.id=p.space AND s.generation=p.generation

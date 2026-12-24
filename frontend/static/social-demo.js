@@ -4,12 +4,14 @@
 const roster=[
  ['Jess','fox','Training for longer trails, one steady week at a time.'],['Luis','bear','Weekend walks, coffee stops and a little strength work.'],['Maya','otter','Early starts, lakeside loops and a good trail snack.'],['Theo','owl','The evening-session member of the group.'],['Amara','koala','Building a hiking habit and cheering everyone on.'],['Ben','rabbit','Short sessions during the week, longer walks on Sunday.'],['Zoe','frog','Here for forest trails and finding a comfortable pace.'],['Kai','penguin','A fan of cooler mornings and practical packing lists.'],['Nora','cat','Exploring new routes with friends. No rush to the top.']
 ];
-// Intentional fixed display examples, independent of real account presence and clocks.
+// Fictional sessions start partway through a workout each time the app opens.
+const demoOpened=Date.now()/1000;
+const demoMinutes=new Map([['Jess',24],['Maya',12],['Theo',68]]);
 const activityDays=new Map([['Jess',null],['Luis',0],['Maya',null],['Theo',null],['Amara',1],['Ben',2],['Zoe',3],['Kai',5],['Nora',7]]);
 function presence(person){
  if(!person?.demo)return null;
  const days=activityDays.has(person.name)?activityDays.get(person.name):2;
- return days===null?{kind:'training',demo:true}:{kind:'past',demo:true,days};
+ return days===null?{kind:'training',demo:true,startedAt:demoOpened-demoMinutes.get(person.name)*60}:{kind:'past',demo:true,days};
 }
 function expand(s,g,addPost,uuid){
  if(!g.demo||g.demoVersion>=2)return;
