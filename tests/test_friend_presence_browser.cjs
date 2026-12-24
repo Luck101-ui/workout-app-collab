@@ -109,6 +109,7 @@ const {chromium}=require('playwright');
   await jess.c.setOffline(true);await clock.waitFor({state:'detached'});
   await jess.c.setOffline(false);await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));await clock.waitFor();
   const working=jess.p.locator('[data-working-now]');
+  assert.equal(await working.getByRole('img',{name:'Training now'}).count(),1);
   assert.equal(await working.locator('.training-contact small').count(),1);
   assert.equal(await working.locator('.training-contact small').innerText(),await jess.p.evaluate(()=>{
    const friend=WorkoutGroups.people(WorkoutGroupsStore.get()).find(p=>p.name==='Alex');
@@ -122,8 +123,8 @@ const {chromium}=require('playwright');
   await jess.p.locator('[data-action=groups-find-friends]').click();
   await jess.p.locator('[data-action=groups-demo-friends]').click();
   await jess.p.getByRole('dialog',{name:'Add friends',exact:true}).waitFor({state:'detached'});
-  await working.getByRole('heading',{name:'Working out now (demo)',exact:true}).waitFor();
-  assert.deepEqual(await working.getByRole('heading').allTextContents(),['Working out now (1)','Working out now (demo)']);
+  await working.getByRole('heading',{name:'Demo workouts',exact:true}).waitFor();
+  assert.deepEqual(await working.getByRole('heading').allTextContents(),['Working out now (1)','Demo workouts']);
   assert.equal(await working.locator('[data-action=share-map]').count(),1);
   assert.equal(await working.locator('[data-action=share-live-workout]').count(),1);
   assert.equal(await working.locator('[data-action=share-live-workout]').getAttribute('data-id'),await working.locator('.training-contact').filter({hasText:'Jess'}).getAttribute('data-id'));
@@ -153,7 +154,7 @@ const {chromium}=require('playwright');
   await click(jess.p,'live-workout');await jess.p.getByText('No exercises added yet.').waitFor();
   await close(jess.p);await choosePartner(jess.p,'');
   assert.equal(await working.locator('[data-action=share-live-workout]').count(),0);
-  await working.getByRole('heading',{name:'Working out now (demo)',exact:true}).waitFor({state:'detached'});
+  await working.getByRole('heading',{name:'Demo workouts',exact:true}).waitFor({state:'detached'});
   // Shared identity slots follow real presence across Activity, posts, replies and members.
   const fixture=await jess.p.evaluate(async()=>{
    const friend=WorkoutGroups.people(WorkoutGroupsStore.get()).find(p=>p.name==='Alex');

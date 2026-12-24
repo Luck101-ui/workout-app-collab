@@ -6041,7 +6041,8 @@
       "owner": "ui.social",
       "references": [
         "static/friend-presence.js",
-        "static/groups.css"
+        "static/groups.css",
+        "static/sharing.js"
       ]
     },
     "friend-training-label": {

@@ -70,7 +70,8 @@ function sessionClock(p){
  return `<span class="friend-workout-clock" role="timer" aria-live="off" aria-label="${label}" title="${label}" data-clock-start="${p.startedAt}"${p.demo?' data-demo-clock':''}><span></span></span>`;
 }
 function trainingRow(p){
- const identity=`<span class="friend-identity"><strong>${esc(p.name)}</strong>${p.gymName?`<small title="${esc(p.gymName)}">${esc(p.gymName)}</small>`:''}</span>`;
+ const dot=`<span class="friend-training-dot" role="img" aria-label="${p.demo?'Simulated workout':'Training now'}"></span>`;
+ const identity=`<span class="friend-identity"><strong>${esc(p.name)}</strong>${dot}${p.gymName?`<small title="${esc(p.gymName)}">${esc(p.gymName)}</small>`:''}</span>`;
  const profile=b('groups-person',identity+sessionClock(p),'training-contact',attr(p.id)+' aria-haspopup="dialog"');
  const detail=p.canViewLiveWorkout?b('share-live-workout','<span>View</span>','text-button training-detail-button',attr(p.id)+' aria-label="View live workout" aria-haspopup="dialog"'):'';
  return `<div class="friend-row training-message-row">${profile}${detail}${messageButton(p)}</div>`;
@@ -83,7 +84,7 @@ function now(){
  const people=training(),real=people.filter(p=>!p.demo),demo=people.filter(p=>p.demo);
  if(!people.length)return '<div class="groups-heading"><h2>Working out now</h2></div><p class="small muted">No friends sharing a workout right now.</p>';
  return (real.length?trainingSection('Working out now ('+real.length+')',real):'')+
-  (demo.length?trainingSection('Working out now (demo)',demo):'');
+  (demo.length?trainingSection(real.length?'Demo workouts':'Working out now',demo):'');
 }
 function accessibleWorkout(id){
  const person=training().find(p=>p.id===id&&p.canViewLiveWorkout);

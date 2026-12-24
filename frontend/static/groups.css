@@ -497,7 +497,7 @@
 .profile-page.friend-profile-page .profile-identity .profile-name{height:auto;min-height:var(--profile-avatar-size);gap:2px}
 .profile-page.friend-profile-page .profile-name .friend-profile-name{flex:none}
 .profile-page.friend-profile-page .profile-name .profile-privacy-link{min-height:44px;margin-bottom:-6px}
-.training-contact .friend-training-dot{color:var(--green,#49c879)}
+.training-contact .friend-training-dot{background:var(--green,#49c879);margin-inline-start:-3px}
 
 /* Friend conversations share the contact list and plan-preview surfaces. */
 .social-inbox{position:relative;min-width:44px}

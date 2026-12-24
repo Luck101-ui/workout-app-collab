@@ -34,9 +34,9 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  await close();await close();
  const training=p.locator('[data-action=groups-person].training-contact').filter({hasText:'Jess'});
  const now=p.locator('[data-working-now]');
- assert(await now.getByRole('heading',{name:'Working out now (demo)',exact:true}).isVisible());
+ assert(await now.getByRole('heading',{name:'Working out now',exact:true}).isVisible());
  assert.deepEqual(await now.locator('.training-contact small').allTextContents(),['Revo Innaloo','Goodlife Malawa','Revo Scarborough']);
- assert.equal(await now.locator('.friend-training-dot').count(),0);
+ assert.equal(await now.getByRole('img',{name:'Simulated workout'}).count(),3);
  const view=now.getByRole('button',{name:'View live workout',exact:true});
  assert.equal(await view.count(),1);
  const mayaId=await now.locator('.training-contact').filter({hasText:'Maya'}).getAttribute('data-id');
@@ -58,6 +58,10 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
   for(const contact of await now.locator('.training-contact').all()){
    const name=await contact.locator('strong').boundingBox(),gym=await contact.locator('small').boundingBox(),clock=await contact.getByRole('timer').boundingBox();
    assert(gym.x>=name.x+name.width&&gym.y<name.y+name.height&&name.y<gym.y+gym.height);
+   const dot=await contact.getByRole('img',{name:'Simulated workout'}).boundingBox();
+   assert(dot.width===dot.height&&dot.width>=7);
+   assert(dot.x>=name.x+name.width-1&&dot.x-name.x-name.width<=5);
+   assert(dot.y>=name.y&&dot.y+dot.height<=name.y+name.height&&dot.x+dot.width<=gym.x);
    assert(clock.x>=gym.x+gym.width);
   }
   const row=await training.boundingBox(),target=await view.boundingBox(),pill=await view.locator('span').boundingBox();
