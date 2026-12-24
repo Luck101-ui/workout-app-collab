@@ -120,3 +120,9 @@ The web gate, UI audit, execution model and database checks and disposable Chrom
 Working out now places each gym beside the person’s name, with the ticking duration and message control to the right. The workout action on the line below is a compact View pill with a 44-pixel minimum touch target and a descriptive accessible name.
 
 Core and manual use `20261224-inline-gym-1`, with viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, existing APIs and offline queues are compatible. The web and UI gates and disposable friend profile and presence browsers passed, including inline alignment at 320, 390 and 430 pixels, direct workout access, focus restoration and messaging. A v285 upgrade retained an active set and synced a queued edit. This source checkpoint precedes web publication. The owner operations guide records the deployed release and backup verification.
+
+## v287 · 24 December 2026 · Compact View spacing and Revo gym names
+
+In Working out now, the View pill sits directly beneath the name and gym. The two demo venues are Revo Innaloo for Jess and Revo Scarborough for Theo. Phone-width browser checks verify a gap of at most six CSS pixels between the name and pill and a separate touch target of at least 44 by 44 pixels.
+
+Core and manual use `20261224-compact-view-1`, with optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, APIs and offline queues remain compatible. The web gate, UI audit and checks, disposable profile and connected-presence browser tests passed. A disposable v286 upgrade preserved an active set and synced a queued edit. This checkpoint precedes publication. The owner operations guide records the deployed release and backup verification.

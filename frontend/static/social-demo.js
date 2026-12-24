@@ -7,9 +7,9 @@ const roster=[
 // Fictional sessions start partway through a workout each time the app opens.
 const demoOpened=Date.now()/1000;
 const sessions=new Map([
- ['Jess',{minutes:24,gym:'Rebel in the Lou',viewers:['demo-viewer'],exercise:'Step-ups',plannedSets:3,completedReps:[12,10]}],
+ ['Jess',{minutes:24,gym:'Revo Innaloo',viewers:['demo-viewer'],exercise:'Step-ups',plannedSets:3,completedReps:[12,10]}],
  ['Maya',{minutes:12,gym:'Goodlife Malawa',viewers:[]}],
- ['Theo',{minutes:68,gym:'Rebel Scarborough',viewers:[]}]
+ ['Theo',{minutes:68,gym:'Revo Scarborough',viewers:[]}]
 ]);
 function demoSession(person){
  return person?.demo===true&&!person.id?.startsWith('presence:')?sessions.get(person.name):null;

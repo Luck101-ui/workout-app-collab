@@ -35,7 +35,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  const training=p.locator('[data-action=groups-person].training-contact').filter({hasText:'Jess'});
  const now=p.locator('[data-working-now]');
  assert(await now.getByRole('heading',{name:'Working out now (demo)',exact:true}).isVisible());
- assert.deepEqual(await now.locator('.training-contact small').allTextContents(),['Rebel in the Lou','Goodlife Malawa','Rebel Scarborough']);
+ assert.deepEqual(await now.locator('.training-contact small').allTextContents(),['Revo Innaloo','Goodlife Malawa','Revo Scarborough']);
  assert.equal(await now.locator('.friend-training-dot').count(),0);
  const view=now.getByRole('button',{name:'View live workout',exact:true});
  assert.equal(await view.count(),1);
@@ -62,7 +62,9 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
   }
   const row=await training.boundingBox(),target=await view.boundingBox(),pill=await view.locator('span').boundingBox();
   assert(target.y>=row.y+row.height-1&&target.height>=44&&target.width>=44);
-  assert(pill.height<target.height);
+  const name=await training.locator('strong').boundingBox(),gap=pill.y-(name.y+name.height);
+  assert(gap>=0&&gap<=6,'Expected the View pill directly below the name at '+width+'px, got '+gap+'px');
+  assert(Math.abs(pill.x-name.x)<=1&&pill.height<target.height);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
  await p.setViewportSize({width:390,height:844});
