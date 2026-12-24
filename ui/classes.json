@@ -1251,6 +1251,7 @@
   "screen": "ui.page",
   "screen-help": "ui.page",
   "search": "ui.field",
+  "search-keyboard": "ui.field",
   "secondary": "ui.button",
   "section-heading": "ui.page",
   "segmented": "ui.card",

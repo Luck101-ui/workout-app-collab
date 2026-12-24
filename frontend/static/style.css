@@ -1749,3 +1749,30 @@ html[data-color-scheme=light] [data-exercise-about]{--deep:var(--raised)}
 [data-inline-mapping] .mapping-group-inputs{grid-template-columns:1fr;margin:0}
 [data-inline-mapping] .mapping-group-inputs label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 [data-inline-mapping] .mapping-group-inputs select{width:auto;max-width:100%;min-height:44px}
+
+/* Graphite exercise search. The entire key cell accepts taps, including the gutters. */
+.search-keyboard {
+ position:fixed; inset:auto 0 0; z-index:200;
+ padding:6px 3px calc(6px + var(--safe-bottom));
+ background:var(--raised); border-top:1px solid var(--line);
+ border-radius:16px 16px 0 0; user-select:none; -webkit-user-select:none;
+ -webkit-touch-callout:none; box-shadow:0 -4px 18px #0002;
+}
+.search-keyboard > div {display:flex;height:clamp(46px,6.25dvh,56px)}
+.search-keyboard > div:nth-child(2) {margin-inline:5%}
+.search-keyboard button.text-button {
+ flex:1 1 0; min-width:0; min-height:0; height:100%; padding:0; margin:0;
+ display:grid; place-items:center; color:var(--text); font-size:21px; font-weight:400;
+ border:solid transparent; border-width:4px 2.5px; border-radius:10px;
+ background:var(--surface) padding-box; touch-action:none;
+}
+.search-keyboard button:is([data-letter=shift],[data-letter=delete]) {flex-grow:1.5;background-color:var(--deep)}
+.search-keyboard > div:last-child button {font-size:16px}
+.search-keyboard button:is([data-letter=globe],[data-letter=mic]) {flex-grow:1.25}
+.search-keyboard button[data-letter=space] {flex-grow:5}
+.search-keyboard button[data-letter=done] {flex-grow:2.5;font-weight:600}
+.search-keyboard button[data-letter=done],.search-keyboard button[aria-pressed=true] {background-color:var(--accent-fill);color:var(--on-accent)}
+.search-keyboard button.text-button:active {background-color:var(--line);color:var(--text)}
+body:has(> .search-keyboard) #app .screen {padding-bottom:calc(var(--search-keyboard-height) + 16px)}
+body:has(> .search-keyboard) #modal-root .modal-backdrop {bottom:var(--search-keyboard-height)}
+body:has(> .search-keyboard) #modal-root .sheet {max-height:100%;padding-bottom:10px}

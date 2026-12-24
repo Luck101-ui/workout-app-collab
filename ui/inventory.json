@@ -65,6 +65,7 @@
         "static/profile-widgets.js",
         "static/record-book.js",
         "static/reorder.js",
+        "static/search-keyboard.js",
         "static/set-keypad.css",
         "static/setup.js",
         "static/sharing.js",
@@ -5272,6 +5273,7 @@
         "static/planner-ui.js",
         "static/profile-ui.js",
         "static/profile-widgets.js",
+        "static/search-keyboard.js",
         "static/set-keypad.js",
         "static/setup-preview.js",
         "static/setup.js",
@@ -5301,6 +5303,7 @@
         "static/library-browser.css",
         "static/library-browser.js",
         "static/mapping-ui.js",
+        "static/search-keyboard.js",
         "static/style.css"
       ]
     },
@@ -7913,6 +7916,7 @@
         "static/planner.css",
         "static/profile-ui.js",
         "static/profile-widgets.js",
+        "static/search-keyboard.js",
         "static/set-keypad.js",
         "static/setup-preview.js",
         "static/setup.js",
@@ -8270,6 +8274,7 @@
         "static/planner.js",
         "static/record-book-ui.js",
         "static/reorder.js",
+        "static/search-keyboard.js",
         "static/setup.js",
         "static/split-library.js",
         "static/store.js",
@@ -10589,6 +10594,7 @@
         "static/planner.js",
         "static/profile-ui.js",
         "static/profile-widgets.js",
+        "static/search-keyboard.js",
         "static/set-keypad.css",
         "static/set-keypad.js",
         "static/setup-application.js",
@@ -13058,6 +13064,7 @@
         "static/nutrition-model.js",
         "static/planner-ui.js",
         "static/record-book-ui.js",
+        "static/search-keyboard.js",
         "static/set-keypad.js",
         "static/setup-application.js",
         "static/setup-preview.js",
@@ -14189,6 +14196,7 @@
         "static/record-book-ui.js",
         "static/record-book.js",
         "static/reorder.js",
+        "static/search-keyboard.js",
         "static/set-keypad.js",
         "static/setup-preview.js",
         "static/setup.js",
@@ -14286,12 +14294,25 @@
         "static/manual.html",
         "static/mapping-ui.js",
         "static/planner-ui.js",
+        "static/search-keyboard.js",
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
         "static/themes.css",
         "static/weekly-ui.js",
         "static/widget-editor.js"
+      ]
+    },
+    "search-keyboard": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/index.html",
+        "static/search-keyboard.js",
+        "static/style.css",
+        "static/sw.js"
       ]
     },
     "secondary": {
@@ -15821,6 +15842,7 @@
         "static/profile-ui.js",
         "static/profile-widgets.js",
         "static/record-book-ui.js",
+        "static/search-keyboard.js",
         "static/set-keypad.js",
         "static/setup-preview.js",
         "static/setup.js",
@@ -19235,7 +19257,7 @@
       ]
     },
     "ui.field": {
-      "classCount": 27,
+      "classCount": 28,
       "classes": [
         "field",
         "search",
@@ -19275,6 +19297,7 @@
         "static/groups.js",
         "static/import-model.js",
         "static/import-ui.js",
+        "static/index.html",
         "static/library-browser.css",
         "static/library-browser.js",
         "static/manual-reader.js",
@@ -19288,11 +19311,13 @@
         "static/planner-ui.js",
         "static/profile-ui.js",
         "static/profile-widgets.js",
+        "static/search-keyboard.js",
         "static/set-keypad.js",
         "static/setup-preview.js",
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
+        "static/sw.js",
         "static/themes.css",
         "static/tracking.js",
         "static/weekly-ui.js",
@@ -19303,6 +19328,7 @@
       "id": "ui.field",
       "name": "Fields and settings",
       "sources": [
+        "static/search-keyboard.js",
         "static/style.css",
         "static/profile-ui.js",
         "static/friend-profile.css"
@@ -19310,6 +19336,7 @@
       "status": "catalogued",
       "tests": [
         "tests/test_input_browser.cjs",
+        "tests/test_search_keyboard_browser.cjs",
         "tests/test_settings_switches_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs"
@@ -19658,6 +19685,7 @@
         "static/profile-widgets.js",
         "static/record-book-ui.js",
         "static/reorder.js",
+        "static/search-keyboard.js",
         "static/set-keypad.js",
         "static/setup-preview.js",
         "static/setup.js",
@@ -19862,6 +19890,7 @@
         "static/record-book-ui.js",
         "static/record-book.js",
         "static/reorder.js",
+        "static/search-keyboard.js",
         "static/set-keypad.css",
         "static/set-keypad.js",
         "static/setup-application.js",
@@ -20415,6 +20444,10 @@
     ],
     "--screen-gutter": [
       "static/groups.css",
+      "static/style.css"
+    ],
+    "--search-keyboard-height": [
+      "static/search-keyboard.js",
       "static/style.css"
     ],
     "--secondary-text": [

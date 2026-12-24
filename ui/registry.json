@@ -171,6 +171,7 @@
       "name": "Fields and settings",
       "status": "catalogued",
       "sources": [
+        "static/search-keyboard.js",
         "static/style.css",
         "static/profile-ui.js",
         "static/friend-profile.css"
@@ -183,6 +184,7 @@
       ],
       "tests": [
         "tests/test_input_browser.cjs",
+        "tests/test_search_keyboard_browser.cjs",
         "tests/test_settings_switches_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs"
