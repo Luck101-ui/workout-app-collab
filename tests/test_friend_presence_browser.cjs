@@ -104,7 +104,7 @@ const {chromium}=require('playwright');
   await jess.p.getByRole('button',{name:'Message Alex',exact:true}).last().click();
   await click(jess.p,'preview');
   assert(await jess.p.getByRole('button',{name:'Saved to library',exact:true}).isDisabled());
-  await jess.p.locator('.library-destination .sheet-footer [data-action=close-modal]').click();
+  await jess.p.locator('[data-message-page] [aria-label=Back]').click();
   await click(jess.p,'quote');
   await jess.p.locator('#friend-message-draft').fill('Thursday works for me');
   await click(jess.p,'reply');await jess.p.locator('.message-entry p').getByText('Thursday works for me').waitFor();

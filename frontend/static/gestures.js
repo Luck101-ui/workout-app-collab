@@ -97,6 +97,7 @@ function settleShade(g,closing){
  g.fade=g.backdrop.animate([{backgroundColor:getComputedStyle(g.backdrop).backgroundColor},{backgroundColor:closing?'transparent':`rgba(0,0,0,${g.scrimOpacity})`}],{duration:180,easing:closing?'ease-in':'ease-out',fill:'forwards'});
 }
 async function snapBack(g){
+ if(g.kind==='message'){if(g.slide)await g.slide.finish(0);return;}
  if(g.kind==='row'){reveal(g.node,g.startOffset,true);if(g.startOffset<0)opened=g.node;return;}
  if(!g.surface)return;
  settling=g;
@@ -110,6 +111,7 @@ async function snapBack(g){
 }
 function cancel(){const g=gesture;if(!g)return;release(g);if(g.active)suppress(g);void snapBack(g);}
 function reset(){
+ window.WorkoutMotion?.cancelMessageSlide?.();
  resetTab();
  const g=gesture;if(g){release(g);if(g.active)suppress(g);if(g.kind==='sheet'&&g.surface)clearLayer(g);else if(g.kind==='row')reveal(g.node,0);}
  closeRow();
@@ -121,6 +123,7 @@ async function commit(g){
   const control=g.kind==='row'?g.node.querySelector('.set-swipe-delete'):g.handle;
   await actions.run(control,async()=>{
    if(g.cancelled||!g.node.isConnected)return false;
+   if(g.kind==='message')return !g.slide||await g.slide.finish(g.node.offsetWidth);
    if(!reduced()){
     if(g.kind==='row'){
      const row=g.node.querySelector('.set-row'),from=getComputedStyle(row).transform;
@@ -221,7 +224,7 @@ function touchPoint(event,touch){return{target:event.target,pointerId:touch.iden
 document.addEventListener('touchstart',event=>{
  if(event.touches.length!==1){if(gesture?.touch)cancel();if(tabGesture)reboundTab();return;}
  const point=touchPoint(event,event.touches[0]);
- if(event.target.closest?.('.set-pad-dock')){
+ if(event.target.closest?.('.set-pad-dock,[data-message-page]')){
   beginGesture({...point,button:0});return;
  }
  if(!gesture&&!settling)beginTab(point);
@@ -243,7 +246,7 @@ document.addEventListener('touchend',event=>{
 document.addEventListener('touchend',event=>{if(!tabGesture?.touch)return;const touch=[...event.changedTouches].find(t=>t.identifier===tabGesture.id);if(touch)endTab(touchPoint(event,touch));},{passive:false});
 document.addEventListener('touchcancel',()=>{if(gesture?.touch)cancel();if(tabGesture?.touch)reboundTab();});
 document.addEventListener('pointerdown',event=>{
- if(event.pointerType==='touch'&&event.target.closest?.('.set-pad-dock'))return;
+ if(event.pointerType==='touch'&&event.target.closest?.('.set-pad-dock,[data-message-page]'))return;
  beginGesture(event);
 },true);
 function beginGesture(event){
@@ -260,6 +263,14 @@ function beginGesture(event){
  const handle=keypad?.querySelector('.set-pad-grip')||direct||(!control?region?.querySelector('.workout-collapse,.sheet-grabber'):null),row=target.closest?.('[data-swipe-set]');
  if(target.closest?.('.gesture-background,.gesture-background-floating'))return;
  if(opened&&opened!==row)closeRow();
+ const message=target.closest?.('#modal-root [data-message-page]');
+ if(message&&!direct&&!target.closest('dialog,input,textarea,select,a,[contenteditable=true],[data-page-swipe="ignore"]')){
+  const back=message.querySelector('.sheet-grabber');
+  if(back){
+   gesture={kind:'message',node:message,handle:back,touch:!!event.fromTouch,id:event.pointerId,startX:event.clientX,startY:event.clientY,x:event.clientX,y:event.clientY,active:false};
+   return;
+  }
+ }
  if(!handle&&!row){beginTab(event);return;}if(target.matches('input:focus,textarea:focus'))return;
  if(!handle&&document.body.classList.contains('modal-open'))return;
  const node=keypad||handle?.closest('.editor,.sheet,.planner-modal')||row;
@@ -275,7 +286,10 @@ function moveGesture(event){
  g.x=event.clientX;g.y=event.clientY;const dx=g.x-g.startX,dy=g.y-g.startY;
  if(!g.active){
   if(Math.max(Math.abs(dx),Math.abs(dy))<slop)return;
-  if(g.keypad){
+  if(g.kind==='message'){
+   if(dx<=Math.abs(dy)*1.3){release(g);return;}
+   g.slide=window.WorkoutMotion.slideMessage(g.node,actions.background(g.handle));
+  }else if(g.keypad){
    if(g.horizontalStrip&&Math.abs(dx)>Math.abs(dy)){release(g);return;}
    // Allow a thumb to drift sideways before it starts pulling down.
    if(dy<slop||dy<Math.abs(dx)*.7)return;
@@ -285,11 +299,12 @@ function moveGesture(event){
   }
   g.active=true;g.node.classList.add('gesture-tracking');
   if(g.kind==='sheet'){window.WorkoutMotion?.cancelDismiss(g.node);for(const a of g.node.getAnimations())a.cancel();prepareLayer(g);}
-  if(!g.touch){g.capture=g.keypad||g.handle||g.node;g.capture.setPointerCapture?.(g.id);}
+  if(!g.touch){g.capture=g.kind==='message'?g.node:g.keypad||g.handle||g.node;g.capture.setPointerCapture?.(g.id);}
   if(g.node.contains(document.activeElement))document.activeElement.blur();
  }
  event.preventDefault();
- if(g.kind==='row')reveal(g.node,Math.max(-g.node.clientWidth,Math.min(0,g.startOffset+dx)));
+ if(g.kind==='message')g.slide?.move(Math.max(0,Math.min(g.node.offsetWidth,dx)));
+ else if(g.kind==='row')reveal(g.node,Math.max(-g.node.clientWidth,Math.min(0,g.startOffset+dx)));
  else moveLayer(g,dy);
 }
 document.addEventListener('pointerup',event=>{
@@ -299,7 +314,9 @@ function endGesture(event){
  if(tabGesture){if(!tabGesture.touch)endTab(event);return;}
  const g=gesture;if(!g||g.id!==event.pointerId)return;release(g);if(!g.active)return;
  event.preventDefault();suppress(g);
- if(g.kind==='row'){
+ if(g.kind==='message'){
+  if(g.x-g.startX>=Math.min(128,g.node.offsetWidth*.28))void commit(g);else void snapBack(g);
+ }else if(g.kind==='row'){
   const offset=Math.max(-g.node.clientWidth,Math.min(0,g.startOffset+g.x-g.startX));
   if(-offset>=deleteThreshold(g.node)&&actions){opened=null;void commit(g);}
   else{const open=offset<=-width/2;reveal(g.node,open?-width:0,true);opened=open?g.node:null;}

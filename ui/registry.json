@@ -161,6 +161,7 @@
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_friend_presence_browser.cjs",
         "tests/test_sheet_navigation_browser.cjs",
+        "tests/test_message_navigation_browser.cjs",
         "tests/test_compact_menus_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs",
@@ -249,6 +250,7 @@
         "tests/test_resume_layout_browser.cjs",
         "tests/test_main_headers_browser.cjs",
         "tests/test_page_slides_browser.cjs",
+        "tests/test_message_navigation_browser.cjs",
         "tests/test_saved_layouts_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
@@ -349,6 +351,7 @@
         "tests/test_profile_browser.cjs",
         "tests/test_groups_browser.cjs",
         "tests/test_friends_directory_browser.cjs",
+        "tests/test_message_navigation_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_friend_presence_browser.cjs"
       ],

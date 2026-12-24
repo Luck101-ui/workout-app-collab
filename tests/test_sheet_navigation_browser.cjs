@@ -82,16 +82,20 @@ const {chromium}=require('playwright');
    await p.screenshot({path:out+`/sheet-${scheme}-${width}.png`});await drag(title(),0,150);assert.equal(await sheet().count(),0);
   }
   await p.setViewportSize({width:390,height:844});await p.evaluate(()=>WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme:'dark',textSize:100}));
-  // Tap motion is directional, direct when skipping tabs, and leaves bottom navigation fixed.
+  // Taps commit directly. Check directional travel on the interactive swipe rail below.
   await choose('history');await p.evaluate(()=>{window.motionSamples=[];const original=Element.prototype.animate;Element.prototype.animate=function(frames,options){if(this.matches('.tab-pager-rail'))window.motionSamples.push({frames,options});return original.call(this,frames,options);};});
   const navBefore=await p.locator('.bottom-nav').boundingBox();await choose('exercises');const forward=await p.evaluate(()=>motionSamples.splice(0));
-  assert(forward.some(x=>x.frames.at(-1).transform==='translate3d(-390px,0,0)'));assert(!forward.some(x=>x.frames.some(f=>/translateY/.test(f.transform||''))));assert.deepEqual(await p.locator('.bottom-nav').boundingBox(),navBefore);
-  await choose('history');assert((await p.evaluate(()=>motionSamples.splice(0))).some(x=>x.frames.at(-1).transform==='translate3d(390px,0,0)'));
+  assert.deepEqual(forward,[]);assert.deepEqual(await p.locator('.bottom-nav').boundingBox(),navBefore);
+  await choose('history');assert.deepEqual(await p.evaluate(()=>motionSamples.splice(0)),[]);
   async function edge(side){return p.evaluate(side=>{const x=side==='left'?6:innerWidth-6;for(let y=190;y<650;y+=10){const e=document.elementFromPoint(x,y);if(e?.closest('[data-tab-swipe]')&&!e.closest('button,a,input,textarea,select,summary,[role=button],canvas'))return{x,y};}throw Error('No edge point');},side);}
   // One adjacent tab per complete edge swipe, with live feedback and no bottom-bar movement.
-  await begin(await edge('right'));await move(-45,0);assert.equal(await selected(),'history');assert(await p.locator('.tab-pager-rail').evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).m41)<0);assert.deepEqual(await p.locator('.bottom-nav').boundingBox(),navBefore);await move(-130,0);await end();assert.equal(await selected(),'start');
+  await begin(await edge('right'));await move(-45,0);assert.equal(await selected(),'history');assert(await p.locator('.tab-pager-rail').evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).m41)<0);assert.deepEqual(await p.locator('.bottom-nav').boundingBox(),navBefore);await move(-225,0);await end();assert.equal(await selected(),'start');
+  const slides=await p.evaluate(()=>motionSamples.splice(0));
+  assert(slides.some(x=>x.frames.at(-1).transform==='translate3d(-390px,0,0)'));
+  assert(!slides.some(x=>x.frames.some(f=>/translateY/.test(f.transform||''))));
   await begin(await edge('right'));await move(-130,0);await end();assert.equal(await selected(),'exercises');
-  await begin(await edge('left'));await move(130,0);await end();assert.equal(await selected(),'start');
+  await begin(await edge('left'));await move(225,0);await end();assert.equal(await selected(),'start');
+  assert((await p.evaluate(()=>motionSamples.splice(0))).some(x=>x.frames.at(-1).transform==='translate3d(390px,0,0)'));
   await begin(await edge('left'));await move(40,0);await end();assert.equal(await selected(),'start');
   await begin(await edge('left'));await move(130,0);await move(15,0);await end();assert.equal(await selected(),'start');
   await begin(await edge('left'));await move(130,0);await end(true);assert.equal(await selected(),'start');
@@ -106,8 +110,8 @@ const {chromium}=require('playwright');
   await openHistory();await begin({x:384,y:300});await move(-130,0);await end();assert.equal(await selected(),'history');await drag(title(),0,150);
   // Rapid alternating requests settle on the final requested tab and leave no transforms.
   await p.evaluate(()=>{document.querySelector('[data-tab=exercises]').click();document.querySelector('[data-tab=start]').click();document.querySelector('[data-tab=history]').click();});await p.waitForTimeout(400);assert.equal(await selected(),'history');assert.equal(await p.locator('[data-tab-swipe]').evaluate(e=>getComputedStyle(e).transform),'none');
-  // Opening a sheet during an outgoing tab animation cancels stale navigation.
-  await p.locator('.bottom-nav [data-tab=exercises]').click();await p.waitForTimeout(15);await openHistory();await p.waitForTimeout(300);assert.equal(await selected(),'history');await p.screenshot({path:out+'/interrupt-sheet-before.png'});await drag(title(),0,150);await p.screenshot({path:out+'/interrupt-sheet-after.png'});assert.equal(await sheet().count(),0);
+  // Opening a sheet before a pending tab tap paints cancels stale navigation.
+  await p.evaluate(()=>{document.querySelector('.bottom-nav [data-tab=exercises]').click();document.querySelector('[data-action=open-session][data-id="sheet-history-0"]').click();});await sheet().waitFor();await p.waitForTimeout(300);assert.equal(await selected(),'history');await p.screenshot({path:out+'/interrupt-sheet-before.png'});await drag(title(),0,150);await p.screenshot({path:out+'/interrupt-sheet-after.png'});assert.equal(await sheet().count(),0);
   // Interrupted pointer sequences clean up; another swipe still works afterward.
   await choose('start');await begin(await edge('left'));await move(60,0);await p.setViewportSize({width:430,height:844});await end();assert.equal(await selected(),'start');assert.equal(await p.locator('[data-tab-swipe]').evaluate(e=>e.style.transform),'');await p.setViewportSize({width:390,height:844});
   await begin(await edge('left'));await move(60,0);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:0,...last},{id:1,x:last.x+30,y:last.y+30}]});await end();assert.equal(await selected(),'start');
@@ -123,6 +127,6 @@ const {chromium}=require('playwright');
   // Existing service worker keeps the gestures usable offline without modifying records.
   await p.waitForFunction(()=>navigator.serviceWorker.controller);await c.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await choose('history');await openHistory();await drag(title(),0,150);assert.equal(await sheet().count(),0);
   assert.deepEqual(await p.evaluate(()=>structuredClone(WorkoutStore.getState().sessions)),records);assert.deepEqual(errors,[]);
-  const result={passed:true,entrances,layouts:6,checks:'full title/padding drag, reversal/cancel, excluded buttons, nested return, content scroll, main and planner handles, keyboard, directional taps, edge swipes, bounds, custom order, rapid requests, reduced motion, offline and unchanged records',pageErrors:errors};fs.writeFileSync(out+'/results.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+  const result={passed:true,entrances,layouts:6,checks:'full title/padding drag, reversal/cancel, excluded buttons, nested return, content scroll, main and planner handles, keyboard, direct taps, directional edge swipes, bounds, custom order, rapid requests, reduced motion, offline and unchanged records',pageErrors:errors};fs.writeFileSync(out+'/results.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
  }finally{server.kill();if(browser)await Promise.race([browser.close(),new Promise(r=>setTimeout(r,5000))]);fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -7951,6 +7951,7 @@
         "static/library-browser.js",
         "static/mapping-ui.js",
         "static/motion.css",
+        "static/motion.js",
         "static/onboarding.css",
         "static/onboarding.js",
         "static/planner-ui.js",
@@ -8775,6 +8776,7 @@
     },
     "large": {
       "definitions": [
+        "static/groups.css",
         "static/planner.css",
         "static/style.css"
       ],
@@ -8786,6 +8788,7 @@
         "static/dashboard.js",
         "static/focus-widgets.css",
         "static/friend-profile.js",
+        "static/groups.css",
         "static/library-browser.css",
         "static/motion.js",
         "static/planner-ui.js",
@@ -9984,6 +9987,16 @@
       "references": [
         "static/groups.css",
         "static/sharing.js"
+      ]
+    },
+    "message-slide-copy": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/motion.js"
       ]
     },
     "message-timeline": {
@@ -14162,6 +14175,7 @@
         "static/element-help.css",
         "static/element-help.js",
         "static/groups-ui.js",
+        "static/motion.js",
         "static/profile-ui.js",
         "static/style.css"
       ]
@@ -15702,6 +15716,7 @@
         "static/dashboard-merge.css",
         "static/effort.css",
         "static/element-help.css",
+        "static/groups.css",
         "static/library-browser.css",
         "static/onboarding.css",
         "static/style.css",
@@ -15725,6 +15740,7 @@
         "static/friend-profile.js",
         "static/gestures.js",
         "static/groups-ui.js",
+        "static/groups.css",
         "static/import-ui.js",
         "static/index.html",
         "static/library-browser.css",
@@ -15776,6 +15792,7 @@
         "static/library-browser.css",
         "static/library-browser.js",
         "static/mapping-ui.js",
+        "static/motion.js",
         "static/onboarding.css",
         "static/onboarding.js",
         "static/record-book-ui.js",
@@ -15793,6 +15810,7 @@
       "owner": "ui.sheet",
       "references": [
         "static/library-browser.css",
+        "static/motion.js",
         "static/style.css",
         "static/ui-components.js"
       ]
@@ -15810,6 +15828,7 @@
         "static/dashboard-browser.js",
         "static/groups.css",
         "static/library-browser.css",
+        "static/motion.js",
         "static/sharing.js",
         "static/style.css",
         "static/themes.css"
@@ -15817,11 +15836,13 @@
     },
     "sheet-grabber": {
       "definitions": [
+        "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.sheet",
       "references": [
         "static/gestures.js",
+        "static/groups.css",
         "static/style.css",
         "static/ui-components.js"
       ]
@@ -15855,6 +15876,7 @@
       "references": [
         "static/element-help.js",
         "static/library-browser.css",
+        "static/motion.js",
         "static/style.css",
         "static/ui-components.js"
       ]
@@ -19491,6 +19513,7 @@
         "tests/test_resume_layout_browser.cjs",
         "tests/test_main_headers_browser.cjs",
         "tests/test_page_slides_browser.cjs",
+        "tests/test_message_navigation_browser.cjs",
         "tests/test_saved_layouts_browser.cjs"
       ]
     },
@@ -19639,6 +19662,7 @@
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_friend_presence_browser.cjs",
         "tests/test_sheet_navigation_browser.cjs",
+        "tests/test_message_navigation_browser.cjs",
         "tests/test_compact_menus_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs",
@@ -19647,7 +19671,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 226,
+      "classCount": 227,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",
@@ -19695,6 +19719,7 @@
         "tests/test_profile_browser.cjs",
         "tests/test_groups_browser.cjs",
         "tests/test_friends_directory_browser.cjs",
+        "tests/test_message_navigation_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_friend_presence_browser.cjs"
       ]

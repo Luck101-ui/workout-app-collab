@@ -871,6 +871,7 @@
   "message-meta": "ui.social",
   "message-row": "ui.social",
   "message-sheet": "ui.social",
+  "message-slide-copy": "ui.social",
   "message-timeline": "ui.social",
   "met": "ui.utility",
   "modal-backdrop": "ui.sheet",

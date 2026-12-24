@@ -14,52 +14,52 @@ This source review inventories static control identities, including reusable hel
 | `action.adaptive-new` | covered | [action.adaptive-new](entries/action.adaptive-new.md) | `static/adaptive-ui.js:7` |
 | `action.adaptive-preview` | covered | [action.adaptive-preview](entries/action.adaptive-preview.md) | `static/adaptive-ui.js:7` |
 | `action.adaptive-start` | covered | [action.adaptive-start](entries/action.adaptive-start.md) | `static/adaptive-ui.js:9` |
-| `action.add-exercises` | covered | [action.add-exercises](entries/action.add-exercises.md) | `static/app.js:1181`, `static/app.js:1778` |
-| `action.add-picked` | covered | [action.add-picked](entries/action.add-picked.md) | `static/app.js:1085`, `static/app.js:1788`, `static/record-book-ui.js:52` |
-| `action.add-set` | self-evident | [action.add-set](entries/action.add-set.md) | `static/app.js:1188`, `static/app.js:1819` |
-| `action.analytics-edit` | covered | [action.analytics-edit](entries/action.analytics-edit.md) | `static/app.js:1671`, `static/app.js:812` |
-| `action.analytics-manage` | covered | [action.analytics-manage](entries/action.analytics-manage.md) | `static/app.js:1673`, `static/app.js:466` |
-| `action.analytics-widget-move` | self-evident | [action.analytics-widget-move](entries/action.analytics-widget-move.md) | `static/app.js:1674`, `static/app.js:860`, `static/app.js:877` |
-| `action.analytics-widget-remove` | covered | [action.analytics-widget-remove](entries/action.analytics-widget-remove.md) | `static/app.js:1674`, `static/app.js:860` |
-| `action.analytics-widget-settings` | covered | [action.analytics-widget-settings](entries/action.analytics-widget-settings.md) | `static/app.js:1670`, `static/app.js:879` |
-| `action.analytics-widgets` | covered | [action.analytics-widgets](entries/action.analytics-widgets.md) | `static/app.js:1672`, `static/app.js:815` |
-| `action.anatomy-open` | covered | [action.anatomy-open](entries/action.anatomy-open.md) | `static/anatomy-launcher.js:62`, `static/app.js:1531`, `static/app.js:1794` |
-| `action.anatomy-tab-move` | self-evident | [action.anatomy-tab-move](entries/action.anatomy-tab-move.md) | `static/app.js:1684`, `static/app.js:472` |
-| `action.app-icon-copy` | covered | [action.app-icon-copy](entries/action.app-icon-copy.md) | `static/app-icons.js:36`, `static/app.js:1653` |
-| `action.app-icon-select` | covered | [action.app-icon-select](entries/action.app-icon-select.md) | `static/app-icons.js:29`, `static/app.js:1652` |
-| `action.appearance-accent-reset` | covered | [action.appearance-accent-reset](entries/action.appearance-accent-reset.md) | `static/app.js:1649`, `static/app.js:365` |
-| `action.appearance-theme` | covered | [action.appearance-theme](entries/action.appearance-theme.md) | `static/app.js:1651`, `static/app.js:383` |
-| `action.apply-app-update` | covered | [action.apply-app-update](entries/action.apply-app-update.md) | `static/app.js:1707`, `static/app.js:1936`, `static/app.js:1944` |
-| `action.apply-attributions` | not-currently-exposed | [action.apply-attributions](entries/action.apply-attributions.md) | `static/app.js:1491`, `static/app.js:1797`, `static/app.js:1876` |
-| `action.archive-template-prompt` | covered | [action.archive-template-prompt](entries/action.archive-template-prompt.md) | `static/app.js:1748` |
-| `action.attribution-edit` | not-currently-exposed | [action.attribution-edit](entries/action.attribution-edit.md) | `static/app.js:1491`, `static/app.js:1796` |
-| `action.backdrop` | self-evident | [action.backdrop](entries/action.backdrop.md) | `static/app.js:1596`, `static/app.js:1704` |
-| `action.cancel-existing-prompt` | covered | [action.cancel-existing-prompt](entries/action.cancel-existing-prompt.md) | `static/app.js:1410`, `static/app.js:1756` |
-| `action.cancel-workout-prompt` | covered | [action.cancel-workout-prompt](entries/action.cancel-workout-prompt.md) | `static/app.js:1181`, `static/app.js:1847` |
-| `action.check-app-update` | covered | [action.check-app-update](entries/action.check-app-update.md) | `static/app.js:1477`, `static/app.js:1709`, `static/app.js:1936` |
-| `action.choose-parent-exercise` | covered | [action.choose-parent-exercise](entries/action.choose-parent-exercise.md) | `static/app.js:1513`, `static/app.js:1799` |
-| `action.close-modal` | self-evident | [action.close-modal](entries/action.close-modal.md) | `static/app.js:1345`, `static/app.js:1411`, `static/app.js:1703`, `static/groups-ui.js:417`, `static/groups-ui.js:418`, `static/mapping-ui.js:289`, `static/sharing.js:135`, `static/sharing.js:540` |
-| `action.close-workout-note` | self-evident | [action.close-workout-note](entries/action.close-workout-note.md) | `static/app.js:1176`, `static/app.js:1772` |
-| `action.collection-clear` | covered | [action.collection-clear](entries/action.collection-clear.md) | `static/app.js:1104`, `static/app.js:1634` |
-| `action.complexity-apply` | self-evident | [action.complexity-apply](entries/action.complexity-apply.md) | `static/app.js:1657`, `static/app.js:1659`, `static/app.js:1662`, `static/app.js:442` |
-| `action.complexity-cancel` | self-evident | [action.complexity-cancel](entries/action.complexity-cancel.md) | `static/app.js:1659`, `static/app.js:442` |
-| `action.complexity-select` | self-evident | [action.complexity-select](entries/action.complexity-select.md) | `static/app.js:1656`, `static/app.js:1666`, `static/app.js:434` |
-| `action.confirm-action` | covered | [action.confirm-action](entries/action.confirm-action.md) | `static/app.js:1411`, `static/app.js:1849` |
-| `action.conflict-local` | covered | [action.conflict-local](entries/action.conflict-local.md) | `static/app.js:1480`, `static/app.js:1712` |
-| `action.conflict-server` | covered | [action.conflict-server](entries/action.conflict-server.md) | `static/app.js:1480`, `static/app.js:1713` |
-| `action.core-period` | not-currently-exposed | [action.core-period](entries/action.core-period.md) | `static/app.js:1699` |
-| `action.dashboard-add-widget` | covered | [action.dashboard-add-widget](entries/action.dashboard-add-widget.md) | `static/app.js:1676`, `static/app.js:815`, `static/dashboard-browser.js:16` |
+| `action.add-exercises` | covered | [action.add-exercises](entries/action.add-exercises.md) | `static/app.js:1181`, `static/app.js:1787` |
+| `action.add-picked` | covered | [action.add-picked](entries/action.add-picked.md) | `static/app.js:1085`, `static/app.js:1797`, `static/record-book-ui.js:52` |
+| `action.add-set` | self-evident | [action.add-set](entries/action.add-set.md) | `static/app.js:1188`, `static/app.js:1828` |
+| `action.analytics-edit` | covered | [action.analytics-edit](entries/action.analytics-edit.md) | `static/app.js:1680`, `static/app.js:812` |
+| `action.analytics-manage` | covered | [action.analytics-manage](entries/action.analytics-manage.md) | `static/app.js:1682`, `static/app.js:466` |
+| `action.analytics-widget-move` | self-evident | [action.analytics-widget-move](entries/action.analytics-widget-move.md) | `static/app.js:1683`, `static/app.js:860`, `static/app.js:877` |
+| `action.analytics-widget-remove` | covered | [action.analytics-widget-remove](entries/action.analytics-widget-remove.md) | `static/app.js:1683`, `static/app.js:860` |
+| `action.analytics-widget-settings` | covered | [action.analytics-widget-settings](entries/action.analytics-widget-settings.md) | `static/app.js:1679`, `static/app.js:879` |
+| `action.analytics-widgets` | covered | [action.analytics-widgets](entries/action.analytics-widgets.md) | `static/app.js:1681`, `static/app.js:815` |
+| `action.anatomy-open` | covered | [action.anatomy-open](entries/action.anatomy-open.md) | `static/anatomy-launcher.js:62`, `static/app.js:1540`, `static/app.js:1803` |
+| `action.anatomy-tab-move` | self-evident | [action.anatomy-tab-move](entries/action.anatomy-tab-move.md) | `static/app.js:1693`, `static/app.js:472` |
+| `action.app-icon-copy` | covered | [action.app-icon-copy](entries/action.app-icon-copy.md) | `static/app-icons.js:36`, `static/app.js:1662` |
+| `action.app-icon-select` | covered | [action.app-icon-select](entries/action.app-icon-select.md) | `static/app-icons.js:29`, `static/app.js:1661` |
+| `action.appearance-accent-reset` | covered | [action.appearance-accent-reset](entries/action.appearance-accent-reset.md) | `static/app.js:1658`, `static/app.js:365` |
+| `action.appearance-theme` | covered | [action.appearance-theme](entries/action.appearance-theme.md) | `static/app.js:1660`, `static/app.js:383` |
+| `action.apply-app-update` | covered | [action.apply-app-update](entries/action.apply-app-update.md) | `static/app.js:1716`, `static/app.js:1945`, `static/app.js:1953` |
+| `action.apply-attributions` | not-currently-exposed | [action.apply-attributions](entries/action.apply-attributions.md) | `static/app.js:1500`, `static/app.js:1806`, `static/app.js:1885` |
+| `action.archive-template-prompt` | covered | [action.archive-template-prompt](entries/action.archive-template-prompt.md) | `static/app.js:1757` |
+| `action.attribution-edit` | not-currently-exposed | [action.attribution-edit](entries/action.attribution-edit.md) | `static/app.js:1500`, `static/app.js:1805` |
+| `action.backdrop` | self-evident | [action.backdrop](entries/action.backdrop.md) | `static/app.js:1605`, `static/app.js:1713` |
+| `action.cancel-existing-prompt` | covered | [action.cancel-existing-prompt](entries/action.cancel-existing-prompt.md) | `static/app.js:1419`, `static/app.js:1765` |
+| `action.cancel-workout-prompt` | covered | [action.cancel-workout-prompt](entries/action.cancel-workout-prompt.md) | `static/app.js:1181`, `static/app.js:1856` |
+| `action.check-app-update` | covered | [action.check-app-update](entries/action.check-app-update.md) | `static/app.js:1486`, `static/app.js:1718`, `static/app.js:1945` |
+| `action.choose-parent-exercise` | covered | [action.choose-parent-exercise](entries/action.choose-parent-exercise.md) | `static/app.js:1522`, `static/app.js:1808` |
+| `action.close-modal` | self-evident | [action.close-modal](entries/action.close-modal.md) | `static/app.js:1354`, `static/app.js:1420`, `static/app.js:1712`, `static/groups-ui.js:417`, `static/groups-ui.js:418`, `static/mapping-ui.js:289`, `static/sharing.js:137`, `static/sharing.js:552` |
+| `action.close-workout-note` | self-evident | [action.close-workout-note](entries/action.close-workout-note.md) | `static/app.js:1176`, `static/app.js:1781` |
+| `action.collection-clear` | covered | [action.collection-clear](entries/action.collection-clear.md) | `static/app.js:1104`, `static/app.js:1643` |
+| `action.complexity-apply` | self-evident | [action.complexity-apply](entries/action.complexity-apply.md) | `static/app.js:1666`, `static/app.js:1668`, `static/app.js:1671`, `static/app.js:442` |
+| `action.complexity-cancel` | self-evident | [action.complexity-cancel](entries/action.complexity-cancel.md) | `static/app.js:1668`, `static/app.js:442` |
+| `action.complexity-select` | self-evident | [action.complexity-select](entries/action.complexity-select.md) | `static/app.js:1665`, `static/app.js:1675`, `static/app.js:434` |
+| `action.confirm-action` | covered | [action.confirm-action](entries/action.confirm-action.md) | `static/app.js:1420`, `static/app.js:1858` |
+| `action.conflict-local` | covered | [action.conflict-local](entries/action.conflict-local.md) | `static/app.js:1489`, `static/app.js:1721` |
+| `action.conflict-server` | covered | [action.conflict-server](entries/action.conflict-server.md) | `static/app.js:1489`, `static/app.js:1722` |
+| `action.core-period` | not-currently-exposed | [action.core-period](entries/action.core-period.md) | `static/app.js:1708` |
+| `action.dashboard-add-widget` | covered | [action.dashboard-add-widget](entries/action.dashboard-add-widget.md) | `static/app.js:1685`, `static/app.js:815`, `static/dashboard-browser.js:16` |
 | `action.dashboard-browser-add` | covered | [action.dashboard-browser-add](entries/action.dashboard-browser-add.md) | `static/dashboard-browser.js:257`, `static/dashboard-browser.js:274` |
 | `action.dashboard-browser-archive` | covered | [action.dashboard-browser-archive](entries/action.dashboard-browser-archive.md) | `static/app.js:99`, `static/dashboard-browser.js:257`, `static/dashboard-browser.js:267` |
 | `action.dashboard-browser-manage` | covered | [action.dashboard-browser-manage](entries/action.dashboard-browser-manage.md) | `static/dashboard-browser.js:257`, `static/dashboard-browser.js:268` |
 | `action.dashboard-browser-settings` | covered | [action.dashboard-browser-settings](entries/action.dashboard-browser-settings.md) | `static/dashboard-browser.js:250`, `static/dashboard-browser.js:257`, `static/dashboard-browser.js:266` |
 | `action.dashboard-browser-undo` | covered | [action.dashboard-browser-undo](entries/action.dashboard-browser-undo.md) | `static/dashboard-browser.js:253`, `static/dashboard-browser.js:269` |
-| `action.dashboard-edit` | covered | [action.dashboard-edit](entries/action.dashboard-edit.md) | `static/app.js:1679`, `static/app.js:812` |
-| `action.dashboard-feature-settings` | covered | [action.dashboard-feature-settings](entries/action.dashboard-feature-settings.md) | `static/app.js:1682` |
-| `action.dashboard-home` | not-currently-exposed | [action.dashboard-home](entries/action.dashboard-home.md) | `static/app.js:1680` |
+| `action.dashboard-edit` | covered | [action.dashboard-edit](entries/action.dashboard-edit.md) | `static/app.js:1688`, `static/app.js:812` |
+| `action.dashboard-feature-settings` | covered | [action.dashboard-feature-settings](entries/action.dashboard-feature-settings.md) | `static/app.js:1691` |
+| `action.dashboard-home` | not-currently-exposed | [action.dashboard-home](entries/action.dashboard-home.md) | `static/app.js:1689` |
 | `action.dashboard-merge` | covered | [action.dashboard-merge](entries/action.dashboard-merge.md) | `static/focus-widgets.js:134` |
-| `action.dashboard-module` | covered | [action.dashboard-module](entries/action.dashboard-module.md) | `static/app.js:1681`, `static/app.js:210`, `static/app.js:238`, `static/app.js:814` |
-| `action.dashboard-period` | not-currently-exposed | [action.dashboard-period](entries/action.dashboard-period.md) | `static/app.js:1683` |
+| `action.dashboard-module` | covered | [action.dashboard-module](entries/action.dashboard-module.md) | `static/app.js:1690`, `static/app.js:210`, `static/app.js:238`, `static/app.js:814` |
+| `action.dashboard-period` | not-currently-exposed | [action.dashboard-period](entries/action.dashboard-period.md) | `static/app.js:1692` |
 | `action.dashboard-preset-bulk-apply` | covered | [action.dashboard-preset-bulk-apply](entries/action.dashboard-preset-bulk-apply.md) | `static/dashboard-presets.js:49`, `static/dashboard-presets.js:56` |
 | `action.dashboard-preset-bulk-back` | covered | [action.dashboard-preset-bulk-back](entries/action.dashboard-preset-bulk-back.md) | `static/dashboard-presets.js:49`, `static/dashboard-presets.js:53`, `static/dashboard-presets.js:56` |
 | `action.dashboard-preset-bulk-delete` | covered | [action.dashboard-preset-bulk-delete](entries/action.dashboard-preset-bulk-delete.md) | `static/dashboard-presets.js:39` |
@@ -82,24 +82,24 @@ This source review inventories static control identities, including reusable hel
 | `action.dashboard-preset-selection-done` | covered | [action.dashboard-preset-selection-done](entries/action.dashboard-preset-selection-done.md) | `static/dashboard-presets.js:30` |
 | `action.dashboard-preset-selection-start` | covered | [action.dashboard-preset-selection-start](entries/action.dashboard-preset-selection-start.md) | `static/dashboard-presets.js:32` |
 | `action.dashboard-preset-undo` | covered | [action.dashboard-preset-undo](entries/action.dashboard-preset-undo.md) | `static/dashboard-presets.js:130` |
-| `action.delete-set` | covered | [action.delete-set](entries/action.delete-set.md) | `static/app.js:1188`, `static/app.js:1831` |
-| `action.delete-template-prompt` | covered | [action.delete-template-prompt](entries/action.delete-template-prompt.md) | `static/app.js:1747` |
-| `action.detail-chart-expand` | covered | [action.detail-chart-expand](entries/action.detail-chart-expand.md) | `static/app.js:1807`, `static/exercise-analytics.js:76`, `static/exercise-analytics.js:81`, `static/groups-ui.js:437` |
-| `action.detail-records-back` | self-evident | [action.detail-records-back](entries/action.detail-records-back.md) | `static/app.js:1806`, `static/exercise-records.js:58` |
-| `action.detail-records-history` | covered | [action.detail-records-history](entries/action.detail-records-history.md) | `static/app.js:1805`, `static/exercise-records.js:59` |
-| `action.detail-tab` | self-evident | [action.detail-tab](entries/action.detail-tab.md) | `static/app.js:1548`, `static/app.js:1804` |
-| `action.discard-history-prompt` | covered | [action.discard-history-prompt](entries/action.discard-history-prompt.md) | `static/app.js:1777` |
-| `action.duplicate-template` | covered | [action.duplicate-template](entries/action.duplicate-template.md) | `static/app.js:1746` |
-| `action.edit-exercise` | self-evident | [action.edit-exercise](entries/action.edit-exercise.md) | `static/app.js:1543`, `static/app.js:1548`, `static/app.js:1801` |
-| `action.edit-history` | self-evident | [action.edit-history](entries/action.edit-history.md) | `static/app.js:1175`, `static/app.js:1767` |
-| `action.edit-template` | self-evident | [action.edit-template](entries/action.edit-template.md) | `static/app.js:1407`, `static/app.js:1745` |
-| `action.edit-workout-date` | covered | [action.edit-workout-date](entries/action.edit-workout-date.md) | `static/app.js:1775` |
-| `action.edit-workout-duration` | covered | [action.edit-workout-duration](entries/action.edit-workout-duration.md) | `static/app.js:1774` |
-| `action.editor-options` | covered | [action.editor-options](entries/action.editor-options.md) | `static/app.js:1769` |
-| `action.effort-clear` | covered | [action.effort-clear](entries/action.effort-clear.md) | `static/app.js:1043`, `static/app.js:1827` |
-| `action.effort-preset` | covered | [action.effort-preset](entries/action.effort-preset.md) | `static/app.js:1043`, `static/app.js:1825` |
-| `action.effort-scale` | covered | [action.effort-scale](entries/action.effort-scale.md) | `static/app.js:1043`, `static/app.js:1824` |
-| `action.effort-uncertain` | covered | [action.effort-uncertain](entries/action.effort-uncertain.md) | `static/app.js:1043`, `static/app.js:1826` |
+| `action.delete-set` | covered | [action.delete-set](entries/action.delete-set.md) | `static/app.js:1188`, `static/app.js:1840` |
+| `action.delete-template-prompt` | covered | [action.delete-template-prompt](entries/action.delete-template-prompt.md) | `static/app.js:1756` |
+| `action.detail-chart-expand` | covered | [action.detail-chart-expand](entries/action.detail-chart-expand.md) | `static/app.js:1816`, `static/exercise-analytics.js:76`, `static/exercise-analytics.js:81`, `static/groups-ui.js:437` |
+| `action.detail-records-back` | self-evident | [action.detail-records-back](entries/action.detail-records-back.md) | `static/app.js:1815`, `static/exercise-records.js:58` |
+| `action.detail-records-history` | covered | [action.detail-records-history](entries/action.detail-records-history.md) | `static/app.js:1814`, `static/exercise-records.js:59` |
+| `action.detail-tab` | self-evident | [action.detail-tab](entries/action.detail-tab.md) | `static/app.js:1557`, `static/app.js:1813` |
+| `action.discard-history-prompt` | covered | [action.discard-history-prompt](entries/action.discard-history-prompt.md) | `static/app.js:1786` |
+| `action.duplicate-template` | covered | [action.duplicate-template](entries/action.duplicate-template.md) | `static/app.js:1755` |
+| `action.edit-exercise` | self-evident | [action.edit-exercise](entries/action.edit-exercise.md) | `static/app.js:1552`, `static/app.js:1557`, `static/app.js:1810` |
+| `action.edit-history` | self-evident | [action.edit-history](entries/action.edit-history.md) | `static/app.js:1175`, `static/app.js:1776` |
+| `action.edit-template` | self-evident | [action.edit-template](entries/action.edit-template.md) | `static/app.js:1416`, `static/app.js:1754` |
+| `action.edit-workout-date` | covered | [action.edit-workout-date](entries/action.edit-workout-date.md) | `static/app.js:1784` |
+| `action.edit-workout-duration` | covered | [action.edit-workout-duration](entries/action.edit-workout-duration.md) | `static/app.js:1783` |
+| `action.editor-options` | covered | [action.editor-options](entries/action.editor-options.md) | `static/app.js:1778` |
+| `action.effort-clear` | covered | [action.effort-clear](entries/action.effort-clear.md) | `static/app.js:1043`, `static/app.js:1836` |
+| `action.effort-preset` | covered | [action.effort-preset](entries/action.effort-preset.md) | `static/app.js:1043`, `static/app.js:1834` |
+| `action.effort-scale` | covered | [action.effort-scale](entries/action.effort-scale.md) | `static/app.js:1043`, `static/app.js:1833` |
+| `action.effort-uncertain` | covered | [action.effort-uncertain](entries/action.effort-uncertain.md) | `static/app.js:1043`, `static/app.js:1835` |
 | `action.equipment-add-component` | covered | [action.equipment-add-component](entries/action.equipment-add-component.md) | `static/setup.js:128` |
 | `action.equipment-archive` | covered | [action.equipment-archive](entries/action.equipment-archive.md) | `static/setup.js:128` |
 | `action.equipment-clear-default` | covered | [action.equipment-clear-default](entries/action.equipment-clear-default.md) | `static/setup.js:155` |
@@ -111,29 +111,29 @@ This source review inventories static control identities, including reusable hel
 | `action.equipment-new` | covered | [action.equipment-new](entries/action.equipment-new.md) | `static/setup.js:116` |
 | `action.equipment-profile-cancel` | self-evident | [action.equipment-profile-cancel](entries/action.equipment-profile-cancel.md) | `static/setup.js:128` |
 | `action.equipment-reuse` | covered | [action.equipment-reuse](entries/action.equipment-reuse.md) | `static/setup.js:116`, `static/setup.js:32`, `static/setup.js:70` |
-| `action.equipment-setup` | covered | [action.equipment-setup](entries/action.equipment-setup.md) | `static/app.js:1443` |
-| `action.execution-clear` | covered | [action.execution-clear](entries/action.execution-clear.md) | `static/app.js:1421`, `static/app.js:1822` |
-| `action.exercise-collection` | covered | [action.exercise-collection](entries/action.exercise-collection.md) | `static/app.js:1108`, `static/app.js:1632`, `static/app.js:1633` |
-| `action.exercise-collections-back` | covered | [action.exercise-collections-back](entries/action.exercise-collections-back.md) | `static/app.js:1090`, `static/app.js:1633` |
-| `action.exercise-detail` | covered | [action.exercise-detail](entries/action.exercise-detail.md) | `static/app.js:1188`, `static/app.js:1802` |
-| `action.exercise-note` | covered | [action.exercise-note](entries/action.exercise-note.md) | `static/app.js:1773` |
-| `action.exercise-options` | covered | [action.exercise-options](entries/action.exercise-options.md) | `static/app.js:1188`, `static/app.js:1810` |
-| `action.exercises-view` | covered | [action.exercises-view](entries/action.exercises-view.md) | `static/app.js:1098`, `static/app.js:1631` |
-| `action.exercises-views` | covered | [action.exercises-views](entries/action.exercises-views.md) | `static/app.js:1089`, `static/app.js:1630` |
-| `action.export-data` | covered | [action.export-data](entries/action.export-data.md) | `static/app.js:1706` |
-| `action.finish-prompt` | covered | [action.finish-prompt](entries/action.finish-prompt.md) | `static/app.js:1175`, `static/app.js:1848` |
-| `action.flourish-studio-open` | covered | [action.flourish-studio-open](entries/action.flourish-studio-open.md) | `static/app.js:1655`, `static/flourish-studio.js:27` |
-| `action.folder-new-template` | covered | [action.folder-new-template](entries/action.folder-new-template.md) | `static/app.js:1738` |
-| `action.folder-options` | covered | [action.folder-options](entries/action.folder-options.md) | `static/app.js:1737`, `static/app.js:222` |
-| `action.go-start` | self-evident | [action.go-start](entries/action.go-start.md) | `static/app.js:1647`, `static/app.js:926` |
-| `action.goal-manager-back` | covered | [action.goal-manager-back](entries/action.goal-manager-back.md) | `static/app.js:1642`, `static/app.js:904` |
+| `action.equipment-setup` | covered | [action.equipment-setup](entries/action.equipment-setup.md) | `static/app.js:1452` |
+| `action.execution-clear` | covered | [action.execution-clear](entries/action.execution-clear.md) | `static/app.js:1430`, `static/app.js:1831` |
+| `action.exercise-collection` | covered | [action.exercise-collection](entries/action.exercise-collection.md) | `static/app.js:1108`, `static/app.js:1641`, `static/app.js:1642` |
+| `action.exercise-collections-back` | covered | [action.exercise-collections-back](entries/action.exercise-collections-back.md) | `static/app.js:1090`, `static/app.js:1642` |
+| `action.exercise-detail` | covered | [action.exercise-detail](entries/action.exercise-detail.md) | `static/app.js:1188`, `static/app.js:1811` |
+| `action.exercise-note` | covered | [action.exercise-note](entries/action.exercise-note.md) | `static/app.js:1782` |
+| `action.exercise-options` | covered | [action.exercise-options](entries/action.exercise-options.md) | `static/app.js:1188`, `static/app.js:1819` |
+| `action.exercises-view` | covered | [action.exercises-view](entries/action.exercises-view.md) | `static/app.js:1098`, `static/app.js:1640` |
+| `action.exercises-views` | covered | [action.exercises-views](entries/action.exercises-views.md) | `static/app.js:1089`, `static/app.js:1639` |
+| `action.export-data` | covered | [action.export-data](entries/action.export-data.md) | `static/app.js:1715` |
+| `action.finish-prompt` | covered | [action.finish-prompt](entries/action.finish-prompt.md) | `static/app.js:1175`, `static/app.js:1857` |
+| `action.flourish-studio-open` | covered | [action.flourish-studio-open](entries/action.flourish-studio-open.md) | `static/app.js:1664`, `static/flourish-studio.js:27` |
+| `action.folder-new-template` | covered | [action.folder-new-template](entries/action.folder-new-template.md) | `static/app.js:1747` |
+| `action.folder-options` | covered | [action.folder-options](entries/action.folder-options.md) | `static/app.js:1746`, `static/app.js:222` |
+| `action.go-start` | self-evident | [action.go-start](entries/action.go-start.md) | `static/app.js:1656`, `static/app.js:926` |
+| `action.goal-manager-back` | covered | [action.goal-manager-back](entries/action.goal-manager-back.md) | `static/app.js:1651`, `static/app.js:904` |
 | `action.groups-activity-more` | covered | [action.groups-activity-more](entries/action.groups-activity-more.md) | `static/groups-ui.js:175` |
 | `action.groups-activity-new` | covered | [action.groups-activity-new](entries/action.groups-activity-new.md) | `static/groups-ui.js:175` |
 | `action.groups-activity-older` | covered | [action.groups-activity-older](entries/action.groups-activity-older.md) | `static/groups-ui.js:175` |
 | `action.groups-activity-unread` | covered | [action.groups-activity-unread](entries/action.groups-activity-unread.md) | `static/groups-ui.js:174` |
 | `action.groups-add-friends` | covered | [action.groups-add-friends](entries/action.groups-add-friends.md) | `static/groups-ui.js:386`, `static/groups-ui.js:390`, `static/groups-ui.js:468` |
 | `action.groups-archive` | covered | [action.groups-archive](entries/action.groups-archive.md) | `static/groups-ui.js:349`, `static/groups-ui.js:386`, `static/groups-ui.js:476` |
-| `action.groups-archived` | self-evident | [action.groups-archived](entries/action.groups-archived.md) | `static/app.js:1585`, `static/groups-ui.js:349`, `static/groups-ui.js:477` |
+| `action.groups-archived` | self-evident | [action.groups-archived](entries/action.groups-archived.md) | `static/app.js:1594`, `static/groups-ui.js:349`, `static/groups-ui.js:477` |
 | `action.groups-back` | self-evident | [action.groups-back](entries/action.groups-back.md) | `static/groups-ui.js:20`, `static/groups-ui.js:464` |
 | `action.groups-backup` | covered | [action.groups-backup](entries/action.groups-backup.md) | `static/groups-ui.js:375`, `static/groups-ui.js:514` |
 | `action.groups-card-options` | covered | [action.groups-card-options](entries/action.groups-card-options.md) | `static/groups-ui.js:349`, `static/groups-ui.js:458`, `static/groups-ui.js:521` |
@@ -154,7 +154,7 @@ This source review inventories static control identities, including reusable hel
 | `action.groups-find-friends` | covered | [action.groups-find-friends](entries/action.groups-find-friends.md) | `static/groups-ui.js:175`, `static/groups-ui.js:222`, `static/groups-ui.js:451` |
 | `action.groups-friend-activity` | covered | [action.groups-friend-activity](entries/action.groups-friend-activity.md) | `static/groups-ui.js:169`, `static/groups-ui.js:454` |
 | `action.groups-friend-add` | covered | [action.groups-friend-add](entries/action.groups-friend-add.md) | `static/groups-ui.js:143`, `static/groups-ui.js:456` |
-| `action.groups-friend-remove` | covered | [action.groups-friend-remove](entries/action.groups-friend-remove.md) | `static/groups-ui.js:456`, `static/sharing.js:263` |
+| `action.groups-friend-remove` | covered | [action.groups-friend-remove](entries/action.groups-friend-remove.md) | `static/groups-ui.js:456`, `static/sharing.js:265` |
 | `action.groups-friends-letter` | covered | [action.groups-friends-letter](entries/action.groups-friends-letter.md) | `static/groups-ui.js:154`, `static/groups-ui.js:453` |
 | `action.groups-goal-archive` | covered | [action.groups-goal-archive](entries/action.groups-goal-archive.md) | `static/groups-ui.js:326`, `static/groups-ui.js:511` |
 | `action.groups-goal-archived` | self-evident | [action.groups-goal-archived](entries/action.groups-goal-archived.md) | `static/groups-ui.js:426`, `static/groups-ui.js:512` |
@@ -187,7 +187,7 @@ This source review inventories static control identities, including reusable hel
 | `action.groups-my-goals` | covered | [action.groups-my-goals](entries/action.groups-my-goals.md) | `static/groups-ui.js:365`, `static/groups-ui.js:481`, `static/profile-widgets.js:55` |
 | `action.groups-new` | covered | [action.groups-new](entries/action.groups-new.md) | `static/groups-ui.js:465` |
 | `action.groups-open` | self-evident | [action.groups-open](entries/action.groups-open.md) | `static/groups-ui.js:349`, `static/groups-ui.js:463` |
-| `action.groups-person` | covered | [action.groups-person](entries/action.groups-person.md) | `static/friend-profile.js:37`, `static/groups-ui.js:143`, `static/groups-ui.js:149`, `static/groups-ui.js:390`, `static/sharing.js:75` |
+| `action.groups-person` | covered | [action.groups-person](entries/action.groups-person.md) | `static/friend-profile.js:37`, `static/groups-ui.js:143`, `static/groups-ui.js:149`, `static/groups-ui.js:390`, `static/sharing.js:77` |
 | `action.groups-person-back` | self-evident | [action.groups-person-back](entries/action.groups-person-back.md) | `static/friend-profile.js:38` |
 | `action.groups-person-clear-day` | self-evident | [action.groups-person-clear-day](entries/action.groups-person-clear-day.md) | `static/friend-profile.js:49` |
 | `action.groups-person-common` | covered | [action.groups-person-common](entries/action.groups-person-common.md) | `static/friend-profile.js:39` |
@@ -199,7 +199,7 @@ This source review inventories static control identities, including reusable hel
 | `action.groups-person-month-next` | self-evident | [action.groups-person-month-next](entries/action.groups-person-month-next.md) | `static/friend-profile.js:46` |
 | `action.groups-person-month-prev` | self-evident | [action.groups-person-month-prev](entries/action.groups-person-month-prev.md) | `static/friend-profile.js:45` |
 | `action.groups-person-more` | self-evident | [action.groups-person-more](entries/action.groups-person-more.md) | `static/friend-profile.js:50` |
-| `action.groups-person-photo` | covered | [action.groups-person-photo](entries/action.groups-person-photo.md) | `static/friend-profile.js:24`, `static/friend-profile.js:41`, `static/sharing.js:259` |
+| `action.groups-person-photo` | covered | [action.groups-person-photo](entries/action.groups-person-photo.md) | `static/friend-profile.js:24`, `static/friend-profile.js:41`, `static/sharing.js:261` |
 | `action.groups-person-photo-mode` | covered | [action.groups-person-photo-mode](entries/action.groups-person-photo-mode.md) | `static/friend-profile.js:26`, `static/friend-profile.js:42` |
 | `action.groups-person-photo-remove` | covered | [action.groups-person-photo-remove](entries/action.groups-person-photo-remove.md) | `static/friend-profile.js:26`, `static/friend-profile.js:43` |
 | `action.groups-person-photo-save` | covered | [action.groups-person-photo-save](entries/action.groups-person-photo-save.md) | `static/friend-profile.js:26`, `static/friend-profile.js:44` |
@@ -219,15 +219,15 @@ This source review inventories static control identities, including reusable hel
 | `action.groups-sort` | self-evident | [action.groups-sort](entries/action.groups-sort.md) | `static/groups-ui.js:403`, `static/groups-ui.js:460` |
 | `action.groups-view` | covered | [action.groups-view](entries/action.groups-view.md) | `static/groups-ui.js:450` |
 | `action.groups-vote` | covered | [action.groups-vote](entries/action.groups-vote.md) | `static/groups-ui.js:355`, `static/groups-ui.js:490` |
-| `action.history-copy` | covered | [action.history-copy](entries/action.history-copy.md) | `static/app.js:1396`, `static/app.js:1766` |
-| `action.history-delete` | covered | [action.history-delete](entries/action.history-delete.md) | `static/app.js:1764` |
-| `action.history-duration` | covered | [action.history-duration](entries/action.history-duration.md) | `static/app.js:1762` |
-| `action.history-edit` | covered | [action.history-edit](entries/action.history-edit.md) | `static/app.js:1761` |
-| `action.history-options` | covered | [action.history-options](entries/action.history-options.md) | `static/app.js:1760`, `static/app.js:930`, `static/app.js:975` |
-| `action.history-share` | covered | [action.history-share](entries/action.history-share.md) | `static/app.js:1765` |
-| `action.history-template` | covered | [action.history-template](entries/action.history-template.md) | `static/app.js:1763` |
-| `action.install-help` | self-evident | [action.install-help](entries/action.install-help.md) | `static/app.js:1711` |
-| `action.library-apply` | covered | [action.library-apply](entries/action.library-apply.md) | `static/app.js:1354`, `static/app.js:1733` |
+| `action.history-copy` | covered | [action.history-copy](entries/action.history-copy.md) | `static/app.js:1405`, `static/app.js:1775` |
+| `action.history-delete` | covered | [action.history-delete](entries/action.history-delete.md) | `static/app.js:1773` |
+| `action.history-duration` | covered | [action.history-duration](entries/action.history-duration.md) | `static/app.js:1771` |
+| `action.history-edit` | covered | [action.history-edit](entries/action.history-edit.md) | `static/app.js:1770` |
+| `action.history-options` | covered | [action.history-options](entries/action.history-options.md) | `static/app.js:1769`, `static/app.js:930`, `static/app.js:975` |
+| `action.history-share` | covered | [action.history-share](entries/action.history-share.md) | `static/app.js:1774` |
+| `action.history-template` | covered | [action.history-template](entries/action.history-template.md) | `static/app.js:1772` |
+| `action.install-help` | self-evident | [action.install-help](entries/action.install-help.md) | `static/app.js:1720` |
+| `action.library-apply` | covered | [action.library-apply](entries/action.library-apply.md) | `static/app.js:1363`, `static/app.js:1742` |
 | `action.library-browser-back` | self-evident | [action.library-browser-back](entries/action.library-browser-back.md) | `static/library-browser.js:132` |
 | `action.library-browser-bulk` | covered | [action.library-browser-bulk](entries/action.library-browser-bulk.md) | `static/library-browser.js:134` |
 | `action.library-browser-configure` | covered | [action.library-browser-configure](entries/action.library-browser-configure.md) | `static/library-browser.js:123` |
@@ -241,17 +241,17 @@ This source review inventories static control identities, including reusable hel
 | `action.library-browser-move` | covered | [action.library-browser-move](entries/action.library-browser-move.md) | `static/library-browser.js:104` |
 | `action.library-browser-restore` | covered | [action.library-browser-restore](entries/action.library-browser-restore.md) | `static/library-browser.js:101` |
 | `action.library-browser-tab` | covered | [action.library-browser-tab](entries/action.library-browser-tab.md) | `static/library-browser.js:110`, `static/library-browser.js:134` |
-| `action.library-change` | covered | [action.library-change](entries/action.library-change.md) | `static/app.js:1333`, `static/app.js:1730` |
-| `action.library-clear-filters` | covered | [action.library-clear-filters](entries/action.library-clear-filters.md) | `static/app.js:1076`, `static/app.js:1791` |
-| `action.library-delete` | covered | [action.library-delete](entries/action.library-delete.md) | `static/app.js:1333`, `static/app.js:1731` |
-| `action.library-delete-apply` | covered | [action.library-delete-apply](entries/action.library-delete-apply.md) | `static/app.js:1345`, `static/app.js:1732` |
-| `action.library-filter` | self-evident | [action.library-filter](entries/action.library-filter.md) | `static/app.js:1333`, `static/app.js:1728` |
-| `action.library-filters` | covered | [action.library-filters](entries/action.library-filters.md) | `static/app.js:1085`, `static/app.js:1115`, `static/app.js:1790` |
-| `action.library-kind` | self-evident | [action.library-kind](entries/action.library-kind.md) | `static/app.js:1333`, `static/app.js:1727` |
-| `action.library-manage` | covered | [action.library-manage](entries/action.library-manage.md) | `static/app.js:1726`, `static/app.js:469` |
-| `action.library-select-all` | covered | [action.library-select-all](entries/action.library-select-all.md) | `static/app.js:1333`, `static/app.js:1729` |
-| `action.library-toggle-performed` | covered | [action.library-toggle-performed](entries/action.library-toggle-performed.md) | `static/app.js:1007`, `static/app.js:1789` |
-| `action.manual-timer` | covered | [action.manual-timer](entries/action.manual-timer.md) | `static/app.js:1417`, `static/app.js:1842` |
+| `action.library-change` | covered | [action.library-change](entries/action.library-change.md) | `static/app.js:1342`, `static/app.js:1739` |
+| `action.library-clear-filters` | covered | [action.library-clear-filters](entries/action.library-clear-filters.md) | `static/app.js:1076`, `static/app.js:1800` |
+| `action.library-delete` | covered | [action.library-delete](entries/action.library-delete.md) | `static/app.js:1342`, `static/app.js:1740` |
+| `action.library-delete-apply` | covered | [action.library-delete-apply](entries/action.library-delete-apply.md) | `static/app.js:1354`, `static/app.js:1741` |
+| `action.library-filter` | self-evident | [action.library-filter](entries/action.library-filter.md) | `static/app.js:1342`, `static/app.js:1737` |
+| `action.library-filters` | covered | [action.library-filters](entries/action.library-filters.md) | `static/app.js:1085`, `static/app.js:1115`, `static/app.js:1799` |
+| `action.library-kind` | self-evident | [action.library-kind](entries/action.library-kind.md) | `static/app.js:1342`, `static/app.js:1736` |
+| `action.library-manage` | covered | [action.library-manage](entries/action.library-manage.md) | `static/app.js:1735`, `static/app.js:469` |
+| `action.library-select-all` | covered | [action.library-select-all](entries/action.library-select-all.md) | `static/app.js:1342`, `static/app.js:1738` |
+| `action.library-toggle-performed` | covered | [action.library-toggle-performed](entries/action.library-toggle-performed.md) | `static/app.js:1007`, `static/app.js:1798` |
+| `action.manual-timer` | covered | [action.manual-timer](entries/action.manual-timer.md) | `static/app.js:1426`, `static/app.js:1851` |
 | `action.mapping-accept` | covered | [action.mapping-accept](entries/action.mapping-accept.md) | `static/mapping-ui.js:296`, `static/mapping-ui.js:380` |
 | `action.mapping-all` | covered | [action.mapping-all](entries/action.mapping-all.md) | `static/mapping-ui.js:142`, `static/mapping-ui.js:343` |
 | `action.mapping-default` | covered | [action.mapping-default](entries/action.mapping-default.md) | `static/mapping-ui.js:266`, `static/mapping-ui.js:294`, `static/mapping-ui.js:373` |
@@ -283,17 +283,17 @@ This source review inventories static control identities, including reusable hel
 | `action.mapping-use-update` | covered | [action.mapping-use-update](entries/action.mapping-use-update.md) | `static/mapping-ui.js:289`, `static/mapping-ui.js:372` |
 | `action.mapping-why` | covered | [action.mapping-why](entries/action.mapping-why.md) | `static/mapping-ui.js:249`, `static/mapping-ui.js:354` |
 | `action.mapping-workout` | covered | [action.mapping-workout](entries/action.mapping-workout.md) | `static/mapping-ui.js:305`, `static/mapping-ui.js:332` |
-| `action.minimize-editor` | covered | [action.minimize-editor](entries/action.minimize-editor.md) | `static/app.js:1175`, `static/app.js:1587`, `static/app.js:1757` |
-| `action.move-exercise-down` | self-evident | [action.move-exercise-down](entries/action.move-exercise-down.md) | `static/app.js:1816` |
-| `action.move-exercise-up` | self-evident | [action.move-exercise-up](entries/action.move-exercise-up.md) | `static/app.js:1815` |
+| `action.minimize-editor` | covered | [action.minimize-editor](entries/action.minimize-editor.md) | `static/app.js:1175`, `static/app.js:1596`, `static/app.js:1766` |
+| `action.move-exercise-down` | self-evident | [action.move-exercise-down](entries/action.move-exercise-down.md) | `static/app.js:1825` |
+| `action.move-exercise-up` | self-evident | [action.move-exercise-up](entries/action.move-exercise-up.md) | `static/app.js:1824` |
 | `action.native-profile-create` | covered | [action.native-profile-create](entries/action.native-profile-create.md) | `static/app.js:409`, `static/app.js:415` |
 | `action.native-profile-manager` | covered | [action.native-profile-manager](entries/action.native-profile-manager.md) | `static/app.js:414` |
 | `action.native-profile-reset` | covered | [action.native-profile-reset](entries/action.native-profile-reset.md) | `static/app.js:409`, `static/app.js:416`, `static/app.js:424` |
 | `action.native-profile-setup` | covered | [action.native-profile-setup](entries/action.native-profile-setup.md) | `static/app.js:409`, `static/app.js:423` |
 | `action.native-profile-switch` | covered | [action.native-profile-switch](entries/action.native-profile-switch.md) | `static/app.js:409` |
-| `action.new-exercise` | covered | [action.new-exercise](entries/action.new-exercise.md) | `static/app.js:1079`, `static/app.js:1085`, `static/app.js:1090`, `static/app.js:1800` |
-| `action.new-folder` | covered | [action.new-folder](entries/action.new-folder.md) | `static/app.js:1736`, `static/app.js:226` |
-| `action.new-template` | covered | [action.new-template](entries/action.new-template.md) | `static/app.js:1735` |
+| `action.new-exercise` | covered | [action.new-exercise](entries/action.new-exercise.md) | `static/app.js:1079`, `static/app.js:1085`, `static/app.js:1090`, `static/app.js:1809` |
+| `action.new-folder` | covered | [action.new-folder](entries/action.new-folder.md) | `static/app.js:1745`, `static/app.js:226` |
+| `action.new-template` | covered | [action.new-template](entries/action.new-template.md) | `static/app.js:1744` |
 | `action.nutrition-delete` | covered | [action.nutrition-delete](entries/action.nutrition-delete.md) | `static/nutrition-ui.js:24` |
 | `action.nutrition-done` | covered | [action.nutrition-done](entries/action.nutrition-done.md) | `static/nutrition-ui.js:27` |
 | `action.nutrition-edit` | covered | [action.nutrition-edit](entries/action.nutrition-edit.md) | `static/nutrition-ui.js:27` |
@@ -305,13 +305,13 @@ This source review inventories static control identities, including reusable hel
 | `action.onboarding-guest` | covered | [action.onboarding-guest](entries/action.onboarding-guest.md) | `static/onboarding.js:49` |
 | `action.onboarding-jump` | covered | [action.onboarding-jump](entries/action.onboarding-jump.md) | `static/onboarding.js:55` |
 | `action.onboarding-launch` | covered | [action.onboarding-launch](entries/action.onboarding-launch.md) | `static/setup-preview.js:207` |
-| `action.onboarding-move` | self-evident | [action.onboarding-move](entries/action.onboarding-move.md) | `static/app.js:1586`, `static/onboarding.js:26`, `static/onboarding.js:63` |
+| `action.onboarding-move` | self-evident | [action.onboarding-move](entries/action.onboarding-move.md) | `static/app.js:1595`, `static/onboarding.js:26`, `static/onboarding.js:63` |
 | `action.onboarding-restart` | covered | [action.onboarding-restart](entries/action.onboarding-restart.md) | `static/onboarding.js:64` |
 | `action.onboarding-scheme` | covered | [action.onboarding-scheme](entries/action.onboarding-scheme.md) | `static/onboarding.js:42`, `static/onboarding.js:90` |
 | `action.onboarding-set` | covered | [action.onboarding-set](entries/action.onboarding-set.md) | `static/onboarding.js:56`, `static/onboarding.js:91` |
 | `action.onboarding-theme` | covered | [action.onboarding-theme](entries/action.onboarding-theme.md) | `static/onboarding.js:42`, `static/onboarding.js:89` |
 | `action.onboarding-v2-back` | covered | [action.onboarding-v2-back](entries/action.onboarding-v2-back.md) | `static/setup-preview.js:204` |
-| `action.onboarding-v2-configure` | covered | [action.onboarding-v2-configure](entries/action.onboarding-v2-configure.md) | `static/app.js:110`, `static/app.js:1243`, `static/setup-preview.js:207` |
+| `action.onboarding-v2-configure` | covered | [action.onboarding-v2-configure](entries/action.onboarding-v2-configure.md) | `static/app.js:110`, `static/app.js:1250`, `static/setup-preview.js:207` |
 | `action.onboarding-v2-defaults` | covered | [action.onboarding-v2-defaults](entries/action.onboarding-v2-defaults.md) | `static/setup-preview.js:114`, `static/setup-preview.js:131` |
 | `action.onboarding-v2-detailed` | covered | [action.onboarding-v2-detailed](entries/action.onboarding-v2-detailed.md) | `static/setup-preview.js:165` |
 | `action.onboarding-v2-exit` | covered | [action.onboarding-v2-exit](entries/action.onboarding-v2-exit.md) | `static/setup-preview.js:205` |
@@ -336,36 +336,36 @@ This source review inventories static control identities, including reusable hel
 | `action.onboarding-v2-tour-exit` | covered | [action.onboarding-v2-tour-exit](entries/action.onboarding-v2-tour-exit.md) | `static/setup-preview.js:212` |
 | `action.onboarding-v2-tour-launch` | covered | [action.onboarding-v2-tour-launch](entries/action.onboarding-v2-tour-launch.md) | `static/setup-preview.js:207` |
 | `action.onboarding-v2-tour-next` | covered | [action.onboarding-v2-tour-next](entries/action.onboarding-v2-tour-next.md) | `static/setup-preview.js:212` |
-| `action.open-session` | self-evident | [action.open-session](entries/action.open-session.md) | `static/analytics/ui.js:17`, `static/app.js:1759`, `static/app.js:930`, `static/weekly-review.js:43` |
-| `action.open-template-settings` | covered | [action.open-template-settings](entries/action.open-template-settings.md) | `static/app.js:1324`, `static/app.js:1629` |
-| `action.pack-collection` | covered | [action.pack-collection](entries/action.pack-collection.md) | `static/app.js:1310`, `static/app.js:1720` |
-| `action.pack-download` | covered | [action.pack-download](entries/action.pack-download.md) | `static/app.js:1316`, `static/app.js:1721` |
-| `action.pack-remove` | covered | [action.pack-remove](entries/action.pack-remove.md) | `static/app.js:1324`, `static/app.js:1722` |
-| `action.pick-exercise` | covered | [action.pick-exercise](entries/action.pick-exercise.md) | `static/app.js:1083`, `static/app.js:1780` |
-| `action.pick-no-exercise` | covered | [action.pick-no-exercise](entries/action.pick-no-exercise.md) | `static/app.js:1085`, `static/app.js:1779` |
-| `action.picker-detail` | covered | [action.picker-detail](entries/action.picker-detail.md) | `static/app.js:1058`, `static/app.js:1544`, `static/app.js:1803` |
-| `action.pin-template` | covered | [action.pin-template](entries/action.pin-template.md) | `static/app.js:1742` |
-| `action.planner-roles` | covered | [action.planner-roles](entries/action.planner-roles.md) | `static/app.js:1714` |
+| `action.open-session` | self-evident | [action.open-session](entries/action.open-session.md) | `static/analytics/ui.js:17`, `static/app.js:1768`, `static/app.js:930`, `static/weekly-review.js:43` |
+| `action.open-template-settings` | covered | [action.open-template-settings](entries/action.open-template-settings.md) | `static/app.js:1333`, `static/app.js:1638` |
+| `action.pack-collection` | covered | [action.pack-collection](entries/action.pack-collection.md) | `static/app.js:1319`, `static/app.js:1729` |
+| `action.pack-download` | covered | [action.pack-download](entries/action.pack-download.md) | `static/app.js:1325`, `static/app.js:1730` |
+| `action.pack-remove` | covered | [action.pack-remove](entries/action.pack-remove.md) | `static/app.js:1333`, `static/app.js:1731` |
+| `action.pick-exercise` | covered | [action.pick-exercise](entries/action.pick-exercise.md) | `static/app.js:1083`, `static/app.js:1789` |
+| `action.pick-no-exercise` | covered | [action.pick-no-exercise](entries/action.pick-no-exercise.md) | `static/app.js:1085`, `static/app.js:1788` |
+| `action.picker-detail` | covered | [action.picker-detail](entries/action.picker-detail.md) | `static/app.js:1058`, `static/app.js:1553`, `static/app.js:1812` |
+| `action.pin-template` | covered | [action.pin-template](entries/action.pin-template.md) | `static/app.js:1751` |
+| `action.planner-roles` | covered | [action.planner-roles](entries/action.planner-roles.md) | `static/app.js:1723` |
 | `action.presence-copy` | covered | [action.presence-copy](entries/action.presence-copy.md) | `static/friend-presence.js:73` |
 | `action.presence-invite` | covered | [action.presence-invite](entries/action.presence-invite.md) | `static/friend-presence.js:73` |
-| `action.presence-open` | covered | [action.presence-open](entries/action.presence-open.md) | `static/friend-presence.js:68`, `static/friend-presence.js:69`, `static/sharing.js:270`, `static/sharing.js:503` |
+| `action.presence-open` | covered | [action.presence-open](entries/action.presence-open.md) | `static/friend-presence.js:68`, `static/friend-presence.js:69`, `static/sharing.js:272`, `static/sharing.js:510` |
 | `action.presence-revoke` | covered | [action.presence-revoke](entries/action.presence-revoke.md) | `static/friend-presence.js:73` |
-| `action.preset-templates` | covered | [action.preset-templates](entries/action.preset-templates.md) | `static/app.js:1718` |
-| `action.previous-set` | covered | [action.previous-set](entries/action.previous-set.md) | `static/app.js:1022`, `static/app.js:1828` |
-| `action.privacy-data` | covered | [action.privacy-data](entries/action.privacy-data.md) | `static/app.js:1628`, `static/app.js:369` |
-| `action.privacy-open` | self-evident | [action.privacy-open](entries/action.privacy-open.md) | `static/app.js:1478`, `static/app.js:1627`, `static/profile-ui.js:39` |
+| `action.preset-templates` | covered | [action.preset-templates](entries/action.preset-templates.md) | `static/app.js:1727` |
+| `action.previous-set` | covered | [action.previous-set](entries/action.previous-set.md) | `static/app.js:1022`, `static/app.js:1837` |
+| `action.privacy-data` | covered | [action.privacy-data](entries/action.privacy-data.md) | `static/app.js:1637`, `static/app.js:369` |
+| `action.privacy-open` | self-evident | [action.privacy-open](entries/action.privacy-open.md) | `static/app.js:1487`, `static/app.js:1636`, `static/profile-ui.js:39` |
 | `action.profile-avatar-default` | covered | [action.profile-avatar-default](entries/action.profile-avatar-default.md) | `static/profile-ui.js:83` |
 | `action.profile-avatar-open` | covered | [action.profile-avatar-open](entries/action.profile-avatar-open.md) | `static/profile-ui.js:39`, `static/profile-ui.js:55` |
 | `action.profile-avatar-remove` | covered | [action.profile-avatar-remove](entries/action.profile-avatar-remove.md) | `static/profile-ui.js:83` |
 | `action.profile-avatar-save` | covered | [action.profile-avatar-save](entries/action.profile-avatar-save.md) | `static/profile-ui.js:83` |
 | `action.profile-avatar-select` | covered | [action.profile-avatar-select](entries/action.profile-avatar-select.md) | `static/profile-ui.js:83` |
-| `action.profile-back` | self-evident | [action.profile-back](entries/action.profile-back.md) | `static/app.js:1643`, `static/profile-ui.js:33` |
-| `action.profile-day` | covered | [action.profile-day](entries/action.profile-day.md) | `static/app.js:1646` |
+| `action.profile-back` | self-evident | [action.profile-back](entries/action.profile-back.md) | `static/app.js:1652`, `static/profile-ui.js:33` |
+| `action.profile-day` | covered | [action.profile-day](entries/action.profile-day.md) | `static/app.js:1655` |
 | `action.profile-edit` | self-evident | [action.profile-edit](entries/action.profile-edit.md) | `static/profile-ui.js:32` |
-| `action.profile-friends` | covered | [action.profile-friends](entries/action.profile-friends.md) | `static/app.js:1644` |
-| `action.profile-groups` | covered | [action.profile-groups](entries/action.profile-groups.md) | `static/app.js:1644` |
-| `action.profile-open` | self-evident | [action.profile-open](entries/action.profile-open.md) | `static/app.js:1641`, `static/app.js:539`, `static/groups-ui.js:20`, `static/groups-ui.js:24`, `static/motion.js:161` |
-| `action.profile-sessions` | covered | [action.profile-sessions](entries/action.profile-sessions.md) | `static/app.js:1645` |
+| `action.profile-friends` | covered | [action.profile-friends](entries/action.profile-friends.md) | `static/app.js:1653` |
+| `action.profile-groups` | covered | [action.profile-groups](entries/action.profile-groups.md) | `static/app.js:1653` |
+| `action.profile-open` | self-evident | [action.profile-open](entries/action.profile-open.md) | `static/app.js:1650`, `static/app.js:539`, `static/groups-ui.js:20`, `static/groups-ui.js:24`, `static/motion.js:217` |
+| `action.profile-sessions` | covered | [action.profile-sessions](entries/action.profile-sessions.md) | `static/app.js:1654` |
 | `action.profile-widget-add` | covered | [action.profile-widget-add](entries/action.profile-widget-add.md) | `static/profile-ui.js:33` |
 | `action.profile-widget-details` | covered | [action.profile-widget-details](entries/action.profile-widget-details.md) | `static/profile-widgets.js:55` |
 | `action.profile-widget-feature` | covered | [action.profile-widget-feature](entries/action.profile-widget-feature.md) | `static/profile-widgets.js:130` |
@@ -374,90 +374,90 @@ This source review inventories static control identities, including reusable hel
 | `action.profile-widget-remove` | covered | [action.profile-widget-remove](entries/action.profile-widget-remove.md) | `static/profile-widgets.js:59` |
 | `action.profile-widget-source` | covered | [action.profile-widget-source](entries/action.profile-widget-source.md) | `static/profile-widgets.js:46`, `static/profile-widgets.js:55` |
 | `action.profile-widget-undo` | covered | [action.profile-widget-undo](entries/action.profile-widget-undo.md) | `static/profile-widgets.js:116` |
-| `action.quick-import` | covered | [action.quick-import](entries/action.quick-import.md) | `static/app.js:1751` |
-| `action.quick-start` | covered | [action.quick-start](entries/action.quick-start.md) | `static/app.js:1752`, `static/app.js:261`, `static/app.js:270` |
-| `action.quick-templates` | covered | [action.quick-templates](entries/action.quick-templates.md) | `static/app.js:1750`, `static/app.js:215`, `static/app.js:261` |
-| `action.remove-exercise-prompt` | covered | [action.remove-exercise-prompt](entries/action.remove-exercise-prompt.md) | `static/app.js:1818` |
-| `action.rename-folder` | covered | [action.rename-folder](entries/action.rename-folder.md) | `static/app.js:1739` |
-| `action.reorder-exercises` | covered | [action.reorder-exercises](entries/action.reorder-exercises.md) | `static/app.js:1770` |
-| `action.repair-app` | covered | [action.repair-app](entries/action.repair-app.md) | `static/app.js:1710` |
-| `action.repeat-workout` | covered | [action.repeat-workout](entries/action.repeat-workout.md) | `static/app.js:1181`, `static/app.js:1768` |
-| `action.replace-exercise` | covered | [action.replace-exercise](entries/action.replace-exercise.md) | `static/app.js:1817` |
-| `action.rest-options` | covered | [action.rest-options](entries/action.rest-options.md) | `static/app.js:1188`, `static/app.js:1811` |
-| `action.rest-preset` | covered | [action.rest-preset](entries/action.rest-preset.md) | `static/app.js:1416`, `static/app.js:1812` |
-| `action.resume` | self-evident | [action.resume](entries/action.resume.md) | `static/app.js:1410`, `static/app.js:1755`, `static/app.js:726` |
-| `action.review-attributions` | covered | [action.review-attributions](entries/action.review-attributions.md) | `static/anatomy/viewer.js:62`, `static/app.js:1388`, `static/app.js:1795`, `static/mapping-ui.js:331` |
-| `action.save-as-template` | covered | [action.save-as-template](entries/action.save-as-template.md) | `static/app.js:1776` |
-| `action.save-editor` | covered | [action.save-editor](entries/action.save-editor.md) | `static/app.js:1175`, `static/app.js:1587`, `static/app.js:1758` |
-| `action.save-superset` | covered | [action.save-superset](entries/action.save-superset.md) | `static/app.js:1418`, `static/app.js:1814` |
-| `action.screen-help` | covered | [action.screen-help](entries/action.screen-help.md) | `static/app.js:1243`, `static/app.js:1640`, `static/app.js:65`, `static/app.js:904`, `static/groups-ui.js:20`, `static/profile-ui.js:33` |
-| `action.set-effort` | covered | [action.set-effort](entries/action.set-effort.md) | `static/app.js:1037`, `static/app.js:1820` |
-| `action.set-execution` | covered | [action.set-execution](entries/action.set-execution.md) | `static/app.js:1821` |
-| `action.set-options` | covered | [action.set-options](entries/action.set-options.md) | `static/app.js:1188`, `static/app.js:1829`, `static/app.js:1922` |
-| `action.set-tempo` | covered | [action.set-tempo](entries/action.set-tempo.md) | `static/app.js:1823` |
-| `action.set-type` | covered | [action.set-type](entries/action.set-type.md) | `static/app.js:1434`, `static/app.js:1830` |
-| `action.settings` | self-evident | [action.settings](entries/action.settings.md) | `static/app.js:1648`, `static/app.js:540`, `static/groups-ui.js:20`, `static/groups-ui.js:24`, `static/profile-ui.js:33` |
-| `action.settings-back` | self-evident | [action.settings-back](entries/action.settings-back.md) | `static/app.js:1258`, `static/app.js:1669`, `static/app.js:1928`, `static/app.js:497` |
-| `action.settings-bottom-move` | self-evident | [action.settings-bottom-move](entries/action.settings-bottom-move.md) | `static/app.js:1685`, `static/app.js:182` |
-| `action.settings-bottom-reset` | covered | [action.settings-bottom-reset](entries/action.settings-bottom-reset.md) | `static/app.js:1693`, `static/app.js:182` |
-| `action.settings-close` | self-evident | [action.settings-close](entries/action.settings-close.md) | `static/app.js:1654` |
-| `action.settings-configure` | self-evident | [action.settings-configure](entries/action.settings-configure.md) | `static/app.js:1698`, `static/app.js:464` |
-| `action.settings-data` | self-evident | [action.settings-data](entries/action.settings-data.md) | `static/app-icons.js:36`, `static/app.js:1700` |
-| `action.settings-move` | self-evident | [action.settings-move](entries/action.settings-move.md) | `static/app.js:1695`, `static/app.js:400` |
-| `action.settings-reset` | covered | [action.settings-reset](entries/action.settings-reset.md) | `static/app.js:1697`, `static/app.js:494` |
-| `action.settings-screen-help` | covered | [action.settings-screen-help](entries/action.settings-screen-help.md) | `static/app.js:1637` |
-| `action.settings-section` | self-evident | [action.settings-section](entries/action.settings-section.md) | `static/app.js:154`, `static/app.js:1668`, `static/app.js:365` |
-| `action.settings-workspace-move` | self-evident | [action.settings-workspace-move](entries/action.settings-workspace-move.md) | `static/app.js:1694`, `static/app.js:181` |
-| `action.setup-overview` | covered | [action.setup-overview](entries/action.setup-overview.md) | `static/app.js:1809`, `static/setup.js:160` |
+| `action.quick-import` | covered | [action.quick-import](entries/action.quick-import.md) | `static/app.js:1760` |
+| `action.quick-start` | covered | [action.quick-start](entries/action.quick-start.md) | `static/app.js:1761`, `static/app.js:261`, `static/app.js:270` |
+| `action.quick-templates` | covered | [action.quick-templates](entries/action.quick-templates.md) | `static/app.js:1759`, `static/app.js:215`, `static/app.js:261` |
+| `action.remove-exercise-prompt` | covered | [action.remove-exercise-prompt](entries/action.remove-exercise-prompt.md) | `static/app.js:1827` |
+| `action.rename-folder` | covered | [action.rename-folder](entries/action.rename-folder.md) | `static/app.js:1748` |
+| `action.reorder-exercises` | covered | [action.reorder-exercises](entries/action.reorder-exercises.md) | `static/app.js:1779` |
+| `action.repair-app` | covered | [action.repair-app](entries/action.repair-app.md) | `static/app.js:1719` |
+| `action.repeat-workout` | covered | [action.repeat-workout](entries/action.repeat-workout.md) | `static/app.js:1181`, `static/app.js:1777` |
+| `action.replace-exercise` | covered | [action.replace-exercise](entries/action.replace-exercise.md) | `static/app.js:1826` |
+| `action.rest-options` | covered | [action.rest-options](entries/action.rest-options.md) | `static/app.js:1188`, `static/app.js:1820` |
+| `action.rest-preset` | covered | [action.rest-preset](entries/action.rest-preset.md) | `static/app.js:1425`, `static/app.js:1821` |
+| `action.resume` | self-evident | [action.resume](entries/action.resume.md) | `static/app.js:1419`, `static/app.js:1764`, `static/app.js:726` |
+| `action.review-attributions` | covered | [action.review-attributions](entries/action.review-attributions.md) | `static/anatomy/viewer.js:62`, `static/app.js:1397`, `static/app.js:1804`, `static/mapping-ui.js:331` |
+| `action.save-as-template` | covered | [action.save-as-template](entries/action.save-as-template.md) | `static/app.js:1785` |
+| `action.save-editor` | covered | [action.save-editor](entries/action.save-editor.md) | `static/app.js:1175`, `static/app.js:1596`, `static/app.js:1767` |
+| `action.save-superset` | covered | [action.save-superset](entries/action.save-superset.md) | `static/app.js:1427`, `static/app.js:1823` |
+| `action.screen-help` | covered | [action.screen-help](entries/action.screen-help.md) | `static/app.js:1250`, `static/app.js:1649`, `static/app.js:65`, `static/app.js:904`, `static/groups-ui.js:20`, `static/profile-ui.js:33` |
+| `action.set-effort` | covered | [action.set-effort](entries/action.set-effort.md) | `static/app.js:1037`, `static/app.js:1829` |
+| `action.set-execution` | covered | [action.set-execution](entries/action.set-execution.md) | `static/app.js:1830` |
+| `action.set-options` | covered | [action.set-options](entries/action.set-options.md) | `static/app.js:1188`, `static/app.js:1838`, `static/app.js:1931` |
+| `action.set-tempo` | covered | [action.set-tempo](entries/action.set-tempo.md) | `static/app.js:1832` |
+| `action.set-type` | covered | [action.set-type](entries/action.set-type.md) | `static/app.js:1443`, `static/app.js:1839` |
+| `action.settings` | self-evident | [action.settings](entries/action.settings.md) | `static/app.js:1657`, `static/app.js:540`, `static/groups-ui.js:20`, `static/groups-ui.js:24`, `static/profile-ui.js:33` |
+| `action.settings-back` | self-evident | [action.settings-back](entries/action.settings-back.md) | `static/app.js:1265`, `static/app.js:1678`, `static/app.js:1937`, `static/app.js:497` |
+| `action.settings-bottom-move` | self-evident | [action.settings-bottom-move](entries/action.settings-bottom-move.md) | `static/app.js:1694`, `static/app.js:182` |
+| `action.settings-bottom-reset` | covered | [action.settings-bottom-reset](entries/action.settings-bottom-reset.md) | `static/app.js:1702`, `static/app.js:182` |
+| `action.settings-close` | self-evident | [action.settings-close](entries/action.settings-close.md) | `static/app.js:1663` |
+| `action.settings-configure` | self-evident | [action.settings-configure](entries/action.settings-configure.md) | `static/app.js:1707`, `static/app.js:464` |
+| `action.settings-data` | self-evident | [action.settings-data](entries/action.settings-data.md) | `static/app-icons.js:36`, `static/app.js:1709` |
+| `action.settings-move` | self-evident | [action.settings-move](entries/action.settings-move.md) | `static/app.js:1704`, `static/app.js:400` |
+| `action.settings-reset` | covered | [action.settings-reset](entries/action.settings-reset.md) | `static/app.js:1706`, `static/app.js:494` |
+| `action.settings-screen-help` | covered | [action.settings-screen-help](entries/action.settings-screen-help.md) | `static/app.js:1646` |
+| `action.settings-section` | self-evident | [action.settings-section](entries/action.settings-section.md) | `static/app.js:154`, `static/app.js:1677`, `static/app.js:365` |
+| `action.settings-workspace-move` | self-evident | [action.settings-workspace-move](entries/action.settings-workspace-move.md) | `static/app.js:1703`, `static/app.js:181` |
+| `action.setup-overview` | covered | [action.setup-overview](entries/action.setup-overview.md) | `static/app.js:1818`, `static/setup.js:160` |
 | `action.setup-reuse-muscles` | covered | [action.setup-reuse-muscles](entries/action.setup-reuse-muscles.md) | `static/setup.js:151` |
-| `action.setup-use-confirm` | covered | [action.setup-use-confirm](entries/action.setup-use-confirm.md) | `static/app.js:1424`, `static/app.js:1808` |
+| `action.setup-use-confirm` | covered | [action.setup-use-confirm](entries/action.setup-use-confirm.md) | `static/app.js:1433`, `static/app.js:1817` |
 | `action.share-` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:10` |
-| `action.share-live-workout` | covered | [action.share-live-workout](entries/action.share-live-workout.md) | `static/sharing.js:575`, `static/sharing.js:76` |
-| `action.share-partner` | covered | [action.share-partner](entries/action.share-partner.md) | `static/sharing.js:41` |
-| `action.share-partner-save` | shared | [action.share-partner](entries/action.share-partner.md) | `static/sharing.js:52` |
-| `action.show-history` | self-evident | [action.show-history](entries/action.show-history.md) | `static/app.js:1459`, `static/app.js:1850` |
-| `action.sort-exercises` | self-evident | [action.sort-exercises](entries/action.sort-exercises.md) | `static/app.js:1014`, `static/app.js:1793` |
-| `action.split-browse` | covered | [action.split-browse](entries/action.split-browse.md) | `static/app.js:1719` |
-| `action.split-download` | covered | [action.split-download](entries/action.split-download.md) | `static/app.js:1324`, `static/app.js:1725` |
-| `action.split-filter` | self-evident | [action.split-filter](entries/action.split-filter.md) | `static/app.js:1723` |
-| `action.split-preview` | covered | [action.split-preview](entries/action.split-preview.md) | `static/app.js:1310`, `static/app.js:1724` |
-| `action.start-empty` | covered | [action.start-empty](entries/action.start-empty.md) | `static/app.js:1753` |
-| `action.start-template` | covered | [action.start-template](entries/action.start-template.md) | `static/app.js:1407`, `static/app.js:1754`, `static/app.js:222` |
-| `action.superset-options` | covered | [action.superset-options](entries/action.superset-options.md) | `static/app.js:1813` |
-| `action.sync-now` | covered | [action.sync-now](entries/action.sync-now.md) | `static/app.js:1705`, `static/app.js:502` |
-| `action.sync-options` | covered | [action.sync-options](entries/action.sync-options.md) | `static/app.js:1701`, `static/app.js:538` |
-| `action.tab` | self-evident | [action.tab](entries/action.tab.md) | `static/app.js:1609`, `static/app.js:1613`, `static/app.js:727` |
-| `action.task-back` | self-evident | [action.task-back](entries/action.task-back.md) | `static/app.js:1260`, `static/app.js:1702`, `static/app.js:1928` |
-| `action.template-add` | covered | [action.template-add](entries/action.template-add.md) | `static/app.js:1717`, `static/app.js:222`, `static/app.js:226`, `static/app.js:812` |
-| `action.template-add-week` | covered | [action.template-add-week](entries/action.template-add-week.md) | `static/app.js:1741` |
-| `action.template-options` | covered | [action.template-options](entries/action.template-options.md) | `static/app.js:1743`, `static/app.js:222` |
-| `action.template-preview` | covered | [action.template-preview](entries/action.template-preview.md) | `static/app.js:1744`, `static/app.js:222` |
-| `action.theme-preview-scheme` | covered | [action.theme-preview-scheme](entries/action.theme-preview-scheme.md) | `static/app.js:1650`, `static/app.js:382` |
-| `action.timer-minus` | self-evident | [action.timer-minus](entries/action.timer-minus.md) | `static/app.js:1194`, `static/app.js:1844` |
-| `action.timer-open` | covered | [action.timer-open](entries/action.timer-open.md) | `static/app.js:1175`, `static/app.js:1846` |
-| `action.timer-plus` | self-evident | [action.timer-plus](entries/action.timer-plus.md) | `static/app.js:1194`, `static/app.js:1843` |
-| `action.timer-stop` | covered | [action.timer-stop](entries/action.timer-stop.md) | `static/app.js:1194`, `static/app.js:1417`, `static/app.js:1845` |
-| `action.toggle-advanced-search` | covered | [action.toggle-advanced-search](entries/action.toggle-advanced-search.md) | `static/app.js:1014`, `static/app.js:1792` |
-| `action.toggle-set` | covered | [action.toggle-set](entries/action.toggle-set.md) | `static/app.js:1188`, `static/app.js:1841` |
-| `action.training-customise` | covered | [action.training-customise](entries/action.training-customise.md) | `static/app.js:1638`, `static/app.js:291` |
-| `action.training-features` | covered | [action.training-features](entries/action.training-features.md) | `static/app.js:1639`, `static/app.js:840` |
-| `action.training-help` | covered | [action.training-help](entries/action.training-help.md) | `static/app.js:1637` |
-| `action.training-view` | covered | [action.training-view](entries/action.training-view.md) | `static/app.js:1636`, `static/app.js:819` |
-| `action.training-views` | covered | [action.training-views](entries/action.training-views.md) | `static/app.js:1635`, `static/app.js:810` |
-| `action.undo-attributions` | not-currently-exposed | [action.undo-attributions](entries/action.undo-attributions.md) | `static/app.js:1491`, `static/app.js:1798` |
-| `action.ungroup-folder` | covered | [action.ungroup-folder](entries/action.ungroup-folder.md) | `static/app.js:1740` |
-| `action.weekly-add` | covered | [action.weekly-add](entries/action.weekly-add.md) | `static/app.js:1715`, `static/weekly-ui.js:23` |
-| `action.weekly-create` | covered | [action.weekly-create](entries/action.weekly-create.md) | `static/app.js:1716` |
-| `action.weekly-review` | covered | [action.weekly-review](entries/action.weekly-review.md) | `static/app.js:1749`, `static/app.js:291`, `static/weekly-review.js:48` |
-| `action.widget-resize` | covered | [action.widget-resize](entries/action.widget-resize.md) | `static/app.js:1677` |
-| `action.widget-resize-set` | covered | [action.widget-resize-set](entries/action.widget-resize-set.md) | `static/app.js:1678` |
-| `action.widget-to-dashboard` | covered | [action.widget-to-dashboard](entries/action.widget-to-dashboard.md) | `static/app.js:1675`, `static/app.js:877` |
-| `action.workout-note` | covered | [action.workout-note](entries/action.workout-note.md) | `static/app.js:1177`, `static/app.js:1771` |
+| `action.share-live-workout` | covered | [action.share-live-workout](entries/action.share-live-workout.md) | `static/sharing.js:585`, `static/sharing.js:78` |
+| `action.share-partner` | covered | [action.share-partner](entries/action.share-partner.md) | `static/sharing.js:43` |
+| `action.share-partner-save` | shared | [action.share-partner](entries/action.share-partner.md) | `static/sharing.js:54` |
+| `action.show-history` | self-evident | [action.show-history](entries/action.show-history.md) | `static/app.js:1468`, `static/app.js:1859` |
+| `action.sort-exercises` | self-evident | [action.sort-exercises](entries/action.sort-exercises.md) | `static/app.js:1014`, `static/app.js:1802` |
+| `action.split-browse` | covered | [action.split-browse](entries/action.split-browse.md) | `static/app.js:1728` |
+| `action.split-download` | covered | [action.split-download](entries/action.split-download.md) | `static/app.js:1333`, `static/app.js:1734` |
+| `action.split-filter` | self-evident | [action.split-filter](entries/action.split-filter.md) | `static/app.js:1732` |
+| `action.split-preview` | covered | [action.split-preview](entries/action.split-preview.md) | `static/app.js:1319`, `static/app.js:1733` |
+| `action.start-empty` | covered | [action.start-empty](entries/action.start-empty.md) | `static/app.js:1762` |
+| `action.start-template` | covered | [action.start-template](entries/action.start-template.md) | `static/app.js:1416`, `static/app.js:1763`, `static/app.js:222` |
+| `action.superset-options` | covered | [action.superset-options](entries/action.superset-options.md) | `static/app.js:1822` |
+| `action.sync-now` | covered | [action.sync-now](entries/action.sync-now.md) | `static/app.js:1714`, `static/app.js:502` |
+| `action.sync-options` | covered | [action.sync-options](entries/action.sync-options.md) | `static/app.js:1710`, `static/app.js:538` |
+| `action.tab` | self-evident | [action.tab](entries/action.tab.md) | `static/app.js:1618`, `static/app.js:1622`, `static/app.js:727` |
+| `action.task-back` | self-evident | [action.task-back](entries/action.task-back.md) | `static/app.js:1267`, `static/app.js:1711`, `static/app.js:1937` |
+| `action.template-add` | covered | [action.template-add](entries/action.template-add.md) | `static/app.js:1726`, `static/app.js:222`, `static/app.js:226`, `static/app.js:812` |
+| `action.template-add-week` | covered | [action.template-add-week](entries/action.template-add-week.md) | `static/app.js:1750` |
+| `action.template-options` | covered | [action.template-options](entries/action.template-options.md) | `static/app.js:1752`, `static/app.js:222` |
+| `action.template-preview` | covered | [action.template-preview](entries/action.template-preview.md) | `static/app.js:1753`, `static/app.js:222` |
+| `action.theme-preview-scheme` | covered | [action.theme-preview-scheme](entries/action.theme-preview-scheme.md) | `static/app.js:1659`, `static/app.js:382` |
+| `action.timer-minus` | self-evident | [action.timer-minus](entries/action.timer-minus.md) | `static/app.js:1194`, `static/app.js:1853` |
+| `action.timer-open` | covered | [action.timer-open](entries/action.timer-open.md) | `static/app.js:1175`, `static/app.js:1855` |
+| `action.timer-plus` | self-evident | [action.timer-plus](entries/action.timer-plus.md) | `static/app.js:1194`, `static/app.js:1852` |
+| `action.timer-stop` | covered | [action.timer-stop](entries/action.timer-stop.md) | `static/app.js:1194`, `static/app.js:1426`, `static/app.js:1854` |
+| `action.toggle-advanced-search` | covered | [action.toggle-advanced-search](entries/action.toggle-advanced-search.md) | `static/app.js:1014`, `static/app.js:1801` |
+| `action.toggle-set` | covered | [action.toggle-set](entries/action.toggle-set.md) | `static/app.js:1188`, `static/app.js:1850` |
+| `action.training-customise` | covered | [action.training-customise](entries/action.training-customise.md) | `static/app.js:1647`, `static/app.js:291` |
+| `action.training-features` | covered | [action.training-features](entries/action.training-features.md) | `static/app.js:1648`, `static/app.js:840` |
+| `action.training-help` | covered | [action.training-help](entries/action.training-help.md) | `static/app.js:1646` |
+| `action.training-view` | covered | [action.training-view](entries/action.training-view.md) | `static/app.js:1645`, `static/app.js:819` |
+| `action.training-views` | covered | [action.training-views](entries/action.training-views.md) | `static/app.js:1644`, `static/app.js:810` |
+| `action.undo-attributions` | not-currently-exposed | [action.undo-attributions](entries/action.undo-attributions.md) | `static/app.js:1500`, `static/app.js:1807` |
+| `action.ungroup-folder` | covered | [action.ungroup-folder](entries/action.ungroup-folder.md) | `static/app.js:1749` |
+| `action.weekly-add` | covered | [action.weekly-add](entries/action.weekly-add.md) | `static/app.js:1724`, `static/weekly-ui.js:23` |
+| `action.weekly-create` | covered | [action.weekly-create](entries/action.weekly-create.md) | `static/app.js:1725` |
+| `action.weekly-review` | covered | [action.weekly-review](entries/action.weekly-review.md) | `static/app.js:1758`, `static/app.js:291`, `static/weekly-review.js:48` |
+| `action.widget-resize` | covered | [action.widget-resize](entries/action.widget-resize.md) | `static/app.js:1686` |
+| `action.widget-resize-set` | covered | [action.widget-resize-set](entries/action.widget-resize-set.md) | `static/app.js:1687` |
+| `action.widget-to-dashboard` | covered | [action.widget-to-dashboard](entries/action.widget-to-dashboard.md) | `static/app.js:1684`, `static/app.js:877` |
+| `action.workout-note` | covered | [action.workout-note](entries/action.workout-note.md) | `static/app.js:1177`, `static/app.js:1780` |
 | `alpha.create` | covered | [alpha.create](entries/alpha.create.md) | `static/accounts.js:101` |
 | `alpha.manage` | covered | [alpha.manage](entries/alpha.manage.md) | `static/accounts.js:100` |
 | `alpha.my-access` | covered | [alpha.my-access](entries/alpha.my-access.md) | `static/accounts.js:101` |
 | `alpha.refresh` | covered | [alpha.refresh](entries/alpha.refresh.md) | `static/accounts.js:101` |
-| `attribute.aboutSetup` | covered | [attribute.aboutSetup](entries/attribute.aboutSetup.md) | `static/app.js:1532` |
+| `attribute.aboutSetup` | covered | [attribute.aboutSetup](entries/attribute.aboutSetup.md) | `static/app.js:1541` |
 | `attribute.analyticsExercise` | covered | [attribute.analyticsExercise](entries/attribute.analyticsExercise.md) | `static/analytics/ui.js:9` |
 | `attribute.analyticsFilter` | covered | [attribute.analyticsFilter](entries/attribute.analyticsFilter.md) | `static/analytics/ui.js:9` |
 | `attribute.analyticsMode` | covered | [attribute.analyticsMode](entries/attribute.analyticsMode.md) | `static/analytics/ui.js:29` |
@@ -483,10 +483,10 @@ This source review inventories static control identities, including reusable hel
 | `attribute.anatomyTarget` | covered | [attribute.anatomyTarget](entries/attribute.anatomyTarget.md) | `static/anatomy/viewer.js:36` |
 | `attribute.anatomyTissues` | covered | [attribute.anatomyTissues](entries/attribute.anatomyTissues.md) | `static/anatomy/viewer.js:36` |
 | `attribute.anatomyView` | covered | [attribute.anatomyView](entries/attribute.anatomyView.md) | `static/anatomy/viewer.js:44` |
-| `attribute.attachmentSearch` | covered | [attribute.attachmentSearch](entries/attribute.attachmentSearch.md) | `static/sharing.js:478` |
-| `attribute.attributionQuery` | not-currently-exposed | [attribute.attributionQuery](entries/attribute.attributionQuery.md) | `static/app.js:1491` |
-| `attribute.attributionScope` | not-currently-exposed | [attribute.attributionScope](entries/attribute.attributionScope.md) | `static/app.js:1491` |
-| `attribute.attributionSelect` | not-currently-exposed | [attribute.attributionSelect](entries/attribute.attributionSelect.md) | `static/app.js:1491` |
+| `attribute.attachmentSearch` | covered | [attribute.attachmentSearch](entries/attribute.attachmentSearch.md) | `static/sharing.js:485` |
+| `attribute.attributionQuery` | not-currently-exposed | [attribute.attributionQuery](entries/attribute.attributionQuery.md) | `static/app.js:1500` |
+| `attribute.attributionScope` | not-currently-exposed | [attribute.attributionScope](entries/attribute.attributionScope.md) | `static/app.js:1500` |
+| `attribute.attributionSelect` | not-currently-exposed | [attribute.attributionSelect](entries/attribute.attributionSelect.md) | `static/app.js:1500` |
 | `attribute.avatarUpload` | covered | [attribute.avatarUpload](entries/attribute.avatarUpload.md) | `static/profile-ui.js:83` |
 | `attribute.axo.cancel` | self-evident | [attribute.axo.cancel](entries/attribute.axo.cancel.md) | `static/flourish-studio.js:42` |
 | `attribute.axo.controls` | self-evident | [attribute.axo.controls](entries/attribute.axo.controls.md) | `static/flourish-studio.js:42` |
@@ -528,8 +528,8 @@ This source review inventories static control identities, including reusable hel
 | `attribute.collectionRole` | covered | [attribute.collectionRole](entries/attribute.collectionRole.md) | `static/app.js:1110` |
 | `attribute.contactPhotoUpload` | covered | [attribute.contactPhotoUpload](entries/attribute.contactPhotoUpload.md) | `static/friend-profile.js:26` |
 | `attribute.dashboardSearch` | self-evident | [attribute.dashboardSearch](entries/attribute.dashboardSearch.md) | `static/dashboard-browser.js:165` |
-| `attribute.detailAll` | self-evident | [attribute.detailAll](entries/attribute.detailAll.md) | `static/app.js:1517` |
-| `attribute.detailSetup` | covered | [attribute.detailSetup](entries/attribute.detailSetup.md) | `static/app.js:1517` |
+| `attribute.detailAll` | self-evident | [attribute.detailAll](entries/attribute.detailAll.md) | `static/app.js:1526` |
+| `attribute.detailSetup` | covered | [attribute.detailSetup](entries/attribute.detailSetup.md) | `static/app.js:1526` |
 | `attribute.editorField.folder` | shared | [attribute.editorField](entries/attribute.editorField.md) | `static/app.js:1180` |
 | `attribute.editorField.name` | shared | [attribute.editorField](entries/attribute.editorField.md) | `static/app.js:1181` |
 | `attribute.editorField.notes` | shared | [attribute.editorField](entries/attribute.editorField.md) | `static/app.js:1176` |
@@ -566,12 +566,12 @@ This source review inventories static control identities, including reusable hel
 | `attribute.groupsEnabled` | covered | [attribute.groupsEnabled](entries/attribute.groupsEnabled.md) | `static/groups-ui.js:376` |
 | `attribute.groupsRestore` | covered | [attribute.groupsRestore](entries/attribute.groupsRestore.md) | `static/groups-ui.js:375` |
 | `attribute.id.equipment-search` | shared | [attribute.equipmentSearch](entries/attribute.equipmentSearch.md) | `static/setup.js:116` |
-| `attribute.id.friend-message-draft` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:374` |
+| `attribute.id.friend-message-draft` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:376` |
 | `attribute.id.native-demo-name` | covered | [attribute.id.native-demo-name](entries/attribute.id.native-demo-name.md) | `static/app.js:409` |
 | `attribute.id.onboarding-screen` | shared | [attribute.onboardingScreen](entries/attribute.onboardingScreen.md) | `static/onboarding.js:64` |
 | `attribute.id.settings-search` | shared | [topic.search](entries/topic.search.md) | `static/app.js:341` |
 | `attribute.id.setup-screen` | covered | [attribute.id.setup-screen](entries/attribute.id.setup-screen.md) | `static/setup-preview.js:205` |
-| `attribute.id.split-phase` | covered | [attribute.id.split-phase](entries/attribute.id.split-phase.md) | `static/app.js:1324` |
+| `attribute.id.split-phase` | covered | [attribute.id.split-phase](entries/attribute.id.split-phase.md) | `static/app.js:1333` |
 | `attribute.id.theme-browser-search` | shared | [topic.theme-search](entries/topic.theme-search.md) | `static/app.js:389` |
 | `attribute.id.theme-browser-sort` | shared | [topic.theme-sort](entries/topic.theme-sort.md) | `static/app.js:389` |
 | `attribute.id.wk-template-search` | shared | [attribute.weeklySearch](entries/attribute.weeklySearch.md) | `static/weekly-ui.js:51` |
@@ -620,7 +620,7 @@ This source review inventories static control identities, including reusable hel
 | `attribute.inspectionGroup` | shared | [attribute.inspectionOpen](entries/attribute.inspectionOpen.md) | `static/anatomy/group-inspection.js:65` |
 | `attribute.inspectionTab` | shared | [attribute.inspectionOpen](entries/attribute.inspectionOpen.md) | `static/anatomy/group-inspection.js:63` |
 | `attribute.libraryEquipment` | shared | [action.equipment-manage](entries/action.equipment-manage.md) | `static/setup.js:94` |
-| `attribute.librarySelect` | self-evident | [attribute.librarySelect](entries/attribute.librarySelect.md) | `static/app.js:1333` |
+| `attribute.librarySelect` | self-evident | [attribute.librarySelect](entries/attribute.librarySelect.md) | `static/app.js:1342` |
 | `attribute.mappingEmpty` | covered | [attribute.mappingEmpty](entries/attribute.mappingEmpty.md) | `static/mapping-ui.js:267`, `static/mapping-ui.js:294` |
 | `attribute.mappingFind` | shared | [action.mapping-row](entries/action.mapping-row.md) | `static/mapping-ui.js:265` |
 | `attribute.mappingFractional` | covered | [attribute.mappingFractional](entries/attribute.mappingFractional.md) | `static/mapping-ui.js:300` |
@@ -634,7 +634,7 @@ This source review inventories static control identities, including reusable hel
 | `attribute.mergeOperation.expand` | shared | [attribute.mergeOperation](entries/attribute.mergeOperation.md) | `static/focus-widgets.js:134` |
 | `attribute.mergeSearch` | shared | [action.dashboard-merge](entries/action.dashboard-merge.md) | `static/widget-editor.js:53` |
 | `attribute.mergeWidget` | covered | [attribute.mergeWidget](entries/attribute.mergeWidget.md) | `static/focus-widgets.js:134` |
-| `attribute.messageUrl` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:519` |
+| `attribute.messageUrl` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:527` |
 | `attribute.name.adaptive_day` | covered | [attribute.name.adaptive_day](entries/attribute.name.adaptive_day.md) | `static/adaptive-ui.js:8` |
 | `attribute.name.adaptive_source` | covered | [attribute.name.adaptive_source](entries/attribute.name.adaptive_source.md) | `static/adaptive-ui.js:8` |
 | `attribute.name.adaptive_targets` | covered | [attribute.name.adaptive_targets](entries/attribute.name.adaptive_targets.md) | `static/adaptive-ui.js:8` |
@@ -648,17 +648,17 @@ This source review inventories static control identities, including reusable hel
 | `attribute.name.description` | self-evident | [attribute.name.description](entries/attribute.name.description.md) | `static/groups-ui.js:386` |
 | `attribute.name.discipline_mode` | covered | [attribute.name.discipline_mode](entries/attribute.name.discipline_mode.md) | `static/disciplines.js:32` |
 | `attribute.name.disciplines` | covered | [attribute.name.disciplines](entries/attribute.name.disciplines.md) | `static/disciplines.js:32` |
-| `attribute.name.duration_minutes` | covered | [attribute.name.duration_minutes](entries/attribute.name.duration_minutes.md) | `static/app.js:1473` |
+| `attribute.name.duration_minutes` | covered | [attribute.name.duration_minutes](entries/attribute.name.duration_minutes.md) | `static/app.js:1482` |
 | `attribute.name.effort_value` | covered | [attribute.name.effort_value](entries/attribute.name.effort_value.md) | `static/app.js:1043` |
 | `attribute.name.end` | covered | [attribute.name.end](entries/attribute.name.end.md) | `static/anatomy/range-picker.js:25` |
-| `attribute.name.ended` | covered | [attribute.name.ended](entries/attribute.name.ended.md) | `static/app.js:1447` |
+| `attribute.name.ended` | covered | [attribute.name.ended](entries/attribute.name.ended.md) | `static/app.js:1456` |
 | `attribute.name.energyUnit` | covered | [attribute.name.energyUnit](entries/attribute.name.energyUnit.md) | `static/nutrition-ui.js:31` |
-| `attribute.name.execution_control` | covered | [attribute.name.execution_control](entries/attribute.name.execution_control.md) | `static/app.js:1421` |
-| `attribute.name.execution_note` | covered | [attribute.name.execution_note](entries/attribute.name.execution_note.md) | `static/app.js:1421` |
-| `attribute.name.execution_pattern` | covered | [attribute.name.execution_pattern](entries/attribute.name.execution_pattern.md) | `static/app.js:1421` |
-| `attribute.name.execution_range` | covered | [attribute.name.execution_range](entries/attribute.name.execution_range.md) | `static/app.js:1421` |
+| `attribute.name.execution_control` | covered | [attribute.name.execution_control](entries/attribute.name.execution_control.md) | `static/app.js:1430` |
+| `attribute.name.execution_note` | covered | [attribute.name.execution_note](entries/attribute.name.execution_note.md) | `static/app.js:1430` |
+| `attribute.name.execution_pattern` | covered | [attribute.name.execution_pattern](entries/attribute.name.execution_pattern.md) | `static/app.js:1430` |
+| `attribute.name.execution_range` | covered | [attribute.name.execution_range](entries/attribute.name.execution_range.md) | `static/app.js:1430` |
 | `attribute.name.exerciseId` | covered | [attribute.name.exerciseId](entries/attribute.name.exerciseId.md) | `static/groups-ui.js:288`, `static/needs-widgets.js:31` |
-| `attribute.name.folder` | self-evident | [attribute.name.folder](entries/attribute.name.folder.md) | `static/app.js:1402` |
+| `attribute.name.folder` | self-evident | [attribute.name.folder](entries/attribute.name.folder.md) | `static/app.js:1411` |
 | `attribute.name.friends` | covered | [attribute.name.friends](entries/attribute.name.friends.md) | `static/groups-ui.js:186` |
 | `attribute.name.full_name` | self-evident | [attribute.name.full_name](entries/attribute.name.full_name.md) | `static/profile-ui.js:38`, `static/profile-ui.js:55` |
 | `attribute.name.goal` | covered | [attribute.name.goal](entries/attribute.name.goal.md) | `static/groups-ui.js:342` |
@@ -668,14 +668,14 @@ This source review inventories static control identities, including reusable hel
 | `attribute.name.join` | covered | [attribute.name.join](entries/attribute.name.join.md) | `static/groups-ui.js:373` |
 | `attribute.name.kind` | covered | [attribute.name.kind](entries/attribute.name.kind.md) | `static/groups-ui.js:372` |
 | `attribute.name.layoutTitle` | covered | [attribute.name.layoutTitle](entries/attribute.name.layoutTitle.md) | `static/dashboard-presets.js:118` |
-| `attribute.name.measurement` | covered | [attribute.name.measurement](entries/attribute.name.measurement.md) | `static/app.js:1515` |
+| `attribute.name.measurement` | covered | [attribute.name.measurement](entries/attribute.name.measurement.md) | `static/app.js:1524` |
 | `attribute.name.minReps` | covered | [attribute.name.minReps](entries/attribute.name.minReps.md) | `static/groups-ui.js:372` |
 | `attribute.name.mode` | covered | [attribute.name.mode](entries/attribute.name.mode.md) | `static/groups-ui.js:342` |
 | `attribute.name.movement_family` | covered | [attribute.name.movement_family](entries/attribute.name.movement_family.md) | `static/classification.js:42`, `static/classification.js:47` |
-| `attribute.name.muscle_parent_id` | covered | [attribute.name.muscle_parent_id](entries/attribute.name.muscle_parent_id.md) | `static/app.js:1513` |
-| `attribute.name.name` | self-evident | [attribute.name.name](entries/attribute.name.name.md) | `static/accounts.js:111`, `static/adaptive-ui.js:8`, `static/app.js:1402`, `static/app.js:1403`, `static/app.js:1405`, `static/app.js:1461`, `static/app.js:1515`, `static/nutrition-ui.js:24`, `static/weekly-ui.js:50` |
+| `attribute.name.muscle_parent_id` | covered | [attribute.name.muscle_parent_id](entries/attribute.name.muscle_parent_id.md) | `static/app.js:1522` |
+| `attribute.name.name` | self-evident | [attribute.name.name](entries/attribute.name.name.md) | `static/accounts.js:111`, `static/adaptive-ui.js:8`, `static/app.js:1411`, `static/app.js:1412`, `static/app.js:1414`, `static/app.js:1470`, `static/app.js:1524`, `static/nutrition-ui.js:24`, `static/weekly-ui.js:50` |
 | `attribute.name.note` | covered | [attribute.name.note](entries/attribute.name.note.md) | `static/groups-ui.js:317`, `static/needs-widgets.js:44` |
-| `attribute.name.notes` | self-evident | [attribute.name.notes](entries/attribute.name.notes.md) | `static/app.js:1515`, `static/weekly-ui.js:50` |
+| `attribute.name.notes` | self-evident | [attribute.name.notes](entries/attribute.name.notes.md) | `static/app.js:1524`, `static/weekly-ui.js:50` |
 | `attribute.name.options` | covered | [attribute.name.options](entries/attribute.name.options.md) | `static/groups-ui.js:420` |
 | `attribute.name.phase_id` | covered | [attribute.name.phase_id](entries/attribute.name.phase_id.md) | `static/weekly-ui.js:50` |
 | `attribute.name.plan_id` | covered | [attribute.name.plan_id](entries/attribute.name.plan_id.md) | `static/weekly-ui.js:51` |
@@ -687,18 +687,18 @@ This source review inventories static control identities, including reusable hel
 | `attribute.name.profile_name` | self-evident | [attribute.name.profile_name](entries/attribute.name.profile_name.md) | `static/profile-ui.js:38`, `static/profile-ui.js:55` |
 | `attribute.name.records` | covered | [attribute.name.records](entries/attribute.name.records.md) | `static/groups-ui.js:186` |
 | `attribute.name.reviewDay` | covered | [attribute.name.reviewDay](entries/attribute.name.reviewDay.md) | `static/groups-ui.js:317` |
-| `attribute.name.save_template` | covered | [attribute.name.save_template](entries/attribute.name.save_template.md) | `static/app.js:1465` |
-| `attribute.name.seconds` | covered | [attribute.name.seconds](entries/attribute.name.seconds.md) | `static/app.js:1416` |
+| `attribute.name.save_template` | covered | [attribute.name.save_template](entries/attribute.name.save_template.md) | `static/app.js:1474` |
+| `attribute.name.seconds` | covered | [attribute.name.seconds](entries/attribute.name.seconds.md) | `static/app.js:1425` |
 | `attribute.name.setup-dashboard` | covered | [attribute.name.setup-dashboard](entries/attribute.name.setup-dashboard.md) | `static/setup-preview.js:35` |
 | `attribute.name.social_audience` | covered | [attribute.name.social_audience](entries/attribute.name.social_audience.md) | `static/groups-ui.js:200` |
 | `attribute.name.source` | covered | [attribute.name.source](entries/attribute.name.source.md) | `static/nutrition-ui.js:31` |
 | `attribute.name.start` | covered | [attribute.name.start](entries/attribute.name.start.md) | `static/anatomy/range-picker.js:25` |
 | `attribute.name.startDay` | covered | [attribute.name.startDay](entries/attribute.name.startDay.md) | `static/groups-ui.js:373` |
-| `attribute.name.started` | covered | [attribute.name.started](entries/attribute.name.started.md) | `static/app.js:1447` |
+| `attribute.name.started` | covered | [attribute.name.started](entries/attribute.name.started.md) | `static/app.js:1456` |
 | `attribute.name.target` | covered | [attribute.name.target](entries/attribute.name.target.md) | `static/groups-ui.js:372` |
 | `attribute.name.templateId` | covered | [attribute.name.templateId](entries/attribute.name.templateId.md) | `static/groups-ui.js:317` |
-| `attribute.name.template_action` | covered | [attribute.name.template_action](entries/attribute.name.template_action.md) | `static/app.js:1465` |
-| `attribute.name.tempo` | covered | [attribute.name.tempo](entries/attribute.name.tempo.md) | `static/app.js:1423` |
+| `attribute.name.template_action` | covered | [attribute.name.template_action](entries/attribute.name.template_action.md) | `static/app.js:1474` |
+| `attribute.name.tempo` | covered | [attribute.name.tempo](entries/attribute.name.tempo.md) | `static/app.js:1432` |
 | `attribute.name.theme` | self-evident | [attribute.name.theme](entries/attribute.name.theme.md) | `static/groups-ui.js:386` |
 | `attribute.name.title` | self-evident | [attribute.name.title](entries/attribute.name.title.md) | `static/groups-ui.js:372`, `static/groups-ui.js:386`, `static/groups-ui.js:420` |
 | `attribute.name.unit` | covered | [attribute.name.unit](entries/attribute.name.unit.md) | `static/groups-ui.js:372` |
@@ -713,7 +713,7 @@ This source review inventories static control identities, including reusable hel
 | `attribute.onboardingField` | covered | [attribute.onboardingField](entries/attribute.onboardingField.md) | `static/onboarding.js:30`, `static/onboarding.js:31`, `static/onboarding.js:32` |
 | `attribute.onboardingField.reminders` | shared | [attribute.onboardingField](entries/attribute.onboardingField.md) | `static/onboarding.js:53` |
 | `attribute.onboardingScreen` | covered | [attribute.onboardingScreen](entries/attribute.onboardingScreen.md) | `static/onboarding.js:64` |
-| `attribute.packGoal` | covered | [attribute.packGoal](entries/attribute.packGoal.md) | `static/app.js:1310` |
+| `attribute.packGoal` | covered | [attribute.packGoal](entries/attribute.packGoal.md) | `static/app.js:1319` |
 | `attribute.pageSwipe.ignore` | shared | [action.widget-resize](entries/action.widget-resize.md) | `static/widget-editor.js:56` |
 | `attribute.pickerSuperset` | covered | [attribute.pickerSuperset](entries/attribute.pickerSuperset.md) | `static/app.js:1085` |
 | `attribute.plChosenWeek` | self-evident | [attribute.plChosenWeek](entries/attribute.plChosenWeek.md) | `static/planner-ui.js:89` |
@@ -739,9 +739,9 @@ This source review inventories static control identities, including reusable hel
 | `attribute.plSetScale` | covered | [attribute.plSetScale](entries/attribute.plSetScale.md) | `static/planner-ui.js:65` |
 | `attribute.plTempo` | covered | [attribute.plTempo](entries/attribute.plTempo.md) | `static/planner-ui.js:65` |
 | `attribute.plWeek` | self-evident | [attribute.plWeek](entries/attribute.plWeek.md) | `static/planner-ui.js:59` |
-| `attribute.planChoice` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:506` |
-| `attribute.planFriend` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:505` |
-| `attribute.planMessage` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:485`, `static/sharing.js:507` |
+| `attribute.planChoice` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:513` |
+| `attribute.planFriend` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:512` |
+| `attribute.planMessage` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:492`, `static/sharing.js:514` |
 | `attribute.presenceCode` | covered | [attribute.presenceCode](entries/attribute.presenceCode.md) | `static/friend-presence.js:73` |
 | `attribute.presenceSharing` | covered | [attribute.presenceSharing](entries/attribute.presenceSharing.md) | `static/friend-presence.js:73` |
 | `attribute.presetFilter` | self-evident | [attribute.presetFilter](entries/attribute.presetFilter.md) | `static/dashboard-presets.js:30` |
@@ -764,7 +764,7 @@ This source review inventories static control identities, including reusable hel
 | `attribute.recoveryStep.-1` | shared | [attribute.recoveryMuscle](entries/attribute.recoveryMuscle.md) | `static/anatomy/viewer.js:99` |
 | `attribute.recoveryStep.1` | shared | [attribute.recoveryMuscle](entries/attribute.recoveryMuscle.md) | `static/anatomy/viewer.js:99` |
 | `attribute.reorderHandle` | covered | [attribute.reorderHandle](entries/attribute.reorderHandle.md) | `static/reorder.js:13` |
-| `attribute.reportReason` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:255` |
+| `attribute.reportReason` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:257` |
 | `attribute.search.collection` | covered | [attribute.search.collection](entries/attribute.search.collection.md) | `static/app.js:1110` |
 | `attribute.search.library` | self-evident | [attribute.search.library](entries/attribute.search.library.md) | `static/app.js:1115` |
 | `attribute.search.picker` | self-evident | [attribute.search.picker](entries/attribute.search.picker.md) | `static/app.js:1085` |
@@ -787,13 +787,13 @@ This source review inventories static control identities, including reusable hel
 | `attribute.setupTool` | covered | [attribute.setupTool](entries/attribute.setupTool.md) | `static/setup-preview.js:114`, `static/setup-preview.js:131` |
 | `attribute.setupUnit` | covered | [attribute.setupUnit](entries/attribute.setupUnit.md) | `static/setup.js:128` |
 | `attribute.setupValue` | covered | [attribute.setupValue](entries/attribute.setupValue.md) | `static/setup.js:155` |
-| `attribute.sharePeer` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:277` |
-| `attribute.shareQuery` | covered | [attribute.shareQuery](entries/attribute.shareQuery.md) | `static/sharing.js:452` |
-| `attribute.shareVenue` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:276` |
+| `attribute.sharePeer` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:279` |
+| `attribute.shareQuery` | covered | [attribute.shareQuery](entries/attribute.shareQuery.md) | `static/sharing.js:459` |
+| `attribute.shareVenue` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:278` |
 | `attribute.size` | shared | [action.widget-resize](entries/action.widget-resize.md) | `static/widget-editor.js:132` |
 | `attribute.sizeOwner` | shared | [action.widget-resize](entries/action.widget-resize.md) | `static/widget-editor.js:56` |
-| `attribute.supersetEx` | covered | [attribute.supersetEx](entries/attribute.supersetEx.md) | `static/app.js:1418` |
-| `attribute.trainingPartner` | shared | [action.share-partner](entries/action.share-partner.md) | `static/sharing.js:51` |
+| `attribute.supersetEx` | covered | [attribute.supersetEx](entries/attribute.supersetEx.md) | `static/app.js:1427` |
+| `attribute.trainingPartner` | shared | [action.share-partner](entries/action.share-partner.md) | `static/sharing.js:53` |
 | `attribute.unitSystem` | covered | [attribute.unitSystem](entries/attribute.unitSystem.md) | `static/app.js:1190`, `static/planner-ui.js:66` |
 | `attribute.weeklyPhase` | covered | [attribute.weeklyPhase](entries/attribute.weeklyPhase.md) | `static/weekly-ui.js:41` |
 | `attribute.weeklySearch` | self-evident | [attribute.weeklySearch](entries/attribute.weeklySearch.md) | `static/weekly-ui.js:51` |
@@ -827,16 +827,16 @@ This source review inventories static control identities, including reusable hel
 | `form.adaptive-form` | covered | [form.adaptive-form](entries/form.adaptive-form.md) | `static/adaptive-ui.js:8` |
 | `form.alpha-login` | shared | [alpha.login](entries/alpha.login.md) | `static/accounts.js:39` |
 | `form.dashboard-preset-form` | covered | [form.dashboard-preset-form](entries/form.dashboard-preset-form.md) | `static/dashboard-presets.js:118` |
-| `form.date-form` | covered | [form.date-form](entries/form.date-form.md) | `static/app.js:1447` |
-| `form.duration-form` | covered | [form.duration-form](entries/form.duration-form.md) | `static/app.js:1399` |
+| `form.date-form` | covered | [form.date-form](entries/form.date-form.md) | `static/app.js:1456` |
+| `form.duration-form` | covered | [form.duration-form](entries/form.duration-form.md) | `static/app.js:1408` |
 | `form.effort-form` | covered | [form.effort-form](entries/form.effort-form.md) | `static/app.js:1043` |
 | `form.equipment-profile-form` | covered | [form.equipment-profile-form](entries/form.equipment-profile-form.md) | `static/setup.js:128` |
 | `form.equipment-setup-form` | covered | [form.equipment-setup-form](entries/form.equipment-setup-form.md) | `static/setup.js:155` |
-| `form.execution-form` | covered | [form.execution-form](entries/form.execution-form.md) | `static/app.js:1421` |
-| `form.exercise-form` | covered | [form.exercise-form](entries/form.exercise-form.md) | `static/app.js:1515` |
-| `form.finish-form` | covered | [form.finish-form](entries/form.finish-form.md) | `static/app.js:1460` |
+| `form.execution-form` | covered | [form.execution-form](entries/form.execution-form.md) | `static/app.js:1430` |
+| `form.exercise-form` | covered | [form.exercise-form](entries/form.exercise-form.md) | `static/app.js:1524` |
+| `form.finish-form` | covered | [form.finish-form](entries/form.finish-form.md) | `static/app.js:1469` |
 | `form.focus-weight-form` | covered | [form.focus-weight-form](entries/form.focus-weight-form.md) | `static/focus-widgets.js:136` |
-| `form.folder-form` | covered | [form.folder-form](entries/form.folder-form.md) | `static/app.js:1403` |
+| `form.folder-form` | covered | [form.folder-form](entries/form.folder-form.md) | `static/app.js:1412` |
 | `form.groups-goal-form` | covered | [form.groups-goal-form](entries/form.groups-goal-form.md) | `static/groups-ui.js:372` |
 | `form.groups-goal-start-form` | covered | [form.groups-goal-start-form](entries/form.groups-goal-start-form.md) | `static/groups-ui.js:295` |
 | `form.groups-goal-widget-form` | covered | [form.groups-goal-widget-form](entries/form.groups-goal-widget-form.md) | `static/groups-ui.js:342` |
@@ -853,10 +853,10 @@ This source review inventories static control identities, including reusable hel
 | `form.preset-bulk-form` | covered | [form.preset-bulk-form](entries/form.preset-bulk-form.md) | `static/dashboard-presets.js:52` |
 | `form.profile-form` | covered | [form.profile-form](entries/form.profile-form.md) | `static/profile-ui.js:55` |
 | `form.profile-inline-form` | self-evident | [form.profile-inline-form](entries/form.profile-inline-form.md) | `static/profile-ui.js:38` |
-| `form.rename-folder-form` | covered | [form.rename-folder-form](entries/form.rename-folder-form.md) | `static/app.js:1405` |
-| `form.rest-form` | covered | [form.rest-form](entries/form.rest-form.md) | `static/app.js:1416` |
-| `form.template-form` | covered | [form.template-form](entries/form.template-form.md) | `static/app.js:1402` |
-| `form.tempo-form` | covered | [form.tempo-form](entries/form.tempo-form.md) | `static/app.js:1423` |
+| `form.rename-folder-form` | covered | [form.rename-folder-form](entries/form.rename-folder-form.md) | `static/app.js:1414` |
+| `form.rest-form` | covered | [form.rest-form](entries/form.rest-form.md) | `static/app.js:1425` |
+| `form.template-form` | covered | [form.template-form](entries/form.template-form.md) | `static/app.js:1411` |
+| `form.tempo-form` | covered | [form.tempo-form](entries/form.tempo-form.md) | `static/app.js:1432` |
 | `form.weekly-assignment-form` | covered | [form.weekly-assignment-form](entries/form.weekly-assignment-form.md) | `static/weekly-ui.js:51` |
 | `form.weekly-plan-form` | covered | [form.weekly-plan-form](entries/form.weekly-plan-form.md) | `static/weekly-ui.js:50` |
 | `import.accept` | covered | [import.accept](entries/import.accept.md) | `static/import-ui.js:117`, `static/import-ui.js:134` |

@@ -128,6 +128,62 @@ function enter(node,key,channel='screen'){
  animate(node,[{opacity,transform:`translateY(${distance}px)`},{opacity:1,transform:'translateY(0)'}],{duration:duration*(1-progress),easing:'cubic-bezier(.2,.7,.2,1)'});
 }
 function settle(node,key,channel='screen'){tracks.set(channel,{key,start:clock()-1000});}
+// Message pages share one sheet. Only its heading, scroll area and footer move.
+// A clipped, inert copy keeps the other page visible without moving the grabber,
+// duplicating live controls in the modal root or intercepting the next tap.
+let messageSlide=null;
+function cancelMessageSlide(){messageSlide?.cancel();}
+function slideMessage(panel,snapshot,direction=0){
+ cancelMessageSlide();
+ const source=snapshot?.content.querySelector('.sheet');
+ if(!panel||!source||reduced()||!panel.animate)return;
+ const box=panel.getBoundingClientRect(),width=box.width;
+ const frame=document.createElement('div'),copy=source.cloneNode(true);
+ frame.className='message-slide-copy';frame.inert=true;frame.setAttribute('aria-hidden','true');
+ Object.assign(frame.style,{top:box.top+'px',left:box.left+'px',width:width+'px',height:box.height+'px',borderRadius:getComputedStyle(panel).borderRadius});
+ for(const node of copy.querySelectorAll('dialog'))node.remove();
+ // Keep the help marker so the shared header observer does not add a second icon.
+ for(const node of copy.querySelectorAll('[data-action]:not([data-action=screen-help])'))node.removeAttribute('data-action');
+ for(const node of copy.querySelectorAll('[id],[data-focus],[autofocus]')){
+  for(const name of ['id','data-focus','autofocus'])node.removeAttribute(name);
+ }
+ frame.append(copy);document.body.append(frame);
+ copy.querySelector('.sheet-content').scrollTop=snapshot.sheetScroll;
+ const parts=[...panel.querySelectorAll(':scope>.sheet-drag-region>.sheet-heading,:scope>.sheet-content,:scope>.sheet-footer')];
+ const animations=[];
+ // A drag starts with the live page in place and its parent to the left.
+ const gap=direction===-1?width:-width;
+ let offset=direction*width;
+ function move(distance){
+  offset=distance;
+  for(const node of parts)node.style.translate=distance+'px 0';
+  copy.style.translate=(distance+gap)+'px 0';
+ }
+ function cancel(){
+  if(messageSlide!==slide)return;
+  messageSlide=null;
+  for(const a of animations)a.cancel();
+  for(const node of parts)node.style.removeProperty('translate');
+  frame.remove();
+ }
+ async function finish(destination){
+  const duration=pageDuration*Math.min(1,Math.abs(destination-offset)/width);
+  if(duration>0&&!reduced()){
+   for(const node of [...parts,copy]){
+    const end=destination+(node===copy?gap:0);
+    animations.push(animate(node,[{translate:node.style.translate},{translate:end+'px 0'}],
+     {id:'message-slide',duration,easing:pageEasing,fill:'both'}));
+   }
+   try{await animations[0].finished;}catch{cancel();return false;}
+  }
+  if(messageSlide!==slide)return false;
+  cancel();return true;
+ }
+ const slide={move,cancel,finish};messageSlide=slide;
+ move(offset);
+ if(direction)void finish(0);
+ return slide;
+}
 function insert(node){
  if(!node||reduced()||typeof node.animate!=='function')return;
  const style=getComputedStyle(node),height=node.getBoundingClientRect().height;
@@ -406,5 +462,5 @@ window.visualViewport?.addEventListener('resize',scheduleHeader,{passive:true});
 motionQuery?.addEventListener?.('change',applyPreference);
 document.fonts?.ready.then(scheduleHeader);
 try{configure(JSON.parse(localStorage.getItem('workout.settings')||'{}').motion);}catch{configure('system');}
-window.WorkoutMotion=Object.freeze({changingPage,interruptPageForPopup,navigatePage,releasePageSnapshot,enter,moveMenu,settle,insert,revealWidget,reset,dismiss,cancelDismiss,sheetBusy,bindHeader,configure,reduced,beginTab,moveTab,endTab,holdTab,tabState,tabBusy,cancelTab,completeTab,dashboardEdit,cancelDashboardEdit});
+window.WorkoutMotion=Object.freeze({slideMessage,cancelMessageSlide,changingPage,interruptPageForPopup,navigatePage,releasePageSnapshot,enter,moveMenu,settle,insert,revealWidget,reset,dismiss,cancelDismiss,sheetBusy,bindHeader,configure,reduced,beginTab,moveTab,endTab,holdTab,tabState,tabBusy,cancelTab,completeTab,dashboardEdit,cancelDashboardEdit});
 })();
