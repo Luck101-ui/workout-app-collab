@@ -529,6 +529,13 @@
 .message-empty .secondary{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:44px;padding-inline:18px;border-radius:999px}
 .message-sheet .message-entry[data-side=out]{background:var(--blue-soft);border-bottom-right-radius:5px}
 .message-entry a{color:var(--text);text-decoration:underline}
+.attachment-results{display:grid;gap:20px;overflow-wrap:anywhere}
+.attachment-results h3{margin:2px 0 9px;font-size:1rem}
+.attachment-list{background:var(--deep);border-radius:var(--card-radius,18px);padding:0 14px}
+.attachment-choice{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 0;color:var(--text);text-align:left}
+.attachment-choice+.attachment-choice{border-top:1px solid var(--line)}
+.attachment-choice>.icon{width:17px;height:17px;color:var(--muted);transform:rotate(-90deg)}
+.attachment-choice:active strong{color:var(--blue)}
 [data-recipients] .friends-letter-index{top:0}
 [data-recipients] .friend-open>.icon{width:24px;height:24px}
 dialog.attachment-menu:not([open]){display:none}

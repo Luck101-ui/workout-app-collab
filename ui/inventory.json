@@ -1830,7 +1830,37 @@
         "static/weekly-ui.js"
       ]
     },
+    "attachment-choice": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
+      ]
+    },
+    "attachment-list": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
+      ]
+    },
     "attachment-menu": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
+      ]
+    },
+    "attachment-results": {
       "definitions": [
         "static/groups.css"
       ],
@@ -6137,7 +6167,8 @@
       "owner": "ui.social",
       "references": [
         "static/groups-ui.js",
-        "static/groups.css"
+        "static/groups.css",
+        "static/sharing.js"
       ]
     },
     "friends-contacts": {
@@ -19305,6 +19336,7 @@
       "status": "catalogued",
       "tests": [
         "tests/test_library_browser.cjs",
+        "tests/test_friend_profiles_browser.cjs",
         "tests/test_history_import_browser.cjs",
         "tests/test_friend_presence_browser.cjs",
         "tests/test_library_mine_browser.cjs"
@@ -19615,7 +19647,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 223,
+      "classCount": 226,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",

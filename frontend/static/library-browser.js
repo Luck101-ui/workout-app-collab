@@ -27,6 +27,24 @@ function presetSource(x,kind){
  if(!match||(kind==='weekly'?!!match[3]:!match[3]))return null;
  return {pack:library().packs.find(p=>p.id===match[1]),version:Number(match[2]),index:match[4]===undefined?null:Number(match[4])};
 }
+// Attachments can use a downloaded pack without installing a copy in Training.
+// A saved item takes precedence, including its edits or archive state.
+function attachmentItems(kind){
+ const L=library(),weekly=kind==='weekly',data=dataset();
+ const records=data[weekly?'weekly_plans':'templates']||[],ids=new Set(records.map(x=>x.id));
+ const items=records.filter(x=>!x.deleted&&!x.archived&&!x.adaptive).map(x=>({
+  id:x.id,name:x.name,count:weekly?x.slots.length:x.exercises.length,
+  group:x.id.startsWith('shared-')?'friends':presetSource(x,kind)?'library':'created',
+  detail:weekly?'':x.folder,record:x
+ }));
+ for(const x of weekly?L.packs:L.singles){
+  const pack=weekly?x:x.pack,base=L.recordId(pack);
+  if(!L.isDownloaded(pack.id))continue;
+  if(weekly?ids.has(base):ids.has(base+'-single-'+x.index)||ids.has(base+'-day-'+x.index))continue;
+  items.push({id:x.id,name:x.name,group:'downloads',count:weekly?x.days.length:x.exercises.length,detail:weekly?pack.goal:pack.name});
+ }
+ return items.sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base',numeric:true}));
+}
 function rows(m,savedOnly=false){
  const L=library(),data=dataset(),p=api.prefs();
  if(m.kind==='basic')return window.WorkoutDashboard.widgets('basic').map(w=>({...w,id:w.id,description:w.description,archived:!!p.analyticsArchive[w.id],status:p.analyticsArchive[w.id]?'Archived':p.analyticsWidgets.basic.includes(w.id)?'Added':'Included',added:p.analyticsWidgets.basic.includes(w.id),origin:'tool',meta:'Included · Basic Analytics',order:p.analyticsWidgets.basic.indexOf(w.id)}));
@@ -199,5 +217,5 @@ async function handleAction(action,el){
  return true;
 }
 function init(host){api=host;for(const type of ['input','change'])document.addEventListener(type,e=>{const m=api.getModal(),name=e.target.dataset.libraryBrowserField;if(!isManager(m)||!name||m.saving)return;if(name==='query'){if(type==='input'){m.query=e.target.value;updateResults(m);}return;}if(type!=='change')return;if(name==='kind'){delete m.unseen;m.kind=e.target.value==='weekly'?'weekly':'template';m.query='';m.sort='default';m.filter='all';}else if(name==='sort')m.sort=['name','name-desc'].includes(e.target.value)?e.target.value:'default';else if(name==='filter')m.filter=e.target.value;m.scroll=0;m.focusId=e.target.id;api.renderModal();});}
-window.WorkoutLibraryBrowser= {init,open,tabs,markup,handleAction,afterRender,remember};
+window.WorkoutLibraryBrowser= {init,open,attachmentItems,tabs,markup,handleAction,afterRender,remember};
 })();

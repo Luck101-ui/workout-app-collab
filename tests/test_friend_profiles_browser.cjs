@@ -49,6 +49,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  const anchor=await plus.boundingBox(),menu=await card.boundingBox();
  assert(Math.abs(anchor.x-menu.x)<2&&anchor.y-menu.y-menu.height>=8&&menu.width<270&&menu.height<200);
  assert(await card.evaluate(el=>el.matches(':modal')));
+ assert.deepEqual(await card.locator('.action-list>button').allInnerTexts(),['Web link','Workout template','Weekly plan']);
  await p.touchscreen.tap(310,320);
  await card.waitFor({state:'hidden'});
  assert(await original.evaluate(el=>el.isConnected));
@@ -62,6 +63,18 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  await p.locator('[data-message-url]').fill('https://example.org/preview');
  await p.getByRole('button',{name:'Add to message'}).click();
  await p.getByRole('button',{name:'Remove link'}).click();
+ await plus.click();await card.getByText('Weekly plan').click();
+ await p.getByText(/No weekly plans yet/).waitFor();
+ await close();assert.equal(await draft.inputValue(),'Unfinished message');
+ await p.evaluate(()=>WorkoutSplitLibrary.download('bench-strength'));
+ await plus.click();await card.getByText('Workout template').click();
+ await p.locator('.attachment-choice').first().click();
+ await p.locator('[data-plan-message]').fill('Preview note');
+ await p.getByRole('button',{name:'Add to preview'}).click();
+ assert.equal(await draft.inputValue(),'Unfinished message');
+ await p.locator('[data-action=share-local-card]').click();
+ await p.getByText('Preview note').waitFor();await close();
+ assert.equal(await records(),baseline);
  }
  await close();await close();
  await messageJess.first().click();

@@ -324,9 +324,9 @@ function timeline(m,s){
  }).join('');
 }
 function attachmentMenu(){
- const item=(key,icon,title)=>action(key,api.icon(icon)+`<span>${title}</span>`,'','');
+ const item=(key,icon,title,kind)=>action(key,api.icon(icon)+`<span>${title}</span>`,kind?`data-kind="${kind}"`:'','');
  return window.WorkoutUI.sheet({variant:'quick',nativeDialog:true,className:'attachment-menu',title:'Add attachment',headingHidden:true,
-  body:`<div class="action-list">${item('link','link','Web link')}${item('compose','dumbbell','Workout template or weekly plan')}</div>`});
+  body:`<div class="action-list">${item('link','link','Web link')}${item('compose','dumbbell','Workout template','template')}${item('compose','calendar','Weekly plan','weekly')}</div>`});
 }
 function openAttachments(button){
  const footer=button?.closest('.sheet-footer');
@@ -456,6 +456,47 @@ document.addEventListener('input',event=>{
  if(!event.target.matches('[data-share-query]')||m?.type!=='share-inbox'||!s)return;
  m.query=event.target.value;document.querySelector('[data-received-items]').innerHTML=receivedRows(m,s);
 });
+const attachmentGroups=[['created','Created by you'],['library','Saved from library'],['downloads','Downloaded'],['friends','From friends']];
+function attachmentRows(m){
+ const items=window.WorkoutLibraryBrowser.attachmentItems(m.kind),weekly=m.kind==='weekly';
+ const query=(m.query||'').trim().toLocaleLowerCase(),unit=weekly?'workout':'exercise';
+ if(!items.length)return `<p class="sheet-note">No ${weekly?'weekly plans':'workout templates'} yet. Create one in Training or download a pack from the library.</p>`;
+ return attachmentGroups.map(([group,title])=>{
+  const matches=items.filter(x=>x.group===group&&[x.name,x.detail].some(v=>v?.toLocaleLowerCase().includes(query)));
+  if(!matches.length)return '';
+  const rows=matches.map(x=>{
+   const summary=`${x.count} ${unit}${x.count===1?'':'s'}`+(x.detail?' · '+x.detail:'');
+   return action('review',`<span class="friend-identity"><strong>${esc(x.name)}</strong><small>${esc(summary)}</small></span>${api.icon('chevron')}`,
+    attr(x.id)+` data-source="${group}"`,'attachment-choice');
+  }).join('');
+  return `<section><h3>${title}</h3><div class="attachment-list">${rows}</div></section>`;
+ }).join('')||'<p class="sheet-note" role="status">No matches. Try another name.</p>';
+}
+function attachmentPicker(m){
+ const title=m.kind==='weekly'?'Weekly plans':'Workout templates';
+ return window.WorkoutUI.sheet({title,large:true,headerLeft:backButton(),body:`
+  <label class="friends-contact-search">${api.icon('search')}<input type="search" data-attachment-search aria-label="Search ${title.toLowerCase()}" placeholder="Search ${title.toLowerCase()}" autocomplete="off" value="${esc(m.query||'')}"></label>
+  <div class="attachment-results">${attachmentRows(m)}</div>`});
+}
+function attachmentReview(m){
+ const label=m.local?'Add to preview':'Send to '+esc(friend(m.peer)?.name||'friend');
+ return window.WorkoutUI.sheet({title:m.card.kind==='weekly'?'Review weekly plan':'Review template',large:true,headerLeft:backButton(),
+  body:`<div class="sharing-panel">${preview(m.card)}
+   <label class="field">Message (optional)<textarea maxlength="240" data-plan-message>${esc(m.note||'')}</textarea></label>
+   <p class="sheet-note">Includes exercises, set targets, loads, rest and schedule. Notes and equipment stay private. Share only plans you have permission to send.</p></div>`,
+  footer:action(m.local?'local-send':'send',label,'','primary full')});
+}
+document.addEventListener('input',event=>{
+ if(event.target.matches('[data-attachment-search]')){
+  const m=api.getModal();
+  if(m?.type!=='share-picker')return;
+  m.query=event.target.value;
+  document.querySelector('#modal-root .attachment-results').innerHTML=attachmentRows(m);
+ }else if(event.target.matches('[data-plan-message]')){
+  const m=api.getModal();
+  if(m?.type==='share-review')m.note=event.target.value;
+ }
+});
 function compose(m,s){
  if(s&&!s.options.inbox)return '<p>Turn on plan sharing in Sharing options first.</p>';
  const choices=planChoices(),locked=m.returnTo?.type.endsWith('thread'),friends=s?.friends.filter(p=>p.accepts)||[];
@@ -476,8 +517,8 @@ function modal(m){
  if(m.type==='share-inbox'&&!m.kind)return inbox(m,s);
  if(m.type==='share-recipients')return window.WorkoutUI.sheet({title:'New message',large:true,headerLeft:backButton(),body:window.WorkoutGroupsUI.recipientPicker(m.query)});
  if(m.type==='share-link')return api.sheet('Web link','<label class="field">Link<input data-message-url type="url" placeholder="https://example.com" autocomplete="off"></label>',action('attach-link','Add to message','','primary full'));
- if(m.type==='share-compose'&&m.local)return sheet('Choose a plan',compose(m,null));
- if(m.type==='share-review'&&m.local)return sheet('Review plan',preview(m.card)+action('local-send','Add to preview','','primary full'));
+ if(m.type==='share-picker')return attachmentPicker(m);
+ if(m.type==='share-review'&&m.returnTo?.type==='share-picker')return attachmentReview(m);
  if(m.type==='share-local-card')return sheet(m.card.name,preview(m.card));
  if(m.type==='share-options')return sheet('Friend options',options(m));
  if(m.type==='share-map')return sheet('Working out now','<div data-gym-list>'+mapContent(m)+'</div>');
@@ -548,7 +589,18 @@ async function handle(key,d){
   }
   if(op==='unlink'){m.link='';m.nonce=null;api.renderModal();get('#friend-message-draft')?.focus();return true;}
   if(op==='compose'&&['share-thread','share-local-thread'].includes(m?.type)){
-   show('compose',{local:m.type==='share-local-thread',peer:m.peer});return true;
+   if(['weekly','template'].includes(d.kind))show('picker',{kind:d.kind,local:m.type==='share-local-thread',peer:m.peer});
+   return true;
+  }
+  if(op==='review'&&m?.type==='share-picker'){
+   const kind=m.kind,lib=window.WorkoutSplitLibrary;
+   const item=window.WorkoutLibraryBrowser.attachmentItems(kind).find(x=>x.id===d.id&&x.group===d.source);
+   if(!item)throw Error('This item is no longer available.');
+   const record=item.record||(kind==='weekly'?lib.prepare(item.id,api.getData()):lib.prepareSingle(item.id,api.getData()))[0].entity;
+   show('review',{card:makeCard(kind,record),local:m.local,peer:m.peer});return true;
+  }
+  if((op==='send'||op==='local-send')&&m?.returnTo?.type==='share-picker'){
+   m.card.message=(m.note||'').trim();
   }
   if(op==='review'){
    const to=get('[data-plan-friend]')?.value??m.peer;
