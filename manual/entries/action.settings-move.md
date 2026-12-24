@@ -3,7 +3,7 @@ id: "action.settings-move"
 title: "Move interface section"
 category: "Interface and navigation"
 help: false
-location: "Settings → Options → Appearance → Interface"
+location: "Settings → Navigation & layout"
 ---
 # Move interface section
 

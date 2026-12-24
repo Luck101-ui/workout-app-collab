@@ -3,7 +3,7 @@ id: "action.settings-bottom-move"
 title: "Move bottom tab"
 category: "Interface and navigation"
 help: false
-location: "Settings → Options → Appearance → Interface"
+location: "Settings → Navigation & layout"
 ---
 # Move bottom tab
 

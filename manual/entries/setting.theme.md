@@ -3,7 +3,7 @@ id: "setting.theme"
 title: "Theme"
 category: "Appearance"
 help: true
-location: "Settings → Options → Appearance"
+location: "Settings → Appearance"
 ---
 # Theme
 

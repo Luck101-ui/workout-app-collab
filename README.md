@@ -20,6 +20,12 @@ python3 -B server.py --port 8515 --db "$(mktemp -d)/workouts.sqlite3"
 
 Open http://127.0.0.1:8515/ in a new temporary browser profile. Stop with Ctrl-C. The server creates a disposable SQLite file with the exercise catalogue. Browser storage can outlive that file. Use a fresh browser context and database for each isolated run. Never point a development command at a personal database.
 
+## Settings and sharing
+
+Search Settings or open Navigation & layout to choose the starting tab and visible sections. Data & sync contains backups and import. About & support contains updates and recovery. Exercise → About uses the inline mapping editor. Its information controls and evidence disclosure do not change saved mappings.
+
+The ordinary disposable preview runs without account services. For a two-person exercise, run `PYTHONPATH=backend node tests/test_friend_presence_browser.cjs` on a Mac with Chrome. It creates temporary accounts, exchanges synthetic plans and checks gym visibility with a simulated map. See [sharing boundaries](docs/architecture.md#private-web-sharing).
+
 ## Where to work
 
 | Area | Start here |

@@ -3,7 +3,7 @@ id: "action.export-data"
 title: "Export Backup"
 category: "Data and updates"
 help: true
-location: "Settings → App & data"
+location: "Settings → Data & sync"
 ---
 # Export Backup
 

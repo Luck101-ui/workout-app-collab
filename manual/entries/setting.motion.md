@@ -3,7 +3,7 @@ id: "setting.motion"
 title: "Animation"
 category: "Accessibility"
 help: true
-location: "Settings → Options → Appearance → Accessibility"
+location: "Settings → Appearance → Accessibility"
 ---
 # Animation
 

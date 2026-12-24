@@ -3,7 +3,7 @@ id: "action.appearance-theme"
 title: "Apply theme"
 category: "Appearance"
 help: true
-location: "Settings → Options → Appearance"
+location: "Settings → Appearance"
 ---
 # Apply theme
 

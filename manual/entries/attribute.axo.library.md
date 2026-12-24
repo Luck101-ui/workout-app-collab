@@ -3,7 +3,7 @@ id: "attribute.axo.library"
 title: "Add an illustration"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Add an illustration
 

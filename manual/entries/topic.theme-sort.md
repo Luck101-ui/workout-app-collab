@@ -3,7 +3,7 @@ id: "topic.theme-sort"
 title: "Sort themes"
 category: "Appearance"
 help: true
-location: "Settings → Options → Appearance"
+location: "Settings → Appearance"
 ---
 # Sort themes
 

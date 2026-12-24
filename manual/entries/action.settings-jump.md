@@ -3,7 +3,7 @@ id: "action.settings-jump"
 title: "Filter Appearance sections"
 category: "Settings"
 help: false
-location: "Settings → Options → Appearance"
+location: "Settings → Appearance"
 ---
 # Filter Appearance sections
 

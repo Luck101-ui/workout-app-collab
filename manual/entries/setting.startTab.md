@@ -3,7 +3,7 @@ id: "setting.startTab"
 title: "Starting bottom tab"
 category: "Interface and navigation"
 help: true
-location: "Settings → Options → General"
+location: "Settings → General"
 ---
 # Starting bottom tab
 

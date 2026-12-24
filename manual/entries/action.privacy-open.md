@@ -3,7 +3,7 @@ id: "action.privacy-open"
 title: "Privacy"
 category: "Data and updates"
 help: false
-location: "Settings → App & data"
+location: "Settings → Data & sync"
 ---
 # Privacy
 

@@ -19,4 +19,4 @@ Choose Use on dashboard from a goal to select it for the current dashboard prese
 Strength goals use your logged exercise history for estimated strength, heaviest sets, volume, PR progression and maximum reps. Estimates are not tested maxima. Tap chart points for source sets; missing history stays empty. The bench example creates a direction without adding sample workouts or an invented target. Other measurements show recent matching workouts.
 
 ## Planning and storage
-Personal goals retain priority, review date, linked template and note. Review dates are labels, not reminders. Goals remain saved locally in this profile, separately from workout sync. Export them through App & data → Groups & goals backup. Goal Manager stays available when dashboard goal tools are disabled.
+Personal goals retain priority, review date, linked template and note. Review dates are labels, not reminders. Goals remain saved locally in this profile, separately from workout sync. Export them through Data & sync → Groups & goals backup. Goal Manager stays available when dashboard goal tools are disabled.

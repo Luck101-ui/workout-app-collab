@@ -3,7 +3,7 @@ id: "action.settings-bottom-reset"
 title: "Default tab order"
 category: "Interface and navigation"
 help: true
-location: "Settings → Options → Appearance → Interface"
+location: "Settings → Navigation & layout"
 ---
 # Default tab order
 

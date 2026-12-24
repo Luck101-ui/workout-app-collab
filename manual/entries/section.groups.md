@@ -3,7 +3,7 @@ id: "section.groups"
 title: "Social settings"
 category: "Social"
 help: true
-location: "Settings → Options → Core Features → Social Beta"
+location: "Settings → Features → Social"
 ---
 # Social settings
 
@@ -15,3 +15,9 @@ Groups, friends and goals are separate from workout sync. Export a Groups & goal
 ## Training status
 
 Open Activity sharing from Friends or Social settings. Sharing defaults off. A one-use connection code grants one friend access to your Training indicator and last-active day; exchange codes for both directions. Disable sharing or remove a viewer to revoke access. Training requires the workout editor to be open with a synced active workout; backgrounded or idle devices stop renewing it, and it expires after two minutes. Offline logging continues normally, but live status needs a connection.
+
+## Friends and sharing
+
+Working out now appears above All friends. Open a profile to see the number of friends they choose to show, your groups in common and sessions shared with you. A dash means a count is unavailable. Friend options contains contact and sharing actions. From Plan & gym sharing you can choose to show your connected friend count, allow plan exchange or enable gym check-ins. Hiding the Social tab leaves these permissions unchanged.
+
+Open Inbox to exchange template and weekly plan copies with mutual connections. Check-ins use a listed public gym, a synced active workout and the specific friends you choose for that workout. The map appears only while someone is sharing a gym with you. Check-ins and online exchanges are separate from the local backup.

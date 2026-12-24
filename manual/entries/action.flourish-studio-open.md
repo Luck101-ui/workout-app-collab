@@ -3,7 +3,7 @@ id: "action.flourish-studio-open"
 title: "Illustration library"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Illustration library
 

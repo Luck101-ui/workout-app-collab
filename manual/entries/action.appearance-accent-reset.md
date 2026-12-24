@@ -3,7 +3,7 @@ id: "action.appearance-accent-reset"
 title: "Reset accent colour"
 category: "Appearance"
 help: true
-location: "Settings → Options → Appearance"
+location: "Settings → Appearance"
 ---
 # Reset accent colour
 

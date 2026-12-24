@@ -3,7 +3,7 @@ id: "action.repair-app"
 title: "Repair App"
 category: "Data and updates"
 help: true
-location: "Settings → App & data"
+location: "Settings → Data & sync"
 ---
 # Repair App
 

@@ -3,7 +3,7 @@ id: "attribute.axo.remove"
 title: "Remove illustration placement"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Remove illustration placement
 

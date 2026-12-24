@@ -3,7 +3,7 @@ id: "setting.scheme"
 title: "Colour scheme"
 category: "Appearance"
 help: true
-location: "Settings → Options → Appearance"
+location: "Settings → Appearance"
 ---
 # Colour scheme
 

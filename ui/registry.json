@@ -80,6 +80,19 @@
           "footerTag": "div",
           "footer": "sheet-footer",
           "compact": true
+        },
+        "settings": {
+          "overlay": "modal-backdrop",
+          "panel": "sheet",
+          "namespace": "action",
+          "backdropAction": "backdrop",
+          "closeAction": "settings-close",
+          "handle": "handle",
+          "headingTag": "header",
+          "heading": "sheet-header",
+          "body": "sheet-content",
+          "footerTag": "div",
+          "footer": "sheet-footer"
         }
       }
     }
@@ -305,12 +318,17 @@
       "sources": [
         "static/profile-ui.js",
         "static/groups-ui.js",
-        "static/groups.css"
+        "static/groups.css",
+        "static/sharing.js",
+        "static/friend-profile.js",
+        "static/friend-presence.js"
       ],
       "classes": [],
       "tests": [
         "tests/test_profile_browser.cjs",
-        "tests/test_groups_browser.cjs"
+        "tests/test_groups_browser.cjs",
+        "tests/test_friend_profiles_browser.cjs",
+        "tests/test_friend_presence_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
@@ -384,11 +402,14 @@
       "status": "catalogued",
       "sources": [
         "static/appearance.js",
-        "static/themes.css"
+        "static/themes.css",
+        "static/app.js",
+        "static/style.css"
       ],
       "classes": [],
       "tests": [
-        "tests/test_theme_consistency_browser.cjs"
+        "tests/test_theme_consistency_browser.cjs",
+        "tests/test_settings_fullscreen_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

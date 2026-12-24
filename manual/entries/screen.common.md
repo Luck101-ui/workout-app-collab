@@ -13,7 +13,7 @@ Main pages put a page-specific action on the left and Profile on the right. When
 
 ## Profile, Settings and Help
 
-Profile opens your social profile and training summaries. Tap the top-right Settings wheel beside Profile for app preferences, features and data controls. The Profile screen also retains its Settings entry. Activity preferences are under Settings → Core Features → Social Beta; group options and widget settings remain alongside their content. Choose Help for this screen inside Settings to explain the page you came from. Detail pages and workout editors retain their own Back, Close and contextual actions.
+Profile opens your social profile and training summaries. Tap the top-right Settings wheel beside Profile for app preferences, features and data controls. The Profile screen also retains its Settings entry. Activity preferences are under Settings → Features → Social; group options and widget settings remain alongside their content. Choose Help for this screen inside Settings to explain the page you came from. Detail pages and workout editors retain their own Back, Close and contextual actions.
 
 ## Sheets
 

@@ -29,23 +29,33 @@ const {chromium,webkit}=require('playwright');
    assert(b.headerTop>=b.top&&b.headerBottom<b.vh-34,label+' safe header');layouts++;
   }
   await p.evaluate(()=>{document.documentElement.style.setProperty('--safe-top','47px');document.documentElement.style.setProperty('--safe-bottom','34px');});
-  await open();const sections=await modal.locator('[data-action=settings-section],[data-action=settings-data]').evaluateAll(nodes=>nodes.map(e=>e.dataset.section));
+  await open();const sections=await modal.locator('[data-action=settings-section]:visible,[data-action=settings-data]:visible').evaluateAll(nodes=>nodes.map(e=>e.dataset.section));
   for(const section of sections){await modal.locator('[data-section="'+section+'"]').first().click();await checkSheet(section);await modal.locator('[data-action=settings-back]').click();assert.equal(await sheet.getAttribute('aria-label'),'Settings');}
   // Representative sections at each phone width, plus landscape and desktop sizing.
   for(const size of [{width:320,height:568},{width:390,height:844},{width:430,height:932},{width:844,height:390},{width:960,height:800}]){
    await p.setViewportSize(size);await checkSheet('index '+size.width);
-   for(const section of ['defaults','privacy','tracking','display','data','import-export','feature-templates','feature-coreAnalytics','setup-launcher']){
+   for(const section of ['defaults','layout','accessibility','tracking','display','data','about','groups','feature-templates','feature-coreAnalytics','setup-launcher']){
     await modal.locator('[data-section="'+section+'"]').first().click();await checkSheet(section+' '+size.width);await modal.locator('[data-action=settings-back]').click();
    }
   }
   await p.setViewportSize({width:390,height:844});
-  await modal.locator('[data-section=import-export]').click();await modal.locator('[data-import-action=source][data-source=strong]').click();await checkSheet('Strong import source');await modal.locator('[data-action=settings-back]').click();await modal.locator('[data-action=settings-back]').click();await p.keyboard.press('Escape');await sheet.waitFor({state:'hidden'});await open();
+  await modal.locator('[data-section=data]').click();await modal.locator('[data-section=import-export]').click();await modal.locator('[data-import-action=source][data-source=strong]').click();await checkSheet('Strong import source');await modal.locator('[data-action=settings-back]').click();await modal.locator('[data-action=settings-back]').click();await modal.locator('[data-action=settings-back]').click();await p.keyboard.press('Escape');await sheet.waitFor({state:'hidden'});await open();
   for(const theme of ['graphite','clean','axo','typewriter'])for(const scheme of ['light','dark']){
    await p.evaluate(({theme,scheme})=>WorkoutAppearance.apply({...WorkoutPreferences.get(),theme,scheme,textSize:120}),{theme,scheme});await modal.locator('[data-section=defaults]').click();await checkSheet(theme+' '+scheme);await modal.locator('[data-action=settings-back]').click();
   }
   await p.evaluate(()=>WorkoutAppearance.apply({...WorkoutPreferences.get(),theme:'graphite',scheme:'dark',textSize:100}));
+  for(const subsection of ['style','type','app-icon','accessibility']){
+   await modal.locator('[data-section=display]').click();
+   await modal.locator('[data-section="'+subsection+'"]').click();await checkSheet(subsection);
+   await modal.getByRole('button',{name:'Back to Appearance'}).click();
+   assert.equal(await sheet.getAttribute('aria-label'),'Appearance');await modal.locator('[data-action=settings-back]').click();
+  }
+  await modal.locator('#settings-search').fill('RIR');await modal.locator('[data-section=tracking]').click();
+  assert.match(await modal.locator('.settings-match').innerText(),/RIR/);
+  await modal.locator('[data-action=settings-back]').click();assert.equal(await modal.locator('#settings-search').inputValue(),'RIR');
+  await modal.locator('#settings-search').fill('');
   // A short page keeps the shared height and a long page scrolls beneath a fixed header.
-  await modal.locator('[data-section=defaults]').click();await p.screenshot({path:out+'/general.png'});await modal.locator('[data-setting=startTab]').selectOption('history');await modal.locator('[data-action=settings-back]').click();
+  await modal.locator('[data-section=defaults]').click();await p.screenshot({path:out+'/general.png'});await modal.locator('[data-action=settings-back]').click();await modal.locator('[data-section=layout]').click();await modal.locator('[data-setting=startTab]').selectOption('history');await modal.locator('[data-action=settings-back]').click();
   const general=()=>modal.locator('[data-section=defaults]').click();
   const selectLevel=level=>modal.locator('[data-action=complexity-select][data-level='+level+']').click();
   const prefSnapshot=()=>p.evaluate(()=>[localStorage.getItem('workout.settings'),localStorage.getItem('workout.analyticsBeta')]);
@@ -65,11 +75,11 @@ const {chromium,webkit}=require('playwright');
   await modal.locator('[data-action=settings-back]').click();
   const header=await modal.locator('.sheet-header').boundingBox();assert(await modal.locator('.sheet-content').evaluate(e=>{e.scrollTop=e.scrollHeight;return e.scrollTop>0;}));assert.deepEqual(await modal.locator('.sheet-header').boundingBox(),header);
   await modal.locator('[data-section=data]').click();await checkSheet('App & data');await p.screenshot({path:out+'/app-data.png'});await modal.locator('[data-action=settings-back]').click();
-  await modal.locator('[data-section=privacy]').click();await p.screenshot({path:out+'/privacy.png'});await modal.locator('[data-action=privacy-data]').click();await checkSheet('Privacy to App & data');await modal.locator('[data-action=settings-back]').click();assert.equal(await sheet.getAttribute('aria-label'),'Privacy');await close();
+  await modal.locator('#settings-search').fill('privacy');await modal.locator('[data-section=privacy]').click();await p.screenshot({path:out+'/privacy.png'});await modal.locator('[data-action=privacy-data]').click();await checkSheet('Privacy to App & data');await modal.locator('[data-action=settings-back]').click();assert.equal(await sheet.getAttribute('aria-label'),'Privacy');await close();
   // Normal-motion entry settles into the inset frame; closing restores the underlying screen.
   await p.emulateMedia({reducedMotion:'no-preference'});await p.evaluate(()=>WorkoutMotion.configure('system'));await open();await sheet.evaluate(async e=>Promise.all(e.getAnimations().map(a=>a.finished)));await checkSheet('normal motion');await close();
   await p.waitForFunction(()=>navigator.serviceWorker.controller);await ctx.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await p.emulateMedia({reducedMotion:'reduce'});await p.evaluate(()=>{document.documentElement.style.setProperty('--safe-top','47px');document.documentElement.style.setProperty('--safe-bottom','34px');});
-  await open();await modal.locator('[data-section=defaults]').click();await checkSheet('offline');assert.equal(await modal.locator('[data-level=some]').getAttribute('aria-pressed'),'true');assert.equal(await modal.locator('[data-setting=startTab]').inputValue(),'history');await close();assert.equal(await state(),baseline);assert.deepEqual(errors,[]);
+  await open();await modal.locator('[data-section=defaults]').click();await checkSheet('offline');assert.equal(await modal.locator('[data-level=some]').getAttribute('aria-pressed'),'true');await modal.locator('[data-action=settings-back]').click();await modal.locator('[data-section=layout]').click();assert.equal(await modal.locator('[data-setting=startTab]').inputValue(),'history');await close();assert.equal(await state(),baseline);assert.deepEqual(errors,[]);
   const result={passed:true,layouts,sections,browser:process.env.QA_BROWSER||'chromium',safeAreas:true,nestedBack:true,scrolling:true,persistence:true,offline:true,recordsUnchanged:true};fs.writeFileSync(out+'/verification.json',JSON.stringify(result,null,2));console.log(JSON.stringify({...result,evidence:out}));
  }catch(e){if(p){await p.screenshot({path:out+'/failure.png'}).catch(()=>{});}throw e;}
  finally{clearTimeout(timer);await browser?.close();server.kill();}

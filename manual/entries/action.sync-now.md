@@ -3,7 +3,7 @@ id: "action.sync-now"
 title: "Sync Now"
 category: "Data and updates"
 help: true
-location: "Settings → App & data"
+location: "Settings → Data & sync"
 ---
 # Sync Now
 

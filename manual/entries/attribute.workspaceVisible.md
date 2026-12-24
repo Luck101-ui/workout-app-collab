@@ -3,7 +3,7 @@ id: "attribute.workspaceVisible"
 title: "Training view visibility"
 category: "Interface and navigation"
 help: true
-location: "Settings → Options → Appearance → Interface"
+location: "Settings → Navigation & layout"
 ---
 # Training view visibility
 

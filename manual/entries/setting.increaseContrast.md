@@ -3,7 +3,7 @@ id: "setting.increaseContrast"
 title: "Increase contrast"
 category: "Accessibility"
 help: true
-location: "Settings → Options → Appearance → Accessibility"
+location: "Settings → Appearance → Accessibility"
 ---
 # Increase contrast
 

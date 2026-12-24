@@ -1,13 +1,13 @@
 ---
 id: "section.data"
-title: "App & data"
+title: "Data & sync"
 category: "Data and updates"
 help: true
-location: "Settings → App & data"
+location: "Settings → Data & sync"
 ---
-# App & data
+# Data & sync
 
-Manage sync, backups, app updates and installation.
+Manage sync, backups and imports. Find updates and installation in About & support.
 
 ## Sync
 Workouts save on this device first. Open the app while your private server is reachable to send pending changes. Unsynced entries exist only on this device. Sync Now retries immediately.
@@ -16,4 +16,4 @@ Workouts save on this device first. Open the app while your private server is re
 Export Backup downloads a copy of your workout data. Groups & goals has a separate backup. Export both when needed before clearing browser storage or moving devices; syncing is not a substitute for a backup.
 
 ## Updates and conflicts
-Update App checks for a new app version. If a record changed on another device, review which version to keep. Export a backup first if you need to retain both versions.
+About & support → Update App checks for a new app version. If a record changed on another device, review which version to keep. Export a backup first if you need to retain both versions.

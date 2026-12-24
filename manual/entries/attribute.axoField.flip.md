@@ -3,7 +3,7 @@ id: "attribute.axoField.flip"
 title: "Flip illustration"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Flip illustration
 

@@ -14,7 +14,12 @@ function calendarMarkup(rows=api.getData().sessions,calendarView=view,options={}
  const c=P.calendar(rows,calendarView.month,now),month=P.monthDate(calendarView.month).toLocaleDateString(undefined,{month:'long',year:'numeric'}),current=P.monthKey(now);
  return `<section class="profile-calendar" aria-label="${esc(options.label||'Workout calendar')}"><div class="profile-month"><h2>${esc(month)}</h2><div class="row">${arrow('prev','Previous month')}${arrow('next','Next month',calendarView.month>=current)}</div></div><div class="profile-calendar-grid"><div class="profile-weekdays" aria-hidden="true">${['M','T','W','T','F','S','S'].map(d=>`<span>${d}</span>`).join('')}</div><div class="profile-days" style="--calendar-weeks:${Math.ceil((c.offset+c.days.length)/7)}">${'<span aria-hidden="true"></span>'.repeat(c.offset)}${c.days.map(d=>cell(prefix+'-day','','profile-day'+(d.count?' trained':'')+(d.today?' today':''),`data-day="${d.key}" aria-label="${esc(dateTitle(d.key)+', '+d.count+(options.shared?' shared workout':' workout')+(d.count===1?'':'s'))}" title="${esc(dateTitle(d.key)+', '+d.count+(options.shared?' shared workout':' workout')+(d.count===1?'':'s'))}" aria-pressed="${calendarView.day===d.key}" ${d.today?'aria-current="date"':''}`,d.future)).join('')}</div></div><div class="profile-calendar-caption"><span>${c.workouts} ${options.shared?'shared ':''}workout${c.workouts===1?'':'s'} · ${c.trainingDays} training day${c.trainingDays===1?'':'s'}</span>${calendarView.month!==current?cell(prefix+'-month-current','This month'):''}</div></section>`;
 }
-function statsMarkup(){
+function statsMarkup(shared){
+ if(shared){
+  const item=(label,n,action,description)=>button(action,`<strong>${n==null?'—':n.toLocaleString()}</strong><span>${label}</span>`,'profile-stat',`aria-label="${description}${n==null?'':': '+n}"${n==null?' disabled':''}`);
+  const count=window.WorkoutSharing.friendCount(shared.person.id);
+  return `<nav class="profile-stats" aria-label="Shared profile statistics"><div class="profile-stat" data-friend-count="${esc(shared.person.id)}" aria-label="${count==null?'Friend count private':'Connected friends: '+count}"><strong>${count==null?'—':count.toLocaleString()}</strong><span>Friends</span></div>${item('Groups',shared.groups.length,'groups-person-common','Groups in common')}${item('Sessions',shared.workouts.length,'groups-person-sessions','Shared sessions')}</nav><small class="shared-stat-note">Groups in common · Sessions shared with you</small>`;
+ }
  const social=window.WorkoutGroupsStore.get(),G=window.WorkoutGroups;
  const friends=social?G.friendDirectory(social).total:null,groups=social?social.groups.filter(g=>!g.archived&&G.membership(social,g.id)).length:null;
  // Match History: completed imports count even while their dates need review.
@@ -83,5 +88,5 @@ async function imageData(file){
 document.addEventListener('change',async event=>{if(!event.target.matches('[data-avatar-upload]'))return;const m=api?.getModal(),file=event.target.files[0];if(m?.type!=='profile-avatar'||!file)return;const token=m.uploadToken=(m.uploadToken||0)+1;m.uploading=true;m.error='';api.renderModal();try{const photo=await imageData(file);if(api.getModal()!==m||m.uploadToken!==token)return;m.draft.photo=photo;}catch(e){if(api.getModal()!==m||m.uploadToken!==token)return;m.error=e.message;}finally{if(api.getModal()===m&&m.uploadToken===token){m.uploading=false;api.renderModal();document.querySelector('[data-action=profile-avatar-save]')?.focus();}}});
 
 document.addEventListener('input',event=>{const key=event.target.dataset.profileInline;if(draft&&['name','fullName'].includes(key))draft[key]=event.target.value;});
-window.WorkoutProfileUI={init,render,toolbar,prepareEditing,editingChanged,modalMarkup,handleAction,selectDay,submit,calendarMarkup,prepareImage:imageData};
+window.WorkoutProfileUI={statsMarkup,init,render,toolbar,prepareEditing,editingChanged,modalMarkup,handleAction,selectDay,submit,calendarMarkup,prepareImage:imageData};
 })();

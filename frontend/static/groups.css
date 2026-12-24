@@ -457,3 +457,33 @@
 /* The Feed row's 44px button adds space below its visible title. */
 .activity-page:has(>.activity-feed:empty)>.activity-heading{margin-bottom:8px}
 .activity-page:has(>.activity-feed:empty)>.activity-caught-up{margin-top:8px}
+
+.social-header>.header-leading{justify-self:start;min-width:max-content;display:flex}
+.social-inbox{min-height:44px;padding-inline:0;font-weight:600}
+.social-inbox [data-share-count]:not(:empty){display:inline-block;min-width:1.45em;padding:3px;border-radius:1em;background:var(--accent-fill,var(--blue));color:var(--on-accent,#fff);font-size:.8rem}
+.friends-page [data-working-now]{margin-bottom:22px}
+.training-contact,.sharing-live{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 12px;overflow-wrap:anywhere}
+.training-contact{color:var(--text);text-align:left;border-bottom:1px solid var(--popup-divider)}
+.training-contact strong{flex:1}
+.training-contact small,.training-contact span:last-child{max-width:52%;text-align:right;color:var(--muted)}
+.training-contact[aria-pressed=true],.sharing-live{background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:var(--control-radius,12px)}
+.sharing-panel,.sharing-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start;overflow-wrap:anywhere}
+.sharing-panel :is(button,summary){min-height:44px}
+.sharing-panel summary{cursor:pointer;padding:10px 0}
+.sharing-panel select{width:100%;max-width:100%}
+.sharing-panel .field{min-width:0}
+.sharing-panel .row{flex-wrap:wrap;justify-content:space-between}
+.sharing-card{display:grid;gap:8px;padding:14px;border-radius:var(--card-radius,18px);background:var(--deep);width:100%;min-width:0;text-align:left;color:var(--text);overflow-wrap:anywhere}
+.sharing-card small,.sharing-card span{color:var(--muted)}
+.sharing-actions button{text-align:left}
+.gym-map{width:100%;height:clamp(180px,38dvh,420px);border:none;border-radius:var(--card-radius,16px)}
+.friend-profile-heading .friend-presence-profile{border:none;margin:4px 0 0;padding:0;color:var(--muted);font-size:.875rem}
+.friend-profile-heading .friend-presence-detail{justify-content:start;gap:4px}
+.friend-profile-heading .friend-presence-detail span{text-transform:lowercase}
+.shared-stat-note{grid-column:1/-1;text-align:center;color:var(--muted);margin-top:-12px;line-height:1.4}
+
+
+.profile-page.friend-profile-page .profile-identity .profile-name{height:auto;min-height:var(--profile-avatar-size);gap:2px}
+.profile-page.friend-profile-page .profile-name .friend-profile-name{flex:none}
+.profile-page.friend-profile-page .profile-name .profile-privacy-link{min-height:44px;margin-bottom:-6px}
+.training-contact .friend-training-dot{color:var(--green,#49c879)}

@@ -3,7 +3,7 @@ id: "section.accessibility"
 title: "Accessibility"
 category: "Accessibility"
 help: true
-location: "Settings → Options → Appearance → Accessibility"
+location: "Settings → Appearance → Accessibility"
 ---
 # Accessibility
 

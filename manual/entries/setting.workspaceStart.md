@@ -3,7 +3,7 @@ id: "setting.workspaceStart"
 title: "Opening Training screen"
 category: "Interface and navigation"
 help: true
-location: "Settings → Options → Appearance → Interface"
+location: "Settings → Navigation & layout"
 ---
 # Opening Training screen
 

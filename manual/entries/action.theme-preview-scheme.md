@@ -3,7 +3,7 @@ id: "action.theme-preview-scheme"
 title: "Light or dark theme preview"
 category: "Appearance"
 help: true
-location: "Settings → Options → Appearance"
+location: "Settings → Appearance"
 ---
 # Light or dark theme preview
 

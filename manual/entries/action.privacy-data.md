@@ -1,10 +1,10 @@
 ---
 id: "action.privacy-data"
-title: "Open App & data"
+title: "Open Data & sync"
 category: "Data and updates"
 help: true
-location: "Settings → App & data"
+location: "Settings → Data & sync"
 ---
-# Open App & data
+# Open Data & sync
 
 Open sync, backup, update and installation tools, with a route back to Privacy.

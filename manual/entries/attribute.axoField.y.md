@@ -3,7 +3,7 @@ id: "attribute.axoField.y"
 title: "Vertical illustration position"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Vertical illustration position
 

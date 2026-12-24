@@ -3,7 +3,7 @@ id: "setting.setupSummary"
 title: "Equipment setup summaries"
 category: "Workout logging"
 help: true
-location: "Settings → Options → Appearance → Interface"
+location: "Settings → Navigation & layout"
 ---
 # Equipment setup summaries
 

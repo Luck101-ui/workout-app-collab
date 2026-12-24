@@ -1,0 +1,120 @@
+"""Synthetic two-space access, copy contract, expiry and moderation regression."""
+import json
+import time
+import unittest
+from unittest.mock import patch
+import test_presence as base
+from presence import Presence
+
+
+class Sharing(unittest.TestCase):
+    setUp = base.FriendPresence.setUp
+    tearDown = base.FriendPresence.tearDown
+    req = base.FriendPresence.req
+    presence = base.FriendPresence.presence
+    connect = base.FriendPresence.connect
+    active = base.FriendPresence.active
+
+    def mutual(self):
+        self.owner_id = self.connect()[0]
+        self.presence('sharing', 'jess', enabled=True, name='Jess')
+        self.peer = self.presence('invite','jess')[1]['me']['id']
+        code = self.presence('invite','jess')[1]['invite']
+        self.assertTrue(self.presence('connect',code=code,name='Alex')[1]['friends'][0]['mutual'])
+
+    def card(self):
+        return dict(kind='weekly',name='Split',message='Try these',
+                    days=[dict(name='Core',weekday=2,exercises=[
+                       dict(key='ex-ab-wheel',rest=90,sets=[dict(type='normal',reps=10)])])])
+
+    def test_legacy_upgrade_and_one_way_denial(self):
+        owner,_=self.connect()
+        self.assertEqual(403,self.presence('share','jess',peer=owner,card=self.card())[0])
+        with self.a.connect() as c:
+            for t in ['social_items','social_reports','social_preferences','social_rules']:
+                c.execute('DROP TABLE '+t)
+        self.server.presence=Presence(self.a)
+        self.assertEqual(owner,self.presence('state','jess')[1]['friends'][0]['id'])
+        self.assertEqual([],self.presence('inbox','jess')[1]['items'])
+
+    def test_count_is_optional_and_never_exposes_a_directory(self):
+        self.mutual()
+        def viewed():
+            return self.presence('state','jess')[1]['friends'][0]
+        self.assertNotIn('friends_count',viewed())
+        self.presence('preferences',key='counts',enabled=True)
+        self.assertEqual(1,viewed()['friends_count'])
+        self.presence('preferences',key='counts',enabled=False)
+        self.assertNotIn('friends_count',viewed())
+
+    def test_send_and_report(self):
+        self.mutual()
+        card=self.card()
+        card['notes']='secret'
+        self.assertEqual(400,self.presence('share',peer=self.peer,card=card)[0])
+        del card['notes']
+        self.assertEqual(400,self.presence('share',peer=self.peer,card=dict(card,message='https://example.com'))[0])
+        self.assertEqual(200,self.presence('share',peer=self.peer,card=card)[0])
+        inbox=self.presence('inbox','jess')[1]
+        self.assertEqual(inbox['unread'],1)
+        item=inbox['items'][0]
+        self.assertEqual(json.loads(item['card'])['days'][0]['exercises'][0]['sets'][0]['reps'],10)
+        self.assertEqual(403,self.presence('saved',item=item['id'])[0])
+        self.assertEqual(0,self.presence('saved','jess',item=item['id'])[1]['unread'])
+        self.assertEqual(1,self.presence('inbox')[1]['items'][0]['saved'])
+        self.assertEqual(403,self.presence('reports','jess')[0])
+        self.assertEqual(200,self.presence('report','jess',peer=self.owner_id,item=item['id'],reason='Spam')[0])
+        report=self.presence('reports')[1]['reports'][0]
+        self.assertEqual([],self.presence('resolve',id=report['id'],decision='Remove item')[1]['reports'])
+        self.assertEqual([],self.presence('inbox','jess')[1]['items'])
+
+    def test_checkin_is_independent_revocable_and_never_queued(self):
+        self.mutual()
+        check=dict(venue='belmont',session='s1',audience=[self.peer],device='one')
+        self.assertEqual(403,self.presence('checkin',**check)[0])
+        self.presence('preferences',key='venues',enabled=True)
+        self.assertEqual(409,self.presence('checkin',**check)[0])
+        self.active()
+        self.assertEqual(403,self.presence('checkin',**dict(check,venue='Home'))[0])
+        self.assertEqual(403,self.presence('checkin',**dict(check,audience=['other']))[0])
+        self.presence('sharing',name='Alex',enabled=False)
+        lease=self.presence('checkin',**check)[1]['lease']
+        def other():return self.presence('state','jess')[1]['friends'][0]
+        self.assertFalse(other()['shared'])
+        self.assertEqual(other()['venue'],'belmont')
+        with patch('presence.time.time',return_value=time.time()+121):
+            self.presence('pulse',device='one',session='s1',lease=lease)
+            self.assertNotIn('venue',other())
+        self.presence('checkin',**check)
+        self.presence('stop')
+        self.presence('pulse',device='one',session='s1',lease=lease)
+        self.assertNotIn('venue',other())
+        self.presence('checkin',**check)
+        with self.owner.connect() as c:c.execute("UPDATE sessions SET status='completed'")
+        self.assertNotIn('venue',other())
+
+    def test_mute_block_and_limit(self):
+        self.mutual()
+        self.presence('mute','jess',peer=self.owner_id,enabled=True)
+        for i in range(20):
+            self.assertEqual(200,self.presence('share',peer=self.peer,card=self.card())[0])
+        self.assertEqual(429,self.presence('share',peer=self.peer,card=self.card())[0])
+        self.assertEqual(0,self.presence('inbox','jess')[1]['unread'])
+        code=self.presence('invite')[1]['invite']
+        self.presence('block','jess',peer=self.owner_id)
+        self.assertEqual([],self.presence('inbox')[1]['items'])
+        self.assertEqual([],self.presence('state')[1]['friends'])
+        self.assertEqual(400,self.presence('connect','jess',code=code,name='Jess')[0])
+        self.assertEqual(403,self.presence('share',peer=self.peer,card=self.card())[0])
+
+    def test_suspension_revokes_both_links_and_survives_restart(self):
+        self.mutual()
+        self.presence('report',peer=self.peer,reason='Privacy')
+        report=self.presence('reports')[1]['reports'][0]
+        self.assertEqual(403,self.presence('resolve','jess',id=report['id'],decision='Dismiss')[0])
+        self.assertEqual(200,self.presence('resolve',id=report['id'],decision='Suspend sharing')[0])
+        self.server.presence=Presence(self.a)
+        self.assertEqual(403,self.presence('state','jess')[0])
+        state=self.presence('state')[1]
+        self.assertEqual([],state['friends'])
+        self.assertEqual([],state['viewers'])

@@ -1707,3 +1707,45 @@ html[data-color-scheme=light] [data-exercise-about]{--deep:var(--raised)}
 @media(max-width:360px){.mapping-title .training-title{font-size:1.25rem}.mapping-title{gap:5px}}
 .mapping-card-tools{gap:8px}
 .mapping-card-tools button{min-height:44px}
+
+/* Shared settings rhythm. Choices can wrap below their label at large text sizes. */
+.settings-page.sheet .sheet-header{margin-bottom:8px}
+.settings-page .sheet-content :is(h3.appearance-heading,.settings-index-group>h3){
+ margin:20px 14px 8px;color:var(--muted);font-size:.94rem;font-weight:600;line-height:1.35}
+.settings-page .sheet-content>h3.appearance-heading:first-child{margin-top:4px}
+.settings-page .sheet-content :is(.settings-group,.settings-card){border-radius:var(--card-radius,20px);padding-inline:14px}
+.settings-page .settings-group+.settings-group,.settings-page .settings-group+.full,
+.settings-page .full+.settings-group,.settings-page .sheet-content>.settings-reset{margin-top:12px}
+.settings-page .settings-group>.setting-toggle,.settings-page .settings-link,.settings-page .settings-feature-row{min-height:54px;padding-block:5px}
+.settings-page .setting-toggle+.setting-toggle{border-top:1px solid var(--popup-divider)}
+.settings-page .settings-group:has(>.field>select){padding-block:0}
+.settings-page :is(.settings-group>.field:has(>select),.appearance-row:has(>select)){
+ display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;
+ font-size:1rem;min-height:54px;margin:0;padding-block:5px;color:var(--text)}
+.settings-page :is(.field,.appearance-row)>select{
+ width:auto;max-width:100%;flex:0 1 auto;text-align:end;margin:0;min-height:44px;color:var(--blue);
+ padding-block:6px;padding-left:4px;background-color:transparent;border:none;border-radius:0}
+.settings-page small.stage-badge{display:inline-block;font-size:.72rem;line-height:1.35;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);border-radius:8px;padding:2px 6px;margin:0;vertical-align:middle}
+.settings-page .settings-match{outline:2px solid var(--blue);outline-offset:-2px;border-radius:8px}
+.settings-page .settings-reset,.settings-page .sheet-content>.text-button{min-height:44px;text-align:left;padding-inline:14px}
+.settings-page .sheet-content>.settings-group>p{overflow-wrap:anywhere}
+[data-inline-mapping] .mapping-review-card{padding:2px 0 8px;margin:0}
+[data-inline-mapping] .mapping-level-tabs{margin-bottom:0}
+[data-inline-mapping] .mapping-card-tools{margin:2px 0;min-height:44px;justify-content:space-between}
+[data-inline-mapping] .mapping-card-tools .mapping-status{margin:0}
+[data-inline-mapping] .mapping-review-card>.mapping-group-row{padding:2px 0}
+.mapping-line{display:flex;align-items:center;min-width:0;overflow-wrap:anywhere}
+.mapping-line strong{font-weight:600;min-width:0}
+.mapping-line .icon-button{flex:none;width:44px;height:44px;color:var(--blue)}
+.mapping-line .icon{width:17px;height:17px}
+.mapping-line .text-button{margin-left:auto;min-height:44px;max-width:50%;text-align:right;padding:0;display:flex;align-items:center;gap:4px;font-size:.9rem}
+.mapping-line .text-button .icon{color:var(--muted);transform:rotate(-90deg);flex:none}
+.mapping-line .text-button[aria-expanded=true] .icon{transform:none}
+[data-inline-mapping] .mapping-card-tools .icon-button{margin-left:auto;color:var(--blue)}
+[data-inline-mapping] .mapping-group-title[hidden]{display:none}
+.mapping-choices{display:grid;max-height:200px;overflow:auto}
+.mapping-choices button{text-align:left;min-height:44px}
+.mapping-choices [hidden]{display:none}
+[data-inline-mapping] .mapping-group-inputs{grid-template-columns:1fr;margin:0}
+[data-inline-mapping] .mapping-group-inputs label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+[data-inline-mapping] .mapping-group-inputs select{width:auto;max-width:100%;min-height:44px}

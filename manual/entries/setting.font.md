@@ -3,7 +3,7 @@ id: "setting.font"
 title: "Font style"
 category: "Appearance"
 help: true
-location: "Settings → Options → Appearance"
+location: "Settings → Appearance"
 ---
 # Font style
 

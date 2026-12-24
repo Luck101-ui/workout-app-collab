@@ -7,7 +7,7 @@ location: "Workout editor"
 ---
 # Set effort
 
-Workouts open directly into logged RPE or RIR entry. Templates open target effort. To enter new targets during workouts, change Workout effort entry in Settings → Set Options. Tap an existing rating or target to edit that value. Unknown or unsure logged effort stays separate from numeric ratings and planned targets.
+Workouts open directly into logged RPE or RIR entry. Templates open target effort. To enter new targets during workouts, change Workout effort entry in Settings → Workout settings. Tap an existing rating or target to edit that value. Unknown or unsure logged effort stays separate from numeric ratings and planned targets.
 
 The sheet opens directly at the value and presets, without repeated exercise or explanatory text. The RPE/RIR switch appears only when both scales are enabled; the input retains an accessible scale label. Unsure stays below the presets for logged effort.
 

@@ -178,5 +178,45 @@
     "entry": "action.widget-resize",
     "disposition": "shared",
     "reason": "The corner resize grip owns its drag so horizontal page navigation does not intercept it."
+  },
+  "action.share-": {
+    "entry": "action.share-inbox",
+    "disposition": "shared",
+    "reason": "Control is explained with its surrounding share-inbox workflow."
+  },
+  "attribute.mappingFind": {
+    "entry": "action.mapping-row",
+    "disposition": "shared",
+    "reason": "Control is explained with its surrounding mapping-row workflow."
+  },
+  "attribute.planChoice": {
+    "entry": "action.share-inbox",
+    "disposition": "shared",
+    "reason": "Control is explained with its surrounding share-inbox workflow."
+  },
+  "attribute.planFriend": {
+    "entry": "action.share-inbox",
+    "disposition": "shared",
+    "reason": "Control is explained with its surrounding share-inbox workflow."
+  },
+  "attribute.planMessage": {
+    "entry": "action.share-inbox",
+    "disposition": "shared",
+    "reason": "Control is explained with its surrounding share-inbox workflow."
+  },
+  "attribute.reportReason": {
+    "entry": "action.share-inbox",
+    "disposition": "shared",
+    "reason": "Control is explained with its surrounding share-inbox workflow."
+  },
+  "attribute.sharePeer": {
+    "entry": "action.share-checkin",
+    "disposition": "shared",
+    "reason": "Control is explained with its surrounding share-checkin workflow."
+  },
+  "attribute.shareVenue": {
+    "entry": "action.share-checkin",
+    "disposition": "shared",
+    "reason": "Control is explained with its surrounding share-checkin workflow."
   }
 }

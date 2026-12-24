@@ -3,7 +3,7 @@ id: "setting.density"
 title: "Spacing"
 category: "Appearance"
 help: true
-location: "Settings → Options → Appearance → Interface"
+location: "Settings → Navigation & layout"
 ---
 # Spacing
 

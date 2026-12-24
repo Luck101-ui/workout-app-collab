@@ -3,7 +3,7 @@ id: "setting.accent"
 title: "Accent colour"
 category: "Appearance"
 help: true
-location: "Settings → Options → Appearance"
+location: "Settings → Appearance"
 ---
 # Accent colour
 

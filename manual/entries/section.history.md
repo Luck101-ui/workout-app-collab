@@ -3,7 +3,7 @@ id: "section.history"
 title: "History"
 category: "Workout logging"
 help: true
-location: "Settings → Options → Core Features → History"
+location: "Settings → Navigation & layout → History"
 ---
 # History
 

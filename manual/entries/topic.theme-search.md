@@ -3,7 +3,7 @@ id: "topic.theme-search"
 title: "Search themes"
 category: "Appearance"
 help: true
-location: "Settings → Options → Appearance"
+location: "Settings → Appearance"
 ---
 # Search themes
 

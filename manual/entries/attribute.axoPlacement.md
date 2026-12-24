@@ -3,7 +3,7 @@ id: "attribute.axoPlacement"
 title: "Move illustration"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Move illustration
 

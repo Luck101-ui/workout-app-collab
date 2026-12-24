@@ -3,7 +3,7 @@ id: "action.settings-workspace-move"
 title: "Move Training view"
 category: "Interface and navigation"
 help: false
-location: "Settings → Options → Appearance → Interface"
+location: "Settings → Navigation & layout"
 ---
 # Move Training view
 

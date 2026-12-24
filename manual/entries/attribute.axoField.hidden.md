@@ -3,7 +3,7 @@ id: "attribute.axoField.hidden"
 title: "Hide illustration placement"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Hide illustration placement
 

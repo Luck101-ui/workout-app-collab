@@ -517,13 +517,6 @@
     "path": "static/app.js",
     "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/app.js:button:b8a2d861e5b29a925c1c": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"sheet-grabber\" data-action=\"settings-close\" aria-label=\"Close Settings sheet\" title=\"Drag down to close Settings\">",
-    "path": "static/app.js",
-    "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/app.js:button:b9284ab5a2c751bedff6": {
     "count": 2,
     "kind": "button",
@@ -558,13 +551,6 @@
     "markup": "<button class=\"template-open\" data-action=\"template-preview\" data-id=\"${esc(t.id)}\">",
     "path": "static/app.js",
     "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/app.js:sheet:fd55e281878babfb91e3": {
-    "count": 1,
-    "kind": "sheet",
-    "markup": "<section class=\"sheet settings-page ${['alpha-testers','demo-profiles'].includes(section)?'alpha-settings-page':''}\" role=\"dialog\" aria-modal=\"true\" aria-label=\"${esc(headings[section]||'Settings')}\">",
-    "path": "static/app.js",
-    "reason": "Existing sheet in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
   "static/classification.js:button:f0f99039211e65f8ffff": {
     "count": 1,
@@ -674,7 +660,7 @@
   "static/element-help.js:button:5181a467a85cc7a54f92": {
     "count": 1,
     "kind": "button",
-    "markup": "<button type=\"button\" data-help-done aria-label=\"Done \u2014 enable controls\" title=\"Exit help and enable controls\">",
+    "markup": "<button type=\"button\" data-help-done aria-label=\"Done — enable controls\" title=\"Exit help and enable controls\">",
     "path": "static/element-help.js",
     "reason": "Existing button in static/element-help.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
@@ -838,13 +824,6 @@
     "markup": "<button type=\"submit\" class=\"secondary full\" ${online?'':'disabled'}>",
     "path": "static/friend-presence.js",
     "reason": "Existing button in static/friend-presence.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/friend-profile.js:button:9ae819a13c33fc1bd06f": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button class=\"profile-avatar-button\" data-action=\"groups-person-photo\" aria-label=\"Choose a photo for ${esc(p.name)}\">",
-    "path": "static/friend-profile.js",
-    "reason": "Existing button in static/friend-profile.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
   "static/groups-ui.js:button:35ddfa82264629c04693": {
     "count": 1,

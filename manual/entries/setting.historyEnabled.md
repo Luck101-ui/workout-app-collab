@@ -3,7 +3,7 @@ id: "setting.historyEnabled"
 title: "Show History in bottom navigation"
 category: "Interface and navigation"
 help: true
-location: "Settings → Options → Core Features → History"
+location: "Settings → Navigation & layout → History"
 ---
 # Show History in bottom navigation
 

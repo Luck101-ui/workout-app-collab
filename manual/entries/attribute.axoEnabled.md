@@ -3,7 +3,7 @@ id: "attribute.axoEnabled"
 title: "Illustration placement editor"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Illustration placement editor
 

@@ -21,7 +21,7 @@ Tap RiR at the top right to edit reps in reserve. Presets 0–5, +½, Unsure and
 
 ## Optional controls
 
-In Settings → Set Options, Advanced set measures enables Tempo and Execution focus together. The right column shows RPE or RiR, Tempo, Execution and Next. Effort, Tempo and Execution use neutral gray backgrounds; only Next is blue. Backspace has a soft pink background. The hide key moves beside Add Set. Tapping outside also closes the keypad.
+In Settings → Workout settings, Advanced set measures enables Tempo and Execution focus together. The right column shows RPE or RiR, Tempo, Execution and Next. Effort, Tempo and Execution use neutral gray backgrounds; only Next is blue. Backspace has a soft pink background. The hide key moves beside Add Set. Tapping outside also closes the keypad.
 
 For Tempo, adjust the four phases and tap Apply. X means an explosive lift. Execution saves each choice immediately. Tap a selected cue again to remove it. To log pulses, choose a partial range or Mixed ROM. Tap Done to return to numbers.
 

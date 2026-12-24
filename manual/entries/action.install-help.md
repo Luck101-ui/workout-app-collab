@@ -3,7 +3,7 @@ id: "action.install-help"
 title: "Add to Home Screen"
 category: "Data and updates"
 help: false
-location: "Settings → App & data"
+location: "Settings → Data & sync"
 ---
 # Add to Home Screen
 

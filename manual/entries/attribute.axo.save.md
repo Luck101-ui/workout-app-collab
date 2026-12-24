@@ -3,7 +3,7 @@ id: "attribute.axo.save"
 title: "Save illustration layout"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Save illustration layout
 

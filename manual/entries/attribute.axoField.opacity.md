@@ -3,7 +3,7 @@ id: "attribute.axoField.opacity"
 title: "Illustration opacity"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Illustration opacity
 

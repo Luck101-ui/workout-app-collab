@@ -3,7 +3,7 @@ id: "action.apply-app-update"
 title: "Install app update"
 category: "Data and updates"
 help: true
-location: "Settings → App & data"
+location: "Settings → Data & sync"
 ---
 # Install app update
 

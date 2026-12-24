@@ -1,7 +1,8 @@
 """Opt-in training presence, separate from workouts and administrator telemetry.
 One-use invitations grant a signed-in friend read access to status only. No
-account directory, messages, workout contents, or automatic contact matching.
+account directory or automatic matching. Plan and gym sharing need mutual grants.
 """
+from social_sharing import Sharing, ACTIONS, blocked, clean
 import secrets
 import time
 import uuid
@@ -28,6 +29,8 @@ class Presence:
               PRIMARY KEY(owner,device));
             ''')
 
+            self.sharing = Sharing(self, c)
+
     def handle(self, actor, row, payload):
         if not isinstance(payload, dict):
             raise APIError(400, 'presence', 'Send a status request.')
@@ -36,7 +39,7 @@ class Presence:
         if row['kind'] in ('real', 'developer') and not row['consent']:
             raise APIError(403, 'setup', 'Finish account setup first.')
         action = payload.get('action')
-        if action not in ('state', 'sharing', 'invite', 'connect', 'pulse', 'disconnect', 'revoke'):
+        if not isinstance(action, str) or action not in ACTIONS and action not in ('state', 'sharing', 'invite', 'connect', 'pulse', 'disconnect', 'revoke'):
             raise APIError(400, 'presence', 'Unknown status action.')
         now = time.time()
         with self.accounts.lock, self.accounts.connect() as c:
@@ -48,6 +51,8 @@ class Presence:
                 me = c.execute('SELECT * FROM presence_people WHERE space=? AND generation=?',
                                (row['id'], row['generation'])).fetchone()
             my_id = me['id']
+            if c.execute("SELECT 1 FROM social_reports WHERE subject=? AND decision='Suspend sharing'",(my_id,)).fetchone():
+                raise APIError(403,'sharing','Sharing suspended. Contact the owner for review.')
             extra = {}
             c.execute('DELETE FROM presence_invites WHERE expires<=?', (now,))
             c.execute('DELETE FROM presence_devices WHERE seen<?', (now - TTL,))
@@ -55,7 +60,7 @@ class Presence:
                 name = payload.get('name')
                 if not isinstance(name, str) or not 1 <= len(name.strip()) <= 80:
                     raise APIError(400, 'name', 'Enter a display name of 1–80 characters.')
-                c.execute('UPDATE presence_people SET name=? WHERE id=?', (name.strip(), my_id))
+                c.execute('UPDATE presence_people SET name=? WHERE id=?', (clean(name,80), my_id))
             if action == 'sharing':
                 enabled = payload.get('enabled')
                 if type(enabled) is not bool:
@@ -82,7 +87,7 @@ class Presence:
                   JOIN spaces s ON s.id=p.space AND s.generation=p.generation
                   WHERE i.digest=? AND i.expires>? AND p.enabled=1 AND s.active=1''',
                   (self.accounts.digest(code.strip()), now)).fetchone()
-                if not invite or invite['owner'] == my_id:
+                if not invite or invite['owner'] == my_id or blocked(c, my_id, invite['owner']) or c.execute("SELECT 1 FROM social_reports WHERE subject=? AND decision='Suspend sharing'",(invite['owner'],)).fetchone():
                     raise APIError(400, 'invite', 'This code is unavailable. Ask your friend for a new code.')
                 if c.execute('SELECT COUNT(*) FROM presence_links WHERE viewer=?', (my_id,)).fetchone()[0] >= 100:
                     raise APIError(400, 'limit', 'Disconnect an activity connection before adding another.')
@@ -110,7 +115,8 @@ class Presence:
                           'DO UPDATE SET session=excluded.session,seen=excluded.seen',
                           (my_id, device, session, now))
                 c.execute('UPDATE presence_people SET last_active=? WHERE id=?', (now, my_id))
-            return self.snapshot(c, my_id, now) | extra
+            snapshot = self.snapshot(c, my_id, now)
+            return snapshot | self.sharing.handle(c, row, my_id, payload, now, snapshot) | extra
 
     def active_sessions(self, row):
         with self.accounts.database(row).connect() as c:

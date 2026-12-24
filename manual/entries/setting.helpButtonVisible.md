@@ -3,7 +3,7 @@ id: "setting.helpButtonVisible"
 title: "Show light-bulb Help button"
 category: "Settings"
 help: true
-location: "Settings → Core Features → Help"
+location: "Settings → General → Help"
 ---
 # Show light-bulb Help button
 

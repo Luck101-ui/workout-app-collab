@@ -3,7 +3,7 @@ id: "setting.exercisesEnabled"
 title: "Show Exercises in bottom navigation"
 category: "Interface and navigation"
 help: true
-location: "Settings → Options → Core Features → Exercises"
+location: "Settings → Navigation & layout → Exercises"
 ---
 # Show Exercises in bottom navigation
 

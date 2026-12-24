@@ -1,6 +1,6 @@
 /* Signed-in, opt-in friend activity plus fixed local demo examples. No persistent live-status cache. */
 (()=>{'use strict';
-let lastTraining;
+let wallReceived=0,lastTraining,lease='',venues={},sequence=0;
 const demoStatuses=new Map();
 let api, snapshot=null, received=0, failed=false, busy=false, next=0, rerun=false, invite='', lastInput=Date.now();
 const device=crypto.randomUUID(), interval=45000, prefix='presence:', idle=15*60000;
@@ -8,12 +8,13 @@ const esc=v=>api.esc(v), button=(action,label,cls='text-button',attrs='')=>api.b
 const eligible=()=>{const a=window.WorkoutAccounts?.context?.account;return !!a&&a.kind!=='demo'&&(a.kind==='owner'||!!a.consent);};
 const ownName=()=>window.WorkoutProfile.read().name?.trim()||'Workout friend';
 const visible=()=>document.visibilityState==='visible'&&navigator.onLine&&Date.now()-lastInput<idle;
+const elapsed=()=>Math.max(performance.now()-received,Date.now()-wallReceived);
 function status(id){
  if(!id?.startsWith(prefix))return demoStatuses.get(id)||{kind:'unconnected'};
- if(!snapshot||failed||performance.now()-received>90000)return {kind:'unavailable'};
+ if(!snapshot||failed||!navigator.onLine||elapsed()>90000)return {kind:'unavailable'};
  const p=snapshot.friends.find(x=>prefix+x.id===id);
  if(!p||!p.shared)return {kind:'private'};
- const now=snapshot.server_now+(performance.now()-received)/1000;
+ const now=snapshot.server_now+elapsed()/1000;
  return {kind:p.training_until>now?'training':'past',last:p.last_active};
 }
 const dayLabel=days=>days===0?'Today':days===1?'Yesterday':`${days} days ago`;
@@ -25,31 +26,41 @@ function lastActive(value){
 }
 function badge(id){return `<span class="friend-training-status" data-training-status="${esc(id)}">${status(id).kind==='training'?'<span class="friend-training-dot" aria-hidden="true"></span><span>Training</span>':''}</span>`;}
 function profileContent(id,demo=false){
- const s=status(id),connected=id.startsWith(prefix);
- const label=s.kind==='unconnected'?(demo?'Demo profile':'Not connected'):s.kind==='unavailable'?'Status unavailable':s.kind==='private'?'Not shared':s.kind==='training'?'Training':s.demo?dayLabel(s.days):lastActive(s.last);
- const heading=s.kind==='training'?'Status':'Last active';
- return `<div class="friend-presence-detail"><span>${heading}</span><strong${s.kind==='training'?' class="friend-training-label"':''}>${s.kind==='training'?'<span class="friend-training-dot" aria-hidden="true"></span>':''}${esc(label)}</strong></div>${connected?button('presence-disconnect','Disconnect activity','text-button',`data-id="${esc(id.slice(prefix.length))}"`):''}`;
+ const s=status(id),gym=window.WorkoutSharing.gym(id);
+ const label=s.kind==='unconnected'?(demo?'Demo profile':'Not connected'):s.kind==='unavailable'?'Status unavailable':s.kind==='private'?'Not shared':s.demo?dayLabel(s.days):lastActive(s.last);
+ const training=gym||s.kind==='training';
+ return `<div class="friend-presence-detail">${training?`<strong class="friend-training-label"><span class="friend-training-dot" aria-hidden="true"></span>Training now${gym?' · '+esc(gym[0]):''}</strong>`:s.kind==='past'?`Last active <span>${esc(label)}</span>`:`<span>${esc(label)}</span>`}</div>`;
 }
 function profile(id,demo){return `<section class="friend-presence-profile" aria-label="Friend activity" data-presence-profile="${esc(id)}" data-demo="${!!demo}">${profileContent(id,demo)}</section>`;}
 function update(){
  if(!api)return;
+ window.WorkoutSharing.update();
  document.querySelectorAll('[data-training-status]').forEach(el=>{const text=status(el.dataset.trainingStatus).kind==='training'?'<span class="friend-training-dot" aria-hidden="true"></span><span>Training</span>':'';if(el.innerHTML!==text)el.innerHTML=text;});
  document.querySelectorAll('[data-presence-profile]').forEach(el=>{const text=profileContent(el.dataset.presenceProfile,el.dataset.demo==='true');if(el.innerHTML!==text)el.innerHTML=text;});
 }
-async function request(payload){
- const r=await fetch('/api/accounts/presence',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify(payload),cache:'no-store',signal:AbortSignal.timeout(10000)});
- const d=await r.json();if(!r.ok)throw Error(d.message||'Activity is unavailable. Try again online.');return d;
+function live(){
+ const age=elapsed()/1000;
+ return snapshot&&!failed&&navigator.onLine&&age<90?{...snapshot,venues,now:snapshot.server_now+age}:null;
 }
-function accept(d){snapshot=d;received=performance.now();failed=false;update();}
+async function request(payload){
+ const seq=++sequence;
+ const r=await fetch('/api/accounts/presence',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify(payload),cache:'no-store',signal:AbortSignal.timeout(10000)});
+ const d=await r.json();if(!r.ok)throw Error(d.message||'Activity is unavailable. Try again online.');return {...d,seq};
+}
+function accept(d){if(d.seq<(snapshot?.seq||0))return;
+ if(d.venues)venues=d.venues;
+ if(d.lease)lease=d.lease;
+ if(!d.checkin)lease='';
+ const {items,reports,...summary}=d;snapshot=summary;received=performance.now();wallReceived=Date.now();failed=false;update();}
 async function refresh(force=false){
  update();if(!eligible()||!visible())return;
  if(busy){rerun=rerun||force;return;}if(!force&&Date.now()<next)return;
  busy=true;next=Date.now()+interval;
- try{accept(await request(snapshot?.me.enabled?{action:'pulse',device,session:api.getTraining()||null}:{action:'state'}));}
+ try{accept(await request(snapshot?.me.enabled||lease?{action:'pulse',device,session:api.getTraining()||null,lease}:{action:'state'}));}
  catch{failed=true;update();}finally{busy=false;if(rerun){rerun=false;refresh(true);}}
 }
-function changed(){if(!api)return;const value=api.getTraining();if(value!==lastTraining){lastTraining=value;if(snapshot?.me.enabled)refresh(true);}}
-async function remove(id){if(!id.startsWith(prefix))return;await command({action:'disconnect',id:id.slice(prefix.length)});await command({action:'revoke',id:id.slice(prefix.length)});}
+function changed(){if(!api)return;const value=api.getTraining();if(value!==lastTraining){lastTraining=value;if(snapshot?.me.enabled||lease)refresh(true);}}
+async function remove(id){if(!id.startsWith(prefix))return;if(!live())await command({action:'state'});const peer=id.slice(prefix.length);if([...snapshot.friends,...snapshot.viewers].some(p=>p.id===peer))await command({action:'unfriend',peer});}
 function link(){return eligible()?button('presence-open','Activity sharing','text-button'):'';}
 function settings(){return eligible()?`<div class="settings-group">${button('presence-open',`<span>Training status</span>${api.icon('chevron')}`,'settings-link')}</div>`:'';}
 function modal(m){
@@ -63,7 +74,7 @@ async function command(payload){
 async function handle(action,d){
  if(!action.startsWith('presence-'))return false;
  try{
-  if(action==='presence-open'){invite='';try{accept(await request({action:'state'}));}catch{failed=true;}api.openModal({type:'presence'});}
+  if(action==='presence-open'){const parent=api.getModal();invite='';try{accept(await request({action:'state'}));}catch{failed=true;}api.openModal({type:'presence',returnTo:parent});}
   else if(action==='presence-invite'){const r=await command({action:'invite'});invite=r.invite;api.renderModal();}
   else if(action==='presence-copy'){await navigator.clipboard.writeText(invite);api.toast('Connection code copied');}
   else if(action==='presence-revoke'){await command({action:'revoke',id:d.id});api.renderModal();}
@@ -73,13 +84,14 @@ async function handle(action,d){
 }
 async function init(context){
  api=context;
+ window.WorkoutSharing.init(context,{live,eligible,status,command,device,stop:()=>{lease='';},last:()=>snapshot});
  const syncDemo=()=>{const social=window.WorkoutGroupsStore.get();demoStatuses.clear();if(social)for(const person of window.WorkoutGroups.people(social)){if(person.id.startsWith(prefix))continue;const sample=window.WorkoutSocialDemo.presence(person);if(sample)demoStatuses.set(person.id,sample);}update();};
  syncDemo();window.WorkoutGroupsStore.subscribe(syncDemo);
  document.addEventListener('pointerdown',()=>{lastInput=Date.now();refresh();},{passive:true});
  document.addEventListener('keydown',()=>{lastInput=Date.now();refresh();},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){lastInput=Date.now();refresh(true);}else update();});
  window.addEventListener('offline',()=>{failed=true;update();});window.addEventListener('online',()=>refresh(true));
- window.WorkoutStore.subscribe(()=>{if(snapshot?.me.enabled)refresh(true);});
+ window.WorkoutStore.subscribe(()=>{if(snapshot?.me.enabled||lease)refresh(true);});
  setInterval(()=>refresh(),interval);
  document.addEventListener('change',async e=>{
   if(!e.target.matches('[data-presence-sharing]'))return;

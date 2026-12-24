@@ -1,13 +1,13 @@
 ---
 id: "section.layout"
-title: "Interface"
+title: "Navigation & layout"
 category: "Interface and navigation"
 help: true
-location: "Settings → Options → Appearance → Interface"
+location: "Settings → Navigation & layout"
 ---
-# Interface
+# Navigation & layout
 
-Arrange navigation, spacing and visible content. Changes save on this device.
+Choose the starting tab and which tabs appear. Arrange navigation, spacing and visible content. Changes save on this device.
 
 ## Navigation
 Drag a six-dot handle or use arrows to order bottom tabs from left to right. Hidden tabs keep their saved position.

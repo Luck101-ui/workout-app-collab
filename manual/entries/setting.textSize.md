@@ -3,7 +3,7 @@ id: "setting.textSize"
 title: "Text size"
 category: "Accessibility"
 help: true
-location: "Settings → Options → Appearance → Accessibility"
+location: "Settings → Appearance → Accessibility"
 ---
 # Text size
 

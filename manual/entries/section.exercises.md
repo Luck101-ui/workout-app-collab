@@ -3,7 +3,7 @@ id: "section.exercises"
 title: "Exercises"
 category: "Help and common controls"
 help: true
-location: "Settings → Options → Core Features → Exercises"
+location: "Settings → Navigation & layout → Exercises"
 ---
 # Exercises
 

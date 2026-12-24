@@ -223,11 +223,25 @@ async function run() {
     await click('[data-action="exercise-detail"][data-id="ex-bench-press-dumbbell"]');
     assert.equal(await page.locator('[data-movement-preview]').innerHTML(),'');
     const widget=page.locator('[data-exercise-about] [data-inline-mapping]');
-    const inlineAction = name => widget.locator('[data-action="'+name+'"]').first().click();
+    const inlineAction = name => widget.locator('[data-action="'+name+'"]:not([data-add])').first().click();
     assert.match(await page.locator('[data-about-setup] option:checked').innerText(),/Test bench/);
     assert.equal(await page.locator('[data-exercise-about] .settings-card, [data-movement-preview]').evaluateAll(
       cards=>cards.every(card=>getComputedStyle(card).borderTopWidth==='0px')),true);
+    const height=await widget.evaluate(e=>e.offsetHeight);
+    await inlineAction('mapping-why');
+    assert(await widget.locator('.mapping-group-reason').isVisible());
+    await inlineAction('mapping-why');
     await inlineAction('mapping-edit');
+    assert.equal(await widget.evaluate(e=>e.offsetHeight),height);
+    await widget.locator('[data-add]').click();
+    const choice=widget.locator('.mapping-choices button').first();
+    const extra=await choice.getAttribute('data-group');
+    await choice.click();
+    await widget.locator('[data-mapping-role="'+extra+'"]').selectOption('stabilizing');
+    await inlineAction('mapping-remove');
+    assert.equal(await widget.locator('[data-mapping-group="'+extra+'"]').count(),0);
+    assert.equal(await widget.locator('[data-mapping-role]').count(),0);
+    await inlineAction('mapping-row');
     const roles=widget.locator('[data-mapping-role]');
     const first=roles.first(),target=await first.getAttribute('data-mapping-role');
     await first.selectOption('stabilizing');

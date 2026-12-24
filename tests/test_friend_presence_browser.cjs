@@ -19,10 +19,63 @@ const {chromium}=require('playwright');
   await open(alex.p);assert.equal(await alex.p.locator('[data-presence-sharing]').isChecked(),false);await alex.p.locator('[data-presence-sharing]').check();await alex.p.locator('[data-action=presence-invite]').click();await alex.p.locator('[data-presence-code]').waitFor();const code=await alex.p.locator('[data-presence-code]').inputValue();assert(code.length>20);await close(alex.p);
   await open(jess.p);await jess.p.locator('#presence-connect-form [name=code]').fill(code);await jess.p.locator('#presence-connect-form [type=submit]').click();
   const row=jess.p.locator('.friends-contacts .friend-open').filter({hasText:'Alex'});await row.waitFor();assert.equal(await row.locator('.friend-training-status').innerText(),'');
+  // Mutual connection with disposable identities. No service account is touched.
+  const click=(p,a)=>p.locator('[data-action=share-'+a+']').first().click();
+  await jess.p.locator('.friends-sharing-action [data-action=presence-open]').click();
+  await jess.p.locator('[data-presence-sharing]').check();
+  await jess.p.locator('[data-action=presence-invite]').click();
+  const reverse=await jess.p.locator('[data-presence-code]').inputValue();
+  await close(jess.p);await open(alex.p);
+  await alex.p.locator('#presence-connect-form [name=code]').fill(reverse);
+  await alex.p.locator('#presence-connect-form [type=submit]').click();
+  await alex.p.locator('.friends-contacts .friend-open').filter({hasText:'Jess'}).waitFor();
+  await alex.p.evaluate(async()=>{
+   const e=WorkoutStore.getState().exercises.find(e=>e.id==='ex-ab-wheel');
+   const t={id:'qa-template',version:0,name:'Core',notes:'PRIVATE',folder:'',archived:false,pinned:false,exercises:[{id:'test-ex',exercise_id:e.id,name:e.name,measurement:e.measurement,category:e.category,body_part:e.body_part,rest_seconds:45,notes:'PRIVATE',sets:[{id:'set-1',reps:10,type:'normal',completed:false}]}]};
+   await WorkoutStore.saveBatch([{kind:'template',entity:t},{kind:'weekly_plan',entity:{id:'qa-week',version:0,name:'Training week',slots:[{id:'slot-1',weekday:3,template_id:t.id,template:t}]}}]);await WorkoutStore.sync();
+  });
+  for(const [index,category] of [[0,'templates'],[1,'weekly_plans']]){
+   await click(alex.p,'inbox');await click(alex.p,'compose');
+   await alex.p.locator('[data-plan-friend]').selectOption({index:1});
+   await alex.p.locator('[data-plan-choice]').selectOption({index});
+   await alex.p.locator('[data-plan-message]').fill('Try this');
+   await click(alex.p,'review');await click(alex.p,'send');
+   await alex.p.locator('[data-action=share-preview]').first().waitFor();await close(alex.p);
+   await click(jess.p,'inbox');await click(jess.p,'preview');
+   await jess.p.locator('[data-action=share-save]').waitFor();assert.match(await jess.p.locator('.sharing-panel').innerText(),/Try this/);
+   await click(jess.p,'save');
+   await jess.p.waitForFunction(k=>WorkoutStore.getState()[k].length===1,category);
+   await jess.p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);
+   const saved=await jess.p.evaluate(k=>WorkoutStore.getState()[k][0],category);
+   assert(!JSON.stringify(saved).includes('PRIVATE'));
+   assert(!saved.id.startsWith('qa-'));
+   assert.equal((index?saved.slots[0].template:saved).exercises[0].sets[0].reps,10);
+   if(index)assert.equal(saved.slots[0].weekday,3);
+   await close(jess.p);await close(jess.p);
+  }
+  await click(alex.p,'inbox');await click(alex.p,'preferences');
+  await alex.p.locator('[data-key=counts]').click();
+  await alex.p.locator('[data-key=counts][aria-checked=true]').waitFor();
+  await alex.p.locator('[data-key=venues]').click();
+  await alex.p.locator('[data-key=venues][aria-checked=true]').waitFor();
+  await close(alex.p);await close(alex.p);
   // A forgotten active workout is not Training until its editor is opened.
   await alex.p.evaluate(async()=>{await WorkoutStore.save('session',{id:'presence-test-session',name:'Bench session',status:'active',notes:'',template_id:null,started_at:new Date().toISOString(),ended_at:null,version:0,exercises:[]});await WorkoutStore.sync();});
   await alex.p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));assert.equal(await row.locator('.friend-training-status').innerText(),'');
   await alex.p.locator('[data-action=resume]').click();await alex.p.locator('[data-editor-elapsed]').waitFor();await alex.p.evaluate(()=>WorkoutFriendPresence.refresh(true));await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));await row.getByText('Training',{exact:true}).waitFor();
+  await click(alex.p,'checkin');
+  await alex.p.locator('[data-share-venue]').selectOption('belmont');
+  await alex.p.locator('[data-share-peer]').check();await click(alex.p,'start');
+  await alex.p.locator('[data-action=share-stop]').waitFor();
+  await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
+  await jess.p.locator('[data-working-now]').getByText('Revo Fitness Belmont').waitFor();
+  await jess.p.route('https://www.openstreetmap.org/**',r=>r.fulfill({contentType:'text/html',body:'Map fixture'}));
+  await click(jess.p,'map');assert.match(await jess.p.locator('.gym-map').getAttribute('src'),/marker=-31.9652,115.9336/);
+  await jess.p.locator('[data-action=share-view][data-view=List]').click();
+  assert.equal(await jess.p.locator('.gym-map').count(),0);
+  await click(alex.p,'stop');await alex.p.locator('[data-action=share-stop]').waitFor({state:'hidden'});
+  await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
+  await jess.p.getByText('No gyms are currently shared with you.').waitFor();await close(jess.p);
   // Shared identity slots follow real presence across Activity, posts, replies and members.
   const fixture=await jess.p.evaluate(async()=>{
    const friend=WorkoutGroups.people(WorkoutGroupsStore.get()).find(p=>p.name==='Alex');
@@ -52,7 +105,9 @@ const {chromium}=require('playwright');
   }
   while(await jess.p.locator('#modal-root [data-action=close-modal]').count())await close(jess.p);
   await jess.p.locator('[data-action=groups-back]').click();await choose('friends');
-  await jess.p.screenshot({path:out+'/training-friends-dark.png',fullPage:true});await row.click();assert.equal(await jess.p.locator('.friend-profile-heading [data-training-status]').count(),0);await jess.p.locator('.friend-presence-profile').getByText('Training',{exact:true}).waitFor();await jess.p.screenshot({path:out+'/training-profile-dark.png',fullPage:true});
+  await jess.p.screenshot({path:out+'/training-friends-dark.png',fullPage:true});await row.click();assert.equal(await jess.p.locator('.friend-profile-heading [data-training-status]').count(),0);await jess.p.locator('.friend-presence-profile').getByText('Training now',{exact:true}).waitFor();assert((await jess.p.locator('.friend-profile-name').boundingBox()).height>=20);
+  assert.equal(await jess.p.locator('[data-friend-count] strong').innerText(),'1');
+  await jess.p.screenshot({path:out+'/training-profile-dark.png',fullPage:true});
   // A viewer cannot see private workouts via presence.
   assert.equal(await jess.p.evaluate(()=>WorkoutStore.getState().sessions.length),0);
   for(const scheme of ['light','dark'])for(const width of [320,390,430]){await jess.p.setViewportSize({width,height:844});await jess.p.evaluate(scheme=>WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme,textSize:120}),scheme);assert(await jess.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await jess.p.locator('[data-action=groups-person-back]').click();assert(await jess.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await row.click();}
@@ -69,6 +124,6 @@ const {chromium}=require('playwright');
   await alex.p.locator('[data-action=presence-revoke]').click();await alex.p.waitForFunction(()=>!document.querySelector('[data-action=presence-revoke]'));await close(alex.p);
   // Recency handles calendar days, not rounded elapsed hours.
   assert.equal(await jess.p.evaluate(()=>WorkoutFriendPresence.lastActive((Date.now()-2*86400000)/1000)),'2 days ago');
-  assert.deepEqual(errors,[]);fs.writeFileSync(out+'/verification.json',JSON.stringify({passed:true,twoAccounts:true,optIn:true,singleUseConnection:true,training:true,forgottenSession:false,profileRecency:true,offlineClearsStatus:true,privateWorkoutIsolation:true,disableAndRevoke:true,responsiveCases:12,inlineActivityAndGroups:true,replyDraftAndFocusPreserved:true,profileHasNoDuplicate:true,errors},null,2));console.log('PASS live Training across Activity, posts, replies, conversation previews and members; offline clearing, draft/focus preservation, profile exclusion, completion, privacy and 12 responsive cases');
+  assert.deepEqual(errors,[]);fs.writeFileSync(out+'/verification.json',JSON.stringify({passed:true,twoAccounts:true,optIn:true,singleUseConnection:true,training:true,forgottenSession:false,profileRecency:true,offlineClearsStatus:true,privateWorkoutIsolation:true,disableAndRevoke:true,responsiveCases:12,inlineActivityAndGroups:true,replyDraftAndFocusPreserved:true,profileHasNoDuplicate:true,errors},null,2));console.log('PASS plan copies, check-in, map, Stop, live Training across Activity, posts, replies, conversation previews and members; offline clearing, draft/focus preservation, profile exclusion, completion, privacy and 12 responsive cases');
  }finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});

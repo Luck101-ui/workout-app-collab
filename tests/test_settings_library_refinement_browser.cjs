@@ -28,7 +28,7 @@ const {chromium,webkit}=require('playwright');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));layouts++;
   }
   await page.setViewportSize({width:390,height:844});await page.evaluate(()=>WorkoutAppearance.apply({...WorkoutPreferences.get(),textSize:100}));await page.screenshot({path:out+'/settings.png'});
-  await modal.locator('[data-section=tracking]').click();assert.equal(await modal.locator('[role=dialog]').getAttribute('aria-label'),'Set Options');await close();
+  await modal.locator('[data-section=tracking]').click();assert.equal(await modal.locator('[role=dialog]').getAttribute('aria-label'),'Workout settings');await close();
   await page.locator('[data-action=dashboard-edit]').click();
   const bar=page.locator('.training-toolbar');
   for(const width of [320,390,760])for(const textSize of [100,120]){

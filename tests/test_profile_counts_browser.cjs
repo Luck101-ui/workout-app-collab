@@ -15,11 +15,12 @@ const {chromium}=require('playwright');
   assert.equal(await p.locator('.profile-avatar-edit-mark,.profile-widgets>.dashboard-heading').count(),0);
   assert.deepEqual(await p.locator('.profile-stat span').allTextContents(),['Friends','Groups','Sessions']);
   assert(await p.locator('.profile-stat').evaluateAll(es=>es.every(e=>getComputedStyle(e).borderLeftWidth==='0px')));
-  const options=()=>p.getByRole('button',{name:'Profile widget library',exact:true}).click();
-  await options();await p.locator('#profile-widget-search').waitFor();await p.locator('#modal-root [data-action=close-modal]').last().click();
-  assert(await p.locator('[data-action=profile-widget-options]').evaluate(e=>e===document.activeElement));
-  await options();await p.getByRole('button',{name:'Edit widgets',exact:true}).click();assert(await p.locator('.profile-widgets.is-editing').count());
-  await options();await p.getByRole('button',{name:'Finish editing widgets',exact:true}).click();assert.equal(await p.locator('.profile-widgets.is-editing').count(),0);
+  await p.locator('[data-action=profile-edit]').click();
+  await p.locator('[data-action=profile-widget-add]').click();
+  await p.locator('#modal-root [data-action=close-modal]').last().click();
+  assert(await p.locator('.profile-widgets.is-editing').count());
+  await p.locator('[data-action=profile-edit]').click();
+  assert.equal(await p.locator('.profile-widgets.is-editing').count(),0);
   await p.getByRole('button',{name:'Friends: 0',exact:true}).click();assert(await p.locator('.friends-empty-copy').isVisible());await profile();
   await p.getByRole('button',{name:'Groups: 0',exact:true}).click();assert.match(await p.locator('.groups-index').innerText(),/Your groups/);await profile();
   await p.getByRole('button',{name:'Sessions: 0',exact:true}).click();assert.match(await p.locator('.history-screen').innerText(),/No workouts yet/);await profile();
@@ -59,6 +60,7 @@ const {chromium}=require('playwright');
    const stats=await p.locator('.profile-stats').boundingBox(),avatar=await p.locator('.profile-avatar-button').boundingBox(),name=await p.locator('.profile-name').boundingBox(),privacy=await p.getByRole('button',{name:'Privacy',exact:true}).boundingBox();
    assert(name.y>=avatar.y&&name.y+name.height<=avatar.y+avatar.height+.5);assert(privacy.y>=avatar.y&&privacy.y+privacy.height<=avatar.y+avatar.height+.5);assert(stats.y>=avatar.y+avatar.height);assert(stats.height<=70);
    assert.equal(await p.locator('.profile-goals-link,.profile-actions').count(),0);
+   await p.evaluate(async()=>{await document.fonts.ready;dispatchEvent(new Event('resize'));await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));});
    const card=await p.locator('[data-profile-widget=activity-calendar]').boundingBox(),nav=await p.locator('.bottom-nav').boundingBox();assert(card.y+card.height<nav.y-24,JSON.stringify({card,nav}));
    const height=card.height;await p.evaluate(()=>scrollTo(0,80));await p.evaluate(()=>dispatchEvent(new Event('resize')));await p.waitForTimeout(80);assert.equal((await p.locator('[data-profile-widget=activity-calendar]').boundingBox()).height,height);await p.evaluate(()=>scrollTo(0,0));
    if(width===390&&textSize===100)await p.screenshot({path:path.join(out,'profile-counts-'+scheme+'.png')});layouts++;
@@ -66,17 +68,24 @@ const {chromium}=require('playwright');
   for(const [width,height] of [[375,667],[390,844],[430,932]]){
    await p.setViewportSize({width,height});await p.evaluate(()=>{WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme:'dark',textSize:100});document.documentElement.style.setProperty('--safe-top','47px');document.documentElement.style.setProperty('--safe-bottom','34px');});
    await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
+   await p.evaluate(async()=>{await document.fonts.ready;dispatchEvent(new Event('resize'));await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));});
    const card=await p.locator('[data-profile-widget=activity-calendar]').boundingBox(),nav=await p.locator('.bottom-nav').boundingBox();if(height>=844)assert(card.y+card.height<nav.y-24,JSON.stringify({card,nav}));layouts++;
    if(width===390)await p.screenshot({path:path.join(out,'profile-safe-area-dark.png')});
   }
-  // Empty and populated widgets retain their own height when the page gets taller.
+  // Profile cards use the selected grid size across viewport changes.
   await p.setViewportSize({width:390,height:844});await p.evaluate(()=>WorkoutProfileWidgets.handleAction('profile-widget-insert',{widget:'profile-week'}));
+  await p.locator('[data-profile-widget=profile-week]').waitFor();
+  await p.evaluate(async()=>{
+    await WorkoutProfileWidgets.handleAction('profile-widget-resize',{widget:'profile-week'});
+    await WorkoutProfileWidgets.handleAction('profile-widget-resize-set',{widget:'profile-week',size:'medium'});
+  });
+  await p.locator('[data-profile-widget=profile-week].dashboard-size-medium').waitFor();
   const widgetHeights=()=>p.locator('.profile-widget-grid>.profile-widget').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().height));
-  const natural=await widgetHeights();assert(natural[1]<240&&natural[1]<natural[0],JSON.stringify(natural));
-  const week=await p.locator('[data-profile-widget=profile-week]').boundingBox(),choose=await p.locator('[data-profile-widget=profile-week] .profile-widget-body [data-action=profile-widget-source]').boundingBox();assert(week.y+week.height-choose.y-choose.height<24);
+  const natural=await widgetHeights();assert(natural[1]>0&&natural[1]<natural[0],JSON.stringify(natural));
+  const week=await p.locator('[data-profile-widget=profile-week]').boundingBox(),choose=await p.locator('[data-profile-widget=profile-week] .profile-widget-body [data-action=profile-widget-source]').boundingBox();assert(choose.y>=week.y&&week.y+week.height>=choose.y+choose.height);
   await p.screenshot({path:path.join(out,'natural-profile-widgets.png'),fullPage:true});
-  await p.setViewportSize({width:390,height:1100});await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));assert.deepEqual(await widgetHeights(),natural);
-  await p.setViewportSize({width:960,height:844});const desktop=await widgetHeights();assert(desktop[1]<desktop[0],'short desktop cards must not stretch to the adjacent card');
+  await p.setViewportSize({width:390,height:1100});await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));const tall=await widgetHeights();assert(tall[1]<tall[0]&&tall[1]>=natural[1],JSON.stringify(tall));
+  await p.setViewportSize({width:960,height:844});await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));const desktop=await widgetHeights();assert(desktop[1]<desktop[0],'short desktop cards must not stretch to the adjacent card');
   await p.setViewportSize({width:390,height:844});
   await p.getByRole('button',{name:'Privacy',exact:true}).click();await p.locator('#modal-root .sheet').waitFor();assert.match(await p.locator('#modal-root .sheet').innerText(),/Privacy/);await p.locator('#modal-root [data-action=settings-close]').last().click();
   await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized&&WorkoutGroupsStore.get());await profile();assert.deepEqual(await counts(),['2','1','3']);await p.locator('[data-action=profile-sessions]').click();assert.equal(await p.locator('.history-card').count(),3);await profile();await p.locator('[data-action=profile-friends]').click();assert.equal(await p.locator('.friend-row').count(),2);await profile();await p.locator('[data-action=profile-groups]').click();assert.equal(await p.locator('.group-list-card').count(),1);

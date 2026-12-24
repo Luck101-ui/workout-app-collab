@@ -3,7 +3,7 @@ id: "attribute.axoLib.preview"
 title: "Preview illustration"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Preview illustration
 

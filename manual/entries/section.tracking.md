@@ -1,11 +1,11 @@
 ---
 id: "section.tracking"
-title: "Set Options"
+title: "Workout settings"
 category: "Help and common controls"
 help: true
 location: "Available on relevant screens"
 ---
-# Set Options
+# Workout settings
 
 Choose measurement units and the optional details available when logging sets.
 

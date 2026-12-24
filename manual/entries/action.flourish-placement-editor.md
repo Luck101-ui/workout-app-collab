@@ -3,7 +3,7 @@ id: "action.flourish-placement-editor"
 title: "Edit screen illustrations"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Edit screen illustrations
 

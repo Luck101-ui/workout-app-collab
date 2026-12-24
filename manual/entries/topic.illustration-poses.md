@@ -3,7 +3,7 @@ id: "topic.illustration-poses"
 title: "Illustration poses"
 category: "Visual flourishes"
 help: true
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Illustration poses
 

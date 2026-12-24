@@ -3,7 +3,7 @@ id: "section.themes"
 title: "Themes"
 category: "Appearance"
 help: true
-location: "Settings → Options → Appearance"
+location: "Settings → Appearance"
 ---
 # Themes
 

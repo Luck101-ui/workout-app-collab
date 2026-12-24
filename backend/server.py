@@ -31,7 +31,7 @@ STATIC = Path(__file__).with_name("static").resolve()
 CSP = "; ".join([
     "default-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:", "font-src 'self'", "connect-src 'self'",
-    "worker-src 'self'", "manifest-src 'self'", "object-src 'none'",
+    "frame-src https://www.openstreetmap.org/export/embed.html", "worker-src 'self'", "manifest-src 'self'", "object-src 'none'",
     "base-uri 'none'", "frame-ancestors 'none'", "form-action 'self'",
 ])
 

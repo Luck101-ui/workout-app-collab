@@ -3,7 +3,7 @@ id: "attribute.axo.controls"
 title: "Illustration controls"
 category: "Visual flourishes"
 help: false
-location: "Settings → Options → Appearance → Visual flourishes"
+location: "Settings → Appearance → Visual flourishes"
 ---
 # Illustration controls
 

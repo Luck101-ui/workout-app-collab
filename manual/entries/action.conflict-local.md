@@ -3,7 +3,7 @@ id: "action.conflict-local"
 title: "Keep this device’s version"
 category: "Data and updates"
 help: true
-location: "Settings → App & data"
+location: "Settings → Data & sync"
 ---
 # Keep this device’s version
 

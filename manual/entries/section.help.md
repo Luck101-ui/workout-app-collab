@@ -3,7 +3,7 @@ id: "section.help"
 title: "Help button visibility"
 category: "Settings"
 help: true
-location: "Settings → Core Features → Help"
+location: "Settings → General → Help"
 ---
 # Help button visibility
 
