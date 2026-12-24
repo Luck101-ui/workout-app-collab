@@ -58,12 +58,16 @@ const {chromium} = require('playwright');
   const jess=p.locator('.friends-contacts .friend-open').filter({hasText:'Jess'});
   await p.waitForFunction(()=>WorkoutGroupsStore.get().friends.length===9&&!document.querySelector('#modal-root .sheet'));
   await jess.evaluate(e=>e.scrollIntoView({block:'center'})); const scroll=await p.evaluate(()=>scrollY);
-  await jess.click();
-  await p.getByRole('dialog',{name:'Jess',exact:true}).waitFor();
-  await slide(p.getByRole('button',{name:'View full profile'}),false,false,true);
+  await jess.click();await p.locator('.shared-profile-window').waitFor();
   assert.equal(await p.locator('.friend-profile-name').innerText(),'Jess');
-  await slide(p.locator('[data-action=groups-person-back]'),true,true);
+  await click('groups-person-back');await p.locator('.shared-profile-window').waitFor({state:'detached'});
   assert.equal(await p.evaluate(()=>scrollY),scroll);
+  await jess.click();
+  const grip=p.locator('.shared-profile-window .sheet-grabber');
+  await grip.evaluate(el=>Promise.allSettled(el.closest('.sheet').getAnimations().map(a=>a.finished)));
+  const box=await grip.boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
+  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x,y+450,{steps:12});await p.mouse.up();
+  await grip.waitFor({state:'detached'});assert(await jess.evaluate(el=>el===document.activeElement));
   await p.locator('[data-action=groups-section][data-view=groups]').click();
   const group=p.locator('[data-action=groups-open]').first();
   await slide(group,false,true);
@@ -116,7 +120,11 @@ const {chromium} = require('playwright');
   const close=()=>p.getByRole('button',{name:'Close sheet',exact:true}).click();
   for(const native of [true,false]){
    await p.evaluate(enabled=>enableSnapshotTest(enabled),native);
-   await checkSheet(()=>jess.click(),'Jess',close);
+   await checkSheet(()=>jess.click(),'Shared profile',()=>click('groups-person-back'));
+   await p.locator('[data-action=groups-section][data-view=activity]').click();
+   const author=p.locator('.friend-activity-author[data-action=groups-person]').first();
+   await checkSheet(()=>author.click(),'Shared profile',close);
+   await p.locator('[data-action=groups-section][data-view=friends]').click();
    await checkSheet(()=>click('share-inbox'),'Messages',close);
    await checkSheet(()=>p.getByRole('button',{name:'Message Jess',exact:true}).first().click(),'Jess',
     ()=>panel.locator('[data-action=close-modal]').filter({hasText:'Back'}).click());
@@ -144,7 +152,7 @@ const {chromium} = require('playwright');
    assert.equal(await p.evaluate(()=>sheetTrace.slides),0);
   }
   assert.deepEqual(errors,[]);
-  console.log('Friend and group page slides, stationary Messages, Settings and exercise-picker backgrounds, vertical sheet entry/exit, snapshot and fallback guards, scroll return and Reduce Motion passed.');
+  console.log('Full profile rise, drag and downward dismissal, group page slides, stationary Messages, Settings and exercise-picker backgrounds, vertical sheet entry/exit, snapshot and fallback guards, scroll return and Reduce Motion passed.');
  } finally {
   await browser?.close();
   server.kill();

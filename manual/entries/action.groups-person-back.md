@@ -7,4 +7,4 @@ location: "Social → Groups or Friends"
 ---
 # Back to your previous view
 
-Return to the contact list, group or post where you opened this profile, keeping your position.
+Tap Done or drag the top handle down to return to the contact list, group or post where you opened this profile, keeping your position.

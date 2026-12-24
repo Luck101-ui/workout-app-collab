@@ -35,10 +35,9 @@ const {chromium}=require('playwright');
   assert.equal(await p.locator('.group-navigation [data-action=settings]').count(),1);
   await p.locator('[data-action=groups-edit]').click();await p.locator('#groups-group-form').waitFor();await p.locator('[data-action=close-modal]').click();await p.locator('#groups-group-form').waitFor({state:'detached'});
   await profile();await settings();await back();assert.equal(await p.locator('.group-masthead').count(),1);
-  await p.locator('.group-author[data-action=groups-person]').first().click();await p.locator('.friend-profile-toolbar').waitFor();
-  assert.equal(await p.locator('.friend-profile-toolbar [data-action=settings]').count(),1);
-  const friend=await p.locator('.friend-profile-name').innerText();await profile();await settings();await back();assert.equal(await p.locator('.friend-profile-name').innerText(),friend);
-  await p.locator('[data-action=groups-person-back]').click();await p.locator('[data-action=groups-back]').click();
+  await p.locator('.group-author[data-action=groups-person]').first().click();await p.locator('.shared-profile-window .friend-profile-name').waitFor();
+  await p.getByRole('button',{name:'Dismiss profile'}).click();await p.locator('.group-masthead').waitFor();
+  await p.locator('[data-action=groups-back]').click();
   await p.screenshot({path:out+'/social-groups-390-dark.png'});
   await p.locator('.social-section[data-view=activity]').click();await p.waitForTimeout(300);await p.screenshot({path:out+'/social-activity-390-dark.png'});
   // The common Settings target stays anchored across direct tab switches.

@@ -1,9 +1,4 @@
 {
-  "action.groups-person-full": {
-    "entry": "action.groups-person",
-    "disposition": "shared",
-    "reason": "View full profile opens the shared profile from the Friends preview."
-  },
   "form.alpha-login": {
     "entry": "alpha.login",
     "disposition": "shared",

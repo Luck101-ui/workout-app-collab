@@ -139,20 +139,20 @@ const {chromium}=require('playwright');
   while(await jess.p.locator('#modal-root [data-action=close-modal]').count())await close(jess.p);
   await jess.p.locator('[data-action=groups-back]').click();await choose('friends');
   await jess.p.screenshot({path:out+'/training-friends-dark.png',fullPage:true});await row.click();
-  const preview=jess.p.getByRole('dialog',{name:'Alex',exact:true});
-  assert(await preview.getByText('No shared workouts yet.').isVisible());
-  assert(await preview.getByText('Training now',{exact:true}).isVisible());
+  const profile=jess.p.getByRole('dialog',{name:'Shared profile',exact:true});
+  assert(await profile.getByRole('heading',{name:'Alex',exact:true}).isVisible());
+  assert(await profile.getByText('Training now',{exact:true}).isVisible());
   await jess.c.setOffline(true);
-  await preview.getByText('Status unavailable',{exact:true}).waitFor();
-  assert.equal(await preview.locator('.friend-training-dot').count(),0);
+  await profile.getByText('Status unavailable',{exact:true}).waitFor();
+  assert.equal(await profile.locator('.friend-training-dot').count(),0);
   await jess.c.setOffline(false);await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
-  await preview.getByText('Training now',{exact:true}).waitFor();
-  await preview.getByRole('button',{name:'View full profile'}).click();assert.equal(await jess.p.locator('.friend-profile-heading [data-training-status]').count(),0);await jess.p.locator('.friend-presence-profile').getByText('Training now',{exact:true}).waitFor();assert((await jess.p.locator('.friend-profile-name').boundingBox()).height>=20);
+  await profile.getByText('Training now',{exact:true}).waitFor();
+  assert.equal(await jess.p.locator('.friend-profile-heading [data-training-status]').count(),0);await jess.p.locator('.friend-presence-profile').getByText('Training now',{exact:true}).waitFor();assert((await jess.p.locator('.friend-profile-name').boundingBox()).height>=20);
   assert.equal(await jess.p.locator('[data-friend-count] strong').innerText(),'1');
   await jess.p.screenshot({path:out+'/training-profile-dark.png',fullPage:true});
   // A viewer cannot see private workouts via presence.
   assert.equal(await jess.p.evaluate(()=>WorkoutStore.getState().sessions.length),0);
-  for(const scheme of ['light','dark'])for(const width of [320,390,430]){await jess.p.setViewportSize({width,height:844});await jess.p.evaluate(scheme=>WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme,textSize:120}),scheme);assert(await jess.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await jess.p.locator('[data-action=groups-person-back]').click();assert(await jess.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await row.click();await jess.p.getByRole('button',{name:'View full profile'}).click();}
+  for(const scheme of ['light','dark'])for(const width of [320,390,430]){await jess.p.setViewportSize({width,height:844});await jess.p.evaluate(scheme=>WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme,textSize:120}),scheme);assert(await jess.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await jess.p.locator('[data-action=groups-person-back]').click();assert(await jess.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await row.click();}
   // Offline clears the green state, preserves normal local friend navigation.
   await jess.c.setOffline(true);await jess.p.waitForFunction(()=>document.querySelector('.friend-presence-profile')?.textContent.includes('Status unavailable'));assert.equal(await jess.p.locator('.friend-presence-profile .friend-training-dot').count(),0);await jess.c.setOffline(false);await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
   // Finishing the synced session invalidates Training even with a fresh heartbeat.
