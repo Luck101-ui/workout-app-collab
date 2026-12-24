@@ -148,8 +148,12 @@ const {chromium}=require('playwright');
   await jess.p.evaluate(saved=>WorkoutGroupsStore.restore(saved),saved);
   const connectedId=await working.locator('.training-contact').getAttribute('data-id');
   const choosePartner=async(p,id)=>{
+   await p.locator('.social-header [data-action=settings]').click();
+   await p.locator('[data-action=settings-section][data-section=groups]').click();
    await click(p,'partner');await p.locator('[data-training-partner]').selectOption(id);
-   await click(p,'partner-save');await p.locator('[data-training-partner]').waitFor({state:'detached'});
+   await click(p,'partner-save');await p.getByRole('dialog',{name:'Social Beta',exact:true}).waitFor();
+   await p.locator('.settings-page [data-action=settings-close]').first().click();
+   await p.locator('.settings-page').waitFor({state:'detached'});
   };
   await choosePartner(jess.p,connectedId);
   assert.equal(await working.locator('[data-action=share-live-workout]').count(),0);

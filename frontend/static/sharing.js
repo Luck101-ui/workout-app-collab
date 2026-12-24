@@ -151,7 +151,8 @@ function header(){
  return action('inbox',api.icon('envelope')+'<span data-share-count aria-hidden="true"></span>','aria-label="Messages" title="Messages"','icon-button social-inbox' );
 }
 function settings(){
- return connection.eligible()?`<div class="settings-group">${action('preferences',api.icon('settings')+'<span>Plan & gym sharing</span>'+api.icon('chevron'),'','settings-link')}</div>`:'';
+ const sharing=connection.eligible()?action('preferences',api.icon('settings')+'<span>Plan & gym sharing</span>'+api.icon('chevron'),'','settings-link'):'';
+ return `<div class="settings-group">${partnerButton()}${sharing}</div>`;
 }
 function sendButton(kind,id){
  return enabled()?action('compose','Send to friend',`data-kind="${esc(kind)}" ${attr(id)}`,'text-button full'):'';
@@ -689,5 +690,5 @@ async function handle(key,d){
  finally{busy=false;}
  return true;
 }
-window.WorkoutSharing={init,partnerButton,header,messageButton,now,gym,friendCount,sendButton,settings,modal,update,refreshMessages,handle};
+window.WorkoutSharing={init,header,messageButton,now,gym,friendCount,sendButton,settings,modal,update,refreshMessages,handle};
 })();

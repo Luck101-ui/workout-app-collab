@@ -3,7 +3,7 @@ id: "action.share-partner"
 title: "Training partner"
 category: "Social"
 help: true
-location: "Social → Friends"
+location: "Settings → Social Beta → Training partner"
 ---
 # Training partner
 

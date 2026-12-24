@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261224-view-before-clock-1';
+const APP_RELEASE='20261224-friends-directory-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -334,7 +334,7 @@ function settingTitle(title){
 function row(section,title,im,keywords='',action='settings-section'){
  return button(action,`${icon(im)}<span>${settingTitle(title)}</span>${icon('chevron')}`,'settings-link',`data-section="${section}" data-settings-search="${esc(title+' '+keywords)}"`);
 }
-function featureList(){return `<section class="settings-index-group" id="settings-core-plugins"><h3>Features</h3>${workspaceCapacityMarkup()}<div class="settings-group">${row('groups','Social Beta','groups','friends activity inbox sharing location map check-in reports block mute')}${settingsFeatures.filter(([id])=>!developmentFeatures.has(id)).map(([id,title,im,description])=>featureIndexRow(id,title,im,description)).join('')}</div></section><section class="settings-index-group" id="settings-development"><h3>In development</h3><div class="settings-group">${settingsFeatures.filter(([id])=>developmentFeatures.has(id)).map(([id,title,im,description])=>featureIndexRow(id,title,im,description)).join('')}</div></section>`;}
+function featureList(){return `<section class="settings-index-group" id="settings-core-plugins"><h3>Features</h3>${workspaceCapacityMarkup()}<div class="settings-group">${row('groups','Social Beta','groups','friends training partner activity inbox sharing location map check-in reports block mute')}${settingsFeatures.filter(([id])=>!developmentFeatures.has(id)).map(([id,title,im,description])=>featureIndexRow(id,title,im,description)).join('')}</div></section><section class="settings-index-group" id="settings-development"><h3>In development</h3><div class="settings-group">${settingsFeatures.filter(([id])=>developmentFeatures.has(id)).map(([id,title,im,description])=>featureIndexRow(id,title,im,description)).join('')}</div></section>`;}
 function settingsIndex(){
  return `<label class="settings-search">${icon('search')}<input type="search" id="settings-search" aria-label="Search settings" placeholder="Search settings…" autocomplete="off" value="${esc(state.modal.query||'')}"></label>
  <div id="settings-index"><section class="settings-index-group"><h3>Preferences</h3><div class="settings-group">

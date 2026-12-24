@@ -89,11 +89,17 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
  await p.setViewportSize({width:390,height:844});
- const partner=p.locator('[data-action=share-partner]');
+ assert.equal(await p.locator('.friends-page [data-action=share-partner]').count(),0);
+ assert(await p.locator('[data-working-now] + .friends-directory').isVisible());
+ const partner=p.locator('#modal-root [data-action=share-partner]');
  const choosePartner=async id=>{
+  await p.locator('.social-header [data-action=settings]').click();
+  await p.locator('[data-action=settings-section][data-section=groups]').click();
   await partner.click();await p.locator('[data-training-partner]').selectOption(id);
   await p.locator('[data-action=share-partner-save]').click();
-  await p.getByRole('dialog',{name:'Training partner'}).waitFor({state:'detached'});
+  await p.getByRole('dialog',{name:'Social Beta',exact:true}).waitFor();
+  await p.locator('.settings-page [data-action=settings-close]').first().click();
+  await p.locator('.settings-page').waitFor({state:'detached'});
  };
  const jessId=await training.getAttribute('data-id');
  await choosePartner(mayaId);assert.equal(await view.getAttribute('data-id'),mayaId);

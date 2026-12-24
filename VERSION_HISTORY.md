@@ -168,3 +168,9 @@ Source tag v293. Core and manual use `20261224-message-composer-3`, optional vie
 In Friends → Working out now, the training partner’s View button sits immediately to the left of the elapsed time. The clock still belongs to the profile control and the message button is at the right edge.
 
 Source tag v294. Core and manual `20261224-view-before-clock-1`, optional viewer `20261219-shared-periods-viewer-1`. This CSS layout change requires no schema, API or queue migration. The web and UI gates and both disposable Friends browser suites passed. Checks covered geometry, a 44-pixel View target, tap handling at 320, 390 and 430 pixels, and a connected partner’s running clock. A disposable v293 upgrade retained an active set and synced a queued edit. This checkpoint precedes web publication. See the owner operations guide for deployment and recovery verification.
+
+## v295 · 24 December 2026 · Remove the Training partner row from Friends
+
+All friends now follows Working out now directly. Partner selection is available in Settings → Social Beta. Existing partner choices continue to control live workout access.
+
+Source tag v295. Core and manual `20261224-friends-directory-1`, optional viewer `20261219-shared-periods-viewer-1`. No changes to schemas, APIs or stored choices. The web and UI gates and both Friends browser suites passed with demo and connected accounts, including changing and removing a partner through Settings. A disposable v294 upgrade retained an active set and synced a queued edit. This checkpoint precedes web publication. The owner operations guide records deployment and recovery verification.
