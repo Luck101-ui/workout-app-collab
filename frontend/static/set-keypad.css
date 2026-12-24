@@ -265,3 +265,35 @@ html[data-color-scheme=light]:has(.set-pad-dock),html[data-color-scheme=light] b
 .set-pad-dock.is-rir .rir-numbers [data-key=apply-rir] {grid-area:1 / 7 / 3 / 8;background:var(--blue-soft);color:var(--blue)}
 .set-pad-dock.is-rir .rir-numbers [data-key=erase] {background:var(--erase-bg);color:var(--erase-text)}
 .set-pad-dock.is-rir .rir-numbers svg {height:22px;width:22px}
+
+/* Only the execution content moves. The rail keeps the number pad's four tracks. */
+.set-pad-keys[data-mode=execution] {
+ display:block;height:calc(4 * var(--key-h) + 3 * var(--key-gap));overflow:hidden;
+ background:var(--option-bg);border-radius:var(--theme-radius,8px);
+}
+.execution-pad-page {height:100%;display:flex;flex-direction:column;min-width:0}
+.execution-pad-page button[data-key] {
+ width:100%;min-height:44px;justify-content:space-between;text-align:start;padding:6px 12px;
+ gap:6px;border-radius:0;border-bottom:1px solid var(--popup-divider);
+}
+.execution-pad-page button:focus-visible {outline-offset:-3px}
+.execution-pad-page[data-page=summary] button {flex:1}
+.execution-pad-page [data-key=rom] span,.execution-pad-page [data-key=focus] span {display:grid;gap:3px}
+.execution-pad-page small {font-size:.78em;color:var(--muted)}
+.execution-pad-page strong {font-weight:600}
+.execution-pad-page svg {width:14px;height:14px;flex:none;color:var(--muted)}
+.execution-pad-page [data-key=pulses] {border-bottom:0}
+.execution-pad-page [data-key=pulses] span {
+ width:33px;height:20px;flex:none;padding:3px;border-radius:20px;background:var(--muted);
+}
+.execution-pad-page [data-key=pulses] span::after {
+ content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--raised);
+}
+.execution-pad-page [data-key=pulses][aria-checked=true] span {background:var(--blue)}
+.execution-pad-page [data-key=pulses][aria-checked=true] span::after {margin-left:auto}
+.execution-pad-page [data-key=back] {justify-content:flex-start;color:var(--blue)}
+.execution-pad-page [data-key=back] svg {transform:rotate(180deg);color:inherit}
+.set-pad-dock:has(.execution-pad-list) {touch-action:pan-y}
+.execution-pad-list {min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+.execution-pad-list button[data-key] {touch-action:pan-y}
+.execution-pad-list button[aria-pressed=true] {box-shadow:none}

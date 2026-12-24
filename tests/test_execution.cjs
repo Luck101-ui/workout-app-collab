@@ -1,6 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),T=require('../static/tracking.js');
 test('execution vocabulary records range, pattern and intent independently from tempo',()=>{
  for(const range of Object.keys(T.executionRanges))assert.equal(T.execution({range}).range,range);
+ for(const [control,label] of Object.entries(T.executionControls))assert.equal(T.executionLabel(T.execution({control})),label);
  const cue={range:'lengthened_partial',pulses:true,control:'strict',note:'  triceps; lower half  '};
  assert.deepEqual(T.execution(cue),{...cue,note:cue.note.trim()});assert.equal(cue.note,'  triceps; lower half  ');
  assert.equal(T.executionLabel(T.execution(cue)),'Lengthened partials · Pulses · Strict control');

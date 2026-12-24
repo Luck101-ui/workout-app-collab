@@ -409,6 +409,8 @@
   "exchart-values": "ui.analytics",
   "execution-actions": "ui.logging",
   "execution-control": "ui.logging",
+  "execution-pad-list": "ui.logging",
+  "execution-pad-page": "ui.logging",
   "exercise-card": "ui.card",
   "exercise-chart-card": "ui.card",
   "exercise-chart-cards": "ui.card",

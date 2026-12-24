@@ -1,10 +1,10 @@
 ---
 id: "attribute.name.execution_control"
-title: "Strict control"
+title: "Primary focus"
 category: "Workout logging"
 help: true
 location: "Workout editor"
 ---
-# Strict control
+# Primary focus
 
-Record an intention to minimise added body swing and rebound. This does not prescribe speed or certify technique. Save focus applies the choice.
+Choose Strict control, Max force or Explosive to record the main cue for this set. Leave blank to omit the focus.

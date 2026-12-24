@@ -4769,9 +4769,29 @@
       ],
       "owner": "ui.logging",
       "references": [
-        "static/app.js",
         "static/effort.css",
         "static/element-help.js"
+      ]
+    },
+    "execution-pad-list": {
+      "definitions": [
+        "static/set-keypad.css"
+      ],
+      "owner": "ui.logging",
+      "references": [
+        "static/gestures.js",
+        "static/set-keypad.css",
+        "static/set-keypad.js"
+      ]
+    },
+    "execution-pad-page": {
+      "definitions": [
+        "static/set-keypad.css"
+      ],
+      "owner": "ui.logging",
+      "references": [
+        "static/set-keypad.css",
+        "static/set-keypad.js"
       ]
     },
     "exercise-card": {
@@ -19424,7 +19444,7 @@
       ]
     },
     "ui.logging": {
-      "classCount": 105,
+      "classCount": 107,
       "classes": [],
       "consumers": [
         "static/adaptive.js",
@@ -19472,7 +19492,7 @@
         "static/weekly-review.js",
         "static/weekly-ui.js"
       ],
-      "contract": "Existing implementation is inventoried; migrate deliberately when modified.",
+      "contract": "Execution uses independent ROM and primary focus lists in the content pane. The mode rail stays anchored. Lists scroll within the pad and return after selection.",
       "id": "ui.logging",
       "name": "Workout logging and keypad",
       "sources": [
@@ -20332,6 +20352,7 @@
     ],
     "--popup-divider": [
       "static/groups.css",
+      "static/set-keypad.css",
       "static/style.css"
     ],
     "--popup-shadow": [

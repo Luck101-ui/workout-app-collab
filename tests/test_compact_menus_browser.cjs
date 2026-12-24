@@ -98,7 +98,7 @@ const pw=require('playwright');
   await card.locator('[data-action=set-effort]').tap();await press('rate-2','half','next');
   assert.match(await card.locator('[data-action=set-effort]').getAttribute('title'),/2.5/);
   await card.locator('[data-action=set-tempo]').tap();await press('up0','up1','explode','next');
-  await card.locator('[data-action=set-execution]').tap();await press('full','next');
+  await card.locator('[data-action=set-execution]').tap();await press('rom','full','next');
   await p.keyboard.press('Escape');
   await p.waitForFunction(()=>WorkoutStore.getState().sessions.find(s=>s.id==='compact-session').exercises[0].sets[1].execution_focus?.range==='full');
   const edited=await p.evaluate(()=>WorkoutStore.getState().sessions.find(s=>s.id==='compact-session').exercises[0].sets);

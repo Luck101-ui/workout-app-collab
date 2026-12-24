@@ -10,6 +10,8 @@ Tap another person in Friends, Activity, a post, a reply or a member list to ope
 
 Use `npm run build:web` for a browser preview and `npm run test:web` for focused checks. The [release policy](SOURCE_CONTROL.md) makes the web app the default destination during owner-authorized tasks. Updating Workout Local requires a separate request. A browser update does not sync workouts with the iPhone database.
 
+In the set pad, Execution opens ROM and Focus for the current set. Choose a row to edit it. The right-hand controls stay in place while either list is open.
+
 ## First run
 
 Use macOS with symlink support, Node 26 (tested with 26.13.1), npm and Python 3.14. Clone with Git so internal symlinks survive. No personal database, account, API key or signing identity is required for the browser.

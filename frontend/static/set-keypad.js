@@ -8,7 +8,7 @@ const icons={
  next:'<path d="m9 5 7 7-7 7"/>'
 };
 const icon=name=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+'</svg>';
-const ranges={full:'Full ROM',mixed:'Mixed ROM',lengthened_partial:'Lengthened partials',shortened_partial:'Shortened partials',mid_range_partial:'Mid-range partials',partial:'Partials'};
+const ranges={full:'Full ROM',mixed:'Mixed ROM',lengthened_partial:'Lengthened partials',shortened_partial:'Shortened partials',mid_range_partial:'Mid-range partials',partial:'Partials · unspecified'};
 const phases=['Lower','Pause','Lift','Pause'];
 const phaseLabels=['lowering time','bottom pause','lifting time','top pause'];
 const key=(name,html,label,className='')=>window.WorkoutUI.button({action:name,namespace:'key',html,className,
@@ -29,6 +29,7 @@ function init({context,toast,positionMenu}){
  const grid=dock.querySelector('.set-pad-keys'),rail=dock.querySelector('.set-pad-rail'),strip=dock.querySelector('.set-pad-effort-strip');
  const findKey=name=>dock.querySelector('[data-key="'+name+'"]');
  const announce=msg=>{dock.querySelector('.set-pad-status').textContent=msg;};
+ let executionPage='';
  let enteringRir=false,replaceRir=false;
  let rirDraft=''; // null means Unsure; an empty field clears the rating.
  let touchEntry=false,tap=null,closingOwner=null,lifecycle=0;
@@ -98,7 +99,7 @@ function init({context,toast,positionMenu}){
    input.classList.remove('set-pad-active');input.removeAttribute('aria-controls');
    editor.querySelector('.set-pad-hide-extra')?.remove();
   }
-  enteringRir=false;input=el;editor=input.closest('.editor');mode='number';buffer=input.value;fresh=true;
+  executionPage='';enteringRir=false;input=el;editor=input.closest('.editor');mode='number';buffer=input.value;fresh=true;
   if(menu){
    // Keep the existing modal, focus scope and shade. Never focus a numeric field underneath it.
    menu.closest('.quick-backdrop').append(dock);
@@ -197,9 +198,29 @@ function init({context,toast,positionMenu}){
     ['up','down'].map(dir=>phases.map((_,i)=>key(dir+i,dir==='up'?'+':'−',(dir==='up'?'Increase ':'Decrease ')+phaseLabels[i])).join('')).join('')+
     key('explode','X · Explosive','Explosive lift','word')+key('clear','Clear','Clear tempo','word');
  }
- function executionKeys(){
-  return Object.entries(ranges).map(([name,title])=>key(name,title,T.executionRanges[name])).join('')+
-    key('strict','Strict control')+key('pulses','Pulses');
+ function executionKeys(cue={}){
+  const row=(page,label,value)=>key(page,'<span><small>'+label+'</small><strong>'+(value||'Choose')+'</strong></span>'+icon('next'));
+  if(!executionPage)return '<div class="execution-pad-page" data-page="summary">'+
+   row('rom','ROM',ranges[cue.range])+row('focus','Focus',T.executionControls[cue.control])+
+   key('pulses','Pulses<span aria-hidden="true"></span>')+'</div>';
+  const rom=executionPage==='rom',choices=rom?ranges:T.executionControls;
+  const current=rom?cue.range:cue.control;
+  const options=Object.entries(choices).map(([value,label])=>
+   key(value,label+'<span aria-hidden="true">'+(current===value?'✓':'')+'</span>')).join('');
+  return '<div class="execution-pad-page" data-page="list">'+
+   key('back',icon('next')+(rom?'ROM':'Focus'),'Back to Execution')+
+   '<div class="execution-pad-list" role="group" aria-label="'+(rom?'Range of motion':'Primary focus')+'">'+options+'</div></div>';
+ }
+ function navigateExecution(page){
+  const previous=executionPage;
+  executionPage=page;
+  draw();
+  const target=findKey(page?'back':previous);
+  target?.focus({preventScroll:true});
+  const pane=grid.firstElementChild;
+  if(document.documentElement.dataset.reducedMotion!=='true'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   pane.animate([{transform:'translateX('+(page?'100%':'-100%')+')'},{transform:'translateX(0)'}],{duration:190,easing:'ease-out'});
+  }
  }
 
  // Preserve the pressed DOM node during rapid entry, including consecutive +/- taps.
@@ -232,7 +253,8 @@ function init({context,toast,positionMenu}){
    strip.classList.remove('rir-numbers');dock.classList.remove('rir-editing');
    strip.innerHTML=mode==='effort'?effortChoices(scale):'';
    grid.dataset.mode=mode;
-   grid.innerHTML=mode==='number'?numberKeys:rirMode?rirKeys(target):mode==='effort'?effortKeys(target):mode==='tempo'?tempoKeys():executionKeys();
+   if(mode==='execution')grid.removeAttribute('data-page');
+   grid.innerHTML=mode==='number'?numberKeys:rirMode?rirKeys(target):mode==='effort'?effortKeys(target):mode==='tempo'?tempoKeys():'';
    const shortcuts=alt.map(f=>key(f,f==='execution'?'Execution':f==='tempo'?'Tempo':'')).join('');
    const adjust=features.length<=1&&(mode==='number'||mode==='effort')?'<div class="set-pad-adjust">'+key('minus','−','Decrease')+key('plus','+','Increase')+'</div>':'';
    const hide=extra||mode==='effort'?'':hideKey;
@@ -250,7 +272,9 @@ function init({context,toast,positionMenu}){
   }
   if(p.tempoEnabled&&findKey('tempo')){
    const b=findKey('tempo');b.textContent='Tempo';
-   if(set.tempo){const small=document.createElement('small');small.textContent=set.tempo;b.append(small);}
+   const explosive=set.execution_focus?.control==='explosive';
+   const detail=[set.tempo,explosive&&set.tempo?.split('-')[2]!=='X'?'X · intent':''].filter(Boolean).join(' · ');
+   if(detail){const small=document.createElement('small');small.textContent=detail;b.append(small);}
   }
   if(p.executionEnabled&&findKey('execution')){
    const b=findKey('execution');
@@ -297,10 +321,19 @@ function init({context,toast,positionMenu}){
    findKey('explode').setAttribute('aria-pressed',tempo[2]==='X');
   }else{
    const v=set.execution_focus||{};
-   for(const range of Object.keys(ranges))findKey(range).setAttribute('aria-pressed',v.range===range);
-   findKey('strict').setAttribute('aria-pressed',v.control==='strict');
-   findKey('pulses').setAttribute('aria-pressed',!!v.pulses);
-   findKey('pulses').disabled=!v.range||v.range==='full';
+   if(grid.dataset.page!==executionPage){
+    grid.dataset.page=executionPage;
+    grid.innerHTML=executionKeys(v);
+   }
+   if(executionPage){
+    const selected=executionPage==='rom'?v.range:v.control;
+    for(const button of grid.querySelectorAll('.execution-pad-list button'))button.setAttribute('aria-pressed',button.dataset.key===selected);
+   }else{
+    const pulses=findKey('pulses');
+    pulses.setAttribute('role','switch');
+    pulses.setAttribute('aria-checked',!!v.pulses);
+    pulses.disabled=!v.range||v.range==='full';
+   }
   }
   if(findKey('minus')){
    const [amount,min,max]=step(scale);
@@ -326,6 +359,7 @@ function init({context,toast,positionMenu}){
   }
   if(k==='hide'||k==='dismiss'){close();return;}
   if(k==='next'){
+   if(mode==='execution'){close();return;}
    if(mode==='number'){
     if(!input.checkValidity()){input.reportValidity();return;}
     const next=following();
@@ -340,8 +374,9 @@ function init({context,toast,positionMenu}){
     const rating=set[effortField];
     rirDraft=rating?.status==='uncertain'?null:String(rating?.value??'');
    }
+   executionPage='';
    mode=k===mode?'number':k;
-   if(mode==='tempo')tempo=(set.tempo||'2-0-1-0').split('-');
+   if(mode==='tempo')tempo=(set.tempo||(set.execution_focus?.control==='explosive'?'2-0-X-0':'2-0-1-0')).split('-');
   }else if(rirMode){
    if(k==='custom'){
     enteringRir=true;replaceRir=true;rirDraft=rirDraft??'';
@@ -370,11 +405,13 @@ function init({context,toast,positionMenu}){
    announce(mode==='tempo'?'Tempo '+tempo.join('-'):'Tempo cleared');
   }else{
    const v={...set.execution_focus};
-   if(k==='strict')v.control=v.control==='strict'?null:'strict';
+   if(k==='rom'||k==='focus'||k==='back'){navigateExecution(k==='back'?'':k);return;}
+   if(executionPage==='focus')v.control=v.control===k?null:k;
    else if(k==='pulses')v.pulses=!v.pulses;
    else{v.range=v.range===k?null:k;if(!v.range||v.range==='full')v.pulses=false;}
    const value=T.execution(v);
    ctx.save('execution_focus',value);announce(T.executionLabel(value)||'Execution cleared');
+   if(executionPage){navigateExecution('');return;}
   }
   if(menu&&mode==='number'){close();return;}
   draw();scheduleFit();
@@ -418,6 +455,10 @@ function init({context,toast,positionMenu}){
   if(!p||e.touches.length||e.changedTouches.length!==1||!p.el.isConnected)return;
   if(e.defaultPrevented||!e.cancelable||p.el.closest('.swipe-revealed'))return;
   if(p.moved||moved(e.changedTouches[0],p)){
+   const t=e.changedTouches[0],dx=t.clientX-p.x,dy=t.clientY-p.y;
+   if(mode==='execution'&&executionPage&&grid.contains(p.el)&&t.identifier===p.id&&dx>52&&dx>1.6*Math.abs(dy)){
+    e.preventDefault();navigateExecution('');return;
+   }
    if(p.key)e.preventDefault(); // A short pull must not enter the digit underneath it.
    return;
   }
@@ -470,6 +511,7 @@ function init({context,toast,positionMenu}){
   }
   if(e.key==='Escape'){
    e.preventDefault();
+   if(mode==='execution'&&executionPage){e.stopImmediatePropagation();navigateExecution('');return;}
    if(menu||mode==='number')close();else{enteringRir=false;mode='number';draw();if(input)(touchEntry?input.parentElement:input).focus({preventScroll:true});}
   }else if((e.target===input||virtual)&&e.key==='Enter'){e.preventDefault();press('next');}
  },true);

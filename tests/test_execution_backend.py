@@ -13,10 +13,25 @@ class ExecutionTests(unittest.TestCase):
         self.assertIsNone(validate_execution({}))
         for rom in ('full','lengthened_partial','shortened_partial','mid_range_partial','partial','mixed'):
             self.assertEqual(validate_execution({'range':rom})['range'],rom)
+        for control in ("strict", "max_force", "explosive"):
+            self.assertEqual(validate_execution({"control": control})["control"], control)
         self.assertEqual(validate_execution(FOCUS), FOCUS)
         self.assertEqual(validate_execution({'range':'mixed','pulses':True})['pulses'],True)
         for value in ([],1,'slow',True,{'tempo':'slow'},{'range':'stretch'},{'range':[]},{'pulses':1},{'pulses':None},{'note':None},{'note':'\0'},{'note':'x'*241},{'control':'slow'},{'control':True},{'pulses':True},{'range':'full','pulses':True}):
             with self.subTest(value=value), self.assertRaises(APIError): validate_execution(value)
+    def test_primary_focus_roundtrip_with_older_client_update(self):
+        with tempfile.TemporaryDirectory() as folder:
+            db = Database(Path(folder) / "qa.db")
+            for kind, record, control in (("session", workout(), "max_force"), ("template", plan(), "explosive")):
+                cue = {**FOCUS, "control": control}
+                record["exercises"][0]["sets"][0]["execution_focus"] = cue
+                saved = db.mutate(mutation(record, kind, op=kind + "-cue"))["entity"]
+                older = copy.deepcopy(saved)
+                del older["exercises"][0]["sets"][0]["execution_focus"]
+                db.mutate(mutation(older, kind, base=1, op=kind + "-older"))
+                exported = next(item for item in db.export()[kind + "s"] if item["id"] == saved["id"])
+                self.assertEqual(exported["exercises"][0]["sets"][0]["execution_focus"], cue)
+
     def test_roundtrip_replay_legacy_identity_clear_and_export(self):
         with tempfile.TemporaryDirectory() as folder:
             db=Database(Path(folder)/'qa.db')

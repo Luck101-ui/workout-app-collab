@@ -109,7 +109,7 @@ test('execution focus saves independently, survives copy/template/history, and c
  const record=effortSession();record.exercises[0].sets[0].tempo='3-1-X-0';const h=harness({exercises:[exercise()],templates:[],sessions:[record]});h.t.openEditor('session',h.data.sessions[0]);
  await h.t.doAction('set-options',{dataset:{exId:'instance-one',setId:'set-1'}});const options=h.t.modalMarkup(h.t.state.modal);assert(options.includes('Execution focus · Not set'));
  await h.t.doAction('set-execution',{dataset:{exId:'instance-one',setId:'set-1'}});assert.equal(h.t.state.modal.type,'execution');assert(h.t.modalMarkup(h.t.state.modal).includes('Lengthened partials'));
- await h.t.submitForm({id:'execution-form',values:{execution_range:'lengthened_partial',execution_pattern:'pulses',execution_control:'on',execution_note:'Triceps <cue>'}});
+ await h.t.submitForm({id:'execution-form',values:{execution_range:'lengthened_partial',execution_pattern:'pulses',execution_control:'strict',execution_note:'Triceps <cue>'}});
  const saved=h.data.sessions[0].exercises[0].sets[0],cue={range:'lengthened_partial',pulses:true,control:'strict',note:'Triceps <cue>'};assert.deepEqual(saved.execution_focus,cue);assert.equal(saved.tempo,'3-1-X-0');assert.deepEqual(saved.effort,{scale:'rpe',value:9.5});assert.equal(h.t.state.modal.type,'set-options');
  // Editable rows keep execution in the controls. History shows the escaped note.
  assert(!h.t.renderEditor().includes('set-execution-summary'));

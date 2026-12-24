@@ -23,7 +23,7 @@ Tap RiR at the top right to edit reps in reserve. Presets 0–5, +½, Unsure and
 
 In Settings → Workout settings, Advanced set measures enables Tempo and Execution focus together. The right column shows RPE or RiR, Tempo, Execution and Next. Effort, Tempo and Execution use neutral gray backgrounds; only Next is blue. Backspace has a soft pink background. The hide key moves beside Add Set. Tapping outside also closes the keypad.
 
-For Tempo, adjust the four phases and tap Apply. X means an explosive lift. Execution saves each choice immediately. Tap a selected cue again to remove it. To log pulses, choose a partial range or Mixed ROM. Tap Done to return to numbers.
+For Tempo, adjust the four phases and tap Apply. X means an explosive lift. Execution shows ROM and Focus for the current set. Tap either row and choose an option. The choice saves and returns to the summary. Tap a checked option to clear it. Back, Escape or a swipe to the right returns without changing the set. Longer ROM lists scroll. Pulses is available for a partial range or Mixed ROM. Done closes the Execution pad from either level.
 
 ## iPhone Home Screen bottom strip
 

@@ -489,7 +489,7 @@ def validate_execution(value):
     rom = value.get("range")
     control = value.get("control")
     if rom is not None: rom = choice(rom, ranges, "execution range")
-    if control is not None: control = choice(control, {"strict"}, "execution control")
+    if control is not None: control = choice(control, {"strict", "max_force", "explosive"}, "execution control")
     pulses = boolean(value.get("pulses", False), "execution pulses")
     note = value.get("note", "")
     if not isinstance(note, str) or len(note) > 240 or "\x00" in note: invalid("Execution note must be at most 240 characters")

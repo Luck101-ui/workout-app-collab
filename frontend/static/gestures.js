@@ -256,6 +256,7 @@ function beginGesture(event){
  const target=event.target,region=target.closest?.('[data-sheet-drag-region]'),direct=target.closest?.('.workout-collapse,.sheet-grabber');
  const control=target.closest?.('button,a,input,textarea,select,summary,[role=button],[contenteditable=true]');
  const keypad=target.closest?.('.set-pad-dock');
+ if(keypad&&target.closest('.execution-pad-list'))return; // The list owns vertical scroll and swipe-back.
  const handle=keypad?.querySelector('.set-pad-grip')||direct||(!control?region?.querySelector('.workout-collapse,.sheet-grabber'):null),row=target.closest?.('[data-swipe-set]');
  if(target.closest?.('.gesture-background,.gesture-background-floating'))return;
  if(opened&&opened!==row)closeRow();
