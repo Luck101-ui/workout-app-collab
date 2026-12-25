@@ -292,6 +292,7 @@
       "tests": [
         "tests/test_set_keypad_browser.cjs",
         "tests/test_activity_feed_browser.cjs",
+        "tests/test_activity_feed.cjs",
         "tests/test_workout_controls_browser.cjs",
         "tests/test_setups_workspace_browser.cjs",
         "tests/test_mapping_workspace_browser.cjs",

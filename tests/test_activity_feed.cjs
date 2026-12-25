@@ -27,3 +27,19 @@ test('shared load record identifies the winning working set among repeated exerc
  assert.equal(shared.exercises[record.exerciseIndex].sets[record.setIndex].weight,record.weight);
  assert.equal(Object.hasOwn(record,'setup'),false);
 });
+test('a measured average BPM is optional, survives edits and backup, and can be removed',()=>{
+ const {s,group}=fixture(),session=workout('measured'),rows=[session];
+ const share={sessionId:session.id,friends:true,groupIds:[group]};
+ D.apply(s,'workout-post',share,rows);
+ assert.equal(D.workoutSharing(s,session.id).averageBpm,null);
+ D.apply(s,'workout-post',{...share,averageBpm:'97'},rows);
+ assert(s.posts.every(post=>post.averageBpm===97));
+ D.apply(s,'workout-post',{...share,body:'Edited'},rows);
+ const restored=D.validateBackup({format:'workout-groups-backup',data:s});
+ assert.equal(D.workoutSharing(restored,session.id).averageBpm,97);
+ for(const bpm of [0,-10,1.5,1000,'invalid'])assert.throws(()=>D.apply(s,'workout-post',{...share,averageBpm:bpm},rows));
+ assert(s.posts.every(post=>post.averageBpm===97));
+ D.apply(s,'workout-post',{...share,averageBpm:''},rows);
+ assert(s.posts.every(post=>post.averageBpm===null));
+ assert.equal(session.averageBpm,undefined);
+});

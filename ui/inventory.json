@@ -176,6 +176,17 @@
         "static/groups.css"
       ]
     },
+    "activity-description": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/activity-feed.js",
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
     "activity-detail-link": {
       "definitions": [
         "static/groups.css"
@@ -197,6 +208,16 @@
       ]
     },
     "activity-exercise": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "activity-exercise-tile": {
       "definitions": [
         "static/groups.css"
       ],
@@ -239,6 +260,36 @@
       ]
     },
     "activity-highlight": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "activity-less": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "activity-media": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "activity-more": {
       "definitions": [
         "static/groups.css"
       ],
@@ -301,6 +352,16 @@
       ]
     },
     "activity-record": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "activity-stats": {
       "definitions": [
         "static/groups.css"
       ],
@@ -5869,7 +5930,6 @@
       ],
       "owner": "ui.social",
       "references": [
-        "static/groups-ui.js",
         "static/groups.css"
       ]
     },
@@ -16241,6 +16301,7 @@
     "sr-only": {
       "definitions": [
         "static/anatomy/viewer.css",
+        "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.utility",
@@ -16251,6 +16312,8 @@
         "static/anatomy/viewer.js",
         "static/app.js",
         "static/dashboard-presets.js",
+        "static/groups-ui.js",
+        "static/groups.css",
         "static/setup.js",
         "static/style.css",
         "static/ui-components.js"
@@ -18761,6 +18824,7 @@
       "references": [
         "static/app.js",
         "static/dashboard-browser.js",
+        "static/groups-ui.js",
         "static/index.html",
         "static/manual-reader.js",
         "static/set-keypad.css",
@@ -19477,6 +19541,7 @@
       "tests": [
         "tests/test_set_keypad_browser.cjs",
         "tests/test_activity_feed_browser.cjs",
+        "tests/test_activity_feed.cjs",
         "tests/test_workout_controls_browser.cjs",
         "tests/test_setups_workspace_browser.cjs",
         "tests/test_mapping_workspace_browser.cjs",
@@ -19721,7 +19786,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 232,
+      "classCount": 238,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",

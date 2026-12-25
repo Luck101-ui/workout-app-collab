@@ -5,9 +5,9 @@ const key=p=>p.kind==='workout'&&p.snapshot?.sessionId?JSON.stringify([p.authorI
 function snapshot(posts,seen){return {fresh:posts.filter(p=>!seen.has(key(p))).map(key),older:posts.filter(p=>seen.has(key(p))).map(key)};}
 function project(posts,visit){const current=new Map(posts.map(p=>[key(p),p])),known=new Set([...visit.fresh,...visit.older]);return {fresh:visit.fresh.map(k=>current.get(k)).filter(Boolean),older:visit.older.map(k=>current.get(k)).filter(Boolean),pending:posts.filter(p=>!known.has(key(p)))};}
 let api,visit=null,seen=new Set(),latest=null,newLimit=20,oldLimit=20,observer=null,moreObserver=null,frame=0,anchor=null,jump=false,saveWarning=false;
-const timers=new Map(),overviewPages=new Set();
+const timers=new Map(),overviewPages=new Set(),expandedDescriptions=new Set();
 function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return new Set(Array.isArray(v)?v.filter(k=>typeof k==='string'):[]);}catch{return new Set();}}
-function reset(){visit=null;newLimit=20;oldLimit=20;overviewPages.clear();}
+function reset(){visit=null;newLimit=20;oldLimit=20;overviewPages.clear();expandedDescriptions.clear();}
 function capture(){const root=document.querySelector('#app>.screen .activity-page');if(!root||jump)return;const top=document.querySelector('#app>.screen .social-header')?.getBoundingClientRect().bottom||0,card=[...root.querySelectorAll('[data-activity-key]')].find(e=>e.getBoundingClientRect().bottom>top);if(card)anchor={key:card.dataset.activityKey,top:card.getBoundingClientRect().top};}
 // Gesture previews must not start a visit, mark posts or move the reading anchor.
 function preview(posts){const current=project(posts,snapshot(posts,read()));return {...current,shown:current.fresh.slice(0,20),history:current.older.slice(0,20),hasMore:current.fresh.length>20,hasOlder:current.older.length>20,oldLimit:20};}
@@ -43,6 +43,11 @@ function bind(){
  const root=document.querySelector('#app>.screen .activity-page');if(!root)return;
  if(jump){window.scrollTo({top:0,behavior:'instant'});jump=false;anchor=null;}
  else if(anchor){const card=[...root.querySelectorAll('[data-activity-key]')].find(e=>e.dataset.activityKey===anchor.key);if(card)window.scrollTo({top:scrollY+card.getBoundingClientRect().top-anchor.top,behavior:'instant'});anchor=null;}
+ root.querySelectorAll('.activity-description').forEach(details=>{
+  const id=details.closest('[data-activity]').dataset.activity;
+  details.open=expandedDescriptions.has(id);
+  details.ontoggle=()=>{if(details.open)expandedDescriptions.add(id);else expandedDescriptions.delete(id);};
+ });
  root.querySelectorAll('.activity-pages').forEach(pages=>{
   const buttons=pages.nextElementSibling.querySelectorAll('button');
   const key=pages.closest('[data-activity-key]').dataset.activityKey;

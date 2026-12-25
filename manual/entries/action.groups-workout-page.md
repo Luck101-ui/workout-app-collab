@@ -7,4 +7,4 @@ location: "Social → Activity → Workout post"
 ---
 # Workout photo and overview
 
-Tap Photo or Workout overview, or swipe across the photo. The overview shows the first three exercises, working-set counts and shared load PRs. Tap the overview to open the full session.
+Swipe across the photo or use the page dots. Each row in the workout overview shows a lift and its working-set count. Tap the overview to see all exercises, individual sets and shared load PRs.

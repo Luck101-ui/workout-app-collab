@@ -26,7 +26,12 @@ const {chromium}=require('playwright');
   const move=async(dx,dy=0)=>{await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:origin.x+dx,y:origin.y+dy}]});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));};
   const end=async cancel=>{await cdp.send('Input.dispatchTouchEvent',{type:cancel?'touchCancel':'touchEnd',touchPoints:[]});await settle();};
   // Keep page gestures on a contact row. The Friends search owns horizontal input.
-  const pageY=async()=>{const row=p.locator('.friends-contacts .friend-open').first();if(!await row.isVisible())return 500;await row.scrollIntoViewIfNeeded();const box=await row.boundingBox();return box.y+box.height/2;};
+  const pageY=()=>p.evaluate(()=>{
+   const row=document.querySelector('#app>.screen .friends-contacts .friend-open');
+   if(!row||!row.getClientRects().length)return 500;
+   row.scrollIntoView({block:'center',behavior:'instant'});
+   const box=row.getBoundingClientRect();return box.y+box.height/2;
+  });
   const swipe=async direction=>{const width=p.viewportSize().width;await begin(direction>0?width*.7:width*.3,await pageY());await move(-direction*width*.65);await end();};
   const reports=[];
   for(const width of [320,390,760])for(const scheme of ['dark','light']){
