@@ -581,8 +581,7 @@ html[data-color-scheme=light] .activity-stats div:nth-child(3) .icon{color:#8662
 .activity-workout .friend-activity-exercises{display:grid;gap:8px;width:100%;color:var(--text);font-size:.91rem;line-height:1.35}
 .activity-exercise{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:10px;min-height:40px}
 .activity-exercise small{color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}
-.activity-exercise-tile{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--deep);color:var(--text);font-weight:650;font-size:.75rem}
-.activity-exercise-tile .icon{width:25px;height:25px}
+.activity-exercise-tile{width:36px;height:36px;border-radius:50%;background:var(--deep)}
 .activity-record{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;color:var(--blue)}
 .activity-record .icon{width:15px;height:15px}
 .activity-detail-link{display:flex;align-items:center;gap:3px;color:var(--blue);font-size:.8rem}

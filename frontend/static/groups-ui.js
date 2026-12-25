@@ -181,17 +181,11 @@ function workoutRecords(post){
 function loadRecord(record){
  return `<span class="activity-record">${api.icon('trophy')} Load PR · ${esc(T.format(record.weight,'weight'))} ${esc(T.unit('weight'))} × ${esc(record.reps)}</span>`;
 }
-function exerciseTile(name){
- const movements=[[/\bsquats?\b/i,'squat'],[/\brows?\b/i,'rowExercise'],[/\bbench press\b|\bchest press\b/i,'benchExercise'],[/\bpush[ -]?ups?\b/i,'pushupExercise'],[/\b(?:pull[ -]?ups?|chin[ -]?ups?)\b/i,'pullupExercise']];
- const movement=movements.find(([pattern])=>pattern.test(name));
- const initials=name.trim().split(/\s+/).slice(0,2).map(word=>Array.from(word)[0]).join('').toUpperCase();
- return `<span class="activity-exercise-tile" aria-hidden="true">${movement?api.icon(movement[1]):esc(initials||'·')}</span>`;
-}
 function workoutOverview(post){
  const exercises=post.snapshot.exercises,more=exercises.length-3;
  const rows=exercises.slice(0,3).map(exercise=>{
   const count=exercise.sets.length;
-  return `<span class="activity-exercise">${exerciseTile(exercise.name)}<span><small>${count} ${count===1?'set':'sets'}</small> ${esc(exercise.name)}</span></span>`;
+  return `<span class="activity-exercise"><span class="activity-exercise-tile" aria-hidden="true"></span><span><small>${count} ${count===1?'set':'sets'}</small> ${esc(exercise.name)}</span></span>`;
  }).join('');
  return b('groups-friend-activity',`<span class="friend-activity-exercises">${rows}</span><span class="activity-detail-link">${more>0?`+${more} more ${more===1?'exercise':'exercises'}`:'View workout'} ${api.icon('chevron')}</span>`,'friend-activity-open',`${attr(post.id)} aria-label="Open ${esc(post.title)} workout details"`);
 }

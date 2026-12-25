@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261225-post-overview-2';
+const APP_RELEASE='20261225-exercise-circles-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -31,11 +31,6 @@ const fmt = n => Number(n || 0).toLocaleString(undefined, {maximumFractionDigits
 const chatOutline='<path d="M21 11.5c0 4.4-4 7.5-9 7.5-1.3 0-2.6-.2-3.7-.6L4 20l.9-4C3.7 14.8 3 13.2 3 11.5 3 7.2 7 4 12 4s9 3.2 9 7.5Z"/>';
 const icons = {
  heart:'<path d="M20.4 5.8a5.2 5.2 0 0 0-7.4 0l-1 1-1-1a5.2 5.2 0 1 0-7.4 7.3L12 21l8.4-7.9a5.2 5.2 0 0 0 0-7.3Z"/>',
- squat:'<circle cx="15" cy="4.5" r="2"/><path d="m13.5 8-4.7 5.6 6.2 2.6-3 4.3H8m5-12 2.5 3.4 4-1.8"/>',
- rowExercise:'<circle cx="8" cy="6" r="2"/><path d="m8 10 1.5 5 5 .3 3 4.3h3M8.5 11l4 1.5L16 10l5-1M3 17h8"/>',
- benchExercise:'<circle cx="5.5" cy="12" r="1.8"/><path d="M3 16h13m-11 0v4m10-4v4M9 13h6l3 2v4h3M10 12V6M6 5h9M6 3v4m9-4v4"/>',
- pushupExercise:'<circle cx="18" cy="8" r="2"/><path d="m16 11-6 2-6 4H2m13-5 2 5h4"/>',
- pullupExercise:'<circle cx="12" cy="8.5" r="2"/><path d="M3 3h18M6 4v4l4 4 2 1 2-1 4-4V4m-6 9v4l-3 4m3-4 4 3"/>',
  filter:'<path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
  envelope:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
  friendChat:chatOutline,

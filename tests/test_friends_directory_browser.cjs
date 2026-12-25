@@ -24,6 +24,12 @@ const {chromium}=require('playwright');
    const text=await row.innerText();assert.equal(await row.locator('.friend-training-status').innerText(),/Jess|Maya|Theo/.test(text)?'Training':'');
   }
   const cards=p.locator('.friend-activity-card'),workout=cards.first();assert.deepEqual(await workout.locator('.activity-stats dt').allTextContents(),['Time','Volume','Records','Avg BPM']);assert.match(await workout.locator('.activity-stats dd').last().textContent(),/Not shared/);assert.match(await workout.locator('.friend-activity-exercises').innerText(),/Squat|Row|Step/);
+  const markers=cards.locator('.activity-exercise-tile');
+  assert.equal(await markers.count(),await cards.locator('.activity-exercise').count());
+  assert(await markers.evaluateAll(nodes=>nodes.length>0&&nodes.every(node=>{
+   const box=node.getBoundingClientRect();
+   return !node.hasChildNodes()&&node.getAttribute('aria-hidden')==='true'&&box.width===36&&box.height===36&&getComputedStyle(node).borderRadius==='50%';
+  })));
   const timestamps=await cards.locator('time').evaluateAll(es=>es.map(e=>Date.parse(e.dateTime)));assert(timestamps.every((t,i)=>!i||timestamps[i-1]>=t));
   const noPR=await p.evaluate(()=>{const s=WorkoutGroupsStore.get();return s.posts.find(p=>p.kind==='workout'&&!p.snapshot.records.length)?.id;});assert(noPR);assert.equal(await p.locator(`[data-activity="${noPR}"] .activity-record`).count(),0);assert.equal(await p.locator('.activity-record').count(),0);assert((await cards.locator('.activity-stats div:nth-child(3) dd').allTextContents()).some(text=>Number(text)>0));
   await workout.locator('.friend-activity-open').click();assert(await p.locator('.group-post-detail').isVisible());assert(await p.locator('.group-snapshot').isVisible());assert.match(await p.locator('.group-snapshot').innerText(),/8|10/);await close();assert(await workout.locator('.friend-activity-open').evaluate(e=>e===document.activeElement));
