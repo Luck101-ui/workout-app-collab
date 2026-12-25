@@ -101,8 +101,15 @@ const {chromium,webkit}=require('playwright');
   const previewDimensions=await unscaled(sample);
   const recordSlide=track.locator('[data-gallery-widget="exercise-watchlist"]');
   const grip=recordSlide.locator('.widget-resize-handle');
+  const checkPreviewSlot=async()=>{
+   const empty=await recordSlide.locator('.record-book-add').boundingBox();
+   const record=await recordSlide.locator('[data-needs-action=record-board]').first().boundingBox();
+   assert(Math.abs(empty.width-record.width)<1&&Math.abs(empty.height-record.height)<1,JSON.stringify({empty,record}));
+  };
+  await checkPreviewSlot();
   await grip.click();await recordSlide.locator('[data-action=preview-size][data-size=medium]').click();
   assert.equal(await recordSlide.locator('.record-book>li').count(),2);
+  await checkPreviewSlot();
   assert.equal(await recordSlide.locator('.record-book-add').count(),1);
   await modal.getByRole('button',{name:'Add Record book',exact:true}).click();
   await modal.getByRole('dialog').waitFor({state:'hidden'});

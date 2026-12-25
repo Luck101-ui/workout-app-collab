@@ -4567,6 +4567,7 @@
         "static/manual.css",
         "static/mapping-ui.js",
         "static/needs-model.js",
+        "static/needs-widgets.css",
         "static/needs-widgets.js",
         "static/nutrition-model.js",
         "static/nutrition-ui.js",
@@ -17188,6 +17189,7 @@
         "static/mapping-ui.js",
         "static/motion.css",
         "static/motion.js",
+        "static/needs-widgets.css",
         "static/onboarding.css",
         "static/reorder.js",
         "static/set-keypad.css",
@@ -20503,6 +20505,24 @@
       "static/widget-inspector.css"
     ],
     "--record-book-surface": [
+      "static/needs-widgets.css"
+    ],
+    "--record-gap": [
+      "static/needs-widgets.css"
+    ],
+    "--record-name-leading": [
+      "static/needs-widgets.css"
+    ],
+    "--record-name-size": [
+      "static/needs-widgets.css"
+    ],
+    "--record-pad": [
+      "static/needs-widgets.css"
+    ],
+    "--record-result-leading": [
+      "static/needs-widgets.css"
+    ],
+    "--record-result-size": [
       "static/needs-widgets.css"
     ],
     "--red": [

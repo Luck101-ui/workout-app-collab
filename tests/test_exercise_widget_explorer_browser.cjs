@@ -22,6 +22,15 @@ const pw=require('playwright');
   let before=await p.evaluate(()=>JSON.stringify({sessions:WorkoutStore.getState().sessions,templates:WorkoutStore.getState().templates,weekly:WorkoutStore.getState().weekly_plans}));
   assert.equal(await rows().count(),0);assert.equal((await saved()).exerciseIds.length,5);assert.equal(await widget().getByRole('heading',{name:'Record book',exact:true}).count(),1);
   assert.equal(await widget().locator('[data-record-slot]').count(),3);
+  const equalSlotHeight=async(expected)=>{
+   const boxes=await widget().locator('.record-book-row').evaluateAll(buttons=>buttons.map(button=>{
+    const r=button.getBoundingClientRect();return {width:r.width,height:r.height};
+   }));
+   assert.equal(boxes.length,expected);
+   for(const r of boxes){assert(r.width>0&&r.height>=44);assert(Math.abs(r.width-boxes[0].width)<1&&Math.abs(r.height-boxes[0].height)<1,JSON.stringify(boxes));}
+   return boxes[0].height;
+  };
+  const emptyHeight=await equalSlotHeight(3);
   await slot(1).click();await picker().waitFor();assert.equal(await p.locator('#needs-settings-form').count(),0);
   await pick(ids.bench).click();await close();assert.equal((await saved()).records,undefined);
   await slot(1).click();await search().fill('squat');await pick(ids.squat).click();
@@ -30,7 +39,20 @@ const pw=require('playwright');
   await use();await picker().waitFor();assert.equal((await saved()).records,undefined);
   await p.evaluate(()=>WorkoutPreferences.saveDashboardWidgetSettings=window.bookSave);await use();await picker().waitFor({state:'detached'});
   await reload();assert.match(await widget().locator('.record-book>li').nth(1).innerText(),/squat/i);
-  for(const [index,id] of [[0,ids.bench],[2,ids.long]]){await slot(index).click();await pick(id).click();await use();await picker().waitFor({state:'detached'});}
+  const filledHeight=await equalSlotHeight(3);
+  await widget().screenshot({path:out+'/matched-record-slots.png'});
+  assert(Math.abs(emptyHeight-filledHeight)<1,JSON.stringify({emptyHeight,filledHeight}));
+  const unmerged=await p.evaluate(()=>localStorage.getItem('workout.settings'));
+  await p.evaluate(()=>{const x=WorkoutPreferences.get();x.dashboard=WorkoutDashboard.mergeDashboard(x.dashboard,['exercise-watchlist','lift-progression'],'merge-slot-height-check');localStorage.setItem('workout.settings',JSON.stringify(x));});await reload();
+  await equalSlotHeight(2);
+  await p.evaluate(value=>localStorage.setItem('workout.settings',value),unmerged);await reload();
+  await slot(2).click();await pick(ids.long).click();await use();await picker().waitFor({state:'detached'});
+  await p.setViewportSize({width:320,height:844});
+  await p.evaluate(()=>WorkoutAppearance.apply({...WorkoutPreferences.get(),textSize:120}));
+  await p.evaluate(()=>document.fonts.ready);
+  assert(await equalSlotHeight(3)>filledHeight);
+  await p.setViewportSize({width:390,height:844});await reload();
+  await slot(0).click();await pick(ids.bench).click();await use();await picker().waitFor({state:'detached'});
   assert.deepEqual((await saved()).records.map(e=>e.exerciseId),[ids.bench,ids.squat,ids.long]);assert((await saved()).records.every(e=>e.key==='metric:weight'));await reload();assert.equal(await rows().count(),3);assert.match(await rows().first().innerText(),/170 kg × 2/);
   // A previously saved four-record book shows three immediately, with a reversible extra choice.
   const threePreferences=await p.evaluate(()=>localStorage.getItem('workout.settings'));

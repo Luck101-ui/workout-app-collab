@@ -8,13 +8,19 @@
 
 /* Record book honors its selected widget size and uses shaded sub-cards. */
 .workout-dashboard .dashboard-modules>[data-dashboard-module="exercise-watchlist"]{height:var(--widget-height,var(--dashboard-large-height));min-height:0;align-self:start}
-.record-book{--record-book-surface:color-mix(in srgb,var(--text) 6%,var(--deep));list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.record-book{
+ --record-pad:16px;--record-gap:7px;
+ --record-name-size:1rem;--record-name-leading:1.35;
+ --record-result-size:1.75rem;--record-result-leading:1.2;
+ --record-book-surface:color-mix(in srgb,var(--text) 6%,var(--deep));
+ list-style:none;margin:0;padding:0;display:grid;gap:10px
+}
 .dashboard-full-widget .record-book{--record-book-surface:color-mix(in srgb,var(--text) 6%,var(--raised))}
 .record-book>li{min-width:0;border:0}
-.record-book-row{display:flex;flex-direction:column;gap:7px;align-items:stretch;width:100%;min-width:0;min-height:72px;padding:16px 14px;border:0;border-radius:var(--control-radius,14px);background:var(--record-book-surface);color:var(--text);text-align:left;font:inherit}
-.record-book-name{min-width:0;font-size:1rem;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.record-book-row{display:flex;flex-direction:column;gap:var(--record-gap);align-items:stretch;width:100%;min-width:0;min-height:72px;padding:var(--record-pad) 14px;border:0;border-radius:var(--control-radius,14px);background:var(--record-book-surface);color:var(--text);text-align:left;font:inherit}
+.record-book-name{min-width:0;font-size:var(--record-name-size);font-weight:500;line-height:var(--record-name-leading);overflow-wrap:anywhere}
 .record-book-result-line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;min-width:0}
-.record-book-result{min-width:0;max-width:100%;font-size:1.75rem;font-weight:650;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.record-book-result{min-width:0;max-width:100%;font-size:var(--record-result-size);font-weight:650;letter-spacing:-.02em;line-height:var(--record-result-leading);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .record-book-unit{font-size:.57em;font-weight:450;letter-spacing:0;color:var(--muted)}
 .record-book-separator{font-size:.7em;font-weight:400;letter-spacing:0;color:var(--muted)}
 .record-book-result.is-unavailable{font-size:.95rem;font-weight:500;letter-spacing:0;color:var(--muted)}
@@ -35,7 +41,7 @@
 .record-book-record-choice .exercise-meta{font-size:.8rem;overflow-wrap:anywhere}.record-book-record-choice time{font-size:.7rem;color:var(--muted);white-space:nowrap}
 .record-book-setups{margin:12px 0}.record-book-setups summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--blue)}
 .record-book-setups fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}.record-book-setups label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:.85rem}.record-book-setups input{width:20px;height:20px;min-height:20px;flex:none;accent-color:var(--blue)}
-.record-book.is-compact{gap:6px}.record-book.is-compact .record-book-row{padding:8px 10px;min-height:58px;gap:3px}.record-book.is-compact .record-book-name{font-size:.8rem}.record-book.is-compact .record-book-result{font-size:1.15rem}.record-book.is-compact .record-book-result.is-unavailable{font-size:.8rem}.record-book.is-compact .record-book-result-line{gap:4px 8px}.record-book.is-compact time{font-size:.68rem}.record-book-more{margin:4px 0 0}
+.record-book.is-compact{--record-pad:8px;--record-gap:3px;--record-name-size:.8rem;--record-result-size:1.15rem;gap:6px}.record-book.is-compact .record-book-row{padding-inline:10px;min-height:58px}.record-book.is-compact .record-book-result.is-unavailable{font-size:.8rem}.record-book.is-compact .record-book-result-line{gap:4px 8px}.record-book.is-compact time{font-size:.68rem}.record-book-more{margin:4px 0 0}
 @media(max-width:359px){.record-book-row{column-gap:8px}.record-book-row time{font-size:.7rem}.record-book-records .library-group{padding-inline:10px}.record-book-records .record-book-record-choice{gap:8px}.record-book-record-choice time{font-size:.65rem}}
 
 /* Keep the period beside the effort coverage; only populated scales follow. */
@@ -55,3 +61,11 @@
 .needs-widget[data-widget-size="small"] .needs-heading h2{font-size:1rem}
 
 .record-book .record-book-add{flex-direction:row;align-items:center;justify-content:center;gap:.4em;border:1px dashed var(--muted);background:transparent;color:var(--muted)}
+
+/* Where a slot is available, use the tallest visible card as the row size. */
+.record-book:has(.record-book-add){grid-auto-rows:1fr}
+.record-book:has(.record-book-add)>li{display:grid}
+/* An empty book reserves one line each for an exercise name and its result. */
+.record-book:not(:has(.record-book-name)) .record-book-add{
+ min-block-size:calc(2 * var(--record-pad) + var(--record-gap) + var(--record-name-leading) * var(--record-name-size) + var(--record-result-leading) * var(--record-result-size));
+}
