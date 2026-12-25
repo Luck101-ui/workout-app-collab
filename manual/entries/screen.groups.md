@@ -11,7 +11,7 @@ location: "Social → Activity"
 
 Activity shows shared completed workouts, newest first. A workout shared with Friends and several joined groups appears once. Open workout details to choose an audience conversation. Group discussions, polls, and milestones appear in Groups.
 
-Tap + beside Workouts to share a completed session. Swipe across an attached photo or tap Workout overview for exercise names and set counts. Tap See more to read the full description. The stats row shows duration, working-set volume, shared load record count and optional average BPM. Tap View workout or the extra exercise count to see the completed sets. The feed tracks your reading position on this device.
+Share a completed session from History → workout options → Workout post & audience. Swipe across an attached photo or tap Workout overview for exercise names and set counts. Tap See more to read the full description. The stats row shows duration, working-set volume, shared load record count and optional average BPM. Tap View workout or the extra exercise count to see the completed sets. The feed tracks your reading position on this device.
 
 ## Workout posts
 

@@ -384,9 +384,6 @@
 .presence-viewer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 
 /* Social shares the current History/library surfaces and quieter row hierarchy. */
-.activity-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin:0 0 12px}
-.activity-heading h2{font-size:1.15rem;font-weight:650;margin:0}
-.activity-heading>.icon-button{flex:none;margin-left:auto}
 .friend-activity-card{padding:12px 16px}
 .friend-activity-author{gap:10px;flex:1}
 .friend-activity-author .person-avatar{width:36px;height:36px}
@@ -424,8 +421,6 @@
 @media(max-width:350px){.friend-activity-card,.group-feed>.group-post{padding-inline:12px}.friends-contacts.social-surface{padding-inline:12px}}
 
 /* Activity combines training posts and joined communities; each thread keeps its audience. */
-.activity-heading>div>span{font-size:.72rem;color:var(--muted)}
-.activity-heading>.row{flex-shrink:0;gap:2px}
 .activity-contexts{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;color:var(--muted);font-size:.72rem;margin:0 0 4px;min-width:0}
 .activity-context{font-size:inherit;color:var(--muted);text-align:left;min-height:44px;padding:4px 0;overflow-wrap:anywhere;max-width:100%}
 .activity-context:hover{color:var(--blue)}
@@ -446,7 +441,7 @@
 .workout-photo-editor{margin:16px 0}
 .workout-photo-editor .group-import{cursor:pointer}
 .activity-empty{display:flex;flex-direction:column;align-items:stretch;gap:6px}
-@media(max-width:350px){.activity-heading h2{font-size:1rem}.friend-activity-card>header{gap:4px}.friend-activity-card time{font-size:.65rem}.activity-feed .group-post-actions button{font-size:.7rem}.friend-activity-author strong{font-size:.8rem}}
+@media(max-width:350px){.friend-activity-card>header{gap:4px}.friend-activity-card time{font-size:.65rem}.activity-feed .group-post-actions button{font-size:.7rem}.friend-activity-author strong{font-size:.8rem}}
 
 /* Outgoing Social content is a short-lived, noninteractive picture only. */
 .social-content-fade{position:fixed;overflow:hidden;contain:paint;pointer-events:none;z-index:20}
@@ -454,7 +449,6 @@
 .activity-feed:empty{display:none}.activity-caught-up{text-align:center;padding:0 16px;color:var(--muted);margin:24px 0}.activity-caught-up strong{display:block;color:var(--text);font-size:1.1em}.activity-caught-up p{margin:8px 0 0;font-size:.9em}.activity-new-posts{position:fixed;left:50%;transform:translateX(-50%);z-index:24;box-shadow:0 4px 16px #0003;max-width:calc(100vw - 32px);min-height:44px}.activity-new-posts[hidden],.activity-caught-up [hidden]{display:none}
 
 /* The Feed row's 44px button adds space below its visible title. */
-.activity-page:has(>.activity-feed:empty)>.activity-heading{margin-bottom:8px}
 .activity-page:has(>.activity-feed:empty)>.activity-caught-up{margin-top:8px}
 
 .social-header>.header-leading{justify-self:start;min-width:max-content;display:flex}
@@ -566,12 +560,16 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 .activity-description[open] .activity-caption{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
 .activity-more,.activity-less{flex:none;color:var(--blue);font-size:.8rem}
 .activity-description:not([open]) .activity-less,.activity-description[open] .activity-more{display:none}
-.activity-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;margin:10px 0 16px}
-@container (max-width:16em){.activity-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.activity-stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 4px;margin:10px 0 16px}
 .activity-stats dt{color:var(--muted);font-size:.72rem}
 .activity-stats dd{display:flex;gap:4px;align-items:baseline;margin:4px 0 0;font-weight:600;font-size:.87rem;font-variant-numeric:tabular-nums}
-.activity-stats dd>span{min-width:0;overflow-wrap:anywhere}
+.activity-stats>div{white-space:nowrap}
 .activity-stats .icon{align-self:center;width:15px;height:15px;flex:none;color:var(--muted)}
+@container (max-width:17em){
+ .activity-stats dt{font-size:.68rem}
+ .activity-stats dd{font-size:.78rem;column-gap:2px}
+ .activity-stats .icon{width:12px;height:12px}
+}
 .activity-stats div:nth-child(3) .icon{color:#e6b75d}
 html[data-color-scheme=light] .activity-stats div:nth-child(3) .icon{color:#86621c}
 .activity-stats div:nth-child(4) .icon{color:var(--red)}

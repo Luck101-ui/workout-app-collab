@@ -3,7 +3,7 @@ id: "action.groups-share-pick"
 title: "Choose workout to share"
 category: "Social"
 help: true
-location: "Social → Activity or Groups"
+location: "Social → Groups"
 ---
 # Choose workout to share
 

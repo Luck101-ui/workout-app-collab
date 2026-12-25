@@ -58,7 +58,14 @@ const {chromium}=require('playwright');
   for(const scheme of ['light','dark'])for(const width of [320,390,430,960]){
    await p.setViewportSize({width,height:844});await p.evaluate(v=>{const prefs={...WorkoutPreferences.get(),...v,textSize:120};localStorage.setItem('workout.settings',JSON.stringify(prefs));WorkoutAppearance.apply(prefs);},{scheme});
    for(const view of ['activity','friends','groups']){await choose(view);assert.equal(await p.locator('.social-header .header-leading button[data-action=share-inbox]').count(),1);if(width===390){await p.evaluate(()=>scrollTo(0,0));await settle();await p.screenshot({path:out+`/${view}-${width}-${scheme}.png`});}assert.equal(await p.locator('html').getAttribute('data-color-scheme'),scheme);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert(await p.locator('.social-section').evaluateAll(es=>es.every(e=>e.getBoundingClientRect().height>=44)));layouts++;}
-   await choose('activity');await p.screenshot({path:out+`/activity-${width}-${scheme}.png`});
+   await choose('activity');
+   const stats=p.locator('.activity-stats').filter({hasText:'3,220 kg'}).first();
+   const values=await stats.locator('dd').evaluateAll(items=>items.map(item=>{
+    const range=document.createRange();range.selectNodeContents(item.querySelector('span'));
+    return {top:item.parentElement.offsetTop,lines:range.getClientRects().length};
+   }));
+   assert.equal(values.length,4);assert(values.every(v=>v.top===values[0].top));assert.equal(values[1].lines,1);
+   await p.screenshot({path:out+`/activity-${width}-${scheme}.png`});
   }
   for(const theme of ['midnight','performance','typewriter','axo']){await p.setViewportSize({width:320,height:844});await p.evaluate(theme=>{const prefs={...WorkoutPreferences.get(),theme,scheme:'light',textSize:120};localStorage.setItem('workout.settings',JSON.stringify(prefs));WorkoutAppearance.apply(prefs);},theme);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
   assert.equal(await p.evaluate(()=>JSON.stringify(WorkoutGroupsStore.get())),socialBaseline);

@@ -215,7 +215,7 @@ This source review inventories static control identities, including reusable hel
 | `action.groups-section` | covered | [action.groups-section](entries/action.groups-section.md) | `static/groups-ui.js:212`, `static/groups-ui.js:24`, `static/groups-ui.js:494` |
 | `action.groups-settings` | covered | [action.groups-settings](entries/action.groups-settings.md) | `static/groups-ui.js:558` |
 | `action.groups-share` | covered | [action.groups-share](entries/action.groups-share.md) | `static/groups-ui.js:466`, `static/groups-ui.js:467`, `static/groups-ui.js:537` |
-| `action.groups-share-pick` | covered | [action.groups-share-pick](entries/action.groups-share-pick.md) | `static/groups-ui.js:212`, `static/groups-ui.js:464`, `static/groups-ui.js:536` |
+| `action.groups-share-pick` | covered | [action.groups-share-pick](entries/action.groups-share-pick.md) | `static/groups-ui.js:464`, `static/groups-ui.js:536` |
 | `action.groups-sort` | self-evident | [action.groups-sort](entries/action.groups-sort.md) | `static/groups-ui.js:447`, `static/groups-ui.js:504` |
 | `action.groups-view` | covered | [action.groups-view](entries/action.groups-view.md) | `static/groups-ui.js:494` |
 | `action.groups-vote` | covered | [action.groups-vote](entries/action.groups-vote.md) | `static/groups-ui.js:392`, `static/groups-ui.js:534` |

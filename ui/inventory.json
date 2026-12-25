@@ -249,16 +249,6 @@
         "static/style.css"
       ]
     },
-    "activity-heading": {
-      "definitions": [
-        "static/groups.css"
-      ],
-      "owner": "ui.social",
-      "references": [
-        "static/groups-ui.js",
-        "static/groups.css"
-      ]
-    },
     "activity-highlight": {
       "definitions": [
         "static/groups.css"
@@ -19785,7 +19775,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 238,
+      "classCount": 237,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",
