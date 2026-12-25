@@ -555,3 +555,18 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 .message-compose .primary{font-size:1.4rem}
 .message-compose .primary:disabled{color:var(--muted);background:var(--deep);opacity:1}
 .message-sheet .sheet-footer{padding-top:8px;margin-top:4px}
+
+.activity-workout h3{font-size:1.08rem;line-height:1.35;margin:8px 0;overflow-wrap:anywhere}
+.activity-workout .friend-activity-summary{margin:6px 0 10px}
+.activity-workout .friend-activity-exercises{display:grid;width:100%;color:var(--text);font-size:.9rem}
+.activity-exercise{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:3px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.activity-exercise small{color:var(--muted);font-variant-numeric:tabular-nums}
+.activity-record{grid-column:1/-1;display:inline-flex;align-items:center;gap:5px;font-size:.76rem;color:var(--blue)}
+.activity-record .icon{width:15px;height:15px}
+.activity-detail-link{color:var(--blue);font-size:.82rem}
+.activity-pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.activity-pages>div{flex:0 0 100%;min-width:0;scroll-snap-align:start;align-self:center}
+.activity-pages .activity-photo{margin:0;max-height:300px}
+.activity-page-controls{display:flex;gap:8px;justify-content:center}
+.activity-page-controls button{min-height:44px;padding:0 8px;color:var(--muted);font-size:.8rem}
+.activity-page-controls [aria-pressed=true]{color:var(--blue);text-decoration:underline;text-underline-offset:4px}

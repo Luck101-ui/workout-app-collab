@@ -343,7 +343,8 @@
         "static/sharing.js",
         "static/friend-profile.js",
         "static/friend-presence.js",
-        "static/social-demo.js"
+        "static/social-demo.js",
+        "static/activity-feed.js"
       ],
       "classes": [],
       "tests": [
@@ -351,6 +352,7 @@
         "tests/test_profile_browser.cjs",
         "tests/test_groups_browser.cjs",
         "tests/test_friends_directory_browser.cjs",
+        "tests/test_activity_feed_browser.cjs",
         "tests/test_message_navigation_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_friend_presence_browser.cjs"

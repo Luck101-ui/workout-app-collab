@@ -25,7 +25,9 @@ const {chromium}=require('playwright');
   const begin=async(x,y=500)=>{origin={x,y};await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[origin]});};
   const move=async(dx,dy=0)=>{await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:origin.x+dx,y:origin.y+dy}]});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));};
   const end=async cancel=>{await cdp.send('Input.dispatchTouchEvent',{type:cancel?'touchCancel':'touchEnd',touchPoints:[]});await settle();};
-  const swipe=async direction=>{const width=p.viewportSize().width;await begin(direction>0?width*.7:width*.3);await move(-direction*width*.65);await end();};
+  // Keep page gestures on a contact row. The Friends search owns horizontal input.
+  const pageY=async()=>{const row=p.locator('.friends-contacts .friend-open').first();if(!await row.isVisible())return 500;await row.scrollIntoViewIfNeeded();const box=await row.boundingBox();return box.y+box.height/2;};
+  const swipe=async direction=>{const width=p.viewportSize().width;await begin(direction>0?width*.7:width*.3,await pageY());await move(-direction*width*.65);await end();};
   const reports=[];
   for(const width of [320,390,760])for(const scheme of ['dark','light']){
    await p.setViewportSize({width,height:844});await p.evaluate(scheme=>WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme}),scheme);
@@ -39,7 +41,7 @@ const {chromium}=require('playwright');
    reports.push({width,scheme});
   }
   await p.setViewportSize({width:390,height:844});await section('friends');
-  await begin(30);await move(130);assert.equal(await p.evaluate(()=>WorkoutMotion.tabState().key),'exercises');await end(true);assert.equal(await tab(),'groups');assert.equal(await view(),'friends');
+  await begin(30,await pageY());await move(130);assert.equal(await p.evaluate(()=>WorkoutMotion.tabState().key),'exercises');await end(true);assert.equal(await tab(),'groups');assert.equal(await view(),'friends');
   const search=p.locator('[data-friends-search]').first();await search.scrollIntoViewIfNeeded();
   {const r=await search.boundingBox();await begin(r.x+r.width*.25,r.y+r.height/2);await move(100);assert.equal(await p.locator('.tab-pager').count(),0);await end();}
   await p.evaluate(()=>{const value={...WorkoutPreferences.get(),discoverEnabled:true,bottomTabOrder:['history','groups','start','exercises','discover']};localStorage.setItem('workout.settings',JSON.stringify(value));document.dispatchEvent(new Event('workout-preferences-changed'));});

@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Your private workout planner and training log. Save on your phone and sync when connected.">
-  <meta name="workout-release" content="20261224-message-navigation-3">
+  <meta name="workout-release" content="20261225-workout-feed-2">
   <style id="startup-critical">
     :root{color-scheme:dark;--bg:#202020;--text:#f3f3f3;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
     body{margin:0;background:var(--bg);color:var(--text)}
@@ -34,15 +34,15 @@
     .launch-app-shell{box-sizing:border-box;min-height:100dvh;max-width:760px;margin:auto;padding:calc(32px + env(safe-area-inset-top,0px)) 20px 100px;background:var(--bg,#202020);color:var(--text,#f3f3f3);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     .launch-app-shell h1{margin:20px 0;font-size:34px;letter-spacing:-.04em}.launch-app-shell p{opacity:.75}.launch-placeholder{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:18px;padding:20px;margin-top:20px;min-height:100px}.launch-placeholder span{display:block;height:14px;border-radius:6px;background:color-mix(in srgb,currentColor 10%,transparent);margin:12px 0;max-width:65%}.launch-placeholder span+span{max-width:40%}.launch-placeholder-chart{min-height:220px}.launch-placeholder-chart span:last-child{max-width:100%;height:130px;opacity:.45}.launch-recovery button,.launch-recovery a{display:block;padding:14px;margin:12px 0;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
   </style>
-  <script src="/releases/20261224-message-navigation-3/ui-contracts.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/ui-components.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/ui-overlays.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/time-periods.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/accounts.js" defer></script>
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/accounts.css">
-  <link rel="preload" as="image" href="/releases/20261224-message-navigation-3/anatomy-preview.webp">
-  <!-- Offline widget preview assets: /releases/20261224-message-navigation-3/widget-previews/explore.png, /releases/20261224-message-navigation-3/widget-previews/sets.png, /releases/20261224-message-navigation-3/widget-previews/recent.png, /releases/20261224-message-navigation-3/widget-previews/ATTRIBUTION.md -->
-  <script src="/releases/20261224-message-navigation-3/app-icons.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/ui-contracts.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/ui-components.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/ui-overlays.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/time-periods.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/accounts.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/accounts.css">
+  <link rel="preload" as="image" href="/releases/20261225-workout-feed-2/anatomy-preview.webp">
+  <!-- Offline widget preview assets: /releases/20261225-workout-feed-2/widget-previews/explore.png, /releases/20261225-workout-feed-2/widget-previews/sets.png, /releases/20261225-workout-feed-2/widget-previews/recent.png, /releases/20261225-workout-feed-2/widget-previews/ATTRIBUTION.md -->
+  <script src="/releases/20261225-workout-feed-2/app-icons.js" defer></script>
   <title>Axo</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <!-- ios-startup-images -->
@@ -137,116 +137,116 @@
   <!-- /ios-startup-images -->
   <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/style.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/effort.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/set-keypad.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/motion.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/planner.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/nutrition.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/widget-inspector.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/focus-widgets.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/dashboard-merge.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/avatars.css">
-  <link rel="preload" as="fetch" href="/releases/20261224-message-navigation-3/import-catalogue.json" data-import-catalogue crossorigin>
-  <script src="/releases/20261224-message-navigation-3/reorder.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/widget-editor.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/gestures.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/import-model.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/import-sources.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/import-ui.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/flourishes.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/flourish-model.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/flourish-studio.js" defer></script>
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/flourish-studio.css">
-  <script src="/releases/20261224-message-navigation-3/avatars.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/social-demo.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/tracking.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/set-keypad.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/search-keyboard.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/profile.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/profile-ui.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/profile-widgets.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/groups.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/groups-store.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/contact-photos.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/sharing.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/friend-presence.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/friend-profile.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/activity-feed.js" defer></script>
-<script src="/releases/20261224-message-navigation-3/groups-ui.js" defer></script>
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/groups.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/friend-profile.css">
-  <script src="/releases/20261224-message-navigation-3/needs-model.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/needs-widgets.js" defer></script>
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/needs-widgets.css">
-  <script src="/releases/20261224-message-navigation-3/dashboard.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/dashboard-browser.js" defer></script>
-<script defer src="/releases/20261224-message-navigation-3/dashboard-presets.js"></script>
-<script defer src="/releases/20261224-message-navigation-3/dashboard-merge.js"></script>
-  <script src="/releases/20261224-message-navigation-3/analytics/core.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/appearance.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/anatomy-settings.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/split-catalogue.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/split-library.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/store.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/updates.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/motion.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/classification.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/disciplines.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/exercise-collections.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/group-proposals.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/setup-context.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/mapping.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/taxonomy.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/muscle-accounting.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/analytics/basic.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/analytics/basic-ui.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/mapping-ui.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/planner.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/planner-ui.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/weekly-ui.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/setup.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/analytics/shared.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/analytics/progression.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/widget-inspector.js" defer></script>
-<script src="/releases/20261224-message-navigation-3/exercise-analytics.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/analytics/volume.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/analytics/ui.js" defer></script>
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/analytics/style.css">
-  <script src="/releases/20261224-message-navigation-3/anatomy-launcher.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/exercise-details.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/exercise-records.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/record-book.js" defer></script>
-  <script src="/releases/20261224-message-navigation-3/record-book-ui.js" defer></script>
-<link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/onboarding.css">
-<script src="/releases/20261224-message-navigation-3/setup-application.js" defer></script>
-<script src="/releases/20261224-message-navigation-3/setup-preview.js" defer></script>
-<script src="/releases/20261224-message-navigation-3/onboarding.js" defer></script>
-<link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/element-help.css">
-<script src="/releases/20261224-message-navigation-3/manual-data.js" defer></script>
-<link rel="preload" as="script" href="/releases/20261224-message-navigation-3/manual-reader.js">
-<link rel="preload" as="style" href="/releases/20261224-message-navigation-3/manual.css">
-<link rel="alternate" href="/releases/20261224-message-navigation-3/manual.html" title="User manual">
-<script src="/releases/20261224-message-navigation-3/element-help.js" defer></script>
-<link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/library-browser.css">
-<script src="/releases/20261224-message-navigation-3/library-browser.js" defer></script>
-<script src="/releases/20261224-message-navigation-3/weekly-review.js" defer></script>
-  <script defer src="/releases/20261224-message-navigation-3/adaptive.js"></script>
-  <script defer src="/releases/20261224-message-navigation-3/adaptive-ui.js"></script>
-<script src="/releases/20261224-message-navigation-3/nutrition-model.js" defer></script>
-<script src="/releases/20261224-message-navigation-3/nutrition-ui.js" defer></script>
-<script src="/releases/20261224-message-navigation-3/focus-model.js" defer></script>
-<script src="/releases/20261224-message-navigation-3/focus-widgets.js" defer></script>
-<script src="/releases/20261224-message-navigation-3/app.js" defer></script>
-  <link rel="preload" as="font" type="font/woff2" href="/releases/20261224-message-navigation-3/iAWriterQuattroS-Regular.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/releases/20261224-message-navigation-3/iAWriterQuattroS-Bold.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/releases/20261224-message-navigation-3/iAWriterMonoS-Regular.woff2" crossorigin>
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/typewriter-fonts.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20261224-message-navigation-3/themes.css">
-<link rel="preload" as="image" href="/releases/20261224-message-navigation-3/setup-previews/distribution.svg">
-<link rel="preload" as="image" href="/releases/20261224-message-navigation-3/setup-previews/monthly.svg">
-<link rel="preload" as="image" href="/releases/20261224-message-navigation-3/setup-previews/weekly.svg">
-<link rel="preload" as="image" href="/releases/20261224-message-navigation-3/setup-previews/templates.svg">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/style.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/effort.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/set-keypad.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/motion.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/planner.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/nutrition.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/widget-inspector.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/focus-widgets.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/dashboard-merge.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/avatars.css">
+  <link rel="preload" as="fetch" href="/releases/20261225-workout-feed-2/import-catalogue.json" data-import-catalogue crossorigin>
+  <script src="/releases/20261225-workout-feed-2/reorder.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/widget-editor.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/gestures.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/import-model.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/import-sources.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/import-ui.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/flourishes.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/flourish-model.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/flourish-studio.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/flourish-studio.css">
+  <script src="/releases/20261225-workout-feed-2/avatars.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/social-demo.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/tracking.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/set-keypad.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/search-keyboard.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/profile.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/profile-ui.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/profile-widgets.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/groups.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/groups-store.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/contact-photos.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/sharing.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/friend-presence.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/friend-profile.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/activity-feed.js" defer></script>
+<script src="/releases/20261225-workout-feed-2/groups-ui.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/groups.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/friend-profile.css">
+  <script src="/releases/20261225-workout-feed-2/needs-model.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/needs-widgets.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/needs-widgets.css">
+  <script src="/releases/20261225-workout-feed-2/dashboard.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/dashboard-browser.js" defer></script>
+<script defer src="/releases/20261225-workout-feed-2/dashboard-presets.js"></script>
+<script defer src="/releases/20261225-workout-feed-2/dashboard-merge.js"></script>
+  <script src="/releases/20261225-workout-feed-2/analytics/core.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/appearance.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/anatomy-settings.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/split-catalogue.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/split-library.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/store.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/updates.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/motion.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/classification.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/disciplines.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/exercise-collections.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/group-proposals.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/setup-context.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/mapping.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/taxonomy.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/muscle-accounting.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/analytics/basic.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/analytics/basic-ui.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/mapping-ui.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/planner.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/planner-ui.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/weekly-ui.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/setup.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/analytics/shared.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/analytics/progression.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/widget-inspector.js" defer></script>
+<script src="/releases/20261225-workout-feed-2/exercise-analytics.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/analytics/volume.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/analytics/ui.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/analytics/style.css">
+  <script src="/releases/20261225-workout-feed-2/anatomy-launcher.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/exercise-details.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/exercise-records.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/record-book.js" defer></script>
+  <script src="/releases/20261225-workout-feed-2/record-book-ui.js" defer></script>
+<link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/onboarding.css">
+<script src="/releases/20261225-workout-feed-2/setup-application.js" defer></script>
+<script src="/releases/20261225-workout-feed-2/setup-preview.js" defer></script>
+<script src="/releases/20261225-workout-feed-2/onboarding.js" defer></script>
+<link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/element-help.css">
+<script src="/releases/20261225-workout-feed-2/manual-data.js" defer></script>
+<link rel="preload" as="script" href="/releases/20261225-workout-feed-2/manual-reader.js">
+<link rel="preload" as="style" href="/releases/20261225-workout-feed-2/manual.css">
+<link rel="alternate" href="/releases/20261225-workout-feed-2/manual.html" title="User manual">
+<script src="/releases/20261225-workout-feed-2/element-help.js" defer></script>
+<link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/library-browser.css">
+<script src="/releases/20261225-workout-feed-2/library-browser.js" defer></script>
+<script src="/releases/20261225-workout-feed-2/weekly-review.js" defer></script>
+  <script defer src="/releases/20261225-workout-feed-2/adaptive.js"></script>
+  <script defer src="/releases/20261225-workout-feed-2/adaptive-ui.js"></script>
+<script src="/releases/20261225-workout-feed-2/nutrition-model.js" defer></script>
+<script src="/releases/20261225-workout-feed-2/nutrition-ui.js" defer></script>
+<script src="/releases/20261225-workout-feed-2/focus-model.js" defer></script>
+<script src="/releases/20261225-workout-feed-2/focus-widgets.js" defer></script>
+<script src="/releases/20261225-workout-feed-2/app.js" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/releases/20261225-workout-feed-2/iAWriterQuattroS-Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/releases/20261225-workout-feed-2/iAWriterQuattroS-Bold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/releases/20261225-workout-feed-2/iAWriterMonoS-Regular.woff2" crossorigin>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/typewriter-fonts.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20261225-workout-feed-2/themes.css">
+<link rel="preload" as="image" href="/releases/20261225-workout-feed-2/setup-previews/distribution.svg">
+<link rel="preload" as="image" href="/releases/20261225-workout-feed-2/setup-previews/monthly.svg">
+<link rel="preload" as="image" href="/releases/20261225-workout-feed-2/setup-previews/weekly.svg">
+<link rel="preload" as="image" href="/releases/20261225-workout-feed-2/setup-previews/templates.svg">
 </head>
 <body>
     <main id="app-launch" class="startup-screen" role="status" aria-label="Opening Axo">
@@ -268,7 +268,7 @@
   <div id="app" inert aria-hidden="true"></div>
   <div id="modal-root" inert></div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script id="startup-controller" data-source="/releases/20261224-message-navigation-3/startup.js">/* First-paint launch clock, independent of account, data and feature readiness. */
+  <script id="startup-controller" data-source="/releases/20261225-workout-feed-2/startup.js">/* First-paint launch clock, independent of account, data and feature readiness. */
 (()=>{
 'use strict';
 const screen=document.getElementById('app-launch'),root=document.documentElement,app=document.getElementById('app');

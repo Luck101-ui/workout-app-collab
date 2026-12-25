@@ -45,7 +45,7 @@ function canViewPost(s,p){
 }
 function activityFeed(s,max=20){
  const muted=new Set(s.feedHiddenGroups||[]),seen=new Set();
- return s.posts.filter(p=>canViewPost(s,p)&&(!p.groupId||!muted.has(p.groupId))&&Number.isFinite(Date.parse(p.createdAt)))
+ return s.posts.filter(p=>p.kind==='workout'&&Array.isArray(p.snapshot?.exercises)&&canViewPost(s,p)&&(!p.groupId||!muted.has(p.groupId))&&Number.isFinite(Date.parse(p.createdAt)))
  .sort((a,b)=>Date.parse(b.updatedAt||b.createdAt)-Date.parse(a.updatedAt||a.createdAt)||Number(!!a.groupId)-Number(!!b.groupId)||a.id.localeCompare(b.id))
  .filter(p=>{const key=p.kind==='workout'&&p.snapshot?.sessionId?`${p.authorId}:workout:${p.snapshot.sessionId}`:p.id;if(seen.has(key))return false;seen.add(key);return true;})
  .sort((a,b)=>Date.parse(activityTime(b))-Date.parse(activityTime(a))||Date.parse(b.createdAt)-Date.parse(a.createdAt)||a.id.localeCompare(b.id))
@@ -91,7 +91,13 @@ function records(session,rows){
 function snapshot(session,rows){
  if(!completed([session]).length)throw Error('Only completed workouts can be shared');
  const exercises=(session.exercises||[]).map(e=>({exerciseId:e.exercise_id,name:String(e.name||'Exercise'),measurement:e.measurement,sets:working(e).map(s=>({weight:s.weight??null,reps:s.reps??null,duration:s.duration??null,distance:s.distance??null}))})).filter(e=>e.sets.length),elapsed=(Date.parse(session.ended_at)-Date.parse(session.started_at))/60000;
- return {sessionId:session.id,name:session.name,startedAt:session.started_at,minutes:Number.isFinite(elapsed)&&elapsed>=0?Math.round(elapsed):null,exercises,sets:exercises.reduce((n,e)=>n+e.sets.length,0),records:records(session,rows).map(({exerciseId,name,weight,reps,previous})=>({exerciseId,name,weight,reps,previous}))};
+ const included=(session.exercises||[]).filter(e=>working(e).length);
+ const sharedRecords=records(session,rows).map(({exerciseId,name,weight,reps,previous,setup})=>{
+  const exerciseIndex=included.findIndex(e=>e.exercise_id===exerciseId&&working(e).some(s=>s.weight===weight&&s.reps===reps&&setupKey(s.setup)===setup));
+  const setIndex=working(included[exerciseIndex]).findIndex(s=>s.weight===weight&&s.reps===reps&&setupKey(s.setup)===setup);
+  return {exerciseId,name,weight,reps,previous,exerciseIndex,setIndex};
+ });
+ return {sessionId:session.id,name:session.name,startedAt:session.started_at,minutes:Number.isFinite(elapsed)&&elapsed>=0?Math.round(elapsed):null,exercises,sets:exercises.reduce((n,e)=>n+e.sets.length,0),records:sharedRecords};
 }
 function progress(goal,part,rows){
  if(goal.kind==='direction')return {value:null,met:false,percent:null};

@@ -31,9 +31,9 @@ const {chromium}=require('playwright');
    assert.deepEqual(await positions(),initial,'Section targets must not move when selected');
   }
   await choose('activity');
-  assert.equal(await p.locator('.activity-page [data-action=groups-feed-settings]').count(),0);assert.equal(await p.locator('.activity-heading h2').innerText(),'Feed');
-  await p.locator('.activity-heading [data-action=groups-compose]').tap();await p.locator('#groups-post-form').waitFor();
-  assert.equal(await p.getByRole('dialog',{name:'Training update',exact:true}).count(),1);await p.getByRole('button',{name:'Close sheet',exact:true}).tap();
+  assert.equal(await p.locator('.activity-page [data-action=groups-feed-settings]').count(),0);assert.equal(await p.locator('.activity-heading h2').innerText(),'Workouts');
+  await p.locator('.activity-heading [data-action=groups-share-pick]').tap();await p.getByRole('dialog',{name:'Share a workout'}).waitFor();
+  assert.equal(await p.getByRole('dialog',{name:'Share a workout',exact:true}).count(),1);await p.getByRole('button',{name:'Close sheet',exact:true}).tap();
   await p.screenshot({path:out+'/activity-clean-header-390.png'});await choose('groups');
   await p.screenshot({path:out+'/title-tabs-groups-390.png'});
   for(const view of ['groups','friends']){

@@ -7,4 +7,4 @@ location: "Social → Activity"
 ---
 # Open activity
 
-Open this post’s workout details and conversation. The audience is shown at the top. A workout can have several audience links in Activity, each leading to its own replies.
+Open the shared workout to read its completed working sets. Load PRs appear with the matching set when its position is known. The audience links open the individual conversations.

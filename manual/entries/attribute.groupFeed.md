@@ -7,4 +7,4 @@ location: "Activity settings or Group options"
 ---
 # Show group in Activity
 
-Include this group’s posts in the mixed Activity feed. Switching off hides them from Activity only. Membership and the group’s complete feed stay unchanged.
+Show workouts shared in this group in Activity. Open the group for its full feed of workouts, discussions, goals and polls.

@@ -176,7 +176,27 @@
         "static/groups.css"
       ]
     },
+    "activity-detail-link": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
     "activity-empty": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "activity-exercise": {
       "definitions": [
         "static/groups.css"
       ],
@@ -249,7 +269,38 @@
         "static/groups.css"
       ]
     },
+    "activity-page-controls": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "activity-pages": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/activity-feed.js",
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
     "activity-photo": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "activity-record": {
       "definitions": [
         "static/groups.css"
       ],
@@ -265,6 +316,7 @@
       ],
       "owner": "ui.social",
       "references": [
+        "static/groups-ui.js",
         "static/groups.css"
       ]
     },
@@ -3214,7 +3266,6 @@
         "static/app.js",
         "static/effort.css",
         "static/group-proposals.js",
-        "static/groups-ui.js",
         "static/groups.js",
         "static/mapping-ui.js",
         "static/motion.js",
@@ -5790,7 +5841,6 @@
       ],
       "owner": "ui.social",
       "references": [
-        "static/groups-ui.js",
         "static/groups.css"
       ]
     },
@@ -19671,7 +19721,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 227,
+      "classCount": 232,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",
@@ -19711,7 +19761,8 @@
         "static/sharing.js",
         "static/friend-profile.js",
         "static/friend-presence.js",
-        "static/social-demo.js"
+        "static/social-demo.js",
+        "static/activity-feed.js"
       ],
       "status": "catalogued",
       "tests": [
@@ -19719,6 +19770,7 @@
         "tests/test_profile_browser.cjs",
         "tests/test_groups_browser.cjs",
         "tests/test_friends_directory_browser.cjs",
+        "tests/test_activity_feed_browser.cjs",
         "tests/test_message_navigation_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_friend_presence_browser.cjs"

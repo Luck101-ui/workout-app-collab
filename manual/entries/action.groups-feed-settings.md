@@ -9,4 +9,4 @@ location: "Settings → Features → Social"
 
 Open Settings → Features → Social → Workout posts & Activity settings.
 
-Choose whether future completed workouts automatically create Friends posts, and which joined groups appear in Activity. Automatic sharing starts when enabled; earlier and imported workouts are excluded. Groups remain available even when hidden from Activity. Posts are stored in the local social preview.
+Choose whether future completed workouts automatically create Friends posts, and which joined groups’ workouts appear in Activity. Automatic sharing starts when enabled; earlier and imported workouts are excluded. Groups remain available even when hidden from Activity. Posts are stored in the local social preview.

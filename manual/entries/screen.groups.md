@@ -9,9 +9,9 @@ location: "Social → Activity"
 
 ## Activity
 
-Feed is left-aligned with its plus button on the right. When you are caught up, only “You’re caught up” appears between the Feed row and older posts, with a tighter gap above the message to visually match the gap before the first older post. The explanatory visit sentence is hidden. Other catch-up states retain their actionable guidance.
+Activity shows shared completed workouts, newest first. A workout shared with Friends and several joined groups appears once. Its audience links each open their own conversation. Group discussions, polls, and milestones appear in Groups.
 
-Completed workouts, Friends updates and posts from active groups you belong to appear newest first. A group author does not need to be your friend. A friend’s post in a group you have not joined does not appear. Workouts show duration, exercise and working-set counts, exercise highlights, optional photos/captions and selected load PRs. One workout appears once even when shared with Friends and several groups. Audience links open separate conversations; replies never move between audiences. Tap View workout for completed sets and reps. Show more activity loads another 20 entries.
+Tap + beside Workouts to share a completed session. Swipe across an attached photo or tap Workout overview for exercise names, set counts, and shared load PRs. Tap View workout or the extra exercise count to see the completed sets. The feed tracks your reading position on this device.
 
 ## Workout posts
 
@@ -25,7 +25,7 @@ Settings → Features → Social → Workout posts & Activity settings. Friends 
 
 Tap Activity, Friends or Groups to switch Social sections. Horizontal swipes move between the main bottom-navigation tabs and retain the selected Social section when you return. Cancelled swipes keep the current main tab and section.
 
-Friends holds your contacts and shared profiles. Groups holds complete discussions, workouts, polls, goals and member lists. Use the right-aligned plus beside Feed, below the Activity/Friends/Groups tabs, for a Friends training update. Open a group and choose Feed options → Post for a group discussion. Activity, Friends and Groups remain available on their own row below the top controls. The Feed row has no subtitle or settings gear. Open the top-right Settings wheel for app-wide preferences; Activity preferences are in the Social settings section; group options remain with their content.
+Friends holds your contacts and shared profiles. Groups holds complete discussions, workouts, polls, goals and member lists. Open a group and choose Feed options → Post for a group discussion. Activity, Friends and Groups remain available on their own row below the top controls. Open the top-right Settings wheel for app-wide preferences; Activity preferences are in the Social settings section; group options remain with their content.
 
 ## Preview and backup
 
