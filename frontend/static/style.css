@@ -1560,6 +1560,8 @@ body.workout-sheet-open{overflow:hidden}
 .widget-resize-preview{display:none;position:absolute;right:40px;bottom:10px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font-size:.75rem;font-weight:600;pointer-events:none}
 .is-resizing>.widget-resize-handle .widget-resize-preview{display:block}
 .is-resizing{outline:none;user-select:none}
+/* Keep the corner and its size label at full contrast over the dimmed contents. */
+:is(.is-resizing,[data-resize-landing]) > :not(.widget-resize-handle){opacity:.38}
 
 /* Proximity highlights during free dragging; a brief landing cue after release. */
 .is-resize-near,.is-resize-settling{outline:3px solid var(--blue);outline-offset:-3px}

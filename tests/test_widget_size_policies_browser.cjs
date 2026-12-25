@@ -54,7 +54,46 @@ const {chromium}=require('playwright');
    assert(await preview.isHidden());
   }
   // Earlier four-record books retain the fourth entry in Previous records.
-  await layout(['exercise-watchlist'],{'exercise-watchlist':'large'});assert.equal(await card('exercise-watchlist').locator('.record-book>li').count(),3);
+  await layout(['exercise-watchlist','template-chooser'],{'exercise-watchlist':'large'});assert.equal(await card('exercise-watchlist').locator('.record-book>li').count(),3);
+  // Exercise the corner with actual phone touch events, including a cancelled drag.
+  await p.locator('[data-action=dashboard-edit]').click();
+  const book=card('exercise-watchlist'),bookBody=book.locator(':scope > .dashboard-module-body'),bookGrip=book.locator('.widget-resize-handle');
+  const opacity=locator=>locator.evaluate(el=>Number(getComputedStyle(el).opacity));
+  const cdp=await c.newCDPSession(p);
+  const touch=async(type,point)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:point?[point]:[]});
+  await bookGrip.scrollIntoViewIfNeeded();
+  const box=await bookGrip.boundingBox(),point={x:Math.round(box.x+22),y:Math.round(box.y+22)};
+  await touch('touchStart',point);assert.equal(await opacity(bookBody),1);
+  await touch('touchMove',{x:point.x,y:point.y-40});
+  assert(await opacity(bookBody)<.6);assert.equal(await opacity(bookGrip),1);
+  assert.equal(await opacity(bookGrip.locator('.widget-resize-preview')),1);
+  assert.equal(await opacity(card('template-chooser').locator('.dashboard-module-body')),1);
+  await touch('touchCancel');assert.equal(await opacity(bookBody),1);
+  assert(await book.evaluate(el=>el.classList.contains('dashboard-size-large')));
+  // A committed drag can replace the entire card. Sample the newly rendered body
+  // through its height snap to verify that it regains contrast on landing.
+  await p.emulateMedia({reducedMotion:'no-preference'});
+  await p.evaluate(()=>{localStorage.setItem('workout.settings',JSON.stringify({...WorkoutPreferences.get(),motion:'system'}));WorkoutMotion.configure('system');});
+  const distance=await book.evaluate(el=>el.offsetHeight-parseFloat(getComputedStyle(el).getPropertyValue('--dashboard-medium-height'))-25);
+  await touch('touchStart',point);await touch('touchMove',{x:point.x,y:Math.round(point.y-distance)});
+  await book.evaluate(el=>{
+   const selector='[data-dashboard-module="exercise-watchlist"]';
+   window.resizeContrast=new Promise(resolve=>el.addEventListener('pointerup',()=>{
+    const samples=[],start=performance.now();
+    function measure(){
+     const current=document.querySelector(selector);
+     samples.push(Number(getComputedStyle(current.querySelector('.dashboard-module-body')).opacity));
+     if(performance.now()-start<430)requestAnimationFrame(measure);else resolve(samples);
+    }
+    requestAnimationFrame(measure);
+   },{once:true}));
+  });
+  await touch('touchEnd');
+  const contrast=await p.evaluate(()=>window.resizeContrast);
+  assert(await book.evaluate(el=>el.classList.contains('dashboard-size-medium')));
+  assert(contrast.some(value=>value<.6));assert.equal(contrast.at(-1),1);
+  await p.emulateMedia({reducedMotion:'reduce'});
+  await p.locator('[data-action=dashboard-edit]').click();
   const fixed=['training-week','start-workout','core-overview','macros','monthly-workouts','muscle-distribution'];
   await layout(['template-chooser',...fixed,'activity-calendar'],{'template-chooser':'small','activity-calendar':'medium'});await p.locator('[data-action=dashboard-edit]').click();
   for(const id of fixed)assert.equal(await card(id).locator('.widget-resize-handle').count(),0,id+' fixed');
@@ -81,7 +120,11 @@ const {chromium}=require('playwright');
   await handle.scrollIntoViewIfNeeded();
   const cornerBox=await handle.boundingBox();
   await p.mouse.move(cornerBox.x+24,cornerBox.y+24);await p.mouse.down();
-  await p.mouse.move(cornerBox.x+24,cornerBox.y+180,{steps:12});await p.mouse.up();
+  const canvas=stage.locator('.widget-preview-canvas');
+  assert.equal(await opacity(canvas),1);
+  await p.mouse.move(cornerBox.x+24,cornerBox.y+180,{steps:12});
+  assert(await opacity(canvas)<.6);assert.equal(await opacity(handle),1);
+  await p.mouse.up();assert.equal(await opacity(canvas),1);
   assert.equal(await stage.getAttribute('data-preview-size'),'large');
   assert.equal(await stage.locator('.dashboard-template-option').count(),4);
   assert.equal(await savedSizes(),beforeSizes);

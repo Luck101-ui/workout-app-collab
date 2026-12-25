@@ -793,7 +793,7 @@ This source review inventories static control identities, including reusable hel
 | `attribute.sharePeer` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:281` |
 | `attribute.shareQuery` | covered | [attribute.shareQuery](entries/attribute.shareQuery.md) | `static/sharing.js:475` |
 | `attribute.shareVenue` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:280` |
-| `attribute.size` | shared | [action.widget-resize](entries/action.widget-resize.md) | `static/widget-editor.js:138` |
+| `attribute.size` | shared | [action.widget-resize](entries/action.widget-resize.md) | `static/widget-editor.js:144` |
 | `attribute.supersetEx` | covered | [attribute.supersetEx](entries/attribute.supersetEx.md) | `static/app.js:1437` |
 | `attribute.trainingPartner` | shared | [action.share-partner](entries/action.share-partner.md) | `static/sharing.js:53` |
 | `attribute.unitSystem` | covered | [attribute.unitSystem](entries/attribute.unitSystem.md) | `static/app.js:1200`, `static/planner-ui.js:66` |

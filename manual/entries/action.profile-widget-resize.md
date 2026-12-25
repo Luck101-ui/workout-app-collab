@@ -7,7 +7,7 @@ location: "Dashboard, Analytics or Profile → Edit → Resize"
 ---
 # Resize widget
 
-In Edit, resizable widgets show a curved grip at the bottom-right. Drag vertically, then release to snap to the closest supported size. A blue outline marks nearby valid sizes without holding the drag there. Tap the grip for the available choices. Up/Down select the previous/next allowed size; Home/End select the smallest/largest allowed size. Escape or an interrupted gesture cancels. Fixed-size widgets have no resize grip.
+In Edit, resizable widgets show a curved grip at the bottom-right. Drag vertically to resize. The contents dim while the corner and size label stay clear. Release to snap to the closest supported size and restore full contrast. A blue outline marks nearby valid sizes without holding the drag there. Tap the grip for the available choices. Up/Down select the previous/next allowed size; Home/End select the smallest/largest allowed size. Escape or an interrupted gesture cancels. Fixed-size widgets have no resize grip.
 
 | Widget | Sizes |
 | --- | --- |
