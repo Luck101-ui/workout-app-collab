@@ -13,14 +13,26 @@ function resultParts(row,measurement){
 }
 const result=(row,measurement)=>resultParts(row,measurement).map(part=>part.text).join('');
 const resultMarkup=(row,measurement)=>resultParts(row,measurement).map(part=>part.kind?`<span class="record-book-${part.kind}">${esc(part.text)}</span>`:esc(part.text)).join('');
+function recordSlots(settings){
+ const rows=B().entries(settings),ids=settings.recordSlotIds;
+ if(Array.isArray(ids)&&ids.length===B().limit&&JSON.stringify(ids.filter(Boolean))===JSON.stringify(rows.map(row=>row.id)))
+  return ids.map(id=>rows.find(row=>row.id===id)||null);
+ return Array.from({length:B().limit},(_,i)=>rows[i]||null);
+}
+const visibleSlots=options=>options.merged||options.size==='medium'?2:B().limit;
 function render(o,options={}){
- const entries=B().entries(o),shown=options.merged||options.size==='medium'?entries.slice(0,2):entries;
- return entries.length?`<ol class="record-book ${options.merged?'is-compact':''}">${shown.map(entry=>{const r=B().resolve(options.data||D(),entry),name=r.exercise?.name||'Exercise unavailable',value=r.unavailable?r.label:result(r.row,entry.measurement);return `<li>${button('record-board',`<span class="record-book-name">${esc(name)}</span><span class="record-book-result-line"><strong class="record-book-result${r.row?'':' is-unavailable'}">${r.unavailable?esc(value):resultMarkup(r.row,entry.measurement)}</strong>${r.row?`<time datetime="${r.row.date}" aria-label="${esc(date(r.row.date))}">${esc(date(r.row.date,true))}</time>`:'<span class="record-book-date">—</span>'}</span>`,`data-entry="${esc(entry.id)}" aria-label="${esc([name,r.label,value,r.row?date(r.row.date):'', 'Open Records'].filter(Boolean).join(' · '))}" ${r.exercise?'':'disabled'}`,'record-book-row')}</li>`;}).join('')}</ol>${options.merged&&entries.length>shown.length?`<p class="small muted record-book-more">${entries.length} records · expand for all</p>`:''}`:`<div class="record-book-empty"><p>Your personal record book.</p><p class="small muted">Choose up to three exercise records. New bests update automatically.</p>${button('record-add-direct','Add a record')}</div>`;
+ const slots=recordSlots(o),shown=slots.slice(0,visibleSlots(options));
+ const cells=shown.map((entry,index)=>{
+  if(!entry)return `<li>${button('record-add-direct','<span aria-hidden="true">＋</span> Add record',`data-record-slot="${index}" aria-label="Add record to slot ${index+1}"`,'record-book-row record-book-add')}</li>`;
+  const r=B().resolve(options.data||D(),entry),name=r.exercise?.name||'Exercise unavailable',value=r.unavailable?r.label:result(r.row,entry.measurement);return `<li>${button('record-board',`<span class="record-book-name">${esc(name)}</span><span class="record-book-result-line"><strong class="record-book-result${r.row?'':' is-unavailable'}">${r.unavailable?esc(value):resultMarkup(r.row,entry.measurement)}</strong>${r.row?`<time datetime="${r.row.date}" aria-label="${esc(date(r.row.date))}">${esc(date(r.row.date,true))}</time>`:'<span class="record-book-date">—</span>'}</span>`,`data-entry="${esc(entry.id)}" aria-label="${esc([name,r.label,value,r.row?date(r.row.date):'', 'Open Records'].filter(Boolean).join(' · '))}" ${r.exercise?'':'disabled'}`,'record-book-row')}</li>`;
+ }).join('');
+ const count=slots.filter(Boolean).length;
+ return `<ol class="record-book ${options.merged?'is-compact':''}">${cells}</ol>${options.merged&&slots.slice(shown.length).some(Boolean)?`<p class="small muted record-book-more">${count} records · expand for all</p>`:''}`;
 }
 function renderCurrent(options,sample){
  if(!sample)return render(saved(),options);
- const records=sample.exercises.map(exercise=>B().defaultRecord(exercise,exercise.id));
- return render({records},{...options,data:sample});
+ const records=sample.exercises.slice(0,2).map(exercise=>B().defaultRecord(exercise,exercise.id));
+ return render({records,recordSlotIds:[records[0]?.id||null,null,records[1]?.id||null]},{...options,data:sample});
 }
 function settingsButton(){
  return button('settings','Settings','data-widget="exercise-watchlist" aria-label="Record book settings" aria-haspopup="dialog"','text-button');
@@ -34,14 +46,21 @@ function check(settings){
  if(settings.recordBookBaseline!==undefined&&settings.recordBookBaseline!==JSON.stringify(saved()))throw Error('Record book changed elsewhere. Close settings and reopen it.');
 }
 function settingsValue(m){check(m);const value=B().normalizeSettings(m.values);return {...value,records:B().validate(value.records)};}
-function openBatchPicker(settings,commit=false){
+function openBatchPicker(settings,slot=null){
+ const commit=slot!==null;
  check(settings);settings.values=B().normalizeSettings(settings.values);const rows=B().entries(settings.values),remaining=B().limit-rows.length;
  if(!remaining)throw Error('Choose up to three records.');
  const included=new Set(rows.map(e=>e.exerciseId)),pickerIds=D().exercises.filter(e=>!e.archived&&!included.has(e.id)&&B().measurements.includes(e.measurement)).map(e=>e.id);
- window.WorkoutExercisePicker.open({selected:[],maxSelected:remaining,pickerIds,pickerHint:`Choose up to ${remaining} exercise${remaining===1?'':'s'}. Each starts with its main record; change the record type or setups in settings.`,returnTo:host.getModal(),restoreSelector:commit?'[data-needs-action="record-add-direct"]':'[data-needs-action="record-add"]',onSelectMany:ids=>{
+ window.WorkoutExercisePicker.open({selected:[],maxSelected:commit?1:remaining,pickerIds,pickerHint:commit?'Choose an exercise for this record slot.':`Choose up to ${remaining} exercise${remaining===1?'':'s'}. Each starts with its main record; change the record type or setups in settings.`,returnTo:host.getModal(),restoreSelector:commit?`[data-record-slot="${slot}"]`:'[data-needs-action="record-add"]',onSelectMany:ids=>{
   check(settings);
   const records=B().validate([...rows,...ids.map(id=>B().defaultRecord(D().exercises.find(e=>e.id===id),crypto.randomUUID()))]),values={...settings.values,records,recordBookVersion:2};
-  if(commit){if(!window.WorkoutPreferences.saveDashboardWidgetSettings('exercise-watchlist',values,settings.presetId))throw Error('Could not save records. Your selection is kept; try again.');host.closeModal();host.render();}
+  if(commit){
+   const slots=recordSlots(settings.values);
+   if(!Number.isInteger(slot)||slot<0||slot>=slots.length||slots[slot]||ids.length!==1)throw Error('Reopen the empty record slot and choose one exercise.');
+   slots[slot]=records.at(-1);
+   values.records=slots.filter(Boolean);
+   values.recordSlotIds=slots.map(row=>row?.id||null);
+   if(!window.WorkoutPreferences.saveDashboardWidgetSettings('exercise-watchlist',values,settings.presetId))throw Error('Could not save records. Your selection is kept; try again.');host.closeModal();host.render();}
   else{settings.values=values;delete settings.error;host.openModal(settings);}
  }});
 }
@@ -65,7 +84,7 @@ async function click(el){
  const action=el.dataset.needsAction;if(!action?.startsWith('record-'))return false;
  const m=host.getModal();try{
   if(action==='record-board'){const entry=B().entries(saved()).find(e=>e.id===el.dataset.entry);if(entry)host.openModal({type:'detail',id:entry.exerciseId,tab:'records',setupSelection:entry.setups,preserveRecordScope:true,returnTo:m,restoreSelector:`[data-needs-action="record-board"][data-entry="${entry.id}"]`});return true;}
-  if(action==='record-add-direct'){openBatchPicker({type:'needs-settings',widgetId:'exercise-watchlist',presetId:prefs().dashboard.activePresetId,values:structuredClone(saved()),recordBookBaseline:JSON.stringify(saved())},true);return true;}
+  if(action==='record-add-direct'){openBatchPicker({type:'needs-settings',widgetId:'exercise-watchlist',presetId:prefs().dashboard.activePresetId,values:structuredClone(saved()),recordBookBaseline:JSON.stringify(saved())},Number(el.dataset.recordSlot));return true;}
   const settings=m?.type==='needs-settings'?m:m?.settings;if(settings?.type!=='needs-settings'||settings.widgetId!=='exercise-watchlist')return true;check(settings);settings.values=B().normalizeSettings(settings.values);
   const rows=B().entries(settings.values),entry=rows.find(e=>e.id===el.dataset.entry);
   if(action==='record-add'){if(rows.length>=B().limit)throw Error('Choose up to three records.');if(el.dataset.exercise)host.openModal({type:'record-book-choice',settings,entryId:null,exerciseId:el.dataset.exercise,key:null,setups:null,returnTo:settings,restoreSelector:'[data-needs-action="record-add"]'});else openBatchPicker(settings);}

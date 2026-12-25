@@ -319,3 +319,8 @@ html[data-color-scheme=light] .widget-gallery-track{--deep:var(--raised)}
 .library-destination .sheet-footer .full {width:auto; flex:1}
 .library-destination .wk-session-main:has(details) {display:block}
 .library-destination .wk-session-main details>summary {padding-block:10px; cursor:pointer}
+
+.widget-gallery-track .widget-preview-stage{position:relative}
+.widget-preview-stage .widget-resize-preview{display:block;pointer-events:auto}
+.widget-preview-stage [data-preview-size-choices]{position:absolute;z-index:7;right:8px;bottom:44px;display:flex;gap:4px;padding:4px;border-radius:var(--control-radius,14px);background:var(--raised);box-shadow:0 2px 12px #0004}
+.widget-preview-stage [data-preview-size-choices] button{min-height:44px}

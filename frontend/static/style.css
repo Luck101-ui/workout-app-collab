@@ -1737,7 +1737,7 @@ html[data-color-scheme=light] [data-exercise-about]{--deep:var(--raised)}
  -webkit-touch-callout:none; box-shadow:0 -4px 18px #0002;
 }
 .search-keyboard > div {display:flex;height:clamp(46px,6.25dvh,56px)}
-.search-keyboard > div:nth-child(2) {margin-inline:5%}
+.search-keyboard > div:nth-of-type(2) {margin-inline:5%}
 .search-keyboard button.text-button {
  flex:1 1 0; min-width:0; min-height:0; height:100%; padding:0; margin:0;
  display:grid; place-items:center; color:var(--text); font-size:21px; font-weight:400;
@@ -1751,9 +1751,9 @@ html[data-color-scheme=light] [data-exercise-about]{--deep:var(--raised)}
 .search-keyboard button[data-letter=done] {flex-grow:2.5;font-weight:600}
 .search-keyboard button[data-letter=done],.search-keyboard button[aria-pressed=true] {background-color:var(--accent-fill);color:var(--on-accent)}
 .search-keyboard button.text-button:active {background-color:var(--line);color:var(--text)}
-body:has(> .search-keyboard) #app .screen {padding-bottom:calc(var(--search-keyboard-height) + 16px)}
-body:has(> .search-keyboard) #modal-root .modal-backdrop {bottom:var(--search-keyboard-height)}
-body:has(> .search-keyboard) #modal-root .sheet {max-height:100%;padding-bottom:10px}
+body:has(> [data-search-keyboard-dock]) #app .screen {padding-bottom:calc(var(--search-keyboard-height) + 16px)}
+body:has(> [data-search-keyboard-dock]) #modal-root .modal-backdrop {bottom:var(--search-keyboard-height)}
+body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padding-bottom:10px}
 
 /* The weekday strip keeps its Small geometry as the detail region opens. */
 .workout-dashboard .dashboard-modules > [data-dashboard-module="training-week"]:has(.focus-week) {overflow:clip}
@@ -1799,3 +1799,8 @@ body:has(> .search-keyboard) #modal-root .sheet {max-height:100%;padding-bottom:
 [data-chat-keyboard] {position:relative;height:0}
 [data-chat-keyboard] > .search-keyboard {position:absolute;inset:6px 0 auto}
 .message-compose #friend-message-draft {font-size:max(16px,1em)}
+
+[data-search-keyboard-dock]{position:fixed;inset:auto 0 0;height:0;z-index:200}
+[data-search-keyboard-dock]>.search-keyboard{position:absolute;inset:0 0 auto}
+.search-keyboard .keyboard-grip{display:grid;place-items:center;width:100%;height:24px;min-height:24px;margin:0;padding:0;border:0;background:transparent;touch-action:none;cursor:grab}
+.keyboard-grip span{width:36px;height:4px;border-radius:4px;background:var(--muted);opacity:.65;pointer-events:none}

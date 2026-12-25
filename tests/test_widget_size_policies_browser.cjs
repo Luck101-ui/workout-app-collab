@@ -72,6 +72,19 @@ const {chromium}=require('playwright');
    const active=p.locator('.widget-gallery-slide[aria-hidden=false]');await contained(active.locator('.dashboard-widget-preview'),'gallery '+id);
    const frame=await active.locator('.widget-preview-stage').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.closest('.sheet-content').getBoundingClientRect();return {top:a.top-b.top,bottom:b.bottom-a.bottom};});assert(frame.top>=-1&&frame.bottom>=-1,'whole preview visible '+id+' '+JSON.stringify(frame));await p.screenshot({path:out+'/gallery-'+id+'.png'});
   }
+  const slide=p.locator('.widget-gallery-slide[aria-hidden=false]'),stage=slide.locator('.widget-preview-stage'),handle=stage.locator('.widget-resize-handle');
+  const savedSizes=()=>p.evaluate(()=>JSON.stringify(WorkoutPreferences.get().dashboard.widgetSizes));
+  const beforeSizes=await savedSizes();
+  await handle.click();await stage.locator('[data-action=preview-size][data-size=medium]').click();
+  assert.equal(await stage.getAttribute('data-preview-size'),'medium');
+  assert.equal(await stage.locator('.dashboard-template-option').count(),2);
+  await handle.scrollIntoViewIfNeeded();
+  const cornerBox=await handle.boundingBox();
+  await p.mouse.move(cornerBox.x+24,cornerBox.y+24);await p.mouse.down();
+  await p.mouse.move(cornerBox.x+24,cornerBox.y+180,{steps:12});await p.mouse.up();
+  assert.equal(await stage.getAttribute('data-preview-size'),'large');
+  assert.equal(await stage.locator('.dashboard-template-option').count(),4);
+  assert.equal(await savedSizes(),beforeSizes);
   await close();await p.locator('[data-action=dashboard-edit]').click();assert.equal(await records(),baseline);assert.deepEqual(writes,[]);assert.deepEqual(errors,[]);
   const result={passed:true,sizeLayoutCases:cases,templateEmptySlots:true,mediumTwoRecords:true,largeThreeRecords:true,compactTrainingWeek:true,trainingWeekPreviewLayouts:4,fixedWidgetsNoGrip:true,allowedSizeMenu:true,keyboard:true,mouseResize:true,lateLayoutCorner:true,unclippedGalleryFrames:true,unchangedRecords:true,apiWrites:0,errors};fs.writeFileSync(out+'/verification.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
  }catch(e){if(p){fs.writeFileSync(out+'/geometry.json',JSON.stringify(await p.locator('[data-dashboard-module=bodyweight-trend] *').evaluateAll(es=>es.map(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {tag:e.tagName,cls:e.className?.baseVal||e.className,display:s.display,cols:s.gridTemplateColumns,rows:s.gridTemplateRows,grid:s.gridArea,width:s.width,height:s.height,x:r.x,y:r.y};})),null,2));await p.screenshot({path:out+'/failure.png'});fs.writeFileSync(out+'/failure.txt',await p.locator('body').innerText());}throw e;}finally{await browser?.close();server.kill();}

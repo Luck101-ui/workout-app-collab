@@ -212,7 +212,9 @@
         "static/needs-widgets.js",
         "static/motion.css",
         "static/reorder.js",
-        "static/gestures.js"
+        "static/gestures.js",
+        "static/record-book-ui.js",
+        "static/needs-widgets.css"
       ],
       "classes": [],
       "tests": [
@@ -223,7 +225,8 @@
         "tests/test_widget_gallery_wiggle_browser.cjs",
         "tests/test_widget_hold_drag_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
-        "tests/test_settings_library_refinement_browser.cjs"
+        "tests/test_settings_library_refinement_browser.cjs",
+        "tests/test_exercise_widget_explorer_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

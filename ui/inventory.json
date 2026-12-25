@@ -4574,6 +4574,7 @@
         "static/planner-ui.js",
         "static/planner.css",
         "static/profile-widgets.js",
+        "static/record-book-ui.js",
         "static/reorder.js",
         "static/set-keypad.js",
         "static/setup-preview.js",
@@ -7491,6 +7492,7 @@
         "static/activity-feed.js",
         "static/app.js",
         "static/classification.js",
+        "static/dashboard-browser.js",
         "static/effort.css",
         "static/exercise-details.js",
         "static/flourish-studio.js",
@@ -8873,6 +8875,16 @@
         "static/setup.js",
         "static/style.css",
         "static/weekly-ui.js"
+      ]
+    },
+    "keyboard-grip": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/search-keyboard.js",
+        "static/style.css"
       ]
     },
     "large": {
@@ -13830,6 +13842,16 @@
         "static/sw.js"
       ]
     },
+    "record-book-add": {
+      "definitions": [
+        "static/needs-widgets.css"
+      ],
+      "owner": "ui.widget",
+      "references": [
+        "static/needs-widgets.css",
+        "static/record-book-ui.js"
+      ]
+    },
     "record-book-choice-heading": {
       "definitions": [
         "static/needs-widgets.css"
@@ -13856,8 +13878,7 @@
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/needs-widgets.css",
-        "static/record-book-ui.js"
+        "static/needs-widgets.css"
       ]
     },
     "record-book-more": {
@@ -14204,6 +14225,7 @@
         "static/mapping.js",
         "static/motion.js",
         "static/needs-model.js",
+        "static/needs-widgets.css",
         "static/nutrition-model.js",
         "static/onboarding.css",
         "static/planner.css",
@@ -18108,6 +18130,7 @@
       ],
       "owner": "ui.widget",
       "references": [
+        "static/dashboard-browser.js",
         "static/reorder.js",
         "static/style.css",
         "static/widget-editor.js"
@@ -18115,10 +18138,13 @@
     },
     "widget-resize-preview": {
       "definitions": [
+        "static/library-browser.css",
         "static/style.css"
       ],
       "owner": "ui.widget",
       "references": [
+        "static/dashboard-browser.js",
+        "static/library-browser.css",
         "static/style.css",
         "static/widget-editor.js"
       ]
@@ -18198,7 +18224,6 @@
       ],
       "owner": "ui.widget",
       "references": [
-        "static/dashboard-browser.js",
         "static/library-browser.css"
       ]
     },
@@ -18361,6 +18386,7 @@
       ],
       "owner": "ui.widget",
       "references": [
+        "static/dashboard-browser.js",
         "static/library-browser.css",
         "static/style.css",
         "static/widget-editor.js"
@@ -19308,7 +19334,7 @@
       ]
     },
     "ui.field": {
-      "classCount": 28,
+      "classCount": 29,
       "classes": [
         "field",
         "search",
@@ -19996,7 +20022,7 @@
       ]
     },
     "ui.widget": {
-      "classCount": 181,
+      "classCount": 182,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",
@@ -20018,6 +20044,7 @@
         "static/needs-widgets.css",
         "static/nutrition.css",
         "static/profile-widgets.js",
+        "static/record-book-ui.js",
         "static/reorder.js",
         "static/style.css",
         "static/sw.js",
@@ -20042,7 +20069,9 @@
         "static/needs-widgets.js",
         "static/motion.css",
         "static/reorder.js",
-        "static/gestures.js"
+        "static/gestures.js",
+        "static/record-book-ui.js",
+        "static/needs-widgets.css"
       ],
       "status": "catalogued",
       "tests": [
@@ -20053,12 +20082,13 @@
         "tests/test_widget_gallery_wiggle_browser.cjs",
         "tests/test_widget_hold_drag_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
-        "tests/test_settings_library_refinement_browser.cjs"
+        "tests/test_settings_library_refinement_browser.cjs",
+        "tests/test_exercise_widget_explorer_browser.cjs"
       ]
     }
   },
-  "legacyExceptions": 150,
-  "legacyMarkupCount": 165,
+  "legacyExceptions": 149,
+  "legacyMarkupCount": 164,
   "schemaVersion": 1,
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {
@@ -20484,6 +20514,10 @@
       "static/planner.css",
       "static/set-keypad.css",
       "static/style.css"
+    ],
+    "--resize-": [
+      "static/dashboard-browser.js",
+      "static/widget-editor.js"
     ],
     "--safe-bottom": [
       "static/element-help.css",

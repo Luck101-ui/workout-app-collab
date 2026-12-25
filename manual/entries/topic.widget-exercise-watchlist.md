@@ -9,7 +9,7 @@ help: true
 
 Display up to three chosen exercise records. Each entry shows the exercise name, actual result and achievement date. Results update automatically when an eligible finished workout improves them. Tap a row to open its Records board with the same setups. Medium and merged views show two entries; Large or an expanded merged view shows up to three.
 
-From an empty widget, Add a record opens the exercise library directly. Select up to three exercises in one visit, then Use exercises saves them together. Search, body region, Previously performed and expanded inline filters preserve your selections. Closing the picker cancels without saving. A failed save keeps the selections for retry.
+Tap a dashed Add record slot to open the exercise library. Choose an exercise and tap Use exercises to save its main record in that slot. Search and filters preserve the selection. Closing the picker cancels the change. A failed save keeps the selection for retry.
 
 Each exercise starts with its main supported record: heaviest set for weight and reps, most added weight, least assistance, most reps, longest duration or greatest distance. Exercises without eligible history display No eligible record until a qualifying workout is available. Existing recorded data is never invented or changed.
 

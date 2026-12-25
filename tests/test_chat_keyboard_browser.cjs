@@ -81,7 +81,7 @@ const {chromium} = require('playwright');
       await input.fill('Preview message '+i);
       await action('share-preview-message').tap();
     }
-    await key('done').tap(); await pad.waitFor({state:'detached'});
+    await pad.getByRole('button',{name:'Collapse keyboard'}).tap(); await pad.waitFor({state:'detached'});
     assert.equal((await geometry()).composer,before.composer);
     await input.tap(); await settle();
     assert((await scroll())[1]<=2);

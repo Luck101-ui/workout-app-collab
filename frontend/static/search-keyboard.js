@@ -27,7 +27,8 @@
     symbols = useSymbols;
     const chat = field.matches(chatSelector);
     const rows = symbols ? ['1234567890','@#$%&-+()',`!?.,:;'"/`] : ['qwertyuiop','asdfghjkl','zxcvbnm'];
-    pad.innerHTML = `<div>${letters(rows[0])}</div><div>${letters(rows[1])}</div>
+    const grip = WorkoutUI.button({action:'search-key',className:'keyboard-grip',html:'<span aria-hidden="true"></span>',attributes:'data-letter="dismiss" aria-label="Collapse keyboard" title="Drag down to collapse"'});
+    pad.innerHTML = `${grip}<div>${letters(rows[0])}</div><div>${letters(rows[1])}</div>
       <div>${symbols ? '' : key('shift','Shift')}${letters(rows[2])}${key('delete','Backspace')}</div>
       <div>${chat ? key('layout', symbols ? 'ABC' : '123') : ''}${key('globe','System keyboard')}${key('mic','Dictate')}${key('space','space')}${key('done','Done')}</div>`;
     shift = pad.querySelector('[data-letter="shift"]');
@@ -56,6 +57,7 @@
     dockMotion = null;
     layoutObserver?.disconnect();
     dock?.remove();
+    document.body.style.removeProperty('--search-keyboard-height');
     dock = null;
   }
   function sizeDock(height, finished) {
@@ -92,6 +94,23 @@
     layoutObserver.observe(scroller);
     layoutObserver.observe(pad);
   }
+  function dockInSearch(input) {
+    dock = document.createElement('div');
+    dock.dataset.searchKeyboardDock = '';
+    dock.dataset.pageSwipe = 'ignore';
+    document.body.append(dock);
+    dock.append(pad);
+    const updateInset = () => document.body.style.setProperty('--search-keyboard-height',dock.offsetHeight+'px');
+    sizeDock(pad.offsetHeight);
+    updateInset();
+    layoutObserver = new ResizeObserver(() => {
+      if (!dock?.hasAttribute('data-search-keyboard-dock')) return;
+      if (field === input && parseFloat(dock.style.height) !== pad.offsetHeight) sizeDock(pad.offsetHeight);
+      updateInset();
+    });
+    layoutObserver.observe(dock);
+    layoutObserver.observe(pad);
+  }
   function close(animate = false) {
     if (!field) return;
     stopRepeat();
@@ -104,7 +123,6 @@
       removeDock();
       pad.remove();
     }
-    document.body.style.removeProperty('--search-keyboard-height');
     field.removeAttribute('inputmode');
     field = null;
   }
@@ -170,6 +188,20 @@
     if (field && (pad.contains(event.target) || event.target.closest('.sheet button, [data-search-results] button')))
       event.preventDefault();
   }, true);
+  let gripPress;
+  pad.addEventListener('pointerdown', event => {
+    const grip = event.target.closest('.keyboard-grip');
+    if (!grip || !event.isPrimary || event.button !== 0) return;
+    gripPress = {id:event.pointerId,y:event.clientY};
+    grip.setPointerCapture(event.pointerId);
+  });
+  pad.addEventListener('pointerup', event => {
+    if (gripPress?.id !== event.pointerId) return;
+    const down = event.clientY - gripPress.y;
+    gripPress = null;
+    if (down >= 24 && field) {field.blur();close(true);}
+  });
+  pad.addEventListener('pointercancel', () => {gripPress = null;});
   pad.addEventListener('pointerdown', event => {
     repeated = false;
     if (event.target.closest('[data-letter="delete"]')) {
@@ -192,9 +224,9 @@
     stopSpeech();
     if (value === 'layout') {
       layout(!symbols);
-    } else if (value === 'done') {
+    } else if (value === 'done' || value === 'dismiss') {
       field.blur();
-      close();
+      close(true);
     } else if (value === 'shift') {
       setShift(shift.getAttribute('aria-pressed') !== 'true');
     } else if (value === 'delete') {
@@ -224,14 +256,11 @@
     layout();
     pad.setAttribute('aria-label', chat ? 'Message keyboard' : 'Exercise search keyboard');
     if (chat) dockInChat(input);
-    else {
-      document.body.append(pad);
-      document.body.style.setProperty('--search-keyboard-height', pad.offsetHeight+'px');
-    }
+    else dockInSearch(input);
     observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['inert']});
     if (chat) return;
     requestAnimationFrame(() => {
-      if (field && field.getBoundingClientRect().bottom > pad.getBoundingClientRect().top)
+      if (field === input && field.getBoundingClientRect().bottom > innerHeight - pad.offsetHeight)
         field.scrollIntoView({block:'center'});
     });
   }

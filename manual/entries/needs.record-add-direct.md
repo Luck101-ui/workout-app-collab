@@ -7,4 +7,4 @@ help: true
 ---
 # Add a record
 
-From an empty Record book, Add a record opens the exercise library directly. Select up to three exercises, search or filter without losing your selections, then choose Use exercises to save them together. There is no intermediate settings sheet or record chooser. Close cancels without saving. If saving fails, the picker retains your selections for retry.
+Tap an outlined Add record slot and choose an exercise. Use exercises saves its main record in that slot. Close cancels the selection. Use Record book settings to add several exercises together or change a record type.

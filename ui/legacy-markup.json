@@ -1041,12 +1041,5 @@
     "markup": "<button type=\"button\" class=\"secondary\" data-action=\"${profile?'profile-widget-resize-set':'widget-resize-set'}\" data-size=\"${size}\" aria-pressed=\"${m.size===size}\">",
     "path": "static/widget-editor.js",
     "reason": "Existing button in static/widget-editor.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/widget-editor.js:button:c52dd857219ebb1d21e0": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"widget-resize-handle\" data-action=\"${profile?'profile-widget-resize':'widget-resize'}\" data-size-owner=\"${owner}\" data-widget=\"${esc(unit.id)}\" data-page-swipe=\"ignore\" aria-label=\"Resize ${esc(unit.name)}\" aria-description=\"Drag the corner up or down. Or activate to choose an available size.\" title=\"Drag to resize; tap for sizes\">",
-    "path": "static/widget-editor.js",
-    "reason": "Existing button in static/widget-editor.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   }
 }

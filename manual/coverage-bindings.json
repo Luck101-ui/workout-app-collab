@@ -238,5 +238,15 @@
     "entry": "action.share-checkin",
     "disposition": "shared",
     "reason": "Control is explained with its surrounding share-checkin workflow."
+  },
+  "action.preview-resize": {
+    "entry": "topic.widget-card",
+    "disposition": "shared",
+    "reason": "The gallery guide describes trying supported sizes on the sample widget."
+  },
+  "action.preview-size": {
+    "entry": "topic.widget-card",
+    "disposition": "shared",
+    "reason": "The gallery guide describes trying supported sizes on the sample widget."
   }
 }

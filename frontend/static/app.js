@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261225-week-reveal-3';
+const APP_RELEASE='20261225-widget-preview-4';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -93,7 +93,7 @@ window.WorkoutLibraryBrowser.init({
 });
 window.WorkoutDashboardMerge.init({getModal:()=>state.modal,prefs,savePrefs,sheet,icon,openModal,closeModal,render,renderModal,toast,widget:dashboardWidgetMarkup});
 window.WorkoutDashboardPresets.init({dashboardDestination,getModal:()=>state.modal,prefs,savePrefs,sheet,icon,openModal,closeModal,render,renderModal});
-window.WorkoutDashboardBrowser.init({getModal:()=>state.modal,prefs,savePrefs,sheet,icon,openModal,render,renderModal,completeWidgetAddition,addWidget:addDashboardWidget,
+window.WorkoutDashboardBrowser.init({previewFocusChart,getModal:()=>state.modal,prefs,savePrefs,sheet,icon,openModal,render,renderModal,completeWidgetAddition,addWidget:addDashboardWidget,
  manageAnalyticsWidget:(source,id)=>{closeModal(true);state.analyticsEditing=source;render();document.querySelector(`[data-analytics-widget-id="${id}"]`)?.scrollIntoView({block:'center',behavior:'instant'});},
  manageWidget:widgetId=>{closeModal(true);state.dashboardEditing=true;render();const unit=window.WorkoutDashboard.dashboardUnits(prefs().dashboard).find(w=>w.id===widgetId||w.widgets?.includes(widgetId));const node=$(`[data-dashboard-module="${unit?.id||widgetId}"]`);if(node){node.scrollIntoView({block:'center',behavior:'instant'});(node.querySelector('button')||node).focus({preventScroll:true});}},
  openSettings:(m,feature)=>openModal({type:'settings',section:'feature-'+feature,returnTo:m,libraryBrowserEntry:true}),
@@ -238,6 +238,15 @@ function dashboardWidgetMarkup(id,options={}){
 }
 function dashboardArrangementControls(m,modules){return window.WorkoutWidgetEditor.controls(m,modules,{resize:w=>window.WorkoutWidgetEditor.resizeButton(w,'dashboard'),handle:m=>reorderHandle(m.name),move:(m,direction,disabled)=>iconButton('dashboard-module',direction<0?'up':'down','Move '+m.name+(direction<0?' up':' down'),`data-module="${m.id}" data-operation="move" data-direction="${direction}" ${disabled?'disabled':''}`),remove:m=>iconButton('dashboard-module','trash','Remove '+m.name,`data-module="${m.id}" data-operation="remove"`),group:m=>window.WorkoutDashboardMerge.groupControls(m,{compact:true})});}
 let dashboardSample=null;
+function previewFocusChart(id,size){
+ if(!['lift-progression','bodyweight-trend'].includes(id))return '';
+ const data=window.WorkoutProfileWidgets.sampleData();
+ data.bodyweights=data.sessions.map((session,i)=>({date:session.started_at.slice(0,10),weight_kg:78.4+i*.2}));
+ const previous=dashboardSample;
+ dashboardSample={data,prefs:{dashboard:{activePresetId:'sample',widgetSettings:{'lift-progression':{exerciseId:data.exercises[0].id}}}}};
+ try{return window.WorkoutFocusWidgets.render(id,{size});}
+ finally{dashboardSample=previous;}
+}
 function dashboardDestination(layout){
  const data={...window.WorkoutProfileWidgets.sampleData(),templates:[],bodyweights:[],plans:[],phases:[]};
  const sampleExerciseIds=['ex-bench-press-barbell','ex-squat-barbell','ex-deadlift-barbell'];
@@ -1554,7 +1563,7 @@ function exerciseAbout(m,e){
  ${variants.length?section('Related variations',variants.map(v=>button('picker-detail',esc(v.name),'text-button',`data-id="${esc(v.id)}"`)).join('')):''}
  </div>`;
 }
-function exerciseDetail(m){if(!exerciseSetupsEnabled()||!m.preserveRecordScope&&!detailSetupChoices(m).some(o=>o.setup))m.setupSelection=null;const e=entityById('exercise',m.id)||state.editor?.entity.exercises.find(v=>v.exercise_id===m.id);if(!e)return sheet('Exercise','<p>This exercise is not available on this device.</p>');const matching=sessions().filter(s=>s.exercises.some(v=>v.exercise_id===m.id&&v.sets.some(x=>x.completed)));let content='';
+function exerciseDetail(m){if(!m.preserveRecordScope&&(!exerciseSetupsEnabled()||!detailSetupChoices(m).some(o=>o.setup)))m.setupSelection=null;const e=entityById('exercise',m.id)||state.editor?.entity.exercises.find(v=>v.exercise_id===m.id);if(!e)return sheet('Exercise','<p>This exercise is not available on this device.</p>');const matching=sessions().filter(s=>s.exercises.some(v=>v.exercise_id===m.id&&v.sets.some(x=>x.completed)));let content='';
 if(m.tab==='analytics'){content=window.WorkoutExerciseAnalytics.render(all('sessions'),{...e,id:m.id},m.analytics??={});}else if(m.tab==='history'){content=matching.length?matching.map(s=>{const entries=s.exercises.filter(v=>v.exercise_id===m.id);return `<div class="history-card"><div class="history-date">${esc(dateLabel(s.started_at))}</div><h3>${esc(s.name)}</h3>${entries.flatMap(ex=>ex.sets.filter(v=>v.completed).map(v=>({v,ex}))).map(({v,ex},i)=>`<div class="record-row" style="padding:9px 0"><span class="muted">${v.type==='warmup'?'Warm-up':v.type==='drop'?'Drop':v.type==='failure'?'Failure':`Set ${i+1}`}</span><strong>${esc(formatSet(v,ex.measurement))}</strong></div>`).join('')}</div>`;}).join(''):'<div class="empty compact"><p>No completed sets yet.</p></div>';}else if(m.tab==='records'){const picker=detailSetupPicker(m);content=(picker?`<details class="exrecords-setups" ${m.recordsSetupsOpen?'open':''}><summary>${m.setupSelection===null||m.setupSelection===undefined?'All setups':m.setupSelection.length+' selected setup'+(m.setupSelection.length===1?'':'s')}</summary>${picker}</details>`:'')+(m.setupSelection?.length===0?'<p class="empty compact">Select at least one setup to view records.</p>':window.WorkoutExerciseRecords.render(matching,m.id,e.measurement,!!m.recordsHistory,m.setupSelection??null));}else{content=exerciseAbout(m,e);}return sheet(e.name,`<div class="segmented exercise-detail-tabs" role="tablist" aria-label="Exercise details">${['about','history','records','analytics'].map(t=>button('detail-tab',t[0].toUpperCase()+t.slice(1),' '+(m.tab===t?'selected':''),`data-tab="${t}" role="tab" aria-selected="${m.tab===t}"`)).join('')}</div>${content}`,'',true,entityById('exercise',m.id)?button('edit-exercise','Edit','text-button',`data-id="${esc(m.id)}"`):'');}
 function confirmAction(title,message,fn,confirmLabel='Confirm',danger=false){openModal({type:'confirm',title,message,fn,confirmLabel,danger});}
 

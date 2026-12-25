@@ -70,6 +70,25 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
   await p.locator('[data-action=quick-start]').first().tap();
   await p.locator('[data-action=add-exercises]').first().tap();
   const picker=p.locator('[data-search=picker]');
+  await p.emulateMedia({reducedMotion:'no-preference'});
+  await p.evaluate(()=>{
+    window.keyboardHeights=[];
+    function measure(){
+      const dock=document.querySelector('[data-search-keyboard-dock]');
+      window.keyboardHeights.push(dock?.getBoundingClientRect().height||0);
+      if(window.keyboardHeights.length<90)requestAnimationFrame(measure);
+    }
+    requestAnimationFrame(measure);
+  });
+  await picker.tap();await pad.waitFor();await p.waitForTimeout(300);
+  const grip=pad.getByRole('button',{name:'Collapse keyboard'}),rect=await grip.boundingBox();
+  const height=await pad.evaluate(el=>el.offsetHeight);
+  assert(await p.evaluate(h=>keyboardHeights.some(y=>y>3&&y<h-3),height));
+  await p.evaluate(()=>keyboardHeights.length=0);
+  await p.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);await p.mouse.down();
+  await p.mouse.move(rect.x+rect.width/2,rect.y+65,{steps:5});await p.mouse.up();
+  await pad.waitFor({state:'detached'});assert(await picker.isVisible());
+  assert(await p.evaluate(h=>keyboardHeights.some(y=>y>3&&y<h-3),height));
   await picker.tap();
   await p.screenshot({path:out+'/picker.png'});
   assert(await picker.evaluate(el=>el===document.activeElement));

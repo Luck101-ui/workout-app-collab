@@ -112,7 +112,7 @@ function sampleData(){
 function libraryOptions(m){
  const items=pickerItems(),layout=read(context.key),L=window.WorkoutWidgetLibrary,data=sampleData();
  return {scope:'profile',state:m,items,flat:true,size:w=>D().widgetSize(w.id,layout.widgetSizes,items),
-  preview:(w,size)=>`<article class="profile-widget" inert aria-hidden="true">${widgetMarkup(w.id,{week:'sample-week'},data,{preview:true,sample:true,size})}</article>`,
+  preview:(w,size)=>`<article class="profile-widget dashboard-size-${esc(size)}" inert aria-hidden="true">${widgetMarkup(w.id,{week:'sample-week'},data,{preview:true,sample:true,size})}</article>`,
   feedback:m.notice?`<span>${esc(m.notice)}</span>${m.undo?b('profile-widget-undo','Undo','text-button'):''}`:'',
   card:w=>{
    const added=layout.widgets.includes(w.id),name=L.displayName(w);

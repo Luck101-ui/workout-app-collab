@@ -38,21 +38,16 @@ function templatesMarkup(templates,size,icon){
  const empty=Array.from({length:slots-visible.length},()=>control('new-template',`${icon('plus')}<span>Create template</span>`,'dashboard-template-option dashboard-template-empty')).join('');
  return `<section class="dashboard-template-chooser" aria-label="Choose a Template"><header><h3>Choose a Template</h3>${templates.length>slots?control('quick-templates','All','text-button','aria-label="All templates"'):''}</header><div class="dashboard-template-options">${saved}${empty}</div></section>`;
 }
-function preview(w,scope){
- const size=D().widgetSize(w.id),template=w.id==='template-chooser'?templatesMarkup(['A','B','C'].map((letter,i)=>({id:'sample-template-'+i,name:'Foundation '+letter,exercises:Array(4).fill(null)})),size,api.icon):'',rendered=template||window.WorkoutBasicAnalyticsUI?.previewWidget(w.id,scope!=='analytics')||window.WorkoutNeedsWidgets?.previewWidget(w.id,size);
+function preview(w,scope,size=D().widgetSize(w.id)){
+ const template=w.id==='template-chooser'?templatesMarkup(['A','B','C'].map((letter,i)=>({id:'sample-template-'+i,name:'Foundation '+letter,exercises:Array(4).fill(null)})),size,api.icon):'',rendered=template||api?.previewFocusChart?.(w.id,size)||window.WorkoutBasicAnalyticsUI?.previewWidget(w.id,scope!=='analytics',size)||window.WorkoutNeedsWidgets?.previewWidget(w.id,size);
  if(rendered){
   // Preserve real controls visually; inert samples cannot edit data or take focus.
-  const content=w.needsWidget||template?`<div class="dashboard-module-body">${rendered}</div>`:rendered;
+  const content=w.needsWidget||w.focusWidget||template?`<div class="dashboard-module-body">${rendered}</div>`:rendered;
   return `<div class="library-card-preview dashboard-widget-preview widget-rendered-preview" data-widget-preview="${esc(w.id)}" role="img" aria-label="${esc(w.name+': '+w.summary+' Illustrative sample.')}"><div class="${scope==='analytics'?'analytics-widgets':'workout-dashboard'}" inert aria-hidden="true"><div class="dashboard-modules"><article class="dashboard-module ${scope==='analytics'?'analytics-widget-unit':''} dashboard-size-${esc(size)}" ${scope==='analytics'?'data-analytics-widget-id':'data-dashboard-module'}="${esc(w.id)}">${content}</article></div></div></div>`;
  }
  let graphic,description;
  if(w.id==='weekly-target'){graphic=miniProgress('This week','2 of 3 completed workouts',67);description="Track completed workouts against your chosen weekly commitment.";
- }else if(w.id==='exercise-watchlist'){graphic=miniRow('Bench press','170 kg × 2','12 Nov 2026')+miniRow('Squat','150 kg × 3','8 Oct 2026')+miniRow('Deadlift','250 kg × 10','4 Sep 2026')+miniRow('Overhead press','50 kg × 5','2 Sep 2026');description="Choose up to four logged exercise records. Each shows its best set and achievement date and updates when beaten.";
  }else if(w.id==='muscle-targets'){graphic=miniProgress('Chest','8 of 10 chosen direct sets',80)+miniProgress('Quads','6 of 10 chosen direct sets',60);description="Compare direct working sets with your own muscle targets.";
- }else if(w.id==='training-block'){graphic=miniTitle('Build phase','')+miniProgress('Week 3 of 6','Review on 20 Dec',50);description="See the current phase, week and your review date.";
- }else if(w.id==='conditioning'){graphic=miniTitle('Conditioning','')+miniRow('This week','80 minutes recorded','')+miniRow('Running','8 km · 45 min','');description="Review recorded cardio minutes and distances by activity.";
- }else if(w.id==='training-checkin'){graphic=miniTitle('Training check-in','')+miniRow('Energy 4/5','Sleep quality 3/5 · Soreness 2/5','')+miniButton('Check in');description="Record your energy, sleep quality and soreness.";
- }else if(w.id==='body-measurements'){graphic=miniTitle('Waist','')+miniRow('82 cm','Latest recorded measurement','')+miniButton('Log measurement');description="Log and review selected body circumferences.";
  }else if(w.id==='macros'){
   graphic='<strong class="widget-sample-value">1,640 kcal</strong><small>Today · Manual</small><div class="dashboard-preview-totals"><span>Protein<b>110 g</b></span><span>Carbs<b>165 g</b></span><span>Fats<b>60 g</b></span></div>';
   description='Small macros widget: energy in kcal or kJ first, followed by Protein, Carbs and Fats labels with gram values below.';
@@ -68,12 +63,6 @@ function preview(w,scope){
  }else if(w.id==='template-chooser'){
   graphic=miniTitle('Choose a Template','')+'<div class="widget-sample-templates">'+miniRow('Foundation A','4 exercises')+miniRow('Foundation B','4 exercises')+miniRow('Foundation C','4 exercises')+'<div class="widget-sample-row widget-sample-create">＋ Create template</div></div>';
   description='Saved workout rows with exercise counts and arrows to preview a template.';
- }else if(w.id==='lift-progression'){
-  graphic=miniTitle('Bench Press ⌄')+'<small>Estimated 1RM</small><strong class="widget-sample-value">85 kg</strong>'+miniLine('8,69 50,62 93,64 136,44 179,36 222,29',['90','80','70']);
-  description='Bench Press selector, estimated one-rep maximum of 85 kilograms and a dated progression chart.';
- }else if(w.id==='bodyweight-trend'){
-  graphic=miniTitle('Bodyweight')+miniButton('Log weight',true)+'<strong class="widget-sample-value">78.4 kg</strong>'+miniLine('8,29 50,34 93,31 136,42 179,54 222,62',['80','79','78'])+'<div class="widget-sample-due"><small>Next weigh-in</small><strong>In 2d 4h</strong></div>';
-  description='Log weight button, latest weight, trend chart and next weigh-in countdown.';
  }else if(w.id==='goal-progress'){
   graphic=miniTitle('Goals','⚙')+'<small>Personal goal</small>'+miniProgress('Bench press 100 kg','60 kg / 100 kg',60);
   description='Personal bench press goal with a progress bar showing 60 out of 100 kilograms.';
@@ -152,8 +141,8 @@ function detail(options,w){
  const {scope,state,icon}=options,widgets=galleryWidgets(options),group=collection(state.group),title=state.query?.trim()?'Search results':group.name;
  const navigation=options.flat?'':`<div class="widget-gallery-context">${collectionBack(state.galleryReturn==='results'?'widgets':'collections',state.galleryReturn==='results'?'Results':'Collections',icon)}<span class="widget-gallery-provider">${group.icon?icon(group.icon):''}${esc(title)}</span></div>`;
  return `${navigation}<div class="widget-gallery-track" data-widget-gallery-track role="region" aria-roledescription="carousel" aria-label="${esc(options.flat?'Profile widgets':title+' widgets')}" tabindex="0">${widgets.map((item,i)=>{
-  const size=selectedSize(item,options),header=item.placement==='header',name=displayName(item);
-  return `<article class="widget-gallery-slide" data-gallery-widget="${item.id}" role="group" aria-roledescription="slide" aria-label="${esc(name)}, ${i+1} of ${widgets.length}" aria-hidden="${item.id!==w.id}"><div class="widget-gallery-caption"><h3>${esc(name)}</h3><p>${esc(item.summary||item.description)}</p></div><div class="widget-gallery-preview-space"><div class="widget-preview-stage ${header?'is-header':''}" data-widget-preview-stage data-preview-size="${header?'header':size}" style="--widget-preview-height:${header?72:D().sizeHeights[size]}px"><div class="widget-preview-canvas">${options.preview?options.preview(item,size):preview({...item,name},scope)}</div></div></div></article>`;
+  const size=state.previewSizes?.[item.id]||selectedSize(item,options),header=item.placement==='header',name=displayName(item);
+  return `<article class="widget-gallery-slide" data-gallery-widget="${item.id}" role="group" aria-roledescription="slide" aria-label="${esc(name)}, ${i+1} of ${widgets.length}" aria-hidden="${item.id!==w.id}"><div class="widget-gallery-caption"><h3>${esc(name)}</h3><p>${esc(item.summary||item.description)}</p></div><div class="widget-gallery-preview-space"><div class="widget-preview-stage ${header?'is-header':''}" data-widget-preview-stage data-preview-size="${header?'header':size}" style="--widget-preview-height:${header?72:D().sizeHeights[size]}px"><div class="widget-preview-canvas">${options.preview?options.preview(item,size):preview({...item,name},scope,size)}</div>${window.WorkoutWidgetEditor.resizeButton({...item,name,size},'preview',item.id===w.id)}</div></div></article>`;
  }).join('')}</div>`;
 }
 function footer(options){
@@ -172,7 +161,8 @@ function galleryCurrent(track){return [...track.children].reduce((best,slide)=>M
 function syncGallery(track){
  if(!track.isConnected)return;const scope=track.closest('[data-widget-library]').dataset.widgetLibrary,options=libraryViews.get(scope),slide=galleryCurrent(track);if(!slide||!options||api?.getModal()!==options.state)return;
  const id=slide.dataset.galleryWidget;if(options.state.previewWidget===id)return;options.state.previewWidget=id;
- for(const item of track.children)item.setAttribute('aria-hidden',String(item!==slide));
+ for(const item of track.children){item.setAttribute('aria-hidden',String(item!==slide));const grip=item.querySelector('.widget-resize-handle');if(grip)grip.tabIndex=item===slide?0:-1;}
+ closeSizeChoices(track);
  const target=document.querySelector('#modal-root .sheet-footer');if(target)target.innerHTML=footer(options);
 }
 function moveGallery(track,id,instant=false){
@@ -199,15 +189,63 @@ function fitPreview(){
  const caption=Math.ceil(Math.max(...slides.map(s=>s.querySelector('.widget-gallery-caption').getBoundingClientRect().height))),offset=track.getBoundingClientRect().top-content.getBoundingClientRect().top+content.scrollTop,padding=parseFloat(getComputedStyle(content).paddingBottom)||0,available=Math.max(100,content.clientHeight-offset-caption-padding),scale=Math.min(1,(track.clientWidth-26)/nativeWidth,Math.max(.8,(available-16)/largestHeight)),scene=Math.max(available,largestHeight*scale+16);
  // Fit the entire sample above the actions where readable; short screens scroll at >=80% height scale.
  // Keep one scale and scene for the collection so swiping never changes its geometry.
- for(const slide of slides)slide.querySelector('.widget-preview-stage').style.setProperty('--widget-preview-scale',String(scale));
+ for(const slide of slides){
+  const stage=slide.querySelector('.widget-preview-stage');
+  stage.style.setProperty('--widget-preview-scale',String(scale));
+  for(const name of D().sizeNames){
+   const height=parseFloat(gridStyle?.getPropertyValue('--dashboard-'+name+'-height'))||D().sizeHeights[name];
+   stage.style.setProperty('--resize-'+name+'-height',((height-2)*scale+2)+'px');
+  }
+ }
  track.style.setProperty('--widget-gallery-caption-height',caption+'px');track.style.setProperty('--widget-gallery-preview-height',scene+'px');track.style.setProperty('--widget-gallery-native-width',nativeWidth+'px');
  root.classList.toggle('gallery-oversized',scene>available);
  window.WorkoutCoreAnalytics?.layoutWeeklyCharts(track);
+}
+function closeSizeChoices(track){
+ const choices=track.querySelector('[data-preview-size-choices]');
+ if(choices){choices.parentElement.querySelector('.widget-resize-handle').setAttribute('aria-expanded','false');choices.remove();}
+}
+function previewSnapshot(id){
+ const track=galleryTrack(),options=track&&libraryViews.get(track.closest('[data-widget-library]').dataset.widgetLibrary);
+ const item=options?.items.find(w=>w.id===id);
+ if(!item||api.getModal()!==options.state||options.state.previewWidget!==id)return null;
+ return {options,item,size:options.state.previewSizes?.[id]||selectedSize(item,options),sizes:D().allowedSizes(id,options.items)};
+}
+function setPreviewSize(snapshot,size){
+ const {options,item,sizes}=snapshot;
+ if(!sizes.includes(size)||api.getModal()!==options.state)return;
+ options.state.previewSizes={...options.state.previewSizes,[item.id]:size};
+ const stage=galleryTrack().querySelector(`[data-gallery-widget="${item.id}"] .widget-preview-stage`);
+ stage.dataset.previewSize=size;
+ stage.querySelector('.widget-preview-canvas').innerHTML=options.preview?options.preview(item,size):preview(item,options.scope,size);
+ const handle=stage.querySelector('.widget-resize-handle');
+ handle.querySelector('.widget-resize-preview').textContent=sizeLabel(size);
+ handle.setAttribute('aria-label','Resize '+displayName(item)+' preview, '+size);
+ closeSizeChoices(galleryTrack());fitPreview();handle.focus({preventScroll:true});
 }
 function bindGallery(track){
  if(track.dataset.bound)return;track.dataset.bound='true';let frame,drag,idle,touching=false;
  // Native scrolling owns the gesture. Only repair a residual offset once scrolling
  // and contact have both ended; never resize the gallery to perform this correction.
+ track.addEventListener('click',event=>{
+  const handle=event.target.closest('[data-action="preview-resize"]'),choice=event.target.closest('[data-action="preview-size"]');
+  if(!handle&&!choice){closeSizeChoices(track);return;}
+  event.stopPropagation();
+  const snapshot=previewSnapshot((handle||choice).closest('[data-gallery-widget]').dataset.galleryWidget);
+  if(!snapshot)return;
+  if(choice){setPreviewSize(snapshot,choice.dataset.size);return;}
+  const wasOpen=handle.getAttribute('aria-expanded')==='true';
+  closeSizeChoices(track);
+  if(wasOpen)return;
+  const choices=snapshot.sizes.map(size=>window.WorkoutUI.button({action:'preview-size',variant:'secondary',html:sizeLabel(size),attributes:`data-size="${size}" aria-pressed="${size===snapshot.size}"`})).join('');
+  handle.insertAdjacentHTML('afterend',`<div class="widget-size-options" data-preview-size-choices role="group" aria-label="Preview size">${choices}</div>`);
+  handle.setAttribute('aria-expanded','true');handle.nextElementSibling.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+ });
+ track.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&track.querySelector('[data-preview-size-choices]')){
+   event.preventDefault();event.stopPropagation();const handle=track.querySelector('[aria-expanded=true].widget-resize-handle');closeSizeChoices(track);handle?.focus();
+  }
+ });
  const settle=()=>{clearTimeout(idle);if(!track.isConnected||touching||drag)return;const requested=galleryRequests.get(track),slide=[...track.children].find(s=>s.dataset.galleryWidget===requested)||galleryCurrent(track);if(!slide)return;galleryRequests.delete(track);const left=galleryTarget(track,slide);if(Math.abs(track.scrollLeft-left)>1)track.scrollTo({left,behavior:'instant'});syncGallery(track);};
  const schedule=()=>{clearTimeout(idle);idle=setTimeout(settle,180);};
  track.addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>syncGallery(track));schedule();},{passive:true});
@@ -218,7 +256,7 @@ function bindGallery(track){
  track.addEventListener('touchend',touchEnd,{passive:true});track.addEventListener('touchcancel',touchEnd,{passive:true});
  track.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const items=[...track.children],i=items.indexOf(galleryCurrent(track)),next=e.key==='Home'?0:e.key==='End'?items.length-1:Math.max(0,Math.min(items.length-1,i+(e.key==='ArrowRight'?1:-1)));moveGallery(track,items[next].dataset.galleryWidget);});
  // Touch and trackpads use native scrolling; mouse dragging follows the pointer before snapping.
- track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;galleryRequests.delete(track);drag={id:e.pointerId,x:e.clientX,start:track.scrollLeft,index:[...track.children].indexOf(galleryCurrent(track)),active:false};});
+ track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button'))return;galleryRequests.delete(track);drag={id:e.pointerId,x:e.clientX,start:track.scrollLeft,index:[...track.children].indexOf(galleryCurrent(track)),active:false};});
  track.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||!(e.buttons&1))return;const dx=e.clientX-drag.x;if(!drag.active&&Math.abs(dx)>4){drag.active=true;track.setPointerCapture(e.pointerId);track.classList.add('is-dragging');}if(drag.active){e.preventDefault();track.scrollLeft=drag.start-dx;}});
  const end=(e,cancel=false)=>{if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;track.classList.remove('is-dragging');if(track.hasPointerCapture(e.pointerId))track.releasePointerCapture(e.pointerId);if(!d.active){schedule();return;}const items=[...track.children],dx=e.clientX-d.x,index=cancel?d.index:Math.abs(dx)>50?Math.max(0,Math.min(items.length-1,d.index+(dx<0?1:-1))):items.indexOf(galleryCurrent(track));moveGallery(track,items[index].dataset.galleryWidget,cancel);schedule();};
  track.addEventListener('pointerup',e=>end(e));track.addEventListener('pointercancel',e=>end(e,true));track.addEventListener('dragstart',e=>e.preventDefault());
@@ -281,6 +319,7 @@ function handleAction(action,el){
  return true;
 }
 function init(host){api=host;
+ window.WorkoutWidgetEditor.registerResize('preview',{read:previewSnapshot,write:setPreviewSize,announce:()=>{}});
  const refresh=()=>{const m=api.getModal();if(!isBrowser(m))return;remember(m);api.renderModal();};
  document.addEventListener('workout-preferences-changed',refresh);
  window.addEventListener('storage',event=>{if(event.key===null||event.key==='workout.settings'||event.key?.endsWith(':workout.settings'))refresh();});

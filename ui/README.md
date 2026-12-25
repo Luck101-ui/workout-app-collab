@@ -60,7 +60,7 @@ Profile keeps its interactive edge gesture. Bottom navigation and Social section
 
 ## Profile widget picker
 
-Profile opens a single horizontal carousel with Workout calendar, Record book, Goals, Recent workouts, Training totals and Weekly plan. Reuse the shared carousel’s swipe, pointer and keyboard navigation. Keep the caption and action positions stable through scrolling. Each preview uses the placed Profile card with illustrative data, its actual size class, and a common scale. The preview area reserves enough space for the tallest card. Smaller cards retain their proportions. The Add action uses the previewed size; the editor can resize after placement.
+Profile opens a single horizontal carousel with Workout calendar, Record book, Goals, Recent workouts, Training totals and Weekly plan. Reuse the shared carousel’s swipe, pointer and keyboard navigation. Keep the caption and action positions stable through scrolling. Each preview uses the placed Profile card with illustrative data, its actual size class, and a common scale. The preview area reserves enough space for the tallest card. Smaller cards retain their proportions. Drag the corner or tap it for supported sizes. Each gallery keeps these choices in its open sheet. Add uses the original placement size. The editor can resize the placed card. Fixed widgets have no resize control.
 
 The picker list is independent of the saved-layout catalogue so previously placed widgets and merged pairs can still render. Record book uses the active Dashboard preset’s record choices and is available on the owner’s Profile. Shared profiles retain their existing visibility rules.
 

@@ -87,7 +87,7 @@ document.addEventListener('change',e=>{if(e.target.hasAttribute('data-basic-defa
 document.addEventListener('keydown',e=>{const el=e.target.closest('[data-basic-open],[data-basic-explain]');if(['Enter',' '].includes(e.key)&&el&&el.tagName.toLowerCase()!=='button'){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
 // The library uses the same components as live widgets, with deterministic examples.
 // Supplying display preferences avoids changing the current dashboard/page context.
-function previewWidget(id,dashboard=false){
+function previewWidget(id,dashboard=false,size){
  const now=new Date(2026,11,19,18).getTime(),displayPrefs=normalize({days:30}),counts=[3,4,2,5,3,6,4,5,3,4,6,3],sessions=[];
  const monday=new Date(2026,11,14,12);
  counts.forEach((count,week)=>{for(let day=0;day<count;day++){const start=new Date(monday);start.setDate(start.getDate()+(week-11)*7+day);sessions.push({id:`widget-example-${week}-${day}`,status:'completed',started_at:start.toISOString(),ended_at:new Date(start.getTime()+40*60000).toISOString(),exercises:[{sets:Array.from({length:12},()=>({completed:true,type:'working'}))}]});}});
@@ -98,7 +98,7 @@ function previewWidget(id,dashboard=false){
  if(id==='muscle-volume-bars'||id==='muscle-distribution'){
   const values={},sets=[43,16,12,8,17,10];A.axes('main').forEach((axis,i)=>values[axis.id]={...A.blank(),sets:sets[i],effort:null});
   const data={values,coverage:{library:0}};
-  return id==='muscle-volume-bars'?volumeBarsCard(data):card('main',data,false,!dashboard,displayPrefs);
+  return id==='muscle-volume-bars'?volumeBarsCard(data,true,dashboard&&['small','medium'].includes(size)):card('main',data,false,!dashboard,displayPrefs);
  }
  return '';
 }
