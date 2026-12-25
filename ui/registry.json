@@ -189,6 +189,7 @@
       "tests": [
         "tests/test_input_browser.cjs",
         "tests/test_search_keyboard_browser.cjs",
+        "tests/test_chat_keyboard_browser.cjs",
         "tests/test_settings_switches_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs"

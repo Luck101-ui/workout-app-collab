@@ -38,7 +38,7 @@ This source review inventories static control identities, including reusable hel
 | `action.cancel-workout-prompt` | covered | [action.cancel-workout-prompt](entries/action.cancel-workout-prompt.md) | `static/app.js:1182`, `static/app.js:1857` |
 | `action.check-app-update` | covered | [action.check-app-update](entries/action.check-app-update.md) | `static/app.js:1487`, `static/app.js:1719`, `static/app.js:1946` |
 | `action.choose-parent-exercise` | covered | [action.choose-parent-exercise](entries/action.choose-parent-exercise.md) | `static/app.js:1523`, `static/app.js:1809` |
-| `action.close-modal` | self-evident | [action.close-modal](entries/action.close-modal.md) | `static/app.js:1355`, `static/app.js:1421`, `static/app.js:1713`, `static/groups-ui.js:461`, `static/groups-ui.js:462`, `static/mapping-ui.js:289`, `static/sharing.js:137`, `static/sharing.js:552` |
+| `action.close-modal` | self-evident | [action.close-modal](entries/action.close-modal.md) | `static/app.js:1355`, `static/app.js:1421`, `static/app.js:1713`, `static/groups-ui.js:461`, `static/groups-ui.js:462`, `static/mapping-ui.js:289`, `static/sharing.js:137`, `static/sharing.js:568` |
 | `action.close-workout-note` | self-evident | [action.close-workout-note](entries/action.close-workout-note.md) | `static/app.js:1177`, `static/app.js:1782` |
 | `action.collection-clear` | covered | [action.collection-clear](entries/action.collection-clear.md) | `static/app.js:1105`, `static/app.js:1644` |
 | `action.complexity-apply` | self-evident | [action.complexity-apply](entries/action.complexity-apply.md) | `static/app.js:1667`, `static/app.js:1669`, `static/app.js:1672`, `static/app.js:443` |
@@ -154,7 +154,7 @@ This source review inventories static control identities, including reusable hel
 | `action.groups-find-friends` | covered | [action.groups-find-friends](entries/action.groups-find-friends.md) | `static/groups-ui.js:212`, `static/groups-ui.js:259`, `static/groups-ui.js:495` |
 | `action.groups-friend-activity` | covered | [action.groups-friend-activity](entries/action.groups-friend-activity.md) | `static/groups-ui.js:190`, `static/groups-ui.js:498` |
 | `action.groups-friend-add` | covered | [action.groups-friend-add](entries/action.groups-friend-add.md) | `static/groups-ui.js:143`, `static/groups-ui.js:500` |
-| `action.groups-friend-remove` | covered | [action.groups-friend-remove](entries/action.groups-friend-remove.md) | `static/groups-ui.js:500`, `static/sharing.js:265` |
+| `action.groups-friend-remove` | covered | [action.groups-friend-remove](entries/action.groups-friend-remove.md) | `static/groups-ui.js:500`, `static/sharing.js:267` |
 | `action.groups-friends-letter` | covered | [action.groups-friends-letter](entries/action.groups-friends-letter.md) | `static/groups-ui.js:154`, `static/groups-ui.js:497` |
 | `action.groups-goal-archive` | covered | [action.groups-goal-archive](entries/action.groups-goal-archive.md) | `static/groups-ui.js:363`, `static/groups-ui.js:556` |
 | `action.groups-goal-archived` | self-evident | [action.groups-goal-archived](entries/action.groups-goal-archived.md) | `static/groups-ui.js:470`, `static/groups-ui.js:557` |
@@ -199,7 +199,7 @@ This source review inventories static control identities, including reusable hel
 | `action.groups-person-month-next` | self-evident | [action.groups-person-month-next](entries/action.groups-person-month-next.md) | `static/friend-profile.js:46` |
 | `action.groups-person-month-prev` | self-evident | [action.groups-person-month-prev](entries/action.groups-person-month-prev.md) | `static/friend-profile.js:45` |
 | `action.groups-person-more` | self-evident | [action.groups-person-more](entries/action.groups-person-more.md) | `static/friend-profile.js:50` |
-| `action.groups-person-photo` | covered | [action.groups-person-photo](entries/action.groups-person-photo.md) | `static/friend-profile.js:24`, `static/friend-profile.js:41`, `static/sharing.js:261` |
+| `action.groups-person-photo` | covered | [action.groups-person-photo](entries/action.groups-person-photo.md) | `static/friend-profile.js:24`, `static/friend-profile.js:41`, `static/sharing.js:263` |
 | `action.groups-person-photo-mode` | covered | [action.groups-person-photo-mode](entries/action.groups-person-photo-mode.md) | `static/friend-profile.js:26`, `static/friend-profile.js:42` |
 | `action.groups-person-photo-remove` | covered | [action.groups-person-photo-remove](entries/action.groups-person-photo-remove.md) | `static/friend-profile.js:26`, `static/friend-profile.js:43` |
 | `action.groups-person-photo-save` | covered | [action.groups-person-photo-save](entries/action.groups-person-photo-save.md) | `static/friend-profile.js:26`, `static/friend-profile.js:44` |
@@ -349,7 +349,7 @@ This source review inventories static control identities, including reusable hel
 | `action.planner-roles` | covered | [action.planner-roles](entries/action.planner-roles.md) | `static/app.js:1724` |
 | `action.presence-copy` | covered | [action.presence-copy](entries/action.presence-copy.md) | `static/friend-presence.js:73` |
 | `action.presence-invite` | covered | [action.presence-invite](entries/action.presence-invite.md) | `static/friend-presence.js:73` |
-| `action.presence-open` | covered | [action.presence-open](entries/action.presence-open.md) | `static/friend-presence.js:68`, `static/friend-presence.js:69`, `static/sharing.js:272`, `static/sharing.js:510` |
+| `action.presence-open` | covered | [action.presence-open](entries/action.presence-open.md) | `static/friend-presence.js:68`, `static/friend-presence.js:69`, `static/sharing.js:274`, `static/sharing.js:526` |
 | `action.presence-revoke` | covered | [action.presence-revoke](entries/action.presence-revoke.md) | `static/friend-presence.js:73` |
 | `action.preset-templates` | covered | [action.preset-templates](entries/action.preset-templates.md) | `static/app.js:1728` |
 | `action.previous-set` | covered | [action.previous-set](entries/action.previous-set.md) | `static/app.js:1023`, `static/app.js:1838` |
@@ -413,7 +413,7 @@ This source review inventories static control identities, including reusable hel
 | `action.setup-reuse-muscles` | covered | [action.setup-reuse-muscles](entries/action.setup-reuse-muscles.md) | `static/setup.js:151` |
 | `action.setup-use-confirm` | covered | [action.setup-use-confirm](entries/action.setup-use-confirm.md) | `static/app.js:1434`, `static/app.js:1818` |
 | `action.share-` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:10` |
-| `action.share-live-workout` | covered | [action.share-live-workout](entries/action.share-live-workout.md) | `static/sharing.js:585`, `static/sharing.js:78` |
+| `action.share-live-workout` | covered | [action.share-live-workout](entries/action.share-live-workout.md) | `static/sharing.js:601`, `static/sharing.js:78` |
 | `action.share-partner` | covered | [action.share-partner](entries/action.share-partner.md) | `static/sharing.js:43` |
 | `action.share-partner-save` | shared | [action.share-partner](entries/action.share-partner.md) | `static/sharing.js:54` |
 | `action.show-history` | self-evident | [action.show-history](entries/action.show-history.md) | `static/app.js:1469`, `static/app.js:1860` |
@@ -484,7 +484,7 @@ This source review inventories static control identities, including reusable hel
 | `attribute.anatomyTarget` | covered | [attribute.anatomyTarget](entries/attribute.anatomyTarget.md) | `static/anatomy/viewer.js:36` |
 | `attribute.anatomyTissues` | covered | [attribute.anatomyTissues](entries/attribute.anatomyTissues.md) | `static/anatomy/viewer.js:36` |
 | `attribute.anatomyView` | covered | [attribute.anatomyView](entries/attribute.anatomyView.md) | `static/anatomy/viewer.js:44` |
-| `attribute.attachmentSearch` | covered | [attribute.attachmentSearch](entries/attribute.attachmentSearch.md) | `static/sharing.js:485` |
+| `attribute.attachmentSearch` | covered | [attribute.attachmentSearch](entries/attribute.attachmentSearch.md) | `static/sharing.js:501` |
 | `attribute.attributionQuery` | not-currently-exposed | [attribute.attributionQuery](entries/attribute.attributionQuery.md) | `static/app.js:1501` |
 | `attribute.attributionScope` | not-currently-exposed | [attribute.attributionScope](entries/attribute.attributionScope.md) | `static/app.js:1501` |
 | `attribute.attributionSelect` | not-currently-exposed | [attribute.attributionSelect](entries/attribute.attributionSelect.md) | `static/app.js:1501` |
@@ -567,7 +567,7 @@ This source review inventories static control identities, including reusable hel
 | `attribute.groupsEnabled` | covered | [attribute.groupsEnabled](entries/attribute.groupsEnabled.md) | `static/groups-ui.js:420` |
 | `attribute.groupsRestore` | covered | [attribute.groupsRestore](entries/attribute.groupsRestore.md) | `static/groups-ui.js:419` |
 | `attribute.id.equipment-search` | shared | [attribute.equipmentSearch](entries/attribute.equipmentSearch.md) | `static/setup.js:116` |
-| `attribute.id.friend-message-draft` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:376` |
+| `attribute.id.friend-message-draft` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:378` |
 | `attribute.id.native-demo-name` | covered | [attribute.id.native-demo-name](entries/attribute.id.native-demo-name.md) | `static/app.js:410` |
 | `attribute.id.onboarding-screen` | shared | [attribute.onboardingScreen](entries/attribute.onboardingScreen.md) | `static/onboarding.js:64` |
 | `attribute.id.settings-search` | shared | [topic.search](entries/topic.search.md) | `static/app.js:342` |
@@ -635,7 +635,7 @@ This source review inventories static control identities, including reusable hel
 | `attribute.mergeOperation.expand` | shared | [attribute.mergeOperation](entries/attribute.mergeOperation.md) | `static/focus-widgets.js:134` |
 | `attribute.mergeSearch` | shared | [action.dashboard-merge](entries/action.dashboard-merge.md) | `static/widget-editor.js:53` |
 | `attribute.mergeWidget` | covered | [attribute.mergeWidget](entries/attribute.mergeWidget.md) | `static/focus-widgets.js:134` |
-| `attribute.messageUrl` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:527` |
+| `attribute.messageUrl` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:543` |
 | `attribute.name.adaptive_day` | covered | [attribute.name.adaptive_day](entries/attribute.name.adaptive_day.md) | `static/adaptive-ui.js:8` |
 | `attribute.name.adaptive_source` | covered | [attribute.name.adaptive_source](entries/attribute.name.adaptive_source.md) | `static/adaptive-ui.js:8` |
 | `attribute.name.adaptive_targets` | covered | [attribute.name.adaptive_targets](entries/attribute.name.adaptive_targets.md) | `static/adaptive-ui.js:8` |
@@ -741,9 +741,9 @@ This source review inventories static control identities, including reusable hel
 | `attribute.plSetScale` | covered | [attribute.plSetScale](entries/attribute.plSetScale.md) | `static/planner-ui.js:65` |
 | `attribute.plTempo` | covered | [attribute.plTempo](entries/attribute.plTempo.md) | `static/planner-ui.js:65` |
 | `attribute.plWeek` | self-evident | [attribute.plWeek](entries/attribute.plWeek.md) | `static/planner-ui.js:59` |
-| `attribute.planChoice` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:513` |
-| `attribute.planFriend` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:512` |
-| `attribute.planMessage` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:492`, `static/sharing.js:514` |
+| `attribute.planChoice` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:529` |
+| `attribute.planFriend` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:528` |
+| `attribute.planMessage` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:508`, `static/sharing.js:530` |
 | `attribute.presenceCode` | covered | [attribute.presenceCode](entries/attribute.presenceCode.md) | `static/friend-presence.js:73` |
 | `attribute.presenceSharing` | covered | [attribute.presenceSharing](entries/attribute.presenceSharing.md) | `static/friend-presence.js:73` |
 | `attribute.presetFilter` | self-evident | [attribute.presetFilter](entries/attribute.presetFilter.md) | `static/dashboard-presets.js:30` |
@@ -766,7 +766,7 @@ This source review inventories static control identities, including reusable hel
 | `attribute.recoveryStep.-1` | shared | [attribute.recoveryMuscle](entries/attribute.recoveryMuscle.md) | `static/anatomy/viewer.js:99` |
 | `attribute.recoveryStep.1` | shared | [attribute.recoveryMuscle](entries/attribute.recoveryMuscle.md) | `static/anatomy/viewer.js:99` |
 | `attribute.reorderHandle` | covered | [attribute.reorderHandle](entries/attribute.reorderHandle.md) | `static/reorder.js:13` |
-| `attribute.reportReason` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:257` |
+| `attribute.reportReason` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/sharing.js:259` |
 | `attribute.search.collection` | covered | [attribute.search.collection](entries/attribute.search.collection.md) | `static/app.js:1111` |
 | `attribute.search.library` | self-evident | [attribute.search.library](entries/attribute.search.library.md) | `static/app.js:1116` |
 | `attribute.search.picker` | self-evident | [attribute.search.picker](entries/attribute.search.picker.md) | `static/app.js:1086` |
@@ -789,9 +789,9 @@ This source review inventories static control identities, including reusable hel
 | `attribute.setupTool` | covered | [attribute.setupTool](entries/attribute.setupTool.md) | `static/setup-preview.js:114`, `static/setup-preview.js:131` |
 | `attribute.setupUnit` | covered | [attribute.setupUnit](entries/attribute.setupUnit.md) | `static/setup.js:128` |
 | `attribute.setupValue` | covered | [attribute.setupValue](entries/attribute.setupValue.md) | `static/setup.js:155` |
-| `attribute.sharePeer` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:279` |
-| `attribute.shareQuery` | covered | [attribute.shareQuery](entries/attribute.shareQuery.md) | `static/sharing.js:459` |
-| `attribute.shareVenue` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:278` |
+| `attribute.sharePeer` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:281` |
+| `attribute.shareQuery` | covered | [attribute.shareQuery](entries/attribute.shareQuery.md) | `static/sharing.js:475` |
+| `attribute.shareVenue` | shared | [action.share-checkin](entries/action.share-checkin.md) | `static/sharing.js:280` |
 | `attribute.size` | shared | [action.widget-resize](entries/action.widget-resize.md) | `static/widget-editor.js:132` |
 | `attribute.sizeOwner` | shared | [action.widget-resize](entries/action.widget-resize.md) | `static/widget-editor.js:56` |
 | `attribute.supersetEx` | covered | [attribute.supersetEx](entries/attribute.supersetEx.md) | `static/app.js:1428` |

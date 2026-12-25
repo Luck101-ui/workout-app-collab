@@ -138,13 +138,15 @@ const backButton=()=>b('close-modal',api.icon('back'),'icon-button','aria-label=
 function previewThread(m){
  const person=localFriends().find(p=>p.id===m.id);
  if(!person)return api.sheet('Messages','<p>Friend unavailable.</p>');
+ return threadSheet(person.name,previewTimeline(m,person),composer(m));
+}
+function previewTimeline(m,person){
  const items=previews.get(m.id)||[];
  const note='Local preview · Clears on reload';
- const body=items.length?`<p class="sheet-note">${note}</p>`+items.map((item,i)=>
+ return items.length?`<p class="sheet-note">${note}</p>`+items.map((item,i)=>
   `<article class="message-entry" data-side="out"><small>You · ${esc(messageTime(item.time/1000))}</small>${item.card?
    action('local-card',esc(item.card.name)+' ›',`data-index="${i}"`,'sharing-card'):`<p>${messageText(item.body)}</p>`}</article>`).join(''):
   emptyMessage(avatar(person),'Message '+person.name,note);
- return threadSheet(person.name,body,composer(m));
 }
 function threadSheet(name,body,footer){
  return window.WorkoutUI.sheet({title:name,large:true,className:'message-sheet',headerLeft:backButton(),
@@ -360,7 +362,7 @@ function openAttachments(button){
  },options);
  button.focus({preventScroll:true});button.setAttribute('aria-expanded','true');
  menu.showModal();position();
- observer.observe(button);observer.observe(menu);
+ observer.observe(button);observer.observe(menu);observer.observe(footer);
  window.addEventListener('resize',position,options);
  viewport?.addEventListener('resize',position,options);
  viewport?.addEventListener('scroll',position,options);
@@ -373,7 +375,21 @@ function composer(m,s){
  const link=m.link?`<small>${esc(m.link)} ${action('unlink','Remove link')}</small>`:'';
  const plus=action('attachments',api.icon('plus'),'aria-label="Add attachment" aria-haspopup="dialog" aria-expanded="false"','icon-button');
  const send=action(local?'preview-message':'reply','↑','aria-label="Send"'+(m.draft?.trim()||m.link?'':' disabled'),'primary');
- return `<div class="message-compose">${quote}${link}${plus}<input id="friend-message-draft" aria-label="Message" placeholder="Message…" maxlength="1000" autocomplete="off" value="${esc(m.draft||'')}">${send}</div>`;
+ return `<div class="message-compose">${quote}${link}${plus}<input id="friend-message-draft" ${window.WorkoutTextKeyboard.useForChat()?'inputmode="none" ':''}aria-label="Message" placeholder="Message…" maxlength="1000" autocomplete="off" value="${esc(m.draft||'')}">${send}</div>`;
+}
+// Updating a sent thread in place keeps the focused field, keyboard and caret.
+function showSentMessage(m,body){
+ const input=document.querySelector('#modal-root #friend-message-draft');
+ if(!input){api.renderModal();return;}
+ replace(document.querySelector('#modal-root [data-message-timeline]'),body);
+ const compose=input.closest('.message-compose');
+ if(input.value!==(m.draft||''))input.value=m.draft||'';
+ for(const note of compose.querySelectorAll('small')){
+  if(!m.quote||!note.querySelector('[data-action=share-unquote]'))note.remove();
+ }
+ compose.querySelector('.primary').disabled=!input.value.trim()&&!m.link;
+ const scroll=compose.closest('.sheet').querySelector('.sheet-content');
+ scroll.scrollTop=scroll.scrollHeight;
 }
 // Before the first send, Back can return to the filtered recipient list.
 // Once sent, the conversation belongs directly to the inbox.
@@ -636,8 +652,8 @@ async function handle(key,d){
    finishRecipient(m);Object.assign(m,{draft:'',link:''});
    const items=previews.get(m.id)||[];
    items.push({body,time:Date.now()});previews.set(m.id,items);
-   api.renderModal();get('#friend-message-draft')?.focus();
-   const scroll=get('.sheet-content');if(scroll)scroll.scrollTop=scroll.scrollHeight;
+   showSentMessage(m,previewTimeline(m,localFriends().find(person=>person.id===m.id)));
+   get('#friend-message-draft')?.focus({preventScroll:true});
    return true;
   }
   if(op==='thread'&&peer&&!connection.eligible())throw Error('Open your connected account to message this friend.');
@@ -727,8 +743,7 @@ async function handle(key,d){
    if(sentDraft===m.draft)Object.assign(m,{draft:'',quote:null});
    m.link='';
    Object.assign(m,{items:page.items,more:page.more,nonce:null,history:false});
-   api.renderModal();
-   get('.sheet-content').scrollTop=get('.sheet-content').scrollHeight;
+   showSentMessage(m,timeline(m,live()));
    if(messageList(m.returnTo))m.returnTo.threads=(await call({action:'threads'})).threads;
    break;
   }

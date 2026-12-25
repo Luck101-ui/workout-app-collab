@@ -3050,7 +3050,9 @@
         "static/app.js",
         "static/groups-ui.js",
         "static/groups.css",
-        "static/social-demo.js"
+        "static/search-keyboard.js",
+        "static/social-demo.js",
+        "static/style.css"
       ]
     },
     "check-list": {
@@ -5465,7 +5467,6 @@
         "static/focus-widgets.js",
         "static/library-browser.css",
         "static/library-browser.js",
-        "static/search-keyboard.js",
         "static/style.css"
       ]
     },
@@ -8946,6 +8947,7 @@
         "static/motion.css",
         "static/profile-widgets.js",
         "static/reorder.js",
+        "static/search-keyboard.js",
         "static/set-keypad.css",
         "static/set-keypad.js",
         "static/setup-application.js",
@@ -10031,12 +10033,15 @@
     },
     "message-compose": {
       "definitions": [
-        "static/groups.css"
+        "static/groups.css",
+        "static/style.css"
       ],
       "owner": "ui.social",
       "references": [
         "static/groups.css",
-        "static/sharing.js"
+        "static/search-keyboard.js",
+        "static/sharing.js",
+        "static/style.css"
       ]
     },
     "message-empty": {
@@ -10086,6 +10091,7 @@
       "owner": "ui.social",
       "references": [
         "static/groups.css",
+        "static/search-keyboard.js",
         "static/sharing.js"
       ]
     },
@@ -13168,6 +13174,7 @@
         "static/profile-ui.js",
         "static/profile-widgets.js",
         "static/record-book-ui.js",
+        "static/search-keyboard.js",
         "static/setup-application.js",
         "static/setup-preview.js",
         "static/setup.js",
@@ -15896,6 +15903,7 @@
         "static/onboarding.css",
         "static/onboarding.js",
         "static/record-book-ui.js",
+        "static/search-keyboard.js",
         "static/setup-preview.js",
         "static/setup.js",
         "static/sharing.js",
@@ -15929,6 +15937,7 @@
         "static/groups.css",
         "static/library-browser.css",
         "static/motion.js",
+        "static/search-keyboard.js",
         "static/sharing.js",
         "static/style.css",
         "static/themes.css"
@@ -19211,6 +19220,7 @@
         "static/profile-ui.js",
         "static/profile-widgets.js",
         "static/record-book-ui.js",
+        "static/search-keyboard.js",
         "static/setup-application.js",
         "static/setup-preview.js",
         "static/setup.js",
@@ -19379,6 +19389,7 @@
       "tests": [
         "tests/test_input_browser.cjs",
         "tests/test_search_keyboard_browser.cjs",
+        "tests/test_chat_keyboard_browser.cjs",
         "tests/test_settings_switches_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs"
@@ -19798,6 +19809,7 @@
         "static/motion.js",
         "static/profile-ui.js",
         "static/profile-widgets.js",
+        "static/search-keyboard.js",
         "static/sharing.js",
         "static/style.css",
         "static/sw.js",

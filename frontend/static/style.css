@@ -1728,7 +1728,7 @@ html[data-color-scheme=light] [data-exercise-about]{--deep:var(--raised)}
 [data-inline-mapping] .mapping-group-inputs label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 [data-inline-mapping] .mapping-group-inputs select{width:auto;max-width:100%;min-height:44px}
 
-/* Graphite exercise search. The entire key cell accepts taps, including the gutters. */
+/* Phone text keyboard. The entire key cell accepts taps, including the gutters. */
 .search-keyboard {
  position:fixed; inset:auto 0 0; z-index:200;
  padding:6px 3px calc(6px + var(--safe-bottom));
@@ -1798,3 +1798,8 @@ body:has(> .search-keyboard) #modal-root .sheet {max-height:100%;padding-bottom:
  .focus-widget[data-widget-size="small"] .focus-planned-workout h4{padding-bottom:2px}
  .focus-widget[data-widget-size="small"] .focus-planned-workout .primary{padding-inline:7px;font-size:.8rem}
 }
+
+/* The chat footer reserves the keyboard height inside the existing sheet. */
+[data-chat-keyboard] {position:relative;height:0}
+[data-chat-keyboard] > .search-keyboard {position:absolute;inset:6px 0 auto}
+.message-compose #friend-message-draft {font-size:max(16px,1em)}

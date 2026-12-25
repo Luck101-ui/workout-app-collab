@@ -8,6 +8,8 @@ help: true
 
 Open Messages in Social. Tap the speech bubble with a plus at the top right, then search by name or use the Friends alphabet index. Tap a friend to open the conversation. Tap Back or swipe right to return one screen. Before sending, you can go back to your filtered friends list. After sending, Back returns to Messages. Connected accounts can manage messaging in Settings → Social Beta → Plan & gym sharing. Tap the plus beside your message to open a small card above it. Tap outside the card to return to your draft. Choose Web link, Workout template or Weekly plan. The two training options open separate lists. Search your creations, saved copies and downloaded packs by name. Tap a row to review the workouts, add an optional message and confirm. Sharing a download leaves your Training library unchanged. The inbox lists conversations by latest message and shows unread counts for connected accounts.
 
+On a phone, tap Message to open the custom keyboard. The field stays just above the keys, with the conversation header in place. Tap 123 for numbers and punctuation, Done to hide the keys, or the globe to use your system keyboard.
+
 Both personal accounts must exchange activity codes and allow messages. Local previews let you try the same controls with a demo contact. These previews clear when you reload. Open a saved template or weekly plan and choose Send to friend. Check the recipient, schedule, exercises, sets and optional message before sending. Only catalogue exercises are supported. Notes, equipment and training history stay private.
 
 ## Save a plan
