@@ -324,3 +324,9 @@ Source tag v319. Core, worker and manual use `20261226-header-2` with optional v
 Training, Basic Analytics and Advanced Analytics use the same shaded three-slider button to enter editing. Done remains a text button. Switching modes preserves the focused control and restores its icon.
 
 Source tag v320. Core, worker and manual use `20261226-sliders-2` with optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, APIs and storage are unchanged. Web, UI, manual and two disposable Chrome suites passed, including repeated edit cycles in both colour schemes, swipes and offline use. A v319 upgrade restored an existing conversation, retained an active set and synced a queued edit. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v321 · 26 December 2026 · Navigation icon heights
+
+The five tab icons share the History outline height inside their 24 px boxes. The Training and Analytics sliders use 20 px icons in the existing 44 px buttons. The general exercise, add and group controls retain their original dimensions.
+
+Source tag v321. Core, worker and manual use 20261226-nav-height-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, storage and APIs are unchanged. Web, UI, manual and three disposable Chrome suites passed, including icon bounds, swipe overlays and both colour schemes. A v320 upgrade restored an existing chat, retained an active set and synced a queued edit. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.

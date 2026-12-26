@@ -55,6 +55,13 @@ const {chromium}=require('playwright');
    for(const f of moving)for(const slot of f.left)assert(slot.opacity>=0&&slot.opacity<=1);
    return result;
   };
+  // Measure the actual outlines, including the overlay used during a swipe.
+  const outlines=await p.locator('.bottom-nav .nav-icon svg').evaluateAll(nodes=>nodes.map(svg=>{
+   const box=svg.getBBox();
+   return [svg.clientWidth,svg.clientHeight,box.y,box.y+box.height,getComputedStyle(svg).strokeWidth];
+  }));
+  assert.equal(outlines.length,10);
+  for(const bounds of outlines)assert.deepEqual(bounds,[24,24,3,21,'2px']);
   const results=[];await tab('history');
   for(const key of ['exercises','start','axo','groups'])results.push({key,...await sample(key,{screenshot:true})});
   await tab('exercises');results.push(await sample('history',{screenshot:true}));
@@ -73,7 +80,8 @@ const {chromium}=require('playwright');
     assert(await edit.evaluate(el=>{
      const style=getComputedStyle(el);
      const pill=el.closest('header').querySelector('.header-actions');
-     return el.offsetWidth===44&&el.offsetHeight===44&&style.borderRadius==='50%'&&
+     const svg=el.querySelector('svg');
+     return svg.clientWidth===20&&svg.clientHeight===20&&el.offsetWidth===44&&el.offsetHeight===44&&style.borderRadius==='50%'&&
       style.backgroundColor===getComputedStyle(pill).backgroundColor&&style.color===getComputedStyle(pill.querySelector('button')).color;
     }));
     await p.screenshot({path:path.join(out,view+'-'+scheme+'.png')});
