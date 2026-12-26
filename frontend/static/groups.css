@@ -222,7 +222,7 @@
 @media(max-width:350px){.group-feed>.group-post{padding:12px 10px 8px}.group-post-actions button{font-size:.71rem;padding-inline:8px}.group-post-kind{font-size:.62rem}}
 
 /* The title is the section navigation. Keep one set of controls available while scrolling. */
-.social-header{container-type:inline-size;grid-template-rows:minmax(60px,auto) auto;row-gap:0}
+.social-header{container-type:inline-size;grid-template-rows:minmax(56px,auto) auto;row-gap:0}
 .social-header>.header-leading{grid-column:1;grid-row:1}
 .social-header>.header-actions{grid-column:3;grid-row:1}
 .social-title-area{grid-column:1 / -1;grid-row:2;min-width:0;padding:4px 0 20px}

@@ -13,21 +13,40 @@ const {chromium}=require('playwright');
   await p.goto(base);await p.waitForFunction(()=>WorkoutStore.getState().initialized&&navigator.serviceWorker.controller);await p.waitForTimeout(350);
   const records=()=>p.evaluate(()=>JSON.stringify({sessions:WorkoutStore.getState().sessions,templates:WorkoutStore.getState().templates,social:WorkoutGroupsStore.get()})),before=await records();
   p.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/')&&!['GET','HEAD'].includes(r.method()))writes.push(r.method());});
-  const settle=()=>p.waitForFunction(()=>!WorkoutMotion.tabBusy());
-  const tab=async key=>{await p.locator('.bottom-nav [data-tab='+key+']').click();await settle();};
+  const settle=key=>p.waitForFunction(key=>!WorkoutMotion.tabBusy()&&
+    (!key||document.querySelector('.bottom-nav [aria-current=page]')?.dataset.tab===key),key);
+  const tab=async key=>{await p.locator('.bottom-nav [data-tab='+key+']').click();await settle(key);};
+  // Taps replace the page on the next frame. Only swipes use the moving rail.
+  const cdp=await context.newCDPSession(p);
   const sample=async (key,{scroll=0,screenshot=false}={})=>{
    await p.evaluate(y=>scrollTo(0,y),scroll);await p.waitForTimeout(60);
    await p.evaluate(()=>{
     window.savedActions=document.querySelector('#app>.screen>.page-top>.header-actions');window.savedNav=document.querySelector('.bottom-nav');
-    window.toolbarFrames=[];const start=performance.now();
+    window.toolbarFrames=[];let start;
     const capture=()=>{const r=savedActions.getBoundingClientRect(),h=document.querySelector('.tab-toolbar'),left=[...document.querySelectorAll('.tab-toolbar-slot:has(>.header-leading)')].map(n=>({opacity:+getComputedStyle(n).opacity,text:n.innerText,x:n.getBoundingClientRect().x}));
      toolbarFrames.push({time:performance.now()-start,x:r.x,y:r.y,w:r.width,h:r.height,opacity:+getComputedStyle(savedActions).opacity,connected:savedActions.isConnected,host:!!h,left,rail:document.querySelector('.tab-pager-rail')?.getBoundingClientRect().x,nav:savedNav===document.querySelector('.bottom-nav')});
      if(performance.now()-start<380)requestAnimationFrame(capture);
-    };capture();
+    };start=performance.now();capture();
    });
-   await p.locator('.bottom-nav [data-tab='+key+']').click();
-   if(screenshot){await p.waitForTimeout(45);await p.screenshot({path:path.join(out,key+'-during.png')});}
-   await settle();await p.waitForTimeout(400);
+   const width=p.viewportSize().width;
+   const backward=key==='history';
+   const touch=(type,x)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x==null?[]:[{x,y:420}]});
+   await touch('touchStart',backward?7:width-7);
+   await touch('touchMove',width*.5);
+   await p.waitForTimeout(75);
+   if(screenshot)await p.screenshot({path:path.join(out,key+'-during.png')});
+   await touch('touchMove',backward?width-12:12);
+   await touch('touchEnd');
+   await settle(key);await p.waitForTimeout(400);
+   if(screenshot)await p.screenshot({path:path.join(out,key+'-header.png')});
+   assert(await p.locator('.page-top>.header-actions').evaluate(el=>{
+    const style=getComputedStyle(el),buttons=[...el.querySelectorAll('button')];
+    return style.backgroundColor!=='rgba(0, 0, 0, 0)'&&parseFloat(style.borderRadius)>=22&&
+      buttons.length===2&&buttons.every(b=>b.offsetWidth===44&&b.offsetHeight===44);
+   }),key+' shared pill');
+   const lead=p.locator('.page-top>.header-leading button');
+   if(['groups','axo'].includes(key))assert(await lead.evaluate(el=>getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)'&&el.offsetWidth===44&&el.offsetHeight===44));
+   if(['history','exercises'].includes(key))assert.equal(await lead.count(),0);
    const result=await p.evaluate(()=>({frames:toolbarFrames,same:document.querySelector('#app>.screen>.page-top>.header-actions')===savedActions,scroll:scrollY,bar:document.querySelector('.tab-toolbar')!==null,overflow:document.documentElement.scrollWidth>innerWidth}));
    fs.writeFileSync(path.join(out,'latest-sample.json'),JSON.stringify({key,...result},null,2));assert(result.same,'shared action nodes survive '+key);assert(!result.bar&&!result.overflow);assert.equal(result.scroll,0);
    const [initial]=result.frames;const moving=result.frames.filter(f=>f.host);assert(moving.length>=2,'sampled motion '+key);
@@ -37,31 +56,32 @@ const {chromium}=require('playwright');
    return result;
   };
   const results=[];await tab('history');
-  for(const key of ['start','exercises','groups','history'])results.push({key,...await sample(key,{screenshot:true})});
+  for(const key of ['exercises','start','axo','groups'])results.push({key,...await sample(key,{screenshot:true})});
+  await tab('exercises');results.push(await sample('history',{screenshot:true}));
   await tab('exercises');results.push({key:'start-scrolled',...await sample('start',{scroll:600,screenshot:true})});
   // Context actions still route correctly, and empty tabs expose no placeholder control.
   await p.locator('.header-leading [data-action=dashboard-edit]').click();assert(await p.locator('.training-toolbar.is-editing').isVisible());await p.locator('.header-leading [data-action=dashboard-edit]').click();
-  await tab('exercises');await p.locator('.header-leading [data-action=new-exercise]').click();await p.locator('#exercise-form').waitFor();await p.keyboard.press('Escape');await p.waitForSelector('#modal-root .sheet',{state:'detached'});
-  for(const key of ['history','groups']){await tab(key);assert.equal(await p.locator('.header-leading button').count(),0);assert.equal(await p.getByRole('button',{name:'Profile',exact:true}).count(),1);}
-  await p.locator('.page-top [data-action=settings]').click();await p.getByRole('dialog',{name:'Settings',exact:true}).waitFor();await p.getByRole('button',{name:'Close Settings',exact:true}).click();await p.waitForSelector('#modal-root .sheet',{state:'detached'});
+  await tab('exercises');await p.locator('.library-section [data-action=new-exercise]').click();await p.locator('#exercise-form').waitFor();await p.keyboard.press('Escape');await p.waitForSelector('#modal-root .sheet',{state:'detached'});
+  for(const key of ['history','groups']){await tab(key);assert.equal(await p.locator('.header-leading button').count(),key==='groups'?1:0);assert.equal(await p.getByRole('button',{name:'Profile',exact:true}).count(),1);}
+  await p.locator('.page-top [data-action=settings]').click();await p.getByRole('dialog',{name:'Settings',exact:true}).waitFor();await p.locator('#modal-root [data-action=settings-close]').click();await p.waitForSelector('#modal-root .sheet',{state:'detached'});
   await p.locator('.page-top [data-action=profile-open]').click();await p.locator('[data-action=profile-back]').click();await p.waitForTimeout(300);
   // Geometry remains fixed across responsive styles, larger type and safe areas.
   let layouts=0;
   for(const theme of ['graphite','typewriter'])for(const scheme of ['dark','light'])for(const width of [320,390,430,960]){
    await p.setViewportSize({width,height:844});await p.evaluate(({theme,scheme})=>{const prefs={...WorkoutPreferences.get(),theme,scheme,textSize:120};localStorage.setItem('workout.settings',JSON.stringify(prefs));WorkoutAppearance.apply(prefs);document.documentElement.style.setProperty('--safe-top','47px');},{theme,scheme});await p.evaluate(()=>document.fonts.ready);
-   await tab('history');await sample('start');await sample('groups');layouts++;
+   await tab('exercises');await sample('start');await tab('axo');await sample('groups');layouts++;
   }
   // A held and cancelled swipe restores the identical actions and scroll position.
   await p.setViewportSize({width:390,height:844});await tab('exercises');await p.evaluate(()=>scrollTo(0,500));await p.waitForTimeout(100);
-  const cdp=await context.newCDPSession(p);await p.evaluate(()=>{window.originalActions=document.querySelector('.page-top>.header-actions');window.originalLeading=document.querySelector('.page-top>.header-leading');window.originalScroll=scrollY;});
+  await p.evaluate(()=>{window.originalActions=document.querySelector('.page-top>.header-actions');window.originalLeading=document.querySelector('.page-top>.header-leading');window.originalScroll=scrollY;});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:6,y:260}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:201,y:260}]});await p.waitForTimeout(100);
   assert(await p.locator('.tab-toolbar').isVisible());await p.screenshot({path:path.join(out,'held-swipe.png')});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});await settle();
   assert(await p.evaluate(()=>document.querySelector('.page-top>.header-actions')===originalActions&&document.querySelector('.page-top>.header-leading')===originalLeading&&scrollY===originalScroll));
   await p.emulateMedia({reducedMotion:'reduce'});await tab('start');assert.equal(await p.locator('.tab-toolbar').count(),0);assert.equal(await p.evaluate(()=>document.getAnimations().filter(a=>a.effect?.target?.closest('.tab-toolbar')).length),0);
   await p.emulateMedia({reducedMotion:'no-preference'});await p.evaluate(()=>{const prefs=WorkoutPreferences.get();localStorage.setItem('workout.settings',JSON.stringify({...prefs,motion:'reduce'}));});await tab('exercises');assert.equal(await p.locator('.tab-toolbar').count(),0);
-  await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await tab('start');await tab('exercises');assert.equal(await p.locator('.header-leading').innerText(),'New');
+  await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await tab('start');await tab('exercises');assert.equal(await p.locator('.header-leading button').count(),0);assert(await p.getByRole('button',{name:'Create exercise'}).isVisible());
   assert.equal(await records(),before);assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
-  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({passed:true,layouts,results,pageErrors:errors,writes},null,2));console.log('PASS fixed shared actions in real frames; 150ms contextual fades; four main tabs, scrolled departure, '+layouts+' responsive/theme layouts, action routing, swipe cancellation, reduced motion, offline and preserved records.');
+  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({passed:true,layouts,results,pageErrors:errors,writes},null,2));console.log('PASS fixed shared actions in real frames; 150ms contextual fades; five main tabs, scrolled departure, '+layouts+' responsive/theme layouts, action routing, swipe cancellation, reduced motion, offline and preserved records.');
  }finally{server.kill();await browser?.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

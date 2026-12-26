@@ -431,9 +431,8 @@
     const replies=[];
     const text=conversation(replies);
     const left=control('history',host.icon('menu'),'','icon','aria-label="Conversations" aria-haspopup="dialog"');
-    const compose=control('new',host.icon('newMessage'),'','icon','aria-label="New conversation"');
     return `<header class="page-top training-header" data-header-state="fixed">
-      <div class="header-leading">${left}${compose}</div><h1 class="page-title">Axo</h1>
+      <div class="header-leading">${left}</div><h1 class="visually-hidden">Axo</h1>
       <div class="header-actions">${host.mainHeaderActions()}</div></header>
       <section class="ask-thread" aria-label="Conversation" aria-live="polite">${text}</section>
       ${footer(replies)}`;

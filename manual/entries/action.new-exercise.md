@@ -7,4 +7,4 @@ location: "Exercises and Add Exercises"
 ---
 # Create exercise
 
-Add an exercise to your library. Choose its name, equipment, body region and measurement type, then save it.
+In Exercise Library, tap Create exercise beside the first group or below an empty search. You can change the suggested name. Choose its name, equipment, body region and measurement type, then save it.

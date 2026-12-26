@@ -7903,12 +7903,14 @@
     },
     "header-actions": {
       "definitions": [
+        "static/ask-axo.css",
         "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.page",
       "references": [
         "static/app.js",
+        "static/ask-axo.css",
         "static/ask-axo.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -11023,6 +11025,7 @@
         "static/app-update.html",
         "static/app.js",
         "static/appearance.js",
+        "static/ask-axo.css",
         "static/ask-axo.js",
         "static/classification.js",
         "static/contact-photos.js",
@@ -11631,7 +11634,6 @@
     },
     "page-title": {
       "definitions": [
-        "static/ask-axo.css",
         "static/motion.css",
         "static/style.css",
         "static/themes.css"
@@ -11639,8 +11641,6 @@
       "owner": "ui.page",
       "references": [
         "static/app.js",
-        "static/ask-axo.css",
-        "static/ask-axo.js",
         "static/motion.css",
         "static/motion.js",
         "static/style.css",
@@ -11672,6 +11672,7 @@
     },
     "page-top": {
       "definitions": [
+        "static/ask-axo.css",
         "static/groups.css",
         "static/style.css",
         "static/themes.css"
@@ -16108,6 +16109,7 @@
         "static/exercise-details.js",
         "static/library-browser.css",
         "static/library-browser.js",
+        "static/style.css",
         "static/themes.css"
       ]
     },
@@ -16520,12 +16522,14 @@
     },
     "social-inbox": {
       "definitions": [
-        "static/groups.css"
+        "static/groups.css",
+        "static/style.css"
       ],
       "owner": "ui.social",
       "references": [
         "static/groups.css",
-        "static/sharing.js"
+        "static/sharing.js",
+        "static/style.css"
       ]
     },
     "social-page-heading": {
@@ -16847,7 +16851,8 @@
       "owner": "ui.page",
       "references": [
         "static/motion.css",
-        "static/motion.js"
+        "static/motion.js",
+        "static/style.css"
       ]
     },
     "tab-toolbar-slot": {
@@ -17490,6 +17495,7 @@
         "static/anatomy/focus.js",
         "static/anatomy/viewer.js",
         "static/app.js",
+        "static/ask-axo.css",
         "static/dashboard-browser.js",
         "static/dashboard-merge.css",
         "static/dashboard-presets.js",
@@ -17531,6 +17537,7 @@
       "owner": "ui.utility",
       "references": [
         "static/app.js",
+        "static/ask-axo.js",
         "static/groups-ui.js",
         "static/nutrition-ui.js",
         "static/planner-ui.js",
@@ -19993,6 +20000,7 @@
         "static/motion.js",
         "static/axo-language.js",
         "static/axo-drawer.js",
+        "static/groups.css",
         "static/gestures.js",
         "static/ask-axo.js",
         "static/ask-axo.css"
@@ -20005,7 +20013,9 @@
         "tests/test_message_navigation_browser.cjs",
         "tests/test_saved_layouts_browser.cjs",
         "tests/test_ask_axo_browser.cjs",
-        "tests/test_axo_chat_browser.cjs"
+        "tests/test_axo_chat_browser.cjs",
+        "tests/test_stationary_toolbar_browser.cjs",
+        "tests/test_exercise_library_layout_browser.cjs"
       ]
     },
     "ui.planning": {
@@ -21064,6 +21074,9 @@
       "static/app.js",
       "static/dashboard-merge.css",
       "static/focus-widgets.css",
+      "static/style.css"
+    ],
+    "--toolbar-shade": [
       "static/style.css"
     ],
     "--training-week-detail-height": [

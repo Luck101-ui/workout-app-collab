@@ -289,6 +289,52 @@ a{color:var(--blue)}
 .screen-help h3{font-size:1rem;line-height:1.4;margin:0 0 5px}
 .screen-help p{color:var(--muted);font-size:.9375rem;line-height:1.5;margin:0}
 .header-actions{display:flex;align-items:center;justify-self:end;gap:0}
+/* The same nodes move into .tab-toolbar during swipes. Keep their shape
+   and tap targets independent of the current tab and the animation host. */
+.page-top {
+  --toolbar-shade:color-mix(in srgb,var(--text) 8%,transparent);
+}
+.page-top .header-actions:has(>[data-action=profile-open]),
+.page-top .header-leading>:is(.social-inbox,[data-kind=history]) {
+  background:var(--toolbar-shade);
+  border-radius:999px;
+}
+.page-top .header-actions:has(>[data-action=profile-open])>.icon-button,
+.page-top .header-leading>:is(.social-inbox,[data-kind=history]) {
+  width:44px;
+  height:44px;
+  padding:0;
+  border-radius:50%;
+  color:var(--text);
+  transition:background-color .14s ease,transform .14s ease;
+}
+.page-top :is(.header-actions:has(>[data-action=profile-open]),.header-leading)>.icon-button .icon {
+  width:22px;
+  height:22px;
+}
+.page-top .header-actions:has(>[data-action=profile-open])>.icon-button:active,
+.page-top .header-leading>:is(.social-inbox,[data-kind=history]):active {
+  background:color-mix(in srgb,var(--text) 15%,transparent);
+  transform:scale(.94);
+}
+@supports ((backdrop-filter:blur(18px)) or (-webkit-backdrop-filter:blur(18px))){
+  html:not([data-increase-contrast=true],[data-appearance-theme=typewriter]) .screen>.page-top:has(>.header-actions>[data-action=profile-open]){
+    background:transparent;
+  }
+  html:not([data-increase-contrast=true],[data-appearance-theme=typewriter]) .screen>.page-top:has(>.header-actions>[data-action=profile-open])::before{
+    background:color-mix(in srgb,var(--bg) 86%,transparent);
+    -webkit-backdrop-filter:blur(18px);
+    backdrop-filter:blur(18px);
+  }
+}
+@media(prefers-reduced-transparency:reduce) {
+  html:not([data-increase-contrast=true],[data-appearance-theme=typewriter]) .screen>.page-top:has(>.header-actions>[data-action=profile-open])::before {
+    background:var(--bg);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+
 .sync-indicator{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--muted);position:relative}
 .sync-indicator .icon{width:17px;height:17px}
 .sync-indicator.problem,.sync-indicator.attention{color:#ffd28b}
@@ -1379,6 +1425,11 @@ html,body{overscroll-behavior-x:none}
 .library-filter-chip .icon{width:16px;height:16px;color:var(--blue)}
 .library-section{margin:18px 0 0}
 .library-section>.letter-heading{margin:0 0 9px;padding:0;border:0;font-size:1rem;font-weight:600;line-height:1.3;color:var(--text)}
+[data-search-results=library] [data-action=new-exercise]{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:.94rem}
+[data-search-results=library] [data-action=new-exercise] .icon{width:18px;height:18px}
+.library-section:has(>[data-action=new-exercise]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-top:5px;column-gap:8px}
+.library-section:has(>[data-action=new-exercise])>.letter-heading{margin:0;overflow-wrap:anywhere}
+.library-section>.library-group{grid-column:1/-1;min-width:0}
 .library-group{background:var(--deep);border-radius:var(--card-radius,18px);padding:0 16px}
 .library-group>.row:not(:last-child){border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
 .library-group .exercise-row{border:0;padding:13px 0;min-height:68px}

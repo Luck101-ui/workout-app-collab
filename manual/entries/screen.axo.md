@@ -17,4 +17,4 @@ Tap See my week and choose a day. Tap an exercise to expand its targets and desc
 
 ## Return to a question
 
-Tap the three lines or swipe right from the left edge to open Conversations. Search by title or question. Long-press a title or use its menu to pin, rename or delete a conversation. Swipe left to close. The compose icon starts a new conversation. Drafts and conversations stay on this device for this profile. Deleting a conversation leaves workouts and plans intact. Choose What should I do today? to find your ongoing session or the next scheduled workout. You can hide Axo in Settings → Navigation & layout.
+Tap the three lines or swipe right from the left edge to open Conversations. Search by title or question. Long-press a title or use its menu to pin, rename or delete a conversation. Swipe left to close. In Conversations, tap the bubble with a plus at the top right to start a new conversation. Drafts and conversations stay on this device for this profile. Deleting a conversation leaves workouts and plans intact. Choose What should I do today? to find your ongoing session or the next scheduled workout. You can hide Axo in Settings → Navigation & layout.

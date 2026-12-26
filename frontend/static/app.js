@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261226-axo-chat-3';
+const APP_RELEASE='20261226-header-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -35,7 +35,8 @@ const icons = {
  envelope:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
  friendChat:chatOutline,
  newMessage:chatOutline+'<path d="M9 11.5h6m-3-3v6"/>',
- menu:'<path d="M3 6h18M3 12h18M3 18h18"/>', axo:'<path d="M19.5 12.5c0 4-3.1 6.5-7.5 6.5s-7.5-2.5-7.5-6.5C4.5 8.4 7.8 5 12 5s7.5 3.4 7.5 7.5Z"/><path d="M5.6 8.6Q3.3 8 2 5.6M4.5 12Q2.7 12 1.2 11M5.2 15.5Q3.6 17 1.7 17M18.4 8.6Q20.7 8 22 5.6M19.5 12Q21.3 12 22.8 11M18.8 15.5Q20.4 17 22.3 17"/><g stroke="none" fill="currentColor"><circle cx="9.2" cy="12.5" r="1.15"/><circle cx="14.8" cy="12.5" r="1.15"/></g>', chat:'<path d="M4 4h16v12H9l-5 4Z"/>',
+ menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+ axo:'<path d="M5 12.5C5 8.7 8 6 12 6s7 2.7 7 6.5S16 18 12 18s-7-1.7-7-5.5Z"/><path d="m5.6 10-3-2.4M5 13l-3 1m16.4-4 3-2.4M19 13l3 1"/><g stroke="none" fill="currentColor"><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/></g>', chat:'<path d="M4 4h16v12H9l-5 4Z"/>',
  privacy:'<path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/>',
  accessibility:'<circle cx="12" cy="4" r="2"/><path d="m4 9 8 2 8-2M12 11v5m0 0-5 6m5-6 5 6"/>',
  bulb:'<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 .8-1 1.8-1 2H9c0-.2 0-1.2-1-2Z"/>',
@@ -1091,13 +1092,16 @@ function libraryExerciseName(e) {
  const match=e.name.match(/^(.*?)(\s+\(([^()]+)\))$/);
  return match&&match[3].toLocaleLowerCase()===String(e.category||'').toLocaleLowerCase()?`${esc(match[1])}<span class="exercise-equipment">${esc(match[2])}</span>`:esc(e.name);
 }
+function createExerciseButton(){
+ return window.WorkoutUI.button({action:'new-exercise',html:icon('plus')+'Create exercise',attributes:'aria-haspopup="dialog"'});
+}
 function libraryList(rows, picker=false,activity=(picker?state.modal:state)?.activity,grouped=false) {
  // One pass over completed history supplies every row's last recorded set.
  const previous=new Map();for(const session of sessions())for(const exercise of session.exercises){if(!previous.has(exercise.exercise_id)&&exercise.sets.some(set=>set.completed))previous.set(exercise.exercise_id,exercise);}
  const usage=exerciseUsage(activity);let section='',opened=false;
  const markup=rows.map(e=>{
   const group=usage?(e.body_part||'Other'):(e.name[0]?.toUpperCase()||'#');let head='';
-  if(group!==section){head=grouped?`${opened?'</div></section>':''}<section class="library-section" aria-label="${esc(group)}"><h2 class="letter-heading">${esc(group)}</h2><div class="library-group">`:`<div class="letter-heading" role="heading" aria-level="2">${esc(group)}</div>`;section=group;opened=true;}
+  if(group!==section){head=grouped?`${opened?'</div></section>':''}<section class="library-section" aria-label="${esc(group)}"><h2 class="letter-heading">${esc(group)}</h2>${!opened&&!picker?createExerciseButton():''}<div class="library-group">`:`<div class="letter-heading" role="heading" aria-level="2">${esc(group)}</div>`;section=group;opened=true;}
   const p=previous.get(e.id),v=p?.sets.filter(v=>v.completed).at(-1),selected=picker&&state.modal.selected.includes(e.id);
   return `${head}<div class="row" style="gap:3px"><button class="exercise-row ${selected?'picked':''}" data-action="${picker?'pick-exercise':'exercise-detail'}" data-id="${esc(e.id)}" ${picker?`aria-pressed="${selected}"`:""}>${picker?`<span class="select-circle">${selected?icon('check'):''}</span>`:''}<span class="grow"><strong>${grouped?libraryExerciseName(e):esc(e.name)}</strong><span class="exercise-meta">${esc(e.body_part)}${usage?` · ${usage.get(e.id)?.count||0} workout${usage.get(e.id)?.count===1?'':'s'}`:''}</span></span>${v?`<span class="last-value">${esc(formatSet(v,e.measurement,false))}</span>`:''}</button>${picker?iconButton('picker-detail','info',`About ${e.name}`,`data-id="${esc(e.id)}"`):''}</div>`;
  }).join('');
@@ -1120,7 +1124,17 @@ function libraryInlineFilters(context='library'){
  return `<div id="${id}" class="library-inline-filters" role="group" aria-label="More exercise filters">${controls}${button('library-clear-filters','Clear filters','text-button',`data-context="${context}" ${libraryFilterEntries(source).length?'':'disabled'}`)}</div>`;
 }
 
-function exerciseResults(rows,picker=false){const activity=(picker?state.modal:state)?.activity;if(!rows.length&&['recent','performed'].includes(activity))return `<div class="empty compact"><p>${activity==='recent'?'No completed exercises match in the last 30 days.':'No previously performed exercises match.'}</p><p>Try All exercises or clear your other filters.</p></div>`;return picker?(rows.length?libraryList(rows,true,activity,true):'<div class="empty compact"><p>No exercises match your search.</p></div>'):rows.length?libraryList(rows,false,activity,true):`<div class="empty compact"><h2>${exercises().length?'No matching exercises':'Your library is loading'}</h2><p>${exercises().length?'Try another name or create your own exercise.':'Connect to your private server once to save the exercise library on this phone.'}</p>${button('new-exercise','Create Exercise')}</div>`;}
+function exerciseResults(rows,picker=false){
+ const activity=(picker?state.modal:state)?.activity;
+ if(rows.length)return libraryList(rows,picker,activity,true);
+ const create=picker?'':createExerciseButton();
+ if(['recent','performed'].includes(activity)){
+  return `<div class="empty compact"><p>${activity==='recent'?'No completed exercises match in the last 30 days.':'No previously performed exercises match.'}</p><p>Try All exercises or clear your other filters.</p>${create}</div>`;
+ }
+ if(picker)return '<div class="empty compact"><p>No exercises match your search.</p></div>';
+ const loaded=exercises().length;
+ return `<div class="empty compact"><h2>${loaded?'No matching exercises':'Your library is loading'}</h2><p>${loaded?'Try another name or create your own exercise.':'Connect to your private server once to save the exercise library on this phone.'}</p>${create}</div>`;
+}
 
 function exercisePickerSheet(m){
  const count=libraryFilterEntries(m).length,rows=exerciseRowsFor(m),multi=typeof m.onSelectMany==='function';
@@ -1131,7 +1145,7 @@ function exercisePickerSheet(m){
 
 function exercisesHeader(title,back=false){
  const trigger=compact=>button('exercises-views',`<span>${esc(title)}</span>${icon('chevron')}`,'training-view-trigger',`data-exercises-trigger="${compact?'compact':'large'}" tabindex="${compact?-1:0}" aria-label="${esc(title)} — switch Exercises view" aria-haspopup="dialog"`);
- const left=back?button('exercise-collections-back',`${icon('back')}<span>Back</span>`,'text-button collection-back','aria-label="Back to Exercise Collections"'):button('new-exercise','New','text-button','aria-label="New exercise"');
+ const left=back?button('exercise-collections-back',`${icon('back')}<span>Back</span>`,'text-button collection-back','aria-label="Back to Exercise Collections"'):'';
  return `<header class="page-top exercises-toolbar" aria-label="Exercises navigation"><div class="header-leading">${left}</div><div class="page-title training-compact-title" role="heading" aria-level="1" aria-hidden="true" inert>${trigger(true)}</div><div class="header-actions">${mainHeaderActions()}</div></header><div class="page-title-area"><h1 class="page-title-large">${trigger(false)}</h1></div>`;
 }
 function focusExercisesHeader(){
@@ -1565,7 +1579,7 @@ function muscleParentForm(e){
  const G=window.WorkoutGroupProposals;if(G.currentProposals.exercises[e.id])return '';
  return `<div class="exercise-choice-field"><span>Muscle guidance from</span>${button('choose-parent-exercise',`<span>${esc(G.parentOptions.find(p=>p.id===e.muscle_parent_id)?.name||'No parent exercise')}</span><span aria-hidden="true">⌄</span>`,'focus-lift-select','aria-label="Choose parent exercise" aria-haspopup="dialog"')}<input type="hidden" name="muscle_parent_id" value="${esc(e.muscle_parent_id||'')}"></div><p class="sheet-note">Use a similar exercise’s muscle contributions as an estimate. Your own reviewed mapping takes priority. Names, equipment, loads and records stay separate.</p>`;
 }
-function exerciseForm(m){const e=m.draft||m.entity||{name:'',body_part:'Other',category:'Other',measurement:'weight_reps',notes:''};return sheet(m.entity?'Edit Exercise':'New Exercise',`<form id="exercise-form"><label class="field">Name<input name="name" value="${esc(e.name)}" maxlength="160" required></label>${exerciseChoices('body_part','Body Region',bodies,e.body_part)}${window.WorkoutDisciplines.form(e)}${C()?.form(e)||''}${muscleParentForm(e)}${exerciseChoices('category','Equipment',categories,e.category)}<p class="sheet-note">Choose “Varies by setup” if this exercise uses different equipment. Record the actual machine and settings in the exercise’s setup.</p><label class="field">Track<select name="measurement">${Object.entries(measurements).map(([v,label])=>`<option value="${v}" ${v===e.measurement?'selected':''}>${label}</option>`).join('')}</select></label><label class="field">Notes<textarea name="notes" maxlength="10000" placeholder="Your setup, technique cues or instructions…">${esc(e.notes)}</textarea></label><button class="primary full" type="submit">Save Exercise</button></form>`, '',true);}
+function exerciseForm(m){const e=m.draft||m.entity||{name:m.initialName||'',body_part:'Other',category:'Other',measurement:'weight_reps',notes:''};return sheet(m.entity?'Edit Exercise':'New Exercise',`<form id="exercise-form"><label class="field">Name<input name="name" value="${esc(e.name)}" maxlength="160" required></label>${exerciseChoices('body_part','Body Region',bodies,e.body_part)}${window.WorkoutDisciplines.form(e)}${C()?.form(e)||''}${muscleParentForm(e)}${exerciseChoices('category','Equipment',categories,e.category)}<p class="sheet-note">Choose “Varies by setup” if this exercise uses different equipment. Record the actual machine and settings in the exercise’s setup.</p><label class="field">Track<select name="measurement">${Object.entries(measurements).map(([v,label])=>`<option value="${v}" ${v===e.measurement?'selected':''}>${label}</option>`).join('')}</select></label><label class="field">Notes<textarea name="notes" maxlength="10000" placeholder="Your setup, technique cues or instructions…">${esc(e.notes)}</textarea></label><button class="primary full" type="submit">Save Exercise</button></form>`, '',true);}
 function detailSetupChoices(m){return window.WorkoutExerciseDetails.choices(state.store,m.id);}
 function detailSetupPicker(m){if(!exerciseSetupsEnabled())return '';const options=detailSetupChoices(m);if(!options.some(o=>o.setup))return '';const selected=m.setupSelection??options.map(o=>o.key),allSelected=options.every(o=>selected.includes(o.key));return `<fieldset class="detail-setups"><legend>Your setups</legend><label class="detail-setup-choice"><input type="checkbox" data-detail-all data-focus="detail-all" ${allSelected?'checked':''}><strong>Select all setups</strong></label>${options.map((o,i)=>`<label class="detail-setup-choice"><input type="checkbox" data-detail-setup="${esc(o.key)}" data-focus="detail-setup-${i}" ${selected.includes(o.key)?'checked':''}><span>${esc(o.setup?window.WorkoutSetup.summary(o.setup):'Setup not recorded')}<small>${o.count} completed working set${o.count===1?'':'s'}</small></span></label>`).join('')}</fieldset><p class="sheet-note">Your selection filters Records. History shows all setups.</p>`;}
 function exerciseAbout(m,e){
@@ -1876,7 +1890,7 @@ async function doAction(action,el,beforeDismiss){
  case 'apply-attributions':await exclusive(()=>applyAttributions(m));break;
  case 'undo-attributions':await exclusive(()=>undoAttributions(m));break;
  case 'choose-parent-exercise':{if(m?.type!=='exercise-form')break;const form=$('#exercise-form'),data=new FormData(form),e=m.draft||m.entity;m.draft={...e,...Object.fromEntries(data),...C().read(data,e),...window.WorkoutDisciplines.read(data)};openExercisePicker({singleSelect:true,pickerIds:window.WorkoutGroupProposals.parentOptions.map(p=>p.id),selected:m.draft.muscle_parent_id?[m.draft.muscle_parent_id]:[],emptyChoice:'No parent exercise',returnTo:m,restoreSelector:'[data-action="choose-parent-exercise"]',onSelect:exercise=>{m.draft.muscle_parent_id=exercise?.id||'';openModal(m);}});break;}
- case 'new-exercise':openModal({type:'exercise-form',returnTo:m?.type==='picker'?m:null});break;
+ case 'new-exercise':openModal({type:'exercise-form',initialName:el.closest('[data-search-results="library"] .empty')?state.query.trim().slice(0,160):'',returnTo:m?.type==='picker'?m:null});break;
  case 'edit-exercise':openModal({type:'exercise-form',entity:clone(entityById('exercise',d.id)),returnTo:m});break;
  case 'exercise-detail':openModal({type:'detail',id:d.id,tab:'about',restoreSelector:state.tab==='exercises'?`[data-action="exercise-detail"][data-id="${CSS.escape(d.id)}"]`:undefined});break;
  case 'picker-detail':openModal({type:'detail',id:d.id,tab:'about',returnTo:m});break;

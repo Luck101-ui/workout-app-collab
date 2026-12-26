@@ -9,7 +9,7 @@
     panel.className='ask-drawer';
     panel.setAttribute('aria-label','Conversations');
     const iconControl=(kind,symbol,label)=>control(kind,icon(symbol),'','icon',`aria-label="${label}"`);
-    panel.innerHTML=`<header>${iconControl('back','back','Back to Axo')}<h2>Conversations</h2>${iconControl('new','newMessage','New conversation')}</header>
+    panel.innerHTML=`<header>${iconControl('back','back','Back to Axo')}<h2 tabindex="-1" autofocus>Conversations</h2>${iconControl('new','newMessage','New conversation')}</header>
       <label>${icon('search')}<input type="search" placeholder="Search conversations" aria-label="Search conversations"></label>
       <div class="ask-list"></div>`;
     const input=panel.querySelector('input'), list=panel.querySelector('.ask-list');

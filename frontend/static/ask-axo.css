@@ -8,7 +8,9 @@
 .screen.ask-screen.has-active {
   --ask-bottom: calc(var(--nav-height) + var(--safe-bottom) + 76px);
 }
-.ask-screen .page-title { overflow-wrap: anywhere; white-space: normal; }
+.ask-screen > .page-top > .header-actions {grid-column:3}
+/* Put initial dialog focus on the heading. Keyboard focus stays visible on buttons. */
+.ask-drawer > header h2:focus {outline:none}
 .ask-thread {
   flex: 1;
   display: flex;
@@ -250,7 +252,6 @@ html[data-increase-contrast=true] .ask-drawer{background:var(--deep)}
 .ask-menu button{min-height:44px}
 .ask-menu input{width:100%;min-width:0;font-size:max(1rem,16px)}
 @media(max-width:370px){
-  .ask-screen > .page-top .page-title{font-size:1rem}
   .ask-card{padding-inline:10px}
 }
 @media(max-height:470px){
