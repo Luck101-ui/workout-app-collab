@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261227-system-keys-2';
+const APP_RELEASE='20261227-nav-scale-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -37,11 +37,7 @@ const icons = {
  friendChat:chatOutline,
  newMessage:chatOutline+'<path d="M9 11.5h6m-3-3v6"/>',
  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
- // Navigation outlines share y=3..21 in the 24-unit box, including swipe highlights.
- navPlus:'<path d="M12 3v18M3 12h18"/>',
- navDumbbell:'<path d="M6 3v18M3 7v10M18 3v18M21 7v10M6 12h12"/>',
- navGroups:'<circle cx="9" cy="6.5" r="3.5"/><path d="M3 21v-3.5a6 6 0 0 1 12 0V21M16 3a3.5 3.5 0 0 1 0 7M18 12.5a5 5 0 0 1 3 4.5v4"/>',
- axo:'<path d="M4 13a8 8 0 0 1 16 0c0 5-3.5 8-8 8s-8-3-8-8Z"/><path d="M6 8Q3 7 2 3M4 13l-3-1M18 8q3-1 4-5M20 13l3-1"/><g stroke="none" fill="currentColor"><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></g>', chat:'<path d="M4 4h16v12H9l-5 4Z"/>',
+ axo:'<path d="M5 12.5C5 8.7 8 6 12 6s7 2.7 7 6.5S16 18 12 18s-7-1.7-7-5.5Z"/><path d="m5.6 10-3-2.4M5 13l-3 1m16.4-4 3-2.4M19 13l3 1"/><g stroke="none" fill="currentColor"><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/></g>', chat:'<path d="M4 4h16v12H9l-5 4Z"/>',
  privacy:'<path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/>',
  accessibility:'<circle cx="12" cy="4" r="2"/><path d="m4 9 8 2 8-2M12 11v5m0 0-5 6m5-6 5 6"/>',
  bulb:'<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 .8-1 1.8-1 2H9c0-.2 0-1.2-1-2Z"/>',
@@ -137,7 +133,14 @@ function readLocal(key, fallback) { try { return JSON.parse(localStorage.getItem
 function writeLocal(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
 const settingDefaults={syncEnabled:false,dashboardLibrary:window.WorkoutDashboard.libraryPreferences(),appIcon:'original',...window.WorkoutFlourishes.defaults,analyticsWidgets:window.WorkoutDashboard.widgetLayouts(),...T.defaults,...window.WorkoutAppearance.defaults,...window.WorkoutAnatomySettings.defaults,anatomyLighting:1.25,anatomySensitivity:1,navigationVersion:2,coreDashboard:true,coreGoals:true,hiddenWorkspaces:[],workspaceStart:'dashboard',dashboard:window.WorkoutDashboard.defaults(),coreAnalytics:false,adaptiveTemplates:false,templates:true,programming:true,anatomy:true,muscleMapping:false,workspaceOrder:['dashboard','templates','programming','core-analytics','advanced-analytics','anatomy','muscleMapping','setups'],order:['weekly','templates'],visible:{empty:true,weekly:true,templates:true},weeklyExpanded:false,templatesExpanded:true,motion:'system',density:'comfortable',resumeLayout:'pill',previews:true,setupSummary:true,startTab:'start',bottomTabOrder:null,helpButtonVisible:true,axoEnabled:true,historyEnabled:true,exercisesEnabled:true};
 const homeLabels={weekly:'Weekly plans',templates:'My Templates'};
-const navigationTabs=[['history','history','History'],['exercises','navDumbbell','Exercises'],['start','navPlus','Training'],['axo','axo','Axo'],['groups','navGroups','Social']];
+const navigationTabs=[['history','history','History'],['exercises','dumbbell','Exercises'],['start','plus','Training'],['axo','axo','Axo'],['groups','groups','Social']];
+// Original glyph height including the 2-unit stroke, and vertical centre.
+// Scale the whole glyph to History's height. Leave room for Axo's wider silhouette.
+const navMetrics={history:[20,12],dumbbell:[16,12],plus:[16,12],axo:[14,12],groups:[18,13]};
+function navIcon(name){
+ const [height,cy]=navMetrics[name];
+ return `<svg class="icon" viewBox="-6 0 36 24" aria-hidden="true"><g transform="translate(12 12) scale(${20/height}) translate(-12 -${cy})">${icons[name]}</g></svg>`;
+}
 function normaliseBottomOrder(value){
  if(!Array.isArray(value))return null;
  const known=navigationTabs.map(([key])=>key);
@@ -770,7 +773,7 @@ function renderBottom() {
  const docked=document.body.dataset.resumeLayout==='bar';
  const content=docked?`${icon('dumbbell')}<strong>Resume workout</strong>${elapsedMarkup}${icon('chevron')}`:`<strong>Resume</strong>${elapsedMarkup}`;
  const resume=a?button('resume',content,docked?'active-bar resume-dock':'active-bar',`aria-label="Resume workout: ${esc(a.name)}" aria-describedby="active-workout-elapsed"`):'';
- return `${resume}<nav class="bottom-nav" aria-label="Main navigation">${bottomTabs().map(([key,im,label])=>button('tab',`<span class="nav-icon" aria-hidden="true">${icon(im)}<span class="nav-highlight">${icon(im)}</span></span><span class="nav-label">${label}</span>`,'nav-item'+(state.tab===key?' selected':''),`data-tab="${key}" aria-current="${state.tab===key?'page':'false'}"`)).join('')}</nav>`;
+ return `${resume}<nav class="bottom-nav" aria-label="Main navigation">${bottomTabs().map(([key,im,label])=>button('tab',`<span class="nav-icon" aria-hidden="true">${navIcon(im)}<span class="nav-highlight">${navIcon(im)}</span></span><span class="nav-label">${label}</span>`,'nav-item'+(state.tab===key?' selected':''),`data-tab="${key}" aria-current="${state.tab===key?'page':'false'}"`)).join('')}</nav>`;
 }
 // Replace corner content controls without changing header or widget geometry.
 const clearDashboardCorner=card=>window.WorkoutWidgetEditor.clear(card);

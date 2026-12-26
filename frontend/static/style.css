@@ -84,8 +84,8 @@ a{color:var(--blue)}
 /* Keep five labelled destinations in view at narrow widths and larger text. */
 .bottom-nav:has(.nav-item:nth-child(5)){padding-inline:4px}
 .bottom-nav:has(.nav-item:nth-child(5)) .nav-item{padding-inline:1px}
-.nav-item .icon{width:24px;height:24px;stroke-width:2}
-.bottom-nav .nav-icon{position:relative;display:block;flex:none;width:24px;height:24px;line-height:0}
+.nav-item .icon{width:36px;height:24px;stroke-width:2}
+.bottom-nav .nav-icon{position:relative;display:block;flex:none;width:36px;height:24px;line-height:0}
 .bottom-nav .nav-label{color:var(--muted)}
 .nav-item.selected{color:var(--blue)}
 /* A floating resume control leaves the page visible beside it. End padding lets the last row scroll clear. */

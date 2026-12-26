@@ -55,13 +55,22 @@ const {chromium}=require('playwright');
    for(const f of moving)for(const slot of f.left)assert(slot.opacity>=0&&slot.opacity<=1);
    return result;
   };
-  // Measure the actual outlines, including the overlay used during a swipe.
+  // Both swipe layers must preserve the original proportions and fit their SVG.
   const outlines=await p.locator('.bottom-nav .nav-icon svg').evaluateAll(nodes=>nodes.map(svg=>{
-   const box=svg.getBBox();
-   return [svg.clientWidth,svg.clientHeight,box.y,box.y+box.height,getComputedStyle(svg).strokeWidth];
+   const glyph=svg.firstElementChild,box=glyph.getBBox(),m=glyph.getCTM();
+   const stroke=parseFloat(getComputedStyle(svg).strokeWidth);
+   const x=m.a*(box.x-stroke/2)+m.e,y=m.d*(box.y-stroke/2)+m.f;
+   return {tab:svg.closest('[data-tab]').dataset.tab,sx:m.a,sy:m.d,x,y,
+    width:m.a*(box.width+stroke),height:m.d*(box.height+stroke),viewport:svg.clientWidth};
   }));
+  const ratios={history:1,exercises:20/16,start:1,axo:22/14,groups:20/18};
   assert.equal(outlines.length,10);
-  for(const bounds of outlines)assert.deepEqual(bounds,[24,24,3,21,'2px']);
+  for(const {tab,sx,sy,x,y,width,height,viewport} of outlines){
+   assert.equal(sx,sy,tab);
+   assert.ok(Math.abs(height-20)<0.01 && Math.abs(y-2)<0.01,tab+' vertical alignment');
+   assert.ok(Math.abs(width/height-ratios[tab])<0.001,tab+' aspect ratio');
+   assert.ok(x>=0 && Math.abs(2*x+width-viewport)<0.01,tab+' centred without clipping');
+  }
   const results=[];await tab('history');
   for(const key of ['exercises','start','axo','groups'])results.push({key,...await sample(key,{screenshot:true})});
   await tab('exercises');results.push(await sample('history',{screenshot:true}));
