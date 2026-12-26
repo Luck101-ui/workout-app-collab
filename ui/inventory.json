@@ -6381,7 +6381,6 @@
         "static/app.js",
         "static/effort.css",
         "static/exercise-collections.js",
-        "static/exercise-records.js",
         "static/flourish-studio.js",
         "static/focus-widgets.js",
         "static/friend-presence.js",
@@ -14376,7 +14375,6 @@
         "static/dashboard.js",
         "static/element-help.js",
         "static/exercise-analytics.js",
-        "static/exercise-records.js",
         "static/flourish-studio.js",
         "static/focus-widgets.js",
         "static/friend-presence.js",
@@ -15067,6 +15065,7 @@
       "owner": "ui.field",
       "references": [
         "static/app.js",
+        "static/exercise-records.js",
         "static/friend-presence.js",
         "static/groups-ui.js",
         "static/import-ui.js",
@@ -19368,6 +19367,7 @@
         "static/element-help.css",
         "static/element-help.js",
         "static/exercise-analytics.js",
+        "static/exercise-records.js",
         "static/flourish-studio.js",
         "static/focus-widgets.js",
         "static/friend-presence.js",
@@ -20089,8 +20089,8 @@
       ]
     }
   },
-  "legacyExceptions": 149,
-  "legacyMarkupCount": 164,
+  "legacyExceptions": 148,
+  "legacyMarkupCount": 163,
   "schemaVersion": 1,
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {

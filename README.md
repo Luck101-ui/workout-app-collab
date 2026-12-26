@@ -36,7 +36,7 @@ Open http://127.0.0.1:8515/ in a new temporary browser profile. Stop with Ctrl-C
 
 ## Settings and sharing
 
-Search Settings or open Navigation & layout to choose the starting tab and visible sections. In Navigation & layout → Resume workout control, choose Floating pill or Slim bottom bar for the active workout timer. Data & sync contains backups and import. About & support contains updates and recovery. Exercise → About uses the inline mapping editor. Its information controls and evidence disclosure do not change saved mappings.
+Search Settings or open Navigation & layout to choose the starting tab and visible sections. In Navigation & layout → Resume workout control, choose Floating pill or Slim bottom bar for the active workout timer. Data & sync contains backups and import. About & support contains updates and recovery. Exercise detail groups completed sets by workout in History. Records opens milestone history from the row below the personal bests. Analytics shows each metric under the period filter. Exercise → About uses the inline mapping editor. Its information controls and evidence disclosure do not change saved mappings.
 
 The ordinary disposable preview runs without account services. For a two-person exercise, run `PYTHONPATH=backend node tests/test_friend_presence_browser.cjs` on a Mac with Chrome. It creates temporary accounts, exchanges synthetic plans and checks gym visibility with a simulated map. See [sharing boundaries](docs/architecture.md#private-web-sharing).
 

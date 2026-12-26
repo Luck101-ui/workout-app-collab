@@ -1806,3 +1806,28 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
 [data-search-keyboard-dock]>.search-keyboard{position:absolute;inset:0 0 auto}
 .search-keyboard .keyboard-grip{display:grid;place-items:center;width:100%;height:24px;min-height:24px;margin:0;padding:0;border:0;background:transparent;touch-action:none;cursor:grab}
 .keyboard-grip span{width:36px;height:4px;border-radius:4px;background:var(--muted);opacity:.65;pointer-events:none}
+
+/* Match the grouped surfaces in Settings and the exercise library. */
+[data-exercise-panel] { padding-top: 12px; }
+[data-exercise-panel] :is(.settings-card,.history-card,.exrecords-summary,.exercise-specific-card) {
+  background: var(--deep);
+  border: 0;
+  border-radius: var(--card-radius,20px);
+  padding: 14px 16px;
+  margin: 0 0 12px;
+}
+[data-exercise-panel] .history-card .record-row { padding: 10px 0; border: 0; }
+[data-exercise-panel] .history-card .record-row + .record-row,
+[data-exercise-panel] .exrecords-summary > div + div { border-top: 1px solid var(--popup-divider); }
+[data-exercise-panel] .history-card .record-row strong { text-align: end; }
+[data-exercise-panel] .exrecords-summary { padding-block: 0; }
+[data-exercise-panel] .exrecords-summary dt { font-weight: 500; }
+[data-exercise-panel] .exrecords-summary dd,
+[data-exercise-panel] .exrecords-table td span { color: var(--text); font-weight: 650; }
+[data-exercise-panel] .exrecords-history-button {
+  padding: 14px 16px; border: 0; background: var(--deep);
+  color: var(--text); border-radius: var(--card-radius,20px); margin: 0 0 16px;
+}
+[data-exercise-panel] .exrecords-history-button span { color: var(--muted); }
+[data-exercise-panel] .exchart-exercise { display: none; }
+[data-exercise-panel] .exchart-filters select { box-sizing: border-box; height: max(44px, 3rem); }

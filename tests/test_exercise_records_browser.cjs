@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{spawn}=require
  try{
   await new Promise((ok,no)=>{server.stdout.once('data',ok);server.once('exit',c=>no(Error('server '+c)))});
   browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});const c=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce',deviceScaleFactor:2}),p=await c.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.message));
-  await p.addInitScript(()=>{if(!localStorage.getItem('workout.settings'))localStorage.setItem('workout.settings',JSON.stringify({navigationVersion:2,theme:'axo',scheme:'light',flourishLevel:'minimal'}))});
+  await p.addInitScript(()=>{if(!localStorage.getItem('workout.settings'))localStorage.setItem('workout.settings',JSON.stringify({appComplexity:'detailed',navigationVersion:2,theme:'axo',scheme:'light',flourishLevel:'minimal'}))});
   const ready=()=>p.waitForFunction(()=>WorkoutStore.getState().initialized&&navigator.serviceWorker.controller);
   await p.goto('http://127.0.0.1:18928');await ready();
   await p.evaluate(async()=>{
@@ -18,7 +18,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{spawn}=require
   });await p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);await p.reload();await ready();
   const snapshot=()=>p.evaluate(()=>JSON.stringify({sessions:WorkoutStore.getState().sessions,exercises:WorkoutStore.getState().exercises,pending:WorkoutStore.getState().pending})),before=await snapshot();
   await c.route('**/api/**',r=>{if(!['GET','HEAD'].includes(r.request().method())){writes++;return r.abort()}return r.continue()});
-  const records=()=>p.getByRole('tab',{name:'Records',exact:true}).click(),summary=p.locator('.exrecords-summary'),close=()=>p.locator('#modal-root [data-action=close-modal]').click();
+  const records=()=>p.getByRole('tab',{name:'Records',exact:true}).click(),summary=p.locator('.exrecords-summary'),close=()=>p.getByRole('button',{name:'Close sheet',exact:true}).click();
   async function open(id){await p.getByRole('button',{name:'Exercises',exact:true}).click();await p.locator(`[data-action=exercise-detail][data-id="qa-${id}"]`).click();await records();}
   await open('press');assert.match(await summary.innerText(),/31\.67 kg/);assert.match(await summary.innerText(),/25 kg \(×8\)/);assert.match(await summary.innerText(),/264 kg·reps/);assert.equal(await p.locator('.exrecords-table tbody tr').count(),12);assert.match(await p.locator('.exrecords-table tbody tr').nth(7).innerText(),/25 kg \(×8\)/);assert.equal(await p.locator('.exrecords-table tbody tr').nth(10).locator('td').last().innerText(),'—');assert.equal(await p.locator('.exrecords-setups').getAttribute('open'),null);
   await p.locator('.exrecords-history-button').click();assert.equal(await p.locator('.exrecords-milestone').count(),3);assert.equal(await p.locator('.exrecords-milestone').first().locator('h4').innerText(),'Workout volume');assert.match(await p.locator('.exrecords-milestone').first().innerText(),/Set 1 · 22 kg × 12/);await p.screenshot({path:out+'/history-light.png'});await p.locator('[data-action=detail-records-back]').click();assert(await p.locator('.exrecords-history-button').evaluate(e=>document.activeElement===e));

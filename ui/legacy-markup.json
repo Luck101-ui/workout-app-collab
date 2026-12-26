@@ -699,13 +699,6 @@
     "path": "static/exercise-records.js",
     "reason": "Existing button in static/exercise-records.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/exercise-records.js:button:cf0fce1fa298d4d0876f": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"secondary full exrecords-history-button\" data-action=\"detail-records-history\" ${context(['See the first result and each improvement in your personal records, with workout dates and source sets. This uses the same selected setups as the summary.'])}>",
-    "path": "static/exercise-records.js",
-    "reason": "Existing button in static/exercise-records.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/flourish-studio.js:button:4c03bd6da41e658d0387": {
     "count": 1,
     "kind": "button",
