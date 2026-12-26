@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict');
+const {interpret,complete}=require('../frontend/static/axo-language.js');
+const exercises=[{name:'Goblet Squat',id:'g'},{name:'Bench Press (Dumbbell)',id:'db'},
+  {name:'Bench Press (Barbell)',id:'bb'},{name:'Squat',archived:true,id:'old'}];
+const read=(text,context=null)=>interpret(text,context,exercises);
+assert.equal(read('Explain gobelt squat').exerciseId,'g');
+assert.equal(read('how do I do a db bench press?').exerciseId,'db');
+assert.deepEqual(read('bench press').candidates.sort(),['bb','db']);
+assert.deepEqual(complete('gobl',exercises),['Goblet Squat']);
+assert.equal(read('What is R.I.R.?').term,'rir');
+assert.equal(read('RPE').term,'rpe');
+assert.equal(read('What are sets?').topic,'sets');
+assert.equal(read('My last workout').topic,'recap');
+assert.equal(read('What should I do toady?').topic,'today');
+assert.equal(read('I do not want to build muscle').goal,undefined);
+assert.deepEqual(read('build muscle three days a week'),{topic:'routine',goal:'hypertrophy',days:'3'});
+const routine={topic:'routine',goal:'strength',days:'3'};
+assert.equal(read('Why?',routine).kind,undefined);
+assert.equal(read('yes',routine).value,'yes');
+assert.equal(read('no',routine).value,'other');
+assert.equal(read('why this plan?',{...routine,equipment:'yes'}).kind,'why');
+assert.deepEqual(read('Yes'),{});
+assert.deepEqual(read('buy some milk'),{});
+for(const text of ['delete all workouts','save weekly plan','start my workout','log my sets'])assert.equal(read(text).kind,undefined);
+console.log('Axo language checks passed');

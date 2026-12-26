@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261226-axo-tab-2';
+const APP_RELEASE='20261226-axo-chat-3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -35,7 +35,7 @@ const icons = {
  envelope:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
  friendChat:chatOutline,
  newMessage:chatOutline+'<path d="M9 11.5h6m-3-3v6"/>',
- axo:'<path d="M19.5 12.5c0 4-3.1 6.5-7.5 6.5s-7.5-2.5-7.5-6.5C4.5 8.4 7.8 5 12 5s7.5 3.4 7.5 7.5Z"/><path d="M5.6 8.6Q3.3 8 2 5.6M4.5 12Q2.7 12 1.2 11M5.2 15.5Q3.6 17 1.7 17M18.4 8.6Q20.7 8 22 5.6M19.5 12Q21.3 12 22.8 11M18.8 15.5Q20.4 17 22.3 17"/><g stroke="none" fill="currentColor"><circle cx="9.2" cy="12.5" r="1.15"/><circle cx="14.8" cy="12.5" r="1.15"/></g>', chat:'<path d="M4 4h16v12H9l-5 4Z"/>',
+ menu:'<path d="M3 6h18M3 12h18M3 18h18"/>', axo:'<path d="M19.5 12.5c0 4-3.1 6.5-7.5 6.5s-7.5-2.5-7.5-6.5C4.5 8.4 7.8 5 12 5s7.5 3.4 7.5 7.5Z"/><path d="M5.6 8.6Q3.3 8 2 5.6M4.5 12Q2.7 12 1.2 11M5.2 15.5Q3.6 17 1.7 17M18.4 8.6Q20.7 8 22 5.6M19.5 12Q21.3 12 22.8 11M18.8 15.5Q20.4 17 22.3 17"/><g stroke="none" fill="currentColor"><circle cx="9.2" cy="12.5" r="1.15"/><circle cx="14.8" cy="12.5" r="1.15"/></g>', chat:'<path d="M4 4h16v12H9l-5 4Z"/>',
  privacy:'<path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/>',
  accessibility:'<circle cx="12" cy="4" r="2"/><path d="m4 9 8 2 8-2M12 11v5m0 0-5 6m5-6 5 6"/>',
  bulb:'<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 .8-1 1.8-1 2H9c0-.2 0-1.2-1-2Z"/>',
@@ -131,7 +131,7 @@ function readLocal(key, fallback) { try { return JSON.parse(localStorage.getItem
 function writeLocal(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
 const settingDefaults={syncEnabled:false,dashboardLibrary:window.WorkoutDashboard.libraryPreferences(),appIcon:'original',...window.WorkoutFlourishes.defaults,analyticsWidgets:window.WorkoutDashboard.widgetLayouts(),...T.defaults,...window.WorkoutAppearance.defaults,...window.WorkoutAnatomySettings.defaults,anatomyLighting:1.25,anatomySensitivity:1,navigationVersion:2,coreDashboard:true,coreGoals:true,hiddenWorkspaces:[],workspaceStart:'dashboard',dashboard:window.WorkoutDashboard.defaults(),coreAnalytics:false,adaptiveTemplates:false,templates:true,programming:true,anatomy:true,muscleMapping:false,workspaceOrder:['dashboard','templates','programming','core-analytics','advanced-analytics','anatomy','muscleMapping','setups'],order:['weekly','templates'],visible:{empty:true,weekly:true,templates:true},weeklyExpanded:false,templatesExpanded:true,motion:'system',density:'comfortable',resumeLayout:'pill',previews:true,setupSummary:true,startTab:'start',bottomTabOrder:null,helpButtonVisible:true,axoEnabled:true,historyEnabled:true,exercisesEnabled:true};
 const homeLabels={weekly:'Weekly plans',templates:'My Templates'};
-const navigationTabs=[['history','history','History'],['start','plus','Training'],['axo','axo','Axo'],['exercises','dumbbell','Exercises'],['groups','groups','Social']];
+const navigationTabs=[['history','history','History'],['exercises','dumbbell','Exercises'],['start','plus','Training'],['axo','axo','Axo'],['groups','groups','Social']];
 function normaliseBottomOrder(value){
  if(!Array.isArray(value))return null;
  const known=navigationTabs.map(([key])=>key);
@@ -145,9 +145,9 @@ function normaliseBottomOrder(value){
 function bottomTabs(){
  const p=prefs(),visible=navigationTabs.filter(([key])=>(key!=='axo'||p.axoEnabled)&&(key!=='history'||p.historyEnabled)&&(key!=='exercises'||p.exercisesEnabled)&&(key!=='groups'||window.WorkoutGroupsUI?.enabled()));
  if(p.bottomTabOrder)return [...visible].sort((a,b)=>p.bottomTabOrder.indexOf(a[0])-p.bottomTabOrder.indexOf(b[0]));
- const axo=visible.find(([key])=>key==='axo');
- const training=visible.find(([key])=>key==='start'),others=visible.filter(([key])=>key!=='start'&&key!=='axo');
- others.splice(Math.floor(others.length/2),0,training,...(axo?[axo]:[]));return others;
+ // The default follows the visible tab definitions above.
+ // Saved orders still take priority, including those created before Axo.
+ return visible;
 }
 // Resolve the same opening workspace as the planner, before awaiting local data.
 function prepareOpeningAnatomy(){
@@ -548,7 +548,7 @@ const all = kind => (state.store?.[kind] || []).filter(e=>kind!=='templates'||!e
 const active = () => all('sessions').find(s => s.status === 'active');
 window.WorkoutAskAxo.init({
  data:()=>state.store, active, readLocal, prefs, icon, esc, addPreset, render, toast, mainHeaderActions, switchTab,
- startWeekly:beginWeeklyWorkout, resume:()=>openEditor('session',active()),
+ confirmSave:fn=>confirmAction('Save weekly plan?','Add this plan and its workouts to Training?',async()=>{closeModal(true);await fn();},'Save plan'), startWeekly:beginWeeklyWorkout, resume:()=>openEditor('session',active()),
  library:()=>window.WorkoutLibraryBrowser.open('weekly','browse')
 });
 const entityById = (kind, entityId) => all(kind === 'exercise' ? 'exercises' : kind === 'template' ? 'templates' : 'sessions').find(e => e.id === entityId);
@@ -651,7 +651,7 @@ function render(prepared=null) {
  else window.WorkoutMotion.reset('workout-sheet');
  window.WorkoutPlanningUI?.layoutNav();restoreFocus(snap); updateTimers();window.WorkoutMotion?.[returning||prepared?'settle':'enter']($('#app .screen:not(.active-workout)'),state.editor?`editor:${state.editor.kind}:${state.editor.entity.id}:${state.editor.readonly}`:`tab:${state.tab}:${state.tab==='start'?window.WorkoutPlanningUI?.getMotionKey?.()||'templates':''}`);window.WorkoutMotion?.bindHeader($('#app .screen>.page-top'));arrangeAnalytics();bindDashboardCharts();window.WorkoutProfileWidgets.layoutControls();window.WorkoutDashboardMerge.syncCharts();window.WorkoutFlourishStudio.sync();window.WorkoutFriendPresence?.changed();if(returning)window.scrollTo({top:returning.scroll,behavior:'instant'});
  window.WorkoutGroupsUI?.syncSocialContent();
- window.WorkoutActivityFeed?.bind();
+ window.WorkoutActivityFeed?.bind();if(state.tab==='axo'&&!state.editor)window.WorkoutAskAxo.mounted();
 }
 let tabRequest=0,tabFrame=0,pendingTab=null;
 function cancelPendingTab(){

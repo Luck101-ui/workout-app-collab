@@ -9,12 +9,12 @@ location: "Axo"
 
 ## Choose a routine
 
-Tap a question and choose your answers. Axo can use a goal from setup. Tap the summary bubble to review your answers. The pencil beside each answer lets you change it. Review the equipment, days and suggested workout. Both beginner plans use three days. For other schedules you can preview one workout. Everyday functional strength is included offline. Push / Pull / Legs needs a one-time download.
+Type a question in Ask Axo or tap a suggestion. Use + for more options. Try “I want to get stronger”, “three days a week”, “Explain goblet squat” or “What is RIR?”. The local guide recognises common questions and exercise names. Select a match if several movements share a name. Axo can use a goal from setup. Tap the summary bubble to review your answers. The pencil beside each answer lets you change it. Review the equipment, days and suggested workout. Both beginner plans use three days. For other schedules you can preview one workout. Everyday functional strength is included offline. Push / Pull / Legs needs a one-time download.
 
 ## Start or save
 
-Tap See my week and choose a day. Tap an exercise to expand its targets and description. Start workout opens just the selected session. The bookmark beside the workout title saves the weekly plan to Training. A filled bookmark means you’re viewing a saved plan. Single workouts have no bookmark.
+Tap See my week and choose a day. Tap an exercise to expand its targets and description. Start workout opens just the selected session. Tap the bookmark and confirm Save plan to add the weekly plan to Training. A filled bookmark means you’re viewing a saved plan. Single workouts have no bookmark.
 
 ## Return to a question
 
-The clock opens the last twelve conversations on this device for this profile. Answers use your current plan and workout records. The new message button opens the question list. Choose What should I do today? to find your ongoing session or the next scheduled workout. You can hide Axo in Settings → Navigation & layout.
+Tap the three lines or swipe right from the left edge to open Conversations. Search by title or question. Long-press a title or use its menu to pin, rename or delete a conversation. Swipe left to close. The compose icon starts a new conversation. Drafts and conversations stay on this device for this profile. Deleting a conversation leaves workouts and plans intact. Choose What should I do today? to find your ongoing session or the next scheduled workout. You can hide Axo in Settings → Navigation & layout.

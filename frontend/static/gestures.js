@@ -171,7 +171,7 @@ function beginTab(event){
  if(reserved)event.preventDefault();
  const held=tapControl?null:window.WorkoutMotion?.holdTab();
  if(held)event.preventDefault();
- tabGesture={node,backOnly:!!nav.backOnly,id:event.pointerId,touch:!!event.fromTouch,reserved,pendingHold:!!tapControl,tabs:nav.tabs,index,side:held?.direction||0,next:held?.boundary?null:held?.key,boundary:!!held?.boundary,startX:event.clientX,startY:event.clientY,originX:event.clientX+(held?.progress||0)*(held?.direction||0)*innerWidth,x:event.clientX,y:event.clientY,active:!!held,progress:held?.progress||0,scroll:window.scrollY,samples:[{x:event.clientX,time:performance.now()}]};
+ tabGesture={node,axoEdge:nav.current==='axo'&&event.clientX<=28&&!held&&!!event.target.closest('.ask-screen')&&!event.target.closest('.ask-footer'),backOnly:!!nav.backOnly,id:event.pointerId,touch:!!event.fromTouch,reserved,pendingHold:!!tapControl,tabs:nav.tabs,index,side:held?.direction||0,next:held?.boundary?null:held?.key,boundary:!!held?.boundary,startX:event.clientX,startY:event.clientY,originX:event.clientX+(held?.progress||0)*(held?.direction||0)*innerWidth,x:event.clientX,y:event.clientY,active:!!held,progress:held?.progress||0,scroll:window.scrollY,samples:[{x:event.clientX,time:performance.now()}]};
 }
 function moveTab(event){
  const g=tabGesture;if(!g||g.id!==event.pointerId)return;
@@ -179,6 +179,7 @@ function moveTab(event){
  const dx=g.x-g.startX,dy=g.y-g.startY,now=performance.now();
  g.samples.push({x:g.x,time:now});
  while(g.samples.length>2&&now-g.samples[1].time>100)g.samples.shift();
+ if(g.drawer){event.preventDefault();return;}
  if(g.vertical){event.preventDefault();window.scrollTo({top:g.scroll-dy,behavior:'instant'});return;}
  if(!g.active){
   if(Math.max(Math.abs(dx),Math.abs(dy))<slop)return;
@@ -186,6 +187,7 @@ function moveTab(event){
    if(g.reserved){g.vertical=true;event.preventDefault();window.scrollTo({top:g.scroll-dy,behavior:'instant'});}else tabGesture=null;
    return;
   }
+  if(g.axoEdge&&dx>0&&!g.active){g.drawer=true;event.preventDefault();return;}
   if(g.pendingHold){
    g.pendingHold=false;const held=window.WorkoutMotion?.holdTab();
    if(held){g.active=true;g.side=held.direction;g.next=held.boundary?null:held.key;g.boundary=held.boundary;g.originX=g.startX+held.progress*held.direction*innerWidth;}
@@ -208,7 +210,13 @@ function releaseTabCapture(g){if(g.node.hasPointerCapture?.(g.id))g.node.release
 function reboundTab(){const g=tabGesture;tabGesture=null;if(g){releaseTabCapture(g);if(g.active){suppress(g);void window.WorkoutMotion.endTab(false);}}}
 function endTab(event){
  const g=tabGesture;if(!g||g.id!==event.pointerId)return;
- tabGesture=null;releaseTabCapture(g);if(!g.active)return;
+ tabGesture=null;releaseTabCapture(g);
+ if(g.drawer){
+  event.preventDefault();suppress(g);
+  if(event.clientX-g.startX>=Math.min(innerWidth*.2,68))window.WorkoutAskAxo.conversations();
+  return;
+ }
+ if(!g.active)return;
  event.preventDefault();suppress(g);
  const now=performance.now(),last=g.samples.at(-1),recent=g.samples.filter(s=>last.time-s.time<=100),first=recent.length>1?recent[0]:g.samples[0];
  // Retain a pair at low event rates; a stationary release contributes elapsed

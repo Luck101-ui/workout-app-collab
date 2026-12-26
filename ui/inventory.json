@@ -40,6 +40,7 @@
         "static/app.js",
         "static/ask-axo.css",
         "static/ask-axo.js",
+        "static/axo-language.js",
         "static/dashboard-browser.js",
         "static/dashboard.js",
         "static/element-help.js",
@@ -1956,7 +1957,7 @@
         "static/ask-axo.js"
       ]
     },
-    "ask-footer": {
+    "ask-completions": {
       "definitions": [
         "static/ask-axo.css"
       ],
@@ -1964,6 +1965,37 @@
       "references": [
         "static/ask-axo.css",
         "static/ask-axo.js"
+      ]
+    },
+    "ask-composer": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/ask-axo.js"
+      ]
+    },
+    "ask-drawer": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/axo-drawer.js"
+      ]
+    },
+    "ask-footer": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/ask-axo.js",
+        "static/gestures.js"
       ]
     },
     "ask-info": {
@@ -1974,6 +2006,36 @@
       "references": [
         "static/ask-axo.css",
         "static/ask-axo.js"
+      ]
+    },
+    "ask-line": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/axo-drawer.js"
+      ]
+    },
+    "ask-list": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/axo-drawer.js"
+      ]
+    },
+    "ask-menu": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/axo-drawer.js"
       ]
     },
     "ask-meta": {
@@ -1997,6 +2059,16 @@
       ]
     },
     "ask-options": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/ask-axo.js"
+      ]
+    },
+    "ask-prompts": {
       "definitions": [
         "static/ask-axo.css"
       ],
@@ -2044,10 +2116,31 @@
       "references": [
         "static/app.js",
         "static/ask-axo.css",
+        "static/ask-axo.js",
+        "static/gestures.js"
+      ]
+    },
+    "ask-summary": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
         "static/ask-axo.js"
       ]
     },
     "ask-thread": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/ask-axo.js"
+      ]
+    },
+    "ask-turn": {
       "definitions": [
         "static/ask-axo.css"
       ],
@@ -2576,6 +2669,8 @@
         "static/anatomy-settings.js",
         "static/anatomy/viewer.css",
         "static/app.js",
+        "static/ask-axo.js",
+        "static/axo-drawer.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/exercise-details.js",
@@ -3215,7 +3310,6 @@
       "owner": "ui.utility",
       "references": [
         "static/app.js",
-        "static/ask-axo.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/search-keyboard.js",
@@ -3486,6 +3580,7 @@
         "static/anatomy/time-periods.js",
         "static/app.js",
         "static/ask-axo.js",
+        "static/axo-language.js",
         "static/effort.css",
         "static/group-proposals.js",
         "static/groups.js",
@@ -3670,6 +3765,7 @@
       "owner": "ui.utility",
       "references": [
         "static/app.js",
+        "static/axo-drawer.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/planner-ui.js",
@@ -4326,6 +4422,7 @@
       "owner": "ui.utility",
       "references": [
         "static/app.js",
+        "static/axo-language.js",
         "static/exercise-analytics.js",
         "static/import-ui.js",
         "static/planner-ui.js",
@@ -4717,6 +4814,7 @@
         "static/analytics/ui.js",
         "static/anatomy/viewer.js",
         "static/app.js",
+        "static/ask-axo.css",
         "static/dashboard-browser.js",
         "static/dashboard-merge.css",
         "static/dashboard-presets.js",
@@ -7771,7 +7869,9 @@
         "static/anatomy/range-picker.js",
         "static/anatomy/viewer.css",
         "static/app.js",
+        "static/ask-axo.css",
         "static/ask-axo.js",
+        "static/axo-drawer.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.css",
         "static/dashboard-presets.js",
@@ -8218,6 +8318,7 @@
         "static/ask-axo.css",
         "static/ask-axo.js",
         "static/avatars.css",
+        "static/axo-drawer.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.js",
         "static/dashboard-presets.js",
@@ -10411,7 +10512,7 @@
         "static/app-icons.js",
         "static/app.js",
         "static/appearance.js",
-        "static/ask-axo.js",
+        "static/axo-drawer.js",
         "static/dashboard-presets.js",
         "static/element-help.js",
         "static/exercise-analytics.js",
@@ -11598,6 +11699,7 @@
       "references": [
         "static/anatomy/viewer.js",
         "static/app.js",
+        "static/axo-language.js",
         "static/set-keypad.js",
         "static/style.css",
         "static/tracking.js"
@@ -13257,6 +13359,7 @@
         "static/anatomy/time-periods.js",
         "static/anatomy/viewer.js",
         "static/app.js",
+        "static/ask-axo.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
@@ -14475,6 +14578,7 @@
         "static/anatomy/group-inspection.js",
         "static/app.js",
         "static/ask-axo.css",
+        "static/ask-axo.js",
         "static/element-help.css",
         "static/element-help.js",
         "static/flourish-studio.js",
@@ -14522,7 +14626,9 @@
         "static/app-icons.js",
         "static/app-update.js",
         "static/app.js",
+        "static/ask-axo.css",
         "static/ask-axo.js",
+        "static/axo-drawer.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/disciplines.js",
@@ -16061,6 +16167,7 @@
         "static/adaptive-ui.js",
         "static/anatomy/range-picker.js",
         "static/app.js",
+        "static/axo-drawer.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.css",
         "static/dashboard-merge.js",
@@ -16105,6 +16212,7 @@
     },
     "sheet-content": {
       "definitions": [
+        "static/ask-axo.css",
         "static/effort.css",
         "static/element-help.css",
         "static/groups.css",
@@ -16115,6 +16223,7 @@
       "owner": "ui.sheet",
       "references": [
         "static/app.js",
+        "static/ask-axo.css",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/effort.css",
@@ -17508,6 +17617,8 @@
         "static/anatomy/metrics.js",
         "static/anatomy/muscle-accounting.js",
         "static/app.js",
+        "static/ask-axo.js",
+        "static/axo-language.js",
         "static/exercise-details.js",
         "static/focus-model.js",
         "static/focus-widgets.js",
@@ -19578,7 +19689,9 @@
         "static/app-icons.js",
         "static/app-update.js",
         "static/app.js",
+        "static/ask-axo.css",
         "static/ask-axo.js",
+        "static/axo-drawer.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.css",
@@ -19821,7 +19934,7 @@
       ]
     },
     "ui.page": {
-      "classCount": 73,
+      "classCount": 82,
       "classes": [
         "screen",
         "page-top",
@@ -19844,6 +19957,7 @@
         "static/app.js",
         "static/ask-axo.css",
         "static/ask-axo.js",
+        "static/axo-drawer.js",
         "static/element-help.css",
         "static/element-help.js",
         "static/flourish-studio.js",
@@ -19877,6 +19991,9 @@
         "static/style.css",
         "static/motion.css",
         "static/motion.js",
+        "static/axo-language.js",
+        "static/axo-drawer.js",
+        "static/gestures.js",
         "static/ask-axo.js",
         "static/ask-axo.css"
       ],
@@ -19887,7 +20004,8 @@
         "tests/test_page_slides_browser.cjs",
         "tests/test_message_navigation_browser.cjs",
         "tests/test_saved_layouts_browser.cjs",
-        "tests/test_ask_axo_browser.cjs"
+        "tests/test_ask_axo_browser.cjs",
+        "tests/test_axo_chat_browser.cjs"
       ]
     },
     "ui.planning": {
@@ -19969,6 +20087,8 @@
         "static/anatomy/viewer.js",
         "static/app-icons.js",
         "static/app.js",
+        "static/ask-axo.css",
+        "static/axo-drawer.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.css",
@@ -20158,6 +20278,8 @@
         "static/ask-axo.js",
         "static/avatars.css",
         "static/avatars.js",
+        "static/axo-drawer.js",
+        "static/axo-language.js",
         "static/classification.js",
         "static/contact-photos.js",
         "static/dashboard-browser.js",
@@ -20335,6 +20457,7 @@
     ],
     "--accent-fill": [
       "static/anatomy/viewer.css",
+      "static/ask-axo.css",
       "static/element-help.css",
       "static/groups.css",
       "static/library-browser.css",
@@ -20349,6 +20472,10 @@
     ],
     "--ask-bottom": [
       "static/ask-axo.css"
+    ],
+    "--ask-inset": [
+      "static/ask-axo.css",
+      "static/ask-axo.js"
     ],
     "--axo-dialogue-bottom": [
       "static/element-help.css"
@@ -20449,6 +20576,9 @@
       "static/library-browser.css",
       "static/themes.css"
     ],
+    "--chip-radius": [
+      "static/ask-axo.css"
+    ],
     "--control-radius": [
       "static/accounts.css",
       "static/ask-axo.css",
@@ -20498,6 +20628,7 @@
       "static/accounts.css",
       "static/anatomy/viewer.css",
       "static/appearance.js",
+      "static/ask-axo.css",
       "static/dashboard-merge.css",
       "static/effort.css",
       "static/groups.css",
@@ -20509,6 +20640,7 @@
       "static/themes.css"
     ],
     "--dialog-radius": [
+      "static/ask-axo.css",
       "static/element-help.css",
       "static/planner.css",
       "static/set-keypad.css",
@@ -20649,6 +20781,7 @@
     ],
     "--on-accent": [
       "static/anatomy/viewer.css",
+      "static/ask-axo.css",
       "static/element-help.css",
       "static/groups.css",
       "static/library-browser.css",

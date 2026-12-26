@@ -239,6 +239,9 @@
         "static/style.css",
         "static/motion.css",
         "static/motion.js",
+        "static/axo-language.js",
+        "static/axo-drawer.js",
+        "static/gestures.js",
         "static/ask-axo.js",
         "static/ask-axo.css"
       ],
@@ -259,7 +262,8 @@
         "tests/test_page_slides_browser.cjs",
         "tests/test_message_navigation_browser.cjs",
         "tests/test_saved_layouts_browser.cjs",
-        "tests/test_ask_axo_browser.cjs"
+        "tests/test_ask_axo_browser.cjs",
+        "tests/test_axo_chat_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

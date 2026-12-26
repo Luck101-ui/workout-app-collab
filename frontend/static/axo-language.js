@@ -1,0 +1,89 @@
+/* Pure local interpretation. The result describes a question, never a write. */
+(() => {
+  'use strict';
+  const clean = value => String(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/['’]/g,'').replace(/[^a-z0-9+]+/g,' ').trim()
+    .replace(/\bwork out\b/g,'workout').replace(/\bdb\b/g,'dumbbell').replace(/\bbb\b/g,'barbell')
+    .replace(/\br i r\b/g,'rir').replace(/\br p e\b/g,'rpe');
+  const terms = {
+    rir:'RIR means reps in reserve. If you finish a set with 2 RIR, you think you could have done two more reps.',
+    rpe:'RPE means rating of perceived exertion. On the lifting scale, 10 means you could not do another rep. An 8 means about two reps left.',
+    pb:'A personal best (PB or PR) is your best recorded result for a particular exercise and measure.',
+    warmup:'A warm-up set is a lighter practice set before your working sets. Workout marks it with W.',
+    dropset:'In a drop set, you lower the weight and continue the exercise with little rest. Workout marks it with D.'
+  };
+  // One insertion, deletion, replacement or neighbouring transposition.
+  function near(a,b) {
+    if (a===b) return true;
+    if (Math.min(a.length,b.length)<4 || Math.abs(a.length-b.length)>1) return false;
+    if (b.length>a.length) return near(b,a);
+    let i=0;
+    while (a[i]===b[i]) i++;
+    if (a.length!==b.length) return a.slice(i+1)===b.slice(i);
+    return a.slice(i+1)===b.slice(i+1) ||
+      (a[i]===b[i+1] && a[i+1]===b[i] && a.slice(i+2)===b.slice(i+2));
+  }
+  function matches(input,exercises,partial=false) {
+    const query=clean(input).replace(/^(?:can you |please )?(?:explain |how (?:do i |to |can i )|show me |tell me about |what is |whats |what are )?/,'')
+      .replace(/^(?:perform |do |the |a |an )+/,'').replace(/ (?:exercise|technique|form)$/,'');
+    if(query.length<2)return [];
+    const words=query.split(' ');
+    return exercises.flatMap(e=>{
+      if(e.archived || e.deleted)return [];
+      const name=clean(e.name),tokens=name.split(' ');
+      if(name===query)return [{e,score:0}];
+      if(!words.every(w=>tokens.some(t=>near(w,t)||(partial&&t.startsWith(w)))))return [];
+      const score=(words.every(w=>tokens.includes(w))?1:5)+Math.max(0,tokens.length-words.length);
+      return [{e,score}];
+    }).sort((a,b)=>a.score-b.score||a.e.name.localeCompare(b.e.name));
+  }
+  function interpret(text,context={},exercises=[]) {
+    context=context||{};
+    const q=clean(text);
+    const words=q.split(' ');
+    const has=(...keys)=>keys.some(k=>words.some(w=>near(w,k)));
+    const routine=context.topic==='routine';
+    if (/^(yes( i have all of that)?|yeah|yep|i do|i have (it|everything|all of that)|no|nope|im missing equipment)$/.test(q) && routine) {
+      const yes=!/^(no|im missing)/.test(q);
+      if(context.goal && context.days && context.days!=='3'&&!context.tryOne)return yes?{kind:'single'}:{};
+      if(context.goal && context.days && !context.equipment)return {kind:'equipment',value:yes?'yes':'other'};
+    }
+    if(routine && context.goal && context.days && context.days!=='3' && /^(show me |try )?(one|a single) workout$/.test(q))return {kind:'single'};
+    if(context.equipment==='yes'&&routine&&/^(why|why this (plan|routine|workout))$/.test(q))return {kind:'why'};
+    if((routine&&context.equipment==='yes'||context.topic==='today') && /^(see |show |show me )?(my |the )?(week|set targets)$/.test(q))return {kind:'detail'};
+    if(/\b(rir|rpe|pr|pb|reps in reserve|personal (best|record)|warm ?up set|drop ?set)\b/.test(q)){
+      const term=/rir|reps in reserve/.test(q)?'rir':/rpe/.test(q)?'rpe':/warm/.test(q)?'warmup':/drop/.test(q)?'dropset':'pb';
+      return {topic:'term',term};
+    }
+    if (/\b(last workout|latest workout|last session|how did i do|workout summary|workout recap)\b/.test(q))return {topic:'recap'};
+    if (/\b(current exercise|this exercise|active exercise)\b/.test(q))return {topic:'exercise',active:true};
+    if (has('today','todays')||/^(whats next|what should i do|next workout|resume workout|my next workout)$/.test(q))return {topic:'today'};
+    const day=q.match(/\b(once|twice|one|two|three|four|five|six|seven|[1-7]\+?)(?: days?\b| times?\b|x\b|\s*(?:a|per) week|$)/);
+    const number=day && (parseInt(day[1])||({once:1,twice:2,one:1,two:2,three:3,four:4,five:5,six:6,seven:7})[day[1]]);
+    const days=number?String(number>=4?'4+':number):undefined;
+    const goal=has('strength','stronger','strong')?'strength':has('muscle','muscles','hypertrophy','mass')?'hypertrophy':
+      has('fitness','health','healthy','fitter')?'health':has('habit','consistent','consistency','beginner')?'consistency':undefined;
+    if((goal||days)&&!/\b(dont|not|cant|never|avoid|instead of)\b/.test(q))return {topic:'routine',goal,days};
+    if(has('routine','program','programme','plan','workout')||/get started|new to lifting/.test(q))return {topic:'routine'};
+    if (/\b(sets?|reps?|repetitions?)\b/.test(q))return {topic:'sets'};
+    if (/^(explain (an |another )?exercise|exercises?|another exercise)$/.test(q))return {topic:'exercise'};
+    const found=matches(q,exercises);
+    if(found.length){
+      if(found.length===1||found[0].score===0)return {topic:'exercise',exerciseId:found[0].e.id};
+      return {topic:'exercise',candidates:found.slice(0,6).map(m=>m.e.id)};
+    }
+    return {};
+  }
+  const prompts=['What should I do today?','Choose a routine for me','Get stronger','Build muscle','Build a habit',
+    'Improve general fitness','Explain an exercise','What are sets and reps?','What is RIR?','What is RPE?','What is a drop set?'];
+  function complete(text,exercises,extra=[]) {
+    const q=clean(text);
+    if(!q)return [];
+    const options=[...extra,...prompts].filter(s=>clean(s).includes(q)&&clean(s)!==q);
+    if(q.length>=2)options.push(...matches(q,exercises,true).slice(0,3).map(m=>m.e.name));
+    return [...new Set(options)].slice(0,3);
+  }
+  const api={interpret,complete,terms};
+  if(typeof module!=='undefined')module.exports=api;
+  else window.WorkoutAxoLanguage=api;
+})();
