@@ -342,3 +342,9 @@ Source tag v322. Core, worker and manual use 20261227-system-keys-2 with optiona
 Restored the v320 bottom tab artwork. The bar scales each icon uniformly around its visual centre to match History's height. Wider shapes have room to extend horizontally, including both highlight layers during swipes. Tab targets, labels and the 20 px dashboard sliders are unchanged.
 
 Source tag v323. Core, worker and manual use 20261227-nav-scale-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, storage and queues are unchanged. Web, UI, manual and three disposable Chrome suites passed, including aspect ratio, height, clipping, swipes and responsive layouts. The v322 upgrade restored a chat, preserved an active set and synced an offline edit. This checkpoint precedes private web publication. The operations guide records publication and backup verification. Physical iPhone acceptance is pending.
+
+## v324 · 27 December 2026 · Matching tab line weights
+
+All five bottom navigation icons use History's stroke thickness. Scaling preserves the original path proportions and centres each icon at a shared height. Graphite uses 2 px strokes and Typewriter uses 1.65 px strokes, including the swipe highlights.
+
+Source tag v324. Core, worker and manual use 20261227-tab-strokes-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, storage and queues are unchanged. Web, UI, manual and three disposable Chrome suites passed. Tests check stroke thickness, height, proportions and bounds for both layers across 16 layouts. A v323 upgrade restored a chat, preserved an active set and synced an offline edit. This checkpoint precedes private web publication. The operations guide records publication and backup verification. Physical iPhone acceptance is pending.

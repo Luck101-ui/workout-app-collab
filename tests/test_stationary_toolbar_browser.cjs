@@ -56,21 +56,27 @@ const {chromium}=require('playwright');
    return result;
   };
   // Both swipe layers must preserve the original proportions and fit their SVG.
-  const outlines=await p.locator('.bottom-nav .nav-icon svg').evaluateAll(nodes=>nodes.map(svg=>{
-   const glyph=svg.firstElementChild,box=glyph.getBBox(),m=glyph.getCTM();
-   const stroke=parseFloat(getComputedStyle(svg).strokeWidth);
-   const x=m.a*(box.x-stroke/2)+m.e,y=m.d*(box.y-stroke/2)+m.f;
-   return {tab:svg.closest('[data-tab]').dataset.tab,sx:m.a,sy:m.d,x,y,
-    width:m.a*(box.width+stroke),height:m.d*(box.height+stroke),viewport:svg.clientWidth};
-  }));
-  const ratios={history:1,exercises:20/16,start:1,axo:22/14,groups:20/18};
-  assert.equal(outlines.length,10);
-  for(const {tab,sx,sy,x,y,width,height,viewport} of outlines){
-   assert.equal(sx,sy,tab);
-   assert.ok(Math.abs(height-20)<0.01 && Math.abs(y-2)<0.01,tab+' vertical alignment');
-   assert.ok(Math.abs(width/height-ratios[tab])<0.001,tab+' aspect ratio');
-   assert.ok(x>=0 && Math.abs(2*x+width-viewport)<0.01,tab+' centred without clipping');
+  async function checkNavIcons(weight){
+   const outlines=await p.locator('.bottom-nav .nav-icon svg').evaluateAll(nodes=>nodes.map(svg=>{
+    const glyph=svg.firstElementChild,box=glyph.getBBox(),m=glyph.getCTM();
+    const strokes=[...glyph.querySelectorAll('path,circle')].map(el=>getComputedStyle(el))
+     .filter(style=>style.stroke!=='none')
+     .map(style=>parseFloat(style.strokeWidth)*(style.vectorEffect==='non-scaling-stroke'?1:m.a));
+    const stroke=strokes[0],x=m.a*box.x+m.e-stroke/2,y=m.d*box.y+m.f-stroke/2;
+    return {tab:svg.closest('[data-tab]').dataset.tab,sx:m.a,sy:m.d,x,y,strokes,
+     width:m.a*box.width+stroke,height:m.d*box.height+stroke,viewport:svg.clientWidth};
+   }));
+   const ratios={history:1,exercises:18/14,start:1,axo:20/12,groups:18/16};
+   assert.equal(outlines.length,10);
+   for(const {tab,sx,sy,x,y,width,height,viewport,strokes} of outlines){
+    assert.ok(strokes.length && strokes.every(w=>w===weight),tab+' matches History stroke');
+    assert.equal(sx,sy,tab);
+    assert.ok(Math.abs(height-18-weight)<0.01 && Math.abs(y+weight/2-3)<0.01,tab+' vertical alignment');
+    assert.ok(Math.abs((width-weight)/(height-weight)-ratios[tab])<0.001,tab+' aspect ratio');
+    assert.ok(x>=0 && Math.abs(2*x+width-viewport)<0.01,tab+' centred without clipping');
+   }
   }
+  await checkNavIcons(2);
   const results=[];await tab('history');
   for(const key of ['exercises','start','axo','groups'])results.push({key,...await sample(key,{screenshot:true})});
   await tab('exercises');results.push(await sample('history',{screenshot:true}));
@@ -111,6 +117,7 @@ const {chromium}=require('playwright');
   let layouts=0;
   for(const theme of ['graphite','typewriter'])for(const scheme of ['dark','light'])for(const width of [320,390,430,960]){
    await p.setViewportSize({width,height:844});await p.evaluate(({theme,scheme})=>{const prefs={...WorkoutPreferences.get(),theme,scheme,textSize:120};localStorage.setItem('workout.settings',JSON.stringify(prefs));WorkoutAppearance.apply(prefs);document.documentElement.style.setProperty('--safe-top','47px');},{theme,scheme});await p.evaluate(()=>document.fonts.ready);
+   await checkNavIcons(theme==='typewriter'?1.65:2);
    await tab('exercises');await sample('start');await tab('axo');await sample('groups');layouts++;
   }
   // A held and cancelled swipe restores the identical actions and scroll position.

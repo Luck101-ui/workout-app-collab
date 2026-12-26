@@ -85,6 +85,7 @@ a{color:var(--blue)}
 .bottom-nav:has(.nav-item:nth-child(5)){padding-inline:4px}
 .bottom-nav:has(.nav-item:nth-child(5)) .nav-item{padding-inline:1px}
 .nav-item .icon{width:36px;height:24px;stroke-width:2}
+.bottom-nav .nav-icon :is(path,circle){vector-effect:non-scaling-stroke}
 .bottom-nav .nav-icon{position:relative;display:block;flex:none;width:36px;height:24px;line-height:0}
 .bottom-nav .nav-label{color:var(--muted)}
 .nav-item.selected{color:var(--blue)}

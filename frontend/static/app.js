@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261227-nav-scale-1';
+const APP_RELEASE='20261227-tab-strokes-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -134,12 +134,12 @@ function writeLocal(key, value) { try { localStorage.setItem(key, JSON.stringify
 const settingDefaults={syncEnabled:false,dashboardLibrary:window.WorkoutDashboard.libraryPreferences(),appIcon:'original',...window.WorkoutFlourishes.defaults,analyticsWidgets:window.WorkoutDashboard.widgetLayouts(),...T.defaults,...window.WorkoutAppearance.defaults,...window.WorkoutAnatomySettings.defaults,anatomyLighting:1.25,anatomySensitivity:1,navigationVersion:2,coreDashboard:true,coreGoals:true,hiddenWorkspaces:[],workspaceStart:'dashboard',dashboard:window.WorkoutDashboard.defaults(),coreAnalytics:false,adaptiveTemplates:false,templates:true,programming:true,anatomy:true,muscleMapping:false,workspaceOrder:['dashboard','templates','programming','core-analytics','advanced-analytics','anatomy','muscleMapping','setups'],order:['weekly','templates'],visible:{empty:true,weekly:true,templates:true},weeklyExpanded:false,templatesExpanded:true,motion:'system',density:'comfortable',resumeLayout:'pill',previews:true,setupSummary:true,startTab:'start',bottomTabOrder:null,helpButtonVisible:true,axoEnabled:true,historyEnabled:true,exercisesEnabled:true};
 const homeLabels={weekly:'Weekly plans',templates:'My Templates'};
 const navigationTabs=[['history','history','History'],['exercises','dumbbell','Exercises'],['start','plus','Training'],['axo','axo','Axo'],['groups','groups','Social']];
-// Original glyph height including the 2-unit stroke, and vertical centre.
-// Scale the whole glyph to History's height. Leave room for Axo's wider silhouette.
-const navMetrics={history:[20,12],dumbbell:[16,12],plus:[16,12],axo:[14,12],groups:[18,13]};
+// Path height and centre, excluding the shared non-scaling stroke.
+// Match History's 18-unit path height while preserving each silhouette.
+const navMetrics={history:[18,12],dumbbell:[14,12],plus:[14,12],axo:[12,12],groups:[16,13]};
 function navIcon(name){
  const [height,cy]=navMetrics[name];
- return `<svg class="icon" viewBox="-6 0 36 24" aria-hidden="true"><g transform="translate(12 12) scale(${20/height}) translate(-12 -${cy})">${icons[name]}</g></svg>`;
+ return `<svg class="icon" viewBox="-6 0 36 24" aria-hidden="true"><g transform="translate(12 12) scale(${18/height}) translate(-12 -${cy})">${icons[name]}</g></svg>`;
 }
 function normaliseBottomOrder(value){
  if(!Array.isArray(value))return null;
