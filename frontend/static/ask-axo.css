@@ -95,6 +95,9 @@
   background: var(--blue-soft);
   border-radius: var(--control-radius, 12px);
 }
+.ask-week {padding: 0; list-style: none}
+.ask-week li {display: flex; gap: 10px; padding-block: 6px}
+.ask-week strong {flex: 0 0 7em}
 .ask-card ul {padding: 0; list-style: none}
 .ask-card li {
   display: flex;

@@ -2015,6 +2015,16 @@
         "static/ask-axo.js"
       ]
     },
+    "ask-week": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/ask-axo.js"
+      ]
+    },
     "ask-welcome": {
       "definitions": [
         "static/ask-axo.css"
@@ -19759,7 +19769,7 @@
       ]
     },
     "ui.page": {
-      "classCount": 75,
+      "classCount": 76,
       "classes": [
         "screen",
         "page-top",

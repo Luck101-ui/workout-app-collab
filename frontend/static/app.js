@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261226-ask-axo-3';
+const APP_RELEASE='20261226-ask-axo-4';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1680,7 +1680,14 @@ async function doAction(action,el,beforeDismiss){
    else await switchTab('axo');
    return;
   }
-  if(state.tab==='axo'&&!state.editor&&!state.modal)return exclusive(()=>window.WorkoutAskAxo.handle(el.dataset));
+  if(state.tab==='axo'&&!state.editor&&!state.modal)return exclusive(async()=>{
+   if(el.dataset.kind!=='download')return window.WorkoutAskAxo.handle(el.dataset);
+   const label=el.querySelector('span');
+   el.disabled=true;
+   label.textContent='Downloading…';
+   try{await window.WorkoutAskAxo.handle(el.dataset);}
+   finally{el.disabled=false;label.textContent='Download workouts';}
+  });
   return;
  }
  if(await window.WorkoutAdaptiveUI?.action(action,el))return;

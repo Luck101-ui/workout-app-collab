@@ -181,6 +181,7 @@
   "ask-replies": "ui.page",
   "ask-screen": "ui.page",
   "ask-thread": "ui.page",
+  "ask-week": "ui.page",
   "ask-welcome": "ui.page",
   "assisting": "ui.utility",
   "attachment-choice": "ui.social",

@@ -130,7 +130,8 @@
   }
 
   function card(plan, slots, defaultSlot, canSave = false, single = false) {
-    const selected = slots.find(s => s.id === current.slot) || defaultSlot;
+    const useSelection = current.topic !== 'today' || current.previewDate === planner.dateKey();
+    const selected = (useSelection && slots.find(s => s.id === current.slot)) || defaultSlot;
     if (!selected) return '<p>There are no workouts with sets in this plan. Add one in Training first.</p>';
     const switcher = slots.length <= 1 ? '' : `<div class="ask-days" role="group" aria-label="Workouts in this plan">${slots.map(s => {
       const duplicates = slots.filter(o => o.weekday === s.weekday);
@@ -150,7 +151,8 @@
     const start = active ? '' : control('start', host.icon('play')+'Start workout', selected.id,
       'primary', `data-id="${host.esc(plan.id)}"`);
     const save = canSave && host.prefs().templates ? control('save', 'Save plan', plan.id, 'secondary') : '';
-    const week = current.detail && !single ? `<p>${[...new Set(slots.map(s=>days[s.weekday]))].join(' · ')}</p>` : '';
+    const week = current.detail && !single
+      ? `<ul class="ask-week">${slots.map(s=>`<li><strong>${days[s.weekday]}</strong> ${host.esc(s.template.name)}</li>`).join('')}</ul>` : '';
     return `${week}<article class="ask-card">
       <div class="ask-card-title"><h2>${host.esc(selected.template.name)}</h2>${switcher}</div>
       <ul>${rows}</ul>
@@ -166,7 +168,7 @@
     return library.prepare(pack.id, host.data(), null, () => 'preview-' + n++)[0].entity;
   }
 
-  function planReply() {
+  function planReply(replies) {
     const {pack, saved} = recommendation();
     const single = current.days !== '3';
     if (current.equipment === 'other') {
@@ -186,6 +188,11 @@
     }
     const plan = saved || presetPlan(pack);
     const slots = entries(plan);
+    if (slots.length) {
+      if (!saved && !current.why && !single) replies.push(control('why','Why this plan?'));
+      if (!current.detail) replies.push(control('detail',single?'Show set targets':'See my week'));
+      if (saved) replies.push(control('topic','What’s next?','today'));
+    }
     const intro = saved ? `Here’s your saved plan, <strong>${host.esc(plan.name)}</strong>.`
       : single ? 'Try one session from <strong>'+host.esc(pack.name)+'</strong>.'
       : `I’d start with <strong>${host.esc(pack.name)}</strong>. ${pack.goal === 'Hypertrophy'
@@ -196,7 +203,7 @@
       health:'You’ll practise everyday movements like stepping up, pushing and pulling.',
       hypertrophy:'You’ll alternate pushing, pulling and leg exercises across three sessions.'
     };
-    const reason = current.why ? user('Why this plan?') + `<p>${why[current.goal]} This starter uses ${host.esc(pack.equipment.toLowerCase())}.</p>` : '';
+    const reason = current.why && !saved ? user('Why this plan?') + `<p>${why[current.goal]} This starter uses ${host.esc(pack.equipment.toLowerCase())}.</p>` : '';
     const details = current.detail ? user(single?'Show set targets':'See my week') : '';
     return `<p>${intro}</p>${reason}${details}${card(plan, single ? slots.slice(0,1) : slots, slots[0], !saved && !single, single)}`;
   }
@@ -206,7 +213,7 @@
       (host.prefs().templates ? option('library','Browse weekly plans','','folder') : ''));
   }
 
-  function routine() {
+  function routine(replies) {
     let text = user(titles.routine);
     if (!Object.hasOwn(goals,current.goal)) {
       return text + '<p>What’s your main goal?</p>' + choices(Object.entries(goals)
@@ -217,8 +224,10 @@
       return text + choices(['1','2','3','4+'].map(n=>option('days',n+(n==='1'?' day':' days'),n,'calendar')).join(''));
     }
     text += user(current.days + (current.days==='1'?' day a week':' days a week'),'days');
-    if (current.days !== '3' && !current.tryOne) return text + planReply();
-    const equipment = recommendation().pack.equipment;
+    if (current.days !== '3' && !current.tryOne) return text + planReply(replies);
+    const pack = recommendation().pack;
+    const equipment = current.tryOne && pack.id==='functional-strength'
+      ? 'Dumbbells, a bench and a stable step' : pack.equipment;
     if (!current.equipment) {
       return text + `<p>Do you have access to this equipment?</p><p><strong>${host.esc(equipment)}</strong></p>` +
         choices(option('equipment','Yes, I have all of that','yes','check')+
@@ -226,10 +235,10 @@
     }
     text += `<p>Can you use this equipment? ${host.esc(equipment)}</p>`;
     text += user(current.equipment === 'yes' ? 'I have the equipment' : 'I’m missing equipment','equipment');
-    return text + planReply();
+    return text + planReply(replies);
   }
 
-  function today() {
+  function today(replies) {
     const start = user(titles.today);
     const live = host.active();
     if (live) {
@@ -251,6 +260,7 @@
     const change = available.length > 1 ? control('plans','Choose another plan') : '';
     const title = `<p><strong>${host.esc(plan.name)}</strong></p>`;
     if (!next) return start + title + '<p>There are no upcoming sessions in this plan.</p>' + change + alternatives();
+    if (!current.detail) replies.push(control('detail','See my week'));
     const date = new Date(next.date+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});
     const note = next.date === planner.dateKey() ? 'Today’s workout is' :
       (next.doneToday ? 'You’ve finished today’s planned workout.' : 'Today is a rest day on this plan.') + ' Up next on '+date+' is';
@@ -279,7 +289,7 @@
       choices(list+(host.prefs().exercisesEnabled ? option('exercises','Open exercise library','','search') : ''));
   }
 
-  function conversation() {
+  function conversation(replies) {
     if (showHistory) {
       const rows = history.map(t=>{
         const detail = t.topic === 'routine' && Object.hasOwn(goals,t.goal) ? goals[t.goal] : titles[t.topic];
@@ -293,8 +303,8 @@
       return `<div class="ask-welcome">${window.WorkoutElementHelp.axoFace}<h2>What can I help with?</h2>${questionList()}</div>`;
     }
     let body = '';
-    if (current.topic === 'routine') body = routine();
-    if (current.topic === 'today') body = today();
+    if (current.topic === 'routine') body = routine(replies);
+    if (current.topic === 'today') body = today(replies);
     if (current.topic === 'exercise') body = exercisePicker();
     if (current.topic !== 'exercise' && current.exerciseId) body += explanation(current.exerciseId);
     if (current.topic === 'sets' || current.sets) {
@@ -303,11 +313,8 @@
     return body;
   }
 
-  function footer(hasCard) {
+  function footer(options) {
     if (!current || showHistory) return '';
-    const options = [];
-    if (hasCard && current.topic === 'routine' && !current.why && !recommendation().saved) options.push(control('why','Why this plan?'));
-    if (hasCard && !current.detail) options.push(control('detail',current.tryOne?'Show set targets':'See my week'));
     if (current.topic === 'exercise' && current.exerciseId) options.push(control('another','Another exercise'));
     if (current.topic !== 'sets' && !current.sets && options.length < 2) options.push(control('sets','What’s a set?'));
     if (options.length < 2) options.push(control('new','New question'));
@@ -317,7 +324,8 @@
   }
 
   function render() {
-    const text = conversation();
+    const replies = [];
+    const text = conversation(replies);
     const left = showHistory ? control('back',host.icon('back'),'','icon','aria-label="Back to Ask Axo"')
       : control('history',host.icon('history'),'','icon','aria-label="Recent questions"');
     const compose = control('new',host.icon('newMessage'),'','icon','aria-label="Start a new question"');
@@ -325,7 +333,7 @@
       <div class="header-leading">${left}${compose}</div><h1 class="page-title">Ask Axo</h1>
       <div class="header-actions">${host.mainHeaderActions()}</div></header>
       <section class="ask-thread" aria-label="Conversation" aria-live="polite">${text}</section>
-      ${footer(text.includes('class="ask-card"'))}`;
+      ${footer(replies)}`;
   }
 
   function redraw(kind, value) {
@@ -336,6 +344,13 @@
     const selected = [...root.querySelectorAll('[data-kind]')].find(el => el.dataset.kind === kind && el.dataset.value === value);
     const next = target.querySelector('.ask-options button, .ask-actions button, button[data-kind="new"]');
     (selected || next || root.querySelector('.ask-replies button'))?.focus({preventScroll:true});
+    if (kind === 'why' || kind === 'detail') {
+      const answer = root.querySelector(kind === 'why' ? '.ask-answer:last-of-type' : '.ask-week');
+      if (answer) {
+        answer.scrollIntoView({block:'center'});
+        return;
+      }
+    }
     if (kind !== 'slot') {
       const top = !current || showHistory || kind==='topic' || kind==='open' || kind==='back';
       window.scrollTo(0, top ? 0 : document.documentElement.scrollHeight);
@@ -376,6 +391,11 @@
     if (kind !== 'start' || !plan || plan.id !== id || plan.archived || plan.deleted ||
         !entries(plan).some(s=>s.id===slotId)) throw Error('This workout changed. Choose it again.');
     await host.startWeekly(plan, slotId);
+    if (current.topic === 'today') {
+      delete current.slot;
+      delete current.exerciseId;
+      remember();
+    }
   }
 
   async function handle({kind, value, id}) {
@@ -398,6 +418,7 @@
       if (value==='equipment' && current.days!=='3') current.tryOne = true;
     } else if (kind === 'goal' || kind === 'days' || kind === 'equipment' || kind === 'slot') {
       current[kind] = value;
+      if (kind === 'slot' && current.topic === 'today') current.previewDate = planner.dateKey();
       delete current.exerciseId;
     } else if (kind === 'single') current.tryOne = true;
     else if (kind === 'sets' || kind === 'why' || kind === 'detail') current[kind] = true;
