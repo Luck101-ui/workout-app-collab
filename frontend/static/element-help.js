@@ -273,5 +273,5 @@ function init(options={}){
  window.WorkoutFlourishes.subscribe(syncHelpIcons);
  window.addEventListener('resize',schedule);document.addEventListener('toggle',()=>{syncForegroundHelp();schedule();},true);document.addEventListener('close',()=>{syncForegroundHelp();schedule();},true);refresh();
 }
-window.WorkoutElementHelp={init,toggle,compact,describe,resolveEntry,audit,buttonMarkup,iconMarkup,isActive:()=>active};
+window.WorkoutElementHelp={axoFace,init,toggle,compact,describe,resolveEntry,audit,buttonMarkup,iconMarkup,isActive:()=>active};
 })();

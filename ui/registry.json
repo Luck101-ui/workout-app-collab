@@ -238,7 +238,9 @@
         "static/app.js",
         "static/style.css",
         "static/motion.css",
-        "static/motion.js"
+        "static/motion.js",
+        "static/ask-axo.js",
+        "static/ask-axo.css"
       ],
       "classes": [
         "screen",
@@ -248,14 +250,16 @@
         "bottom-nav",
         "nav-item",
         "active-bar",
-        "resume-dock"
+        "resume-dock",
+        "ask-screen"
       ],
       "tests": [
         "tests/test_resume_layout_browser.cjs",
         "tests/test_main_headers_browser.cjs",
         "tests/test_page_slides_browser.cjs",
         "tests/test_message_navigation_browser.cjs",
-        "tests/test_saved_layouts_browser.cjs"
+        "tests/test_saved_layouts_browser.cjs",
+        "tests/test_ask_axo_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
@@ -425,11 +429,13 @@
       "status": "catalogued",
       "sources": [
         "static/element-help.js",
-        "static/onboarding.js"
+        "static/onboarding.js",
+        "static/setup-preview.js"
       ],
       "classes": [],
       "tests": [
-        "tests/test_element_help_browser.cjs"
+        "tests/test_element_help_browser.cjs",
+        "tests/test_ask_axo_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
