@@ -71,7 +71,8 @@ const {chromium}=require('playwright');
    for(const {tab,sx,sy,x,y,width,height,viewport,strokes} of outlines){
     assert.ok(strokes.length && strokes.every(w=>w===weight),tab+' matches History stroke');
     assert.equal(sx,sy,tab);
-    assert.ok(Math.abs(height-18-weight)<0.01 && Math.abs(y+weight/2-3)<0.01,tab+' vertical alignment');
+    const target=tab==='exercises'?17:18;
+    assert.ok(Math.abs(height-target)<0.01 && Math.abs(y+height/2-12)<0.01,tab+' visible height and alignment');
     assert.ok(Math.abs((width-weight)/(height-weight)-ratios[tab])<0.001,tab+' aspect ratio');
     assert.ok(x>=0 && Math.abs(2*x+width-viewport)<0.01,tab+' centred without clipping');
    }

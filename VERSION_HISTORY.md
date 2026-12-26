@@ -348,3 +348,9 @@ Source tag v323. Core, worker and manual use 20261227-nav-scale-1 with optional 
 All five bottom navigation icons use History's stroke thickness. Scaling preserves the original path proportions and centres each icon at a shared height. Graphite uses 2 px strokes and Typewriter uses 1.65 px strokes, including the swipe highlights.
 
 Source tag v324. Core, worker and manual use 20261227-tab-strokes-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, storage and queues are unchanged. Web, UI, manual and three disposable Chrome suites passed. Tests check stroke thickness, height, proportions and bounds for both layers across 16 layouts. A v323 upgrade restored a chat, preserved an active set and synced an offline edit. This checkpoint precedes private web publication. The operations guide records publication and backup verification. Physical iPhone acceptance is pending.
+
+## v325 · 27 December 2026 · Smaller bottom navigation icons
+
+History, Training, Axo and Social now measure 18 px high and the Exercises dumbbell measures 17 px. The painted heights include each theme's stroke thickness. Shapes retain their proportions, shared line weight and centre alignment. Tab labels, tap targets and header controls are unchanged.
+
+Source tag v325. Core, worker and manual use 20261227-tab-size-2 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, storage and queues are unchanged. Web, UI, manual and four disposable Chrome suites passed. Tests cover both icon layers across 16 layouts, live swipe and cancellation, Axo and Social. A v324 upgrade restored a chat, preserved an active set and synced an offline edit. This checkpoint precedes private web publication. The operations guide records publication and backup verification. Physical iPhone acceptance is pending.

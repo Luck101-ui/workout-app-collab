@@ -84,7 +84,11 @@ a{color:var(--blue)}
 /* Keep five labelled destinations in view at narrow widths and larger text. */
 .bottom-nav:has(.nav-item:nth-child(5)){padding-inline:4px}
 .bottom-nav:has(.nav-item:nth-child(5)) .nav-item{padding-inline:1px}
-.nav-item .icon{width:36px;height:24px;stroke-width:2}
+/* Subtract the theme stroke once so the painted height includes both line ends. */
+.bottom-nav{--nav-stroke:2;--icon-height:18}
+.bottom-nav [data-tab="exercises"]{--icon-height:17}
+.nav-item .icon{width:36px;height:24px;stroke-width:var(--nav-stroke)}
+.bottom-nav .nav-icon svg>g{transform-origin:12px 12px;transform:scale(calc((var(--icon-height) - var(--nav-stroke)) / var(--path-height))) translateY(var(--path-offset))}
 .bottom-nav .nav-icon :is(path,circle){vector-effect:non-scaling-stroke}
 .bottom-nav .nav-icon{position:relative;display:block;flex:none;width:36px;height:24px;line-height:0}
 .bottom-nav .nav-label{color:var(--muted)}

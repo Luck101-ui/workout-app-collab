@@ -20733,6 +20733,9 @@
       "static/element-help.css",
       "static/element-help.js"
     ],
+    "--icon-height": [
+      "static/style.css"
+    ],
     "--inline-fill": [
       "static/dashboard-merge.css"
     ],
@@ -20823,6 +20826,10 @@
       "static/groups.css",
       "static/style.css"
     ],
+    "--nav-stroke": [
+      "static/style.css",
+      "static/themes.css"
+    ],
     "--needs-fill": [
       "static/needs-widgets.css",
       "static/needs-widgets.js"
@@ -20849,6 +20856,14 @@
     "--panel": [
       "static/style.css",
       "static/themes.css"
+    ],
+    "--path-height": [
+      "static/app.js",
+      "static/style.css"
+    ],
+    "--path-offset": [
+      "static/app.js",
+      "static/style.css"
     ],
     "--pl-line": [
       "static/planner.css",

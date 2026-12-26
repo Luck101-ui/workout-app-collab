@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261227-tab-strokes-1';
+const APP_RELEASE='20261227-tab-size-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -135,11 +135,10 @@ const settingDefaults={syncEnabled:false,dashboardLibrary:window.WorkoutDashboar
 const homeLabels={weekly:'Weekly plans',templates:'My Templates'};
 const navigationTabs=[['history','history','History'],['exercises','dumbbell','Exercises'],['start','plus','Training'],['axo','axo','Axo'],['groups','groups','Social']];
 // Path height and centre, excluding the shared non-scaling stroke.
-// Match History's 18-unit path height while preserving each silhouette.
 const navMetrics={history:[18,12],dumbbell:[14,12],plus:[14,12],axo:[12,12],groups:[16,13]};
 function navIcon(name){
  const [height,cy]=navMetrics[name];
- return `<svg class="icon" viewBox="-6 0 36 24" aria-hidden="true"><g transform="translate(12 12) scale(${18/height}) translate(-12 -${cy})">${icons[name]}</g></svg>`;
+ return `<svg class="icon" viewBox="-6 0 36 24" aria-hidden="true"><g style="--path-height:${height};--path-offset:${12-cy}px">${icons[name]}</g></svg>`;
 }
 function normaliseBottomOrder(value){
  if(!Array.isArray(value))return null;
