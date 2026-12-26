@@ -3,11 +3,17 @@
   --ask-bottom: calc(var(--nav-height) + var(--safe-bottom));
   display: flex;
   flex-direction: column;
-  padding-bottom:max(var(--ask-bottom),var(--ask-inset,0px));
+  padding-bottom:var(--ask-bottom);
 }
 .screen.ask-screen.has-active {
   --ask-bottom: calc(var(--nav-height) + var(--safe-bottom) + 76px);
 }
+/* The keyboard covers navigation. Only reserve the space still below
+   the visual viewport after iOS has panned to the focused textarea. */
+.screen.ask-screen[data-chat-typing] {--ask-bottom:var(--chat-inset)}
+.ask-screen[data-chat-typing] > .page-top {top:calc(var(--safe-top) + var(--chat-pan))}
+.ask-screen[data-chat-typing] > .ask-footer > .ask-prompts {max-height:18dvh}
+.ask-screen[data-chat-typing] .ask-composer textarea {max-height:min(104px,16dvh)}
 .ask-screen > .page-top > .header-actions {grid-column:3}
 /* Put initial dialog focus on the heading. Keyboard focus stays visible on buttons. */
 .ask-drawer > header h2:focus {outline:none}
@@ -179,7 +185,7 @@
   white-space:normal;overflow-wrap:anywhere;
 }
 .ask-screen .ask-footer {
-  position:sticky;bottom:max(var(--ask-bottom),var(--ask-inset,0px));
+  position:sticky;bottom:var(--ask-bottom);
   padding:8px 0 12px;background:var(--bg);z-index:3;
 }
 .ask-footer [hidden]{display:none}

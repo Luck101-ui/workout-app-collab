@@ -375,7 +375,7 @@ function composer(m,s){
  const link=m.link?`<small>${esc(m.link)} ${action('unlink','Remove link')}</small>`:'';
  const plus=action('attachments',api.icon('plus'),'aria-label="Add attachment" aria-haspopup="dialog" aria-expanded="false"','icon-button');
  const send=action(local?'preview-message':'reply','↑','aria-label="Send"'+(m.draft?.trim()||m.link?'':' disabled'),'primary');
- return `<div class="message-compose">${quote}${link}${plus}<input id="friend-message-draft" ${window.WorkoutTextKeyboard.useForChat()?'inputmode="none" ':''}aria-label="Message" placeholder="Message…" maxlength="1000" autocomplete="off" value="${esc(m.draft||'')}">${send}</div>`;
+ return `<div class="message-compose">${quote}${link}${plus}<input id="friend-message-draft" enterkeyhint="done" aria-label="Message" placeholder="Message…" maxlength="1000" autocomplete="off" value="${esc(m.draft||'')}">${send}</div>`;
 }
 // Updating a sent thread in place keeps the focused field, keyboard and caret.
 function showSentMessage(m,body){

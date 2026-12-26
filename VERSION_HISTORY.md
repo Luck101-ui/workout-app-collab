@@ -330,3 +330,9 @@ Source tag v320. Core, worker and manual use `20261226-sliders-2` with optional 
 The five tab icons share the History outline height inside their 24 px boxes. The Training and Analytics sliders use 20 px icons in the existing 44 px buttons. The general exercise, add and group controls retain their original dimensions.
 
 Source tag v321. Core, worker and manual use 20261226-nav-height-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, storage and APIs are unchanged. Web, UI, manual and three disposable Chrome suites passed, including icon bounds, swipe overlays and both colour schemes. A v320 upgrade restored an existing chat, retained an active set and synced a queued edit. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v322 · 27 December 2026 · System text keyboards
+
+Axo, Social messages and exercise searches use system text entry. The custom text keyboard remains in source outside the active bundle. The numeric set keypad stays available. Chat fields follow the visual viewport, keeping headers anchored and covering the tab bar during keyboard use. Tap the conversation background or swipe down to dismiss. Safari controls the accessory row and system predictions.
+
+Source tag v322. Core, worker and manual use 20261227-system-keys-2 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, storage and queues are unchanged. Web, UI, manual and six disposable Chrome suites passed, including simulated panning, layout resizing, draft retention, attachments, search and the set keypad. A v321 upgrade restored a conversation, preserved an active set and synced an offline edit. This checkpoint precedes private web publication. The operations guide records publication and backup verification. Real iOS keyboard acceptance is pending.

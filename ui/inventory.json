@@ -41,6 +41,7 @@
         "static/ask-axo.css",
         "static/ask-axo.js",
         "static/axo-language.js",
+        "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard.js",
         "static/element-help.js",
@@ -1974,7 +1975,8 @@
       "owner": "ui.page",
       "references": [
         "static/ask-axo.css",
-        "static/ask-axo.js"
+        "static/ask-axo.js",
+        "static/chat-viewport.js"
       ]
     },
     "ask-drawer": {
@@ -1989,13 +1991,16 @@
     },
     "ask-footer": {
       "definitions": [
-        "static/ask-axo.css"
+        "static/ask-axo.css",
+        "static/style.css"
       ],
       "owner": "ui.page",
       "references": [
         "static/ask-axo.css",
         "static/ask-axo.js",
-        "static/gestures.js"
+        "static/chat-viewport.js",
+        "static/gestures.js",
+        "static/style.css"
       ]
     },
     "ask-info": {
@@ -2110,14 +2115,17 @@
     },
     "ask-screen": {
       "definitions": [
-        "static/ask-axo.css"
+        "static/ask-axo.css",
+        "static/style.css"
       ],
       "owner": "ui.page",
       "references": [
         "static/app.js",
         "static/ask-axo.css",
         "static/ask-axo.js",
-        "static/gestures.js"
+        "static/chat-viewport.js",
+        "static/gestures.js",
+        "static/style.css"
       ]
     },
     "ask-summary": {
@@ -2137,7 +2145,8 @@
       "owner": "ui.page",
       "references": [
         "static/ask-axo.css",
-        "static/ask-axo.js"
+        "static/ask-axo.js",
+        "static/chat-viewport.js"
       ]
     },
     "ask-turn": {
@@ -2167,7 +2176,8 @@
       "owner": "ui.page",
       "references": [
         "static/ask-axo.css",
-        "static/ask-axo.js"
+        "static/ask-axo.js",
+        "static/chat-viewport.js"
       ]
     },
     "assisting": {
@@ -2671,6 +2681,7 @@
         "static/app.js",
         "static/ask-axo.js",
         "static/axo-drawer.js",
+        "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/exercise-details.js",
@@ -5686,6 +5697,7 @@
         "static/app-icons.js",
         "static/app.js",
         "static/ask-axo.js",
+        "static/chat-viewport.js",
         "static/classification.js",
         "static/dashboard-merge.css",
         "static/dashboard-merge.js",
@@ -9233,6 +9245,7 @@
         "static/app.js",
         "static/ask-axo.js",
         "static/avatars.js",
+        "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.js",
         "static/dashboard-presets.js",
@@ -10339,6 +10352,7 @@
       ],
       "owner": "ui.social",
       "references": [
+        "static/chat-viewport.js",
         "static/groups.css",
         "static/search-keyboard.js",
         "static/sharing.js",
@@ -10387,13 +10401,16 @@
     },
     "message-sheet": {
       "definitions": [
-        "static/groups.css"
+        "static/groups.css",
+        "static/style.css"
       ],
       "owner": "ui.social",
       "references": [
+        "static/chat-viewport.js",
         "static/groups.css",
         "static/search-keyboard.js",
-        "static/sharing.js"
+        "static/sharing.js",
+        "static/style.css"
       ]
     },
     "message-slide-copy": {
@@ -10436,14 +10453,17 @@
     },
     "modal-backdrop": {
       "definitions": [
+        "static/groups.css",
         "static/style.css",
         "static/themes.css"
       ],
       "owner": "ui.sheet",
       "references": [
         "static/app.js",
+        "static/chat-viewport.js",
         "static/dashboard-presets.js",
         "static/gestures.js",
+        "static/groups.css",
         "static/motion.js",
         "static/onboarding.js",
         "static/planner-ui.js",
@@ -13361,6 +13381,7 @@
         "static/anatomy/viewer.js",
         "static/app.js",
         "static/ask-axo.js",
+        "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
@@ -13462,6 +13483,7 @@
         "static/app.js",
         "static/ask-axo.css",
         "static/ask-axo.js",
+        "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.js",
         "static/dashboard-presets.js",
@@ -14579,7 +14601,7 @@
         "static/anatomy/group-inspection.js",
         "static/app.js",
         "static/ask-axo.css",
-        "static/ask-axo.js",
+        "static/chat-viewport.js",
         "static/element-help.css",
         "static/element-help.js",
         "static/flourish-studio.js",
@@ -14657,10 +14679,8 @@
       ],
       "owner": "ui.field",
       "references": [
-        "static/index.html",
         "static/search-keyboard.js",
-        "static/style.css",
-        "static/sw.js"
+        "static/style.css"
       ]
     },
     "secondary": {
@@ -16170,6 +16190,7 @@
         "static/anatomy/range-picker.js",
         "static/app.js",
         "static/axo-drawer.js",
+        "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.css",
         "static/dashboard-merge.js",
@@ -16226,6 +16247,7 @@
       "references": [
         "static/app.js",
         "static/ask-axo.css",
+        "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/effort.css",
@@ -16271,6 +16293,7 @@
       "owner": "ui.sheet",
       "references": [
         "static/app.js",
+        "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/groups.css",
         "static/library-browser.css",
@@ -16427,6 +16450,7 @@
       "owner": "ui.utility",
       "references": [
         "static/adaptive.js",
+        "static/chat-viewport.js",
         "static/element-help.js",
         "static/import-model.js",
         "static/import-ui.js",
@@ -19542,6 +19566,7 @@
         "static/app.js",
         "static/ask-axo.css",
         "static/ask-axo.js",
+        "static/chat-viewport.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.js",
@@ -19699,6 +19724,7 @@
         "static/ask-axo.css",
         "static/ask-axo.js",
         "static/axo-drawer.js",
+        "static/chat-viewport.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.css",
@@ -19719,7 +19745,6 @@
         "static/groups.js",
         "static/import-model.js",
         "static/import-ui.js",
-        "static/index.html",
         "static/library-browser.css",
         "static/library-browser.js",
         "static/manual-reader.js",
@@ -19739,7 +19764,6 @@
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
-        "static/sw.js",
         "static/themes.css",
         "static/tracking.js",
         "static/weekly-ui.js",
@@ -19751,6 +19775,10 @@
       "name": "Fields and settings",
       "sources": [
         "static/search-keyboard.js",
+        "static/chat-viewport.js",
+        "static/ask-axo.css",
+        "static/groups.css",
+        "static/sharing.js",
         "static/style.css",
         "static/profile-ui.js",
         "static/friend-profile.css"
@@ -19965,6 +19993,7 @@
         "static/ask-axo.css",
         "static/ask-axo.js",
         "static/axo-drawer.js",
+        "static/chat-viewport.js",
         "static/element-help.css",
         "static/element-help.js",
         "static/flourish-studio.js",
@@ -20099,6 +20128,7 @@
         "static/app.js",
         "static/ask-axo.css",
         "static/axo-drawer.js",
+        "static/chat-viewport.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.css",
@@ -20183,6 +20213,7 @@
         "static/app.js",
         "static/avatars.css",
         "static/avatars.js",
+        "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard.js",
         "static/element-help.css",
@@ -20290,6 +20321,7 @@
         "static/avatars.js",
         "static/axo-drawer.js",
         "static/axo-language.js",
+        "static/chat-viewport.js",
         "static/classification.js",
         "static/contact-photos.js",
         "static/dashboard-browser.js",
@@ -20483,10 +20515,6 @@
     "--ask-bottom": [
       "static/ask-axo.css"
     ],
-    "--ask-inset": [
-      "static/ask-axo.css",
-      "static/ask-axo.js"
-    ],
     "--axo-dialogue-bottom": [
       "static/element-help.css"
     ],
@@ -20585,6 +20613,16 @@
     "--catalogue-card-line": [
       "static/library-browser.css",
       "static/themes.css"
+    ],
+    "--chat-inset": [
+      "static/ask-axo.css",
+      "static/chat-viewport.js",
+      "static/groups.css"
+    ],
+    "--chat-pan": [
+      "static/ask-axo.css",
+      "static/chat-viewport.js",
+      "static/groups.css"
     ],
     "--chip-radius": [
       "static/ask-axo.css"

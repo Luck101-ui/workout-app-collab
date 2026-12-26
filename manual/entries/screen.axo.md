@@ -9,7 +9,7 @@ location: "Axo"
 
 ## Choose a routine
 
-Type a question in Ask Axo or tap a suggestion. Use + for more options. Try “I want to get stronger”, “three days a week”, “Explain goblet squat” or “What is RIR?”. The local guide recognises common questions and exercise names. Select a match if several movements share a name. Axo can use a goal from setup. Tap the summary bubble to review your answers. The pencil beside each answer lets you change it. Review the equipment, days and suggested workout. Both beginner plans use three days. For other schedules you can preview one workout. Everyday functional strength is included offline. Push / Pull / Legs needs a one-time download.
+Type a question in Ask Axo or tap a suggestion. Tap the conversation background or swipe down to dismiss your device keyboard. Use + for more options. Try “I want to get stronger”, “three days a week”, “Explain goblet squat” or “What is RIR?”. The local guide recognises common questions and exercise names. Select a match if several movements share a name. Axo can use a goal from setup. Tap the summary bubble to review your answers. The pencil beside each answer lets you change it. Review the equipment, days and suggested workout. Both beginner plans use three days. For other schedules you can preview one workout. Everyday functional strength is included offline. Push / Pull / Legs needs a one-time download.
 
 ## Start or save
 

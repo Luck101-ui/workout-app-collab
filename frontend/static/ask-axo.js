@@ -35,10 +35,6 @@
     document.addEventListener('visibilitychange',flushDraft);
     document.addEventListener('input',input);
     document.addEventListener('keydown',keyboard);
-    document.addEventListener('focusin',viewport);
-    document.addEventListener('focusout',()=>requestAnimationFrame(viewport));
-    window.visualViewport?.addEventListener('resize',viewport);
-    window.visualViewport?.addEventListener('scroll',viewport);
   }
   function persist() {
     clearTimeout(draftTimer);
@@ -438,21 +434,13 @@
       ${footer(replies)}`;
   }
   const live=()=>document.querySelector('#app > .ask-screen');
-  function viewport(){
-    const screen=live();
-    if(!screen)return;
-    const vv=window.visualViewport;
-    const inset=vv&&vv.scale===1&&document.activeElement?.matches('.ask-composer textarea')?
-      Math.max(0,innerHeight-vv.height-vv.offsetTop):0;
-    screen.style.setProperty('--ask-inset',inset+'px');
-  }
   function resize(el){
     el.style.height='auto';
     el.style.height=el.scrollHeight+'px';
   }
   function mounted(){
     const area=live()?.querySelector('textarea');
-    if(area){resize(area);viewport();}
+    if(area)resize(area);
   }
   function input(event){
     const el=event.target;

@@ -24,80 +24,37 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
   await p.locator('.bottom-nav [data-tab="exercises"]').tap();
   const input=p.locator('[data-search=library]');
   const pad=p.locator('.search-keyboard');
-  const key=value=>pad.locator('[data-letter="'+value+'"]');
-  await input.tap();
-  await pad.waitFor();
-  await p.screenshot({path:out+'/graphite.png'});
-  assert.equal(await input.getAttribute('inputmode'),'none');
-  for(const letter of 'press') await key(letter).tap();
-  assert.equal(await input.inputValue(),'Press');
+  async function system(field) {
+   await field.tap();
+   assert(await field.evaluate(el=>el===document.activeElement && el.inputMode!=='none'));
+   assert.equal(await pad.count(),0);
+  }
+  await system(input);
+  await p.keyboard.type('Press');
   assert.match(await p.locator('[data-search-results=library]').innerText(),/Bench Press/i);
   await input.evaluate(el=>el.setSelectionRange(1,4));
-  await key('delete').tap();
+  await p.keyboard.press('Backspace');
   assert.equal(await input.inputValue(),'Ps');
-  await key('shift').tap();
-  await key('a').tap();
-  assert.equal(await input.inputValue(),'PAs');
-  await key('done').tap();
-  await pad.waitFor({state:'hidden'});
-  await input.tap();
-  await key('globe').tap();
-  assert.equal(await input.getAttribute('inputmode'),null);
-  assert(await input.evaluate(el=>el===document.activeElement));
-  await input.evaluate(el=>el.blur());
+  await input.blur();
   await context.setOffline(true);
   await p.setViewportSize({width:320,height:568});
-  await input.tap();
-  await pad.waitFor();
-  assert(await pad.evaluate(el=>el.scrollWidth<=innerWidth));
-  await p.evaluate(()=>{
-    window.SpeechRecognition=class {
-      start(){this.onresult({results:[[{transcript:'squat'}]]});this.onend();}
-      abort(){}
-    };
-  });
-  await input.evaluate(el=>el.select());
-  await key('mic').tap();
+  await system(input);
+  await input.fill('squat');
+  assert.match(await p.locator('[data-search-results=library]').innerText(),/Goblet Squat/i);
+  await input.blur();
   assert.equal(await input.inputValue(),'squat');
-  const box=await key('delete').boundingBox();
-  await p.mouse.move(box.x+box.width/2,box.y+box.height/2);
-  await p.mouse.down();
-  await p.waitForFunction(()=>document.querySelector('[data-search=library]').value==='');
-  await p.mouse.up();
-  await key('done').tap();
   await p.setViewportSize({width:390,height:844});
   await p.locator('.bottom-nav [data-tab=start]').tap();
   await p.locator('[data-action=quick-start]').first().tap();
   await p.locator('[data-action=add-exercises]').first().tap();
   const picker=p.locator('[data-search=picker]');
   await p.emulateMedia({reducedMotion:'no-preference'});
-  await p.evaluate(()=>{
-    window.keyboardHeights=[];
-    function measure(){
-      const dock=document.querySelector('[data-search-keyboard-dock]');
-      window.keyboardHeights.push(dock?.getBoundingClientRect().height||0);
-      if(window.keyboardHeights.length<90)requestAnimationFrame(measure);
-    }
-    requestAnimationFrame(measure);
-  });
-  await picker.tap();await pad.waitFor();await p.waitForTimeout(300);
-  const grip=pad.getByRole('button',{name:'Collapse keyboard'}),rect=await grip.boundingBox();
-  const height=await pad.evaluate(el=>el.offsetHeight);
-  assert(await p.evaluate(h=>keyboardHeights.some(y=>y>3&&y<h-3),height));
-  await p.evaluate(()=>keyboardHeights.length=0);
-  await p.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);await p.mouse.down();
-  await p.mouse.move(rect.x+rect.width/2,rect.y+65,{steps:5});await p.mouse.up();
-  await pad.waitFor({state:'detached'});assert(await picker.isVisible());
-  assert(await p.evaluate(h=>keyboardHeights.some(y=>y>3&&y<h-3),height));
-  await picker.tap();
+  await system(picker);
+  await p.keyboard.type('Bench press');
   await p.screenshot({path:out+'/picker.png'});
-  assert(await picker.evaluate(el=>el===document.activeElement));
-  await key('b').tap();
-  assert.equal(await picker.inputValue(),'B');
-  for(const letter of 'ench press') await key(letter===' '?'space':letter).tap();
   await p.locator('[data-action=pick-exercise][data-id=ex-bench-press-barbell]').tap();
   await p.locator('[data-action=add-picked]:enabled').waitFor();
   assert.deepEqual(errors,[]);
-  console.log('Graphite search passed including selection, offline input and simulated speech.');
+  console.log('System keyboard passed library selection, offline search and picker entry.');
  } finally {await browser?.close();server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -176,6 +176,10 @@
       "status": "catalogued",
       "sources": [
         "static/search-keyboard.js",
+        "static/chat-viewport.js",
+        "static/ask-axo.css",
+        "static/groups.css",
+        "static/sharing.js",
         "static/style.css",
         "static/profile-ui.js",
         "static/friend-profile.css"

@@ -591,3 +591,8 @@ html[data-color-scheme=light] .activity-stats div:nth-child(3) .icon{color:#8662
 .activity-page-controls button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0}
 .activity-page-controls button::after{content:"";width:7px;height:7px;border-radius:100%;background:var(--muted)}
 .activity-page-controls [aria-pressed=true]::after{width:16px;border-radius:5px;background:var(--blue)}
+
+/* Offset the whole sheet by the browser pan, then reserve keyboard space
+   inside the sheet so its heading and dismiss controls stay anchored. */
+.modal-backdrop[data-chat-typing]{top:var(--chat-pan);bottom:calc(-1 * var(--chat-pan))}
+.modal-backdrop[data-chat-typing]>.message-sheet{padding-bottom:calc(var(--chat-inset) + 8px)}

@@ -1785,6 +1785,15 @@ html[data-color-scheme=light] [data-exercise-about]{--deep:var(--raised)}
 [data-inline-mapping] .mapping-group-inputs label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 [data-inline-mapping] .mapping-group-inputs select{width:auto;max-width:100%;min-height:44px}
 
+/* Leave the fixed tabs in their original layout position behind the OS
+   keyboard, even on browsers that lift fixed elements during focus. */
+body:has([data-chat-typing]) #app>:is(.bottom-nav,.active-bar,.resume-dock){visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+ html:not([data-reduced-motion=true]) .screen.ask-screen[data-chat-typing]{transition:padding-bottom .16s ease-out}
+ html:not([data-reduced-motion=true]) .ask-screen[data-chat-typing]>.ask-footer{transition:bottom .16s ease-out}
+ html:not([data-reduced-motion=true]) .modal-backdrop[data-chat-typing]>.message-sheet{transition:padding-bottom .16s ease-out}
+}
+/* Parked custom keyboard styling. The active bundle uses chat-viewport.js. */
 /* Phone text keyboard. The entire key cell accepts taps, including the gutters. */
 .search-keyboard {
  position:fixed; inset:auto 0 0; z-index:200;
