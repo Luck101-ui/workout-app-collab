@@ -347,11 +347,11 @@
   function render() {
     const replies = [];
     const text = conversation(replies);
-    const left = showHistory ? control('back',host.icon('back'),'','icon','aria-label="Back to Ask Axo"')
+    const left = showHistory ? control('back',host.icon('back'),'','icon','aria-label="Back to Axo"')
       : control('history',host.icon('history'),'','icon','aria-label="Recent questions"');
     const compose = control('new',host.icon('newMessage'),'','icon','aria-label="Start a new question"');
     return `<header class="page-top training-header" data-header-state="fixed">
-      <div class="header-leading">${left}${compose}</div><h1 class="page-title">Ask Axo</h1>
+      <div class="header-leading">${left}${compose}</div><h1 class="page-title">Axo</h1>
       <div class="header-actions">${host.mainHeaderActions()}</div></header>
       <section class="ask-thread" aria-label="Conversation" aria-live="polite">${text}</section>
       ${footer(replies)}`;

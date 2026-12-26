@@ -1,10 +1,10 @@
 ---
 id: "setting.axoEnabled"
-title: "Show Ask Axo"
+title: "Show Axo"
 category: "Interface and navigation"
 help: true
-location: "Settings → Navigation & layout → Ask Axo"
+location: "Settings → Navigation & layout → Axo"
 ---
-# Show Ask Axo
+# Show Axo
 
-Show or hide the Ask Axo tab and its shortcuts. Hiding the tab keeps your recent questions. If it was your starting tab, Training opens until you show Ask Axo again or select another starting tab.
+Show or hide the Axo tab and its shortcuts. Hiding the tab keeps your recent questions. If it was your starting tab, Training opens until you show Axo again or select another starting tab.

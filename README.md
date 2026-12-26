@@ -2,7 +2,7 @@
 
 An offline-first workout logger. Start with a disposable browser profile, or run the packaged interface in Xcode. The two clients share screens and use different storage adapters.
 
-Open Ask Axo beside Training or select “Choose a routine for me” during setup. Tap your answers, then review the routine. Tap the summary bubble to review your answers and the pencil to change one. In See my week, tap a day to switch workouts. Tap an exercise to see its targets and description. Start workout opens one session. The bookmark beside the workout title saves the week to Training. “What should I do today?” checks your active workout and schedule. The clock reopens recent questions for this profile on this device. Show or hide Ask Axo in Settings → Navigation & layout.
+Open Axo beside Training or select “Let Axo guide me” during setup. Tap your answers, then review the routine. Tap the summary bubble to review your answers and the pencil to change one. In See my week, tap a day to switch workouts. Tap an exercise to see its targets and description. Start workout opens one session. The bookmark beside the workout title saves the week to Training. “What should I do today?” checks your active workout and schedule. The clock reopens recent questions for this profile on this device. Show or hide Axo in Settings → Navigation & layout.
 
 Use the plus beside My Templates or Weekly plans to open its library. Explore offers catalogue items and Shared opens the incoming collection for that type. Preview the workout or week, then use the floating controls to go back or save a copy. Training → Edit → Presets opens your saved dashboard layouts. Use a layout’s options to preview it, or choose New preset to create one.
 

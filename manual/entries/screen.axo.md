@@ -1,11 +1,11 @@
 ---
 id: "screen.axo"
-title: "Ask Axo guide"
+title: "Axo guide"
 category: "Help and common controls"
 help: true
-location: "Ask Axo"
+location: "Axo"
 ---
-# Ask Axo guide
+# Axo guide
 
 ## Choose a routine
 
@@ -17,4 +17,4 @@ Tap See my week and choose a day. Tap an exercise to expand its targets and desc
 
 ## Return to a question
 
-The clock opens the last twelve conversations on this device for this profile. Answers use your current plan and workout records. The new message button opens the question list. Choose What should I do today? to find your ongoing session or the next scheduled workout. You can hide Ask Axo in Settings → Navigation & layout.
+The clock opens the last twelve conversations on this device for this profile. Answers use your current plan and workout records. The new message button opens the question list. Choose What should I do today? to find your ongoing session or the next scheduled workout. You can hide Axo in Settings → Navigation & layout.

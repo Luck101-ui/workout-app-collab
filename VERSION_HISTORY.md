@@ -300,3 +300,9 @@ Source tag v315. Core, manual and worker use `20261226-ask-axo-4`, optional view
 Ask Axo keeps the existing blue-tinted answers and groups completed choices into one expandable reply. The workout uses the History and library card colours, corners and flat finish. The bookmark saves a weekly plan. See my week switches days, exercise rows expand in place and Start workout spans the card.
 
 Source tag v316. Core, manual and worker use `20261226-axo-cards-3` with optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, APIs and sync queues are unchanged. Web, UI and manual checks and four disposable Chrome suites passed. Checks covered the five themes, small screens at 120% text, offline plan saving and starting the chosen day. A v315 upgrade restored an existing conversation and active set and synced a queued offline edit. This checkpoint precedes private web publication. The owner operations guide records publication and backup verification. Physical iPhone acceptance is pending.
+
+## v317 · 26 December 2026 · Axo navigation
+
+The Axo tab uses an outline axolotl with the normal tab accent and muted states. The page and navigation settings use Axo. Setup offers Let Axo guide me and contextual buttons say Ask Axo. Existing tab keys, recent conversations, workout cards and message colours are preserved.
+
+Source tag v317. Core, manual and worker use `20261226-axo-tab-2` with optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, APIs and sync queues remain unchanged. The web, UI and manual checks and three disposable Chrome suites passed, including icon colours, starting tab, onboarding and tab swipes. A synthetic v316 upgrade reopened a conversation, preserved an active set and synced a queued edit. This checkpoint precedes private publication. The owner operations guide records the actual deployment and backup verification. Physical iPhone acceptance is pending.
