@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
   browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),p=await context.newPage(),errors=[],writes=[];
   p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(12000);
-  await p.addInitScript(()=>{if(!localStorage.getItem('workout.settings'))localStorage.setItem('workout.settings',JSON.stringify({navigationVersion:2,workspaceStart:'dashboard',scheme:'dark',motion:'system',anatomyBackgroundLoad:false,discoverEnabled:false,theme:'graphite'}));});
+  await p.addInitScript(()=>{if(!localStorage.getItem('workout.settings'))localStorage.setItem('workout.settings',JSON.stringify({navigationVersion:2,coreAnalytics:true,advancedAnalytics:true,workspaceStart:'dashboard',scheme:'dark',motion:'system',anatomyBackgroundLoad:false,discoverEnabled:false,theme:'graphite'}));});
   await p.goto(base);await p.waitForFunction(()=>WorkoutStore.getState().initialized&&navigator.serviceWorker.controller);await p.waitForTimeout(350);
   const records=()=>p.evaluate(()=>JSON.stringify({sessions:WorkoutStore.getState().sessions,templates:WorkoutStore.getState().templates,social:WorkoutGroupsStore.get()})),before=await records();
   p.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/')&&!['GET','HEAD'].includes(r.method()))writes.push(r.method());});
@@ -60,7 +60,32 @@ const {chromium}=require('playwright');
   await tab('exercises');results.push(await sample('history',{screenshot:true}));
   await tab('exercises');results.push({key:'start-scrolled',...await sample('start',{scroll:600,screenshot:true})});
   // Context actions still route correctly, and empty tabs expose no placeholder control.
-  await p.locator('.header-leading [data-action=dashboard-edit]').click();assert(await p.locator('.training-toolbar.is-editing').isVisible());await p.locator('.header-leading [data-action=dashboard-edit]').click();
+  await p.evaluate(()=>localStorage.setItem('workout.analyticsBeta','true'));
+  for(const view of ['dashboard','core-analytics','advanced-analytics']){
+   await p.evaluate(view=>WorkoutPlanningUI.setView(view),view);
+   const action=view==='dashboard'?'dashboard-edit':'analytics-edit';
+   const edit=p.locator('.header-leading [data-action='+action+']');
+   for(const scheme of ['light','dark']){
+    await p.evaluate(scheme=>WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme}),scheme);
+    assert.match(await edit.getAttribute('aria-label'),/^Customise /);
+    assert.equal(await edit.locator('svg circle').count(),3);
+    await edit.evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{}))));
+    assert(await edit.evaluate(el=>{
+     const style=getComputedStyle(el);
+     const pill=el.closest('header').querySelector('.header-actions');
+     return el.offsetWidth===44&&el.offsetHeight===44&&style.borderRadius==='50%'&&
+      style.backgroundColor===getComputedStyle(pill).backgroundColor&&style.color===getComputedStyle(pill.querySelector('button')).color;
+    }));
+    await p.screenshot({path:path.join(out,view+'-'+scheme+'.png')});
+    await edit.click();
+    assert.equal(await edit.innerText(),'Done');
+    assert.equal(await edit.getAttribute('aria-expanded'),'true');
+    await edit.click();
+    assert.equal(await edit.getAttribute('aria-expanded'),'false');
+    assert.equal(await edit.locator('svg circle').count(),3);
+   }
+  }
+  await p.evaluate(()=>WorkoutPlanningUI.setView('dashboard'));
   await tab('exercises');await p.locator('.library-section [data-action=new-exercise]').click();await p.locator('#exercise-form').waitFor();await p.keyboard.press('Escape');await p.waitForSelector('#modal-root .sheet',{state:'detached'});
   for(const key of ['history','groups']){await tab(key);assert.equal(await p.locator('.header-leading button').count(),key==='groups'?1:0);assert.equal(await p.getByRole('button',{name:'Profile',exact:true}).count(),1);}
   await p.locator('.page-top [data-action=settings]').click();await p.getByRole('dialog',{name:'Settings',exact:true}).waitFor();await p.locator('#modal-root [data-action=settings-close]').click();await p.waitForSelector('#modal-root .sheet',{state:'detached'});

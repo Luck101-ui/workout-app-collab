@@ -318,3 +318,9 @@ Source tag v318. Core, manual and worker use `20261226-axo-chat-3` with optional
 Profile and Settings share a shaded pill on the five tabs. The Axo menu and Social inbox use individual circles. Axo has a simpler tab icon and keeps its heading available to screen readers. New conversation is in Conversations, which opens with focus on the heading. Create exercise sits beside the first library group and below empty results, where it carries the search into the editable name.
 
 Source tag v319. Core, worker and manual use `20261226-header-2` with optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, storage, APIs and queues are unchanged. Web, UI, manual and seven disposable Chrome suites passed, including swipes across all five tabs, keyboard focus and offline use. A v318 upgrade restored an expanded exercise in an existing chat, retained an active set and synced a queued edit. This checkpoint precedes private publication. The owner operations guide records publication and backup verification. Physical iPhone acceptance is pending.
+
+## v320 · 26 December 2026 · Dashboard sliders
+
+Training, Basic Analytics and Advanced Analytics use the same shaded three-slider button to enter editing. Done remains a text button. Switching modes preserves the focused control and restores its icon.
+
+Source tag v320. Core, worker and manual use `20261226-sliders-2` with optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, APIs and storage are unchanged. Web, UI, manual and two disposable Chrome suites passed, including repeated edit cycles in both colour schemes, swipes and offline use. A v319 upgrade restored an existing conversation, retained an active set and synced a queued edit. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.

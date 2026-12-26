@@ -7,7 +7,7 @@ location: "Basic Analytics and Advanced Analytics, top left"
 ---
 # Edit analytics widgets
 
-Tap Edit to arrange this page. Add widgets opens its library. Drag a widget’s handle, use its move arrows, or remove it from this page. These controls sit inside the card and preserve its size. Tap Done to finish. Layout changes save on this device and do not change Dashboard placement or workout records.
+Tap the round sliders button at the top left to arrange this page. Add widgets opens its library. Drag a widget’s handle, use its move arrows, or remove it from this page. These controls sit inside the card and preserve its size. Tap Done to finish. Layout changes save on this device and do not change Dashboard placement or workout records.
 
 Visible widgets gently wiggle while Edit is active. The motion stops when you choose Done, open a sheet, move or resize a widget, or focus its controls. Offscreen widgets do not animate. System Reduce Motion and the app’s Reduce Motion setting keep cards still while retaining their arrangement controls.
 

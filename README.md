@@ -6,7 +6,7 @@ Open Axo beside Training or select “Let Axo guide me” during setup. Type a q
 
 Profile and Settings share a pill on the main tabs. In Exercise Library, use Create exercise beside the first group or below a search with no results. An empty search result carries your search text into the name field.
 
-Use the plus beside My Templates or Weekly plans to open its library. Explore offers catalogue items and Shared opens the incoming collection for that type. Preview the workout or week, then use the floating controls to go back or save a copy. Training → Edit → Presets opens your saved dashboard layouts. Use a layout’s options to preview it, or choose New preset to create one.
+Use the plus beside My Templates or Weekly plans to open its library. Explore offers catalogue items and Shared opens the incoming collection for that type. Preview the workout or week, then use the floating controls to go back or save a copy. Tap the round sliders button at the top left of Training or either Analytics dashboard to arrange widgets. Tap Done to finish. In Training, Edit → Presets opens your saved dashboard layouts. Use a layout’s options to preview it, or choose New preset to create one.
 
 In the widget library, drag a preview’s bottom-right corner or tap it to try a supported size. On the dashboard, tap an outlined Add record slot in Record book to choose its exercise. Medium has two slots and Large has three. On a custom keyboard, tap the centered gray handle or swipe it down to collapse the keys.
 

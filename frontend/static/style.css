@@ -295,12 +295,12 @@ a{color:var(--blue)}
   --toolbar-shade:color-mix(in srgb,var(--text) 8%,transparent);
 }
 .page-top .header-actions:has(>[data-action=profile-open]),
-.page-top .header-leading>:is(.social-inbox,[data-kind=history]) {
+.page-top .header-leading>.icon-button:is(.social-inbox,[data-kind=history],[data-action=dashboard-edit],[data-action=analytics-edit]) {
   background:var(--toolbar-shade);
   border-radius:999px;
 }
 .page-top .header-actions:has(>[data-action=profile-open])>.icon-button,
-.page-top .header-leading>:is(.social-inbox,[data-kind=history]) {
+.page-top .header-leading>.icon-button:is(.social-inbox,[data-kind=history],[data-action=dashboard-edit],[data-action=analytics-edit]) {
   width:44px;
   height:44px;
   padding:0;
@@ -313,7 +313,7 @@ a{color:var(--blue)}
   height:22px;
 }
 .page-top .header-actions:has(>[data-action=profile-open])>.icon-button:active,
-.page-top .header-leading>:is(.social-inbox,[data-kind=history]):active {
+.page-top .header-leading>.icon-button:is(.social-inbox,[data-kind=history],[data-action=dashboard-edit],[data-action=analytics-edit]):active {
   background:color-mix(in srgb,var(--text) 15%,transparent);
   transform:scale(.94);
 }

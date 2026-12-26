@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261226-header-2';
+const APP_RELEASE='20261226-sliders-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -31,6 +31,7 @@ const fmt = n => Number(n || 0).toLocaleString(undefined, {maximumFractionDigits
 const chatOutline='<path d="M21 11.5c0 4.4-4 7.5-9 7.5-1.3 0-2.6-.2-3.7-.6L4 20l.9-4C3.7 14.8 3 13.2 3 11.5 3 7.2 7 4 12 4s9 3.2 9 7.5Z"/>';
 const icons = {
  heart:'<path d="M20.4 5.8a5.2 5.2 0 0 0-7.4 0l-1 1-1-1a5.2 5.2 0 1 0-7.4 7.3L12 21l8.4-7.9a5.2 5.2 0 0 0 0-7.3Z"/>',
+ sliders:'<path d="M2 5h3m4 0h13M2 12h8m4 0h8M2 19h13m4 0h3"/><circle cx="7" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="17" cy="19" r="2"/>',
  filter:'<path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
  envelope:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
  friendChat:chatOutline,
@@ -350,7 +351,7 @@ function toggleDashboardEditing(){
   // Retain the sticky header, title container, toggle and Start/Resume DOM nodes.
   bar.className=nextBar.className;bar.setAttribute('aria-label',nextBar.getAttribute('aria-label'));
   const toggle=bar.querySelector('[data-action=dashboard-edit]'),nextToggle=nextBar.querySelector('[data-action=dashboard-edit]');
-  toggle.textContent=nextToggle.textContent;for(const name of ['aria-label','aria-expanded'])toggle.setAttribute(name,nextToggle.getAttribute(name));
+  syncEditToggle(toggle,nextToggle);
   bar.querySelector('.header-actions').replaceWith(nextBar.querySelector('.header-actions'));
   bar.querySelector('.training-compact-title')?.remove();bar.querySelector(':scope>#dashboard-preset-controls[hidden]')?.remove();
   const compact=nextBar.querySelector('.training-compact-title');if(compact)bar.querySelector('.header-actions').before(compact);
@@ -846,11 +847,22 @@ document.fonts?.ready.then(scheduleDashboardCharts);
 function trainingViews(){return workspaceFeatures().filter(f=>f.enabled);}
 function trainingTitle(view){return ({home:'Training',dashboard:'Training',goals:'Goals',templates:'Templates',weekly:'Weekly plan','core-analytics':'Basic Analytics','advanced-analytics':'Advanced Analytics',programming:'Programming',anatomy:'Muscle Visualizer',muscleMapping:'Muscle Mapping',setups:'Setups'})[view]||'Training';}
 function trainingStartPill(){const current=active();return button(current?'resume':'quick-start',current?'Resume':'Start','training-start-pill','data-dashboard-module="start-workout-pill" aria-label="'+(current?'Resume Workout':'Start Workout')+'"');}
+function syncEditToggle(toggle,next){
+ // Preserve the focused button while switching between the sliders and Done.
+ toggle.className=next.className;
+ toggle.replaceChildren(...next.childNodes);
+ for(const name of ['aria-label','aria-expanded'])toggle.setAttribute(name,next.getAttribute(name));
+}
 function trainingHeader() {
  const view=window.WorkoutPlanningUI?.getView()||'home',views=trainingViews(),dashboard=view==='dashboard',source=analyticsSource(),analyticsEditing=!!source&&state.analyticsEditing===source,editing=dashboard&&!!state.dashboardEditing,title=trainingTitle(view),switchable=views.length>1||views.length===1&&views[0].key!==(view==='weekly'?'templates':view);
  const trigger=(compact=false)=>switchable?button('training-views',`<span>${esc(title)}</span>${icon('chevron')}`,'training-view-trigger',`data-training-trigger="${compact?'compact':'large'}" tabindex="${compact?-1:0}" aria-label="${esc(title)} — switch Training view" aria-haspopup="dialog"`):esc(title);
  const p=prefs(),pill=dashboard&&p.coreDashboard&&p.dashboard.modules.includes('start-workout-pill'),preset=p.dashboard.presets.find(item=>item.id===p.dashboard.activePresetId);
- const left=dashboard?button('dashboard-edit',editing?'Done':'Edit','text-button',`aria-label="${editing?'Finish editing dashboard':'Customise dashboard'}" aria-expanded="${editing}" aria-controls="dashboard-preset-controls"`):source?button('analytics-edit',analyticsEditing?'Done':'Edit','text-button',`aria-label="${analyticsEditing?'Finish editing':'Customise'} ${title}" aria-expanded="${analyticsEditing}"`):view==='templates'?button('template-add','New','text-button','aria-label="Add template"'):'';
+ const arranging=editing||analyticsEditing;
+ const left=dashboard||source?window.WorkoutUI.button({
+  action:dashboard?'dashboard-edit':'analytics-edit',variant:arranging?'text':'icon',
+  html:arranging?'Done':icon('sliders'),
+  attributes:`aria-label="${arranging?'Finish editing':'Customise'} ${dashboard?'dashboard':esc(title)}" aria-expanded="${arranging}"${dashboard?' aria-controls="dashboard-preset-controls"':''}`
+ }):view==='templates'?button('template-add','New','text-button','aria-label="Add template"'):'';
  const heading=editing?button('dashboard-preset-manage',esc(preset?.name||'My dashboard'),'text-button dashboard-preset-title','aria-label="Manage dashboard presets" aria-haspopup="dialog"'):trigger();
  const starter=pill?`<div class="training-title-actions">${trainingStartPill()}${editing?iconButton('dashboard-module','trash','Remove Start pill','data-module="start-workout-pill" data-operation="remove"'):''}</div>`:'';
  return `<header class="page-top training-toolbar${editing||analyticsEditing?' is-editing':''}" aria-label="${editing?'Dashboard editing controls':analyticsEditing?title+' editing controls':'Training navigation'}"><div class="header-leading">${left}</div>${editing||analyticsEditing?'':`<div class="page-title training-compact-title" ${switchable?'role="heading" aria-level="1" inert':''} aria-hidden="true">${trigger(true)}</div>`}<div class="header-actions" ${editing?'id="dashboard-preset-controls"':''}>${editing?button('dashboard-preset-manage','Presets','text-button','aria-haspopup="dialog"')+iconButton('dashboard-add-widget','plus','Add widgets','aria-haspopup="dialog"'):analyticsEditing?button('analytics-widgets','Add widgets','text-button',`data-source="${source}" aria-label="Add ${title} widgets"`):mainHeaderActions()}</div>${dashboard&&!editing?'<div id="dashboard-preset-controls" hidden></div>':''}</header><div class="page-title-area training-title-area${view==='muscleMapping'?' mapping-title':''}${dashboard?' dashboard-title-area':''}${pill?' has-start-pill':''}${editing?' is-editing':''}"><h1 class="page-title-large training-title">${heading}</h1>${view==='muscleMapping'?'<span class="mapping-pro">PRO</span>'+button('mapping-review','Review','text-button','aria-label="Review mappings" aria-haspopup="dialog"'):''}${starter}</div>${syncMarkup()}`;
@@ -908,7 +920,7 @@ function toggleAnalyticsEditing(){
   const bar=$('#app .training-toolbar'),next=template.content.querySelector('.training-toolbar');
   bar.className=next.className;bar.setAttribute('aria-label',next.getAttribute('aria-label'));
   const toggle=bar.querySelector('[data-action=analytics-edit]'),nextToggle=next.querySelector('[data-action=analytics-edit]');
-  toggle.textContent=nextToggle.textContent;for(const name of ['aria-label','aria-expanded'])toggle.setAttribute(name,nextToggle.getAttribute(name));
+  syncEditToggle(toggle,nextToggle);
   bar.querySelector('.header-actions').replaceWith(next.querySelector('.header-actions'));bar.querySelector('.training-compact-title')?.remove();
   const compact=next.querySelector('.training-compact-title');if(compact)bar.querySelector('.header-actions').before(compact);
   window.WorkoutMotion.bindHeader(bar);toggle.focus({preventScroll:true});
@@ -916,9 +928,9 @@ function toggleAnalyticsEditing(){
 }
 function refreshWidgetControls(){const snap=focusSnapshot(),scroll=$('.sheet-content')?.scrollTop||0;render();renderModal();restoreFocus(snap);if($('.sheet-content'))$('.sheet-content').scrollTop=scroll;}
 function analyticsWidgetManager(source){const D=window.WorkoutDashboard,p=prefs(),selected=p.analyticsWidgets[source],widgets=D.widgets(source),ordered=[...selected.map(id=>widgets.find(w=>w.id===id)),...widgets.filter(w=>!selected.includes(w.id))];if(!widgets.length)return '<p class="sheet-note">No widgets available yet.</p>';return `<p class="sheet-note">Choose widgets for ${source==='basic'?'Basic':'Advanced'} Analytics. Dashboard placement is independent. Drag a handle or use the arrows to reorder.</p><div class="settings-group" data-reorder-list="analytics-${source}">${ordered.map(w=>{const i=selected.indexOf(w.id),on=i>=0;return `<article class="analytics-widget-choice" data-widget-choice="${w.id}" ${on?`data-reorder-key="${w.id}"`:""}><label class="setting-toggle"><span><strong>${w.name}</strong><small>${w.description}</small></span><span class="core-switch"><input type="checkbox" role="switch" aria-label="Show ${w.name}" data-focus="widget-${source}-${w.id}" data-widget-visible="${w.id}" data-widget-source="${source}" ${on?'checked':''}><span class="core-switch-track" aria-hidden="true"></span></span></label><div class="row">${on?reorderHandle(w.name)+iconButton('analytics-widget-move','up','Move '+w.name+' up',`data-widget="${w.id}" data-source="${source}" data-direction="-1" ${i===0?'disabled':''}`)+iconButton('analytics-widget-move','down','Move '+w.name+' down',`data-widget="${w.id}" data-source="${source}" data-direction="1" ${i===selected.length-1?'disabled':''}`):''}${button('widget-to-dashboard',p.dashboard.modules.includes(w.id)?'On Dashboard':'Add to Dashboard','text-button',`data-widget="${w.id}" ${p.dashboard.modules.includes(w.id)||p.analyticsArchive[w.id]||!p.coreDashboard||!D.available(w,p)?'disabled':''}`)}</div></article>`;}).join('')}</div><p class="sheet-note">Enable Dashboard to add widgets. Source plugins can stay off. Choices save on this device.</p>`;}
-function coreAnalytics(){const ids=prefs().analyticsWidgets.basic;return `<section class="core-analytics analytics-widgets" aria-label="Basic Analytics">${!ids.length?'<p class="empty compact">No widgets added. Use Edit, then Add widgets.</p>':''}${window.WorkoutBasicAnalyticsUI.render(all('sessions'),all('exercises'),ids)}</section>`;}
+function coreAnalytics(){const ids=prefs().analyticsWidgets.basic;return `<section class="core-analytics analytics-widgets" aria-label="Basic Analytics">${!ids.length?'<p class="empty compact">No widgets added. Tap the sliders, then Add widgets.</p>':''}${window.WorkoutBasicAnalyticsUI.render(all('sessions'),all('exercises'),ids)}</section>`;}
 function analyticsWidgetSettingsButton(id,name){return button('analytics-widget-settings','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>','basic-icon analytics-widget-settings',`data-widget="${id}" aria-label="Settings for ${esc(name)}"`);}
-function advancedAnalytics(){const D=window.WorkoutDashboard,ids=prefs().analyticsWidgets.advanced;return `<section class="core-analytics analytics-widgets" aria-label="Advanced Analytics"><div class="dashboard-modules">${!D.widgets('advanced').length?'<p class="empty compact">No widgets available yet.</p>':ids.length?ids.map(id=>{const w=D.modules.find(w=>w.id===id);return `<article class="dashboard-module analytics-widget-unit dashboard-size-${D.widgetSize(id,prefs().analyticsWidgetSizes?.advanced)}" data-analytics-widget-id="${id}"><header><h3>${w.name}</h3>${analyticsWidgetSettingsButton(id,w.name)}</header>${window.WorkoutAnalyticsUI.renderWidget(id,state.store)}</article>`;}).join(''):'<p class="empty compact">No widgets added. Use Edit, then Add widgets.</p>'}</div></section>`;}
+function advancedAnalytics(){const D=window.WorkoutDashboard,ids=prefs().analyticsWidgets.advanced;return `<section class="core-analytics analytics-widgets" aria-label="Advanced Analytics"><div class="dashboard-modules">${!D.widgets('advanced').length?'<p class="empty compact">No widgets available yet.</p>':ids.length?ids.map(id=>{const w=D.modules.find(w=>w.id===id);return `<article class="dashboard-module analytics-widget-unit dashboard-size-${D.widgetSize(id,prefs().analyticsWidgetSizes?.advanced)}" data-analytics-widget-id="${id}"><header><h3>${w.name}</h3>${analyticsWidgetSettingsButton(id,w.name)}</header>${window.WorkoutAnalyticsUI.renderWidget(id,state.store)}</article>`;}).join(''):'<p class="empty compact">No widgets added. Tap the sliders, then Add widgets.</p>'}</div></section>`;}
 
 
 async function openGoalManager({id=null}={}){
