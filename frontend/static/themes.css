@@ -164,17 +164,17 @@ html[data-color-scheme] .profile-merge-part{
  box-shadow:none;
 }
 
-/* History, library and Social cards share flat surfaces and theme corners. */
-html[data-color-scheme][data-appearance-theme] :is(.history-card.history-menu-card,.library-group,.social-surface){
+/* History, library, Ask Axo and Social cards share flat surfaces and theme corners. */
+html[data-color-scheme][data-appearance-theme] :is(.history-card.history-menu-card,.library-group,.social-surface,.ask-card){
  border:0;
  border-radius:var(--card-radius,18px);
  background:var(--deep);
  box-shadow:none;
 }
-html[data-color-scheme=light][data-appearance-theme] :is(.history-card.history-menu-card,.library-group,.social-surface){
+html[data-color-scheme=light][data-appearance-theme] :is(.history-card.history-menu-card,.library-group,.social-surface,.ask-card){
  background:var(--raised);
 }
-html[data-theme-collection=new][data-color-scheme] :is(.history-card.history-menu-card,.library-group,.social-surface){
+html[data-theme-collection=new][data-color-scheme] :is(.history-card.history-menu-card,.library-group,.social-surface,.ask-card){
  border-radius:var(--theme-card-radius);
 }
 .history-card.history-menu-card>.history-card-open{border-radius:inherit}

@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261226-ask-axo-4';
+const APP_RELEASE='20261226-axo-cards-3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -44,7 +44,7 @@ const icons = {
  dashboard:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
  settings:'<path d="M18.652 9.245L19.043 10.503L21.136 10.553L21.136 13.447L19.043 13.497L18.652 14.755L18.038 15.921L19.483 17.437L17.437 19.483L15.921 18.038L14.755 18.652L13.497 19.043L13.447 21.136L10.553 21.136L10.503 19.043L9.245 18.652L8.079 18.038L6.563 19.483L4.517 17.437L5.962 15.921L5.348 14.755L4.957 13.497L2.864 13.447L2.864 10.553L4.957 10.503L5.348 9.245L5.962 8.079L4.517 6.563L6.563 4.517L8.079 5.962L9.245 5.348L10.503 4.957L10.553 2.864L13.447 2.864L13.497 4.957L14.755 5.348L15.921 5.962L17.437 4.517L19.483 6.563L18.038 8.079Z"/><circle cx="12" cy="12" r="3.2"/>',
  bars:'<path d="M4 20V11h4v9M10 20V4h4v16M16 20V8h4v12"/>', trend:'<path d="M3 3v18h18M6 15l5-5 4 3 6-8M17 5h4v4"/>', anatomy:'<path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1" /><path d="M15 14a5 5 0 0 0-7.584 2" /><path d="M9.964 6.825C8.019 7.977 9.5 13 8 15" />',
- pin:'<path d="m9 3 6 0-1 6 4 4v2H6v-2l4-4ZM12 15v6"/>',
+ bookmark:'<path d="M5.5 5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16L12 16.7 5.5 21Z"/>', pin:'<path d="m9 3 6 0-1 6 4 4v2H6v-2l4-4ZM12 15v6"/>',
  plus:'<path d="M12 5v14M5 12h14"/>', close:'<path d="m6 6 12 12M18 6 6 18"/>', check:'<path d="m5 12 4 4L19 6"/>',
  history:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>', dumbbell:'<path d="M6 5v14M3 8v8M18 5v14M21 8v8M6 12h12"/>',
  more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',

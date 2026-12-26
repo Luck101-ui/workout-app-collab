@@ -9,11 +9,11 @@ location: "Ask Axo"
 
 ## Choose a routine
 
-Tap a question and choose your answers. Axo can use a goal from setup. Tap the pencil beside an answer to change it. Review the equipment, days and suggested workout. Both beginner plans use three days. For other schedules you can preview one workout. Everyday functional strength is included offline. Push / Pull / Legs needs a one-time download.
+Tap a question and choose your answers. Axo can use a goal from setup. Tap the summary bubble to review your answers. The pencil beside each answer lets you change it. Review the equipment, days and suggested workout. Both beginner plans use three days. For other schedules you can preview one workout. Everyday functional strength is included offline. Push / Pull / Legs needs a one-time download.
 
 ## Start or save
 
-Tap a day to see its exercises. Start workout opens just that session. Save plan adds the week to Training. Axo shows your own copy once saved. Tap an exercise for a short description and its details.
+Tap See my week and choose a day. Tap an exercise to expand its targets and description. Start workout opens just the selected session. The bookmark beside the workout title saves the weekly plan to Training. A filled bookmark means you’re viewing a saved plan. Single workouts have no bookmark.
 
 ## Return to a question
 

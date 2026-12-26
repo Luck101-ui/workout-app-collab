@@ -68,66 +68,104 @@
 }
 .ask-answer .icon-button {color: var(--muted)}
 .ask-answer .icon {width: 16px; height: 16px}
-.ask-card {
-  padding: 10px 14px 14px;
-  background: var(--raised);
-  border-radius: var(--card-radius, 14px);
+.ask-review summary {cursor:pointer; list-style:none}
+.ask-review summary::-webkit-details-marker {display:none}
+.ask-review summary span {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  max-width:100%;
+  font-size:.94rem;
 }
-.ask-card-title, .ask-actions, .ask-days, .ask-replies {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+.ask-review[open] summary .icon {transform:rotate(180deg)}
+.ask-review[open] > * + * {margin-top:14px}
+.ask-review + p {font-size:1.06rem; margin-top:4px}
+
+/* The shared History and library surface in themes.css owns the card colour and corners. */
+.ask-card {padding:16px; min-width:0}
+.ask-card-title {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  justify-content:space-between;
+  margin-bottom:12px;
 }
-.ask-card-title {justify-content: space-between; margin-bottom: 4px; min-height: 44px}
-.ask-card-title h2 {font-size: 1.06rem}
-.ask-days {gap: 2px}
-.ask-days .text-button {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 4px 7px;
-  font-size: .875rem;
-  color: var(--muted);
+.ask-card-title > div {min-width:0}
+.ask-card-title h2 {font-size:1.19rem; letter-spacing:-.025em}
+.ask-meta {font-size:.875rem; color:var(--muted); margin-top:3px; line-height:1.4}
+.ask-card-title :is(.icon-button,.ask-saved) {
+  display:grid;
+  place-items:center;
+  flex:0 0 44px;
+  height:44px;
+  margin-inline-end:-8px;
+  color:var(--muted);
 }
-.ask-days [aria-pressed=true] {
-  font-weight: 700;
-  color: var(--blue);
-  background: var(--blue-soft);
-  border-radius: var(--control-radius, 12px);
-}
-.ask-week {padding: 0; list-style: none}
-.ask-week li {display: flex; gap: 10px; padding-block: 6px}
-.ask-week strong {flex: 0 0 7em}
-.ask-card ul {padding: 0; list-style: none}
+.ask-card-title .icon {width:21px; height:21px}
+.ask-saved .icon {fill:currentColor}
+.ask-card ul {padding:0; list-style:none}
 .ask-card li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 44px;
-  border-top: 1px solid var(--line);
+  border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);
 }
-.ask-card li .text-button {
-  color: var(--text);
-  text-align: start;
-  min-height: 44px;
-  padding: 6px 0;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  white-space: normal;
-  font-weight: 450;
+.ask-card, .ask-card li, .ask-week {
+  scroll-margin-block:calc(var(--safe-top) + 64px) calc(var(--ask-bottom) + 92px);
 }
-.ask-card li > span {flex: none; color: var(--muted); font-size: .875rem}
-.ask-actions {margin-top: 10px}
-.ask-actions button {
-  flex: 1 1 auto;
-  gap: 6px;
-  align-items: center;
-  justify-content: center;
-  display: flex;
+.ask-card :is(.ask-move,[data-kind=explain]) {
+  display:flex;
+  width:100%;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  text-align:start;
+  color:var(--text);
+  min-height:45px;
+  font-weight:400;
+  font-size:.95rem;
+  padding:7px 0;
+  line-height:1.35;
 }
-.ask-actions .icon {width: 17px; height: 17px}
-.ask-card p {margin-top: 12px; font-size: .94rem}
+.ask-card li > :is(button,.ask-move) > span:first-child {flex:1; min-width:0}
+.ask-card li > :is(button,.ask-move) > span + span {
+  color:var(--muted);
+  font-size:.875rem;
+  font-variant-numeric:tabular-nums;
+  text-align:end;
+  max-width:45%;
+}
+.ask-card li .icon {width:15px; height:15px; transform:rotate(-90deg)}
+.ask-card [data-kind=explain] .icon {color:var(--muted)}
+.ask-card [aria-expanded=true] .icon {transform:none}
+.ask-card > p {margin-top:12px; font-size:.94rem}
+.ask-info {font-size:.9rem; color:var(--muted); line-height:1.45; padding-bottom:4px}
+.ask-info p {margin-top:5px}
+.ask-info .text-button {padding-inline:0}
+.ask-actions .primary {
+  margin-top:12px;
+  display:flex;
+  width:100%;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:48px;
+  border-radius:var(--control-radius,12px);
+}
+.ask-actions .icon {width:16px; height:16px; fill:currentColor}
+.ask-week {display:grid; gap:3px}
+.ask-week button {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 10px;
+  min-width:0;
+  text-align:start;
+  color:var(--text);
+  border-radius:var(--control-radius,10px);
+}
+.ask-week strong {flex:0 0 6.25em; white-space:nowrap}
+.ask-week span {min-width:0}
+.ask-week [aria-pressed=true] {background:var(--blue-soft); color:var(--blue)}
+.ask-replies {display:flex; align-items:center; gap:8px}
 .ask-footer {
   position: sticky;
   bottom: var(--ask-bottom);
@@ -136,7 +174,12 @@
   z-index: 2;
 }
 .ask-footer .ask-options {padding-bottom: 12px; max-height: 42dvh; overflow-y: auto}
-.ask-replies {flex-wrap: nowrap}
+/* Once a workout is available, keep follow-up questions secondary to Start. */
+.ask-thread:has(.ask-card) + .ask-footer .ask-replies button {
+  background:none;
+  color:var(--muted);
+  font-weight:500;
+}
 .ask-replies .icon-button {
   border-radius: 50%;
   background: var(--surface);
@@ -163,5 +206,4 @@
 @media (max-width: 370px) {
   .ask-screen > .page-top .page-title {font-size: 1rem}
   .ask-card {padding-inline: 10px}
-  .ask-actions button {padding-inline: 9px}
 }
