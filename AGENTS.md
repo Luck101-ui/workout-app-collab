@@ -38,4 +38,4 @@ Use `WorkoutUI` for new button/app/planner sheet markup. Preserve feature event 
 
 Run `python3 -B ui/audit.py`, `python3 -B ui/check.py` and relevant browser tests. The immutable shell builder includes the audit gate. Preserve current appearance and behaviour unless the task requests a change. The synthetic gallery is a development aid and must not read or modify workout records.
 
-Use README.md as the entry point. Update docs and VERSION_HISTORY.md as applicable. Collaborator clones and automated checks stop at local testing. Never publish, sign or install from a collaborator checkout.
+Use README.md as the entry point. Update docs and VERSION_HISTORY.md as applicable. 
