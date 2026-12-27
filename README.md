@@ -22,7 +22,7 @@ Training → Muscle Mapping has My exercises and Full library tabs. Filter by Al
 
 Use `npm run build:web` for a browser preview and `npm run test:web` for focused checks. The [release policy](SOURCE_CONTROL.md) makes the web app the default destination during owner-authorized tasks. Updating Workout Local requires a separate request. A browser update does not sync workouts with the iPhone database.
 
-In active workouts, tap the RIR cell beside Reps to record reps in reserve. Enable RIR in Settings → Workout settings.
+In active workouts, tap the RIR cell beside Reps to open the RiR keypad. Choose a preset, tap +½, or enter a custom value. Enable RIR in Settings → Workout settings.
 
 In the set pad, Execution opens ROM and Focus for the current set. Choose a row to edit it. The right-hand controls stay in place while either list is open.
 

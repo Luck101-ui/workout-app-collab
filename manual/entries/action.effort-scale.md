@@ -2,9 +2,9 @@
 id: "action.effort-scale"
 title: "Choose effort scale"
 category: "Workout logging"
-help: true
+help: false
 location: "Workout editor"
+listed: false
+aliasOf: "action.set-effort"
 ---
-# Choose effort scale
-
-Use RPE for how hard the set felt, or RIR for the repetitions you estimate were still possible. Only enabled scales are offered.
+See Set effort for the current keypad.

@@ -15,7 +15,7 @@ function harness(initial={exercises:[],templates:[],sessions:[]}){
  let source=fs.readFileSync(require('node:path').resolve(__dirname,'..')+'/static/app.js','utf8');
  const ending=/boot\(\);\n\}\)\(\);\s*$/;
  assert(ending.test(source),'Unable to expose frontend fixture hooks');
- source=source.replace(ending,`window.fixture={state, openEditor, beginPlannedWorkout, plannedTargetMarkup, renderStart, renderEditor, renderExerciseCard, renderBottom, renderHistory, freshInstances, beginWorkout, doAction, submitForm, prepareForAppUpdate, newSet, formatSet, effortLabel, openEffort, modalMarkup, exerciseDetail, configure(s){store=s;state.store=s.getState();}};\n})();`);
+ source=source.replace(ending,`window.fixture={state, openEditor, beginPlannedWorkout, plannedTargetMarkup, renderStart, renderEditor, renderExerciseCard, renderBottom, renderHistory, freshInstances, beginWorkout, doAction, submitForm, prepareForAppUpdate, newSet, formatSet, effortLabel, modalMarkup, exerciseDetail, configure(s){store=s;state.store=s.getState();}};\n})();`);
  vm.runInContext(source,context);
  context.window.WorkoutPlanner=require('../static/planner.js');
  const t=context.window.fixture;let data={plans:[],phases:[],...copy(initial),pending:0,online:true,syncing:false,error:'',conflict:null};const writes=[];
@@ -28,10 +28,6 @@ function session(){return {id:'session-one',name:'Existing Workout',notes:'Exist
 function template(){return {id:'template-one',name:'Existing Routine',folder:'Strength',notes:'Plan note',archived:false,exercises:[{...instance(),sets:instance().sets.map(s=>({...s,completed:false,completed_at:null}))}],version:1};}
 function exercise(){return {id:'bench',name:'Bench & Press',body_part:'Chest',category:'Barbell',measurement:'weight_reps',notes:'Library note',archived:false,version:1};}
 function effortSession(){const s=session();s.exercises[0].sets[0].effort={scale:'rpe',value:9.5};s.exercises[0].sets[0].target_effort={scale:'rir',value:2};return s;}
-function open(h,field='effort'){h.t.openEditor('session',h.data.sessions[0]);h.t.openEffort('instance-one','set-1',field);}
-function select(h,value){return h.t.doAction('effort-preset',{dataset:{value:String(value)}});}
-function save(h,value){return h.t.submitForm({id:'effort-form',values:{effort_value:String(value)}});}
-
 function dayPlan(){const e=instance();e.muscle_roles=[{muscle:'chest',role:'direct'},{muscle:'triceps',role:'assisting'}];e.sets=e.sets.slice(1).map(s=>({...s,completed:false,completed_at:null,target_effort:{scale:'rir',value:2},target_reps:{min:8,max:12},effort:null}));return {id:'plan-2026-11-23',date:'2026-11-23',time:'18:00',utc_offset_minutes:480,name:'Monday plan',notes:'Original cue',archived:false,exercises:[e],version:1};}
 test('starting a day uses existing logger, empty actuals and independent original targets',async()=>{
  const plan=dayPlan(),h=harness({exercises:[exercise()],templates:[],sessions:[],plans:[plan],phases:[]});

@@ -29,6 +29,8 @@ function init({context,toast,positionMenu}){
  const grid=dock.querySelector('.set-pad-keys'),rail=dock.querySelector('.set-pad-rail'),strip=dock.querySelector('.set-pad-effort-strip');
  const findKey=name=>dock.querySelector('[data-key="'+name+'"]');
  const announce=msg=>{dock.querySelector('.set-pad-status').textContent=msg;};
+ let ratingEntry=null; // Direct entry keeps the field identity when saving redraws the badge.
+ const currentContext=()=>input&&context(input,menu,ratingEntry?.field);
  let executionPage='';
  let enteringRir=false,replaceRir=false;
  let rirDraft=''; // null means Unsure; an empty field clears the rating.
@@ -53,7 +55,10 @@ function init({context,toast,positionMenu}){
   const owner=editor||closingOwner,trigger=menu,previous=input,run=++lifecycle;
   closingOwner=owner;dock.inert=true;touchEntry=false;readout.remove();cancelAnimationFrame(frame);
   previous?.classList.remove('set-pad-active');previous?.removeAttribute('aria-controls');
-  input=editor=menu=null;layout='';
+  const restore=ratingEntry&&previous?.closest('.set-row');
+  const restoreFocus=restore&&(dock.contains(document.activeElement)||document.activeElement===document.body);
+  if(restoreFocus)(restore.querySelector('[data-effort-field="'+ratingEntry.field+'"]')||restore.querySelector('.set-number'))?.focus({preventScroll:true});
+  input=editor=menu=ratingEntry=null;layout='';
   if(trigger){trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true});positionMenu();}
   if(previous&&(document.activeElement===previous||document.activeElement===previous.parentElement))document.activeElement.blur();
   const finish=()=>{
@@ -86,11 +91,12 @@ function init({context,toast,positionMenu}){
  window.addEventListener('resize',scheduleFit);
  window.visualViewport?.addEventListener('resize',scheduleFit);
  if(window.ResizeObserver)new ResizeObserver(scheduleFit).observe(dock);
- function open(el,touch=false,trigger=null){
+ function open(el,touch=false,trigger=null,ratingButton=null){
   if(!el?.isConnected||!context(el,trigger))return;
   const detail=trigger?.dataset.action.slice(4);
   if(trigger&&menu&&input===el){press(detail);return;}
   menu=trigger;
+  ratingEntry=ratingButton?{field:ratingButton.dataset.effortField,scale:ratingButton.dataset.effortScale}:null;
   const entering=!dock.isConnected||!!closingOwner;
   lifecycle++;dock.inert=false;
   if(closingOwner){closingOwner.classList.remove('has-set-pad');closingOwner.style.removeProperty('--set-pad-space');closingOwner.querySelector('.set-pad-hide-extra')?.remove();closingOwner=null;}
@@ -108,7 +114,11 @@ function init({context,toast,positionMenu}){
    input.classList.add('set-pad-active');input.setAttribute('aria-controls',dock.id);
    editor.classList.add('has-set-pad');
    if(dock.parentNode!==document.body)document.body.append(dock);
-   draw();showNumber();
+   if(ratingEntry){
+    press('effort');
+    findKey('custom')?.focus({preventScroll:true});
+    if(!findKey('custom'))findKey('effort')?.focus({preventScroll:true});
+   }else{draw();showNumber();}
   }
   fit();
   if(entering)window.WorkoutMotion?.enter(dock,'keypad','keypad-sheet');
@@ -158,7 +168,8 @@ function init({context,toast,positionMenu}){
  }
  function bump(ctx,scale,sign){
   const [amount,min,max]=step(scale);
-  const old=mode==='effort'?ctx.set[ctx.effortField]?.value:input.value;
+  const saved=ctx.set[ctx.effortField];
+  const old=mode==='effort'?(saved?.scale===scale?saved.value:null):input.value;
   const value=Math.max(min,Number(old||0)+sign*amount);
   if(value>max)return;
   if(mode==='effort')rate(ctx,scale,value);
@@ -184,6 +195,7 @@ function init({context,toast,positionMenu}){
  }
  function effortChoices(scale){
   const choices=scale==='rir'?[0,1,2,3,4,5]:[5,6,6.5,7,7.5,8,8.5,9,9.5,10];
+  if(scale==='rpe'&&ratingEntry)choices.push(1,1.5,2,2.5,3,3.5,4,4.5,5.5);
   return choices.map(v=>key('rate-'+v,scale==='rir'?'<span>'+v+'</span>':v,scale.toUpperCase()+' '+v)).join('');
  }
  function effortHint(rating,scale,target){
@@ -225,16 +237,17 @@ function init({context,toast,positionMenu}){
 
  // Preserve the pressed DOM node during rapid entry, including consecutive +/- taps.
  function draw(){
-  const ctx=input&&context(input,menu);
+  const ctx=currentContext();
   if(!ctx){close();return;}
   if(menu){
    const card=menu.closest('.quick-card');
    const current=[...card.querySelectorAll('.set-detail-control')].find(b=>b.dataset.action==='set-'+mode);
    if(current){menu.setAttribute('aria-expanded','false');menu=current;menu.setAttribute('aria-expanded','true');}
   }
-  const {set,effortField}=ctx,p=T.preferences(),rating=set[effortField];
+  const {set,effortField}=ctx,p=T.preferences(),saved=set[effortField];
   const target=effortField==='target_effort';
-  const scale=rating&&!T.scales().includes(rating.scale)?null:T.scale(rating?.scale);
+  const scale=saved&&!T.scales().includes(saved.scale)?null:T.scale(ratingEntry?.scale||saved?.scale);
+  const rating=saved?.scale===scale?saved:null;
   const rirMode=mode==='effort'&&scale==='rir';
   const features=[scale&&'effort',p.tempoEnabled&&'tempo',p.executionEnabled&&'execution'].filter(Boolean);
   const extra=p.advancedSetMeasures;
@@ -267,8 +280,10 @@ function init({context,toast,positionMenu}){
    const value=rating?' '+(rating.value??'?'):'';
    const effort=findKey('effort');
    effort.textContent=scale==='rir'?label:label+value;
+   const other=ratingEntry&&mode==='effort'&&T.scales().find(v=>v!==scale);
+   if(other){const hint=document.createElement('small');hint.textContent='Use '+other.toUpperCase();effort.append(hint);}
    if(target)effort.insertAdjacentHTML('afterbegin','<small>Target</small>');
-   effort.setAttribute('aria-label',(target?'Target ':'')+label+value);
+   effort.setAttribute('aria-label',(target?'Target ':'')+label+value+(other?', switch to '+other.toUpperCase():''));
   }
   if(p.tempoEnabled&&findKey('tempo')){
    const b=findKey('tempo');b.textContent='Tempo';
@@ -347,9 +362,9 @@ function init({context,toast,positionMenu}){
   findKey('next').innerHTML=mode==='tempo'?'Apply':mode==='number'&&following()?'Next'+icon('next'):'Done';
  }
  function press(k){
-  const ctx=input&&context(input,menu);
+  const ctx=currentContext();
   if(!ctx){close();return;}
-  const {set,effortField}=ctx,scale=T.scale(set[effortField]?.scale);
+  const {set,effortField}=ctx,scale=T.scale(ratingEntry?.scale||set[effortField]?.scale);
   const rirMode=mode==='effort'&&scale==='rir';
   if(rirMode&&enteringRir&&['apply-rir','custom','next','effort','tempo','execution'].includes(k)){
    if(rirDraft!==''&&!validRir()){toast('Enter 0 to 10 in half steps.');return;}
@@ -358,6 +373,12 @@ function init({context,toast,positionMenu}){
    if(k==='apply-rir'||k==='custom'||k==='next'){draw();return;}
   }
   if(k==='hide'||k==='dismiss'){close();return;}
+  if(k==='effort'&&mode==='effort'&&ratingEntry&&T.scales().length>1){
+   ratingEntry.scale=T.scales().find(v=>v!==scale);
+   const saved=set[effortField]?.scale===ratingEntry.scale?set[effortField]:null;
+   rirDraft=saved?.status==='uncertain'?null:String(saved?.value??'');
+   draw();findKey('effort').focus({preventScroll:true});scheduleFit();return;
+  }
   if(k==='next'){
    if(mode==='execution'){close();return;}
    if(mode==='number'){
@@ -371,7 +392,7 @@ function init({context,toast,positionMenu}){
   }else if(['effort','tempo','execution'].includes(k)){
    if(k==='effort'&&mode!=='effort'&&scale==='rir'){
     enteringRir=false;
-    const rating=set[effortField];
+    const rating=set[effortField]?.scale===scale?set[effortField]:null;
     rirDraft=rating?.status==='uncertain'?null:String(rating?.value??'');
    }
    executionPage='';
@@ -413,7 +434,7 @@ function init({context,toast,positionMenu}){
    ctx.save('execution_focus',value);announce(T.executionLabel(value)||'Execution cleared');
    if(executionPage){navigateExecution('');return;}
   }
-  if(menu&&mode==='number'){close();return;}
+  if((menu||ratingEntry)&&mode==='number'){close();return;}
   draw();scheduleFit();
  }
 
@@ -501,7 +522,11 @@ function init({context,toast,positionMenu}){
   if(!input||e.isComposing)return;
   const virtual=touchEntry&&e.target===input.parentElement;
   if(mode==='effort'&&enteringRir&&!e.metaKey&&!e.altKey&&!e.ctrlKey){
-   if(e.key==='Escape'){e.preventDefault();enteringRir=false;const ctx=context(input,menu),rating=ctx.set[ctx.effortField];rirDraft=rating?.status==='uncertain'?null:String(rating?.value??'');draw();return;}
+   if(e.key==='Escape'){
+    e.preventDefault();enteringRir=false;
+    const ctx=currentContext(),saved=ctx?.set[ctx.effortField],rating=saved?.scale==='rir'?saved:null;
+    rirDraft=rating?.status==='uncertain'?null:String(rating?.value??'');draw();return;
+   }
    if(/^[0-9.,]$/.test(e.key)||e.key==='Backspace'||e.key==='Enter'){
     e.preventDefault();press(e.key==='Enter'?'apply-rir':e.key==='Backspace'?'erase':e.key===','?'.':e.key);return;
    }
@@ -512,7 +537,7 @@ function init({context,toast,positionMenu}){
   if(e.key==='Escape'){
    e.preventDefault();
    if(mode==='execution'&&executionPage){e.stopImmediatePropagation();navigateExecution('');return;}
-   if(menu||mode==='number')close();else{enteringRir=false;mode='number';draw();if(input)(touchEntry?input.parentElement:input).focus({preventScroll:true});}
+   if(menu||ratingEntry||mode==='number')close();else{enteringRir=false;mode='number';draw();if(input)(touchEntry?input.parentElement:input).focus({preventScroll:true});}
   }else if((e.target===input||virtual)&&e.key==='Enter'){e.preventDefault();press('next');}
  },true);
  const ownsFocus=el=>input&&(menu&&menu.closest('.quick-card')?.contains(el)||el===input||el===input.parentElement||isPad(el));
@@ -522,7 +547,7 @@ function init({context,toast,positionMenu}){
    requestAnimationFrame(()=>{if(input&&!ownsFocus(document.activeElement))close();});
   }
  });
- return {close,openDetail:(el,trigger)=>open(el,false,trigger)};
+ return {close,openDetail:(el,trigger)=>open(el,false,trigger),openRating:(el,button)=>open(el,false,null,button)};
 }
 window.WorkoutKeypad={init};
 })();

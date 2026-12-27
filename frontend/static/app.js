@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261227-rir-column-3';
+const APP_RELEASE='20261227-effort-keypad-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1090,11 +1090,7 @@ function previousSetSheet(m){
  const set=m.previous,details=[['Execution',T.executionLabel(set.execution_focus,true)],['Tempo',set.tempo],['Effort',effortLabel(set.effort)],['Target effort',effortLabel(set.target_effort)]].filter(([,value])=>value);
  return sheet('Previous set',`<p class="previous-set-exercise">${esc(m.exerciseName)}</p><p class="previous-set-result">${esc(formatSet(set,m.measurement,false))}</p>${details.length?`<dl class="previous-set-details">${details.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`:''}`);
 }
-function effortDraft(value){const scale=T.scale(value?.scale),same=scale===value?.scale;return {scale,value:same&&value?.value!=null?String(value.value):'',uncertain:same&&value?.status==='uncertain',dirty:false,clear:false};}
 function defaultEffortField(isTemplate=false){return isTemplate||T.preferences().effortEntry==='target'?'target_effort':'effort';}
-function openEffort(exId,setId,field,initialScale){const ed=state.editor,s=exerciseInEditor(exId)?.sets.find(v=>v.id===setId);if(!ed||ed.readonly||!s||!T.scales().length)return;field=ed.kind==='template'?'target_effort':['effort','target_effort'].includes(field)?field:defaultEffortField();const drafts={effort:effortDraft(s.effort),target_effort:effortDraft(s.target_effort)};
- if(!s[field]&&initialScale==='rir'&&T.preferences().rirEnabled)drafts[field].scale='rir';
- openModal({type:'effort',exId,setId,field,returnTo:state.modal?.type==='set-options'?state.modal:null,drafts});}
 function hasRirColumn(ed,ex){
  return ed.kind==='session'&&ed.entity.status==='active'&&T.preferences().rirEnabled&&['weight_reps','reps','weighted_bodyweight','assisted_bodyweight'].includes(ex.measurement);
 }
@@ -1106,15 +1102,9 @@ function setEffortMarkup(ex,set,index,readonly,isTemplate,inColumn=false){
  return `<div class="set-effort ${fields.length?'has-effort':'empty-effort'} ${readonly?'readonly-effort':''}">${entry}${fields.map(field=>{
   const rating=set[field],target=field==='target_effort',label=(target?'Target ':'')+effortLabel(rating),visible=target||inColumn&&rating.scale!=='rir'?label:rating.status==='uncertain'?'?':fmt(rating.value),classes='effort-tag '+(target?'effort-target':'effort-rating');
   const description=`Set ${index+1} ${target?'target':'logged effort'}: ${label}${rating.status==='uncertain'?' · Unsure':''}`,accessible=`aria-label="${esc(description)}" title="${esc(description)}"`;
-  return readonly||!T.scales().includes(rating.scale)?`<span class="${classes}" role="img" ${accessible}>${esc(visible)}</span>`:button('set-effort',esc(visible),classes,`${attrs} data-effort-field="${field}" ${accessible}`);
+  return readonly||!T.scales().includes(rating.scale)?`<span class="${classes}" role="img" ${accessible}>${esc(visible)}</span>`:button('set-effort',esc(visible),classes,`${attrs} data-effort-field="${field}" data-effort-scale="${rating.scale}" ${accessible}`);
  }).join('')}</div>`;
 }
-function effortSheet(m){
- const ex=exerciseInEditor(m.exId),set=ex?.sets.find(v=>v.id===m.setId);if(!set)return sheet('Set effort','<p>This set is no longer available.</p>');
- const draft=m.drafts[m.field],scale=draft.scale==='rir'?'rir':'rpe',minimum=scale==='rpe'?1:0,choices=scale==='rpe'?[6,7,7.5,8,8.5,9,9.5,10]:[0,.5,1,1.5,2,3,4,5];
- return sheet(`Set ${ex.sets.indexOf(set)+1} ${m.field==='target_effort'?'target effort':'effort'}`,`<form id="effort-form">${T.scales().length>1?`<div class="segmented effort-scales" role="group" aria-label="Effort scale">${T.scales().map(type=>button('effort-scale',type.toUpperCase(),scale===type?'selected':'',`data-scale="${type}" aria-pressed="${scale===type}"`)).join('')}</div>`:''}<label class="field effort-value-label"><span class="visually-hidden">${scale==='rir'?'Reps in reserve':'RPE rating'}</span><input name="effort_value" type="number" inputmode="decimal" min="${minimum}" max="10" step="0.5" value="${esc(draft.value)}" placeholder="Optional" data-effort-input data-focus="effort-value"></label><div class="effort-presets">${choices.map(value=>button('effort-preset',fmt(value),String(value)===draft.value?'selected':'',`data-value="${value}" aria-label="${scale.toUpperCase()} ${value}"`)).join('')}</div>${m.field==='effort'?button('effort-uncertain','Unsure','effort-uncertain secondary full',`aria-pressed="${!!draft.uncertain}"`):''}${draft.uncertain?'<p class="sheet-note" role="status">Unsure selected. No numeric rating will be saved.</p>':''}<div class="effort-actions">${button('effort-clear',m.field==='target_effort'?'Clear target':'Clear rating','text-button')}<button class="primary" type="submit">Save Effort</button></div></form>`);
-}
-
 function libraryExerciseName(e) {
  const match=e.name.match(/^(.*?)(\s+\(([^()]+)\))$/);
  return match&&match[3].toLocaleLowerCase()===String(e.category||'').toLocaleLowerCase()?`${esc(match[1])}<span class="exercise-equipment">${esc(match[2])}</span>`:esc(e.name);
@@ -1496,7 +1486,6 @@ function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget'
 
  if(m.type==='equipment-setup')return window.WorkoutSetup.markup();
  if(m.type==='workout-duration')return sheet('Edit Duration',`<form id="duration-form">${durationFields(state.editor.entity)}<p class="sheet-note">Keeps the start time and corrects the finish time. Updates workout history and time accounting after sync.</p><button class="primary full" type="submit">Save Duration</button></form>`);
- if(m.type==='effort')return effortSheet(m);
 
  if(m.type==='new-template')return sheet('New Template',`<form id="template-form"><label class="field">Name<input name="name" placeholder="e.g. Upper Body" maxlength="160" required autofocus></label><label class="field">Folder<input name="folder" placeholder="My Templates" maxlength="100" value="${esc(m.folder||'')}"></label><button class="primary full" type="submit">Create Template</button></form>`);
  if(m.type==='new-folder')return sheet('New Folder',`<form id="folder-form"><label class="field">Folder name<input name="name" maxlength="100" placeholder="e.g. Strength" required></label><p class="sheet-note">Your first template will be saved in this folder.</p><button class="primary full" type="submit">Add a Template</button></form>`);
@@ -1970,14 +1959,10 @@ async function doAction(action,el,beforeDismiss){
  case 'replace-exercise':openExercisePicker({superset:false,replaceId:d.exId});break;
  case 'remove-exercise-prompt':confirmAction('Remove Exercise?','Remove this exercise and its sets from this workout?',async()=>{ed.entity.exercises=ed.entity.exercises.filter(e=>e.id!==d.exId);normalizeSupersets(ed.entity.exercises);await persistEditor();closeModal(true);render();},'Remove Exercise',true);break;
  case 'add-set':{const ex=exerciseInEditor(d.exId);if(ex.sets.length>=100){toast('An exercise can contain up to 100 sets');break;}ex.sets.push({...newSet(ex.sets.at(-1)),setup:exerciseSetupsEnabled()?(ex.setup?clone(ex.setup):window.WorkoutSetup?.commonSetup(ex)||window.WorkoutSetup?.defaultSetup(ex.exercise_id)||null):null});await persistEditor();render();break;}
- case 'set-effort':openEffort(d.exId||m?.exId,d.setId||m?.setId,d.effortField,d.effortScale);break;
+ case 'set-effort':setKeypad.openRating(el.closest('.set-row')?.querySelector('input[data-set-field]:enabled'),el);break;
  case 'set-execution':if(ed&&!ed.readonly&&T.preferences().executionEnabled)openModal({type:'execution',exId:d.exId,setId:d.setId,returnTo:m?.type==='set-options'?m:null});break;
  case 'execution-clear':if(m?.type==='execution'&&!ed?.readonly){const form=$('#execution-form');if(form){form.elements.execution_range.value='';form.elements.execution_pattern.value='';form.elements.execution_control.value='';form.elements.execution_note.value='';}}break;
  case 'set-tempo':if(T.preferences().tempoEnabled)openModal({type:'tempo',exId:d.exId,setId:d.setId,returnTo:m?.type==='set-options'?m:null});break;
- case 'effort-scale':if(m?.type==='effort'&&T.scales().includes(d.scale)){const draft=m.drafts[m.field];if(draft.scale!==d.scale){draft.scale=d.scale;draft.value='';draft.dirty=true;draft.clear=false;draft.uncertain=false;}renderModal();}break;
- case 'effort-preset':if(m?.type==='effort'){Object.assign(m.drafts[m.field],{value:d.value,dirty:true,clear:false,uncertain:false});renderModal();}break;
- case 'effort-uncertain':if(m?.type==='effort'&&m.field==='effort'&&ed.kind!=='template'){Object.assign(m.drafts.effort,{value:'',dirty:true,clear:false,uncertain:true});renderModal();}break;
- case 'effort-clear':if(m?.type==='effort'){Object.assign(m.drafts[m.field],{value:'',dirty:true,clear:true,uncertain:false});renderModal();}break;
  case 'previous-set':{const ex=exerciseInEditor(d.exId),index=ex?.sets.findIndex(s=>s.id===d.setId);if(!ex||index<0)break;const sets=previousInstance(ex.exercise_id,ed.entity.id,true)?.sets.filter(s=>s.completed)||[],previous=sets[index]||sets.at(-1);if(previous)openModal({type:'previous-set',previous:clone(previous),exerciseName:ex.name,measurement:ex.measurement,returnTo:m||null,restoreSelector:`[data-action="previous-set"][data-ex-id="${CSS.escape(ex.id)}"][data-set-id="${CSS.escape(d.setId)}"]`});break;}
  case 'set-options':if(ed&&!ed.readonly)openQuickMenu({type:'set-options',exId:d.exId,setId:d.setId},el);break;
  case 'set-type':{const s=exerciseInEditor(m.exId)?.sets.find(v=>v.id===m.setId);if(s)s.type=s.type===d.type?'normal':d.type;await persistEditor();closeModal();render();$(m.restoreSelector)?.focus({preventScroll:true});break;}
@@ -2010,7 +1995,6 @@ let eventTargetBackdrop=null;
 document.addEventListener('click',event=>{const el=event.target.closest('[data-action]');if(!el)return;if(el.disabled)return;if(el.dataset.action==='backdrop'&&event.target!==el)return;eventTargetBackdrop=event.target;event.preventDefault();Promise.resolve(activateAction(el.dataset.action,el)).catch(err=>{console.error(err);toast(err.message||'Something went wrong. Your local data has been kept.');});});
 document.addEventListener('input',event=>{
  const el=event.target,d=el.dataset,ed=state.editor;
- if(el.hasAttribute?.('data-effort-input')&&state.modal?.type==='effort'){Object.assign(state.modal.drafts[state.modal.field],{value:el.value,dirty:true,clear:false,uncertain:false});return;}
  if(d.search==='collection'){state.collectionQuery=el.value;const results=$('[data-search-results="collection"]');if(results)results.innerHTML=collectionExerciseResults();return;}
  if(d.search){const picker=d.search==='picker',source=picker?state.modal:state;source.query=el.value;const results=$(`[data-search-results="${d.search}"]`);if(results)results.innerHTML=exerciseResults(exerciseRowsFor(source),picker);return;}
  if(!ed||ed.readonly)return;
@@ -2045,13 +2029,6 @@ async function submitForm(form){
   set.execution_focus=T.execution({range:data.get('execution_range')||null,pulses:data.get('execution_pattern')==='pulses',control:data.get('execution_control')||null,note:data.get('execution_note')||''});await persistEditor();closeModal();render();return;
  }
  if(form.id==='tempo-form'){const set=exerciseInEditor(m.exId)?.sets.find(v=>v.id===m.setId);if(!set)return;set.tempo=T.tempo(data.get('tempo'));await persistEditor();closeModal(true);render();return;}
- if(form.id==='effort-form'){
-  if(!ed||ed.readonly||m?.type!=='effort')throw new Error('Open an editable set first');
-  const set=exerciseInEditor(m.exId)?.sets.find(v=>v.id===m.setId);if(!set)throw new Error('This set is no longer available');
-  const entered=String(data.get('effort_value')??'');const selected=m.drafts[m.field];if(entered!==selected.value)Object.assign(selected,{value:entered,dirty:true,clear:false,uncertain:false});
-  const changes={};for(const field of [ed.kind==='template'?'target_effort':m.field]){const draft=m.drafts[field];if(!draft.dirty)continue;if(draft.clear){changes[field]=null;continue;}if(field==='effort'&&draft.uncertain){changes[field]={scale:draft.scale,value:null,status:'uncertain'};continue;}const value=Number(draft.value),minimum=draft.scale==='rpe'?1:0;if(!['rpe','rir'].includes(draft.scale)||draft.value.trim()===''||!Number.isFinite(value)||value<minimum||value>10||!Number.isInteger(value*2))throw new Error(`Choose ${draft.scale.toUpperCase()} ${minimum}–10 in half points, or tap Clear`);changes[field]={scale:draft.scale,value};}
-  if(ed.kind==='template')changes.effort=null;Object.assign(set,changes);await persistEditor();writeLocal('workout.effortScale',selected.scale);closeModal(true);render();return;
- }
  if(form.id==='template-form'){const name=String(data.get('name')).trim();if(!name)throw new Error('Enter a template name');const t=await store.save('template',{id:id(),name,folder:String(data.get('folder')||'').trim(),notes:'',archived:false,exercises:[],version:0});await openEditor('template',t,false,m.returnTo?.type==='library-browser'?{libraryReturn:{...m.returnTo,tab:'created',query:'',filter:'all',scroll:0}}:{});return;}
  if(form.id==='folder-form'){const folder=String(data.get('name')).trim();if(!folder)throw new Error('Enter a folder name');openModal({type:'new-template',folder});return;}
  if(form.id==='rename-folder-form'){const name=String(data.get('name')).trim();if(!name)throw new Error('Enter a folder name');for(const t of all('templates').filter(t=>!t.archived&&t.folder===m.folder))await store.save('template',{...clone(t),folder:name});closeTemplateModal();render();return;}
@@ -2106,13 +2083,13 @@ async function prepareForAppUpdate(){
  await flushEditor();
 }
 // Use the live set each time. Saving an active session can replace its exercise objects.
-function keypadContext(input,trigger){
+function keypadContext(input,trigger,field){
  const ed=state.editor,m=state.modal;
  if(trigger?(!trigger.isConnected||m?.type!=='set-options'||m.setId!==input.dataset.setId||m.exId!==input.dataset.exId):m)return null;
  if(!ed||ed.readonly||!input.isConnected||window.WorkoutElementHelp.isActive())return null;
  const ex=exerciseInEditor(input.dataset.exId),set=ex?.sets.find(s=>s.id===input.dataset.setId);
  if(!set)return null;
- const template=ed.kind==='template',effortField=defaultEffortField(template);
+ const template=ed.kind==='template',effortField=template?'target_effort':field||defaultEffortField();
  return {set,effortField,save(key,value){
   if(key!==effortField&&key!=='tempo'&&key!=='execution_focus')return;
   set[key]=value;

@@ -2,9 +2,9 @@
 id: "action.effort-uncertain"
 title: "Unsure effort"
 category: "Workout logging"
-help: true
+help: false
 location: "Workout editor"
+listed: false
+aliasOf: "action.set-effort"
 ---
-# Unsure effort
-
-Record that you are unsure instead of forcing a precise effort rating. Optional bounds or an estimate can describe your uncertainty; analytics keep uncertainty separate from exact ratings.
+See Set effort for the current keypad.

@@ -20,16 +20,6 @@
 .effort-add{color:var(--muted);font-weight:500}
 .effort-add:hover,.effort-add:focus-visible{color:var(--blue)}
 .readonly-effort .effort-tag{min-height:24px;padding-bottom:4px}
-.effort-purpose{margin-bottom:12px}
-.effort-scales{margin-bottom:16px}
-.effort-value-label{margin-bottom:12px}
-.effort-value-label input{font-size:1.25rem;min-height:48px;text-align:center;font-variant-numeric:tabular-nums}
-.effort-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
-.effort-presets button{min-height:44px;background:var(--deep);border-radius:var(--control-radius,8px);font-size:1rem;font-variant-numeric:tabular-nums}
-.effort-presets button.selected{background:var(--blue-soft);color:var(--blue);outline:1px solid var(--blue)}
-.effort-actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.effort-actions>.primary{flex:1;max-width:220px}
-.effort-actions>.text-button{font-size:.875rem;min-width:88px}
 @media(max-width:359px){.set-effort{padding-left:36px;gap:2px}.effort-tag{padding-left:3px;padding-right:3px}}
 
 /* An immutable day-plan prescription stays visible beside actual entry. */
@@ -53,7 +43,6 @@ html[data-color-scheme=light] .set-row.complete .effort-rating{background:#206e4
 .setup-default-choice{display:flex;align-items:center;gap:10px;margin:16px 0;font-size:.875rem}
 @media(min-width:700px){.set-row{grid-template-columns:45px minmax(140px,1.8fr) minmax(70px,1fr) minmax(70px,1fr) 45px;gap:12px}.set-row.one-value{grid-template-columns:45px minmax(140px,1.8fr) minmax(70px,1fr) 45px}}
 
-.effort-uncertain{margin:0 0 16px;min-height:44px}.effort-uncertain[aria-pressed=true]{outline:2px solid var(--blue);background:var(--blue-soft)}
 
 /* Active rep sets place effort between Reps and the completion control. */
 .with-rir-column .set-row {

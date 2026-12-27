@@ -468,13 +468,6 @@
     "path": "static/app.js",
     "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/app.js:button:371dcf3eb6f30d19f054": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button class=\"primary\" type=\"submit\">",
-    "path": "static/app.js",
-    "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/app.js:button:3eef536b12cb2c06d871": {
     "count": 1,
     "kind": "button",

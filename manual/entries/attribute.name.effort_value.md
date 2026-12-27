@@ -2,9 +2,9 @@
 id: "attribute.name.effort_value"
 title: "Effort value"
 category: "Workout logging"
-help: true
+help: false
 location: "Workout editor"
+listed: false
+aliasOf: "action.set-effort"
 ---
-# Effort value
-
-Enter this set’s rating using the selected RPE or RIR scale. Use Unsure if a precise rating is not available.
+See Set effort for the current keypad.

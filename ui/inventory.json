@@ -4613,16 +4613,6 @@
         "static/weekly-review.js"
       ]
     },
-    "effort-actions": {
-      "definitions": [
-        "static/effort.css"
-      ],
-      "owner": "ui.logging",
-      "references": [
-        "static/app.js",
-        "static/effort.css"
-      ]
-    },
     "effort-add": {
       "definitions": [
         "static/effort.css"
@@ -4633,36 +4623,7 @@
         "static/effort.css"
       ]
     },
-    "effort-presets": {
-      "definitions": [
-        "static/effort.css"
-      ],
-      "owner": "ui.logging",
-      "references": [
-        "static/app.js",
-        "static/effort.css"
-      ]
-    },
-    "effort-purpose": {
-      "definitions": [
-        "static/effort.css"
-      ],
-      "owner": "ui.logging",
-      "references": [
-        "static/effort.css"
-      ]
-    },
     "effort-rating": {
-      "definitions": [
-        "static/effort.css"
-      ],
-      "owner": "ui.logging",
-      "references": [
-        "static/app.js",
-        "static/effort.css"
-      ]
-    },
-    "effort-scales": {
       "definitions": [
         "static/effort.css"
       ],
@@ -4683,26 +4644,6 @@
       ]
     },
     "effort-target": {
-      "definitions": [
-        "static/effort.css"
-      ],
-      "owner": "ui.logging",
-      "references": [
-        "static/app.js",
-        "static/effort.css"
-      ]
-    },
-    "effort-uncertain": {
-      "definitions": [
-        "static/effort.css"
-      ],
-      "owner": "ui.logging",
-      "references": [
-        "static/app.js",
-        "static/effort.css"
-      ]
-    },
-    "effort-value-label": {
       "definitions": [
         "static/effort.css"
       ],
@@ -14791,7 +14732,6 @@
     },
     "selected": {
       "definitions": [
-        "static/effort.css",
         "static/friend-profile.css",
         "static/style.css",
         "static/themes.css"
@@ -14819,7 +14759,6 @@
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/disciplines.js",
-        "static/effort.css",
         "static/element-help.js",
         "static/exercise-analytics.js",
         "static/exercise-details.js",
@@ -14964,6 +14903,7 @@
         "static/app.js",
         "static/effort.css",
         "static/motion.css",
+        "static/set-keypad.js",
         "static/style.css"
       ]
     },
@@ -15211,6 +15151,7 @@
         "static/effort.css",
         "static/gestures.js",
         "static/set-keypad.css",
+        "static/set-keypad.js",
         "static/style.css",
         "static/themes.css"
       ]
@@ -17028,7 +16969,6 @@
       "definitions": [
         "static/accounts.css",
         "static/ask-axo.css",
-        "static/effort.css",
         "static/focus-widgets.css",
         "static/friend-profile.css",
         "static/groups.css",
@@ -17053,7 +16993,6 @@
         "static/dashboard-browser.js",
         "static/dashboard-merge.js",
         "static/dashboard-presets.js",
-        "static/effort.css",
         "static/exercise-analytics.js",
         "static/exercise-records.js",
         "static/focus-widgets.css",
@@ -17591,7 +17530,6 @@
       ],
       "owner": "ui.utility",
       "references": [
-        "static/app.js",
         "static/ask-axo.js",
         "static/groups-ui.js",
         "static/nutrition-ui.js",
@@ -19929,7 +19867,7 @@
       ]
     },
     "ui.logging": {
-      "classCount": 108,
+      "classCount": 102,
       "classes": [],
       "consumers": [
         "static/adaptive.js",
@@ -19994,6 +19932,7 @@
         "tests/test_activity_feed_browser.cjs",
         "tests/test_activity_feed.cjs",
         "tests/test_workout_controls_browser.cjs",
+        "tests/test_effort_entry_browser.cjs",
         "tests/test_setups_workspace_browser.cjs",
         "tests/test_mapping_workspace_browser.cjs",
         "tests/test_compact_menus_browser.cjs"
@@ -20543,8 +20482,8 @@
       ]
     }
   },
-  "legacyExceptions": 148,
-  "legacyMarkupCount": 163,
+  "legacyExceptions": 147,
+  "legacyMarkupCount": 162,
   "schemaVersion": 1,
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {

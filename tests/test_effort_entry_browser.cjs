@@ -6,6 +6,7 @@ const {chromium}=require('playwright');
  try{
   for(let i=0;i<80;i++){try{if((await fetch(base+'/api/health')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
   browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});p=await context.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(15000);
+  await p.addInitScript(()=>{if(!localStorage.getItem("workout.settings"))localStorage.setItem("workout.settings",JSON.stringify({navigationVersion:2,rirEnabled:true,rpeEnabled:true,effortScale:"rpe"}));});
   await p.goto(base);await p.waitForFunction(()=>WorkoutStore.getState().initialized&&navigator.serviceWorker.controller);
   await p.evaluate(async()=>{
    const e=WorkoutStore.getState().exercises.find(e=>e.id==='ex-bench-press-barbell'),now=new Date().toISOString();
@@ -17,23 +18,28 @@ const {chromium}=require('playwright');
   const sync=async()=>{await p.evaluate(()=>WorkoutStore.sync());await p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);};await sync();
   const action=a=>p.locator(`[data-action="${a}"]`),row=i=>p.locator('.set-entry').nth(i),set=i=>p.evaluate(i=>WorkoutStore.getState().sessions.find(s=>s.id==='effort-active').exercises[0].sets[i],i);
   const resume=()=>action('resume').first().click(),minimize=()=>action('minimize-editor').click(),settings=async()=>{await action('settings').click();await p.locator('[data-section="tracking"]').click();},closeSettings=()=>p.getByRole('button',{name:'Close Settings sheet',exact:true}).click();
-  const addEffort=async i=>{await row(i).locator('.set-number').click();await p.locator('#modal-root [data-action=set-effort]').click();};
-  const save=async value=>{await p.locator('[data-effort-input]').fill(String(value));await p.locator('#effort-form [type="submit"]').click();await p.locator('#effort-form').waitFor({state:'hidden'});await sync();};
-  await resume();await addEffort(0);assert.equal(await p.locator('.effort-scales [data-action=effort-scale]').count(),2);assert.equal(await action('effort-field').count(),0);assert.equal(await p.locator('.effort-context,.effort-exercise').count(),0);assert.equal(await p.locator('#modal-root .sheet').getAttribute('aria-label'),'Set 1 effort');await p.locator('[data-action="effort-scale"][data-scale="rir"]').click();await save(1.5);assert.deepEqual((await set(0)).effort,{scale:'rir',value:1.5});assert.deepEqual((await set(0)).target_effort,{scale:'rir',value:2});
-  // Existing target badges edit their own value even with logged entry selected.
-  await row(0).locator('[data-effort-field="target_effort"]').click();assert.equal(await p.locator('.effort-context,.effort-exercise').count(),0);assert.match(await p.locator('#modal-root .sheet').getAttribute('aria-label'),/target effort$/);assert.equal(await action('effort-uncertain').count(),0);await save(2.5);assert.equal((await set(0)).effort.value,1.5);
-  await addEffort(1);await p.locator('[data-action="effort-scale"][data-scale="rir"]').click();await save(0);assert.equal((await set(1)).effort.value,0);assert.equal((await set(1)).target_effort,null);
+  const pad=p.locator('#workout-set-keypad'),key=k=>pad.locator('[data-key="'+k+'"]');
+  const badge=(i,field)=>row(i).locator('[data-effort-field="'+field+'"]');
+  const save=async k=>{await key(k).click();await key('next').click();await sync();};
+  await resume();await badge(0,'effort').click();await key('rate-1').click();await save('half');
+  assert.deepEqual((await set(0)).effort,{scale:'rir',value:1.5});assert.deepEqual((await set(0)).target_effort,{scale:'rir',value:2});
+  await badge(0,'target_effort').click();assert.equal(await key('unsure').count(),0);await save('half');
+  assert.equal((await set(0)).effort.value,1.5);assert.equal((await set(0)).target_effort.value,2.5);
+  await badge(1,'effort').click();await save('rate-0');assert.equal((await set(1)).effort.value,0);assert.equal((await set(1)).target_effort,null);
   await minimize();await settings();assert.equal(await p.locator('[data-setting="effortEntry"]').inputValue(),'logged');
   const before=await p.evaluate(()=>JSON.stringify([WorkoutStore.getState().sessions,WorkoutStore.getState().templates]));
   await p.locator('[data-setting="effortEntry"]').selectOption('target');await p.locator('[data-setting="effortScale"]').selectOption('rir');assert.equal(await p.evaluate(()=>JSON.stringify([WorkoutStore.getState().sessions,WorkoutStore.getState().templates])),before);
   for(const width of [320,390,430]){await p.setViewportSize({width,height:844});assert(await p.locator('.sheet-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1));}await p.setViewportSize({width:390,height:844});await p.screenshot({path:dir+'/settings.png'});
-  await closeSettings();await resume();await addEffort(1);assert.equal(await p.locator('.effort-context,.effort-exercise').count(),0);assert.match(await p.locator('#modal-root .sheet').getAttribute('aria-label'),/target effort$/);assert.equal(await action('effort-field').count(),0);assert.equal(await action('effort-uncertain').count(),0);await save(3);assert.equal((await set(1)).effort.value,0);assert.equal((await set(1)).target_effort.value,3);
-  // Choosing target entry never converts an existing logged rating.
-  await row(1).locator('[data-effort-field="effort"]').click();await action('effort-uncertain').click();await p.locator('#effort-form [type="submit"]').click();await sync();assert.deepEqual((await set(1)).effort,{scale:'rir',value:null,status:'uncertain'});assert.equal((await set(1)).target_effort.value,3);
-  await minimize();await settings();await p.locator('[data-setting="effortEntry"]').selectOption('logged');await closeSettings();await resume();await row(1).locator('[data-effort-field="effort"]').click();await p.screenshot({path:dir+'/logged-effort.png'});await save(0);await minimize();
+  await closeSettings();await resume();await badge(1,'target_effort').click();assert.equal(await key('unsure').count(),0);await save('rate-3');
+  assert.equal((await set(1)).effort.value,0);assert.equal((await set(1)).target_effort.value,3);
+  await badge(1,'effort').click();await save('unsure');assert.deepEqual((await set(1)).effort,{scale:'rir',value:null,status:'uncertain'});assert.equal((await set(1)).target_effort.value,3);
+  await minimize();await settings();await p.locator('[data-setting="effortEntry"]').selectOption('logged');await closeSettings();await resume();await badge(1,'effort').click();await save('rate-0');await minimize();
   await p.evaluate(()=>WorkoutPlanningUI.setView('templates'));
-  await p.locator('[data-action="template-options"][data-id="effort-template"]').click();await action('edit-template').click();await addEffort(0);assert.equal(await p.locator('.effort-context,.effort-exercise').count(),0);assert.match(await p.locator('#modal-root .sheet').getAttribute('aria-label'),/target effort$/);assert.equal(await action('effort-field').count(),0);assert.equal(await action('effort-uncertain').count(),0);await p.screenshot({path:dir+'/template-target.png'});await save(2);await action('save-editor').click();
-  const planned=await p.evaluate(()=>WorkoutStore.getState().templates.find(t=>t.id==='effort-template').exercises[0].sets[0]);assert.equal(planned.effort,null);assert.deepEqual(planned.target_effort,{scale:'rir',value:2});
+  await p.locator('[data-action="template-options"][data-id="effort-template"]').click();await action('edit-template').click();
+  await row(0).locator('.set-number').click();await p.locator('#modal-root [data-action=set-effort]').click();
+  assert.equal(await key('unsure').count(),0);await save('rate-2');await p.keyboard.press('Escape');
+  await badge(0,'target_effort').click();await save('half');await action('save-editor').click();await sync();
+  const planned=await p.evaluate(()=>WorkoutStore.getState().templates.find(t=>t.id==='effort-template').exercises[0].sets[0]);assert.equal(planned.effort,null);assert.deepEqual(planned.target_effort,{scale:'rir',value:2.5});
   await settings();await p.locator('[data-setting="effortEntry"]').selectOption('target');const offlineBefore=await p.evaluate(()=>JSON.stringify([WorkoutStore.getState().sessions,WorkoutStore.getState().templates]));
   await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await settings();assert.equal(await p.locator('[data-setting="effortEntry"]').inputValue(),'target');await action('settings-reset').click();assert.equal(await p.locator('[data-setting="effortEntry"]').inputValue(),'logged');assert.equal(await p.evaluate(()=>JSON.stringify([WorkoutStore.getState().sessions,WorkoutStore.getState().templates])),offlineBefore);
   assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,evidence:dir,checks:['default logged entry without purpose switch','settings-controlled target entry','existing logged/target badges preserve their meaning','zero RIR and unsure remain separate from targets','template always targets with logged default','320–430px settings layout','offline preference persistence and reset','no record changes when setting preferences']}));

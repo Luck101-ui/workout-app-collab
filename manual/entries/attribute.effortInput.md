@@ -2,9 +2,9 @@
 id: "attribute.effortInput"
 title: "Effort entry"
 category: "Workout logging"
-help: true
+help: false
 location: "Workout editor"
+listed: false
+aliasOf: "action.set-effort"
 ---
-# Effort entry
-
-Enter the selected effort estimate or range using the active RPE or RIR scale. Uncertain ratings remain separate from exact numeric ratings.
+See Set effort for the current keypad.
