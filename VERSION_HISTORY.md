@@ -426,3 +426,9 @@ Source tag v336. Core, manual and worker use 20261227-others-activity-2 with opt
 Adjacent cards on the exercise viewer’s About tab now use the same 12 px gap as the preview and The movement. The shared panel margin had doubled the gap between text cards.
 
 Source tag v337. Core, manual and worker use 20261227-about-spacing-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, data and queues remain compatible. Web, UI, manual and mapping workspace browser checks passed, including direct measurements at widths of 320, 390 and 430 px. A disposable v336 upgrade retained a conversation, active set and queued edit through sync. This checkpoint precedes private publication. See the operations guide for deployment and backup verification. Physical iPhone verification is pending.
+
+## v338 · 27 December 2026 · Shared workout viewer
+
+Activity and Groups open shared workouts in a read-only History-style sheet with the workout title, author, date, duration, volume, working-set count and exercise result tables. Shared records appear beside their corresponding sets. Comment opens the audience conversation. The viewer reads the permitted post snapshot.
+
+Source tag v338. Core, worker and manual use 20261227-shared-viewer-2 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, the snapshot format and offline queues remain compatible. Web, UI, manual, Activity, Friends, older-feed navigation and History viewer checks passed. A v337 upgrade retained a conversation, active set and queued edit through sync. The historical Groups browser test expects a retired landing page and also fails on v337. This checkpoint precedes publication. The operations guide records deployment and backup verification. Physical iPhone verification is pending.

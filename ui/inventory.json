@@ -4606,6 +4606,7 @@
         "static/element-help.js",
         "static/exercise-analytics.js",
         "static/group-proposals.js",
+        "static/groups-ui.js",
         "static/index.html",
         "static/library-browser.js",
         "static/muscle-accounting.js",
@@ -8177,6 +8178,7 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/groups-ui.js",
         "static/style.css"
       ]
     },
@@ -8207,6 +8209,7 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/groups-ui.js",
         "static/style.css"
       ]
     },
@@ -8217,6 +8220,7 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/groups-ui.js",
         "static/style.css"
       ]
     },

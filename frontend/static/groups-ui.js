@@ -189,10 +189,13 @@ function workoutOverview(post){
  }).join('');
  return b('groups-friend-activity',`<span class="friend-activity-exercises">${rows}</span><span class="activity-detail-link">${more>0?`+${more} more ${more===1?'exercise':'exercises'}`:'View workout'} ${api.icon('chevron')}</span>`,'friend-activity-open',`${attr(post.id)} aria-label="Open ${esc(post.title)} workout details"`);
 }
+function sharedVolume(w){
+ return w.exercises.reduce((total,e)=>total+e.sets.reduce((sum,set)=>sum+(set.weight||0)*(set.reps||0),0),0);
+}
 function postStats(post){
  const w=post.snapshot,minutes=w.minutes;
  const time=Number.isFinite(minutes)?(minutes>=60?`${Math.floor(minutes/60)}h${minutes%60?' '+minutes%60+'m':''}`:`${minutes} min`):null;
- const volume=w.exercises.reduce((total,e)=>total+e.sets.reduce((sum,set)=>sum+(set.weight||0)*(set.reps||0),0),0);
+ const volume=sharedVolume(w);
  const metrics=[['Time','history',time],['Volume','dumbbell',T.format(volume,'weight')+' '+T.unit('weight')],['Records','trophy',post.includeRecords===false?null:w.records.length],['Avg BPM','heart',post.averageBpm]];
  return `<dl class="activity-stats">${metrics.map(([label,icon,value])=>`<div><dt>${esc(label)}</dt><dd>${api.icon(icon)}<span>${value==null?'<span aria-hidden="true">—</span><span class="sr-only">Not shared</span>':esc(value)}</span></dd></div>`).join('')}</dl>`;
 }
@@ -394,9 +397,27 @@ function workoutSummary(w){return `<div class="group-workout-stats"><span>${w.mi
 function postCard(p,detail=false){
  const own=data().actorId,achievement=p.kind==='achievement',title=achievement?`${name(p.authorId)} achieved a goal!`:p.title,type=({workout:'Workout',discussion:'Discussion',poll:'Poll',conversation:'Conversation',achievement:'Milestone'})[p.kind],body=p.body||'',preview=!detail&&body.length>240?body.slice(0,240).trim()+'…':body;
  const chat=p.kind==='conversation'&&!detail&&p.replies.length?p.replies.at(-1):null;
- return `<article class="group-post ${detail?'group-post-detail ':'social-surface '}${achievement?'goal-celebration':p.kind==='workout'?'group-post-workout':''}" data-post="${esc(p.id)}"><header class="group-post-header">${authorButton(p.authorId)}<time class="group-post-time" datetime="${esc(p.createdAt)}" title="${esc(stamp(p.createdAt))}" aria-label="${esc(stamp(p.createdAt))}">${esc(relativeStamp(p.createdAt))}</time>${detail&&(p.authorId===own||D.permissions(data(),p.groupId).manage)?ic('groups-post-options','more','Post options',attr(p.id)):''}</header><div class="group-post-kind">${type}</div><h3>${detail?esc(title):b('groups-post-open',esc(title),'group-post-title',attr(p.id))}</h3>${achievement?`<div class="group-goal-highlight"><span class="group-goal-trophy" aria-hidden="true">${api.icon('trophy')}</span><p class="group-achieved-title">${esc(p.title)}</p></div>`:detail?'':prMarkup(p)}${p.highlight?`<p class="activity-highlight">${esc(p.highlight)}</p>`:''}${postPhoto(p)}${preview?`<p class="group-post-text">${esc(preview)}</p>${preview!==body?b('groups-post-open','Read more','group-read-more',attr(p.id)):''}`:''}${p.kind==='workout'?workoutSummary(p.snapshot):''}${p.kind==='poll'?pollMarkup(p):''}${chat?`<div class="group-chat-preview">${A.markup(personFor(chat.authorId))}<div><small>${personName(chat.authorId)}</small><p>${esc(chat.body.length>160?chat.body.slice(0,160)+'…':chat.body)}</p></div></div>`:''}${postActions(p,detail)}</article>`;
+ return `<article class="group-post ${detail?'group-post-detail ':'social-surface '}${achievement?'goal-celebration':p.kind==='workout'?'group-post-workout':''}" data-post="${esc(p.id)}"><header class="group-post-header">${authorButton(p.authorId)}<time class="group-post-time" datetime="${esc(p.createdAt)}" title="${esc(stamp(p.createdAt))}" aria-label="${esc(stamp(p.createdAt))}">${esc(relativeStamp(p.createdAt))}</time>${detail&&(p.authorId===own||D.permissions(data(),p.groupId).manage)?ic('groups-post-options','more','Post options',attr(p.id)):''}</header><div class="group-post-kind">${type}</div><h3>${detail?esc(title):b(p.kind==='workout'?'groups-friend-activity':'groups-post-open',esc(title),'group-post-title',attr(p.id))}</h3>${achievement?`<div class="group-goal-highlight"><span class="group-goal-trophy" aria-hidden="true">${api.icon('trophy')}</span><p class="group-achieved-title">${esc(p.title)}</p></div>`:detail?'':prMarkup(p)}${p.highlight?`<p class="activity-highlight">${esc(p.highlight)}</p>`:''}${postPhoto(p)}${preview?`<p class="group-post-text">${esc(preview)}</p>${preview!==body?b('groups-post-open','Read more','group-read-more',attr(p.id)):''}`:''}${p.kind==='workout'?workoutSummary(p.snapshot):''}${p.kind==='poll'?pollMarkup(p):''}${chat?`<div class="group-chat-preview">${A.markup(personFor(chat.authorId))}<div><small>${personName(chat.authorId)}</small><p>${esc(chat.body.length>160?chat.body.slice(0,160)+'…':chat.body)}</p></div></div>`:''}${p.kind==='workout'&&!detail?b('groups-friend-activity','View workout','text-button',attr(p.id)):''}${postActions(p,detail)}</article>`;
 }
 function setLabel(set,measurement){if(['duration','distance_duration'].includes(measurement))return `${set.duration??'—'} sec${set.distance!=null?` · ${T.format(set.distance,'distance')} ${T.unit('distance')}`:''}`;return `${set.weight!=null?`${measurement==='weighted_bodyweight'?'+':''}${T.format(set.weight,'weight')} ${T.unit('weight')}${measurement==='assisted_bodyweight'?' assistance':''} × `:''}${set.reps??'—'} reps`;}
+function workoutViewer(post){
+ const w=post.snapshot,records=workoutRecords(post);
+ const when=Number.isFinite(Date.parse(w.startedAt))?' · '+stamp(w.startedAt):'';
+ const metric=(label,value)=>`<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`;
+ const metrics=metric('Duration',Number.isFinite(w.minutes)?w.minutes+' min':'—')+
+   metric('Volume · '+T.unit('weight')+'·reps',T.format(sharedVolume(w),'weight'))+
+   metric('Working sets',w.sets??w.exercises.reduce((sum,e)=>sum+e.sets.length,0));
+ const cards=w.exercises.map((ex,i)=>{
+   const sets=ex.sets.map(({weight,reps,distance,duration,effort})=>({
+     weight,reps,distance,duration,completed:true,
+     effort:effort&&['rir','rpe'].includes(effort.scale)&&(effort.status==='uncertain'||Number.isFinite(effort.value))?effort:null
+   }));
+   return api.historySummaryExercise({name:ex.name,measurement:ex.measurement,sets},records[i])+
+     records[i].filter(r=>r.setIndex===null).map(r=>loadRecord(r.record)).join('');
+ }).join('');
+ return api.sheet(w.name||post.title,`<p class="history-summary-date">${esc(name(post.authorId)+when)}</p>
+   <dl class="history-summary-stats">${metrics}</dl>${cards||'<p class="sheet-note">No shared sets.</p>'}`,'',false,'','history-summary-sheet');
+}
 function workoutSetDetail(post){
  const records=workoutRecords(post);
  return post.snapshot.exercises.map((exercise,i)=>{
@@ -462,6 +483,10 @@ function modalMarkup(m){
  if(m.type==='groups-delete')return api.sheet('Delete group?',`<p>Permanently delete <strong>${esc(g.title)}</strong>?</p><p class="sheet-note">This removes the group, its posts, replies, polls, shared workout snapshots and group goals from this device. Your friends, personal goals and workout history stay.</p><p class="sheet-note">This cannot be undone in the app. Archive the group instead if you may want it back.</p><div class="stack">${b('groups-delete','Delete group','danger-soft full',attr(g.id))}${b('close-modal','Cancel','secondary full')}</div>`);
  if(m.type==='groups-compose'&&m.id&&(!g||!D.membership(s,g.id)))return api.sheet('Group unavailable',empty('This group is no longer available'));
  if(m.type==='groups-compose')return api.sheet(g?'New group post':'Training update',`<p class="sheet-note">${g?'Audience: '+esc(g.title):'Audience: Friends'} · Local preview</p><div class="group-compose-types">${[['discussion','Discussion'],['poll','Poll'],['conversation','Conversation']].map(([k,l])=>b('groups-compose-kind',l,'secondary',`data-kind="${k}" ${attr(m.id)} aria-pressed="${(m.kind||'discussion')===k}"`)).join('')}</div><form id="groups-post-form" ${attr(m.id||'')} data-kind="${m.kind||'discussion'}"><label class="field">${m.kind==='poll'?'Question':'Title'}<input name="title" required maxlength="120" value="${esc(m.draft?.title||'')}" placeholder="${m.kind==='poll'?'When should we train?':'What’s on your mind?'}"></label><label class="field">${m.kind==='poll'?'Details (optional)':'Message'}<textarea name="body" rows="4" maxlength="4000" ${m.kind==='poll'?'':'required'}>${esc(m.draft?.body||'')}</textarea></label>${m.kind==='poll'?`<label class="field">Options (one per line, 2–6)<textarea name="options" rows="4" required placeholder="Saturday\nSunday">${esc(m.draft?.options||'')}</textarea></label>`:''}<button type="submit" class="primary full">${m.kind==='conversation'?'Start conversation':g?'Post to group':'Post to Friends'}</button></form>${g&&!g.demo?b('groups-share-pick','Share a completed workout','text-button full',attr(m.id)):''}`);
+ if(m.type==='groups-workout-view'){
+  const p=s.posts.find(p=>p.id===m.id&&p.kind==='workout'&&D.canViewPost(s,p));
+  return p?.snapshot?workoutViewer(p):api.sheet('Workout unavailable',empty('This shared workout is no longer available.'));
+ }
  if(m.type==='groups-post'){const p=s.posts.find(p=>p.id===m.id&&D.canViewPost(s,p));return api.sheet(p?.kind==='workout'?'Workout snapshot':p?.kind==='conversation'?'Conversation':'Post',p?postDetail(p,m.replyDraft):empty('This post was removed'),'',true);}
  if(m.type==='groups-post-options'){const p=s.posts.find(p=>p.id===m.id&&D.canViewPost(s,p));if(!p)return api.sheet('Post unavailable',empty('This post is no longer available'));return api.sheet('Post options',`${p.authorId===s.actorId&&p.kind==='workout'?b('groups-share','Edit post & audience','secondary full',attr(p.snapshot.sessionId)):''}<p class="sheet-note">Remove this post and its replies from ${p.groupId?'this group':'Friends'}? Your workout history stays. Automatic sharing will not recreate it.</p>${b('groups-post-delete','Remove post','danger full',attr(m.id))}`);}
  if(m.type==='groups-share-pick')return api.sheet('Share a workout',sessions().filter(v=>v.status==='completed').sort((a,b)=>b.started_at.localeCompare(a.started_at)).map(v=>b('groups-share',`<strong>${esc(v.name)}</strong><small>${esc(stamp(v.started_at))}</small>`,'group-workout-pick',`${attr(v.id)} data-group="${esc(m.id||'')}"`)).join('')||empty('No completed workouts yet'),'',true);
@@ -495,7 +520,7 @@ async function handleAction(action,d={},origin){
  case 'groups-find-friends':open('find-friends');break;
 
  case 'groups-friends-letter':jumpToFriends(d.letter);break;
- case 'groups-friend-activity':open('post',{id:d.id,restoreSelector:`[data-action="groups-friend-activity"][data-id="${CSS.escape(d.id)}"]`});break;
+ case 'groups-friend-activity':open('workout-view',{id:d.id,restoreSelector:`${origin?.classList.contains('group-post-title')?'.group-post-title':':not(.group-post-title)'}[data-action="groups-friend-activity"][data-id="${CSS.escape(d.id)}"]`});break;
  case 'groups-demo-friends':{await run('demo');for(const p of D.people(data()).filter(p=>p.demo))await run('friend-add',{id:p.id});setSocialView('friends');api.closeModal(true);api.render();break;}
  case 'groups-friend-add':case 'groups-friend-remove':if(action==='groups-friend-remove')await window.WorkoutFriendPresence.remove(d.id);if(api.getModal()?.type==='share-options')api.closeModal();await run(action==='groups-friend-add'?'friend-add':'friend-remove',{id:d.id});refresh();api.toast(action==='groups-friend-add'?'Friend added on this device':'Friend removed');break;
  case 'groups-person-group':setSocialView('groups');groupId=d.id;filter='all';sort='newest';limit=30;api.closeModal(true);api.render();window.scrollTo(0,0);break;
