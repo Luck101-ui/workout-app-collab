@@ -1,12 +1,12 @@
 ---
 id: "action.open-intelligent-axo"
-title: "Open Intelligent Axo"
+title: "Open Axo Pro"
 category: "Settings"
 help: true
 location: "Axo, Analytics and Social"
 aliasOf: "section.subscriptions"
 listed: false
 ---
-# Open Intelligent Axo
+# Open Axo Pro
 
 Read about the plan for this feature.

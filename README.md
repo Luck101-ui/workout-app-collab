@@ -42,7 +42,7 @@ Open http://127.0.0.1:8515/ in a new temporary browser profile. Stop with Ctrl-C
 
 ## Plans & subscriptions
 
-Settings lists Stats Pro, Social Pro and Axo Pro independently. Tap the Intelligent Axo row for Axo Pro details. In the details or in Quick Help, “Which Pro plan fits me?” lets you choose a goal and see the matching plan’s purpose and availability. An unconfigured installation shows Coming soon. Local Axo Quick Help and existing Analytics and Social tools remain available.
+Settings lists Stats Pro, Social Pro and Axo Pro independently. Tap Axo Pro directly above the Quick Help composer for plan details. In the details or in Quick Help, “Which Pro plan fits me?” lets you choose a goal and see the matching plan’s purpose and availability. An unconfigured installation shows Coming soon. Local Axo Quick Help and existing Analytics and Social tools remain available.
 
 ## Settings and sharing
 

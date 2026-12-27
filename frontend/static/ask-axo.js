@@ -408,7 +408,7 @@
       <ul class="ask-summary">${rows.map(([name,count])=>`<li>${host.esc(name)} · ${count} ${count===1?'set':'sets'}</li>`).join('')}</ul>`;
   }
   function conversation(replies) {
-    if(!current||current.topic==='draft')return `<div class="ask-welcome">${window.WorkoutElementHelp.axoFace}<h2>Axo Quick Help</h2><p>Rule-based answers to common training questions.</p>${more?'':questionList()}${window.WorkoutSubscriptions.feature('axo')}</div>`;
+    if(!current||current.topic==='draft')return `<div class="ask-welcome">${window.WorkoutElementHelp.axoFace}<h2>Axo Quick Help</h2><p>Rule-based answers to common training questions.</p>${more?'':questionList()}</div>`;
     const past=(current.past||[]).map(item=>user(item.question)+(item.answer?`<p>${host.esc(item.answer)}</p>`:'')).join('');
     let body='';
     if(current.topic==='pro')body=user(current.prompt||titles.pro)+window.WorkoutSubscriptions.planGuide(current.proPlan);
@@ -441,6 +441,7 @@
       ${more?questionList(true):''}
       <div class="ask-replies" ${more||draft()?'hidden':''}>${options.join('')}</div>
       <div class="ask-completions" aria-live="polite">${draft()&&!more?completions(draft()):''}</div>
+      ${!current||current.topic==='draft'?window.WorkoutSubscriptions.feature('axo'):''}
       <div class="ask-composer">${toggle}<textarea rows="1" maxlength="600" enterkeyhint="send" aria-label="Ask Axo" data-focus="axo-input" placeholder="Ask Axo Quick Help…">${host.esc(draft())}</textarea>${send}</div>
     </div>`;
   }

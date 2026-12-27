@@ -43,12 +43,16 @@ const {chromium} = require('playwright');
     await closeSettings();
 
     await tab('axo');
-    const row=page.locator('.ask-welcome [data-action=view-subscription]');
+    const row=page.locator('.ask-footer > [data-action=view-subscription]');
     for(const width of [320,390,430]){
       await page.setViewportSize({width,height:844});
       const {height}=await row.boundingBox();
-      assert(height>=44 && height<=68, 'Compact Pro row at '+width+'px: '+height);
+      assert.equal(await row.evaluate(el=>el.nextElementSibling.matches('.ask-composer')&&Math.abs(el.getBoundingClientRect().bottom-el.nextElementSibling.getBoundingClientRect().top)<1),true);
+      assert.doesNotMatch(await row.innerText(),/Coming soon|Open-ended/);
+      assert(height>=44 && height<=76, 'Compact Pro row at '+width+'px: '+height);
     }
+    await page.setViewportSize({width:390,height:844});
+    if(process.env.AXO_DOCK_PREVIEW)await page.screenshot({path:process.env.AXO_DOCK_PREVIEW});
     await row.focus();
     await page.keyboard.press('Enter');
     await modal.getByText('Which Pro plan fits me?',{exact:true}).click();
@@ -112,7 +116,7 @@ const {chromium} = require('playwright');
     await planCard('axo').getByText('Available').waitFor();
     await page.evaluate(() => {window.testBilling.pendingOnly=false;});
     await buy('axo');
-    await page.getByRole('button',{name:'Open Intelligent Axo'}).click();
+    await page.locator('[data-action=open-intelligent-axo]').click();
     assert.equal(await page.evaluate(() => window.testBilling.opened),1);
     assert.equal(await input.inputValue(),'Keep my draft');
     await tab('groups');
@@ -129,6 +133,15 @@ const {chromium} = require('playwright');
     assert.match(await planCard('axo').innerText(),/Active/);
     await planCard('stats').getByRole('button',{name:'Resubscribe'}).click();
     await planCard('stats').getByText('Active',{exact:true}).waitFor();
+    await closeSettings();
+    await page.evaluate(()=>WorkoutStore.save('session',{id:'axo-dock-workout',name:'Dock check',status:'active',started_at:new Date().toISOString(),ended_at:null,version:0,exercises:[]}));
+    await tab('axo');
+    const resume=page.locator('#app > .active-bar');
+    await resume.waitFor();
+    const composer=page.locator('.ask-composer'),pro=page.locator('.ask-footer > [data-plan=axo]');
+    const inputBox=await composer.boundingBox(),proBox=await pro.boundingBox(),resumeBox=await resume.boundingBox();
+    assert(Math.abs(proBox.y+proBox.height-inputBox.y)<1);
+    assert(inputBox.y+inputBox.height<=resumeBox.y);
     assert.deepEqual(errors,[]);
     console.log('Passed independent plan states, unconfigured and pending purchases, cancellation, expiry, resubscribe, feature return and Axo draft preservation.');
   } finally {
