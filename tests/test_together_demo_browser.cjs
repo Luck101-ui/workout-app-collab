@@ -17,13 +17,15 @@ const {spawn}=require('node:child_process'),{chromium}=require('playwright');
   await page.locator('[data-tab=groups]').click();
   await page.locator('[data-view=friends][data-action=groups-section]').click();
   await click('groups-find-friends');await click('groups-demo-friends');
-  const join=page.locator('[data-working-now]').getByRole('button',{name:'Join workout with Jess'});
-  await join.waitFor();
+  const list=page.locator('[data-working-now]'),view=list.getByRole('button',{name:'View live workout'});
+  await list.getByRole('heading',{name:'Working out now 3'}).waitFor();
+  assert.equal(await list.locator('[data-together-join]').count(),0);
   for(const width of [320,390]){
    await page.setViewportSize({width,height:844});
-   await page.waitForFunction(()=>document.querySelector('[data-working-now] [data-together-join]')?.offsetWidth>=44&&document.documentElement.scrollWidth<=innerWidth);
+   await page.waitForFunction(()=>document.querySelector('[data-working-now] .training-detail-button')?.offsetWidth>=44&&document.documentElement.scrollWidth<=innerWidth);
   }
-  await join.click();
+  await view.click();
+  await page.getByRole('dialog').getByRole('button',{name:'Join workout with Jess'}).click();
   const sheet=page.getByRole('dialog',{name:'Train with Jess'});
   await sheet.getByRole('checkbox',{name:/Step-ups/}).uncheck();
   await sheet.getByRole('checkbox',{name:/Wrist Curl/}).uncheck();

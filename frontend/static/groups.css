@@ -611,10 +611,6 @@ html[data-color-scheme=light] .activity-stats div:nth-child(3) .icon{color:#8662
 @media(max-width:359px){.partner-workout-sheet .sheet-content{padding-inline:12px}}
 @media(min-width:700px){.partner-workout-sheet .sheet-content{padding-inline:26px}}
 
-.training-message-row:has(>[data-together-join]){grid-template-columns:minmax(0,1fr) auto auto auto auto}
-.training-message-row:has(>[data-together-join]) .training-contact{grid-column:1/5}
-.training-message-row:has(>[data-together-join]) .friend-workout-clock{grid-column:4;margin-inline-start:4px}
-.training-message-row>[data-together-join]{grid-area:1/3;z-index:1;min-height:44px;min-width:44px;padding:0 5px}
 [data-live-workout-details]>[data-together-join]{width:100%;margin-block:4px 14px}
 [data-together-choice]{display:flex;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--line)}
 [data-together-choice] input{flex:none;width:20px;height:20px;accent-color:var(--blue)}

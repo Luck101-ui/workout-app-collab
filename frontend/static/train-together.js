@@ -61,13 +61,13 @@ function liveRoom(){
  return {...demo,name:'Jess',personId:demo.peer,state:'joined',exercises,
   peer_ready:demo.ready&&Date.now()-demo.readyAt>=3500?demo.pairs[demo.ready]:null};
 }
-function joinButton(p,viewer=false){
+function joinButton(p){
  if(!p?.canViewLiveWorkout)return '';
  const s=source.live(),peer=s?.friends.find(f=>'presence:'+f.id===p.id);
  if(!isJess(p)&&!peer?.together_workout)return '';
  const r=liveRoom(),resume=r?.personId===p.id;
- return button('open',viewer?(resume?'Open partner session':'Train together'):(resume?'Open':'Join'),
-  'data-id="'+esc(p.id)+'" data-together-join aria-label="'+esc((resume?'Open session with ':'Join workout with ')+p.name)+'"',viewer?'secondary':'text');
+ return button('open',resume?'Open partner session':'Train together',
+  'data-id="'+esc(p.id)+'" data-together-join aria-label="'+esc((resume?'Open session with ':'Join workout with ')+p.name)+'"','secondary');
 }
 function available(p){
  if(isJess(p))return demoWorkout(p);

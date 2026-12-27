@@ -76,16 +76,17 @@ function trainingRow(p){
  const identity=`<span class="friend-identity"><strong>${esc(p.name)}</strong>${dot}${p.gymName?`<small title="${esc(p.gymName)}">${esc(p.gymName)}</small>`:''}</span>`;
  const profile=b('groups-person',identity+sessionClock(p),'training-contact',attr(p.id)+' aria-haspopup="dialog"');
  const detail=p.canViewLiveWorkout?b('share-live-workout','<span>View</span>','text-button training-detail-button',attr(p.id)+' aria-label="View live workout" aria-haspopup="dialog"'):'';
- return `<div class="friend-row training-message-row">${profile}${detail}${window.WorkoutTogether.joinButton(p)}${messageButton(p)}</div>`;
+ return `<div class="friend-row training-message-row">${profile}${detail}${messageButton(p)}</div>`;
 }
 function trainingSection(title,people){
  const pins=people.some(p=>p.gym);
- return `<div class="groups-heading"><h2>${title}</h2>${pins?action('map','Map ›'):''}</div><div class="social-surface">${people.map(trainingRow).join('')}</div>`;
+ const heading=`<div class="groups-heading"><h2>${title} <span class="friends-contact-count">${people.length}</span></h2>${pins?action('map','Map ›'):''}</div>`;
+ return heading+(people.length?`<div class="social-surface">${people.map(trainingRow).join('')}</div>`:'<p class="small muted">No friends sharing a workout right now.</p>');
 }
 function now(){
  const people=training(),real=people.filter(p=>!p.demo),demo=people.filter(p=>p.demo);
- if(!people.length)return '<div class="groups-heading"><h2>Working out now</h2></div><p class="small muted">No friends sharing a workout right now.</p>';
- return (real.length?trainingSection('Working out now ('+real.length+')',real):'')+
+ if(!people.length)return trainingSection('Working out now',people);
+ return (real.length?trainingSection('Working out now',real):'')+
   (demo.length?trainingSection(real.length?'Demo workouts':'Working out now',demo):'');
 }
 function partnerExercise(ex){
@@ -116,12 +117,12 @@ function liveWorkoutDetails(id){
  const heading=`<div data-partner-meta>${sessionClock({...person,startedAt})}</div><header class="editor-header"><h1>${esc(person.name)}’s workout</h1><div class="editor-meta"><p class="editor-date">${api.icon('calendar')}<span>${esc(date)}</span></p>${person.gymName?`<span class="small muted">${esc(person.gymName)}</span>`:''}</div></header>`;
  if(demo){
   const rows=window.WorkoutTogether.demoWorkout(person)||[demo];
-  return heading+window.WorkoutTogether.joinButton(person,true)+rows.map(partnerExercise).join('');
+  return heading+window.WorkoutTogether.joinButton(person)+rows.map(partnerExercise).join('');
  }
  const progress=friend(peerId(id))?.workout_progress;
  if(!progress)return heading+'<p class="sheet-note" role="status">Loading workout…</p>';
  if(!progress.length)return heading+'<p class="sheet-note">No exercises added yet.</p>';
- return heading+window.WorkoutTogether.joinButton(person,true)+progress.map(partnerExercise).join('');
+ return heading+window.WorkoutTogether.joinButton(person)+progress.map(partnerExercise).join('');
 }
 function messageButton(person,identity){
  if(identity)return action('thread',identity,attr(person.id)+` aria-label="Message ${esc(person.name)}"`,'friend-open');
@@ -558,7 +559,7 @@ function modal(m){
  const s=live(),sheet=(title,body)=>window.WorkoutUI.sheet({title,body:`<div class="sharing-panel">${body}</div>`,large:true,headerLeft:m.messagePage?backButton():''});
  if(m.type==='share-partner')return partnerPicker(m,s);
  if(m.type.startsWith('share-together-'))return window.WorkoutTogether.modal(m);
- if(m.type==='share-live-workout')return window.WorkoutUI.sheet({title:m.name+'’s live workout'+(peerId(m.id)?'':' (demo)'),headingHidden:true,large:true,className:'large-task-sheet partner-workout-sheet',body:`<div data-live-workout-details>${liveWorkoutDetails(m.id)}</div>`});
+ if(m.type==='share-live-workout')return window.WorkoutUI.sheet({title:m.name+'’s live workout'+(peerId(m.id)?'':' (demo)'),headingHidden:true,large:true,className:'large-task-sheet partner-workout-sheet',body:'<div data-live-workout-details></div>'});
  if(m.type==='share-local-thread')return previewThread(m);
  if(m.type==='share-inbox'&&!m.kind)return inbox(m,s);
  if(m.type==='share-recipients')return window.WorkoutUI.sheet({title:'New message',large:true,headerLeft:backButton(),body:window.WorkoutGroupsUI.recipientPicker(m.query)});
