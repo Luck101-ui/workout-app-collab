@@ -37,7 +37,7 @@ a{color:var(--blue)}
 .stack{display:flex;flex-direction:column;gap:12px}
 .screen{--screen-gutter:16px;max-width:760px;margin:auto;padding:var(--safe-top) var(--screen-gutter) calc(var(--nav-height) + var(--safe-bottom) + 20px);min-height:100dvh}
 .screen.has-active{padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + 76px)}
-.page-top,.profile-back-row{min-height:56px;margin:0}
+.page-top,.profile-back-row,.ask-drawer>header{min-height:56px;margin:0}
 .page-top{display:grid;grid-template-columns:88px minmax(0,1fr) 88px;align-items:center;gap:4px}
 /* Keep page actions available while the document scrolls; cover the safe area and gutters. */
 .screen>.page-top{position:sticky;top:var(--safe-top);z-index:30;isolation:isolate;margin-left:calc(-1 * var(--screen-gutter));margin-right:calc(-1 * var(--screen-gutter));padding-inline:var(--screen-gutter);background:var(--bg);border-bottom:0;box-shadow:none}
@@ -45,7 +45,7 @@ a{color:var(--blue)}
    Lower foreground controls in portrait while preserving the opaque backdrop. */
 @supports (-webkit-touch-callout:none){
  @media (display-mode:standalone) and (orientation:portrait){
-  .screen>:is(.page-top,.profile-back-row){min-height:56px;padding-top:4px}
+  .screen>:is(.page-top,.profile-back-row),.ask-drawer>header{min-height:56px;padding-top:4px}
  }
 }
 .screen>.page-top::before{content:"";position:absolute;inset:calc(-1 * var(--safe-top)) 0 0;background:var(--bg);z-index:-1;pointer-events:none}
@@ -1337,8 +1337,8 @@ html[data-reduced-motion=true] .set-swipe>.set-row{transition:none}
 /* Keep the lowered portrait toolbar and a modest, stable title buffer.
    Widget heights use the rendered grid-to-navigation space, not viewport units. */
 @media (max-width:760px) and (orientation:portrait){
- .screen{--main-toolbar-height:68px;--main-title-height:max(44px,2.44375rem)}
- .screen>:is(.page-top,.profile-back-row){min-height:var(--main-toolbar-height);padding-top:16px}
+ :root{--main-toolbar-height:68px;--main-title-height:max(44px,2.44375rem)}
+ .screen>:is(.page-top,.profile-back-row),.ask-drawer>header{min-height:var(--main-toolbar-height);padding-top:16px}
  .screen>.social-header{grid-template-rows:minmax(52px,auto) auto}
  :is(.training-screen,.screen:has(>.page-top [data-action="profile-open"],>.tab-toolbar-source))>.page-title-area{padding-bottom:20px}
  :is(.training-screen,.screen:has(>.page-top [data-action="profile-open"],>.tab-toolbar-source))>.page-title-area>.page-title-large{min-height:var(--main-title-height)}

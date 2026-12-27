@@ -63,6 +63,17 @@ const {chromium} = require('playwright');
     await area.fill('new draft');
     await newConversation();
     await pick('history');
+    for(const [width,height,inset] of [[320,568,0],[390,844,47],[844,390,0],[960,900,0]]){
+      await page.setViewportSize({width,height});
+      const centers=await page.evaluate(inset=>{
+        document.documentElement.style.setProperty('--safe-top',inset+'px');
+        const center=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return r.y+r.height/2;};
+        return ['.ask-screen [data-action=settings]','.ask-drawer [data-kind=back]','.ask-drawer header h2','.ask-drawer [data-kind=new]'].map(center);
+      },inset);
+      assert(Math.max(...centers)-Math.min(...centers)<=1,'Toolbar centers at '+width+'px: '+centers);
+    }
+    await page.evaluate(()=>document.documentElement.style.removeProperty('--safe-top'));
+    await page.setViewportSize({width:390,height:844});
     await manage('open');
     await closed();
     assert.equal(await area.inputValue(),'new draft');
