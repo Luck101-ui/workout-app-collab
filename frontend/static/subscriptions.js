@@ -72,7 +72,7 @@
     if (id === 'axo') {
       const plan = plans.axo;
       return button(id, ready ? 'open-intelligent-axo' : 'view-subscription',
-        `<strong>${plan.name}<span aria-hidden="true"> ›</span></strong><small>${plan.benefit}</small>`);
+        `<strong><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C9 5.8 10.2 7 16 8c-5.8 1-7 2.2-8 8-1-5.8-2.2-7-8-8 5.8-1 7-2.2 8-8Z"/></svg>${plan.name}<span aria-hidden="true"> ›</span></strong><small>${plan.benefit}</small>`);
     }
     if (ready) return window.WorkoutProFeatures.render(id);
     const label = plans[id].name;

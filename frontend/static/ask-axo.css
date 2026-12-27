@@ -281,8 +281,15 @@ html[data-increase-contrast=true] .ask-drawer{background:var(--deep)}
   border-radius:var(--card-radius,16px) var(--card-radius,16px) 0 0;
   background:var(--raised); text-align:start; line-height:1.3; white-space:normal;
 }
-.ask-footer > [data-plan=axo] strong {display:flex;align-items:center;justify-content:space-between;color:var(--text);font-size:.95rem}
-.ask-footer > [data-plan=axo] strong span {color:var(--blue);font-size:1.15rem;line-height:1}
+/* A single gold highlight identifies the Pro entry in the welcome composer. */
+.ask-footer > [data-plan=axo] strong {
+  display:flex; align-items:center; gap:.4em;
+  color:#e8ca87; font-size:.95rem;
+}
+html[data-color-scheme=light] .ask-footer > [data-plan=axo] strong {color:#634712}
+html[data-appearance-theme=typewriter] .ask-footer > [data-plan=axo] strong {color:var(--text)}
+.ask-footer > [data-plan=axo] strong svg {flex:none; width:.85em; height:.85em; fill:currentColor}
+.ask-footer > [data-plan=axo] strong span {margin-inline-start:auto; font-size:1.15rem; line-height:1}
 .ask-footer > [data-plan=axo] small {color:var(--muted);font-size:.8rem;font-weight:400}
 .ask-footer > [data-plan=axo] + .ask-composer {border-top-left-radius:0;border-top-right-radius:0}
 .axo-plan-guide summary {padding:12px 4px; min-height:44px; cursor:pointer; color:var(--blue)}

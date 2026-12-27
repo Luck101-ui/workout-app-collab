@@ -7,7 +7,7 @@ location: "Axo"
 ---
 # Axo guide
 
-Axo Quick Help uses local rules. Tap anywhere on the Axo Pro row above the chat field to explore Axo Pro and keep your draft. Open “Which Pro plan fits me?” and choose a goal to see the matching plan and its current status. You can also ask that question in Quick Help or find it under +.
+Axo Quick Help uses local rules. Look for the small sparkle beside Axo Pro. Tap anywhere on the row above the chat field to explore Axo Pro and keep your draft. Open “Which Pro plan fits me?” and choose a goal to see the matching plan and its current status. You can also ask that question in Quick Help or find it under +.
 
 ## Choose a routine
 

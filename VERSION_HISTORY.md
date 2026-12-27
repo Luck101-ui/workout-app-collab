@@ -474,3 +474,9 @@ Source tag v344. Core, manual and worker use 20261227-linked-week-3 with optiona
 Training and Templates expand the selected day to show every exercise in each scheduled workout. Each session has a full-width title and a Start workout button below its exercises. The preview groups consecutive sets with matching targets and distinguishes warm-up sets. Rest days and short sessions take only the space they need.
 
 Source tag v345. Core, worker and manual use 20261227-content-week-2. Optional viewer 20261219-shared-periods-viewer-1, web schema 8 and native schema 6 remain compatible. Disposable checks covered narrow layouts, enlarged text, a 40-exercise day, multiple sessions, varied targets, keyboard access, reduced motion, offline start and upgrading from v344 with queued changes. Web, UI, dashboard size and linked-template checks passed. A separate legacy focus-dashboard script timed out in the preset manager on both v344 and this revision. The operating guide records publication and backup verification after this source checkpoint. Physical iPhone verification is pending.
+
+## v346 · 27 December 2026 · Gold Axo Pro label
+
+The compact Axo Pro row above the Quick Help composer has a four-point sparkle and a matching gold title and chevron. Dark mode uses champagne and light mode uses deep gold. Typewriter uses its monochrome text colour.
+
+Source tag v346. Core, worker and manual use 20261227-axo-gold-2 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6 and queued changes remain compatible. Validation covered web and UI gates, narrow layouts, twenty theme settings, keyboard activation, subscription states and a disposable upgrade from v345. The operating guide records publication and backup verification after this source checkpoint. Physical iPhone verification is pending.
