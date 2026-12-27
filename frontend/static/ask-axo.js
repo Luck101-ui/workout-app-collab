@@ -4,6 +4,7 @@
   'use strict';
   const key = 'workout.askAxo.v1';
   const titles = {
+    guide: 'Help me use the app',
     routine: 'Choose a routine for me',
     today: 'What should I do today?',
     exercise: 'Explain an exercise',
@@ -20,6 +21,7 @@
   const planner = window.WorkoutPlanner;
   const library = window.WorkoutSplitLibrary;
   const language=window.WorkoutAxoLanguage;
+  const guide=window.WorkoutAxoGuide;
   let host, current, history = [], more = false, blankDraft='', draftTimer;
   let lastSaved;
   const draft=()=>current?.draft||(!current?blankDraft:'');
@@ -395,7 +397,9 @@
         if(!items.some(([key])=>key===topic)&&(topic!=='recap'||latest()))items.push([topic,titles[topic]]);
       }
     }
-    return `<div class="ask-prompts" role="group" aria-label="Suggestions">${(all?items:items.slice(0,3))
+    const shown=all?items:items.slice(0,3);
+    shown.push(['guide',titles.guide]);
+    return `<div class="ask-prompts" role="group" aria-label="Suggestions">${shown
       .map(([topic,label])=>control('topic',label,topic)).join('')}</div>`;
   }
   function recap(){
@@ -408,9 +412,19 @@
       <ul class="ask-summary">${rows.map(([name,count])=>`<li>${host.esc(name)} · ${count} ${count===1?'set':'sets'}</li>`).join('')}</ul>`;
   }
   function conversation(replies) {
-    if(!current||current.topic==='draft')return `<div class="ask-welcome">${window.WorkoutElementHelp.axoFace}<h2>Axo Quick Help</h2><p>Rule-based answers to common training questions.</p>${more?'':questionList()}</div>`;
+    if(!current||current.topic==='draft')return `<div class="ask-welcome">${window.WorkoutElementHelp.axoFace}<h2>Axo Quick Help</h2><p>Rule-based answers to training questions and using the app.</p>${more?'':questionList()}</div>`;
     const past=(current.past||[]).map(item=>user(item.question)+(item.answer?`<p>${host.esc(item.answer)}</p>`:'')).join('');
     let body='';
+    if(current.topic==='guide'){
+      const trail=current.guideTrail||[];
+      const step=trail.at(-1)||{node:guide.root()};
+      const earlier=trail.slice(0,-1).filter(turn=>turn.node.page==='answer');
+      if(earlier.length){
+        body='<details><summary>Earlier help answers ('+earlier.length+')</summary>'+
+          earlier.map(turn=>user(turn.prompt||guide.view(turn.node).title)+'<p>'+host.esc(guide.view(turn.node).lines.join(' '))+'</p>').join('')+'</details>';
+      }
+      body+=user(step.prompt||current.prompt||titles.guide)+guide.markup(step.node,trail.length>1);
+    }
     if(current.topic==='pro')body=user(current.prompt||titles.pro)+window.WorkoutSubscriptions.planGuide(current.proPlan);
     if(current.topic==='routine')body=routine(replies);
     if(current.topic==='today')body=today(replies);
@@ -434,7 +448,7 @@
   }
   function footer(options) {
     if(current?.topic==='exercise'&&current.exerciseId)options.push(control('another','Another exercise'));
-    if(current&&current.topic!=='draft'&&!['sets','pro'].includes(current.topic)&&!current.sets&&options.length<2)options.push(control('sets','What’s a set?'));
+    if(current&&current.topic!=='draft'&&!['sets','pro','guide'].includes(current.topic)&&!current.sets&&options.length<2)options.push(control('sets','What’s a set?'));
     const toggle=control('more',host.icon(more?'close':'plus'),'','icon',`aria-label="More questions" aria-expanded="${more}"`);
     const send=control('send',host.icon('up'),'','icon',`aria-label="Send message" ${draft().trim()?'':'disabled'}`);
     return `<div class="ask-footer">
@@ -466,6 +480,7 @@
     resumeObserver=null;
     const screen=live();
     if(!screen)return;
+    if(current?.topic==='guide' && !screen.dataset.guideChecked){screen.dataset.guideChecked='1';guide.refresh();}
     resize(screen.querySelector('textarea'));
     const resume=document.querySelector('#app > .active-bar');
     if(!resume)return;
@@ -589,6 +604,8 @@
   // Save plain text in reading order. Only the live turn can carry actions.
   function previousTurns(){
     if(current.topic==='draft')return [];
+    if(current.topic==='guide')return (current.guideTrail||[]).filter(step=>step.node.page==='answer')
+      .map(step=>({question:step.prompt||guide.view(step.node).title,answer:guide.view(step.node).lines.join(' ')}));
     const turns=[];
     const nodes=live()?.querySelectorAll('.ask-turn > :is(p,.ask-answer,.ask-summary,.ask-card),.ask-review summary');
     for(const node of nodes||[]){
@@ -624,6 +641,16 @@
   }
   function submit(text){
     const intent=language.interpret(text,current,host.data().exercises);
+    const inside=current?.topic==='guide';
+    const activeNode=inside && current.guideTrail?.at(-1)?.node;
+    let node=guide.resolve(text,activeNode,inside);
+    if(node?.page==='search' && !node.ids?.length && intent.topic && ['today','recap','routine','pro','exercise'].includes(intent.topic))node=null;
+    if(node && !(intent.topic==='sets' && /sets and reps/i.test(text))){
+      if(current)current.draft='';else blankDraft='';
+      if(!inside){ask({topic:'guide'},text);guide.refresh();}
+      moveGuide(node,text);
+      return;
+    }
     if(current)current.draft='';else blankDraft='';
     more=false;
     if(current?.topic==='routine'&&intent.topic==='routine'&&(intent.days||intent.goal)){
@@ -647,7 +674,27 @@
   }
 
 
+  function moveGuide(node,prompt){
+    current.guideTrail||=[{node:guide.root()}];
+    if(node.page==='home')current.guideTrail=[{node,prompt}];
+    else current.guideTrail.push({node,prompt});
+    more=false;
+    remember();
+    redraw('topic');
+    live()?.querySelector('[data-guide-heading]')?.focus({preventScroll:true});
+  }
   async function handle({kind,value,id,row}) {
+    if(kind==='guide' && current?.topic==='guide'){
+      if(value==='back'){
+        current.guideTrail?.pop();
+        remember();redraw('topic');
+        live()?.querySelector('[data-guide-heading]')?.focus({preventScroll:true});
+      }else{
+        const target=guide.choice(current.guideTrail?.at(-1)?.node,value);
+        if(target)moveGuide(target.node,target.label);
+      }
+      return;
+    }
     if(kind==='history')return conversations();
     if(kind==='send'||kind==='complete'){
       const text=(kind==='complete'?value:draft()).trim();
@@ -667,11 +714,13 @@
       current=null;
     }else if(kind==='open'){
       current=history.find(t=>t.id===value);
+      if(current?.topic==='guide')guide.refresh();
     }else if(kind==='topic'&&Object.hasOwn(titles,value)){
       if(current)ask({topic:value});
       else begin(value);
       if(value==='recap')current.sessionId=latest()?.id;
       if(value==='today')current.workout=host.active()?.name||plans()[0]?.name;
+      if(value==='guide')guide.refresh();
     }else if(!current)return;
     else if(kind==='save'){
       const thread=current;

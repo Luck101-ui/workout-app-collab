@@ -7,4 +7,4 @@ location: "Workout editor"
 ---
 # Warm-up sets
 
-Offer the warm-up set type in set options. Analytics apply their own stated warm-up inclusion rules. Turning this off does not reclassify saved sets.
+W marks a warm-up set, typically a lighter preparation set before working sets. Offer the warm-up set type in set options. Analytics apply their own stated warm-up inclusion rules. Turning this off does not reclassify saved sets.

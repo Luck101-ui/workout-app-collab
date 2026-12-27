@@ -14,7 +14,7 @@ for command in [
     (*python, 'build_shell.py', '--check'),
     (*python, 'build_anatomy.py', '--check'),
     (*python, 'ui/check.py'),
-    (*python, '-m', 'unittest', 'test_static_delivery', 'test_direct_update', 'test_backend', 'test_accounts', 'test_presence', 'test_plan_sharing'),
+    (*python, '-m', 'unittest', 'test_axo_help_publication', 'test_static_delivery', 'test_direct_update', 'test_backend', 'test_accounts', 'test_presence', 'test_plan_sharing'),
     ('node', '--test', 'tests/test_direct_update.cjs', 'tests/test_updates.cjs', 'tests/test_store_http.cjs'),
 ]:
     subprocess.run(command, cwd=root, env=env, check=True)

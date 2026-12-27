@@ -7,4 +7,4 @@ location: "Workout editor"
 ---
 # RIR
 
-Offer Reps in Reserve when rating a set: the additional repetitions you estimate you could have completed. Turning it off preserves recorded ratings.
+RIR means reps in reserve. It is your estimate of how many more repetitions you could have completed at the end of a set. A 0 means none were left. Turning it off preserves recorded ratings.

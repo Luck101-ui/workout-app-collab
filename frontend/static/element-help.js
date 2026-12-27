@@ -19,7 +19,7 @@ function focusHelpControl(){const el=[...(scope()?.querySelectorAll('[data-actio
 syncButtonVisibility();
 document.addEventListener('workout-preferences-changed',syncButtonVisibility);
 window.addEventListener('storage',event=>{if(event.key===null||event.key==='workout.settings'||event.key?.endsWith(':workout.settings'))syncButtonVisibility();});
-const targetSelector='button,a[href],input:not([type="hidden"]),select,textarea,summary,[role="button"],canvas,.anatomy-fatigue-scale,.anatomy-volume-scale,.profile-metric-grid>article,.basic-radar,.basic-bars,.core-weekly-chart,.analytics-chart,.exercise-specific-chart,.core-metrics>article,.template-card,.wk-session,.basic-volume-key,.exrecords-table,[data-help-topic]';
+const targetSelector='button,a[href],input:not([type="hidden"]),select,textarea,summary,[role="button"],canvas,.anatomy-fatigue-scale,.anatomy-volume-scale,.profile-metric-grid>article,.basic-radar,.basic-bars,.core-weekly-chart,.analytics-chart,.exercise-specific-chart,.core-metrics>article,.template-card,.wk-session,.basic-volume-key,[data-goal-metric],.exrecords-table,[data-help-topic]';
 const skip='[data-help-ui],.bottom-nav,[data-action="screen-help"],[data-action="settings-close"],[data-action="settings-back"],[data-action="close-modal"],[data-basic-dismiss],[data-basic-back],[data-range-close],[data-range-back],[data-plan-action=modal-close],[data-library-browser-back],[data-action=library-browser-back]';
 const seen=new Map(),groupedTabStops=new Map();
 const templateCards='.template-card,.wk-session,.library-browser-card';
@@ -82,6 +82,7 @@ function analytic(el){
  const metric=metricId(el);if(metric)return entryInfo(metric,'Analytics',[['Current value',clean(el.querySelector('strong')?.textContent)]]);
  if(el.matches('.basic-volume-key'))return entryInfo('topic.volume','Analytics');
  if(el.matches('[data-basic-layer=effort]'))return entryInfo('topic.effort','Analytics');
+ if(el.matches('[data-exchart-point]')){const key=el.closest('[data-exchart-card]')?.dataset.exchartCard||el.dataset.exchartPoint.split('-')[0];return entryInfo('topic.exercise-chart.'+key,'Analytics');}
  if(el.matches('.exercise-specific-chart'))return entryInfo(manual.byId['topic.exercise-chart.'+el.closest('[data-exchart-card]')?.dataset.exchartCard]?'topic.exercise-chart.'+el.closest('[data-exchart-card]').dataset.exchartCard:'topic.exercise-chart','Analytics',[['Current chart',clean(el.closest('[data-exchart-card]')?.querySelector('h3')?.textContent)]]);
  if(el.matches('.anatomy-fatigue-scale,.anatomy-volume-scale'))return entryInfo(el.matches('.anatomy-fatigue-scale')?'topic.recovery-scale':'topic.working-set-scale','Legend',[['Current scale',clean(el.textContent)],...viewerHelp(el)]);
  if(el.matches('canvas'))return entryInfo('topic.muscle-visualizer','Visualisation',viewerHelp(el));
@@ -89,7 +90,7 @@ function analytic(el){
  // A widget's settings, filters and other controls keep their own explanations.
  if(el.matches('.core-weekly-chart,.weekly-workout-chart svg'))return entryInfo('topic.weekly-workouts','Analytics');
  if(el.matches('.analytics-chart')){const widget=el.closest('[data-analytics-widget-id]')?.dataset.analyticsWidgetId||el.closest('[data-analytics-widget]')?.dataset.analyticsWidget||el.closest('[data-dashboard-module]')?.dataset.dashboardModule;
- return entryInfo(['exercise-estimated','exercise-pr'].includes(widget)?'topic.estimated-strength':widget==='exercise-volume'?'topic.load-volume-chart':widget==='exercise-reps'?'topic.reps-chart':'topic.exercise-performance','Analytics');}
+ return entryInfo(widget==='exercise-weight'?'topic.exercise-chart.weight':widget==='exercise-pr'?'topic.exercise-chart.pr':widget==='exercise-estimated'?'topic.estimated-strength':widget==='strength-progress'?'topic.metric-fixed-reps':widget==='rep-progress'?'topic.metric-fixed-load':widget==='exercise-volume'?'topic.load-volume-chart':widget==='exercise-reps'?'topic.reps-chart':'topic.exercise-performance','Analytics');}
  return null;
 }
 function resolveEntry(target){
@@ -224,9 +225,34 @@ function refresh(){
 }
 function schedule(){if(!scheduled){scheduled=true;queueMicrotask(refresh);}}
 function toggle(force){if(dialog?.open)closeExplanation();active=typeof force==='boolean'?force:!active;refresh();if(!active)focusHelpControl();}
+let guideTrail=[], guideStart=null;
+function showMetricGuide(){
+ const guide=window.WorkoutAxoGuide;
+ const node=guideTrail.at(-1);
+ const content=dialog.querySelector('.element-help-copy');
+ content.innerHTML=guide.markup(node,guideTrail.length>1)+
+   '<label>Ask Axo about a metric<input data-guide-query maxlength="600" enterkeyhint="send"></label>'+
+   window.WorkoutUI.button({action:'ask-axo',html:'Ask',variant:'secondary',attributes:'data-guide-submit'});
+ dialog.querySelector('#element-help-title').textContent='Axo Help';
+ content.scrollTop=0;
+ content.querySelector('[data-guide-heading]').focus({preventScroll:true});
+}
+function submitGuide(){
+ const field=dialog.querySelector('[data-guide-query]');
+ if(!field?.value.trim())return;
+ const guide=window.WorkoutAxoGuide;
+ guideTrail.push(guide.resolve(field.value,guideTrail.at(-1),true)||guide.root());
+ showMetricGuide();
+}
 function openExplanation(info,source){
  returnFocus=source||document.activeElement;
  dialog.innerHTML=`<div class="axo-guide-stage" data-axo-dialogue aria-hidden="true" hidden></div><div class="element-help-surface"><header><div><p class="element-help-kind" data-plain-help>${esc(info.type)}</p><p class="axo-guide-label" data-axo-dialogue hidden>Axo · Guide</p><h2 id="element-help-title">${esc(info.title)}</h2><p class="axo-guide-context" data-axo-dialogue hidden>${esc(info.type==='Screen guide'?'Screen guide':'About this '+String(info.type||'control').toLowerCase())}</p></div><button type="button" class="icon-button" data-help-close aria-label="Close explanation">×</button></header><div class="element-help-copy" role="region" aria-label="Explanation" tabindex="0">${info.sections.map(([title,body])=>`<section><h3>${esc(title)}</h3><p>${esc(body)}</p></section>`).join('')}</div><footer><a data-help-manual href="${esc(manualURL+(info.id?'#'+encodeURIComponent(info.id):''))}" target="_blank" rel="noopener">Read in Manual</a><span>Help mode stays on</span><button type="button" class="secondary" data-help-close>Back to screen</button></footer></div>`;
+ guideStart=window.WorkoutAxoGuide?.fromEntry(info.id);
+ guideTrail=[];
+ if(guideStart){
+   const open=window.WorkoutUI.button({action:'ask-axo',html:'Ask Axo about this',variant:'secondary',attributes:'data-guide-start'});
+   dialog.querySelector('.element-help-copy').insertAdjacentHTML('beforeend',open);
+ }
  syncDialogue();dialog.showModal();rememberDialogs();syncForegroundHelp();syncDialogue();dialog.querySelector('[data-help-close]').focus({preventScroll:true});
 }
 function closeExplanation(){if(!dialog?.open)return;dialog.close();syncForegroundHelp();const el=returnFocus;if(el?.isConnected)el.focus({preventScroll:true});else focusHelpControl();returnFocus=null;}
@@ -242,6 +268,22 @@ function activate(target,fromPointer=false){pendingClick=fromPointer;openExplana
 window.addEventListener('click',e=>{
  const el=e.target instanceof Element?e.target:null;if(!el)return;
  if(pendingClick){pendingClick=false;stop(e);return;}
+ if(dialog?.open && dialog.contains(el)){
+   if(el.closest('[data-guide-start]')){stop(e);guideTrail=[guideStart];window.WorkoutAxoGuide.refresh();showMetricGuide();return;}
+   if(el.closest('[data-guide-submit]')){stop(e);submitGuide();return;}
+   const choice=el.closest('[data-kind=guide]');
+   if(choice){
+     stop(e);
+     if(choice.dataset.value==='back')guideTrail.pop();
+     else{
+       const next=window.WorkoutAxoGuide.choice(guideTrail.at(-1),choice.dataset.value);
+       if(!next)return;
+       if(next.node.page==='home')guideTrail=[];
+       guideTrail.push(next.node);
+     }
+     showMetricGuide();return;
+   }
+ }
  if(dialog?.open){if(el.closest('[data-help-close]')){stop(e);closeExplanation();return;}if(!dialog.contains(el)||el===dialog){stop(e);const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeExplanation();return;}e.stopImmediatePropagation();return;}
  if(el.closest('[data-action=screen-help],[data-help-done]')){stop(e);toggle();return;}
  if(el.closest('[data-help-overview]')){stop(e);overview(el);return;}
@@ -256,6 +298,7 @@ window.addEventListener('pointercancel',()=>{gesture=null;},true);
 for(const type of ['mousedown','mouseup','touchstart','touchmove','touchend','pointermove','dblclick','contextmenu','dragstart'])window.addEventListener(type,e=>{if(dialog?.open){e.stopImmediatePropagation();return;}if(active&&(candidate(e.target)||blockedControl(e.target)))stop(e,!type.startsWith('touch')&&type!=='pointermove');},{capture:true,passive:false});
 window.addEventListener('wheel',e=>{const target=candidate(e.target);if(active&&!dialog?.open&&(target||blockedControl(e.target))){const control=controlFor(target||e.target.closest(targetSelector));if(viewerScroll()&&control.matches('canvas'))stop(e,false);else if(control.matches('canvas,input[type=range],input[type=number]'))stop(e);else e.stopImmediatePropagation();}},{capture:true,passive:false});
 window.addEventListener('keydown',e=>{
+ if(dialog?.open && e.key==='Enter' && !e.isComposing && e.target.matches('[data-guide-query]')){stop(e);submitGuide();return;}
  if(dialog?.open){e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();closeExplanation();}return;}
  if(!active)return;
  if(e.key==='Escape'){stop(e);toggle(false);return;}

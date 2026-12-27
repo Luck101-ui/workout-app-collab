@@ -59,3 +59,34 @@ The manual page has search, subject sections, stable function links and the edit
 `AUDIT.md` records the editorial decisions and `INVENTORY.md` links source identities to explanations. Static identities cover generated rows through their shared function; they do not enumerate each exercise, workout or user-entered value. Anonymous conventional links and disclosure headings use standard shared handling. Runtime browser checks remain necessary for conditional states, grouping, event interception, focus, enlarged text and offline behaviour. Source review cannot establish real-user comprehension or physical iPhone behaviour.
 
 If the generator fails, fix the named source entry or add a justified binding, then regenerate. Do not silence a new non-obvious control with a generic explanation merely to pass the check. If a published explanation is wrong, correct the canonical entry, issue a new manual/app edition and republish the matching website copy. Preserve existing workout storage and queued changes.
+
+## Publishing Axo metric questions independently
+
+Edit the stable topic in `manual/axo-catalogue.json`. Each topic links to a canonical manual entry for its definition and supplies its location, how-to, missing-data guidance, search terms, related topics and contextual control IDs. The first manual paragraph supplies the definition unless the topic requests additional paragraphs. Reuse an existing topic ID when adding a search phrase. List intentionally shared search terms in `ambiguous` so the guide can ask the user to choose. Tours and common questions link to topic IDs.
+
+Increment the integer help edition for a content change. Contract 1 describes controls and calculations available to clients with this first guide. Changes requiring a new app feature or an incompatible data format need a new client contract and its own channel. Preserve the earlier channel for installed clients. Correct a published edition by releasing a higher edition.
+
+Run these commands from the reviewed source. Choose a disposable static directory to rehearse publication. On the Mac mini use the existing service's static directory from the owner operations guide and a clean, pinned checkout.
+
+```sh
+python3 -B build_axo_help.py --check
+python3 -B build_axo_help.py --publish "$STATIC_ROOT"
+```
+
+The publisher compiles the answers directly from Markdown and validates the entire catalogue, including manual entries, aliases, related topics, featured questions and tours. It serializes publications, retains each edition, and atomically switches `axo-help/v1/latest.json` after writing the complete edition. The manifest carries the edition number, compatible contract and content digest. Repeating the same publication is safe. A changed payload cannot reuse a published edition number. The client checks the manifest on entry, verifies a newer complete edition, and keeps its last usable copy when a download fails. Only the two static file requests reach the host. Typed questions stay in the guide on the device.
+
+For a new app release, `python3 -B build_axo_help.py --snapshot` regenerates its offline fallback before running the shell build. Routine help publications do not require this step. Validate the hosted manifest and edition against the clean build on localhost and the private HTTPS origin.
+
+### Metric coverage and calculation owners
+
+| Area | Questions and calculation sources |
+| --- | --- |
+| Logging | Weight, reps, duration, distance, rest, tempo, execution, W/D/F and target versus recorded effort. See `tracking.js`, `set-keypad.js` and the workout editor in `app.js`. |
+| Performance | Estimated 1RM, its change, comparable workouts, heaviest set, volume load, max reps, running PR and fixed-load/fixed-rep series. See `analytics/progression.js`, `analytics/shared.js` and `exercise-analytics.js`. |
+| Records | Per-set bests, minimum assistance, added weight, distance/time records, threshold and predicted loads, shared records and the Record book. See `exercise-records.js`, `record-book.js` and `groups.js`. |
+| Time and frequency | Workout and distinct-day counts, time, completed sets, profile/History totals and weekly matched load increases. See `profile.js`, `analytics/core.js`, `app.js` and `weekly-review.js`. |
+| Muscle and effort | Distribution, rating coverage, direct/indirect equivalents, reviewed and older broad-role counts, 3D working sets, recent exposure and recovery colour. See `analytics/basic.js`, `analytics/volume.js`, `mapping.js`, `muscle-accounting.js`, `anatomy/history.js` and `anatomy/recovery.js`. |
+| Programming and goals | Volume, frequency, exposure spacing, effort ranges and goal progress. See `planner.js` and `groups.js`. |
+| Conditioning and measurements | Timed cardio and distance, weigh-ins, circumference, energy and macros, and historical self-rated journal measures. See `needs-model.js`, `focus-model.js` and `nutrition-model.js`. |
+
+Source names in the table refer to `frontend/static/`. When adding a displayed measure, add its guide entry and exercise the nearest ambiguous term, a follow-up, the empty state and its contextual Help link.

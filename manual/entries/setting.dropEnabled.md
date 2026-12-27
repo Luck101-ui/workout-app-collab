@@ -7,4 +7,4 @@ location: "Workout editor"
 ---
 # Drop sets
 
-Offer the drop set type to label a reduced-load continuation. Turning this off hides that choice without changing saved sets.
+D marks a drop set. You lower the load and continue the exercise with little rest. Offer the drop set type to label a reduced-load continuation. Turning this off hides that choice without changing saved sets.

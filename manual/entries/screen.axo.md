@@ -20,3 +20,9 @@ Tap See my week and choose a day. Tap an exercise to expand its targets and desc
 ## Return to a question
 
 Tap the three lines or swipe right from the left edge to open Conversations. Search by title or question. Hold a title for half a second, or choose Select chats from its options menu. Tap more titles to select them. The count includes selections hidden by search. Tap Delete and confirm to remove those conversations, or Cancel to leave selection. The row menu also lets you pin, rename or delete one conversation. Swipe left to close. In Conversations, tap the bubble with a plus at the top right to start a new conversation. Drafts and conversations stay on this device for this profile. Deleting a conversation leaves workouts and plans intact. Choose What should I do today? to find your ongoing session or the next scheduled workout. You can hide Axo in Settings → Navigation & layout.
+
+## Help me use the app
+
+Choose Help me use the app to browse metric explanations, take a walkthrough, learn how to use a metric, or find out why a value is missing. Type a label such as “volume” to choose between its meanings. After an answer, you can ask “Where do I find it?” or “Which sets count?” without repeating the metric. Back retraces your choices. All help topics returns to the starting choices. In contextual Help, Ask Axo about this opens the same guide beside a supported metric. Close the explanation to return to the screen.
+
+Help works with the bundled question bank. When you open the guide online it checks for a newer compatible edition. An interrupted update leaves the last usable edition available.
