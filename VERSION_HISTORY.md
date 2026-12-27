@@ -444,3 +444,9 @@ Source tag v339. Core, worker and manual use 20261227-partner-sheet-1 with optio
 Friends and New message share single-action contact rows with letter headings and training indicators. Tap a friend to view their profile, or tap a recipient to open their conversation. Message on a friend’s profile opens the same thread. The alphabet rail appears for 24 or more matching contacts spanning multiple letters where screen height permits.
 
 Source tag v340. Core, manual and worker use 20261227-contacts-2 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, accounts and queue formats remain compatible. Web, manual, UI, Friends directory, profile, Messages navigation and chat keyboard checks passed. A v339 upgrade retained an active set, conversation and queued edit through sync. This checkpoint precedes web publication. See the operations guide for deployment and backup verification. Physical iPhone verification is pending.
+
+## v341 · 27 December 2026 · Read-only active workout layout
+
+View in Working out now uses the active editor’s date, exercise headings, numbered set grid and elapsed timer. Completion marks and shared values are static. Connected partners see the aggregate progress that the existing contract permits. A partly complete exercise never infers which set was checked.
+
+Source tag v341. Core, worker and manual use 20261227-live-layout-2 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, sharing permissions and queues remain compatible. Web, UI, manual, demo partner and two-account live progress checks passed. A v340 upgrade retained an active set, conversation and queued edit through sync. This checkpoint precedes web publication. The operations guide records deployment and backup verification. Physical iPhone verification is pending.

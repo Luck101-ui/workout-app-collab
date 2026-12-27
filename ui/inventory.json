@@ -3598,6 +3598,7 @@
     "complete": {
       "definitions": [
         "static/effort.css",
+        "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.utility",
@@ -3610,6 +3611,7 @@
         "static/axo-language.js",
         "static/effort.css",
         "static/group-proposals.js",
+        "static/groups.css",
         "static/groups.js",
         "static/mapping-ui.js",
         "static/motion.js",
@@ -4511,6 +4513,7 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -4525,11 +4528,14 @@
     },
     "editor-header": {
       "definitions": [
+        "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.logging",
       "references": [
         "static/app.js",
+        "static/groups.css",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -4540,6 +4546,7 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -5183,13 +5190,11 @@
     },
     "exercise-card": {
       "definitions": [
-        "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.card",
       "references": [
         "static/app.js",
-        "static/groups.css",
         "static/set-keypad.js",
         "static/sharing.js",
         "static/style.css"
@@ -5299,6 +5304,7 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -7718,6 +7724,7 @@
         "static/needs-widgets.css",
         "static/record-book-ui.js",
         "static/setup.js",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -11582,6 +11589,7 @@
       "references": [
         "static/app.js",
         "static/effort.css",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -14936,6 +14944,7 @@
     "set-number": {
       "definitions": [
         "static/effort.css",
+        "static/groups.css",
         "static/motion.css",
         "static/style.css"
       ],
@@ -14943,8 +14952,10 @@
       "references": [
         "static/app.js",
         "static/effort.css",
+        "static/groups.css",
         "static/motion.css",
         "static/set-keypad.js",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -15193,6 +15204,7 @@
         "static/gestures.js",
         "static/set-keypad.css",
         "static/set-keypad.js",
+        "static/sharing.js",
         "static/style.css",
         "static/themes.css"
       ]
@@ -15234,6 +15246,7 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -16264,11 +16277,13 @@
     },
     "sheet-drag-region": {
       "definitions": [
+        "static/groups.css",
         "static/library-browser.css",
         "static/style.css"
       ],
       "owner": "ui.sheet",
       "references": [
+        "static/groups.css",
         "static/library-browser.css",
         "static/motion.js",
         "static/style.css",

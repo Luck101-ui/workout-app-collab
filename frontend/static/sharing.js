@@ -88,28 +88,33 @@ function now(){
  return (real.length?trainingSection('Working out now ('+real.length+')',real):'')+
   (demo.length?trainingSection(real.length?'Demo workouts':'Working out now',demo):'');
 }
+function partnerExercise(name,planned,completed,demo){
+ const summary=demo&&completed<planned?`Set ${completed+1} of ${planned}`:`${completed} of ${planned} sets complete`;
+ const repsLabel=demo?.unit==='reps per side'?'Reps / side':'Reps';
+ const rows=Array.from({length:planned},(_,i)=>{
+  // Connected progress is an aggregate. A partially complete exercise does not identify individual completed sets.
+  const done=demo?i<completed:completed===planned;
+  const status=done?'Complete':demo&&i===completed?'Current':demo||completed===0?'Upcoming':'Individual set status unavailable';
+  return `<div role="row" class="set-row one-value${done?' complete':''}"><span role="rowheader" class="set-number">${i+1}</span><span role="cell" class="previous">—</span><span role="cell" data-partner-value>${esc(demo?.completedReps[i]??'—')}</span><span role="cell" aria-label="${status}" title="${status}">${done?api.icon('check'):'—'}</span></div>`;
+ }).join('');
+ return `<section class="exercise-card"><div class="exercise-heading"><h3 class="exercise-title grow">${esc(name)}</h3></div>
+  <div class="set-table" role="table" aria-label="${esc(name)} sets"><div class="set-row header one-value" role="row">
+  <span role="columnheader">Set</span><span role="columnheader" class="previous">Previous</span><span role="columnheader">${repsLabel}</span><span role="columnheader" aria-label="Completion">${api.icon('check')}</span></div>${rows}</div>
+  <p class="sheet-note" data-partner-summary>${esc(summary)}</p></section>`;
+}
 function liveWorkoutDetails(id){
  const person=training().find(p=>p.id===id&&p.canViewLiveWorkout);
  const demo=person?.demo&&window.WorkoutSocialDemo.liveWorkout(person,selectedPartner()?.id);
  if(!person||(person.demo&&!demo))return '<p class="sheet-note">This workout is no longer shared with you.</p>';
- const date=Number.isFinite(person.startedAt)?new Date(person.startedAt*1000).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'';
- const heading=`<div data-partner-meta><span>Training partner${person.demo?' · Demo':''}</span>${sessionClock(person)}</div>
-   <h2>${esc(person.name)}’s workout</h2><p class="sheet-note">${esc([date,person.gymName].filter(Boolean).join(' · '))}</p>`;
- if(demo){
-  const rows=Array.from({length:demo.plannedSets},(_,i)=>{
-   const done=i<demo.completedReps.length;
-   return `<tr><th scope="row">${i+1}</th><td>${done?esc(demo.completedReps[i]):'—'}</td><td>${done?'Complete':i===demo.completedReps.length?'Current':'Upcoming'}</td></tr>`;
-  }).join('');
-  return heading+`<section class="exercise-card"><h3 class="exercise-title">${esc(demo.exercise)}</h3>
-    <p class="sheet-note">Set ${Math.min(demo.completedReps.length+1,demo.plannedSets)} of ${demo.plannedSets}</p>
-    <table aria-label="Shared sets"><thead><tr><th>Set</th><th>${demo.unit==='reps per side'?'Reps per side':'Reps'}</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></section>`;
- }
+ const startedAt=person.demo?person.startedAt:connection.status(id).startedAt;
+ const date=Number.isFinite(startedAt)?new Date(startedAt*1000).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'';
+ const heading=`<div data-partner-meta>${sessionClock({...person,startedAt})}</div><header class="editor-header"><h1>${esc(person.name)}’s workout</h1><div class="editor-meta"><p class="editor-date">${api.icon('calendar')}<span>${esc(date)}</span></p>${person.gymName?`<span class="small muted">${esc(person.gymName)}</span>`:''}</div></header>`;
+ if(demo)return heading+partnerExercise(demo.exercise,demo.plannedSets,demo.completedReps.length,demo);
  const progress=friend(peerId(id))?.workout_progress;
  if(!progress)return heading+'<p class="sheet-note" role="status">Loading workout…</p>';
  if(!progress.length)return heading+'<p class="sheet-note">No exercises added yet.</p>';
- return heading+progress.map(e=>`<section class="exercise-card"><h3 class="exercise-title">${esc(e.name)}</h3>
-   <p>${esc(e.completed)} of ${esc(e.planned)} sets complete</p>
-   ${e.planned>0?`<progress aria-label="${esc(e.name)} set progress" max="${esc(e.planned)}" value="${esc(e.completed)}"></progress>`:''}</section>`).join('');
+ return heading+progress.map(e=>partnerExercise(e.name,e.planned,e.completed)).join('')+
+  '<p class="sheet-note">Your partner shares exercise names and set counts. A dash marks details that haven’t been shared.</p>';
 }
 function messageButton(person,identity){
  if(identity)return action('thread',identity,attr(person.id)+` aria-label="Message ${esc(person.name)}"`,'friend-open');
