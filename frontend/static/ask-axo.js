@@ -21,12 +21,17 @@
   const library = window.WorkoutSplitLibrary;
   const language=window.WorkoutAxoLanguage;
   let host, current, history = [], more = false, blankDraft='', draftTimer;
+  let lastSaved;
   const draft=()=>current?.draft||(!current?blankDraft:'');
   function init(adapter) {
     host = adapter;
-    const saved = host.readLocal(key, {})||{};
-    blankDraft=typeof saved.draft==='string'?saved.draft:'';
-    if (Array.isArray(saved.threads)) {
+    let saved;
+    try{
+      lastSaved=localStorage.getItem(key);
+      saved=JSON.parse(lastSaved);
+    }catch{saved=null;}
+    blankDraft=typeof saved?.draft==='string'?saved.draft:'';
+    if (Array.isArray(saved?.threads)) {
       history = saved.threads.filter(t => t && Object.hasOwn(titles, t.topic)
         && typeof t.id === 'string' && Number.isFinite(t.time));
       current = history.find(t => t.id === saved.open);
@@ -36,15 +41,24 @@
     document.addEventListener('input',input);
     document.addEventListener('keydown',keyboard);
   }
-  function persist() {
-    clearTimeout(draftTimer);
-    draftTimer=null;
+  function writeHistory(threads,open) {
     try {
-      localStorage.setItem(key, JSON.stringify({threads:history,open:current?.id,draft:blankDraft}));
+      if(localStorage.getItem(key)!==lastSaved){
+        host.toast('Conversations changed in another tab. Reload to see the latest chats.');
+        return false;
+      }
+      const value=JSON.stringify({threads,open,draft:blankDraft});
+      localStorage.setItem(key,value);
+      lastSaved=value;
+      clearTimeout(draftTimer);
+      draftTimer=null;
+      return true;
     } catch {
-      host.toast('Conversation not saved. Free device space or delete older conversations.');
+      host.toast('Conversation changes could not be saved. Check device storage and try again.');
+      return false;
     }
   }
+  function persist(){return writeHistory(history,current?.id);}
   function flushDraft(){if(draftTimer)persist();}
   function remember() {
     if(current){
@@ -87,11 +101,17 @@
     if(more){more=false;redraw('more');}
     document.activeElement?.blur();
     window.WorkoutAxoDrawer.open({
-      threads:history,current,title,control,esc:host.esc,icon:host.icon,
+      getThreads:()=>history,current,title,control,esc:host.esc,icon:host.icon,
       select:id=>handle(id?{kind:'open',value:id}:{kind:'new'}),
-      save:removed=>{
-        if(removed&&removed===current){current=null;redraw('new');}
-        persist();
+      save:persist,
+      remove:ids=>{
+        const deleted=new Set(ids);
+        const remaining=history.filter(t=>!deleted.has(t.id));
+        const clearCurrent=deleted.has(current?.id);
+        if(!writeHistory(remaining,clearCurrent?undefined:current?.id))return false;
+        history=remaining;
+        if(clearCurrent){current=null;redraw('new');}
+        return true;
       }
     });
   }

@@ -270,6 +270,7 @@
         "tests/test_saved_layouts_browser.cjs",
         "tests/test_ask_axo_browser.cjs",
         "tests/test_axo_chat_browser.cjs",
+        "tests/test_axo_selection_browser.cjs",
         "tests/test_stationary_toolbar_browser.cjs",
         "tests/test_exercise_library_layout_browser.cjs"
       ],

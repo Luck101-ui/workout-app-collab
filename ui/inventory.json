@@ -11005,6 +11005,7 @@
         "static/appearance.js",
         "static/ask-axo.css",
         "static/ask-axo.js",
+        "static/axo-drawer.js",
         "static/classification.js",
         "static/contact-photos.js",
         "static/dashboard-browser.js",
@@ -14590,6 +14591,7 @@
       "owner": "ui.page",
       "references": [
         "static/app.js",
+        "static/ask-axo.css",
         "static/element-help.css",
         "static/element-help.js",
         "static/groups-ui.js",
@@ -14767,6 +14769,7 @@
         "static/app.js",
         "static/ask-axo.js",
         "static/avatars.js",
+        "static/axo-drawer.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
@@ -16211,6 +16214,7 @@
       "references": [
         "static/app.js",
         "static/ask-axo.css",
+        "static/axo-drawer.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
@@ -20048,6 +20052,7 @@
         "tests/test_saved_layouts_browser.cjs",
         "tests/test_ask_axo_browser.cjs",
         "tests/test_axo_chat_browser.cjs",
+        "tests/test_axo_selection_browser.cjs",
         "tests/test_stationary_toolbar_browser.cjs",
         "tests/test_exercise_library_layout_browser.cjs"
       ]

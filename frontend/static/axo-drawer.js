@@ -3,25 +3,57 @@
   'use strict';
   let drawer;
   const motion=()=>!window.WorkoutMotion.reduced();
-  function open({threads,current,title,control,icon,esc,select,save}) {
+  function open({getThreads,current,title,control,icon,esc,select,save,remove}) {
     if(drawer || window.WorkoutMotion.tabBusy())return;
     const panel=drawer=document.createElement('dialog');
     panel.className='ask-drawer';
     panel.setAttribute('aria-label','Conversations');
     const iconControl=(kind,symbol,label)=>control(kind,icon(symbol),'','icon',`aria-label="${label}"`);
-    panel.innerHTML=`<header>${iconControl('back','back','Back to Axo')}<h2 tabindex="-1" autofocus>Conversations</h2>${iconControl('new','newMessage','New conversation')}</header>
+    const selected=new Set();
+    let selecting=false;
+    panel.innerHTML=`<header>${iconControl('back','back','Back to Axo')}${control('finish-selection','Cancel')}
+      <h2 tabindex="-1" autofocus aria-live="polite">Conversations</h2>
+      ${iconControl('new','newMessage','New conversation')}${control('delete-selected','Delete','','danger')}</header>
       <label>${icon('search')}<input type="search" placeholder="Search conversations" aria-label="Search conversations"></label>
       <div class="ask-list"></div>`;
     const input=panel.querySelector('input'), list=panel.querySelector('.ask-list');
+    const heading=panel.querySelector('header h2');
+    const deleteButton=panel.querySelector('[data-kind=delete-selected]');
     function draw(){
+      panel.toggleAttribute('data-selecting',selecting);
+      for(const button of panel.querySelectorAll('header [data-action=ask-axo]')){
+        const normal=['back','new'].includes(button.dataset.kind);
+        button.hidden=normal===selecting;
+      }
+      heading.textContent=selecting?`${selected.size} selected`:'Conversations';
+      deleteButton.disabled=!selected.size;
       const q=input.value.trim().toLowerCase();
-      const filtered=threads.filter(t=>!q||[title(t),t.prompt,t.draft,...(t.past||[]).map(p=>p.question)]
+      const filtered=getThreads().filter(t=>!q||[title(t),t.prompt,t.draft,...(t.past||[]).map(p=>p.question)]
         .some(s=>s?.toLowerCase().includes(q)));
-      const group=(label,rows)=>rows.length?`<h3>${label}</h3>`+rows.map(t=>`<div class="ask-line">
-        ${control('open',esc(title(t)),t.id,'text',t===current?'aria-current="true"':'')}
-        ${control('manage',icon('more'),t.id,'icon',`aria-label="Options for ${esc(title(t))}"`)}</div>`).join(''):'';
+      const group=(label,rows)=>rows.length?`<h3>${label}</h3>`+rows.map(t=>{
+        const name=esc(title(t));
+        const buttons=selecting
+          ? control('toggle',`<span aria-hidden="true">${selected.has(t.id)?icon('check'):''}</span>${name}`,
+              t.id,'text',`aria-pressed="${selected.has(t.id)}"`)
+          : control('open',name,t.id,'text',t===current?'aria-current="true"':'')+
+            control('manage',icon('more'),t.id,'icon',`aria-label="Options for ${name}"`);
+        return `<div class="ask-line">${buttons}</div>`;
+      }).join(''):'';
       list.innerHTML=group('Pinned',filtered.filter(t=>t.pinned))+group('Conversations',filtered.filter(t=>!t.pinned))||
         `<p class="muted">${q?'No matching conversations':'No conversations yet'}</p>`;
+    }
+    function toggle(id){
+      selecting=true;
+      if(selected.has(id))selected.delete(id);
+      else selected.add(id);
+      draw();
+      list.querySelector(`[data-value="${CSS.escape(id)}"]`)?.focus({preventScroll:true});
+    }
+    function finishSelection(){
+      selecting=false;
+      selected.clear();
+      draw();
+      heading.focus({preventScroll:true});
     }
     function slide(out){
       if(!motion())return;
@@ -41,12 +73,13 @@
       if(id!==undefined)select(id);
     }
     function manage(t,mode='options'){
-      if(!t || closing || panel.querySelector('dialog'))return;
-      const rename=mode==='rename',remove=mode==='delete';
-      const label=rename?'Rename conversation':remove?'Delete conversation?':'Conversation options';
+      if(closing || panel.querySelector('dialog'))return;
+      const ids=mode==='delete-selected'?[...selected]:[t.id];
+      const rename=mode==='rename',deleting=mode==='delete'||mode==='delete-selected';
+      const label=rename?'Rename conversation':deleting?(ids.length===1?'Delete conversation?':`Delete ${ids.length} conversations?`):'Conversation options';
       const actions=rename?`<input aria-label="Conversation name" maxlength="100" value="${esc(title(t))}">${control('apply','Save')}`:
-        remove?`<p>This removes the conversation from this device. Your workouts and plans stay saved.</p>${control('remove','Delete','','danger')}`:
-        control('pin',t.pinned?'Unpin':'Pin')+control('rename','Rename')+control('delete','Delete','','danger');
+        deleting?`<p>${ids.length===1?'This conversation':`These ${ids.length} conversations`} will be removed from this profile on this device.</p>${control('remove','Delete','','danger')}`:
+        control('select','Select chats')+control('pin',t.pinned?'Unpin':'Pin')+control('rename','Rename')+control('delete','Delete','','danger');
       panel.insertAdjacentHTML('beforeend',window.WorkoutUI.sheet({variant:'quick',nativeDialog:true,
         className:'ask-menu',title:label,body:actions+control('cancel','Cancel')}));
       const menu=panel.querySelector('dialog');
@@ -64,55 +97,73 @@
           return;
         }
         if(action==='apply'&&!name.value.trim()){name.focus();return;}
+        if(action==='remove'&&!remove(ids)){
+          if(!menu.querySelector('[role=alert]'))menu.querySelector('.sheet-content').insertAdjacentHTML('afterbegin',
+            '<p role="alert">Chats could not be deleted. Check device storage or reload to see the latest conversations.</p>');
+          return;
+        }
         done();
         if(action==='rename'||action==='delete')return manage(t,action);
         if(action==='cancel')return;
+        if(action==='select')return toggle(t.id);
+        if(action==='remove')return finishSelection();
         if(action==='pin')t.pinned=!t.pinned;
         if(action==='apply')t.name=name.value.trim();
-        if(action==='remove')threads.splice(threads.indexOf(t),1);
-        save(action==='remove'?t:null);
+        save();
         draw();
         (list.querySelector('button')||input).focus({preventScroll:true});
       };
       menu.showModal();
+      if(deleting)menu.querySelector('[data-kind=cancel]').focus();
       if(name){
         name.select();
         name.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)menu.querySelector('[data-kind=apply]').click();};
       }
       if(motion())menu.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:160});
     }
-    const thread=el=>threads.find(t=>t.id===el?.dataset.value);
+    const thread=el=>getThreads().find(t=>t.id===el?.dataset.value);
     panel.onclick=e=>{
       e.stopPropagation();
-      if(held){held=false;return;}
+      if(held&&e.detail!==0){held=false;return;}
       if(e.target===panel && e.clientX>=panel.getBoundingClientRect().right)return close();
       const b=e.target.closest('button');
       if(!b)return;
+      if(b.dataset.kind==='toggle')return toggle(b.dataset.value);
+      if(b.dataset.kind==='finish-selection')return finishSelection();
+      if(b.dataset.kind==='delete-selected'&&selected.size)return manage(null,'delete-selected');
       if(b.dataset.kind==='manage')manage(thread(b));
       if(b.dataset.kind==='new')close(null);
       if(b.dataset.kind==='back')close();
       if(b.dataset.kind==='open')close(b.dataset.value);
     };
-    panel.oncancel=e=>{e.preventDefault();close();};
+    panel.oncancel=e=>{e.preventDefault();if(selecting)finishSelection();else close();};
     panel.oncontextmenu=e=>{
-      const b=e.target.closest('[data-kind=open]');
-      if(b){e.preventDefault();clearTimeout(hold);manage(thread(b));}
+      const b=e.target.closest('.ask-line button');
+      if(!b)return;
+      e.preventDefault();
+      if(!selecting && !held && !start && e.pointerType!=='touch')manage(thread(b));
     };
+    function clearGesture(){clearTimeout(hold);start=null;}
     panel.onpointerdown=e=>{
+      if(!e.isPrimary){clearGesture();return;}
       held=false;
-      if(e.target.closest('input,.ask-menu'))return;
-      start={x:e.clientX,y:e.clientY};
+      clearGesture();
+      if(e.button!==0 || e.target.closest('input,.ask-menu'))return;
+      start={id:e.pointerId,x:e.clientX,y:e.clientY};
       const b=e.target.closest('[data-kind=open]');
-      if(b)hold=setTimeout(()=>{held=true;manage(thread(b));},500);
+      if(b)hold=setTimeout(()=>{held=true;toggle(b.dataset.value);},500);
     };
     panel.onpointermove=e=>{
-      if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)clearTimeout(hold);
+      if(start?.id===e.pointerId && Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)clearTimeout(hold);
     };
-    panel.onpointercancel=()=>{clearTimeout(hold);start=null;};
+    panel.onpointerleave=()=>clearTimeout(hold);
+    panel.onpointercancel=clearGesture;
+    list.addEventListener('scroll',()=>clearTimeout(hold),{passive:true});
     panel.onpointerup=e=>{
-      clearTimeout(hold);
-      if(start && start.x-e.clientX>52 && start.x-e.clientX>Math.abs(e.clientY-start.y)*1.4)close();
-      start=null;
+      if(start?.id!==e.pointerId)return;
+      const swipe=!held && start.x-e.clientX>52 && start.x-e.clientX>Math.abs(e.clientY-start.y)*1.4;
+      clearGesture();
+      if(swipe)close();
     };
     input.oninput=draw;
     draw();

@@ -236,6 +236,15 @@ body:has(.ask-drawer[open]){overflow:hidden}
 html[data-increase-contrast=true] .ask-drawer{background:var(--deep)}
 .ask-drawer header,.ask-drawer label,.ask-line {display:flex;align-items:center;gap:4px}
 .ask-drawer header{justify-content:space-between}
+.ask-drawer header [hidden],.ask-drawer[data-selecting] > header [data-action=screen-help]{display:none}
+.ask-drawer header [data-kind=delete-selected]{min-height:44px;padding-inline:12px}
+.ask-line:has([aria-pressed=true]){background:var(--blue-soft)}
+.ask-line [data-kind=toggle] > span {
+  display:inline-grid;place-items:center;vertical-align:middle;margin-inline-end:10px;
+  width:20px;height:20px;border:1px solid var(--muted);border-radius:50%;
+}
+.ask-line [aria-pressed=true] > span {background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+.ask-line [aria-pressed=true] > span svg {width:14px;height:14px}
 .ask-drawer header h2 {font-size:clamp(.9rem,4.4vw,1.06rem);margin:0;overflow-wrap:anywhere}
 .ask-drawer .icon-button{color:var(--text)}
 .ask-drawer label {padding-inline:14px;background:var(--surface);border-radius:var(--chip-radius,24px);color:var(--muted)}
