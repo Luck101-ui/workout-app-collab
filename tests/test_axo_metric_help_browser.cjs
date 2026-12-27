@@ -69,6 +69,14 @@ const {chromium}=require('playwright');
     assert.deepEqual(promptType[0],promptType[1]);
     await p.waitForFunction(()=>!document.querySelector('[data-guide-actions]').getAnimations({subtree:true}).length);
     assert.equal(await p.locator('[data-guide-actions]').getByRole('button').count(),7);
+    for(const colorScheme of ['light','dark']){
+      await p.emulateMedia({colorScheme});
+      assert(await p.locator('[data-guide-actions] button').first().evaluate(el=>{
+        const style=getComputedStyle(el);
+        return style.color===getComputedStyle(el.closest('section')).color &&
+          style.backgroundColor.includes('0.09');
+      }));
+    }
     await button('Show me around');
     await p.waitForFunction(()=>{
       const actions=document.querySelector('[data-guide-actions]');

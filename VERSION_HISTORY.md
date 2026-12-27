@@ -516,3 +516,9 @@ Source tag v351. Core, manual and worker use 20261227-friends-count-2. The optio
 The Friends activity heading and its map now say Training now. The small live count and View → Train together flow are unchanged. The in-app manual uses the new label.
 
 Source tag v352. Core, worker and manual use 20261227-training-now-1. Optional viewer 20261219-shared-periods-viewer-1, help edition 1, web schema 8 and native schema 6 remain compatible. Validation covers the web and UI gates, friend presence, profiles, demo partner joining and the v351 offline upgrade. The operations guide records observed deployment and backup verification. Physical iPhone verification is pending.
+
+## v353 · 27 December 2026 · Neutral Axo reply choices
+
+Axo’s guided replies, Back and All help topics use a shaded gray cell with the conversation text color. Pressing a choice deepens its shading. The chat and contextual metric guide share the styling.
+
+Source tag v353. Core, manual and worker use 20261227-axo-gray-1. Optional viewer 20261219-shared-periods-viewer-1, help edition 1, web schema 8 and native schema 6 remain compatible. Validation covers web and UI checks, conversational help and offline upgrade from v352. The operations guide records publication and backup verification. Physical iPhone verification is pending.
