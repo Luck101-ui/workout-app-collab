@@ -18,7 +18,7 @@ const {spawn}=require('node:child_process'),{chromium}=require('playwright');
   await page.locator('[data-view=friends][data-action=groups-section]').click();
   await click('groups-find-friends');await click('groups-demo-friends');
   const list=page.locator('[data-working-now]'),view=list.getByRole('button',{name:'View live workout'});
-  await list.getByRole('heading',{name:'Working out now 3'}).waitFor();
+  await list.getByRole('heading',{name:'Training now 3'}).waitFor();
   assert.equal(await list.locator('[data-together-join]').count(),0);
   for(const width of [320,390]){
    await page.setViewportSize({width,height:844});

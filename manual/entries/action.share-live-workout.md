@@ -3,7 +3,7 @@ id: "action.share-live-workout"
 title: "View live workout"
 category: "Social"
 help: true
-location: "Social → Friends → Working out now"
+location: "Social → Friends → Training now"
 ---
 # View live workout
 

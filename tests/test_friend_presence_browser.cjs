@@ -166,7 +166,7 @@ const {chromium}=require('playwright');
   await jess.p.locator('[data-action=groups-demo-friends]').click();
   await jess.p.getByRole('dialog',{name:'Add friends',exact:true}).waitFor({state:'detached'});
   await working.getByRole('heading',{name:'Demo workouts 3',exact:true}).waitFor();
-  assert.deepEqual(await working.getByRole('heading').allTextContents(),['Working out now 1','Demo workouts 3']);
+  assert.deepEqual(await working.getByRole('heading').allTextContents(),['Training now 1','Demo workouts 3']);
   assert.equal(await working.locator('[data-action=share-map]').count(),1);
   assert.equal(await working.locator('[data-action=share-live-workout]').count(),1);
   assert.equal(await working.locator('[data-action=share-live-workout]').getAttribute('data-id'),await working.locator('.training-contact').filter({hasText:'Jess'}).getAttribute('data-id'));

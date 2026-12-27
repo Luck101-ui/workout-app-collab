@@ -91,7 +91,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  await close();await close();
  const training=p.locator('[data-action=groups-person].training-contact').filter({hasText:'Jess'});
  const now=p.locator('[data-working-now]');
- assert(await now.getByRole('heading',{name:'Working out now 3',exact:true}).isVisible());
+ assert(await now.getByRole('heading',{name:'Training now 3',exact:true}).isVisible());
  assert.deepEqual(await now.locator('.training-contact small').allTextContents(),['Revo Innaloo','Goodlife Malawa','Revo Scarborough']);
  assert.equal(await now.getByRole('img',{name:'Simulated workout'}).count(),3);
  const view=now.getByRole('button',{name:'View live workout',exact:true});

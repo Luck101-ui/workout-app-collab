@@ -1,10 +1,10 @@
 ---
 id: "action.share-checkin"
-title: "Working out now"
+title: "Training now"
 category: "Social"
 help: true
 ---
-# Working out now
+# Training now
 
 Open Settings → Features → Social → Plan & gym sharing. Enable check-ins, then choose Share gym in an active workout. Select a listed public gym and individual mutual friends. The venue is self-reported. The app does not use GPS. Selected people can see the gym and the elapsed time of this workout even if general activity status is off.
 

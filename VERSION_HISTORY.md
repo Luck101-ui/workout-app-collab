@@ -510,3 +510,9 @@ Source tag v350. Core, manual and worker use 20261227-axo-choices-1. Optional vi
 Social → Friends shows a small, muted count beside Working out now using the All friends count style. The count follows the people visible in each section. Open View beside a partner and choose Train together in their live workout. The viewer populates its controls before the first presence refresh so tapping the action works immediately.
 
 Source tag v351. Core, manual and worker use 20261227-friends-count-2. The optional viewer is 20261219-shared-periods-viewer-1. Help contract 1 edition 1, web schema 8, native schema 6 and pending workout edits remain compatible. Validation covers the web suite, UI checks, friend profiles, Jess’s demo, two-account partner joining and an offline upgrade from v350 with a saved conversation, an active workout and a queued edit. The operations guide records publication and backup verification after this checkpoint. Physical iPhone verification is pending.
+
+## v352 · 27 December 2026 · Training now
+
+The Friends activity heading and its map now say Training now. The small live count and View → Train together flow are unchanged. The in-app manual uses the new label.
+
+Source tag v352. Core, worker and manual use 20261227-training-now-1. Optional viewer 20261219-shared-periods-viewer-1, help edition 1, web schema 8 and native schema 6 remain compatible. Validation covers the web and UI gates, friend presence, profiles, demo partner joining and the v351 offline upgrade. The operations guide records observed deployment and backup verification. Physical iPhone verification is pending.

@@ -85,9 +85,9 @@ function trainingSection(title,people){
 }
 function now(){
  const people=training(),real=people.filter(p=>!p.demo),demo=people.filter(p=>p.demo);
- if(!people.length)return trainingSection('Working out now',people);
- return (real.length?trainingSection('Working out now',real):'')+
-  (demo.length?trainingSection(real.length?'Demo workouts':'Working out now',demo):'');
+ if(!people.length)return trainingSection('Training now',people);
+ return (real.length?trainingSection('Training now',real):'')+
+  (demo.length?trainingSection(real.length?'Demo workouts':'Training now',demo):'');
 }
 function partnerExercise(ex){
  const title=`<div class="exercise-heading"><h3 class="exercise-title grow">${esc(ex.name)}</h3></div>`;
@@ -569,7 +569,7 @@ function modal(m){
  if(m.type==='share-review'&&m.returnTo?.type==='share-picker')return attachmentReview(m);
  if(m.type==='share-local-card')return sheet(m.card.name,preview(m.card));
  if(m.type==='share-options')return sheet('Friend options',options(m));
- if(m.type==='share-map')return sheet('Working out now','<div data-gym-list>'+mapContent(m)+'</div>');
+ if(m.type==='share-map')return sheet('Training now','<div data-gym-list>'+mapContent(m)+'</div>');
  if(m.type==='share-inbox'&&m.kind)return sheet(m.kind==='weekly'?'Weekly-plan library':'Template library',receivedLibrary(m,s));
  if(!s)return sheet(m.kind?'Shared with you':'Messages','<p>Open your personal account online to share plans and gym check-ins. Local demo contacts cannot receive plans.</p>');
  switch(m.type){
