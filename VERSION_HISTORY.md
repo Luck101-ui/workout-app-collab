@@ -420,3 +420,9 @@ Source tag v335. Core, worker and manual use 20261227-header-align-1 with option
 Social → Activity excludes workouts authored by the current social profile. Workouts shared by friends and members of visible joined groups appear once per author and workout. Open History → workout options → Workout post & audience to review your own shared post.
 
 Source tag v336. Core, manual and worker use 20261227-others-activity-2 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, sharing audiences, APIs, stored records and offline queues remain compatible. Web, UI, manual, Activity model, sharing, Friends, catch-up and offline browser checks passed. Tests cover matching session IDs across authors, group copies, older seen posts and new-post counts. A disposable v335 upgrade retained a conversation, active set and queued edit through sync. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v337 · 27 December 2026 · Exercise About card spacing
+
+Adjacent cards on the exercise viewer’s About tab now use the same 12 px gap as the preview and The movement. The shared panel margin had doubled the gap between text cards.
+
+Source tag v337. Core, manual and worker use 20261227-about-spacing-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, data and queues remain compatible. Web, UI, manual and mapping workspace browser checks passed, including direct measurements at widths of 320, 390 and 430 px. A disposable v336 upgrade retained a conversation, active set and queued edit through sync. This checkpoint precedes private publication. See the operations guide for deployment and backup verification. Physical iPhone verification is pending.

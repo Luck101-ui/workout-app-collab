@@ -236,6 +236,9 @@ async function run() {
     const row=widget.locator('.mapping-line').first();
     for(const width of [320,390,430]){
       await page.setViewportSize({width,height:844});
+      const gaps=await page.locator('[data-exercise-about] > *').evaluateAll(cards=>
+        cards.slice(1).map((card,i)=>card.getBoundingClientRect().top-cards[i].getBoundingClientRect().bottom));
+      assert(gaps.length>=3 && gaps.every(gap=>Math.abs(gap-12)<1), 'About card gaps: '+gaps);
       await verifyOrder(row,['strong','label','[data-action=mapping-why]','[data-action=mapping-row]']);
     }
     await row.locator('label').click();

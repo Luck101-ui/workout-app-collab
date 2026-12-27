@@ -1891,6 +1891,8 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
   padding: 14px 16px;
   margin: 0 0 12px;
 }
+/* The About grid already spaces adjacent cards. */
+[data-exercise-about] > .settings-card:not(:last-child) { margin-bottom: 0; }
 [data-exercise-panel] .history-card .record-row { padding: 10px 0; border: 0; }
 [data-exercise-panel] .history-card .record-row + .record-row,
 [data-exercise-panel] .exrecords-summary > div + div { border-top: 1px solid var(--popup-divider); }
