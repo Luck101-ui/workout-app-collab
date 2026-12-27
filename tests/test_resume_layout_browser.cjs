@@ -45,9 +45,12 @@ const { chromium } = require('playwright');
       assert.equal(bar.y + bar.height, tabs.y);
       assert(bar.height >= 44 && bar.height < 48);
       assert.equal(await resume.locator('strong').innerText(), 'Resume workout');
-      const [badge, title, elapsed, arrow] = await resume.locator(':scope > *').evaluateAll(nodes =>
+      assert.equal(await resume.locator(':scope > svg').count(), 1);
+      assert.equal(await resume.locator(':scope > svg:last-child').count(), 1);
+      const [title, elapsed, arrow] = await resume.locator(':scope > *').evaluateAll(nodes =>
         nodes.map(node => { const {left, right} = node.getBoundingClientRect(); return {left, right}; }));
-      assert(badge.left < badge.right && badge.right <= title.left);
+      const inset = await resume.evaluate(node => parseFloat(getComputedStyle(node).paddingLeft));
+      assert.equal(title.left, bar.x + inset);
       assert(title.right <= elapsed.left && elapsed.right <= arrow.left && arrow.right < bar.x + bar.width);
     };
     await page.locator('[data-tab=groups]').click();

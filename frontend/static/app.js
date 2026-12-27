@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261227-center-start-1';
+const APP_RELEASE='20261227-resume-label-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -772,7 +772,7 @@ function renderBottom() {
  const a=active();
  const elapsedMarkup=a?`<span id="active-workout-elapsed"><span class="sr-only">Elapsed time </span><span class="elapsed" data-elapsed="${esc(a.id)}">${duration(elapsed(a))}</span></span>`:'';
  const docked=document.body.dataset.resumeLayout==='bar';
- const content=docked?`${icon('dumbbell')}<strong>Resume workout</strong>${elapsedMarkup}${icon('chevron')}`:`<strong>Resume</strong>${elapsedMarkup}`;
+ const content=docked?`<strong>Resume workout</strong>${elapsedMarkup}${icon('chevron')}`:`<strong>Resume</strong>${elapsedMarkup}`;
  const resume=a?button('resume',content,docked?'active-bar resume-dock':'active-bar',`aria-label="Resume workout: ${esc(a.name)}" aria-describedby="active-workout-elapsed"`):'';
  return `${resume}<nav class="bottom-nav" aria-label="Main navigation">${bottomTabs().map(([key,im,label])=>button('tab',`<span class="nav-icon" aria-hidden="true">${navIcon(im)}<span class="nav-highlight">${navIcon(im)}</span></span><span class="nav-label">${label}</span>`,'nav-item'+(state.tab===key?' selected':''),`data-tab="${key}" aria-current="${state.tab===key?'page':'false'}"`)).join('')}</nav>`;
 }

@@ -378,3 +378,9 @@ Source tag v328. Core, manual and worker use 20261227-profile-align-1 with optio
 The Start Workout widget centres the button stack within the full card. Start or Resume Workout stays centred when templates are turned off. Button sizes and the gap between actions are unchanged.
 
 Source tag v329. Core, manual and worker use 20261227-center-start-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, saved data and queues are unchanged. Web, UI, manual, widget sizing, Start Workout, stationary toolbar and workout sheet/Profile checks passed. The new regression test measures both axes across four viewport sizes and two text sizes with templates on and off. A v328 upgrade restored a conversation, preserved an active set and synced an offline edit. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v330 · 27 December 2026 · Resume workout bar
+
+Removed the dumbbell badge from the docked Resume workout bar. The title starts at the leading inset. The timer, chevron, floating pill and Exercises tab are unchanged.
+
+Source tag v330. Core, manual and worker use 20261227-resume-label-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, storage and queues are unchanged. Web, UI, manual, Resume layout and Start Workout checks passed, including three widths, offline resume and keyboard activation. A v329 upgrade retained an active set, restored a chat and synced a queued edit. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
