@@ -7,4 +7,4 @@ location: "Templates and weekly plans"
 ---
 # Add to library
 
-Add selected content from the downloaded pack to your editable training library.
+Adding a weekly plan saves its day workouts to My Templates and the plan to Weekly plans. Tap a weekday in the plan card to see the linked workout.

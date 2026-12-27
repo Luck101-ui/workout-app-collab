@@ -3,7 +3,7 @@ const root=require('node:path').resolve(__dirname,'..')+'/static';
 function setup(saved=new Map()){
  let fail=false,corrupt=false,quota=false,requests=[];
  const cache={match:async url=>saved.get(url)?.clone(),put:async(url,response)=>{if(quota){const e=Error('full');e.name='QuotaExceededError';throw e;}saved.set(url,response.clone());},delete:async url=>saved.delete(url)};
- const context=vm.createContext({window:{},crypto:webcrypto,TextDecoder,AbortController,setTimeout,clearTimeout,Map,Response,TypeError,caches:{open:async()=>cache},fetch:async url=>{requests.push(url);if(fail)throw new TypeError('offline');return new Response(corrupt?'{}':fs.readFileSync(root+url),{status:200});}});
+ const context=vm.createContext({window:{},crypto:webcrypto,structuredClone,TextDecoder,AbortController,setTimeout,clearTimeout,Map,Response,TypeError,caches:{open:async()=>cache},fetch:async url=>{requests.push(url);if(fail)throw new TypeError('offline');return new Response(corrupt?'{}':fs.readFileSync(root+url),{status:200});}});
  for(const f of ['split-catalogue.js','split-library.js'])vm.runInContext(fs.readFileSync(root+'/'+f,'utf8'),context);
  return {lib:context.window.WorkoutSplitLibrary,saved,requests,flags:(f,c=false,q=false)=>{fail=f;corrupt=c;quota=q;}};
 }

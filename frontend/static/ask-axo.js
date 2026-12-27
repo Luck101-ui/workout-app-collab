@@ -240,7 +240,7 @@
     // Stable slot identifiers let a day selection survive a redraw. Generate
     // fresh IDs for the actual save or session, never persist the preview.
     let n = 0;
-    return library.prepare(pack.id, host.data(), null, () => 'preview-' + n++)[0].entity;
+    return library.preview(pack.id, host.data(), () => 'preview-' + n++);
   }
 
   function planReply(replies) {
@@ -572,7 +572,7 @@
       plan = saved;
       if (!plan) {
         const index = entries(presetPlan(pack)).findIndex(s=>s.id===value);
-        plan = library.prepare(pack.id, host.data())[0].entity;
+        plan = library.preview(pack.id, host.data());
         slotId = entries(plan)[index]?.id;
       }
     }

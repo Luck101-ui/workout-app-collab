@@ -14562,6 +14562,7 @@
         "static/setup.js",
         "static/sharing.js",
         "static/social-demo.js",
+        "static/split-library.js",
         "static/store.js",
         "static/style.css",
         "static/themes.css",
@@ -18985,8 +18986,7 @@
       ],
       "owner": "ui.planning",
       "references": [
-        "static/planner.css",
-        "static/weekly-ui.js"
+        "static/planner.css"
       ]
     },
     "wk-eyebrow": {
@@ -19001,11 +19001,13 @@
     },
     "wk-folder": {
       "definitions": [
-        "static/planner.css"
+        "static/planner.css",
+        "static/style.css"
       ],
       "owner": "ui.planning",
       "references": [
         "static/planner.css",
+        "static/style.css",
         "static/weekly-ui.js"
       ]
     },
@@ -20714,11 +20716,11 @@
       "static/widget-editor.js"
     ],
     "--dashboard-large-height": [
+      "static/app.js",
       "static/needs-widgets.css",
       "static/style.css"
     ],
     "--dashboard-medium-height": [
-      "static/app.js",
       "static/dashboard-merge.css",
       "static/style.css"
     ],

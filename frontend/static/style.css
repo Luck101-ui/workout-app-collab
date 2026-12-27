@@ -1835,7 +1835,7 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
 /* The weekday strip keeps its Small geometry as the detail region opens. */
 .workout-dashboard .dashboard-modules > [data-dashboard-module="training-week"]:has(.focus-week) {overflow:clip}
 .workout-dashboard .dashboard-modules > [data-dashboard-module="training-week"]:has(.focus-day[aria-expanded=true]) {
- --widget-height:var(--dashboard-medium-height);
+ --widget-height:var(--dashboard-large-height);
 }
 [data-dashboard-module="training-week"] .dashboard-module-body,
 [data-dashboard-module="training-week"] .focus-widget[data-widget-size="small"] {
@@ -1915,3 +1915,8 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
 .subscription-card h3 {margin: 0; font-size: 1rem}
 .subscription-card header span, .subscription-card p {color: var(--muted)}
 .subscription-card p {margin: 6px 0 0}
+
+.wk-folder:has([data-library-week] .focus-day[aria-expanded=true]){height:var(--dashboard-large-height);display:flex;flex-direction:column}
+.wk-folder [data-library-week]{display:flex;flex-direction:column;min-height:0;flex:1}
+.wk-folder [data-library-week] .focus-day-preview{min-height:0;overflow:auto;padding:0;border:0}
+.wk-folder [data-library-week] .focus-week{flex:none}

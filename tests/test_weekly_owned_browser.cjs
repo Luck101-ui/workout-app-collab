@@ -15,7 +15,7 @@ const {chromium}=require('playwright');
  const wk=(action)=>page.locator(`[data-weekly-action="${action}"]`),act=action=>page.locator(`[data-action="${action}"]`).last();
  const open=async id=>{await page.evaluate(id=>WorkoutWeeklyUI.openPlan(id),id);await page.waitForSelector('.wk-detail');};
  await page.goto(origin);await ready();await sync();
- assert.equal((await state()).templates.length,0);assert.equal(await wk('edit-template').count(),4);
+ assert.equal((await state()).templates.length,0);assert(await page.locator('[data-library-week] .focus-day-preview').isVisible());
  for(const button of await wk('edit-template').all())assert(await button.isEnabled());
  await wk('open').first().click();await page.waitForSelector('.wk-detail');assert.equal(await wk('edit-template').count(),4);
  await wk('edit-template').first().click();await page.waitForSelector('.editor');assert.equal(await page.locator('.center-title').textContent(),'Weekly workout');
@@ -27,21 +27,36 @@ const {chromium}=require('playwright');
  await page.evaluate(async()=>{const t=structuredClone(WorkoutStore.getState().weekly_plans[0].slots[0].template);t.id='library-bench';t.name='Library bench';t.version=0;await WorkoutStore.save('template',t);});
  await wk('assign').first().click();await page.locator('[data-weekly-action="choose-template"][data-template="library-bench"]').click();await page.locator('#weekly-assignment-form [name="weekday"]').selectOption('2');await page.locator('#weekly-assignment-form [type="submit"]').click();await page.waitForSelector('#weekly-assignment-form',{state:'detached'});await page.waitForSelector('.wk-detail');
  s=await state();const copied=s.weekly_plans[0].slots.find(s=>s.template_id==='library-bench');assert(copied.template);
- await wk('edit-template').filter({hasText:'Library bench'}).click();await page.getByRole('textbox',{name:'Template name',exact:true}).fill('Wednesday only');await page.getByRole('textbox',{name:'Template name',exact:true}).blur();await act('save-editor').click();await page.waitForSelector('.wk-detail');assert.equal((await state()).templates[0].name,'Library bench');
- await wk('back').click();await page.locator('[data-action="template-options"][data-id="library-bench"]').click();await act('delete-template-prompt').click();assert.equal(await page.getByText(/assignments will become unavailable/).count(),0);await act('library-delete-apply').click();await page.waitForFunction(()=>!WorkoutStore.getState().templates.length);await page.locator('#modal-root [data-action="close-modal"]').first().click();
- await open('split-bench-strength-v1');assert(await wk('edit-template').filter({hasText:'Wednesday only'}).isEnabled());
- // Changing only the day retains the independent prescription after deletion.
- await page.locator(`.wk-session:has([data-slot="${copied.id}"]) [data-weekly-action="assign"]`).click();await page.locator('#weekly-assignment-form [name="weekday"]').selectOption('4');await page.locator('#weekly-assignment-form [type="submit"]').click();await page.waitForSelector('#weekly-assignment-form',{state:'detached'});await page.waitForSelector('.wk-detail');s=await state();assert.equal(s.weekly_plans[0].slots.find(x=>x.id===copied.id).weekday,4);assert.equal(s.weekly_plans[0].slots.find(x=>x.id===copied.id).template.name,'Wednesday only');
+ await page.evaluate(async()=>{const t=WorkoutStore.getState().templates.find(t=>t.id==='library-bench');await WorkoutStore.save('template',{...t,name:'Wednesday session'});});
+ await page.getByRole('button',{name:'Wednesday session',exact:true}).waitFor();
+ await wk('back').click();
+ const widget=page.locator('[data-library-week="split-bench-strength-v1"]');
+ await widget.locator('[data-day="2"]').click();assert(await widget.getByRole('heading',{name:'Wednesday session'}).isVisible());
+ const remove=async()=>{await page.locator('[data-action="template-options"][data-id="library-bench"]').click();await act('delete-template-prompt').click();await page.locator('.notice').filter({hasText:'Bench press specialization'}).waitFor();};
+ await remove();await page.getByRole('button',{name:'Cancel',exact:true}).click();
+ assert((await state()).weekly_plans[0].slots.some(slot=>slot.id===copied.id));
+ if(await act('close-modal').count())await act('close-modal').click();
+ await remove();await act('library-delete-apply').click();await page.waitForFunction(()=>!WorkoutStore.getState().templates.length);
+ assert(!(await state()).weekly_plans[0].slots.some(slot=>slot.id===copied.id));
+ await page.locator('#modal-root [data-action="close-modal"]').first().click();
+ await open('split-bench-strength-v1');
  // A brand-new workout can be created with an empty library.
  await wk('assign').first().click();await wk('create-workout').click();await page.waitForSelector('.editor');await page.getByRole('textbox',{name:'Template name',exact:true}).fill('Plan only workout');await page.getByRole('textbox',{name:'Template name',exact:true}).blur();await act('save-editor').click();await page.waitForSelector('.wk-detail');assert.equal((await state()).templates.length,0);
- // Presets also add only a self-contained plan; library downloads stay independent.
- await page.evaluate(async()=>{await WorkoutStore.saveBatch(WorkoutSplitLibrary.prepare('functional-strength',WorkoutStore.getState()));});assert.equal((await state()).templates.length,0);
+ // A full download creates the plan and all of its library templates.
+ await page.evaluate(async()=>{await WorkoutStore.saveBatch(WorkoutSplitLibrary.prepare('functional-strength',WorkoutStore.getState()));});assert.equal((await state()).templates.length,(await state()).weekly_plans.find(p=>p.id.startsWith('split-functional')).slots.length);
+ await wk('back').click();
+ await wk('link-days').click();
+ await page.waitForFunction(()=>WorkoutStore.getState().templates.some(t=>t.name==='My bench heavy'));
+ const oldWidget=page.locator('[data-library-week="split-bench-strength-v1"]');
+ await oldWidget.locator('[data-day="0"]').click();
+ await oldWidget.getByRole('heading',{name:'My bench heavy'}).waitFor();
+ if(process.env.WEEK_PREVIEW)await oldWidget.locator('..').screenshot({path:process.env.WEEK_PREVIEW});
  await sync();assert.deepEqual((await state()).sessions.find(x=>x.id===session.id).plan_snapshot,frozen);
  await context.setOffline(true);await page.reload();await ready();await open('split-bench-strength-v1');assert(await wk('edit-template').filter({hasText:'My bench heavy'}).isEnabled());
  const layouts=[];
  for(const width of [320,390,430])for(const scheme of ['light','dark']){await page.setViewportSize({width,height:844});await page.evaluate(scheme=>WorkoutAppearance.apply({scheme,textSize:120}),scheme);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:path.join(qa,`weekly-${width}-${scheme}.png`)});layouts.push({width,scheme});}
  await page.setViewportSize({width:390,height:844});await wk('start').filter({hasText:'Start'}).first().click();await page.waitForSelector('.editor');assert.equal((await state()).sessions.filter(s=>s.status==='active').length,1);assert((await state()).pending>0);
- await context.setOffline(false);await sync();const other=await browser.newContext(),second=await other.newPage();await second.goto(origin);await second.waitForFunction(()=>WorkoutStore.getState().initialized);assert.equal(await second.evaluate(()=>WorkoutStore.getState().templates.length),0);assert.equal(await second.evaluate(()=>WorkoutStore.getState().weekly_plans.find(p=>p.id==='split-bench-strength-v1').slots[0].template.name),'My bench heavy');
+ await context.setOffline(false);await sync();const other=await browser.newContext(),second=await other.newPage();await second.goto(origin);await second.waitForFunction(()=>WorkoutStore.getState().initialized);assert.equal(await second.evaluate(()=>WorkoutStore.getState().templates.length),(await state()).templates.length);assert.equal(await second.evaluate(()=>WorkoutStore.getState().weekly_plans.find(p=>p.id==='split-bench-strength-v1').slots[0].template.name),'My bench heavy');
  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(qa,'results.json'),JSON.stringify({passed:true,layouts,checks:['legacy bench recovery','plan-local editing','independent library copy','library deletion','move retained workout','direct creation','preset import isolation','frozen history','offline reload and start','second-device sync','no page errors']},null,2));console.log('PASS self-contained weekly browser flow, six layouts, offline, history and second device');
  }catch(e){if(page){await page.screenshot({path:path.join(qa,'failure.png')}).catch(()=>{});fs.writeFileSync(path.join(qa,'failure.txt'),await page.locator('body').innerText());console.error(await page.evaluate(()=>{const s=WorkoutStore.getState();return{pending:s.pending,error:s.error,conflict:s.conflict}}));}throw e;}finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});

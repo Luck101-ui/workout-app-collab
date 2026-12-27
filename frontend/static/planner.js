@@ -242,8 +242,13 @@
   }
   function weeklyEntries(store, week) {
     const templates=new Map((store.templates||[]).filter(t=>!t.adaptive&&!t.deleted).map(t=>[t.id,t]));
-    return (week.slots||[]).map(slot=>({...slot,template:slot.template||
-      (templates.has(slot.template_id)?weeklyTemplateCopy(templates.get(slot.template_id)):null)})).sort((a,b)=>a.weekday-b.weekday);
+    return (week.slots||[]).map(slot=>{
+      const source=templates.get(slot.template_id);
+      const template=slot.id.startsWith('linked-')
+        ? (source&&!source.archived?source:null)
+        : slot.template||(source?weeklyTemplateCopy(source):null);
+      return {...slot,template};
+    }).sort((a,b)=>a.weekday-b.weekday);
   }
   function detachWeeklyTemplates(store) {
     for(const week of store.weekly_plans||[])for(const entry of weeklyEntries(store,week)){

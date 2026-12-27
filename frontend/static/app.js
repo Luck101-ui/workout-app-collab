@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261227-axo-dock-2';
+const APP_RELEASE='20261227-linked-week-3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -131,7 +131,7 @@ const categories = ['Barbell','Dumbbell','Machine','Cable','Bodyweight','Kettleb
 let store, timer = readLocal('workout.rest', null), toastTimeout, audioContext;
 function readLocal(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }
 function writeLocal(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
-const settingDefaults={syncEnabled:false,dashboardLibrary:window.WorkoutDashboard.libraryPreferences(),appIcon:'original',...window.WorkoutFlourishes.defaults,analyticsWidgets:window.WorkoutDashboard.widgetLayouts(),...T.defaults,...window.WorkoutAppearance.defaults,...window.WorkoutAnatomySettings.defaults,anatomyLighting:1.25,anatomySensitivity:1,navigationVersion:2,coreDashboard:true,coreGoals:true,hiddenWorkspaces:[],workspaceStart:'dashboard',dashboard:window.WorkoutDashboard.defaults(),coreAnalytics:false,adaptiveTemplates:false,templates:true,programming:true,anatomy:true,muscleMapping:false,workspaceOrder:['dashboard','templates','programming','core-analytics','advanced-analytics','anatomy','muscleMapping','setups'],order:['weekly','templates'],visible:{empty:true,weekly:true,templates:true},weeklyExpanded:false,templatesExpanded:true,motion:'system',density:'comfortable',resumeLayout:'pill',previews:true,setupSummary:true,startTab:'start',bottomTabOrder:null,helpButtonVisible:true,axoEnabled:true,historyEnabled:true,exercisesEnabled:true};
+const settingDefaults={syncEnabled:false,dashboardLibrary:window.WorkoutDashboard.libraryPreferences(),appIcon:'original',...window.WorkoutFlourishes.defaults,analyticsWidgets:window.WorkoutDashboard.widgetLayouts(),...T.defaults,...window.WorkoutAppearance.defaults,...window.WorkoutAnatomySettings.defaults,anatomyLighting:1.25,anatomySensitivity:1,navigationVersion:2,coreDashboard:true,coreGoals:true,hiddenWorkspaces:[],workspaceStart:'dashboard',dashboard:window.WorkoutDashboard.defaults(),coreAnalytics:false,adaptiveTemplates:false,templates:true,programming:true,anatomy:true,muscleMapping:false,workspaceOrder:['dashboard','templates','programming','core-analytics','advanced-analytics','anatomy','muscleMapping','setups'],order:['weekly','templates'],visible:{empty:true,weekly:true,templates:true},weeklyExpanded:true,templatesExpanded:true,motion:'system',density:'comfortable',resumeLayout:'pill',previews:true,setupSummary:true,startTab:'start',bottomTabOrder:null,helpButtonVisible:true,axoEnabled:true,historyEnabled:true,exercisesEnabled:true};
 const homeLabels={weekly:'Weekly plans',templates:'My Templates'};
 const navigationTabs=[['history','history','History'],['exercises','dumbbell','Exercises'],['start','plus','Training'],['axo','axo','Axo'],['groups','groups','Social']];
 // Path height and centre, excluding the shared non-scaling stroke.
@@ -804,7 +804,7 @@ function fitWidgetGrid(grid,nav){
   if(grid.style.getPropertyValue(name)!==value)grid.style.setProperty(name,value);
  }
  if(grid.closest('.workout-dashboard')){
-  const modalRoot=$('#modal-root'),height=grid.style.getPropertyValue('--dashboard-medium-height');
+  const modalRoot=$('#modal-root'),height=grid.style.getPropertyValue('--dashboard-large-height');
   if(modalRoot.style.getPropertyValue('--training-week-detail-height')!==height)modalRoot.style.setProperty('--training-week-detail-height',height);
  }
 }
@@ -1404,13 +1404,13 @@ function splitLibraryMarkup(m){
  const summary=`<p class="small muted">${esc(p.goal)} · ${single?'From '+esc(p.name):p.days.length+' days/week'}</p><p>${esc(p.description)}</p><p><strong>Experience:</strong> ${esc(p.level)}</p><p><strong>Equipment:</strong> ${esc(p.equipment)}</p>`;
  const error=m.error?`<p role="alert" class="notice">${esc(m.error)}</p>`:'';
  const savedNote=added?`<p role="status">Already added${added.archived?' and archived':''}. Your saved edits are kept. ${m.browserReturn?'Find your saved copy in Added.':'Manage saved items in Settings → Features → Templates → Manage templates & weekly plans.'}</p>`:'';
- if(!ready)return previewSheet(item.name,`${summary}<h3>In this pack</h3>${p.days.map(d=>`<div class="record-row"><span>${esc(d.name)}</span><strong>${d.exerciseCount} exercises</strong></div>`).join('')}<p class="sheet-note">Download <strong>${esc(p.name)}</strong> (${p.days.length} workouts) to view the prescriptions and use them offline. This does not add anything to My Templates or Weekly plans.</p>${savedNote}${error}`,button('pack-download',m.downloading?'Downloading…':'Download pack','primary full',`data-pack="${esc(p.id)}" ${m.downloading?'disabled':''}`),true);
+ if(!ready)return previewSheet(item.name,`${summary}<h3>In this pack</h3>${p.days.map(d=>`<div class="record-row"><span>${esc(d.name)}</span><strong>${d.exerciseCount} exercises</strong></div>`).join('')}<p class="sheet-note">Download <strong>${esc(p.name)}</strong> (${p.days.length} workouts) to view the prescriptions and use them offline. ${single?'You can then choose individual templates.':'Downloading adds the plan and its day templates to your library.'}</p>${savedNote}${error}`,button('pack-download',m.downloading?'Downloading…':'Download pack','primary full',`data-pack="${esc(p.id)}" ${m.downloading?'disabled':''}`),true);
  const prescriptions=selectedDays.map(d=>`<details class="split-day" ${single?'open':''}><summary>${single?'Exercises':days[d.weekday]+' · '+esc(d.name)} <span class="small muted">${d.exercises.reduce((n,e)=>n+e.sets,0)} sets</span></summary><ul>${d.exercises.map(e=>`<li><strong>${esc(state.store.exercises.find(x=>x.id===e.key)?.name||e.key)}</strong><br>${e.sets} × ${e.min}–${e.max} reps · ${e.rir} RIR · ${e.rest}s rest</li>`).join('')}</ul></details>`).join('');
  let destination='';
  if(!missing.length){
   const previewData={...state.store,templates:[],weekly_plans:[]};
-  const entry=single?lib.prepareSingle(item.id,previewData)[0]:lib.prepare(item.id,previewData)[0];
-  destination=trainingPreview(m.kind,entry.entity);
+  const entity=single?lib.prepareSingle(item.id,previewData)[0].entity:lib.preview(item.id,previewData);
+  destination=trainingPreview(m.kind,entity);
  }
  return previewSheet(item.name,`${destination}<details class="split-day"><summary>About this ${single?'template':'plan'}</summary>${summary}<p class="sheet-note">${p.starter?'Included Starter collection':'Downloaded on this device'} · Available offline</p>${p.guidance?`<p class="sheet-note">${esc(p.guidance)}</p>`:''}${prescriptions}<h3>Progression & recovery</h3><p>${esc(p.progression)}</p><p class="sheet-note">Working sets are prescribed; warm up as needed. Loads and completed reps start blank. Added copies are editable.</p><details class="split-day"><summary>Evidence & programming choices</summary><p>${esc(lib.principles)}</p>${p.sources.map(s=>`<p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></p>`).join('')}</details></details>${!single&&!added?`<label class="field">Link periodization period (optional)<select id="split-phase"><option value="">Not linked</option>${all('phases').filter(x=>!x.archived).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></label>`:''}${missing.length&&!added?'<p role="status">Required exercises are unavailable. Sync your exercise library or restore its archived exercises.</p>':''}${savedNote}${!p.starter?button('pack-remove','Remove download','text-button',`data-pack="${esc(p.id)}"`):''}${error}`,!prefs().templates?button('open-template-settings','Enable Templates to add','secondary full'):button('split-download',added?'Already added':single?'Add to My templates':'Add to My plans','primary full',`data-id="${esc(item.id)}" ${added||missing.length?'disabled':''}`),true);
 }
@@ -1425,24 +1425,30 @@ function libraryManageMarkup(m){
 }
 function libraryChangePrompt(kind,ids,archived,returnTo=null){
  const records=all(libraryCollection(kind)).filter(x=>ids.includes(x.id)&&!!x.archived!==archived);if(!records.length)return;
- const affected=kind==='template'&&archived?all('weekly_plans').filter(p=>!p.archived&&p.slots.some(s=>!s.template&&ids.includes(s.template_id))):[];
+ const affected=kind==='template'&&archived?all('weekly_plans').filter(p=>!p.archived&&p.slots.some(s=>s.id.startsWith('linked-')&&ids.includes(s.template_id))):[];
  openModal({type:'library-confirm',kind,ids:records.map(x=>x.id),archived,returnTo,affected:affected.map(p=>p.name)});
 }
 function libraryDeletePrompt(kind,ids,returnTo=null){
  const records=all(libraryCollection(kind)).filter(x=>ids.includes(x.id));if(!records.length)return;
- const affected=kind==='template'?all('weekly_plans').filter(p=>p.slots.some(s=>!s.template&&ids.includes(s.template_id))):[];
- openModal({type:'library-delete-confirm',kind,records:clone(records),returnTo,affected:affected.map(p=>p.name)});
+ const affected=kind==='template'?all('weekly_plans').filter(p=>p.slots.some(s=>ids.includes(s.template_id))):[];
+ openModal({type:'library-delete-confirm',kind,records:clone(records),returnTo,affected:affected.map(p=>p.name),plans:clone(affected)});
 }
-function libraryDeleteMarkup(m){return sheet('Delete '+(m.kind==='template'?'template':'weekly plan')+(m.records.length>1?'s':'')+'?',`<p>Delete ${m.records.map(x=>esc(x.name)).join(', ')} from your library and Archive? This cannot be undone. Recorded workouts are kept.</p>${m.kind==='weekly_plan'?'<p class="sheet-note">Separate library templates are kept.</p>':''}${m.affected.length?`<p class="notice">Used by these weekly plans: ${m.affected.map(esc).join(', ')}. Their saved workout copies will be kept.</p>`:''}<div class="stack">${button('library-delete-apply','Delete','danger-soft full')}${button('close-modal','Cancel','secondary full')}</div>`);}
+function libraryDeleteMarkup(m){return sheet('Delete '+(m.kind==='template'?'template':'weekly plan')+(m.records.length>1?'s':'')+'?',`<p>Delete ${m.records.map(x=>esc(x.name)).join(', ')} from your library and Archive? This cannot be undone. Recorded workouts are kept.</p>${m.kind==='weekly_plan'?'<p class="sheet-note">Separate library templates are kept.</p>':''}${m.affected.length?`<p class="notice">Deleting this selection also removes its workouts from ${m.affected.map(esc).join(', ')}.</p>`:''}<div class="stack">${button('library-delete-apply','Delete','danger-soft full')}${button('close-modal','Cancel','secondary full')}</div>`);}
 async function applyLibraryDelete(m){
  // Use the versions shown by the confirmation; a changed item requires review again.
- await store.saveBatch(m.records.map(x=>({kind:m.kind,entity:{...x,deleted:true,archived:true}})));
+ const ids=new Set(m.records.map(x=>x.id));
+ const affected=m.kind==='template'?all('weekly_plans').filter(p=>p.slots.some(s=>ids.has(s.template_id))):[];
+ if(affected.length!==m.plans.length||affected.some(p=>!m.plans.some(old=>old.id===p.id&&old.version===p.version))){
+  libraryDeletePrompt(m.kind,[...ids],m.returnTo);toast('The linked plans changed. Review the updated list.');return;
+ }
+ await store.saveBatch([...affected.map(p=>({kind:'weekly_plan',entity:{...p,slots:p.slots.filter(s=>!ids.has(s.template_id))}})),
+  ...m.records.map(x=>({kind:m.kind,entity:{...x,deleted:true,archived:true}}))]);
  if(state.editor?.kind==='template'&&m.records.some(x=>x.id===state.editor.entity.id))state.editor=null;
  if(m.kind==='weekly_plan')await window.WorkoutPlanningUI.setView('templates');
  const target=templateChooserContext(m)||(['library-browser','library-manage'].includes(m.returnTo?.type)?{...m.returnTo,detail:null,menu:null,selected:[],notice:'Deleted. Recorded workouts are kept.'}:{type:'library-browser',kind:m.kind==='weekly_plan'?'weekly':'template',tab:'created',query:'',filter:'all',sort:'default'});
  openModal(target);render();toast('Deleted · recorded workouts kept');
 }
-function libraryConfirmMarkup(m){return sheet(m.archived?'Archive selected items?':'Restore selected items?',`<p>${m.ids.length} ${m.kind==='template'?'template(s)':'weekly plan(s)'} will be ${m.archived?'hidden from normal views':'shown again'}. Completed workouts are kept.</p>${m.affected.length?`<p class="notice">Used by these active weekly plans: ${m.affected.map(esc).join(', ')}. Their saved workout copies will remain available.</p>`:''}<p class="sheet-note">Weekly workouts and library templates are independent.</p>}`,button('library-apply',m.archived?'Archive':'Restore','primary full'));}
+function libraryConfirmMarkup(m){return sheet(m.archived?'Archive selected items?':'Restore selected items?',`<p>${m.ids.length} ${m.kind==='template'?'template(s)':'weekly plan(s)'} will be ${m.archived?'hidden from normal views':'shown again'}. Completed workouts are kept.</p>${m.affected.length?`<p class="notice">Used by these active weekly plans: ${m.affected.map(esc).join(', ')}. Their linked days will be unavailable until you restore the template.</p>`:''}`,button('library-apply',m.archived?'Archive':'Restore','primary full'));}
 async function applyLibraryChange(m,includeChildren){
  const records=all(libraryCollection(m.kind)).filter(x=>m.ids.includes(x.id)),entries=records.map(x=>({kind:m.kind,entity:{...clone(x),archived:m.archived}}));
 
@@ -1867,7 +1873,7 @@ async function doAction(action,el,beforeDismiss){
  case 'preset-templates':openModal({type:'split-library',kind:'template'});break;
  case 'split-browse':openModal({type:'split-library',kind:d.kind||'weekly',goal:d.goal||'All',collection:d.collection||'starter'});break;
  case 'pack-collection':openModal({...m,id:null,collection:d.collection});break;
- case 'pack-download':await exclusive(async()=>{m.downloading=true;m.error='';renderModal();try{await window.WorkoutSplitLibrary.download(d.pack);}catch(error){m.error=error.message;}finally{m.downloading=false;if(state.modal===m)renderModal();}});break;
+ case 'pack-download':await exclusive(async()=>{m.downloading=true;m.error='';renderModal();try{await window.WorkoutSplitLibrary.download(d.pack);if(m.kind!=='template'&&!window.WorkoutSplitLibrary.installed(window.WorkoutSplitLibrary.packs.find(p=>p.id===d.pack),store.getState()))await addPreset('weekly',d.pack);}catch(error){m.error=error.message;}finally{m.downloading=false;if(state.modal===m)renderModal();}});break;
  case 'pack-remove':confirmAction('Remove downloaded pack?','The download will be removed from this device. Templates and plans you added or edited, and workout history, will be kept.',async()=>{await window.WorkoutSplitLibrary.removeDownload(d.pack);openModal({...m,id:m.collection==='downloaded'?null:m.id});},'Remove download');if(m.browserReturn)state.modal.returnTo=m;break;
  case 'split-filter':openModal({...m,id:null,goal:d.goal});break;
  case 'split-preview':openModal({...m,id:d.id});break;

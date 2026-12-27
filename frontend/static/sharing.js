@@ -640,7 +640,7 @@ async function handle(key,d){
    const kind=m.kind,lib=window.WorkoutSplitLibrary;
    const item=window.WorkoutLibraryBrowser.attachmentItems(kind).find(x=>x.id===d.id&&x.group===d.source);
    if(!item)throw Error('This item is no longer available.');
-   const record=item.record||(kind==='weekly'?lib.prepare(item.id,api.getData()):lib.prepareSingle(item.id,api.getData()))[0].entity;
+   const record=item.record||(kind==='weekly'?lib.preview(item.id,api.getData()):lib.prepareSingle(item.id,api.getData())[0].entity);
    show('review',{card:makeCard(kind,record),local:m.local,peer:m.peer});return true;
   }
   if((op==='send'||op==='local-send')&&m?.returnTo?.type==='share-picker'){
@@ -802,7 +802,13 @@ async function handle(key,d){
    entry.entity.id='shared-'+m.item.id;
    entry.entity.notes='Shared by '+(friend(m.item.sender,s)?.name||'a friend');
    const records=api.getData()[entry.kind==='template'?'templates':'weekly_plans'];
-   if(!records.some(record=>record.id===entry.entity.id))await window.WorkoutStore.saveBatch([entry]);
+   if(!records.some(record=>record.id===entry.entity.id)){
+    const days=entry.kind==='weekly_plan'?entry.entity.slots.map(slot=>{
+     slot.id='linked-'+slot.id;
+     return {kind:'template',entity:slot.template};
+    }):[];
+    await window.WorkoutStore.saveBatch([...days,entry]);
+   }
    m.item.saved=true;api.renderModal();
    try{await call({action:'saved',item:m.item.id});api.toast('Independent copy saved');}
    catch{api.toast('Saved on device. Receipt could not be sent.');}

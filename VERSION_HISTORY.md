@@ -462,3 +462,9 @@ Source tag v342. Core, worker and manual use 20261227-partner-values-1 with opti
 Axo Pro is attached to the top of the Quick Help welcome composer. The full-width row opens plan details or the entitled feature and reads “Ask about workouts, technique, and exercise science.” Plan details show current availability.
 
 Source tag v343. Core, worker and manual use 20261227-axo-dock-2 with optional viewer 20261219-shared-periods-viewer-1. The change preserves web schema 8, native schema 6, account interfaces and offline queues. Checks cover mobile widths, composer adjacency, Resume workout, keyboard behaviour, subscriptions and draft preservation. A disposable v342 upgrade retained a conversation, active set and queued edit through sync. This checkpoint precedes private publication. The operating guide records deployment and backup verification. Physical iPhone verification is pending.
+
+## v344 · 27 December 2026 · Linked weekly plan templates and expanded day cards
+
+Saving a downloaded weekly plan adds its day templates to My Templates. The Training week widget opens to Large height, and Templates uses the same weekday strip and workout preview for each plan, expanded on its first scheduled day. Deleting library templates lists affected plans and removes the placements on confirmation. Older preset plans offer Add day templates to My Templates. Completed session snapshots are retained.
+
+Source tag v344. Core, manual and worker use 20261227-linked-week-3 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6 and the existing mutation format remain compatible. Disposable checks covered pack preparation, connected sharing, editing, cancellation and confirmed deletion, legacy conversion, offline sync, history, Large widget sizing and the upgrade from live v342. This checkpoint precedes publication. The operations guide records deployment and backup verification. Physical iPhone verification is pending.

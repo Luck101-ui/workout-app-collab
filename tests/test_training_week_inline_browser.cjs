@@ -32,7 +32,7 @@ const {chromium} = require('playwright');
     await page.waitForFunction(() => window.WorkoutStore?.getState().initialized && navigator.serviceWorker.controller);
     await page.evaluate(async () => {
       const source = WorkoutStore.getState().exercises.find(e => e.id==='ex-bench-press-barbell');
-      const exercises = Array.from({length:14}, (_,i) => ({
+      const exercises = Array.from({length:40}, (_,i) => ({
         id:'week-ex-'+i,exercise_id:source.id,name:'Exercise '+(i+1),measurement:source.measurement,
         category:source.category,body_part:source.body_part,notes:'',rest_seconds:60,
         sets:[{id:'week-set-'+i,type:'normal',reps:8,weight:40,completed:false}]
@@ -99,7 +99,7 @@ const {chromium} = require('playwright');
       assert.deepEqual((await sample()).days,expandedCells);
       await day(3).click();
       assert.equal(await card.evaluate(el=>el.getAnimations().filter(a=>a.id==='training-week-reveal').length),0);
-      const size=await card.evaluate(el=>[el.getBoundingClientRect().height,parseFloat(getComputedStyle(el).getPropertyValue('--dashboard-medium-height'))]);
+      const size=await card.evaluate(el=>[el.getBoundingClientRect().height,parseFloat(getComputedStyle(el).getPropertyValue('--dashboard-large-height'))]);
       assert(Math.abs(size[0]-size[1])<=1,String(size));
       const title=preview.locator('h4');
       assert(await title.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1));
@@ -109,14 +109,14 @@ const {chromium} = require('playwright');
       assert(Math.abs((headingBox.y+headingBox.height/2)-(startBox.y+startBox.height/2))<=1);
       if(process.env.QA_OUT)await page.screenshot({path:process.env.QA_OUT+'/week-'+width+'.png'});
       const count=await preview.locator('li:visible').count();
-      assert(count>0&&count<14,'visible exercise count '+count);
-      assert.equal(await note.innerText(),'+'+(14-count)+' more exercises');
+      assert(count>0&&count<40,'visible exercise count '+count);
+      assert.equal(await note.innerText(),'+'+(40-count)+' more exercises');
       const clipped=await preview.evaluate(el=>el.scrollHeight-el.clientHeight);
       assert(clipped<=1,'single workout requires scrolling by '+clipped);
     }
     await note.click();
     const dialog=page.getByRole('dialog',{name:'Bench practice + lower body strength'});
-    assert.equal(await dialog.locator('li').count(),14);
+    assert.equal(await dialog.locator('li').count(),40);
     await dialog.locator('.sheet-grabber').click();
     assert.equal(await day(3).getAttribute('aria-expanded'),'true');
     await day(0).click();

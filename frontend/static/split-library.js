@@ -48,10 +48,16 @@ function prepare(packId,data,phaseId=null,uuid=()=>crypto.randomUUID(),dayIndex=
  return {id:uuid(),exercise_id:e.id,name:e.name,body_part:e.body_part,category:e.category,measurement:e.measurement,notes:'Working sets only. Warm up as needed. Choose your own load; keep '+spec.rir+' reps in reserve.',rest_seconds:spec.rest,superset_id:null,setup:null,muscle_roles:roles?.source!=='unmapped'?roles?.roles||e.muscle_roles||null:null,muscle_attribution:e.muscle_attribution?structuredClone(e.muscle_attribution):null,sets:Array.from({length:spec.sets},()=>({id:uuid(),type:'normal',weight:null,reps:null,duration:null,distance:null,effort:null,target_effort:{scale:'rir',value:spec.rir},target_reps:{min:spec.min,max:spec.max},setup:null,completed:false,completed_at:null}))};
  })}}));
  if(single)return templates;
- return [{kind:'weekly_plan',entity:{id:recordId(p),version:0,name:p.name,notes,week_start:null,phase_id:phaseId,archived:false,pinned:false,slots:p.days.map((d,i)=>({id:uuid(),weekday:d.weekday,template_id:templates[i].entity.id,template:structuredClone(templates[i].entity)}))}}];
+ return [...templates.filter(row=>!data.templates?.some(t=>t.id===row.entity.id)),{kind:'weekly_plan',entity:{id:recordId(p),version:0,name:p.name,notes,week_start:null,phase_id:phaseId,archived:false,pinned:false,slots:p.days.map((d,i)=>({id:'linked-'+uuid(),weekday:d.weekday,template_id:templates[i].entity.id,template:structuredClone(templates[i].entity)}))}}];
+}
+function preview(packId,data,uuid=()=>crypto.randomUUID()){
+ const plan=prepare(packId,data,null,uuid).at(-1).entity;
+ // A catalogue preview can be opened or started before it has library records.
+ for(const slot of plan.slots)slot.id=slot.id.slice('linked-'.length);
+ return plan;
 }
 function singles(){return packs().flatMap(p=>p.days.map((d,index)=>({...d,id:p.id+':'+index,pack:p,index})));}
 function prepareSingle(key,data){const item=singles().find(x=>x.id===key);if(!item)throw Error('This template is unavailable.');return prepare(item.pack.id,data,null,()=>crypto.randomUUID(),item.index);}
 function singleInstalled(item,data){return (data.templates||[]).find(t=>t.id===recordId(item.pack)+'-single-'+item.index);}
-window.WorkoutSplitLibrary={get singles(){return singles();},get packs(){return packs();},init,download,removeDownload,isDownloaded,isReady,prepareSingle,singleInstalled,principles,recordId,available,installed,prepare};
+window.WorkoutSplitLibrary={get singles(){return singles();},get packs(){return packs();},init,download,removeDownload,isDownloaded,isReady,preview,prepareSingle,singleInstalled,principles,recordId,available,installed,prepare};
 })();
