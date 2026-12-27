@@ -1352,7 +1352,7 @@ html[data-reduced-motion=true] .set-swipe>.set-row{transition:none}
 :is(.workout-dashboard,.analytics-widgets) .dashboard-modules>.dashboard-size-medium{height:var(--dashboard-medium-height)}
 :is(.workout-dashboard,.analytics-widgets) .dashboard-modules>.dashboard-module{overflow:auto;scrollbar-width:thin}
 :is(.workout-dashboard,.analytics-widgets) .dashboard-modules>.dashboard-module>.basic-card{padding:0;background:transparent}
-.workout-dashboard [data-dashboard-module="start-workout"]>.dashboard-module-body{display:flex;align-items:center;width:100%}
+.workout-dashboard [data-dashboard-module="start-workout"]>.dashboard-module-body{display:flex;flex:1 0 auto;align-items:center;width:100%}
 .workout-dashboard [data-dashboard-module="start-workout"] .quick-workout-actions{width:100%}
 .workout-dashboard [data-dashboard-module="muscle-volume-bars"].dashboard-module .basic-bars{margin-top:8px}
 .workout-dashboard [data-dashboard-module="muscle-volume-bars"].dashboard-module .basic-bar-heading>button{min-height:28px;padding-block:2px}

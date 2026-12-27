@@ -372,3 +372,9 @@ Source tag v327. Core, worker and manual use `20261227-subscription-cards-2`. Op
 Profile shares the main tabs’ vertical toolbar spacing. On portrait phones, Back, Edit and Settings sit 12 px lower and align with Social. Button sizes, navigation and scrolling behaviour are unchanged.
 
 Source tag v328. Core, manual and worker use 20261227-profile-align-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, storage and queues are unchanged. Web, UI, manual, toolbar, workout sheet/Profile and Social swipe checks passed. The toolbar test compares all three controls with Social across 16 layouts. A v327 upgrade restored a conversation, retained an active set and synced an offline edit. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v329 · 27 December 2026 · Centred workout buttons
+
+The Start Workout widget centres the button stack within the full card. Start or Resume Workout stays centred when templates are turned off. Button sizes and the gap between actions are unchanged.
+
+Source tag v329. Core, manual and worker use 20261227-center-start-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, saved data and queues are unchanged. Web, UI, manual, widget sizing, Start Workout, stationary toolbar and workout sheet/Profile checks passed. The new regression test measures both axes across four viewport sizes and two text sizes with templates on and off. A v328 upgrade restored a conversation, preserved an active set and synced an offline edit. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.

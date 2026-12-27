@@ -20517,6 +20517,7 @@
       "status": "catalogued",
       "tests": [
         "tests/test_widget_sizing.cjs",
+        "tests/test_start_widget_browser.cjs",
         "tests/test_widget_size_policies_browser.cjs",
         "tests/test_training_week_inline_browser.cjs",
         "tests/test_widget_gallery_motion_browser.cjs",
