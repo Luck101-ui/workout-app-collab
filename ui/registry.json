@@ -295,7 +295,8 @@
         "tag",
         "pill",
         "segmented",
-        "subscription-card"
+        "subscription-card",
+        "axo-plan-guide"
       ],
       "tests": [
         "tests/test_exercise_library_layout_browser.cjs",

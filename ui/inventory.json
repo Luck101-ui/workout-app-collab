@@ -92,6 +92,7 @@
       "owner": "ui.page",
       "references": [
         "static/app.js",
+        "static/ask-axo.js",
         "static/gestures.js",
         "static/motion.css",
         "static/style.css",
@@ -2605,6 +2606,17 @@
       "references": [
         "static/flourish-studio.css",
         "static/flourish-studio.js"
+      ]
+    },
+    "axo-plan-guide": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.card",
+      "references": [
+        "static/app.js",
+        "static/ask-axo.css",
+        "static/subscriptions.js"
       ]
     },
     "axo-preview": {
@@ -14550,6 +14562,7 @@
         "static/anatomy/group-inspection.js",
         "static/app.js",
         "static/ask-axo.css",
+        "static/ask-axo.js",
         "static/chat-viewport.js",
         "static/element-help.css",
         "static/element-help.js",
@@ -14791,6 +14804,7 @@
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
+        "static/subscriptions.js",
         "static/themes.css",
         "static/time-periods.js",
         "static/weekly-ui.js",
@@ -16428,6 +16442,7 @@
         "static/anatomy/viewer.js",
         "static/app-icons.js",
         "static/app.js",
+        "static/ask-axo.css",
         "static/dashboard-browser.js",
         "static/dashboard-merge.css",
         "static/dashboard-merge.js",
@@ -16465,6 +16480,7 @@
         "static/sharing.js",
         "static/social-demo.js",
         "static/style.css",
+        "static/subscriptions.js",
         "static/themes.css",
         "static/weekly-review.js",
         "static/weekly-ui.js",
@@ -16667,12 +16683,10 @@
     },
     "subscription-card": {
       "definitions": [
-        "static/ask-axo.css",
         "static/style.css"
       ],
       "owner": "ui.card",
       "references": [
-        "static/ask-axo.css",
         "static/style.css",
         "static/subscriptions.js"
       ]
@@ -19613,7 +19627,7 @@
       ]
     },
     "ui.card": {
-      "classCount": 102,
+      "classCount": 103,
       "classes": [
         "template-card",
         "ask-card",
@@ -19623,7 +19637,8 @@
         "tag",
         "pill",
         "segmented",
-        "subscription-card"
+        "subscription-card",
+        "axo-plan-guide"
       ],
       "consumers": [
         "static/analytics/style.css",
@@ -20510,6 +20525,10 @@
     "--ask-bottom": [
       "static/ask-axo.css"
     ],
+    "--ask-resume-height": [
+      "static/ask-axo.css",
+      "static/ask-axo.js"
+    ],
     "--axo-dialogue-bottom": [
       "static/element-help.css"
     ],
@@ -20975,6 +20994,10 @@
     "--resize-": [
       "static/dashboard-browser.js",
       "static/widget-editor.js"
+    ],
+    "--resume-offset": [
+      "static/ask-axo.css",
+      "static/style.css"
     ],
     "--safe-bottom": [
       "static/ask-axo.css",

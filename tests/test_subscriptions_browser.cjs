@@ -42,6 +42,32 @@ const {chromium} = require('playwright');
     assert.equal(await modal.locator('[data-action=subscription-account]').count(),0);
     await closeSettings();
 
+    await tab('axo');
+    const row=page.locator('.ask-welcome [data-action=view-subscription]');
+    for(const width of [320,390,430]){
+      await page.setViewportSize({width,height:844});
+      const {height}=await row.boundingBox();
+      assert(height>=44 && height<=68, 'Compact Pro row at '+width+'px: '+height);
+    }
+    await row.focus();
+    await page.keyboard.press('Enter');
+    await modal.getByText('Which Pro plan fits me?',{exact:true}).click();
+    for(const [goal,name] of [['Understand my progress','Stats'],['Train with others','Social'],['Ask a training question','Axo']]){
+      await modal.getByText(goal,{exact:true}).click();
+      await modal.getByText(name+' Pro · Coming soon',{exact:true}).waitFor();
+    }
+    await modal.getByRole('button',{name:'Close sheet'}).click();
+    const field=page.getByRole('textbox',{name:'Ask Axo'});
+    await field.fill('Why Stats Pro?');
+    await field.press('Enter');
+    await page.locator('.ask-turn').getByText('Stats Pro · Coming soon',{exact:true}).waitFor();
+    await page.reload();
+    await tab('axo');
+    await page.locator('.ask-turn').getByText('Stats Pro · Coming soon',{exact:true}).waitFor();
+    await page.locator('[data-kind=history]').click();
+    await page.locator('.ask-drawer [data-kind=new]').click();
+    await tab('start');
+
     await page.evaluate(() => {
       const confirmed = {}, receipts = {};
       window.testBilling = {receipts, failNext:false, pendingOnly:false, opened:0};

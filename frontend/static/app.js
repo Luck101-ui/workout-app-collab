@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261227-effort-keypad-1';
+const APP_RELEASE='20261227-axo-pro-row-3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -661,7 +661,7 @@ function render(prepared=null) {
  else window.WorkoutMotion.reset('workout-sheet');
  window.WorkoutPlanningUI?.layoutNav();restoreFocus(snap); updateTimers();window.WorkoutMotion?.[returning||prepared?'settle':'enter']($('#app .screen:not(.active-workout)'),state.editor?`editor:${state.editor.kind}:${state.editor.entity.id}:${state.editor.readonly}`:`tab:${state.tab}:${state.tab==='start'?window.WorkoutPlanningUI?.getMotionKey?.()||'templates':''}`);window.WorkoutMotion?.bindHeader($('#app .screen>.page-top'));arrangeAnalytics();bindDashboardCharts();window.WorkoutProfileWidgets.layoutControls();window.WorkoutDashboardMerge.syncCharts();window.WorkoutFlourishStudio.sync();window.WorkoutFriendPresence?.changed();if(returning)window.scrollTo({top:returning.scroll,behavior:'instant'});
  window.WorkoutGroupsUI?.syncSocialContent();
- window.WorkoutActivityFeed?.bind();if(state.tab==='axo'&&!state.editor)window.WorkoutAskAxo.mounted();
+ window.WorkoutActivityFeed?.bind();window.WorkoutAskAxo.mounted();
 }
 let tabRequest=0,tabFrame=0,pendingTab=null;
 function cancelPendingTab(){
@@ -1470,8 +1470,9 @@ function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget'
  if(m.type==='weekly-add')return sheet('Add weekly plan',`<div class="action-list">${actionRow('weekly-create','Create weekly plan','plus')}${actionRow('split-browse','Browse pre-made weekly plans','folder')}</div>`);
  if(m.type==='split-library')return splitLibraryMarkup(m);
  if(m.type==='subscription-detail'){
-  const {plans,card}=window.WorkoutSubscriptions;
-  return sheet(plans[m.plan].name,card(m.plan,true));
+  const {plans,card,planGuide}=window.WorkoutSubscriptions;
+  const compare=m.plan==='axo'?`<details class="axo-plan-guide"><summary>Which Pro plan fits me?</summary>${planGuide()}</details>`:'';
+  return sheet(plans[m.plan].name,card(m.plan,true)+compare);
  }
  if(m.type==='settings')return settingsMarkup();
  if(m.type==='anatomy')return sheet('Muscle Visualizer',`${prefs().muscleMapping?button('review-attributions','Review muscle mappings','text-button anatomy-review'):''}<div id="anatomy-root"><p class="sheet-note">Opening anatomy…</p></div>`,'',true);

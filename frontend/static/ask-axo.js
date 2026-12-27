@@ -8,7 +8,7 @@
     today: 'What should I do today?',
     exercise: 'Explain an exercise',
     sets: 'What are sets and reps?',
-    draft:'Draft',term:'Training terms',recap:'Last workout',clarify:'Training question'
+    pro:'Which Pro plan fits me?',draft:'Draft',term:'Training terms',recap:'Last workout',clarify:'Training question'
   };
   const goals = {
     consistency: 'Build a habit',
@@ -371,7 +371,7 @@
   function questionList(all=false) {
     const items=suggestions();
     if(all){
-      for(const topic of ['routine','today','exercise','sets','recap']){
+      for(const topic of ['routine','today','exercise','sets','recap','pro']){
         if(!items.some(([key])=>key===topic)&&(topic!=='recap'||latest()))items.push([topic,titles[topic]]);
       }
     }
@@ -391,6 +391,7 @@
     if(!current||current.topic==='draft')return `<div class="ask-welcome">${window.WorkoutElementHelp.axoFace}<h2>Axo Quick Help</h2><p>Rule-based answers to common training questions.</p>${more?'':questionList()}${window.WorkoutSubscriptions.feature('axo')}</div>`;
     const past=(current.past||[]).map(item=>user(item.question)+(item.answer?`<p>${host.esc(item.answer)}</p>`:'')).join('');
     let body='';
+    if(current.topic==='pro')body=user(current.prompt||titles.pro)+window.WorkoutSubscriptions.planGuide(current.proPlan);
     if(current.topic==='routine')body=routine(replies);
     if(current.topic==='today')body=today(replies);
     if(current.topic==='exercise')body=exercisePicker();
@@ -413,7 +414,7 @@
   }
   function footer(options) {
     if(current?.topic==='exercise'&&current.exerciseId)options.push(control('another','Another exercise'));
-    if(current&&current.topic!=='draft'&&current.topic!=='sets'&&!current.sets&&options.length<2)options.push(control('sets','What’s a set?'));
+    if(current&&current.topic!=='draft'&&!['sets','pro'].includes(current.topic)&&!current.sets&&options.length<2)options.push(control('sets','What’s a set?'));
     const toggle=control('more',host.icon(more?'close':'plus'),'','icon',`aria-label="More questions" aria-expanded="${more}"`);
     const send=control('send',host.icon('up'),'','icon',`aria-label="Send message" ${draft().trim()?'':'disabled'}`);
     return `<div class="ask-footer">
@@ -438,9 +439,19 @@
     el.style.height='auto';
     el.style.height=el.scrollHeight+'px';
   }
+  let resumeObserver;
   function mounted(){
-    const area=live()?.querySelector('textarea');
-    if(area)resize(area);
+    resumeObserver?.disconnect();
+    resumeObserver=null;
+    const screen=live();
+    if(!screen)return;
+    resize(screen.querySelector('textarea'));
+    const resume=document.querySelector('#app > .active-bar');
+    if(!resume)return;
+    const measure=()=>screen.style.setProperty('--ask-resume-height',resume.offsetHeight+'px');
+    measure();
+    resumeObserver=new ResizeObserver(measure);
+    resumeObserver.observe(resume);
   }
   function input(event){
     const el=event.target;
@@ -585,6 +596,7 @@
     }
     if(topic==='exercise'&&intent.candidates)next.candidates=intent.candidates;
     if(topic==='recap')next.sessionId=latest()?.id;
+    if(topic==='pro')next.proPlan=intent.plan;
     if(topic==='term')next.term=intent.term;
     if(topic==='today')next.workout=host.active()?.name||plans()[0]?.name;
     current=next;

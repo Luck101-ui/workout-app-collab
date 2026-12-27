@@ -7,7 +7,7 @@ location: "Axo"
 ---
 # Axo guide
 
-Axo Quick Help uses local rules. See Axo Pro opens details about Intelligent Axo and keeps your draft.
+Axo Quick Help uses local rules. Tap anywhere on the Intelligent Axo row to explore Axo Pro and keep your draft. Open “Which Pro plan fits me?” and choose a goal to see the matching plan and its current status. You can also ask that question in Quick Help or find it under +.
 
 ## Choose a routine
 

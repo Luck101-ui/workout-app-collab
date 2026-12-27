@@ -3,9 +3,9 @@
 (() => {
   'use strict';
   const plans = Object.freeze({
-    stats: {name: 'Stats Pro', benefit: 'Expanded workout statistics.'},
-    social: {name: 'Social Pro', benefit: 'Additional social features for training with others.'},
-    axo: {name: 'Axo Pro', benefit: 'Intelligent Axo for open-ended training questions.'}
+    stats: {name: 'Stats Pro', benefit: 'Expanded workout statistics.', goal: 'Understand my progress', fit: 'Stats Pro adds workout statistics for a closer look at how your training changes over time.'},
+    social: {name: 'Social Pro', benefit: 'Additional social features for training with others.', goal: 'Train with others', fit: 'Social Pro focuses on training with other people. Choose it if the social side of training is what you want to expand.'},
+    axo: {name: 'Axo Pro', benefit: 'Intelligent Axo for open-ended training questions.', goal: 'Ask a training question', fit: 'Axo Pro is for open-ended questions about your training. For a routine suggestion or an explanation of a movement, start with free Axo Quick Help.'}
   });
   const pending = new Set();
   const escape = text => String(text).replace(/[&<>"']/g, c => ({
@@ -56,6 +56,12 @@
     </article>`;
   }
 
+  function planGuide(selected) {
+    const choices = Object.entries(plans).map(([id, plan]) =>
+      `<details${id===selected ? ' open' : ''}><summary>${plan.goal}</summary><p>${plan.fit} <strong>${plan.name} · ${planState(id).label}</strong></p></details>`);
+    return `<div class="axo-plan-guide"><p>What would you like to do?</p>${choices.join('')}</div>`;
+  }
+
   function catalogue() {
     return `<div class="subscription-list">${Object.keys(plans).map(id => card(id)).join('')}</div>`;
   }
@@ -66,7 +72,11 @@
       if (id !== 'axo') return window.WorkoutProFeatures.render(id);
       return button(id,'open-intelligent-axo','Open Intelligent Axo','primary');
     }
-    const label = id === 'axo' ? 'Intelligent Axo' : plans[id].name;
+    if (id === 'axo') {
+      return button(id, 'view-subscription', `<span><strong>Intelligent Axo</strong><small>Open-ended questions</small></span>
+        <span>Explore Pro <span aria-hidden="true">›</span><small>${state.label}</small></span>`);
+    }
+    const label = plans[id].name;
     return `<aside class="subscription-card"><header><h3>${label}</h3><span>${state.label}</span></header>
       <p>${plans[id].benefit}</p>${button(id,'view-subscription','See ' + plans[id].name)}</aside>`;
   }
@@ -86,5 +96,5 @@
     }
   }
 
-  window.WorkoutSubscriptions = Object.freeze({plans, card, catalogue, feature, accountAction, planState});
+  window.WorkoutSubscriptions = Object.freeze({plans, card, catalogue, feature, accountAction, planState, planGuide});
 })();

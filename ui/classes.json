@@ -236,6 +236,7 @@
   "axo-layer": "ui.appearance",
   "axo-library-body": "ui.appearance",
   "axo-message": "ui.appearance",
+  "axo-plan-guide": "ui.card",
   "axo-preview": "ui.appearance",
   "axo-resize": "ui.appearance",
   "axo-selected": "ui.appearance",

@@ -6,7 +6,8 @@
   padding-bottom:var(--ask-bottom);
 }
 .screen.ask-screen.has-active {
-  --ask-bottom: calc(var(--nav-height) + var(--safe-bottom) + 76px);
+  --ask-bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--ask-resume-height, 44px) + var(--resume-offset));
+  padding-bottom:var(--ask-bottom);
 }
 /* The keyboard covers navigation. Only reserve the space still below
    the visual viewport after iOS has panned to the focused textarea. */
@@ -266,4 +267,16 @@ html[data-increase-contrast=true] .ask-drawer{background:var(--deep)}
 }
 
 .ask-welcome > p {text-align: center; margin-bottom: 18px; color: var(--muted)}
-.ask-welcome .subscription-card {margin: 18px auto 0; width: min(100%, 320px)}
+.ask-welcome [data-action=view-subscription] {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  width:min(100%, 360px); margin:16px auto 0; padding:8px 12px;
+  border-radius:var(--card-radius, 12px); background:var(--raised);
+  text-align:start; line-height:1.3;
+}
+.ask-welcome [data-action=view-subscription] strong {display:block; color:var(--text); font-size:.95rem}
+.ask-welcome [data-action=view-subscription] small {display:block; color:var(--muted); font-size:.8rem; font-weight:400}
+.ask-welcome [data-action=view-subscription] > span:last-child {font-size:.85rem; text-align:end; flex:none}
+.axo-plan-guide summary {padding:12px 4px; min-height:44px; cursor:pointer; color:var(--blue)}
+.axo-plan-guide {text-align:start}
+.axo-plan-guide p {margin:0; padding:4px; line-height:1.45}
+.axo-plan-guide strong {display:block; margin-top:4px}

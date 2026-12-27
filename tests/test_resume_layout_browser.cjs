@@ -53,6 +53,16 @@ const { chromium } = require('playwright');
       assert.equal(title.left, bar.x + inset);
       assert(title.right <= elapsed.left && elapsed.right <= arrow.left && arrow.right < bar.x + bar.width);
     };
+    const checkAxoGap=async()=>{
+      await page.locator('[data-tab=axo]').click();
+      for(const width of [320,390,960]){
+        await page.setViewportSize({width,height:844});
+        const box=await page.locator('.ask-composer').boundingBox();
+        const gap=(await resume.boundingBox()).y-box.y-box.height;
+        assert(Math.abs(gap-12)<=1, 'Axo composer gap at '+width+'px: '+gap);
+      }
+    };
+    await checkAxoGap();
     await page.locator('[data-tab=groups]').click();
     for (const width of [320, 390, 960]) {
       await page.setViewportSize({width, height:844});
@@ -94,6 +104,7 @@ const { chromium } = require('playwright');
     assert(pill.width < tabs.width / 2 && pill.y + pill.height < tabs.y);
     assert.equal(await resume.locator('strong').innerText(), 'Resume');
     assert.equal(await resume.locator('svg').count(), 0);
+    await checkAxoGap();
     await openLayout();
     await choice.selectOption('bar');
     await close();

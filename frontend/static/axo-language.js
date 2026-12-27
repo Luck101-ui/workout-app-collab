@@ -43,6 +43,9 @@
     const words=q.split(' ');
     const has=(...keys)=>keys.some(k=>words.some(w=>near(w,k)));
     const routine=context.topic==='routine';
+    const namedPlans=[...q.matchAll(/\b(axo|stats|social) pro\b/g)];
+    if(namedPlans.length===1)return {topic:'pro',plan:namedPlans[0][1]};
+    if(namedPlans.length || /\bpro (plans?|models?|tiers?|subscriptions?)\b|^(compare|explore) pro$/.test(q))return {topic:'pro'};
     if (/^(yes( i have all of that)?|yeah|yep|i do|i have (it|everything|all of that)|no|nope|im missing equipment)$/.test(q) && routine) {
       const yes=!/^(no|im missing)/.test(q);
       if(context.goal && context.days && context.days!=='3'&&!context.tryOne)return yes?{kind:'single'}:{};
@@ -75,7 +78,7 @@
     return {};
   }
   const prompts=['What should I do today?','Choose a routine for me','Get stronger','Build muscle','Build a habit',
-    'Improve general fitness','Explain an exercise','What are sets and reps?','What is RIR?','What is RPE?','What is a drop set?'];
+    'Improve general fitness','Explain an exercise','What are sets and reps?','What is RIR?','What is RPE?','What is a drop set?','Which Pro plan fits me?'];
   function complete(text,exercises,extra=[]) {
     const q=clean(text);
     if(!q)return [];
