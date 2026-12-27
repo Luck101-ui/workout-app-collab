@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261227-tab-size-2';
+const APP_RELEASE='20261227-profile-search-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1119,7 +1119,7 @@ function libraryList(rows, picker=false,activity=(picker?state.modal:state)?.act
  const usage=exerciseUsage(activity);let section='',opened=false;
  const markup=rows.map(e=>{
   const group=usage?(e.body_part||'Other'):(e.name[0]?.toUpperCase()||'#');let head='';
-  if(group!==section){head=grouped?`${opened?'</div></section>':''}<section class="library-section" aria-label="${esc(group)}"><h2 class="letter-heading">${esc(group)}</h2>${!opened&&!picker?createExerciseButton():''}<div class="library-group">`:`<div class="letter-heading" role="heading" aria-level="2">${esc(group)}</div>`;section=group;opened=true;}
+  if(group!==section){head=grouped?`${opened?'</div></section>':''}<section class="library-section" aria-label="${esc(group)}"><h2 class="letter-heading">${esc(group)}</h2><div class="library-group">`:`<div class="letter-heading" role="heading" aria-level="2">${esc(group)}</div>`;section=group;opened=true;}
   const p=previous.get(e.id),v=p?.sets.filter(v=>v.completed).at(-1),selected=picker&&state.modal.selected.includes(e.id);
   return `${head}<div class="row" style="gap:3px"><button class="exercise-row ${selected?'picked':''}" data-action="${picker?'pick-exercise':'exercise-detail'}" data-id="${esc(e.id)}" ${picker?`aria-pressed="${selected}"`:""}>${picker?`<span class="select-circle">${selected?icon('check'):''}</span>`:''}<span class="grow"><strong>${grouped?libraryExerciseName(e):esc(e.name)}</strong><span class="exercise-meta">${esc(e.body_part)}${usage?` · ${usage.get(e.id)?.count||0} workout${usage.get(e.id)?.count===1?'':'s'}`:''}</span></span>${v?`<span class="last-value">${esc(formatSet(v,e.measurement,false))}</span>`:''}</button>${picker?iconButton('picker-detail','info',`About ${e.name}`,`data-id="${esc(e.id)}"`):''}</div>`;
  }).join('');
@@ -1145,13 +1145,13 @@ function libraryInlineFilters(context='library'){
 function exerciseResults(rows,picker=false){
  const activity=(picker?state.modal:state)?.activity;
  if(rows.length)return libraryList(rows,picker,activity,true);
- const create=picker?'':createExerciseButton();
+ const loaded=exercises().length;
+ const create=!picker&&loaded&&state.query.trim()?createExerciseButton():'';
  if(['recent','performed'].includes(activity)){
   return `<div class="empty compact"><p>${activity==='recent'?'No completed exercises match in the last 30 days.':'No previously performed exercises match.'}</p><p>Try All exercises or clear your other filters.</p>${create}</div>`;
  }
  if(picker)return '<div class="empty compact"><p>No exercises match your search.</p></div>';
- const loaded=exercises().length;
- return `<div class="empty compact"><h2>${loaded?'No matching exercises':'Your library is loading'}</h2><p>${loaded?'Try another name or create your own exercise.':'Connect to your private server once to save the exercise library on this phone.'}</p>${create}</div>`;
+ return `<div class="empty compact"><h2>${loaded?'No matching exercises':'Your library is loading'}</h2><p>${create?'Try another name or create your own exercise.':loaded?'Try clearing your filters.':'Connect to your private server once to save the exercise library on this phone.'}</p>${create}</div>`;
 }
 
 function exercisePickerSheet(m){

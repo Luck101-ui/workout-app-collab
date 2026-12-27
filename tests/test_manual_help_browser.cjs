@@ -34,7 +34,7 @@ const {chromium}=require('playwright');
   const metrics=p.locator('.core-metrics>article');assert.equal(await metrics.count(),3);const summaries=[];for(const metric of await metrics.all())summaries.push(await explain(metric));assert.equal(new Set(summaries).size,3);
   const settingsControl=p.locator('[data-basic-settings=overview]');assert.equal(await settingsControl.getAttribute('data-help-target'),null);assert.equal(await settingsControl.evaluate(el=>WorkoutElementHelp.resolveEntry(el)),'attribute.basicSettings');await settingsControl.tap();assert(!await dialog.isVisible(),'A familiar settings control must not open the surrounding chart explanation');
   // Self-evident inputs don't add meaningless outlines, and cannot mutate a draft in help mode.
-  await off();await p.locator('.bottom-nav [data-tab=exercises]').click();await p.locator('[data-action=new-exercise]').first().click();await p.locator('#exercise-form [name=name]').fill('Unchanged draft');await on();
+  await off();await p.locator('.bottom-nav [data-tab=exercises]').click();await p.locator('[data-search=library]').fill('QA missing exercise xyz');await p.locator('[data-action=new-exercise]').first().click();await p.locator('#exercise-form [name=name]').fill('Unchanged draft');await on();
   const name=p.locator('#exercise-form [name=name]');assert.equal(await name.getAttribute('data-help-target'),null);await name.focus();await p.keyboard.type(' no');assert.equal(await name.inputValue(),'Unchanged draft');
   await off();await p.locator('[data-action=close-modal]').click();
   for(const tab of await p.locator('.bottom-nav [data-tab]').evaluateAll(es=>es.map(e=>e.dataset.tab))){await p.locator(`.bottom-nav [data-tab="${tab}"]`).click();await capture('Tab '+tab);}

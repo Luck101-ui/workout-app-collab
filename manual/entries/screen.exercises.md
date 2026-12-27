@@ -25,4 +25,4 @@ Tap an exercise to see its details, previous results and setup options.
 
 ## Add your own
 
-In Exercise Library, tap Create exercise beside the first group of results. If nothing matches your search, tap Create exercise below the message to use your search as the starting name. Saved exercises become available when building templates or logging workouts.
+In Exercise Library, search for the exercise name. If nothing matches your search, tap Create exercise below the message to use your search as the starting name. Saved exercises become available when building templates or logging workouts.

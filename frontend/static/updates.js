@@ -2,7 +2,7 @@
    Navigation is explicit and waits for local saves; personal storage is untouched. */
 (()=>{
 'use strict';
-const REVISION='20261227-tab-size-2';
+const REVISION='20261227-profile-search-1';
 const CHECK_INTERVAL=60000;
 let registrationPromise=null,maintaining=null,checking=null,lastCheck=-Infinity,listening=false;
 let readyVersion=null,hasVerifiedRelease=false,requestSequence=0,verifiedSequence=0,applying=false;

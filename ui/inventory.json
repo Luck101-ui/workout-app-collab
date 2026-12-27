@@ -19863,6 +19863,8 @@
       "id": "ui.library",
       "name": "Libraries and imports",
       "sources": [
+        "static/app.js",
+        "static/style.css",
         "static/library-browser.js",
         "static/import-ui.js",
         "static/library-browser.css",
@@ -19871,6 +19873,8 @@
       ],
       "status": "catalogued",
       "tests": [
+        "tests/test_exercise_library_layout_browser.cjs",
+        "tests/test_exercise_choices_browser.cjs",
         "tests/test_library_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_history_import_browser.cjs",
@@ -20240,6 +20244,7 @@
       "id": "ui.social",
       "name": "Profile and social",
       "sources": [
+        "static/style.css",
         "static/profile-ui.js",
         "static/groups-ui.js",
         "static/groups.js",
@@ -20252,6 +20257,8 @@
       ],
       "status": "catalogued",
       "tests": [
+        "tests/test_stationary_toolbar_browser.cjs",
+        "tests/test_workout_sheet_profile_browser.cjs",
         "tests/test_plan_sharing.py",
         "tests/test_profile_browser.cjs",
         "tests/test_groups_browser.cjs",

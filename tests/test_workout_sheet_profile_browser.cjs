@@ -71,6 +71,8 @@ const records=()=>p.evaluate(()=>JSON.stringify(WorkoutStore.getState().sessions
 await p.locator('[data-action=profile-open]').click();await p.locator('.profile-identity').waitFor();assert.equal(await p.locator('[data-action=profile-widget-options]').count(),0);
 await p.locator('[data-action=profile-edit]').click();assert.equal(await p.locator('#modal-root .sheet').count(),0);await p.locator('#profile-name-input').fill('Inline profile');await p.locator('#profile-full-name-input').fill('Test Person');
 assert.equal(await p.locator('.profile-back-row [data-action=settings]').count(),0);assert(await p.locator('.profile-back-row [data-action=profile-widget-add]').isVisible());assert.equal(await p.locator('.profile-widget-grid>.profile-widget>.dashboard-inline-controls').count(),3);
+// Stop the continuous editing wiggle while targeting individual widget buttons.
+await p.emulateMedia({reducedMotion:'reduce'});
 const widgetsBefore=await p.evaluate(()=>WorkoutProfileWidgets.read().widgets);
 await p.locator('[data-profile-widget=core-overview] [data-action=profile-widget-move][data-direction="-1"]').click();assert.equal(await p.locator('#profile-name-input').inputValue(),'Inline profile');assert.notDeepEqual(await p.evaluate(()=>WorkoutProfileWidgets.read().widgets),widgetsBefore);
 await p.locator('.profile-back-row [data-action=profile-widget-add]').click();await p.locator('#modal-root .sheet').waitFor();await p.locator('#modal-root [data-action=close-modal]').last().click();assert.equal(await p.locator('#profile-full-name-input').inputValue(),'Test Person');

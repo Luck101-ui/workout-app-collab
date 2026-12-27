@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
   browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),p=await context.newPage(),errors=[],writes=[];
   p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(12000);
-  await p.addInitScript(()=>{if(!localStorage.getItem('workout.settings'))localStorage.setItem('workout.settings',JSON.stringify({navigationVersion:2,coreAnalytics:true,advancedAnalytics:true,workspaceStart:'dashboard',scheme:'dark',motion:'system',anatomyBackgroundLoad:false,discoverEnabled:false,theme:'graphite'}));});
+  await p.addInitScript(()=>{if(!localStorage.getItem('workout.settings'))localStorage.setItem('workout.settings',JSON.stringify({navigationVersion:2,coreAnalytics:true,advancedAnalytics:true,helpButtonVisible:false,workspaceStart:'dashboard',scheme:'dark',motion:'system',anatomyBackgroundLoad:false,discoverEnabled:false,theme:'graphite'}));});
   await p.goto(base);await p.waitForFunction(()=>WorkoutStore.getState().initialized&&navigator.serviceWorker.controller);await p.waitForTimeout(350);
   const records=()=>p.evaluate(()=>JSON.stringify({sessions:WorkoutStore.getState().sessions,templates:WorkoutStore.getState().templates,social:WorkoutGroupsStore.get()})),before=await records();
   p.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/')&&!['GET','HEAD'].includes(r.method()))writes.push(r.method());});
@@ -110,10 +110,29 @@ const {chromium}=require('playwright');
    }
   }
   await p.evaluate(()=>WorkoutPlanningUI.setView('dashboard'));
-  await tab('exercises');await p.locator('.library-section [data-action=new-exercise]').click();await p.locator('#exercise-form').waitFor();await p.keyboard.press('Escape');await p.waitForSelector('#modal-root .sheet',{state:'detached'});
+  await tab('exercises');assert.equal(await p.locator('[data-action=new-exercise]').count(),0);
+  await p.locator('[data-search=library]').fill('QA missing exercise xyz');await p.locator('.empty [data-action=new-exercise]').click();await p.locator('#exercise-form').waitFor();await p.keyboard.press('Escape');await p.waitForSelector('#modal-root .sheet',{state:'detached'});
   for(const key of ['history','groups']){await tab(key);assert.equal(await p.locator('.header-leading button').count(),key==='groups'?1:0);assert.equal(await p.getByRole('button',{name:'Profile',exact:true}).count(),1);}
   await p.locator('.page-top [data-action=settings]').click();await p.getByRole('dialog',{name:'Settings',exact:true}).waitFor();await p.locator('#modal-root [data-action=settings-close]').click();await p.waitForSelector('#modal-root .sheet',{state:'detached'});
-  await p.locator('.page-top [data-action=profile-open]').click();await p.locator('[data-action=profile-back]').click();await p.waitForTimeout(300);
+  const shade=await p.locator('.page-top .header-actions').evaluate(e=>getComputedStyle(e).backgroundColor);
+  await p.locator('.page-top [data-action=profile-open]').click();
+  const profile=p.locator('#app>.screen .profile-back-row');
+  await profile.waitFor();await settle();
+  for(const selector of ['[data-action=profile-back]','.header-actions']){
+   const metrics=await profile.locator(selector).evaluate(e=>[getComputedStyle(e).backgroundColor,e.clientHeight,getComputedStyle(e).borderRadius]);
+   assert.deepEqual(metrics,[shade,44,selector==='.header-actions'?'999px':'50%']);
+  }
+  for(const action of ['profile-back','profile-edit','settings']){
+   const control=profile.locator('[data-action='+action+']');
+   assert.deepEqual(await control.evaluate(e=>[e.clientWidth,e.clientHeight]),[44,44]);
+  }
+  assert.equal(await profile.locator('.header-actions').evaluate(e=>e.clientWidth),88);
+  await p.screenshot({path:path.join(out,'profile.png')});
+  await profile.locator('[data-action=settings]').click();
+  await p.getByRole('dialog',{name:'Settings',exact:true}).waitFor();
+  await p.locator('#modal-root [data-action=settings-close]').click();
+  await p.waitForSelector('#modal-root .sheet',{state:'detached'});
+  await profile.getByRole('button',{name:'Back',exact:true}).click();await p.waitForTimeout(300);
   // Geometry remains fixed across responsive styles, larger type and safe areas.
   let layouts=0;
   for(const theme of ['graphite','typewriter'])for(const scheme of ['dark','light'])for(const width of [320,390,430,960]){
@@ -130,7 +149,7 @@ const {chromium}=require('playwright');
   assert(await p.evaluate(()=>document.querySelector('.page-top>.header-actions')===originalActions&&document.querySelector('.page-top>.header-leading')===originalLeading&&scrollY===originalScroll));
   await p.emulateMedia({reducedMotion:'reduce'});await tab('start');assert.equal(await p.locator('.tab-toolbar').count(),0);assert.equal(await p.evaluate(()=>document.getAnimations().filter(a=>a.effect?.target?.closest('.tab-toolbar')).length),0);
   await p.emulateMedia({reducedMotion:'no-preference'});await p.evaluate(()=>{const prefs=WorkoutPreferences.get();localStorage.setItem('workout.settings',JSON.stringify({...prefs,motion:'reduce'}));});await tab('exercises');assert.equal(await p.locator('.tab-toolbar').count(),0);
-  await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await tab('start');await tab('exercises');assert.equal(await p.locator('.header-leading button').count(),0);assert(await p.getByRole('button',{name:'Create exercise'}).isVisible());
+  await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await tab('start');await tab('exercises');assert.equal(await p.locator('.header-leading button').count(),0);assert.equal(await p.locator('[data-action=new-exercise]').count(),0);await p.locator('[data-search=library]').fill('Offline exercise xyz');assert(await p.getByRole('button',{name:'Create exercise'}).isVisible());
   assert.equal(await records(),before);assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
   fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({passed:true,layouts,results,pageErrors:errors,writes},null,2));console.log('PASS fixed shared actions in real frames; 150ms contextual fades; five main tabs, scrolled departure, '+layouts+' responsive/theme layouts, action routing, swipe cancellation, reduced motion, offline and preserved records.');
  }finally{server.kill();await browser?.close();}
