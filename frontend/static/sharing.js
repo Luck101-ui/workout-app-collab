@@ -49,7 +49,7 @@ function partnerPicker(m,s){
   ...demo.map(p=>({id:p.id,label:p.name+' · Demo'}))];
  const selected=selectedPartner(s);
  const note=selected?.demo?selected.name+' is your demo partner.':selected?.pending?'Waiting for '+selected.name+' to choose you back.':selected?selected.name+' is your training partner.':'You can choose one training partner.';
- return api.sheet('Training partner',`<p>${esc(note)}</p><p class="sheet-note">Choose each other to share live exercise names and set progress while activity sharing is on. Changing or removing your partner ends the previous partnership.</p>
+ return api.sheet('Training partner',`<p>${esc(note)}</p><p class="sheet-note">Choose each other to share live exercises, set values, previous performance, effort and completion while activity sharing is on. Changing or removing your partner ends the previous partnership.</p>
  <label class="field">Partner<select data-training-partner><option value="">No partner</option>${choices.map(p=>`<option value="${esc(p.id)}" ${p.id===m.selected?'selected':''}>${esc(p.label)}</option>`).join('')}</select></label>
  ${!peers.length?'<p class="sheet-note">Exchange activity codes both ways to choose a connected friend.</p>':''}`,b('share-partner-save','Save choice','primary full'));
 }
@@ -88,19 +88,24 @@ function now(){
  return (real.length?trainingSection('Working out now ('+real.length+')',real):'')+
   (demo.length?trainingSection(real.length?'Demo workouts':'Working out now',demo):'');
 }
-function partnerExercise(name,planned,completed,demo){
- const summary=demo&&completed<planned?`Set ${completed+1} of ${planned}`:`${completed} of ${planned} sets complete`;
- const repsLabel=demo?.unit==='reps per side'?'Reps / side':'Reps';
- const rows=Array.from({length:planned},(_,i)=>{
-  // Connected progress is an aggregate. A partially complete exercise does not identify individual completed sets.
-  const done=demo?i<completed:completed===planned;
-  const status=done?'Complete':demo&&i===completed?'Current':demo||completed===0?'Upcoming':'Individual set status unavailable';
-  return `<div role="row" class="set-row one-value${done?' complete':''}"><span role="rowheader" class="set-number">${i+1}</span><span role="cell" class="previous">—</span><span role="cell" data-partner-value>${esc(demo?.completedReps[i]??'—')}</span><span role="cell" aria-label="${status}" title="${status}">${done?api.icon('check'):'—'}</span></div>`;
+function partnerExercise(ex){
+ const title=`<div class="exercise-heading"><h3 class="exercise-title grow">${esc(ex.name)}</h3></div>`;
+ const summary=`<p class="sheet-note" data-partner-summary>${esc(ex.completed)} of ${esc(ex.planned)} sets complete</p>`;
+ if(!Array.isArray(ex.sets))return `<section class="exercise-card">${title}${summary}</section>`;
+ const tracking=window.WorkoutTracking,measurement=ex.measurement;
+ const fields=measurement==='duration'?['duration']:measurement==='reps'?['reps']:measurement==='distance_duration'?['distance','duration']:['weight','reps'];
+ const rir=fields.includes('reps');
+ const rows=ex.sets.map((set,i)=>{
+  const badge=({warmup:'W',drop:'D',failure:'F'})[set.type]||i+1;
+  const values=fields.map(field=>{
+   const value=set[field];
+   const display=value==null?'—':['weight','distance'].includes(field)?tracking.format(value,field):value;
+   return `<span data-partner-value>${esc(display)}</span>`;
+  }).join('');
+  const effort=set.effort_scale?(set.effort_value??'?')+(set.effort_scale==='rpe'?' RPE':''):'—';
+  return `<div class="set-row ${fields.length===1?'one-value':''} ${set.completed?'complete':''}"><span class="set-number ${esc(set.type)}">${badge}</span><span class="previous">${esc(api.formatSet(set.previous,measurement,false))}</span>${values}${rir?`<span class="set-effort readonly-effort"><span>${esc(effort)}</span></span>`:''}<span class="set-check" role="img" aria-label="${set.completed?'Complete':'Incomplete'}">${api.icon('check')}</span></div>`;
  }).join('');
- return `<section class="exercise-card"><div class="exercise-heading"><h3 class="exercise-title grow">${esc(name)}</h3></div>
-  <div class="set-table" role="table" aria-label="${esc(name)} sets"><div class="set-row header one-value" role="row">
-  <span role="columnheader">Set</span><span role="columnheader" class="previous">Previous</span><span role="columnheader">${repsLabel}</span><span role="columnheader" aria-label="Completion">${api.icon('check')}</span></div>${rows}</div>
-  <p class="sheet-note" data-partner-summary>${esc(summary)}</p></section>`;
+ return `<section class="exercise-card">${title}<div class="set-table${rir?' with-rir-column':''}">${api.workoutSetHeader(measurement,rir)}${rows}</div>${summary}</section>`;
 }
 function liveWorkoutDetails(id){
  const person=training().find(p=>p.id===id&&p.canViewLiveWorkout);
@@ -109,12 +114,11 @@ function liveWorkoutDetails(id){
  const startedAt=person.demo?person.startedAt:connection.status(id).startedAt;
  const date=Number.isFinite(startedAt)?new Date(startedAt*1000).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'';
  const heading=`<div data-partner-meta>${sessionClock({...person,startedAt})}</div><header class="editor-header"><h1>${esc(person.name)}’s workout</h1><div class="editor-meta"><p class="editor-date">${api.icon('calendar')}<span>${esc(date)}</span></p>${person.gymName?`<span class="small muted">${esc(person.gymName)}</span>`:''}</div></header>`;
- if(demo)return heading+partnerExercise(demo.exercise,demo.plannedSets,demo.completedReps.length,demo);
+ if(demo)return heading+partnerExercise(demo);
  const progress=friend(peerId(id))?.workout_progress;
  if(!progress)return heading+'<p class="sheet-note" role="status">Loading workout…</p>';
  if(!progress.length)return heading+'<p class="sheet-note">No exercises added yet.</p>';
- return heading+progress.map(e=>partnerExercise(e.name,e.planned,e.completed)).join('')+
-  '<p class="sheet-note">Your partner shares exercise names and set counts. A dash marks details that haven’t been shared.</p>';
+ return heading+progress.map(partnerExercise).join('');
 }
 function messageButton(person,identity){
  if(identity)return action('thread',identity,attr(person.id)+` aria-label="Message ${esc(person.name)}"`,'friend-open');

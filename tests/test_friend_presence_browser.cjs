@@ -207,15 +207,16 @@ const {chromium}=require('playwright');
    const s=WorkoutStore.getState().sessions.find(x=>x.id==='presence-test-session');
    const [exercise]=structuredClone(WorkoutStore.getState().templates.find(t=>t.id==='qa-template').exercises);
    exercise.id='live-partner-ex';
-   exercise.sets=[{...exercise.sets[0],id:'live-a',completed:true,completed_at:new Date().toISOString()},
-     {...exercise.sets[0],id:'live-b',completed:false}];
+   exercise.sets=[{...exercise.sets[0],id:'live-a',completed:false},
+     {...exercise.sets[0],id:'live-b',completed:true,completed_at:new Date().toISOString(),effort:{scale:'rir',value:1.5}}];
    await WorkoutStore.save('session',{...s,exercises:[exercise]});await WorkoutStore.sync();
   });
   await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
   await viewer.getByText('1 of 2 sets complete').waitFor();
   assert.equal(await viewer.locator('input,textarea,select,[data-action=finish-prompt]').count(),0);
-  assert.equal(await viewer.locator('[role=rowheader]').count(),2);
-  assert.equal(await viewer.locator('.set-row.complete').count(),0);
+  assert.equal(await viewer.locator('.set-number').count(),2);
+  assert.equal(await viewer.locator('.set-row.complete .set-number').innerText(),'2');
+  assert.equal(await viewer.locator('.set-row.complete .set-effort').innerText(),'1.5');
   assert(!((await viewer.innerText()).includes('PRIVATE')));
   await close(jess.p);await choosePartner(jess.p,'');
   assert.equal(await working.locator('[data-action=share-live-workout]').count(),0);

@@ -4,6 +4,7 @@ account directory or automatic matching. Live exercises require a reciprocal
 partner selection in addition to mutual connections and a fresh workout pulse.
 """
 from social_sharing import Sharing, ACTIONS, blocked, clean
+import json
 import secrets
 import time
 import uuid
@@ -128,12 +129,46 @@ class Presence:
     def workout_progress(self, person, session):
         db = self.accounts.database({'id': person['space'], 'generation': person['generation']})
         with db.connect() as c:
-            rows = c.execute("""SELECT e.name, COUNT(t.id) AS planned, SUM(COALESCE(t.completed,0)) AS completed
-                FROM sessions s JOIN session_exercises e ON e.session_id=s.id
-                LEFT JOIN session_sets t ON t.session_id=e.session_id AND t.exercise_instance_id=e.id
-                WHERE s.id=? AND s.status='active'
-                GROUP BY e.id,e.position,e.name ORDER BY e.position""", (session,))
-            return [dict(r) for r in rows]
+            c.execute('BEGIN')
+            exercises = c.execute("""SELECT e.id,e.exercise_id,e.name,e.measurement FROM session_exercises e
+                JOIN sessions s ON s.id=e.session_id WHERE s.id=? AND s.status='active'
+                ORDER BY e.position""", (session,))
+            result = []
+            for exercise in exercises:
+                sets = [dict(row) for row in c.execute("""SELECT type,weight,reps,duration,distance,
+                    completed,effort_scale,effort_value FROM session_sets
+                    WHERE session_id=? AND exercise_instance_id=? ORDER BY position""",
+                    (session, exercise['id']))]
+                previous = self.previous_sets(c, exercise['exercise_id']) if sets else []
+                for i, item in enumerate(sets):
+                    item['previous'] = previous[min(i, len(previous)-1)] if previous else None
+                result.append({'name': exercise['name'], 'measurement': exercise['measurement'],
+                               'sets': sets, 'planned': len(sets),
+                               'completed': sum(item['completed'] for item in sets)})
+            return result
+
+    @staticmethod
+    def previous_sets(c, exercise_id):
+        # Follow the editor's comparable history rules. Project only the values
+        # shown in Previous, never notes, setup, source metadata or workout IDs.
+        rows = c.execute("""SELECT s.snapshot FROM sessions s WHERE s.status='completed'
+            AND s.id IN (SELECT session_id FROM session_exercises WHERE exercise_id=?)
+            ORDER BY s.started_at DESC""", (exercise_id,))
+        for row in rows:
+            session = json.loads(row['snapshot'])
+            source = session.get('import_source')
+            if source and not source.get('date_confirmed'):
+                continue
+            for exercise in session.get('exercises', []):
+                source = exercise.get('import_source')
+                if exercise.get('exercise_id') != exercise_id or (source and not source.get('comparison')):
+                    continue
+                sets = [{key: item.get(key) for key in ('weight','reps','duration','distance')}
+                        for item in exercise['sets'] if item['completed']
+                        and not (item.get('import_source') or {}).get('uncertain')]
+                if sets:
+                    return sets
+        return []
 
     def snapshot(self, c, my_id, now, training_sessions):
         me = dict(c.execute('SELECT id,name,enabled FROM presence_people WHERE id=?', (my_id,)).fetchone())

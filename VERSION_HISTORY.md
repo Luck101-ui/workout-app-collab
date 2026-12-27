@@ -450,3 +450,9 @@ Source tag v340. Core, manual and worker use 20261227-contacts-2 with optional v
 View in Working out now uses the active editor’s date, exercise headings, numbered set grid and elapsed timer. Completion marks and shared values are static. Connected partners see the aggregate progress that the existing contract permits. A partly complete exercise never infers which set was checked.
 
 Source tag v341. Core, worker and manual use 20261227-live-layout-2 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, sharing permissions and queues remain compatible. Web, UI, manual, demo partner and two-account live progress checks passed. A v340 upgrade retained an active set, conversation and queued edit through sync. This checkpoint precedes web publication. The operations guide records deployment and backup verification. Physical iPhone verification is pending.
+
+## v342 · 27 December 2026 · Live partner set values
+
+Mutually selected training partners can read the active workout’s actual set type, previous performance, load, reps, recorded effort and completion. The partner viewer and personal editor use the same measurement-specific column headings and set grid. The demo includes a weighted exercise and fictional previous sets.
+
+Source tag v342. Core, worker and manual use 20261227-partner-values-1 with optional viewer 20261219-shared-periods-viewer-1. The presence response adds set details to the existing reciprocal partner view and retains the counts used by older clients. Web schema 8, native schema 6 and offline queues remain compatible. Validation covers web/UI gates, two-account live updates, access revocation, previous-set lookup, demo rendering and a disposable v341 upgrade. This checkpoint precedes deployment. The operating guide records service and web publication, verification and backups. Physical iPhone verification is pending.

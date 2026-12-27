@@ -4455,6 +4455,7 @@
         "static/exercise-analytics.js",
         "static/import-ui.js",
         "static/planner-ui.js",
+        "static/sharing.js",
         "static/style.css",
         "static/tracking.js"
       ]
@@ -5626,6 +5627,7 @@
         "static/exercise-analytics.js",
         "static/import-ui.js",
         "static/planner-ui.js",
+        "static/sharing.js",
         "static/split-library.js",
         "static/style.css",
         "static/tracking.js"
@@ -14145,7 +14147,8 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
-        "static/effort.css"
+        "static/effort.css",
+        "static/sharing.js"
       ]
     },
     "record-book": {
@@ -14857,6 +14860,7 @@
         "static/app.js",
         "static/effort.css",
         "static/motion.css",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -14909,7 +14913,8 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
-        "static/effort.css"
+        "static/effort.css",
+        "static/sharing.js"
       ]
     },
     "set-entry": {
@@ -17686,6 +17691,8 @@
         "static/planner-ui.js",
         "static/planner.js",
         "static/profile.js",
+        "static/sharing.js",
+        "static/social-demo.js",
         "static/style.css",
         "static/tracking.js"
       ]
@@ -18790,7 +18797,8 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
-        "static/effort.css"
+        "static/effort.css",
+        "static/sharing.js"
       ]
     },
     "wk-archive": {

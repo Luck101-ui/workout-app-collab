@@ -28,6 +28,12 @@ class Sharing(unittest.TestCase):
         with self.owner.connect() as c:
             c.execute("INSERT INTO session_exercises VALUES('s1','instance','ex-ab-wheel',0,'Ab Wheel','Core','core','reps','private note',60,NULL)")
             c.execute("INSERT INTO session_sets(session_id,exercise_instance_id,id,position,type,reps,completed) VALUES('s1','instance','set',0,'normal',8,0)")
+            previous = {'exercises':[{'exercise_id':'ex-ab-wheel','notes':'private note','sets':[
+                {'completed':True,'reps':12,'weight':5,'notes':'private note'},
+                {'completed':False,'reps':99}]}]}
+            c.execute("INSERT INTO sessions VALUES('old','Private',NULL,'2026-12-10',NULL,'completed',1,'now',?)",(json.dumps(previous),))
+            c.execute("INSERT INTO session_exercises SELECT 'old',id,exercise_id,position,name,body_part,category,measurement,notes,rest_seconds,superset_id FROM session_exercises WHERE session_id='s1'")
+            c.execute("UPDATE session_sets SET effort_scale='rir',effort_value=1.5 WHERE session_id='s1'")
         self.presence('pulse',device='phone',session='s1')
         def view():
             return self.presence('state','jess',partner_view=self.owner_id)[1]['friends'][0]
@@ -37,7 +43,12 @@ class Sharing(unittest.TestCase):
         self.assertEqual(200,choose('jess',self.owner_id))
         self.assertNotIn('workout_progress',view())
         self.assertEqual(200,choose('owner',self.peer))
-        self.assertEqual([{'name':'Ab Wheel','planned':1,'completed':0}],view()['workout_progress'])
+        exercise, = view()['workout_progress']
+        self.assertEqual((exercise['name'],exercise['measurement'],exercise['planned'],exercise['completed']),('Ab Wheel','reps',1,0))
+        item, = exercise['sets']
+        self.assertEqual((item['reps'],item['effort_scale'],item['effort_value']),(8,'rir',1.5))
+        self.assertEqual(item['previous'],{'reps':12,'weight':5,'distance':None,'duration':None})
+        self.assertNotIn('private note',str(exercise))
         self.assertNotIn('workout_progress',self.presence('state','jess')[1]['friends'][0])
         with self.owner.connect() as c:
             c.execute("UPDATE session_sets SET completed=1 WHERE id='set'")

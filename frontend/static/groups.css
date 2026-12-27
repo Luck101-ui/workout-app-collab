@@ -607,7 +607,6 @@ html[data-color-scheme=light] .activity-stats div:nth-child(3) .icon{color:#8662
 .partner-workout-sheet .set-number,.partner-workout-sheet [data-partner-value]{display:grid;place-items:center}
 .partner-workout-sheet [data-partner-value]{min-height:44px;border-block:6px solid transparent;background:var(--deep);background-clip:padding-box;border-radius:var(--control-radius,12px);font-weight:550;font-variant-numeric:tabular-nums}
 .partner-workout-sheet .complete [data-partner-value]{background:transparent}
-.partner-workout-sheet [role=cell]:last-child{display:grid;place-items:center;color:var(--muted)}
 .partner-workout-sheet [data-partner-summary]{margin:6px 0 0}
 @media(max-width:359px){.partner-workout-sheet .sheet-content{padding-inline:12px}}
 @media(min-width:700px){.partner-workout-sheet .sheet-content{padding-inline:26px}}

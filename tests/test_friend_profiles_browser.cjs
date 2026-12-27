@@ -102,8 +102,9 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  await view.click();
  const workout=p.getByRole('dialog',{name:'Jess’s live workout (demo)'});
  assert(await workout.getByRole('heading',{name:'Step-ups'}).isVisible());
- assert(await workout.getByText('Set 3 of 3').isVisible());
- assert.deepEqual(await workout.locator('[data-partner-value]').allTextContents(),['12','10','—']);
+ assert(await workout.getByText('2 of 3 sets complete').isVisible());
+ assert.deepEqual(await workout.locator('[data-partner-value]').allTextContents(),['6','12','12','10','12','10']);
+ assert.deepEqual(await workout.locator('.set-row.header > span').allTextContents(),['Set','Previous','kg','Reps','RIR','']);
  assert.equal(await workout.locator('.set-row.complete').count(),2);
  assert(await workout.locator('.editor-header h1').isVisible());
  assert.equal(await workout.locator('input,select,textarea,.exercise-card button').count(),0);

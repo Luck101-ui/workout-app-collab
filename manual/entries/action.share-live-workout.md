@@ -7,6 +7,4 @@ location: "Social → Friends → Working out now"
 ---
 # View live workout
 
-Tap View to the left of the elapsed time in your training partner’s row to see their exercises and completed set counts during a shared workout. The demo shows fictional exercises and reps. Tap the name to open a profile.
-
-In Friends → Working out now, View opens a read-only active workout layout with the timer, date, exercise headings and numbered set rows. Connected partners share exercise names and completed/planned set counts. The demo also shows reps per set. Drag the sheet down to return to Friends.
+Tap View beside your training partner in Friends to see their active workout. When two connected friends select each other and activity sharing is on, the read-only sheet shows exercise names, set types, previous performance, current weights, reps, recorded effort and completion. Timed and distance exercises use their own units. A dash means no value was recorded. Drag down to return.

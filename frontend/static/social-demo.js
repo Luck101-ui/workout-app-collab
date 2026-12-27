@@ -17,7 +17,13 @@ function demoSession(person){
 function liveWorkout(person,partnerId){
  const session=demoSession(person);
  if(!session||person.id!==partnerId)return null;
- return {exercise:session.exercise,unit:person.name==='Jess'?'reps per side':'reps',plannedSets:session.plannedSets,completedReps:[...session.completedReps]};
+ const load=person.name==='Jess'?12:person.name==='Maya'?60:24;
+ const sets=Array.from({length:session.plannedSets},(_,i)=>({
+  type:i===0?'warmup':'normal',weight:i===0?load/2:load,reps:session.completedReps[i]??10,
+  completed:i<session.completedReps.length,effort_scale:i<session.completedReps.length?'rir':null,
+  effort_value:i<session.completedReps.length?3-i:null,previous:{weight:i===0?load/2:load,reps:10}
+ }));
+ return {name:session.exercise,measurement:'weight_reps',planned:sets.length,completed:session.completedReps.length,sets};
 }
 const activityDays=new Map([['Jess',null],['Luis',0],['Maya',null],['Theo',null],['Amara',1],['Ben',2],['Zoe',3],['Kai',5],['Nora',7]]);
 function presence(person){
