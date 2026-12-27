@@ -41,6 +41,7 @@
         "static/ask-axo.css",
         "static/ask-axo.js",
         "static/axo-bank.js",
+        "static/axo-guide.js",
         "static/axo-language.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
@@ -1938,7 +1939,8 @@
       "owner": "ui.page",
       "references": [
         "static/ask-axo.css",
-        "static/ask-axo.js"
+        "static/ask-axo.js",
+        "static/axo-guide.js"
       ]
     },
     "ask-card": {
@@ -2005,6 +2007,7 @@
       "references": [
         "static/ask-axo.css",
         "static/ask-axo.js",
+        "static/axo-replies.js",
         "static/chat-viewport.js",
         "static/gestures.js",
         "static/style.css"
@@ -2130,6 +2133,7 @@
         "static/app.js",
         "static/ask-axo.css",
         "static/ask-axo.js",
+        "static/axo-replies.js",
         "static/chat-viewport.js",
         "static/gestures.js",
         "static/style.css"
@@ -2486,6 +2490,7 @@
       ],
       "owner": "ui.appearance",
       "references": [
+        "static/axo-replies.js",
         "static/element-help.css",
         "static/element-help.js",
         "static/themes.css"
@@ -2622,6 +2627,7 @@
       "references": [
         "static/app.js",
         "static/ask-axo.css",
+        "static/ask-axo.js",
         "static/subscriptions.js"
       ]
     },
@@ -3344,6 +3350,7 @@
       "owner": "ui.utility",
       "references": [
         "static/app.js",
+        "static/ask-axo.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/search-keyboard.js",
@@ -3619,6 +3626,7 @@
         "static/ask-axo.js",
         "static/axo-bank.js",
         "static/axo-language.js",
+        "static/axo-replies.js",
         "static/effort.css",
         "static/group-proposals.js",
         "static/groups.css",
@@ -3654,6 +3662,7 @@
         "static/app.js",
         "static/ask-axo.js",
         "static/axo-bank.js",
+        "static/axo-replies.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
@@ -4735,6 +4744,7 @@
       ],
       "owner": "ui.help",
       "references": [
+        "static/axo-replies.js",
         "static/element-help.css",
         "static/element-help.js"
       ]
@@ -8697,6 +8707,7 @@
         "static/anatomy/viewer.js",
         "static/app.js",
         "static/ask-axo.js",
+        "static/axo-replies.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.js",
         "static/dashboard.js",
@@ -11732,6 +11743,7 @@
         "static/app.js",
         "static/axo-bank.js",
         "static/axo-language.js",
+        "static/axo-replies.js",
         "static/set-keypad.js",
         "static/style.css",
         "static/tracking.js"
@@ -13406,6 +13418,7 @@
         "static/app.js",
         "static/ask-axo.js",
         "static/axo-bank.js",
+        "static/axo-guide.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
@@ -19287,6 +19300,7 @@
       "owner": "ui.utility",
       "references": [
         "static/app.js",
+        "static/axo-replies.js",
         "static/dashboard-browser.js",
         "static/index.html",
         "static/manual-reader.js",
@@ -19604,6 +19618,7 @@
       "consumers": [
         "static/app.js",
         "static/ask-axo.css",
+        "static/axo-replies.js",
         "static/element-help.css",
         "static/element-help.js",
         "static/flourish-studio.css",
@@ -19896,6 +19911,7 @@
       "classes": [],
       "consumers": [
         "static/app.js",
+        "static/axo-replies.js",
         "static/element-help.css",
         "static/element-help.js",
         "static/motion.js",
@@ -20100,6 +20116,7 @@
         "static/ask-axo.js",
         "static/axo-drawer.js",
         "static/axo-guide.js",
+        "static/axo-replies.js",
         "static/chat-viewport.js",
         "static/element-help.css",
         "static/element-help.js",
@@ -20439,6 +20456,7 @@
         "static/axo-drawer.js",
         "static/axo-guide.js",
         "static/axo-language.js",
+        "static/axo-replies.js",
         "static/chat-viewport.js",
         "static/classification.js",
         "static/contact-photos.js",

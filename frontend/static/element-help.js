@@ -225,30 +225,37 @@ function refresh(){
 }
 function schedule(){if(!scheduled){scheduled=true;queueMicrotask(refresh);}}
 function toggle(force){if(dialog?.open)closeExplanation();active=typeof force==='boolean'?force:!active;refresh();if(!active)focusHelpControl();}
-let guideTrail=[], guideStart=null;
-function showMetricGuide(){
+let guideChat=null,guideStart=null;
+function showMetricGuide(node,prompt,action){
  const guide=window.WorkoutAxoGuide;
- const node=guideTrail.at(-1);
  const content=dialog.querySelector('.element-help-copy');
- content.innerHTML=guide.markup(node,guideTrail.length>1)+
-   '<label>Ask Axo about a metric<input data-guide-query maxlength="600" enterkeyhint="send"></label>'+
-   window.WorkoutUI.button({action:'ask-axo',html:'Ask',variant:'secondary',attributes:'data-guide-submit'});
- dialog.querySelector('#element-help-title').textContent='Axo Help';
- content.scrollTop=0;
- content.querySelector('[data-guide-heading]').focus({preventScroll:true});
+ guide.record(guideChat,node,prompt,action);
+ let log=content.querySelector('[data-guide-log]');
+ if(log)guide.append(log,guideChat);
+ else{
+   content.innerHTML=guide.transcript(guideChat)+
+     '<label>Ask Axo about a metric<input data-guide-query maxlength="600" enterkeyhint="send"></label>'+
+     window.WorkoutUI.button({action:'ask-axo',html:'Ask',variant:'secondary',attributes:'data-guide-submit'});
+   log=content.querySelector('[data-guide-log]');
+   log.setAttribute('aria-live','polite');
+   dialog.querySelector('#element-help-title').textContent='Axo Help';
+ }
+ guide.play(log);
 }
 function submitGuide(){
  const field=dialog.querySelector('[data-guide-query]');
- if(!field?.value.trim())return;
+ const prompt=field?.value.trim();
+ if(!prompt)return;
  const guide=window.WorkoutAxoGuide;
- guideTrail.push(guide.resolve(field.value,guideTrail.at(-1),true)||guide.root());
- showMetricGuide();
+ const node=guide.resolve(prompt,guideChat.guideTrail.at(-1)?.node,true)||guide.root();
+ field.value='';
+ showMetricGuide(node,prompt);
 }
 function openExplanation(info,source){
  returnFocus=source||document.activeElement;
  dialog.innerHTML=`<div class="axo-guide-stage" data-axo-dialogue aria-hidden="true" hidden></div><div class="element-help-surface"><header><div><p class="element-help-kind" data-plain-help>${esc(info.type)}</p><p class="axo-guide-label" data-axo-dialogue hidden>Axo · Guide</p><h2 id="element-help-title">${esc(info.title)}</h2><p class="axo-guide-context" data-axo-dialogue hidden>${esc(info.type==='Screen guide'?'Screen guide':'About this '+String(info.type||'control').toLowerCase())}</p></div><button type="button" class="icon-button" data-help-close aria-label="Close explanation">×</button></header><div class="element-help-copy" role="region" aria-label="Explanation" tabindex="0">${info.sections.map(([title,body])=>`<section><h3>${esc(title)}</h3><p>${esc(body)}</p></section>`).join('')}</div><footer><a data-help-manual href="${esc(manualURL+(info.id?'#'+encodeURIComponent(info.id):''))}" target="_blank" rel="noopener">Read in Manual</a><span>Help mode stays on</span><button type="button" class="secondary" data-help-close>Back to screen</button></footer></div>`;
  guideStart=window.WorkoutAxoGuide?.fromEntry(info.id);
- guideTrail=[];
+ guideChat={};
  if(guideStart){
    const open=window.WorkoutUI.button({action:'ask-axo',html:'Ask Axo about this',variant:'secondary',attributes:'data-guide-start'});
    dialog.querySelector('.element-help-copy').insertAdjacentHTML('beforeend',open);
@@ -269,19 +276,20 @@ window.addEventListener('click',e=>{
  const el=e.target instanceof Element?e.target:null;if(!el)return;
  if(pendingClick){pendingClick=false;stop(e);return;}
  if(dialog?.open && dialog.contains(el)){
-   if(el.closest('[data-guide-start]')){stop(e);guideTrail=[guideStart];window.WorkoutAxoGuide.refresh();showMetricGuide();return;}
+   if(el.closest('[data-guide-start]')){stop(e);window.WorkoutAxoGuide.refresh();showMetricGuide(guideStart,'Ask Axo about this','start');return;}
    if(el.closest('[data-guide-submit]')){stop(e);submitGuide();return;}
    const choice=el.closest('[data-kind=guide]');
    if(choice){
      stop(e);
-     if(choice.dataset.value==='back')guideTrail.pop();
-     else{
-       const next=window.WorkoutAxoGuide.choice(guideTrail.at(-1),choice.dataset.value);
-       if(!next)return;
-       if(next.node.page==='home')guideTrail=[];
-       guideTrail.push(next.node);
+     const trail=guideChat.guideTrail;
+     if(choice.dataset.value==='back'){
+       const prior=trail.at(-2);
+       if(prior)showMetricGuide(prior.node,'Back','back');
+     }else{
+       const next=window.WorkoutAxoGuide.choice(trail.at(-1)?.node,choice.dataset.value);
+       if(next)showMetricGuide(next.node,next.label);
      }
-     showMetricGuide();return;
+     return;
    }
  }
  if(dialog?.open){if(el.closest('[data-help-close]')){stop(e);closeExplanation();return;}if(!dialog.contains(el)||el===dialog){stop(e);const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeExplanation();return;}e.stopImmediatePropagation();return;}

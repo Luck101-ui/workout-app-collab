@@ -305,3 +305,9 @@ html[data-appearance-theme=typewriter] .ask-footer > [data-plan=axo] strong {col
 [data-guide-choices] button {text-align:start;white-space:normal;min-height:44px}
 [data-axo-guide] nav {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
 [data-guide-query] {display:block;width:100%;margin:.4rem 0;font-size:1rem}
+
+[data-guide-log] {display:grid;gap:14px;overflow-anchor:none}
+[data-guide-log] [data-guide-history] {margin:0;text-align:start}
+[data-guide-log] [data-guide-history] h3 {margin:0 0 .5rem;font-size:1.15rem}
+[data-guide-log] [data-guide-history] p {margin:.4rem 0;line-height:1.5}
+[data-guide-log] [hidden],.ask-thread [hidden] {display:none!important}

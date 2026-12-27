@@ -79,9 +79,22 @@ const {chromium}=require('playwright');
     assert(await dialog.locator('[data-axo-guide]').isVisible());
     await dialog.locator('[data-guide-query]').fill('What is RIR?');await dialog.locator('[data-guide-query]').press('Enter');
     assert.match(await answer(),/reps in reserve/i);
+    await p.emulateMedia({reducedMotion:'no-preference'});
+    const contextualReply=await dialog.locator('[data-axo-guide]').elementHandle();
+    await dialog.getByRole('button',{name:'Where do I find it?',exact:true}).click();
+    await p.waitForFunction(()=>document.querySelector('#element-help-dialog [data-axo-guide] p')?.textContent.length>2);
+    const contextBody=dialog.locator('[data-axo-guide] p').first();
+    const firstWords=await contextBody.textContent();
+    await p.waitForFunction(()=>!document.querySelector('#element-help-dialog [aria-busy=true]'));
+    const fullReply=await contextBody.textContent();
+    assert(fullReply.startsWith(firstWords)&&fullReply.length>firstWords.length);
+    assert(await contextualReply.evaluate(el=>el.isConnected&&el.hasAttribute('data-guide-history')));
+    assert.match(fullReply,/beside Reps/);
+    await p.emulateMedia({reducedMotion:'reduce'});
     await p.keyboard.press('Escape');await p.locator('[data-help-done]').click();
 
-    bank.edition=updated;bank.topics.find(t=>t.id==='rir').answer='A revised synthetic RIR explanation.';
+    const longAnswer='A revised synthetic RIR explanation. '+('A logged rating describes that set. '.repeat(54)).trim();
+    bank.edition=updated;bank.topics.find(t=>t.id==='rir').answer=longAnswer;
     await tab('axo');await ask('What does RIR mean?');await p.waitForFunction(expected=>WorkoutAxoGuide.edition()===expected,updated);
     await ask('What does RIR mean?');assert.match(await answer(),/revised synthetic/);
     for(const problem of ['digest','contract','broken link','older']){
@@ -96,6 +109,32 @@ const {chromium}=require('playwright');
     await ctx.setOffline(true);await p.reload();await ready();await tab('axo');
     await ask('What does RIR mean?');assert.match(await answer(),/revised synthetic/);
     await ask('Where do I enter it?');assert.match(await answer(),/cell beside Reps/);
+    // Watch actual frames with normal motion. New messages must append below
+    // the selected bubble and keep the reading position when the user scrolls up.
+    await p.setViewportSize({width:320,height:580});
+    await button('All help topics');
+    await p.emulateMedia({reducedMotion:'no-preference'});
+    const prior=p.locator('.ask-thread [data-axo-guide]');
+    const priorNode=await prior.elementHandle();
+    await button('What does RIR mean?');
+    const live=p.locator('.ask-thread [data-axo-guide]');
+    const body=live.locator('p').first();
+    await p.waitForFunction(()=>document.querySelector('.ask-thread [data-axo-guide] p')?.textContent.length>40);
+    const partial=await body.textContent(), y=await p.evaluate(()=>scrollY);
+    assert(longAnswer.startsWith(partial) && partial.length<longAnswer.length);
+    assert(await priorNode.evaluate(el=>el.isConnected && el.hasAttribute('data-guide-history')));
+    assert.match(await live.evaluate(el=>el.previousElementSibling.textContent),/What does RIR mean/);
+    await p.waitForFunction(start=>scrollY>start+20,y,{timeout:4000});
+    await p.evaluate(()=>window.scrollTo(0,0));
+    await p.waitForFunction(()=>!document.querySelector('.ask-thread [aria-busy=true]'));
+    assert.equal(await body.textContent(),longAnswer);
+    assert(await p.evaluate(()=>scrollY<4),'reader can scroll back while Axo finishes');
+    await button('Where do I find it?');
+    await p.waitForFunction(()=>!!document.querySelector('.ask-thread [aria-busy=true]'));
+    await p.reload();await ready();await tab('axo');
+    assert.match(await answer(),/RIR beside Reps/);
+    assert.equal(await p.locator('.ask-thread [aria-busy=true]').count(),0);
+    assert(await p.locator('.ask-thread [data-guide-history]').count()>2);
     assert.deepEqual(errors,[]);
     console.log('PASS four branches, ambiguity, context, topic switching, follow-ups, newer edition, failed updates and offline reload');
   }finally{await browser?.close();server.kill();}
