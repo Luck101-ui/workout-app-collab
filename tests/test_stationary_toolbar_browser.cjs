@@ -112,8 +112,13 @@ const {chromium}=require('playwright');
   await p.evaluate(()=>WorkoutPlanningUI.setView('dashboard'));
   await tab('exercises');assert.equal(await p.locator('[data-action=new-exercise]').count(),0);
   await p.locator('[data-search=library]').fill('QA missing exercise xyz');await p.locator('.empty [data-action=new-exercise]').click();await p.locator('#exercise-form').waitFor();await p.keyboard.press('Escape');await p.waitForSelector('#modal-root .sheet',{state:'detached'});
+  // Restore the scrollable list for the swipe cancellation check below.
+  await p.locator('[data-search=library]').fill('');
+  await p.locator('.library-section').first().waitFor();
   for(const key of ['history','groups']){await tab(key);assert.equal(await p.locator('.header-leading button').count(),key==='groups'?1:0);assert.equal(await p.getByRole('button',{name:'Profile',exact:true}).count(),1);}
   await p.locator('.page-top [data-action=settings]').click();await p.getByRole('dialog',{name:'Settings',exact:true}).waitFor();await p.locator('#modal-root [data-action=settings-close]').click();await p.waitForSelector('#modal-root .sheet',{state:'detached'});
+  const toolbarY=async locator=>locator.evaluate(e=>e.getBoundingClientRect().top);
+  const socialY=await toolbarY(p.locator('.page-top [data-action=settings]'));
   const shade=await p.locator('.page-top .header-actions').evaluate(e=>getComputedStyle(e).backgroundColor);
   await p.locator('.page-top [data-action=profile-open]').click();
   const profile=p.locator('#app>.screen .profile-back-row');
@@ -124,6 +129,7 @@ const {chromium}=require('playwright');
   }
   for(const action of ['profile-back','profile-edit','settings']){
    const control=profile.locator('[data-action='+action+']');
+   assert.equal(await toolbarY(control),socialY,action+' aligned with Social');
    assert.deepEqual(await control.evaluate(e=>[e.clientWidth,e.clientHeight]),[44,44]);
   }
   assert.equal(await profile.locator('.header-actions').evaluate(e=>e.clientWidth),88);
@@ -139,6 +145,14 @@ const {chromium}=require('playwright');
    await p.setViewportSize({width,height:844});await p.evaluate(({theme,scheme})=>{const prefs={...WorkoutPreferences.get(),theme,scheme,textSize:120};localStorage.setItem('workout.settings',JSON.stringify(prefs));WorkoutAppearance.apply(prefs);document.documentElement.style.setProperty('--safe-top','47px');},{theme,scheme});await p.evaluate(()=>document.fonts.ready);
    await checkNavIcons(theme==='typewriter'?1.65:2);
    await tab('exercises');await sample('start');await tab('axo');await sample('groups');layouts++;
+   const top=await toolbarY(p.locator('.page-top [data-action=settings]'));
+   await p.locator('.page-top [data-action=profile-open]').click();
+   await profile.waitFor();await settle();
+   for(const action of ['profile-back','profile-edit','settings']){
+    assert.equal(await toolbarY(profile.locator('[data-action='+action+']')),top,action+' aligned at '+width);
+   }
+   if(width===390&&scheme==='dark'&&theme==='graphite')await p.screenshot({path:path.join(out,'profile-safe-area.png')});
+   await profile.locator('[data-action=profile-back]').click();await settle('groups');
   }
   // A held and cancelled swipe restores the identical actions and scroll position.
   await p.setViewportSize({width:390,height:844});await tab('exercises');await p.evaluate(()=>scrollTo(0,500));await p.waitForTimeout(100);
@@ -146,7 +160,12 @@ const {chromium}=require('playwright');
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:6,y:260}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:201,y:260}]});await p.waitForTimeout(100);
   assert(await p.locator('.tab-toolbar').isVisible());await p.screenshot({path:path.join(out,'held-swipe.png')});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});await settle();
-  assert(await p.evaluate(()=>document.querySelector('.page-top>.header-actions')===originalActions&&document.querySelector('.page-top>.header-leading')===originalLeading&&scrollY===originalScroll));
+  const restored=await p.evaluate(()=>({
+   actions:document.querySelector('.page-top>.header-actions')===originalActions,
+   leading:document.querySelector('.page-top>.header-leading')===originalLeading,
+   scroll:scrollY,originalScroll
+  }));
+  assert(restored.actions&&restored.leading&&restored.scroll===restored.originalScroll,JSON.stringify(restored));
   await p.emulateMedia({reducedMotion:'reduce'});await tab('start');assert.equal(await p.locator('.tab-toolbar').count(),0);assert.equal(await p.evaluate(()=>document.getAnimations().filter(a=>a.effect?.target?.closest('.tab-toolbar')).length),0);
   await p.emulateMedia({reducedMotion:'no-preference'});await p.evaluate(()=>{const prefs=WorkoutPreferences.get();localStorage.setItem('workout.settings',JSON.stringify({...prefs,motion:'reduce'}));});await tab('exercises');assert.equal(await p.locator('.tab-toolbar').count(),0);
   await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await tab('start');await tab('exercises');assert.equal(await p.locator('.header-leading button').count(),0);assert.equal(await p.locator('[data-action=new-exercise]').count(),0);await p.locator('[data-search=library]').fill('Offline exercise xyz');assert(await p.getByRole('button',{name:'Create exercise'}).isVisible());

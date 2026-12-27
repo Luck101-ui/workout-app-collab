@@ -366,3 +366,9 @@ Source tag v326. Core, manual and worker use 20261227-profile-search-1 with opti
 Settings → Plans & subscriptions lists Stats Pro, Social Pro and Axo Pro as Coming soon. Analytics, Social Activity and the Axo landing page open the corresponding preview. Axo Quick Help identifies the local rule-based guide. This release offers plan information. Purchases, prices and paid destinations are pending.
 
 Source tag v327. Core, worker and manual use `20261227-subscription-cards-2`. Optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6, APIs and saved data remain compatible. Web, UI, manual, Settings, Axo, Social and subscription checks passed. Disposable billing fixtures exercised independent plan states. The synthetic v326 upgrade retained a conversation, an active set and an offline edit through sync. Two supplemental Analytics checks fail identically on v326 and this checkpoint (widget sizing and a geometry selector). This entry precedes private publication. The operations guide records deployment and backup verification.
+
+## v328 · 27 December 2026 · Profile toolbar alignment
+
+Profile shares the main tabs’ vertical toolbar spacing. On portrait phones, Back, Edit and Settings sit 12 px lower and align with Social. Button sizes, navigation and scrolling behaviour are unchanged.
+
+Source tag v328. Core, manual and worker use 20261227-profile-align-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, storage and queues are unchanged. Web, UI, manual, toolbar, workout sheet/Profile and Social swipe checks passed. The toolbar test compares all three controls with Social across 16 layouts. A v327 upgrade restored a conversation, retained an active set and synced an offline edit. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
