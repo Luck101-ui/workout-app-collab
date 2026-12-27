@@ -22,6 +22,45 @@ class Sharing(unittest.TestCase):
         code = self.presence('invite','jess')[1]['invite']
         self.assertTrue(self.presence('connect',code=code,name='Alex')[1]['friends'][0]['mutual'])
 
+    def test_together_invitation_consent_and_session_scope(self):
+        self.mutual()
+        self.active()
+        guest = self.a.database(self.a.row('jess'))
+        with guest.connect() as c:
+            c.execute("INSERT INTO sessions VALUES('g1','Own',NULL,'2026-12-15T10:00:00Z',NULL,'active',1,'now','{}')")
+        for db,session,slot in [(guest,'g1','guest-slot'),(self.owner,'s1','host-slot')]:
+            with db.connect() as c:
+                c.execute("INSERT INTO session_exercises VALUES(?,?,?,0,'Ab Wheel','Core','core','reps','',60,NULL)",
+                          (session,slot,'ex-ab-wheel'))
+        self.presence('training-partner',peer=self.peer,previous=None)
+        self.presence('training-partner','jess',peer=self.owner_id,previous=None)
+        self.presence('pulse',device='host',session='s1')
+        self.presence('pulse','jess',device='guest',session='g1')
+        offer = self.presence('state','jess')[1]['friends'][0]['together_workout']
+        request = dict(peer=self.owner_id,workout=offer,session='g1',pairs={'guest-slot':'host-slot'})
+        def command(who,op,**kw):
+            return self.presence('together',who,operation=op,together_client=True,**kw)
+        status,s = command('jess','invite',**request)
+        self.assertEqual(status,200)
+        token = s['together']['token']
+        self.assertEqual(s['together']['state'],'waiting')
+        self.assertEqual(command('jess','accept',token=token,peer=self.owner_id)[0],403)
+        self.assertEqual(command('owner','ready',token=token,peer=self.peer,slot='host-slot')[0],403)
+        self.assertEqual(command('owner','accept',token=token,peer=self.peer)[1]['together']['state'],'joined')
+        state = command('owner','ready',token=token,peer=self.peer,slot='host-slot')[1]['together']
+        self.assertEqual(state['pairs'],{'host-slot':'guest-slot'})
+        self.assertEqual(self.presence('state','jess',together_client=True)[1]['together']['peer_ready'],'host-slot')
+        self.assertFalse(command('jess','unpair',token=token,peer=self.owner_id,slot='guest-slot')[1]['together']['pairs'])
+        self.assertEqual(command('owner','pair',token=token,peer=self.peer,slot='host-slot',other='guest-slot')[0],200)
+        self.assertEqual(command('owner','leave',token='old',peer=self.peer)[0],409)
+        self.assertEqual(command('owner','leave',token=token,peer=self.peer)[0],200)
+        self.assertIsNone(self.presence('state','jess',together_client=True)[1]['together'])
+        self.assertEqual(command('jess','invite',**request)[0],200)
+        with self.owner.connect() as c:
+            c.execute("UPDATE sessions SET status='completed' WHERE id='s1'")
+        self.assertIsNone(self.presence('state','jess',together_client=True)[1]['together'])
+        self.assertEqual(command('jess','invite',**request)[0],409)
+
     def test_training_partner_consent_progress_and_revocation(self):
         self.mutual()
         self.active()

@@ -3,7 +3,7 @@
 (()=>{
 'use strict';
 let api,connection;
-const init=(host,source)=>{api=host;connection=source;};
+const init=(host,source)=>{api=host;connection=source;window.WorkoutTogether.init(host,{live,call,device:source.device,selectedPartner,training,replace});};
 const live=()=>connection?.live(),esc=x=>api.esc(String(x)),b=(...args)=>api.button(...args);
 const action=(key,label,attrs='',cls='text-button')=>{
  const topic=['checkin','stop','start','map','view','pin'].includes(key)?'checkin':'inbox';
@@ -76,7 +76,7 @@ function trainingRow(p){
  const identity=`<span class="friend-identity"><strong>${esc(p.name)}</strong>${dot}${p.gymName?`<small title="${esc(p.gymName)}">${esc(p.gymName)}</small>`:''}</span>`;
  const profile=b('groups-person',identity+sessionClock(p),'training-contact',attr(p.id)+' aria-haspopup="dialog"');
  const detail=p.canViewLiveWorkout?b('share-live-workout','<span>View</span>','text-button training-detail-button',attr(p.id)+' aria-label="View live workout" aria-haspopup="dialog"'):'';
- return `<div class="friend-row training-message-row">${profile}${detail}${messageButton(p)}</div>`;
+ return `<div class="friend-row training-message-row">${profile}${detail}${window.WorkoutTogether.joinButton(p)}${messageButton(p)}</div>`;
 }
 function trainingSection(title,people){
  const pins=people.some(p=>p.gym);
@@ -114,11 +114,14 @@ function liveWorkoutDetails(id){
  const startedAt=person.demo?person.startedAt:connection.status(id).startedAt;
  const date=Number.isFinite(startedAt)?new Date(startedAt*1000).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'';
  const heading=`<div data-partner-meta>${sessionClock({...person,startedAt})}</div><header class="editor-header"><h1>${esc(person.name)}’s workout</h1><div class="editor-meta"><p class="editor-date">${api.icon('calendar')}<span>${esc(date)}</span></p>${person.gymName?`<span class="small muted">${esc(person.gymName)}</span>`:''}</div></header>`;
- if(demo)return heading+partnerExercise(demo);
+ if(demo){
+  const rows=window.WorkoutTogether.demoWorkout(person)||[demo];
+  return heading+window.WorkoutTogether.joinButton(person,true)+rows.map(partnerExercise).join('');
+ }
  const progress=friend(peerId(id))?.workout_progress;
  if(!progress)return heading+'<p class="sheet-note" role="status">Loading workout…</p>';
  if(!progress.length)return heading+'<p class="sheet-note">No exercises added yet.</p>';
- return heading+progress.map(partnerExercise).join('');
+ return heading+window.WorkoutTogether.joinButton(person,true)+progress.map(partnerExercise).join('');
 }
 function messageButton(person,identity){
  if(identity)return action('thread',identity,attr(person.id)+` aria-label="Message ${esc(person.name)}"`,'friend-open');
@@ -195,6 +198,7 @@ function replace(node,html){if(node&&node._last!==html){if(node._last!==undefine
 function update(){
  if(!api)return;
  const s=live(),last=connection.last(),m=api.getModal();
+ window.WorkoutTogether.update();
  const label=document.querySelector('[data-partner-label]');
  if(label)label.textContent=partnerLabel();
  const stat=document.querySelector('[data-friend-count]');
@@ -553,6 +557,7 @@ function modal(m){
  if(!m?.type.startsWith('share-'))return null;
  const s=live(),sheet=(title,body)=>window.WorkoutUI.sheet({title,body:`<div class="sharing-panel">${body}</div>`,large:true,headerLeft:m.messagePage?backButton():''});
  if(m.type==='share-partner')return partnerPicker(m,s);
+ if(m.type.startsWith('share-together-'))return window.WorkoutTogether.modal(m);
  if(m.type==='share-live-workout')return window.WorkoutUI.sheet({title:m.name+'’s live workout'+(peerId(m.id)?'':' (demo)'),headingHidden:true,large:true,className:'large-task-sheet partner-workout-sheet',body:`<div data-live-workout-details>${liveWorkoutDetails(m.id)}</div>`});
  if(m.type==='share-local-thread')return previewThread(m);
  if(m.type==='share-inbox'&&!m.kind)return inbox(m,s);
@@ -597,6 +602,7 @@ async function handle(key,d){
  const op=key.slice(6),m=api.getModal(),peer=peerId(d.id),get=selector=>document.querySelector('#modal-root '+selector);
  busy=true;interaction++;
  try{
+  if(op.startsWith('together-'))return await window.WorkoutTogether.handle(op.slice(9),d,m);
   if(op==='partner'){
    if(connection.eligible()&&navigator.onLine)await call({action:'state'});
    const partner=selectedPartner();

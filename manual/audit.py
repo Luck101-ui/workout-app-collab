@@ -4,7 +4,7 @@ from collections import defaultdict
 from pathlib import Path
 SKIP_FILES={'manual-data.js','manual-reader.js','element-help.js'}
 META={'focus-action','focus','id','key','context','field','ex','set','ex-id','set-id','import-row','row-field','source','target','help-id','help-context','action','setting','weekly-action','plan-action','import-action','alpha','active','basic-key','chart','equipment-id','help-copy','help-topic','kind','name','setup-key','template','theme','theme-card','theme-status'}
-SOURCE_FAMILY={'record-book-ui.js':('needs',''),'needs-widgets.js':('needs',''),'nutrition-ui.js':('action','nutrition-'),'focus-widgets.js':('focus',''),'setup-preview.js':('action','onboarding-v2-'),'weekly-ui.js':('weekly',''),'planner-ui.js':('plan',''),'import-ui.js':('import',''),'onboarding.js':('action','onboarding-'),'library-browser.js':('action','library-browser-'),'dashboard-browser.js':('action','dashboard-browser-'),'dashboard-presets.js':('action','dashboard-preset-')}
+SOURCE_FAMILY={'train-together.js':('action','share-together-'),'record-book-ui.js':('needs',''),'needs-widgets.js':('needs',''),'nutrition-ui.js':('action','nutrition-'),'focus-widgets.js':('focus',''),'setup-preview.js':('action','onboarding-v2-'),'weekly-ui.js':('weekly',''),'planner-ui.js':('plan',''),'import-ui.js':('import',''),'onboarding.js':('action','onboarding-'),'library-browser.js':('action','library-browser-'),'dashboard-browser.js':('action','dashboard-browser-'),'dashboard-presets.js':('action','dashboard-preset-')}
 def camel(value):return re.sub(r'-([a-z])',lambda m:m[1].upper(),value)
 def inventory(root):
     rows=defaultdict(set)

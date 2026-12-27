@@ -218,7 +218,33 @@ const {chromium}=require('playwright');
   assert.equal(await viewer.locator('.set-row.complete .set-number').innerText(),'2');
   assert.equal(await viewer.locator('.set-row.complete .set-effort').innerText(),'1.5');
   assert(!((await viewer.innerText()).includes('PRIVATE')));
-  await close(jess.p);await choosePartner(jess.p,'');
+  // Join the real partner's workout. Each editor still owns its own set log.
+  await jess.p.evaluate(async()=>{
+   const started=new Date().toISOString(),e=WorkoutStore.getState().exercises.find(x=>x.id==='ex-tricep-pushdown');
+   const exercise={id:'solo-ex',exercise_id:e.id,name:e.name,category:e.category,body_part:e.body_part,measurement:e.measurement,notes:'',rest_seconds:60,sets:[{id:'solo-set',type:'normal',weight:15,reps:12,completed:true,completed_at:started}]};
+   await WorkoutStore.save('session',{id:'jess-own-session',version:0,name:'My own routine',notes:'My private note',status:'active',started_at:started,ended_at:null,exercises:[exercise]});
+  });
+  await jess.p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);
+  await viewer.getByRole('button',{name:'Join workout with Alex'}).click();
+  await jess.p.getByRole('button',{name:'Join workout',exact:true}).click();
+  await jess.p.locator('[data-together-header]').getByText('Waiting for Alex to accept').waitFor();
+  await alex.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
+  await alex.p.getByRole('button',{name:'Accept',exact:true}).click();
+  await jess.p.locator('[data-together-header]').getByText('Training with Alex').waitFor();
+  await jess.p.locator('[data-together-slot]').getByText('Alex logged set 2').waitFor();
+  await jess.p.locator('[data-exercise-card]').last().locator('[data-action=toggle-set]').first().click();
+  await jess.p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);
+  // Alex's fixture was seeded during the session; reopen the editor on the saved exercise.
+  await alex.p.locator('[data-action=minimize-editor]').click();
+  await alex.p.locator('[data-action=resume]').first().click();
+  await alex.p.locator('[data-together-slot]').getByText('Jess logged set 1').waitFor();
+  const counts=await Promise.all([alex,jess].map(({p})=>p.evaluate(()=>WorkoutStore.getState().sessions.find(s=>s.status==='active').exercises.find(e=>e.exercise_id==='ex-ab-wheel').sets.map(v=>v.completed))));
+  assert.deepEqual(counts,[[false,true],[true,false]]);
+  await jess.p.locator('[data-action=share-together-end]').click();
+  await jess.p.getByRole('button',{name:'Leave session'}).click();
+  await jess.p.locator('[data-together-header-line]').waitFor({state:'detached'});
+  await jess.p.locator('[data-action=minimize-editor]').click();
+  await choosePartner(jess.p,'');
   assert.equal(await working.locator('[data-action=share-live-workout]').count(),0);
   await working.getByRole('heading',{name:'Demo workouts',exact:true}).waitFor({state:'detached'});
   // Shared identity slots follow real presence across Activity, posts, replies and members.
@@ -265,7 +291,9 @@ const {chromium}=require('playwright');
   assert.equal(await jess.p.locator('[data-friend-count] strong').innerText(),'1');
   await jess.p.screenshot({path:out+'/training-profile-dark.png',fullPage:true});
   // A viewer cannot see private workouts via presence.
-  assert.equal(await jess.p.evaluate(()=>WorkoutStore.getState().sessions.length),0);
+  const ownSessions=await jess.p.evaluate(()=>WorkoutStore.getState().sessions);
+  assert.deepEqual(ownSessions.map(s=>s.id),['jess-own-session']);
+  assert.equal(ownSessions[0].notes,'My private note');assert.equal(ownSessions[0].exercises[0].sets[0].weight,15);
   for(const scheme of ['light','dark'])for(const width of [320,390,430]){await jess.p.setViewportSize({width,height:844});await jess.p.evaluate(scheme=>WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme,textSize:120}),scheme);assert(await jess.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await jess.p.locator('[data-action=groups-person-back]').click();assert(await jess.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await row.click();}
   // Offline clears the green state, preserves normal local friend navigation.
   await jess.c.setOffline(true);await jess.p.waitForFunction(()=>document.querySelector('.friend-presence-profile')?.textContent.includes('Status unavailable'));assert.equal(await jess.p.locator('.friend-presence-profile .friend-training-dot').count(),0);await jess.c.setOffline(false);await jess.p.evaluate(()=>WorkoutFriendPresence.refresh(true));

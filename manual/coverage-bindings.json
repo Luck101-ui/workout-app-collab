@@ -253,5 +253,50 @@
     "entry": "topic.widget-card",
     "disposition": "shared",
     "reason": "The gallery guide describes trying supported sizes on the sample widget."
+  },
+  "action.share-together-accept": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "Part of the Train together invitation and shared exercise workflow."
+  },
+  "action.share-together-end": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "Part of the Train together invitation and shared exercise workflow."
+  },
+  "action.share-together-join": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "Part of the Train together invitation and shared exercise workflow."
+  },
+  "action.share-together-leave": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "Part of the Train together invitation and shared exercise workflow."
+  },
+  "action.share-together-open": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "Part of the Train together invitation and shared exercise workflow."
+  },
+  "action.share-together-ready": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "Part of the Train together invitation and shared exercise workflow."
+  },
+  "action.share-together-sets": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "Part of the Train together invitation and shared exercise workflow."
+  },
+  "action.share-together-pair": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "Part of the Train together invitation and shared exercise workflow."
+  },
+  "action.share-together-unpair": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "Part of the Train together invitation and shared exercise workflow."
   }
 }

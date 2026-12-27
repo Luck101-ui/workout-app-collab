@@ -79,6 +79,7 @@
         "static/sharing.js",
         "static/style.css",
         "static/subscriptions.js",
+        "static/train-together.js",
         "static/ui-overlays.js",
         "static/widget-editor.js",
         "static/widget-inspector.js"
@@ -3390,6 +3391,7 @@
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
+        "static/train-together.js",
         "static/updates.js"
       ]
     },
@@ -3627,7 +3629,8 @@
         "static/setup-preview.js",
         "static/sharing.js",
         "static/style.css",
-        "static/time-periods.js"
+        "static/time-periods.js",
+        "static/train-together.js"
       ]
     },
     "completed": {
@@ -3681,6 +3684,7 @@
         "static/sharing.js",
         "static/social-demo.js",
         "static/split-library.js",
+        "static/train-together.js",
         "static/weekly-review.js",
         "static/weekly-ui.js"
       ]
@@ -4506,7 +4510,8 @@
         "static/set-keypad.css",
         "static/set-keypad.js",
         "static/setup.js",
-        "static/style.css"
+        "static/style.css",
+        "static/train-together.js"
       ]
     },
     "editor-actions": {
@@ -4646,6 +4651,7 @@
         "static/split-library.js",
         "static/style.css",
         "static/sw.js",
+        "static/train-together.js",
         "static/weekly-review.js"
       ]
     },
@@ -4707,7 +4713,8 @@
         "static/groups.js",
         "static/needs-widgets.js",
         "static/sharing.js",
-        "static/style.css"
+        "static/style.css",
+        "static/train-together.js"
       ]
     },
     "element-help-active": {
@@ -7775,6 +7782,7 @@
         "static/reorder.js",
         "static/sharing.js",
         "static/style.css",
+        "static/train-together.js",
         "static/ui-components.js",
         "static/weekly-ui.js",
         "static/widget-editor.js"
@@ -7898,6 +7906,7 @@
         "static/style.css",
         "static/subscriptions.js",
         "static/themes.css",
+        "static/train-together.js",
         "static/widget-editor.js"
       ]
     },
@@ -8712,6 +8721,7 @@
         "static/split-library.js",
         "static/store.js",
         "static/sw.js",
+        "static/train-together.js",
         "static/weekly-review.js",
         "static/widget-editor.js"
       ]
@@ -11087,6 +11097,7 @@
         "static/style.css",
         "static/subscriptions.js",
         "static/themes.css",
+        "static/train-together.js",
         "static/typewriter-fonts.css",
         "static/updates.js",
         "static/weekly-review.js",
@@ -11647,6 +11658,7 @@
         "static/style.css",
         "static/sw.js",
         "static/themes.css",
+        "static/train-together.js",
         "static/widget-inspector.js"
       ]
     },
@@ -11760,6 +11772,7 @@
         "static/style.css",
         "static/subscriptions.js",
         "static/sw.js",
+        "static/train-together.js",
         "static/weekly-ui.js"
       ]
     },
@@ -13419,6 +13432,7 @@
         "static/social-demo.js",
         "static/style.css",
         "static/time-periods.js",
+        "static/train-together.js",
         "static/weekly-review.js"
       ]
     },
@@ -13530,6 +13544,7 @@
         "static/sharing.js",
         "static/style.css",
         "static/themes.css",
+        "static/train-together.js",
         "static/typewriter-fonts.css",
         "static/weekly-ui.js"
       ]
@@ -14588,6 +14603,7 @@
         "static/store.js",
         "static/style.css",
         "static/themes.css",
+        "static/train-together.js",
         "static/weekly-review.js",
         "static/weekly-ui.js"
       ]
@@ -14756,6 +14772,7 @@
         "static/style.css",
         "static/subscriptions.js",
         "static/themes.css",
+        "static/train-together.js",
         "static/weekly-review.js",
         "static/widget-editor.js"
       ]
@@ -14871,6 +14888,7 @@
         "static/subscriptions.js",
         "static/themes.css",
         "static/time-periods.js",
+        "static/train-together.js",
         "static/weekly-ui.js",
         "static/widget-editor.js"
       ]
@@ -16262,6 +16280,7 @@
         "static/startup.js",
         "static/style.css",
         "static/themes.css",
+        "static/train-together.js",
         "static/ui-components.js",
         "static/weekly-ui.js",
         "static/widget-editor.js"
@@ -16438,6 +16457,7 @@
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
+        "static/train-together.js",
         "static/weekly-review.js",
         "static/widget-editor.js"
       ]
@@ -16556,6 +16576,7 @@
         "static/style.css",
         "static/subscriptions.js",
         "static/themes.css",
+        "static/train-together.js",
         "static/weekly-review.js",
         "static/weekly-ui.js",
         "static/widget-editor.js"
@@ -19679,6 +19700,7 @@
         "static/style.css",
         "static/subscriptions.js",
         "static/themes.css",
+        "static/train-together.js",
         "static/typewriter-fonts.css",
         "static/weekly-review.js",
         "static/weekly-ui.js",
@@ -20005,6 +20027,7 @@
         "static/style.css",
         "static/sw.js",
         "static/themes.css",
+        "static/train-together.js",
         "static/weekly-review.js",
         "static/weekly-ui.js"
       ],
@@ -20255,6 +20278,7 @@
         "static/startup.js",
         "static/style.css",
         "static/themes.css",
+        "static/train-together.js",
         "static/ui-components.js",
         "static/ui-overlays.js",
         "static/weekly-review.js",
@@ -20279,6 +20303,7 @@
         "tests/test_ui_app_browser.cjs",
         "tests/test_shared_picker_sheets_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
+        "tests/test_together_demo_browser.cjs",
         "tests/test_friend_presence_browser.cjs",
         "tests/test_sheet_navigation_browser.cjs",
         "tests/test_message_navigation_browser.cjs",
@@ -20335,6 +20360,7 @@
         "static/friend-profile.js",
         "static/friend-presence.js",
         "static/social-demo.js",
+        "static/train-together.js",
         "static/activity-feed.js"
       ],
       "status": "catalogued",
@@ -20348,6 +20374,7 @@
         "tests/test_activity_feed_browser.cjs",
         "tests/test_message_navigation_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
+        "tests/test_together_demo_browser.cjs",
         "tests/test_friend_presence_browser.cjs"
       ]
     },
@@ -20492,6 +20519,7 @@
         "static/themes.css",
         "static/time-periods.js",
         "static/tracking.js",
+        "static/train-together.js",
         "static/typewriter-fonts.css",
         "static/ui-components.js",
         "static/ui-overlays.js",

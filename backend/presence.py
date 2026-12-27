@@ -126,7 +126,7 @@ class Presence:
             return dict(c.execute("""SELECT id, CAST(strftime('%s',started_at) AS INTEGER)
                                      FROM sessions WHERE status='active'"""))
 
-    def workout_progress(self, person, session):
+    def workout_progress(self, person, session, together=False):
         db = self.accounts.database({'id': person['space'], 'generation': person['generation']})
         with db.connect() as c:
             c.execute('BEGIN')
@@ -136,13 +136,16 @@ class Presence:
             result = []
             for exercise in exercises:
                 sets = [dict(row) for row in c.execute("""SELECT type,weight,reps,duration,distance,
-                    completed,effort_scale,effort_value FROM session_sets
+                    completed,completed_at,effort_scale,effort_value FROM session_sets
                     WHERE session_id=? AND exercise_instance_id=? ORDER BY position""",
                     (session, exercise['id']))]
                 previous = self.previous_sets(c, exercise['exercise_id']) if sets else []
                 for i, item in enumerate(sets):
+                    if not together:
+                        item.pop('completed_at', None)
                     item['previous'] = previous[min(i, len(previous)-1)] if previous else None
-                result.append({'name': exercise['name'], 'measurement': exercise['measurement'],
+                info = {'slot': exercise['id'], 'exercise_id': exercise['exercise_id']} if together else {}
+                result.append({**info, 'name': exercise['name'], 'measurement': exercise['measurement'],
                                'sets': sets, 'planned': len(sets),
                                'completed': sum(item['completed'] for item in sets)})
             return result

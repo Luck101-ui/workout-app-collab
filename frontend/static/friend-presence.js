@@ -48,7 +48,7 @@ function live(){
 }
 async function request(payload){
  const seq=++sequence;
- const r=await fetch('/api/accounts/presence',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify({...payload,messages:true,partner_view:payload.partner_view||(api.getModal()?.type==='share-live-workout'?api.getModal().id.replace(/^presence:/,''):undefined)}),cache:'no-store',signal:AbortSignal.timeout(10000)});
+ const r=await fetch('/api/accounts/presence',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify({...payload,messages:true,together_client:true,partner_view:payload.partner_view||(api.getModal()?.type==='share-live-workout'?api.getModal().id.replace(/^presence:/,''):undefined)}),cache:'no-store',signal:AbortSignal.timeout(10000)});
  const d=await r.json();if(!r.ok)throw Error(d.message||'Activity is unavailable. Try again online.');return {...d,seq};
 }
 function accept(d){if(d.seq<(snapshot?.seq||0))return;
@@ -60,7 +60,7 @@ async function refresh(force=false){
  update();if(!eligible()||!visible())return;
  if(busy){rerun=rerun||force;return;}if(!force&&Date.now()<next)return;
  busy=true;next=Date.now()+interval;
- try{accept(await request(snapshot?.me.enabled||lease?{action:'pulse',device,session:api.getTraining()||null,lease}:{action:'state'}));await window.WorkoutSharing.refreshMessages();}
+ try{accept(await request(snapshot?.me.enabled||lease?{action:'pulse',device,session:api.getTraining()||(snapshot?.together?api.activeSession():null)||null,lease}:{action:'state'}));await window.WorkoutSharing.refreshMessages();}
  catch{failed=true;update();}finally{busy=false;if(rerun){rerun=false;refresh(true);}}
 }
 function changed(){if(!api)return;const value=api.getTraining();if(value!==lastTraining){lastTraining=value;if(snapshot?.me.enabled||lease)refresh(true);}}
@@ -97,7 +97,10 @@ async function init(context){
  window.addEventListener('offline',()=>{failed=true;update();});window.addEventListener('online',()=>refresh(true));
  window.WorkoutStore.subscribe(()=>{if(snapshot?.me.enabled||lease)refresh(true);});
  setInterval(()=>refresh(),interval);
- setInterval(()=>{const m=api.getModal();if(m?.type==='share-live-workout'&&m.id.startsWith(prefix))refresh(true);},10000);
+ setInterval(()=>{
+  const m=api.getModal();
+  if(snapshot?.together||m?.type==='share-live-workout'&&m.id.startsWith(prefix)||api.getTraining()&&snapshot?.friends?.some(p=>p.training_partner))refresh(true);
+ },5000);
  document.addEventListener('change',async e=>{
   if(!e.target.matches('[data-presence-sharing]'))return;
   const value=e.target.checked;e.target.disabled=true;
