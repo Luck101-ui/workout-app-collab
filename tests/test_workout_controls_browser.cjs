@@ -23,11 +23,18 @@ const {chromium}=require('playwright');
   const records=()=>p.evaluate(()=>JSON.stringify(WorkoutStore.getState().sessions)),before=await records();
   await p.locator('[data-action=resume]').first().click();
   const first=p.locator('[data-exercise-card=controls-ex-0]'),set=i=>first.locator('.set-entry').nth(i),card=p.locator('#modal-root .quick-card');
-  assert.equal(await p.locator('.exercise-tools [data-reorder-handle]').count(),0);assert.equal(await p.locator('.workout-edit').innerText(),'Edit');assert.equal(await p.locator('.effort-column-heading').count(),0);
-  assert.equal(await set(0).locator('.effort-tag').count(),0);assert.equal(await set(1).locator('.effort-tag').innerText(),'0');assert.equal(await set(2).locator('.effort-tag').innerText(),'?');assert.deepEqual(await set(3).locator('.effort-tag').allTextContents(),['1','Target RIR 2']);
-  for(const e of await p.locator('.exercise-card').all())assert.equal(await e.locator('.set-value-cell .set-effort').count(),4);
+  assert.equal(await p.locator('.exercise-tools [data-reorder-handle]').count(),0);assert.equal(await p.locator('.workout-edit').innerText(),'Edit');assert.equal(await p.locator('.with-rir-column').count(),4);
+  assert.equal(await set(0).locator('.effort-tag').count(),0);assert.equal(await set(1).locator('.effort-tag').innerText(),'0');assert.equal(await set(2).locator('.effort-tag').innerText(),'RPE ?');assert.deepEqual(await set(3).locator('.effort-tag').allTextContents(),['1','Target RIR 2']);
+  for(const e of await p.locator('.with-rir-column').all()){
+   assert.deepEqual((await e.locator('.header > span').allTextContents()).slice(-3,-1),['Reps','RIR']);
+   assert.equal(await e.locator('.set-entry .set-row > .set-effort').count(),4);
+  }
+  assert.equal(await p.locator('.set-table:not(.with-rir-column) .set-value-cell .set-effort').count(),8);
+  await set(0).getByRole('button',{name:'Set 1: add RIR',exact:true}).click();
+  assert.equal(await p.locator('[data-action=effort-scale][data-scale=rir]').getAttribute('aria-pressed'),'true');
+  await p.keyboard.press('Escape');
   const geometry=await set(1).evaluate(e=>{const r=s=>e.querySelector(s).getBoundingClientRect(),badge=r('.effort-tag'),input=r('[data-set-field=reps]'),previous=r('.previous-set-value');return {badge,input,previous,line:parseFloat(getComputedStyle(e.querySelector('.previous-set-value')).lineHeight)};});
-  assert(geometry.badge.y<geometry.input.y+5&&geometry.badge.right<=geometry.input.right+1);assert(geometry.previous.height<=geometry.line+1,'ordinary Previous value fits one line at 390px');
+  assert(geometry.badge.left>=geometry.input.right);assert(geometry.previous.height<=geometry.line+1,'ordinary Previous value fits one line at 390px');
   await set(1).locator('.effort-tag').click();assert.equal(await p.locator('#modal-root .sheet').getAttribute('aria-label'),'Set 2 effort');await p.keyboard.press('Escape');
   await p.screenshot({path:out+'/workout.png'});
   await p.locator('[data-action=editor-options]').click();assert(await card.isVisible());assert.equal(await card.locator('.sheet-grabber').count(),0);await card.locator('[data-action=reorder-exercises]').click();assert.equal(await p.locator('.exercise-tools [data-reorder-handle]').count(),6);assert.equal(await p.locator('.workout-edit').innerText(),'Done');await p.locator('.workout-edit').click();assert.equal(await p.locator('.exercise-tools [data-reorder-handle]').count(),0);
@@ -35,6 +42,10 @@ const {chromium}=require('playwright');
   let layouts=0;
   for(const scheme of ['light','dark'])for(const width of [320,390,430,960]){
    await p.setViewportSize({width,height:844});await p.evaluate(scheme=>WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme,textSize:120}),scheme);
+   assert(await set(3).evaluate(e=>{
+    const row=e.querySelector('.set-row'),inputs=row.querySelector('[data-set-field=reps]').getBoundingClientRect(),effort=row.querySelector('.set-effort').getBoundingClientRect(),check=row.querySelector('.set-check').getBoundingClientRect();
+    return inputs.right<=effort.left&&effort.right<=check.left&&check.right<=innerWidth;
+   }),'RIR fits between Reps and completion');
    await set(3).locator('.set-number').click();assert.equal(await card.locator('[data-type=normal]').count(),0);
    const bounds=await card.evaluate(e=>{const b=e.getBoundingClientRect();return {left:b.left,top:b.top,right:b.right,bottom:b.bottom,overflow:e.scrollWidth>e.clientWidth+1};});
    assert(bounds.left>=11&&bounds.right<=width-11&&bounds.top>=11&&bounds.bottom<=833&&!bounds.overflow,JSON.stringify(bounds));
@@ -57,6 +68,16 @@ const {chromium}=require('playwright');
   await p.locator('.workout-edit').click();assert.equal(await p.locator('.exercise-tools [data-reorder-handle]').count(),0);
   await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await p.locator('[data-action=resume]').first().click();assert.deepEqual(await exercises(),expected);assert.equal(await p.locator('.exercise-tools [data-reorder-handle]').count(),0);
   assert.equal(await p.evaluate(()=>JSON.stringify(WorkoutStore.getState().sessions.find(s=>s.id==='controls-history'))),JSON.stringify(JSON.parse(before).find(s=>s.id==='controls-history')));assert.deepEqual(errors,[]);
-  fs.writeFileSync(out+'/results.json',JSON.stringify({passed:true,layouts,checks:['Edit and explicit reorder mode','no blank badges; zero/Unsure/targets preserved','badges annotate last value for all six measurements','Previous fits one line','outside/Escape dismissal and focus restoration','focus trap includes Advanced','viewport fitting with expanded Advanced','nested editor returns to quick card','offline reorder and reload preserve all set values; history unchanged'],errors},null,2));console.log('PASS workout controls: '+layouts+' layouts, floating cards, focus, reorder visibility and all measurement annotations.');
+  await set(0).getByRole('button',{name:'Set 1: add RIR',exact:true}).click();
+  await p.locator('[data-effort-input]').fill('0');
+  await p.locator('#effort-form [type=submit]').click();
+  await set(0).getByRole('button',{name:/logged effort: RIR 0/}).waitFor();
+  await p.waitForFunction(()=>WorkoutStore.getState().sessions.find(s=>s.id==='controls-active').exercises.find(e=>e.id==='controls-ex-0').sets[0].effort?.value===0);
+  await p.evaluate(()=>{const prefs=JSON.parse(localStorage.getItem('workout.settings'));prefs.rirEnabled=false;localStorage.setItem('workout.settings',JSON.stringify(prefs));});
+  await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);
+  await p.locator('[data-action=resume]').first().click();
+  assert.equal(await p.locator('.with-rir-column').count(),0);
+  assert.equal(await set(0).locator('.set-value-cell .effort-rating').innerText(),'0');
+  fs.writeFileSync(out+'/results.json',JSON.stringify({passed:true,layouts,checks:['Edit and explicit reorder mode','no blank badges; zero/Unsure/targets preserved','dedicated RIR on four rep measurements, two timed layouts retained, offline zero RIR save','Previous fits one line','outside/Escape dismissal and focus restoration','focus trap includes Advanced','viewport fitting with expanded Advanced','nested editor returns to quick card','offline reorder and reload preserve all set values; history unchanged'],errors},null,2));console.log('PASS workout controls: '+layouts+' layouts, floating cards, focus, reorder visibility and all measurement annotations.');
  }catch(e){if(p){await p.screenshot({path:out+'/failure.png'}).catch(()=>{});fs.writeFileSync(out+'/failure.txt',await p.locator('body').innerText().catch(()=>''));}throw e;}finally{await browser?.close();server.kill();fs.rmSync(tmp,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});

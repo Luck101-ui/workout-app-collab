@@ -1622,6 +1622,7 @@
   "widget-sample-workout": "ui.widget",
   "widget-size-options": "ui.widget",
   "widget-wiggle-visible": "ui.widget",
+  "with-rir-column": "ui.logging",
   "wk-archive": "ui.planning",
   "wk-axis": "ui.planning",
   "wk-back-button": "ui.planning",

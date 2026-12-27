@@ -54,3 +54,25 @@ html[data-color-scheme=light] .set-row.complete .effort-rating{background:#206e4
 @media(min-width:700px){.set-row{grid-template-columns:45px minmax(140px,1.8fr) minmax(70px,1fr) minmax(70px,1fr) 45px;gap:12px}.set-row.one-value{grid-template-columns:45px minmax(140px,1.8fr) minmax(70px,1fr) 45px}}
 
 .effort-uncertain{margin:0 0 16px;min-height:44px}.effort-uncertain[aria-pressed=true]{outline:2px solid var(--blue);background:var(--blue-soft)}
+
+/* Active rep sets place effort between Reps and the completion control. */
+.with-rir-column .set-row {
+  grid-template-columns: 36px minmax(44px,1.6fr) repeat(2,minmax(38px,1fr)) minmax(44px,.75fr) 36px;
+  align-items: center;
+}
+.with-rir-column .set-row.one-value {
+  grid-template-columns: 36px minmax(44px,1.6fr) minmax(44px,1fr) minmax(44px,.75fr) 36px;
+}
+.with-rir-column .set-row > .set-effort {
+  display: flex; align-items: center; justify-content: center; margin: 0;
+  min-height: 44px; pointer-events: auto;
+}
+.with-rir-column .set-effort > :is(button,span) {
+  display: grid; place-items: center; min-height: 44px; width: 100%; min-width: 0;
+  height: auto; aspect-ratio: auto; padding: 0 2px; text-align: center;
+  font-size: 1rem; white-space: normal; border-radius: var(--control-radius,8px);
+}
+.with-rir-column .set-effort > .effort-rating {
+  background-clip: padding-box; border-block: 6px solid transparent;
+}
+.with-rir-column .set-effort > .effort-target {font-size: .75rem}

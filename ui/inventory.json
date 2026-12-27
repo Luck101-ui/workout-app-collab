@@ -3230,6 +3230,7 @@
       "references": [
         "static/app.js",
         "static/classification.js",
+        "static/effort.css",
         "static/exercise-analytics.js",
         "static/exercise-details.js",
         "static/gestures.js",
@@ -4587,6 +4588,7 @@
         "static/anatomy/viewer.js",
         "static/app.js",
         "static/dashboard.js",
+        "static/effort.css",
         "static/element-help.js",
         "static/exercise-analytics.js",
         "static/group-proposals.js",
@@ -4627,6 +4629,7 @@
       ],
       "owner": "ui.logging",
       "references": [
+        "static/app.js",
         "static/effort.css"
       ]
     },
@@ -18785,6 +18788,16 @@
         "static/widget-editor.js"
       ]
     },
+    "with-rir-column": {
+      "definitions": [
+        "static/effort.css"
+      ],
+      "owner": "ui.logging",
+      "references": [
+        "static/app.js",
+        "static/effort.css"
+      ]
+    },
     "wk-archive": {
       "definitions": [
         "static/planner.css"
@@ -19916,7 +19929,7 @@
       ]
     },
     "ui.logging": {
-      "classCount": 107,
+      "classCount": 108,
       "classes": [],
       "consumers": [
         "static/adaptive.js",
@@ -19972,7 +19985,8 @@
         "static/set-keypad.js",
         "static/set-keypad.css",
         "static/gestures.js",
-        "static/motion.js"
+        "static/motion.js",
+        "static/effort.css"
       ],
       "status": "catalogued",
       "tests": [

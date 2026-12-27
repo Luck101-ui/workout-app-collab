@@ -314,7 +314,8 @@
         "static/set-keypad.js",
         "static/set-keypad.css",
         "static/gestures.js",
-        "static/motion.js"
+        "static/motion.js",
+        "static/effort.css"
       ],
       "classes": [],
       "tests": [

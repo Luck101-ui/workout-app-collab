@@ -384,3 +384,9 @@ Source tag v329. Core, manual and worker use 20261227-center-start-1 with option
 Removed the dumbbell badge from the docked Resume workout bar. The title starts at the leading inset. The timer, chevron, floating pill and Exercises tab are unchanged.
 
 Source tag v330. Core, manual and worker use 20261227-resume-label-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, APIs, storage and queues are unchanged. Web, UI, manual, Resume layout and Start Workout checks passed, including three widths, offline resume and keyboard activation. A v329 upgrade retained an active set, restored a chat and synced a queued edit. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v331 · 27 December 2026 · RIR column for active workouts
+
+Rep-based sets show a separate RIR cell immediately after Reps when RIR is enabled. Tap the dash to record a rating or tap a saved value to edit it. Existing RPE and target values keep their labels. Timed exercises and RIR-disabled layouts retain their previous presentation.
+
+Source tag v331. Core, manual and worker use 20261227-rir-column-3, optional viewer 20261219-shared-periods-viewer-1. The existing effort fields and save flow remain compatible with web schema 8 and native schema 6. Web, UI, manual, keypad, compact-menu and workout-control tests passed. Coverage includes eight viewport/theme combinations, all six measurement types, an offline zero RIR save, and hiding the column without losing the saved rating. A disposable v330 upgrade preserved a conversation, an active set and a queued edit through sync. This checkpoint precedes private web publication. See the operations guide for observed deployment and backup verification.
