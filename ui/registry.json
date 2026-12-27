@@ -464,12 +464,15 @@
       "status": "catalogued",
       "sources": [
         "static/element-help.js",
+        "static/axo-guide.js",
+        "static/axo-replies.js",
         "static/onboarding.js",
         "static/setup-preview.js"
       ],
       "classes": [],
       "tests": [
         "tests/test_element_help_browser.cjs",
+        "tests/test_axo_metric_help_browser.cjs",
         "tests/test_ask_axo_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."

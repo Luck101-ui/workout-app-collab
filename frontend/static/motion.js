@@ -102,6 +102,14 @@ const reduced=()=>preference==='reduce'||!!motionQuery?.matches;
 function applyPreference(){const root=document.documentElement;if(root)root.dataset.reducedMotion=String(reduced());if(reduced()){releasePageSnapshot();for(const animation of activeAnimations)animation.cancel?.();if(tabTransition)finishTab(tabTransition,!!tabTransition.destination);}if(header)scheduleHeader();}
 function configure(value){preference=value==='reduce'?'reduce':'system';applyPreference();}
 function animate(node,frames,options){const animation=node.animate(frames,options);activeAnimations.add(animation);animation.finished.then(()=>activeAnimations.delete(animation),()=>activeAnimations.delete(animation));return animation;}
+// Reserve the rows' final positions. Delayed choices stay out of hit testing
+// and keyboard navigation until their individual entrance begins.
+function revealChoices(rows){
+ if(reduced()||!rows.length||!rows[0].animate)return;
+ const step=Math.min(80,640/Math.max(1,rows.length-1));
+ const frames=[{opacity:0,visibility:'hidden',translate:'0 5px'},{opacity:1,visibility:'visible',translate:'0 0'}];
+ rows.forEach((row,i)=>animate(row,frames,{duration:190,delay:i*step,fill:'backwards',easing:'ease-out'}));
+}
 const clock=()=>performance.now();
 function enter(node,key,channel='screen'){
  if(!node)return;
@@ -462,5 +470,5 @@ window.visualViewport?.addEventListener('resize',scheduleHeader,{passive:true});
 motionQuery?.addEventListener?.('change',applyPreference);
 document.fonts?.ready.then(scheduleHeader);
 try{configure(JSON.parse(localStorage.getItem('workout.settings')||'{}').motion);}catch{configure('system');}
-window.WorkoutMotion=Object.freeze({slideMessage,cancelMessageSlide,changingPage,interruptPageForPopup,navigatePage,releasePageSnapshot,enter,moveMenu,settle,insert,revealWidget,reset,dismiss,cancelDismiss,sheetBusy,bindHeader,configure,reduced,beginTab,moveTab,endTab,holdTab,tabState,tabBusy,cancelTab,completeTab,dashboardEdit,cancelDashboardEdit});
+window.WorkoutMotion=Object.freeze({revealChoices,slideMessage,cancelMessageSlide,changingPage,interruptPageForPopup,navigatePage,releasePageSnapshot,enter,moveMenu,settle,insert,revealWidget,reset,dismiss,cancelDismiss,sheetBusy,bindHeader,configure,reduced,beginTab,moveTab,endTab,holdTab,tabState,tabBusy,cancelTab,completeTab,dashboardEdit,cancelDashboardEdit});
 })();

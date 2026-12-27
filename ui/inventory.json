@@ -19927,12 +19927,15 @@
       "name": "Help and onboarding",
       "sources": [
         "static/element-help.js",
+        "static/axo-guide.js",
+        "static/axo-replies.js",
         "static/onboarding.js",
         "static/setup-preview.js"
       ],
       "status": "catalogued",
       "tests": [
         "tests/test_element_help_browser.cjs",
+        "tests/test_axo_metric_help_browser.cjs",
         "tests/test_ask_axo_browser.cjs"
       ]
     },

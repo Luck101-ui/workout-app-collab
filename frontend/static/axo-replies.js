@@ -4,7 +4,7 @@
   const playing=new WeakMap();
   const finish=surface=>playing.get(surface)?.();
 
-  function write(surface,blocks,after=[]){
+  function write(surface,blocks,after=[],choices=[]){
     finish(surface);
     if(!blocks.length)return;
     const dialog=surface.closest('dialog');
@@ -72,7 +72,14 @@
         if(offset===part.text.length){index++;offset=0;}
       }
       if(last)reveal(last);
-      if(index===segments.length){end();return;}
+      if(index===segments.length){
+        end();
+        if(choices.length){
+          window.WorkoutMotion.revealChoices(choices);
+          reveal(choices[0]);
+        }
+        return;
+      }
       frame=requestAnimationFrame(tick);
     }
     playing.set(surface,end);

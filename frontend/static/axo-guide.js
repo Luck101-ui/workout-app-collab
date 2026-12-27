@@ -181,7 +181,7 @@
       if(back)actions+='<nav aria-label="Help navigation">'+control('Back','back')+control('All help topics','home')+'</nav>';
     }
     return '<div class="ask-answer"><span>'+esc(turn.prompt)+'</span></div>'+
-      '<section '+(page?'data-axo-guide':'data-guide-history')+'><h3 data-guide-heading tabindex="-1">'+esc(turn.title)+'</h3>'+
+      '<section '+(page?'data-axo-guide':'data-guide-history')+'><p data-guide-prompt>'+esc(turn.title)+'</p>'+
       turn.lines.map(line=>'<p>'+esc(line)+'</p>').join('')+(page?'<div data-guide-actions>'+actions+'</div>':'')+'</section>';
   }
   function latestMarkup(state){
@@ -203,9 +203,9 @@
   }
   function play(log){
     const active=log.querySelector('[data-axo-guide]');
-    const heading=active.querySelector('h3');
+    const actions=active.querySelector('[data-guide-actions]');
     if(!document.activeElement?.matches('textarea,input')){active.tabIndex=-1;active.focus({preventScroll:true});}
-    window.WorkoutAxoReplies.write(log,[heading,...active.querySelectorAll(':scope > p')],[active.querySelector('[data-guide-actions]')]);
+    window.WorkoutAxoReplies.write(log,[...active.querySelectorAll(':scope > p')],[actions],actions.querySelectorAll('button, h4, a'));
   }
   window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,fromEntry,refresh,root,edition:()=>bank.edition};
 })();

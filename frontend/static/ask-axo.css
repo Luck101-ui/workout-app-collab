@@ -298,9 +298,10 @@ html[data-appearance-theme=typewriter] .ask-footer > [data-plan=axo] strong {col
 .axo-plan-guide strong {display:block; margin-top:4px}
 
 [data-axo-guide] {max-width:40rem;width:100%;margin:0 auto;text-align:start}
-[data-axo-guide] h3 {margin:0 0 .75rem;font-size:1.15rem}
 [data-axo-guide] h4 {margin:1.25rem 0 .5rem}
-[data-axo-guide] p {line-height:1.5;margin:.6rem 0 1rem}
+[data-axo-guide] p {line-height:1.5;margin:0}
+[data-axo-guide] p + p {margin-top:.45rem}
+[data-guide-actions] {padding-top:.65rem}
 [data-guide-choices] {display:grid;gap:.4rem}
 [data-guide-choices] button {text-align:start;white-space:normal;min-height:44px}
 [data-axo-guide] nav {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
@@ -308,6 +309,5 @@ html[data-appearance-theme=typewriter] .ask-footer > [data-plan=axo] strong {col
 
 [data-guide-log] {display:grid;gap:14px;overflow-anchor:none}
 [data-guide-log] [data-guide-history] {margin:0;text-align:start}
-[data-guide-log] [data-guide-history] h3 {margin:0 0 .5rem;font-size:1.15rem}
 [data-guide-log] [data-guide-history] p {margin:.4rem 0;line-height:1.5}
 [data-guide-log] [hidden],.ask-thread [hidden] {display:none!important}

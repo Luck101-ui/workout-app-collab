@@ -365,7 +365,7 @@ This source review inventories static control identities, including reusable hel
 | `action.profile-edit` | self-evident | [action.profile-edit](entries/action.profile-edit.md) | `static/profile-ui.js:32` |
 | `action.profile-friends` | covered | [action.profile-friends](entries/action.profile-friends.md) | `static/app.js:1794` |
 | `action.profile-groups` | covered | [action.profile-groups](entries/action.profile-groups.md) | `static/app.js:1794` |
-| `action.profile-open` | self-evident | [action.profile-open](entries/action.profile-open.md) | `static/app.js:1791`, `static/app.js:589`, `static/groups-ui.js:20`, `static/groups-ui.js:24`, `static/motion.js:217` |
+| `action.profile-open` | self-evident | [action.profile-open](entries/action.profile-open.md) | `static/app.js:1791`, `static/app.js:589`, `static/groups-ui.js:20`, `static/groups-ui.js:24`, `static/motion.js:225` |
 | `action.profile-sessions` | covered | [action.profile-sessions](entries/action.profile-sessions.md) | `static/app.js:1795` |
 | `action.profile-widget-add` | covered | [action.profile-widget-add](entries/action.profile-widget-add.md) | `static/profile-ui.js:33` |
 | `action.profile-widget-details` | covered | [action.profile-widget-details](entries/action.profile-widget-details.md) | `static/profile-widgets.js:55` |
