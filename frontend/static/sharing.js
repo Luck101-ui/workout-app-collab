@@ -88,20 +88,28 @@ function now(){
  return (real.length?trainingSection('Working out now ('+real.length+')',real):'')+
   (demo.length?trainingSection(real.length?'Demo workouts':'Working out now',demo):'');
 }
-function accessibleWorkout(id){
- const person=training().find(p=>p.id===id&&p.canViewLiveWorkout);
- if(!person)return null;
- return person.demo?window.WorkoutSocialDemo.liveWorkout(person,selectedPartner()?.id):{progress:friend(peerId(id))?.workout_progress};
-}
 function liveWorkoutDetails(id){
- const workout=accessibleWorkout(id);
- if(!workout)return '<p class="sheet-note">This workout is no longer shared with you.</p>';
- if('progress' in workout){
-  if(!workout.progress)return '<p class="sheet-note" role="status">Loading workout…</p>';
-  if(!workout.progress.length)return '<p class="sheet-note">No exercises added yet.</p>';
-  return '<section class="group-snapshot" aria-label="Live exercise progress">'+workout.progress.map(e=>`<p><strong>${esc(e.name)}</strong><br>${e.completed} of ${e.planned} sets complete</p>`).join('')+'</section>';
+ const person=training().find(p=>p.id===id&&p.canViewLiveWorkout);
+ const demo=person?.demo&&window.WorkoutSocialDemo.liveWorkout(person,selectedPartner()?.id);
+ if(!person||(person.demo&&!demo))return '<p class="sheet-note">This workout is no longer shared with you.</p>';
+ const date=Number.isFinite(person.startedAt)?new Date(person.startedAt*1000).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'';
+ const heading=`<div data-partner-meta><span>Training partner${person.demo?' · Demo':''}</span>${sessionClock(person)}</div>
+   <h2>${esc(person.name)}’s workout</h2><p class="sheet-note">${esc([date,person.gymName].filter(Boolean).join(' · '))}</p>`;
+ if(demo){
+  const rows=Array.from({length:demo.plannedSets},(_,i)=>{
+   const done=i<demo.completedReps.length;
+   return `<tr><th scope="row">${i+1}</th><td>${done?esc(demo.completedReps[i]):'—'}</td><td>${done?'Complete':i===demo.completedReps.length?'Current':'Upcoming'}</td></tr>`;
+  }).join('');
+  return heading+`<section class="exercise-card"><h3 class="exercise-title">${esc(demo.exercise)}</h3>
+    <p class="sheet-note">Set ${Math.min(demo.completedReps.length+1,demo.plannedSets)} of ${demo.plannedSets}</p>
+    <table aria-label="Shared sets"><thead><tr><th>Set</th><th>${demo.unit==='reps per side'?'Reps per side':'Reps'}</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></section>`;
  }
- return `<section class="group-snapshot" aria-label="Current exercise"><p class="sheet-note">Current exercise</p><h3>${esc(workout.exercise)}</h3><p>Set ${workout.completedReps.length+1} of ${workout.plannedSets}</p><h4>Completed sets</h4><ol>${workout.completedReps.map(reps=>`<li>${esc(reps)} ${esc(workout.unit)}</li>`).join('')}</ol></section>`;
+ const progress=friend(peerId(id))?.workout_progress;
+ if(!progress)return heading+'<p class="sheet-note" role="status">Loading workout…</p>';
+ if(!progress.length)return heading+'<p class="sheet-note">No exercises added yet.</p>';
+ return heading+progress.map(e=>`<section class="exercise-card"><h3 class="exercise-title">${esc(e.name)}</h3>
+   <p>${esc(e.completed)} of ${esc(e.planned)} sets complete</p>
+   ${e.planned>0?`<progress aria-label="${esc(e.name)} set progress" max="${esc(e.planned)}" value="${esc(e.completed)}"></progress>`:''}</section>`).join('');
 }
 function messageButton(person,identity){
  if(identity)return action('thread',identity+api.icon('friendChat'),attr(person.id),'friend-open');
@@ -189,12 +197,13 @@ function update(){
  const area=document.querySelector('[data-working-now]');
  if(area){
   replace(area,now());
-  for(const clock of area.querySelectorAll('[data-clock-start]')){
+ }
+ if(m?.type==='share-live-workout')replace(document.querySelector('[data-live-workout-details]'),liveWorkoutDetails(m.id));
+ for(const clock of document.querySelectorAll('[data-working-now] [data-clock-start],[data-live-workout-details] [data-clock-start]')){
    const nowSeconds=clock.hasAttribute('data-demo-clock')?Date.now()/1000:s?.now;
    if(!Number.isFinite(nowSeconds))continue;
    const text=api.duration(nowSeconds-Number(clock.dataset.clockStart));
    if(clock.lastElementChild.textContent!==text)clock.lastElementChild.textContent=text;
-  }
  }
  const count=document.querySelector('[data-share-count]');
  if(count){
@@ -207,7 +216,7 @@ function update(){
   const stop=action('stop','Stop');
   replace(control,own?`<div class="sharing-live"><span>${s&&own.until>s.now?'Sharing '+esc(s.venues[own.venue]?.[0]||'gym'):'Check-in unverified · Reconnect to stop'}</span>${stop}</div>`:enabled()&&s?.options?.venues?action('checkin','Share gym for this workout ›'):'');
  }
- if(m?.type==='share-live-workout')replace(document.querySelector('[data-live-workout-details]'),liveWorkoutDetails(m.id));
+
  if(m?.type==='share-map')replace(document.querySelector('[data-gym-list]'),mapContent(m));
 }
 function planChoices(){
@@ -535,7 +544,7 @@ function modal(m){
  if(!m?.type.startsWith('share-'))return null;
  const s=live(),sheet=(title,body)=>window.WorkoutUI.sheet({title,body:`<div class="sharing-panel">${body}</div>`,large:true,headerLeft:m.messagePage?backButton():''});
  if(m.type==='share-partner')return partnerPicker(m,s);
- if(m.type==='share-live-workout')return api.sheet(m.name+'’s live workout'+(peerId(m.id)?'':' (demo)'),`<div data-live-workout-details>${liveWorkoutDetails(m.id)}</div>`);
+ if(m.type==='share-live-workout')return window.WorkoutUI.sheet({title:m.name+'’s live workout'+(peerId(m.id)?'':' (demo)'),headingHidden:true,large:true,className:'large-task-sheet partner-workout-sheet',body:`<div data-live-workout-details>${liveWorkoutDetails(m.id)}</div>`});
  if(m.type==='share-local-thread')return previewThread(m);
  if(m.type==='share-inbox'&&!m.kind)return inbox(m,s);
  if(m.type==='share-recipients')return window.WorkoutUI.sheet({title:'New message',large:true,headerLeft:backButton(),body:window.WorkoutGroupsUI.recipientPicker(m.query)});

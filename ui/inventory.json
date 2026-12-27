@@ -5183,12 +5183,15 @@
     },
     "exercise-card": {
       "definitions": [
+        "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/groups.css",
         "static/set-keypad.js",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -5452,11 +5455,14 @@
     },
     "exercise-title": {
       "definitions": [
+        "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/groups.css",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -7601,8 +7607,7 @@
       "owner": "ui.social",
       "references": [
         "static/groups-ui.js",
-        "static/groups.css",
-        "static/sharing.js"
+        "static/groups.css"
       ]
     },
     "group-title-row": {
@@ -9184,6 +9189,7 @@
         "static/app.js",
         "static/friend-profile.js",
         "static/mapping-ui.js",
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -11690,6 +11696,16 @@
         "static/set-keypad.js",
         "static/style.css",
         "static/tracking.js"
+      ]
+    },
+    "partner-workout-sheet": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.sheet",
+      "references": [
+        "static/groups.css",
+        "static/sharing.js"
       ]
     },
     "pending": {
@@ -20113,7 +20129,7 @@
       ]
     },
     "ui.sheet": {
-      "classCount": 21,
+      "classCount": 22,
       "classes": [
         "sheet",
         "sheet-header",

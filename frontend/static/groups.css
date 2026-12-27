@@ -596,3 +596,15 @@ html[data-color-scheme=light] .activity-stats div:nth-child(3) .icon{color:#8662
    inside the sheet so its heading and dismiss controls stay anchored. */
 .modal-backdrop[data-chat-typing]{top:var(--chat-pan);bottom:calc(-1 * var(--chat-pan))}
 .modal-backdrop[data-chat-typing]>.message-sheet{padding-bottom:calc(var(--chat-inset) + 8px)}
+
+.partner-workout-sheet{background:var(--bg)}
+.partner-workout-sheet .sheet-content{overflow-y:auto;min-height:0}
+.partner-workout-sheet [data-partner-meta]{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem}
+.partner-workout-sheet h2{margin:16px 0 4px}
+.partner-workout-sheet .exercise-card{padding:16px 0;margin:0;background:transparent;border:0;box-shadow:none}
+.partner-workout-sheet .exercise-title{margin:0;min-height:0}
+.partner-workout-sheet table{width:100%;border-collapse:collapse;text-align:start}
+.partner-workout-sheet th,.partner-workout-sheet td{padding:9px 6px;text-align:start}
+.partner-workout-sheet thead,.partner-workout-sheet tbody th{color:var(--muted);font-size:.875rem}
+.partner-workout-sheet tbody tr{border-top:1px solid var(--line)}
+.partner-workout-sheet progress{width:100%;accent-color:var(--blue)}

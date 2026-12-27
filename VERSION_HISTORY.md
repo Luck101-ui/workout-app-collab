@@ -432,3 +432,9 @@ Source tag v337. Core, manual and worker use 20261227-about-spacing-1 with optio
 Activity and Groups open shared workouts in a read-only History-style sheet with the workout title, author, date, duration, volume, working-set count and exercise result tables. Shared records appear beside their corresponding sets. Comment opens the audience conversation. The viewer reads the permitted post snapshot.
 
 Source tag v338. Core, worker and manual use 20261227-shared-viewer-2 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, the snapshot format and offline queues remain compatible. Web, UI, manual, Activity, Friends, older-feed navigation and History viewer checks passed. A v337 upgrade retained a conversation, active set and queued edit through sync. The historical Groups browser test expects a retired landing page and also fails on v337. This checkpoint precedes publication. The operations guide records deployment and backup verification. Physical iPhone verification is pending.
+
+## v339 · 27 December 2026 · Live training partner workout sheet
+
+View in Friends opens a full-height, read-only training partner workout sheet with elapsed time, exercise names and live set progress. The demo shows its shared reps for each set. Connected partners see the progress counts allowed by the existing reciprocal sharing contract.
+
+Source tag v339. Core, worker and manual use 20261227-partner-sheet-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, account access and queues remain compatible. Web, UI, manual, demo and connected partner browser checks passed. A disposable upgrade from v338 preserved an active workout, a conversation and a queued edit through sync. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone verification is pending.
