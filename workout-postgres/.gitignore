@@ -1,0 +1,16 @@
+.env
+.env.*
+backups/
+private/
+*.sql
+!/sql/01-schema.sql
+!/sql/02-catalogue.sql
+!/sql/03-app-role.sql
+!/sql/90-verify.sql
+*.sqlite*
+*.db*
+*.partial
+__pycache__/
+*.dump
+*.sql.gz
+.DS_Store
