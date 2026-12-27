@@ -282,7 +282,8 @@
         "static/style.css",
         "static/themes.css",
         "static/ask-axo.js",
-        "static/ask-axo.css"
+        "static/ask-axo.css",
+        "static/subscriptions.js"
       ],
       "classes": [
         "template-card",
@@ -292,12 +293,14 @@
         "exercise-row",
         "tag",
         "pill",
-        "segmented"
+        "segmented",
+        "subscription-card"
       ],
       "tests": [
         "tests/test_exercise_library_layout_browser.cjs",
         "tests/test_history_preview_browser.cjs",
-        "tests/test_ask_axo_browser.cjs"
+        "tests/test_ask_axo_browser.cjs",
+        "tests/test_subscriptions_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

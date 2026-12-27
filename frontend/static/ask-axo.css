@@ -43,7 +43,7 @@
 .ask-welcome h2 {
   font-size: 1.5rem;
   letter-spacing: -.035em;
-  margin-bottom: 22px;
+  margin-bottom: 4px;
   text-align: center;
   text-wrap: balance;
 }
@@ -264,3 +264,6 @@ html[data-increase-contrast=true] .ask-drawer{background:var(--deep)}
   .ask-footer:focus-within .ask-replies{display:none}
   .ask-footer>.ask-prompts{max-height:22dvh}
 }
+
+.ask-welcome > p {text-align: center; margin-bottom: 18px; color: var(--muted)}
+.ask-welcome .subscription-card {margin: 18px auto 0; width: min(100%, 320px)}

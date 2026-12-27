@@ -38,6 +38,10 @@ python3 -B server.py --port 8515 --db "$(mktemp -d)/workouts.sqlite3"
 
 Open http://127.0.0.1:8515/ in a new temporary browser profile. Stop with Ctrl-C. The server creates a disposable SQLite file with the exercise catalogue. Browser storage can outlive that file. Use a fresh browser context and database for each isolated run. Never point a development command at a personal database.
 
+## Plans & subscriptions
+
+Settings lists Stats Pro, Social Pro and Axo Pro independently. Each feature opens its own plan details. An unconfigured installation shows Coming soon. Local Axo Quick Help and existing Analytics and Social tools remain available.
+
 ## Settings and sharing
 
 Search Settings or open Navigation & layout to choose the starting tab and visible sections. In Navigation & layout → Resume workout control, choose Floating pill or Slim bottom bar for the active workout timer. Data & sync contains backups and import. About & support contains updates and recovery. Exercise detail groups completed sets by workout in History. Records opens milestone history from the row below the personal bests. Analytics shows each metric under the period filter. Exercise → About uses the inline mapping editor. Its information controls and evidence disclosure do not change saved mappings.

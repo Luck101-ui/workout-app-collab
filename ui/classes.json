@@ -1438,6 +1438,8 @@
   "stack": "ui.utility",
   "stage-badge": "ui.appearance",
   "statistics-line": "ui.analytics",
+  "subscription-card": "ui.card",
+  "subscription-list": "ui.card",
   "suggested": "ui.utility",
   "summary-grid": "ui.analytics",
   "sunrise": "ui.utility",

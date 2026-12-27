@@ -1905,3 +1905,10 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
 [data-exercise-panel] .exrecords-history-button span { color: var(--muted); }
 [data-exercise-panel] .exchart-exercise { display: none; }
 [data-exercise-panel] .exchart-filters select { box-sizing: border-box; height: max(44px, 3rem); }
+
+.subscription-list {display: grid; gap: 12px}
+.subscription-card {padding: 16px; border-radius: var(--card-radius, 14px); background: var(--raised)}
+.subscription-card header {display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px}
+.subscription-card h3 {margin: 0; font-size: 1rem}
+.subscription-card header span, .subscription-card p {color: var(--muted)}
+.subscription-card p {margin: 6px 0 0}

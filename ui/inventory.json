@@ -77,6 +77,7 @@
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
+        "static/subscriptions.js",
         "static/ui-overlays.js",
         "static/widget-editor.js",
         "static/widget-inspector.js"
@@ -7909,6 +7910,7 @@
         "static/sharing.js",
         "static/startup.js",
         "static/style.css",
+        "static/subscriptions.js",
         "static/themes.css",
         "static/widget-editor.js"
       ]
@@ -11090,6 +11092,7 @@
         "static/startup.js",
         "static/store.js",
         "static/style.css",
+        "static/subscriptions.js",
         "static/themes.css",
         "static/typewriter-fonts.css",
         "static/updates.js",
@@ -11748,6 +11751,7 @@
         "static/split-library.js",
         "static/store.js",
         "static/style.css",
+        "static/subscriptions.js",
         "static/sw.js",
         "static/weekly-ui.js"
       ]
@@ -13516,6 +13520,7 @@
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
+        "static/subscriptions.js",
         "static/themes.css",
         "static/typewriter-fonts.css",
         "static/weekly-ui.js"
@@ -14730,6 +14735,7 @@
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
+        "static/subscriptions.js",
         "static/themes.css",
         "static/weekly-review.js",
         "static/widget-editor.js"
@@ -16713,6 +16719,28 @@
       "references": [
         "static/app.js",
         "static/style.css"
+      ]
+    },
+    "subscription-card": {
+      "definitions": [
+        "static/ask-axo.css",
+        "static/style.css"
+      ],
+      "owner": "ui.card",
+      "references": [
+        "static/ask-axo.css",
+        "static/style.css",
+        "static/subscriptions.js"
+      ]
+    },
+    "subscription-list": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.card",
+      "references": [
+        "static/style.css",
+        "static/subscriptions.js"
       ]
     },
     "suggested": {
@@ -19610,6 +19638,7 @@
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
+        "static/subscriptions.js",
         "static/themes.css",
         "static/typewriter-fonts.css",
         "static/weekly-review.js",
@@ -19633,7 +19662,7 @@
       ]
     },
     "ui.card": {
-      "classCount": 100,
+      "classCount": 102,
       "classes": [
         "template-card",
         "ask-card",
@@ -19642,7 +19671,8 @@
         "exercise-row",
         "tag",
         "pill",
-        "segmented"
+        "segmented",
+        "subscription-card"
       ],
       "consumers": [
         "static/analytics/style.css",
@@ -19680,6 +19710,7 @@
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
+        "static/subscriptions.js",
         "static/sw.js",
         "static/themes.css"
       ],
@@ -19690,13 +19721,15 @@
         "static/style.css",
         "static/themes.css",
         "static/ask-axo.js",
-        "static/ask-axo.css"
+        "static/ask-axo.css",
+        "static/subscriptions.js"
       ],
       "status": "catalogued",
       "tests": [
         "tests/test_exercise_library_layout_browser.cjs",
         "tests/test_history_preview_browser.cjs",
-        "tests/test_ask_axo_browser.cjs"
+        "tests/test_ask_axo_browser.cjs",
+        "tests/test_subscriptions_browser.cjs"
       ]
     },
     "ui.field": {
@@ -20403,6 +20436,7 @@
         "static/startup.js",
         "static/store.js",
         "static/style.css",
+        "static/subscriptions.js",
         "static/sw.js",
         "static/themes.css",
         "static/time-periods.js",
