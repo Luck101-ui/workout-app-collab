@@ -438,3 +438,9 @@ Source tag v338. Core, worker and manual use 20261227-shared-viewer-2 with optio
 View in Friends opens a full-height, read-only training partner workout sheet with elapsed time, exercise names and live set progress. The demo shows its shared reps for each set. Connected partners see the progress counts allowed by the existing reciprocal sharing contract.
 
 Source tag v339. Core, worker and manual use 20261227-partner-sheet-1 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, account access and queues remain compatible. Web, UI, manual, demo and connected partner browser checks passed. A disposable upgrade from v338 preserved an active workout, a conversation and a queued edit through sync. This checkpoint precedes private publication. The operations guide records deployment and backup verification. Physical iPhone verification is pending.
+
+## v340 · 27 December 2026 · Compact Friends and Inbox contacts
+
+Friends and New message share single-action contact rows with letter headings and training indicators. Tap a friend to view their profile, or tap a recipient to open their conversation. Message on a friend’s profile opens the same thread. The alphabet rail appears for 24 or more matching contacts spanning multiple letters where screen height permits.
+
+Source tag v340. Core, manual and worker use 20261227-contacts-2 with optional viewer 20261219-shared-periods-viewer-1. Web schema 8, native schema 6, accounts and queue formats remain compatible. Web, manual, UI, Friends directory, profile, Messages navigation and chat keyboard checks passed. A v339 upgrade retained an active set, conversation and queued edit through sync. This checkpoint precedes web publication. See the operations guide for deployment and backup verification. Physical iPhone verification is pending.

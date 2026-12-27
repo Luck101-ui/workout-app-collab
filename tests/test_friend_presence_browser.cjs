@@ -101,7 +101,7 @@ const {chromium}=require('playwright');
    assert(await jess.p.locator('.library-destination').isVisible());
    await jess.p.locator('[data-action=library-browser-back]').click();await close(jess.p);await close(jess.p);
   }
-  await jess.p.getByRole('button',{name:'Message Alex',exact:true}).last().click();
+  await row.click();await jess.p.getByRole('button',{name:'Message',exact:true}).click();
   await click(jess.p,'preview');
   assert(await jess.p.getByRole('button',{name:'Saved to library',exact:true}).isDisabled());
   await jess.p.locator('[data-message-page] [aria-label=Back]').click();
@@ -123,7 +123,7 @@ const {chromium}=require('playwright');
   await jess.p.getByText('See you then',{exact:true}).waitFor();
   await jess.p.locator('#toast.visible').waitFor({state:'hidden'});
   await jess.p.screenshot({path:out+'/messages-thread.png'});
-  await close(jess.p);await close(alex.p);await close(alex.p);
+  await close(jess.p);await jess.p.locator('[data-action=groups-person-back]').click();await close(alex.p);await close(alex.p);
   await alex.p.locator('.social-header [data-action=settings]').click();
   await alex.p.locator('[data-action=settings-section][data-section=groups]').click();
   await alex.p.getByRole('button',{name:'Plan & gym sharing'}).click();

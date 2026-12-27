@@ -1,4 +1,9 @@
 {
+  "action.share-thread": {
+    "entry": "action.share-inbox",
+    "disposition": "shared",
+    "reason": "The profile Message action opens the same conversation as the recipient picker."
+  },
   "attribute.messageUrl": {
     "entry": "action.share-inbox",
     "disposition": "shared",

@@ -5,7 +5,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  await p.locator('[data-tab=groups]').click();await p.locator('[data-view=friends][data-action=groups-section]').click();await p.locator('[data-action=groups-find-friends]').click();await p.locator('[data-action=groups-demo-friends]').click();await p.waitForFunction(()=>{const s=WorkoutGroupsStore.get();return s.friends.length===9&&JSON.stringify(s.friends)===JSON.stringify(WorkoutGroups.people(s).map(p=>p.id))});const social=await p.evaluate(()=>JSON.stringify(WorkoutGroupsStore.backup().data));
  // Both row shortcuts and the inbox open the same local preview without a shared plan.
  const messageJess=p.getByRole('button',{name:'Message Jess',exact:true});
- assert.equal(await messageJess.count(),2);
+ assert.equal(await messageJess.count(),1);
  const avatar=p.locator('.friends-contacts .friend-open').filter({hasText:'Jess'}).locator('.contact-status-avatar');
  const face=await avatar.boundingBox(),dot=await avatar.getByRole('img',{name:'Training now'}).boundingBox();
  assert(dot.x>=face.x+face.width/2 && dot.y>=face.y+face.height/2);
@@ -29,8 +29,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  const rows=picker.locator('.friends-contacts .friend-open');
  assert.equal(await rows.count(),9);
  await p.screenshot({path:out+'/recipient-list.png'});
- await picker.locator('button[data-letter="T"]').press('Enter');
- assert(await picker.evaluate(el=>el.closest('.sheet-content').scrollTop>0));
+ assert.equal(await picker.locator('.friends-letter-index,.friend-open>.icon,.friend-message-button').count(),0);
  await search.fill('unknown');
  await picker.getByText('No friends found').waitFor();
  await search.fill('jEss');
@@ -82,9 +81,10 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require
  await p.getByRole('button',{name:'Send',exact:true}).click();
  assert.equal(await p.locator('.message-entry p').innerText(),'Still at the gym?');
  await close();
- await messageJess.last().click();
+ await avatar.click();
+ await p.getByRole('button',{name:'Message',exact:true}).click();
  assert.equal(await p.locator('.message-entry p').innerText(),'Still at the gym?');
- await close();
+ await close();await back();
  await p.locator('[data-action=share-inbox]').click();
  await p.locator('.message-row').filter({hasText:'Jess'}).click();
  assert.equal(await p.locator('.message-entry p').innerText(),'Still at the gym?');

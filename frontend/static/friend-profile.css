@@ -115,3 +115,6 @@
 .profile-widget-grid>.profile-widget>.profile-widget-heading{flex:none}
 .profile-widget-grid>.profile-widget>.profile-widget-body{flex:1;min-height:0;max-height:none}
 .profile-widget-grid>.profile-merged{display:block;overflow:hidden}
+
+.friend-profile-heading [data-friend-actions]{display:flex;flex-wrap:wrap;column-gap:16px}
+.friend-profile-heading>.profile-avatar-button{align-self:start}

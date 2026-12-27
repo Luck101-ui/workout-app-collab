@@ -6367,10 +6367,12 @@
     },
     "friend-profile-heading": {
       "definitions": [
+        "static/friend-profile.css",
         "static/groups.css"
       ],
       "owner": "ui.social",
       "references": [
+        "static/friend-profile.css",
         "static/friend-profile.js",
         "static/groups.css"
       ]

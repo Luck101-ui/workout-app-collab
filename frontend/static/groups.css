@@ -535,7 +535,7 @@
 .attachment-choice>.icon{width:17px;height:17px;color:var(--muted);transform:rotate(-90deg)}
 .attachment-choice:active strong{color:var(--blue)}
 [data-recipients] .friends-letter-index{top:0}
-[data-recipients] .friend-open>.icon{width:24px;height:24px}
+.friends-directory-layout:not(:has(>.friends-letter-index)){grid-template-columns:minmax(0,1fr)}
 dialog.attachment-menu:not([open]){display:none}
 dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8px;background:var(--raised);color:var(--text);transform-origin:22px bottom}
 .attachment-menu.quick-card .action-list>button{min-height:54px;padding:10px 12px;line-height:1.35;font-size:.95rem;border-radius:var(--control-radius,10px)}

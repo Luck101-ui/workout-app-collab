@@ -112,7 +112,7 @@ function liveWorkoutDetails(id){
    ${e.planned>0?`<progress aria-label="${esc(e.name)} set progress" max="${esc(e.planned)}" value="${esc(e.completed)}"></progress>`:''}</section>`).join('');
 }
 function messageButton(person,identity){
- if(identity)return action('thread',identity+api.icon('friendChat'),attr(person.id),'friend-open');
+ if(identity)return action('thread',identity,attr(person.id)+` aria-label="Message ${esc(person.name)}"`,'friend-open');
  return action('thread',api.icon('friendChat'),attr(person.id)+` aria-label="Message ${esc(person.name)}"`,'icon-button friend-message-button');
 }
 // Preview conversations belong only to this open app instance.
