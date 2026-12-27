@@ -1,27 +1,45 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-command -v docker >/dev/null || { echo "Instala Docker con Compose primero." >&2; exit 1; }
+umask 077
+if [ ! -f ../backend/postgres.py ] || [ ! -f ../frontend/static/index.html ]; then
+  echo "Descarga y descomprime el proyecto completo. Mantén workout-postgres dentro de él." >&2
+  exit 1
+fi
+command -v docker >/dev/null || { echo "Instala Docker Desktop con Compose primero." >&2; exit 1; }
 docker compose version >/dev/null
 docker info >/dev/null 2>&1 || { echo "Abre Docker Desktop y espera a que esté activo." >&2; exit 1; }
-unset POSTGRES_PASSWORD WORKOUT_APP_PASSWORD WORKOUT_PG_PORT
+unset POSTGRES_PASSWORD WORKOUT_APP_PASSWORD WORKOUT_PG_PORT WORKOUT_WEB_PORT WORKOUT_ALLOWED_HOST
 if [ ! -f .env ]; then
   if docker volume inspect workout-postgres_workout_pg_data >/dev/null 2>&1; then
     echo "Ya existe un volumen. Recupera su .env original antes de continuar." >&2
     exit 1
   fi
-  command -v openssl >/dev/null || { echo "Se requiere openssl." >&2; exit 1; }
-  umask 077
   owner_password=$(openssl rand -hex 32)
   app_password=$(openssl rand -hex 32)
-  (set -C; printf 'POSTGRES_PASSWORD=%s\nWORKOUT_APP_PASSWORD=%s\nWORKOUT_PG_PORT=5433\n' "$owner_password" "$app_password" > .env)
+  (set -C; printf 'POSTGRES_PASSWORD=%s\nWORKOUT_APP_PASSWORD=%s\nWORKOUT_PG_PORT=5433\nWORKOUT_WEB_PORT=8517\nWORKOUT_ALLOWED_HOST=\n' "$owner_password" "$app_password" > .env)
   echo "Credenciales generadas en .env (privado)."
 fi
-docker compose up -d --wait --wait-timeout 180
+chmod 600 .env
+docker compose config --quiet
+docker compose build api
+docker compose up -d --wait --wait-timeout 180 postgres
+# Empty volumes run the migration at init. For a v1 installation take a
+# backup before the additive migration and never replace the existing volume.
+version=$(docker compose exec -T postgres psql -XAt -v ON_ERROR_STOP=1 -U workout_owner -d workout -c 'SELECT max(version) FROM workout.schema_migrations')
+case "$version" in
+  1) sh backup.sh
+     docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U workout_owner -d workout < sql/04-backend.sql ;;
+  2) ;;
+  *) echo "Versión de PostgreSQL de Workout inesperada. Revisa el volumen antes de continuar." >&2; exit 1 ;;
+esac
 docker compose exec -T postgres sh -ec '
   export PGPASSWORD="$POSTGRES_PASSWORD"
   psql -X -h 127.0.0.1 -U workout_owner -d workout -c "SELECT 1" >/dev/null
   export PGPASSWORD="$WORKOUT_APP_PASSWORD"
   exec psql -X -h 127.0.0.1 -U workout_app -d workout -v ON_ERROR_STOP=1
 ' < sql/90-verify.sql
-echo "PostgreSQL listo en $(docker compose port postgres 5432)."
+docker compose up -d --wait --wait-timeout 180 api
+sh access.sh initial
+port=$(docker compose port api "$(docker compose exec -T api printenv WORKOUT_WEB_PORT)")
+echo "Workout listo. Abre http://$port en el Mac mini."

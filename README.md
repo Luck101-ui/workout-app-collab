@@ -30,6 +30,10 @@ In active workouts, tap the RIR cell beside Reps to open the RiR keypad. Choose 
 
 In the set pad, Execution opens ROM and Focus for the current set. Choose a row to edit it. The right-hand controls stay in place while either list is open.
 
+## Mac mini server with PostgreSQL
+
+[Instalación en español](workout-postgres/README.md) · Download the entire branch, start Docker Desktop and run `sh workout-postgres/setup.sh` from the project root. This starts the web app, Python API and PostgreSQL together on a separate local origin. Existing SQLite installations are left intact.
+
 ## First run
 
 Use macOS with symlink support, Node 26 (tested with 26.13.1), npm and Python 3.14. Clone with Git so internal symlinks survive. No personal database, account, API key or signing identity is required for the browser.

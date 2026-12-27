@@ -15,6 +15,7 @@ services:
       - ./sql/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ./sql/02-catalogue.sql:/docker-entrypoint-initdb.d/02-catalogue.sql:ro
       - ./sql/03-app-role.sql:/docker-entrypoint-initdb.d/03-app-role.sql:ro
+      - ./sql/04-backend.sql:/docker-entrypoint-initdb.d/04-backend.sql:ro
       - ./sql/90-verify.sql:/docker-entrypoint-initdb.d/90-verify.sql:ro
     healthcheck:
       # Only the final server listens on TCP during first-time initialization.
@@ -22,5 +23,44 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
+  api:
+    build:
+      context: ..
+      dockerfile: workout-postgres/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: workout
+      PGUSER: workout_app
+      PGPASSWORD: ${WORKOUT_APP_PASSWORD:?Run setup.sh first}
+      WORKOUT_ALLOWED_HOST: ${WORKOUT_ALLOWED_HOST:-}
+      WORKOUT_WEB_PORT: "${WORKOUT_WEB_PORT:-8517}"
+    command: ["python", "server.py", "--postgres", "--container", "--port", "${WORKOUT_WEB_PORT:-8517}"]
+    ports:
+      - "127.0.0.1:${WORKOUT_WEB_PORT:-8517}:${WORKOUT_WEB_PORT:-8517}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import json,os,urllib.request
+          base = 'http://127.0.0.1:' + os.environ['WORKOUT_WEB_PORT']
+          with urllib.request.urlopen(base + '/api/health', timeout=5) as response:
+              state = json.load(response)
+              assert state['ok'] and state['storage'] == 'postgresql'
+          with urllib.request.urlopen(base + '/', timeout=5) as response:
+              assert b'workout-release' in response.read()
+      interval: 15s
+      start_period: 10s
+      timeout: 12s
+      retries: 8
 volumes:
   workout_pg_data:

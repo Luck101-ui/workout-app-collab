@@ -16,7 +16,7 @@ KINDS = {
     "plan": "plans", "phase": "phases", "equipment": "equipment",
     "weekly_plan": "weekly_plans", "gym": "gyms", "bodyweight": "bodyweights",
 }
-ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$")
+ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,127}$")
 
 
 def literal(value):
@@ -31,7 +31,7 @@ def document(value):
 
 
 def export(path, account, name):
-    if not ID.fullmatch(account):
+    if account == "owner" or not ID.fullmatch(account):
         raise ValueError("Invalid account ID")
     # Only accept a standalone, offline backup. Apple's SQLite may require
     # writable sidecars even for mode=ro on a clean WAL-mode backup.

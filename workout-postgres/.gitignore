@@ -6,6 +6,7 @@ private/
 !/sql/01-schema.sql
 !/sql/02-catalogue.sql
 !/sql/03-app-role.sql
+!/sql/04-backend.sql
 !/sql/90-verify.sql
 *.sqlite*
 *.db*

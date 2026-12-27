@@ -522,3 +522,9 @@ Source tag v352. Core, worker and manual use 20261227-training-now-1. Optional v
 Axo’s guided replies, Back and All help topics use a shaded gray cell with the conversation text color. Pressing a choice deepens its shading. The chat and contextual metric guide share the styling.
 
 Source tag v353. Core, manual and worker use 20261227-axo-gray-1. Optional viewer 20261219-shared-periods-viewer-1, help edition 1, web schema 8 and native schema 6 remain compatible. Validation covers web and UI checks, conversational help and offline upgrade from v352. The operations guide records publication and backup verification. Physical iPhone verification is pending.
+
+## v354 · 28 December 2026 · PostgreSQL server option for Mac mini
+
+Source tag v354 adds an opt-in Python backend for PostgreSQL 17, a Compose installer, owner enrollment and a Spanish setup guide. The installer upgrades the standalone PostgreSQL schema from 1 to 2 after backup. Web SQLite schema 8 and native schema 6 are unchanged. Web backups can be imported into separate suspended profiles. Existing deployments, device stores and time accounting remain untouched.
+
+Core, manual and worker stay at 20261227-axo-gray-1. Optional viewer stays at 20261219-shared-periods-viewer-1. Validation included the web checks, the project suite with 57 registered JavaScript failures, eight PostgreSQL integration tests, a Chrome login, API restart and replay, and a synthetic backup restore. Compose configuration was validated. The containers and target Mac mini still need an installation check. Source only, with no web, phone or Apple deployment.

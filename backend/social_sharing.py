@@ -124,7 +124,7 @@ def thread_list(c, me, mutual):
         WHERE sender=:me OR recipient=:me
     ), ranked AS (
         SELECT *, row_number() OVER (PARTITION BY peer ORDER BY created DESC,id DESC) AS rank,
-               sum(recipient=:me AND NOT opened) OVER (PARTITION BY peer) AS unread FROM messages
+               sum(CASE WHEN recipient=:me AND NOT opened THEN 1 ELSE 0 END) OVER (PARTITION BY peer) AS unread FROM messages
     ) SELECT peer,created,sender,snippet,kind,unread FROM ranked WHERE rank=1 ORDER BY created DESC,id DESC""", {'me':me})
     return [dict(r) for r in rows if r['peer'] in mutual]
 
@@ -150,7 +150,7 @@ def thread_page(c, me, peer, before):
             item['quoted'] = dict(quoted) if quoted else None
         if item['recipient']==me and not item['opened']:
             table = 'social_items' if item['card'] else 'social_replies'
-            c.execute('UPDATE '+table+' SET opened=1 WHERE id=?',(item['id'],))
+            c.execute('UPDATE '+table+' SET opened=true WHERE id=?',(item['id'],))
             item['opened'] = 1
         items.append(item)
     unread = c.execute('SELECT count(*) FROM social_messages WHERE sender=? AND recipient=? AND NOT opened',
@@ -164,7 +164,7 @@ class Sharing:
         self.live = {}
         self.workouts_together = {}
         self.catalog = {x['id']:x for x in json.loads(Path(__file__).with_name('seed_exercises.json').read_text())}
-        c.executescript(SCHEMA)
+        if not presence.accounts.postgres: c.executescript(SCHEMA)
 
     def end_together(self, person):
         for key in list(self.workouts_together):
@@ -307,7 +307,7 @@ class Sharing:
             key = data.get('key')
             require(key in ('inbox','venues','counts'), 'Unknown preference', 400)
             options[key] = boolean(data.get('enabled'), key)
-            c.execute('INSERT OR REPLACE INTO social_preferences VALUES(?,?,?,?)',(me,options['inbox'],options['venues'],options['counts']))
+            c.execute('INSERT INTO social_preferences VALUES(?,?,?,?) ON CONFLICT(person) DO UPDATE SET inbox=excluded.inbox,venues=excluded.venues,counts=excluded.counts',(me,bool(options['inbox']),bool(options['venues']),bool(options['counts'])))
             if not options['venues']:
                 self.live.pop(me, None)
         if action == 'checkin':
@@ -349,7 +349,7 @@ class Sharing:
                     rule['muted'] = boolean(data.get('enabled'),'Mute')
                 else:
                     rule['blocked'] = action == 'block'
-                c.execute('INSERT OR REPLACE INTO social_rules VALUES(?,?,?,?)',(me,peer,rule['muted'],rule['blocked']))
+                c.execute('INSERT INTO social_rules VALUES(?,?,?,?) ON CONFLICT(owner,peer) DO UPDATE SET muted=excluded.muted,blocked=excluded.blocked',(me,peer,bool(rule['muted']),bool(rule['blocked'])))
             if action == 'share':
                 require(peer in mutual and prefs(peer)['inbox'] and options['inbox'], 'Both friends must allow plan sharing.')
                 recent = c.execute('SELECT COUNT(*) FROM social_items WHERE sender=? AND created>?',(me,now-3600)).fetchone()[0]
@@ -387,13 +387,13 @@ class Sharing:
                 prior = c.execute('SELECT recipient,body,quote FROM social_replies WHERE sender=? AND nonce=?',
                                   (me,nonce)).fetchone()
                 if prior:
-                    require(tuple(prior)==(peer,body,quote), 'This reply identifier is already used.',409)
+                    require((prior['recipient'],prior['body'],prior['quote'])==(peer,body,quote), 'This reply identifier is already used.',409)
                 else:
                     recent = c.execute('SELECT count(*) FROM social_replies WHERE sender=? AND created>?',
                                        (me,now-3600)).fetchone()[0]
                     require(recent<120, 'Reply limit reached. Try again later.',429)
                     c.execute('INSERT INTO social_replies(id,sender,recipient,created,body,quote,nonce) VALUES(?,?,?,?,?,?,?)',
-                              (str(uuid.uuid4()),me,peer,now,body,quote,nonce))
+                              (str(uuid.uuid4()),me,peer,now,body,json.dumps(quote) if quote and self.presence.accounts.postgres else quote,nonce))
             extra.update(thread_page(c,me,peer,data.get('before')))
         if action in ('reports','resolve'):
             require(row['kind']=='owner')
@@ -405,12 +405,12 @@ class Sharing:
                 require(rec)
                 if choice=='Remove item':
                     require(rec['item'])
-                    c.execute("UPDATE social_items SET hidden=1,card='{}' WHERE id=?",(rec['item'],))
-                    c.execute("UPDATE social_replies SET hidden=1,body='' WHERE id=?",(rec['item'],))
+                    c.execute("UPDATE social_items SET hidden=true,card='{}' WHERE id=?",(rec['item'],))
+                    c.execute("UPDATE social_replies SET hidden=true,body='' WHERE id=?",(rec['item'],))
                 if choice=='Suspend sharing':
                     subject=rec['subject']
                     require(subject!=me)
-                    c.execute('UPDATE presence_people SET enabled=0,last_active=NULL WHERE id=?',(subject,))
+                    c.execute('UPDATE presence_people SET enabled=false,last_active=NULL WHERE id=?',(subject,))
                     c.execute('DELETE FROM presence_links WHERE owner=? OR viewer=?',(subject,subject))
                     c.execute('DELETE FROM presence_invites WHERE owner=?',(subject,))
                     c.execute('DELETE FROM training_partner_choices WHERE owner=? OR peer=?',(subject,subject))
@@ -430,7 +430,7 @@ class Sharing:
             key = ident(data.get('item'),'Plan')
             msg = c.execute('SELECT sender FROM social_items WHERE id=? AND recipient=? AND NOT hidden',(key,me)).fetchone()
             require(msg and msg['sender'] in mutual)
-            c.execute('UPDATE social_items SET opened=1,saved=max(saved,?) WHERE id=?',(action=='saved',key))
+            c.execute('UPDATE social_items SET opened=true,saved=(saved OR ?) WHERE id=?',(action=='saved',key))
         if action=='inbox':
             before = integer(data.get('before', 2**53-1), 'Cursor',1,2**53-1)
             page=[]
@@ -443,7 +443,7 @@ class Sharing:
             extra.update(items=page[:20],more=len(page)>20)
         # Older clients can only display shared plans.
         messages = data.get('messages') is True or action in ('threads','thread','reply')
-        source = 'social_messages' if messages else '(SELECT * FROM social_items WHERE NOT hidden)'
+        source = 'social_messages' if messages else '(SELECT * FROM social_items WHERE NOT hidden) AS visible'
         unread = sum(r['n'] for r in c.execute('SELECT sender,count(*) n FROM '+source+
                      ' WHERE recipient=? AND NOT opened GROUP BY sender',(me,))
                      if r['sender'] in mutual and not rules.get(r['sender'],{}).get('muted'))
@@ -483,7 +483,7 @@ class Sharing:
                 p['friends_count'] = c.execute('''SELECT COUNT(*) FROM presence_links a
                     JOIN presence_links b ON b.viewer=a.owner AND b.owner=a.viewer
                     JOIN presence_people q ON q.id=a.viewer
-                    JOIN spaces s ON s.id=q.space AND s.generation=q.generation AND s.active=1
+                    JOIN spaces s ON s.id=q.space AND s.generation=q.generation AND s.active
                     WHERE a.owner=?''', (key,)).fetchone()[0]
             live=self.live.get(key)
             if key in mutual and live and me in live['audience']:

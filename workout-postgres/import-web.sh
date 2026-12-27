@@ -16,4 +16,4 @@ tmp=$(mktemp "${TMPDIR:-/tmp}/workout-import.XXXXXXXX")
 trap 'rm -f "$tmp"' EXIT
 python3 -B export_web_sqlite.py "$source_file" --account "$2" --name "$3" > "$tmp"
 docker compose exec -T postgres psql -X -q -U workout_app -d workout -v ON_ERROR_STOP=1 < "$tmp"
-echo "Importación terminada. Cuenta inactiva hasta vincularla desde la API."
+echo "Importación terminada. En Alpha testers, emite un código y habilita el acceso de esta cuenta."

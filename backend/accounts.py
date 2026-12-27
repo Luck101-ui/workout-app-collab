@@ -18,6 +18,7 @@ CONSENT='alpha-2026-12-10-v1'
 ADMIN_KINDS=('owner','developer')
 PERSONAL_KINDS=('real','developer')
 class Accounts:
+    postgres = False
     def __init__(self, root, owner_db):
         self.root=Path(root); self.root.mkdir(parents=True,exist_ok=True,mode=0o700)
         self.path=self.root/'accounts.sqlite3'; self.owner_db=owner_db; self.lock=threading.RLock(); self.dbs={}
@@ -55,7 +56,7 @@ class Accounts:
         auth=headers.get('Authorization','')
         if not auth.startswith('Bearer ') or len(auth)>200:raise APIError(401,'access','Enter this account’s private access code.')
         digest=self.digest(auth[7:])
-        with self.connect() as c:r=c.execute('SELECT * FROM spaces WHERE token_hash=? AND active=1',(digest,)).fetchone()
+        with self.connect() as c:r=c.execute('SELECT * FROM spaces WHERE token_hash=? AND active',(digest,)).fetchone()
         if not r:raise APIError(401,'access','Access code is invalid or access has been suspended.')
         target=headers.get('X-Workout-Space','owner'); row=self.row(target)
         if not row['active']:raise APIError(403,'suspended','This account is suspended.')
@@ -63,7 +64,7 @@ class Accounts:
         generation=headers.get('X-Workout-Generation','1')
         if generation!=str(row['generation']):raise APIError(409,'generation','This demo was reset. Reopen it from Alpha testers; old changes will not sync.')
         return dict(r),row
-    def database(self,row):
+    def database(self,row,*,admin_read=False):
         if row['id']=='owner':return self.owner_db
         key=(row['id'],row['generation'])
         with self.lock:
@@ -79,7 +80,7 @@ class Accounts:
         return token
     def event(self,space,kind,detail=None,event_id=None,occurred=None):
         with self.connect() as c:
-            c.execute('INSERT OR IGNORE INTO events VALUES(?,?,?,?,?,?)',(event_id or str(uuid.uuid4()),space,kind,(occurred or now_iso())[:40],now_iso(),encode(detail or {})))
+            c.execute('INSERT INTO events VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING',(event_id or str(uuid.uuid4()),space,kind,(occurred or now_iso())[:40],now_iso(),encode(detail or {})))
             c.execute('DELETE FROM events WHERE space=? AND id NOT IN (SELECT id FROM events WHERE space=? ORDER BY received DESC LIMIT 2000)',(space,space))
     def context(self,actor,row):
         result={'account':self.public(row),'admin':actor['kind'] in ADMIN_KINDS,'consent_version':CONSENT}
@@ -110,10 +111,10 @@ class Accounts:
                     result={'code':token,'account':self.public(row)}
                 elif action=='access':
                     if type(payload.get('active')) is not bool:raise APIError(400,'input','Choose active or suspended.')
-                    with self.connect() as c:c.execute('UPDATE spaces SET active=? WHERE id=?',(int(payload['active']),id))
+                    with self.connect() as c:c.execute('UPDATE spaces SET active=? WHERE id=?',(payload['active'],id))
                 elif action=='reset':
                     if row['kind']!='demo':raise APIError(400,'demo','Only demo accounts can be reset.')
-                    with self.connect() as c:c.execute('UPDATE spaces SET generation=generation+1,setup=NULL,consent=NULL,last_seen=NULL,release=NULL,pending=NULL WHERE id=?',(id,))
+                    self.reset_demo(id)
                     result={'account':self.public(self.row(id))}
                 elif action=='restart-setup':
                     if row['kind']!='demo':raise APIError(400,'demo','Only demo setup can be restarted here.')
@@ -124,12 +125,14 @@ class Accounts:
                     with self.connect() as c:
                         self._insert(c,new,row['name']+' copy','demo')
                         c.execute('UPDATE spaces SET setup=?,consent=? WHERE id=?',(row['setup'],row['consent'],new))
-                    self.database(row).backup(self.root/new/'1'/'workouts.sqlite3')
+                        if self.postgres: self.copy_demo(c,row,new)
+                    if not self.postgres: self.database(row).backup(self.root/new/'1'/'workouts.sqlite3')
                     result={'account':self.public(self.row(new))}
                 elif action=='inspect':
                     with self.connect() as c:events=[dict(r) for r in c.execute('SELECT kind,occurred,received,detail FROM events WHERE space=? ORDER BY received DESC LIMIT 100',(id,))]
-                    result={'account':self.summary(row),'data':self.database(row).export(),'events':events}
+                    result={'account':self.summary(row),'data':self.database(row,admin_read=True).export(),'events':events}
                 elif action=='backup':
+                    if self.postgres: raise APIError(400,'backup','Run sh backup.sh on the Mac to back up all PostgreSQL accounts.')
                     dest=self.root/'backups'/f"{id}-{row['generation']}-{uuid.uuid4().hex}.sqlite3"
                     self.database(row).backup(dest)
                     with self.connect() as source,sqlite3.connect(str(dest)+'.accounts') as destination:source.backup(destination)
@@ -137,8 +140,12 @@ class Accounts:
                 else:raise APIError(400,'action','Unknown account action.')
             with self.connect() as c:c.execute('INSERT INTO audit(occurred,action,space,actor) VALUES(?,?,?,?)',(now_iso(),action,id,actor.get('id','owner')))
         return result
+    def reset_demo(self,id):
+        with self.connect() as c:
+            c.execute('UPDATE spaces SET generation=generation+1,setup=NULL,consent=NULL,last_seen=NULL,release=NULL,pending=NULL WHERE id=?',(id,))
+
     def summary(self,row):
-        s=self.database(row).state(); sessions=s.get('sessions',[])
+        s=self.database(row,admin_read=True).state(); sessions=s.get('sessions',[])
         return self.public(row)|{'workouts':sum(x.get('status')=='completed' and not x.get('deleted') for x in sessions)}
     def update(self,actor,row,payload):
         action=payload.get('action')

@@ -923,7 +923,12 @@ def preserve_omitted_effort(entity, original, current):
                     one[field] = previous[field]
 
 
+class StorageUnavailable(Exception):
+    """Retryable backend failure, with no private details exposed to clients."""
+
+
 class Database:
+    postgres = False
     def __init__(self, path, seed_path=None):
         self.path = Path(path).expanduser().resolve()
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -981,7 +986,7 @@ class Database:
         return template
 
     def _backfill_weekly_templates(self, con):
-        if not con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='weekly_plans'").fetchone():
+        if not self.postgres and not con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='weekly_plans'").fetchone():
             return
         for row in con.execute("SELECT snapshot FROM weekly_plans").fetchall():
             week = json.loads(row[0])
@@ -1144,9 +1149,21 @@ class Database:
         finally:
             con.close()
 
-    def state(self):
+    @contextmanager
+    def transaction(self, write=False):
         with self.connect() as con:
-            con.execute("BEGIN")
+            con.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+            yield con
+
+    def _record_mutation(self, con, values):
+        con.execute("INSERT INTO mutation_log VALUES (?,?,?,?,?,?)", values)
+
+    def save_import(self, con, batch_id, stamp, snapshot):
+        con.execute("INSERT INTO history_imports VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET "
+                    "updated_at=excluded.updated_at,snapshot=excluded.snapshot", (batch_id, stamp, snapshot))
+
+    def state(self):
+        with self.transaction() as con:
             result = {table: [json.loads(row[0]) for row in con.execute(f"SELECT snapshot FROM {table} ORDER BY id")] for table in KINDS.values()}
             from history_import import list_batches
             result["history_imports"] = list_batches(con)
@@ -1159,8 +1176,7 @@ class Database:
 
     def export(self):
         from history_import import list_batches
-        with self.connect() as con:
-            con.execute('BEGIN')
+        with self.transaction() as con:
             result = {table: [json.loads(row[0]) for row in con.execute(f"SELECT snapshot FROM {table} ORDER BY id")] for table in KINDS.values()}
             result.update(format='workout-export', schema_version=SCHEMA_VERSION, exported_at=now_iso(), history_imports=list_batches(con, full=True))
             return result
@@ -1194,8 +1210,7 @@ class Database:
             fingerprint = hashlib.sha256(encode(request).encode()).hexdigest()
         except (ValueError, TypeError):
             invalid("Mutation must contain finite JSON values")
-        with self.connect() as con:
-            con.execute("BEGIN IMMEDIATE")
+        with self.transaction(write=True) as con:
             previous = con.execute("SELECT payload_hash,response FROM mutation_log WHERE op_id=?", (op_id,)).fetchone()
             if previous is not None:
                 if previous["payload_hash"] != fingerprint:
@@ -1224,7 +1239,7 @@ class Database:
             if kind in {"gym", "equipment"} and not entity["archived"]:
                 key = lambda value: " ".join(value.split()).casefold()
                 table = KINDS[kind]
-                for other_row in con.execute(f"SELECT snapshot FROM {table} WHERE archived=0 AND id<>?", (entity["id"],)):
+                for other_row in con.execute(f"SELECT snapshot FROM {table} WHERE NOT archived AND id<>?", (entity["id"],)):
                     other = json.loads(other_row[0])
                     duplicate = key(other["name"]) == key(entity["name"])
                     if kind == "equipment" and entity.get("gym_id") and other.get("gym_id") == entity["gym_id"]:
@@ -1233,7 +1248,7 @@ class Database:
                     if duplicate and not unchanged_existing:
                         invalid("This equipment or gym already exists. Select the saved entry instead.")
             if kind == "equipment" and entity.get("gym_id"):
-                if not con.execute("SELECT 1 FROM gyms WHERE id=? AND archived=0", (entity["gym_id"],)).fetchone():
+                if not con.execute("SELECT 1 FROM gyms WHERE id=? AND NOT archived", (entity["gym_id"],)).fetchone():
                     invalid("Choose a saved gym for this equipment")
             if kind == "session":
                 if entity["source_plan_id"] is not None and entity["plan_snapshot"] is None:
@@ -1266,12 +1281,12 @@ class Database:
                 if entity["phase_id"] is not None and not con.execute("SELECT 1 FROM phases WHERE id=?", (entity["phase_id"],)).fetchone():
                     invalid("Choose a saved programming phase")
             if kind == "phase" and not entity["archived"]:
-                overlap = con.execute("SELECT id FROM phases WHERE id<>? AND archived=0 AND start_date<=? AND end_date>=? LIMIT 1", (entity["id"], entity["end_date"], entity["start_date"])).fetchone()
+                overlap = con.execute("SELECT id FROM phases WHERE id<>? AND NOT archived AND start_date<=? AND end_date>=? LIMIT 1", (entity["id"], entity["end_date"], entity["start_date"])).fetchone()
                 if overlap:
                     invalid("Phase dates overlap another active phase; adjust the dates first")
             entity.update(version=base + 1, updated_at=now_iso())
             self._write(con, kind, entity)
-            con.execute("INSERT INTO mutation_log VALUES (?,?,?,?,?,?)", (op_id, fingerprint, kind, entity["id"], entity["updated_at"], encode(entity)))
+            self._record_mutation(con, (op_id, fingerprint, kind, entity["id"], entity["updated_at"], encode(entity)))
             return {"entity": entity, "replayed": False}
 
     def _write(self, con, kind, entity):
