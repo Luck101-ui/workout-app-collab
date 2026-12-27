@@ -40,6 +40,12 @@ const {chromium} = require('playwright');
       const template={id:'fixture-long',name:'Bench practice + lower body strength',exercises,notes:'',folder:'',archived:false};
       const short={...template,id:'fixture-short',name:'Technique',exercises:exercises.slice(0,1)};
       const three={...short,id:'fixture-three',name:'Bench heavy',exercises:exercises.slice(0,3)};
+      const varied=three.exercises[0],baseSet=varied.sets[0];
+      three.exercises=[{...varied,sets:[
+        {...baseSet,id:'warm',type:'warmup',weight:20},
+        ...['first','second'].map(id=>({...baseSet,id,target_reps:{min:6,max:8},target_effort:{scale:'rir',value:0}})),
+        {...baseSet,id:'backoff',weight:30,reps:12}
+      ]},...three.exercises.slice(1)];
       const slots = [[3,template],[0,short],[0,template],[1,three]].map(([weekday,t],i)=>({id:'slot-'+i,weekday,template_id:t.id,template:t}));
       await WorkoutStore.save('weekly_plan',{id:'fixture-week',name:'Fixture week',pinned:true,archived:false,slots});
       await WorkoutStore.sync();
@@ -48,7 +54,6 @@ const {chromium} = require('playwright');
     const card=page.locator('[data-dashboard-module="training-week"]');
     const day=n=>card.locator('[data-focus-action=day][data-day="'+n+'"]');
     const preview=card.locator('.focus-day-preview');
-    const note=preview.locator('.history-more:visible');
     assert.equal(await day(3).getAttribute('aria-pressed'),'true');
     assert.equal(await day(3).getAttribute('aria-expanded'),'false');
     // Measure both directions in the live dashboard before the reduced-motion cases.
@@ -99,32 +104,33 @@ const {chromium} = require('playwright');
       assert.deepEqual((await sample()).days,expandedCells);
       await day(3).click();
       assert.equal(await card.evaluate(el=>el.getAnimations().filter(a=>a.id==='training-week-reveal').length),0);
-      const size=await card.evaluate(el=>[el.getBoundingClientRect().height,parseFloat(getComputedStyle(el).getPropertyValue('--dashboard-large-height'))]);
-      assert(Math.abs(size[0]-size[1])<=1,String(size));
-      const title=preview.locator('h4');
-      assert(await title.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1));
-      assert(await preview.locator('header').getByRole('button',{name:'Start workout'}).isVisible());
-      const headingBox=await title.boundingBox(),startBox=await preview.locator('header .primary').boundingBox();
-      assert(headingBox.x+headingBox.width<=startBox.x+1);
-      assert(Math.abs((headingBox.y+headingBox.height/2)-(startBox.y+startBox.height/2))<=1);
-      if(process.env.QA_OUT)await page.screenshot({path:process.env.QA_OUT+'/week-'+width+'.png'});
-      const count=await preview.locator('li:visible').count();
-      assert(count>0&&count<40,'visible exercise count '+count);
-      assert.equal(await note.innerText(),'+'+(40-count)+' more exercises');
-      const clipped=await preview.evaluate(el=>el.scrollHeight-el.clientHeight);
-      assert(clipped<=1,'single workout requires scrolling by '+clipped);
+      const title=preview.locator('h4'),rows=preview.locator('li');
+      assert.equal(await rows.count(),40);
+      assert.match(await rows.first().innerText(),/1 set · 40 kg · 8 reps/);
+      const heading=await title.boundingBox(),first=await rows.first().boundingBox();
+      const last=await rows.last().boundingBox(),start=await preview.getByRole('button',{name:'Start workout'}).boundingBox();
+      assert(heading.y+heading.height<=first.y+1);
+      assert(last.y+last.height<=start.y+1);
+      assert(start.width>=heading.width-1);
+      for(const part of [card,preview,title])assert(await part.evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1));
+      const longHeight=(await sample()).height;
+      await day(1).click();
+      assert.deepEqual(await preview.locator('li').first().locator('span').allTextContents(),[
+        '1 warm-up set · 20 kg · 8 reps','2 sets · 40 kg · 6–8 reps · 0 RIR','1 set · 30 kg · 12 reps'
+      ]);
+      const shortHeight=(await sample()).height;
+      assert(shortHeight<longHeight/2,'height follows selected workout');
+      const shortStart=await preview.getByRole('button',{name:'Start workout'}).boundingBox(),shortCard=await card.boundingBox();
+      assert(shortCard.y+shortCard.height-shortStart.y-shortStart.height<65,'no empty space below start');
+      await day(3).click();
     }
-    await note.click();
-    const dialog=page.getByRole('dialog',{name:'Bench practice + lower body strength'});
-    assert.equal(await dialog.locator('li').count(),40);
-    await dialog.locator('.sheet-grabber').click();
-    assert.equal(await day(3).getAttribute('aria-expanded'),'true');
     await day(0).click();
     assert.equal(await preview.locator('article').count(),2);
-    assert.equal(await preview.locator('article').first().locator('.history-more:visible').count(),0);
+    assert.equal(await preview.locator('li:visible').count(),41);
+    assert.equal(await preview.getByRole('button',{name:'Start workout'}).count(),2);
     await day(1).click();
     assert.equal(await preview.locator('li:visible').count(),3);
-    assert(await note.isHidden());
+
     await day(4).click();
     assert(await preview.getByRole('button',{name:'Start workout',exact:true}).isVisible());
     await preview.getByRole('button',{name:'Add workout',exact:true}).click();

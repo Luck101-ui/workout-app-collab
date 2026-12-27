@@ -38,7 +38,7 @@ function markup(m){
  const p=api.prefs(),d=p.dashboard;
  if(m.type==='dashboard-widget-detail'){
   const body=m.presetId===d.activePresetId&&d.modules.includes(m.widgetId)?`<div class="dashboard-full-widget basic-distribution">${api.widget(m.widgetId)}</div>`:'<p>This dashboard has changed. Close this view and reopen the widget.</p>';
-  return api.sheet(label(m.widgetId),body,'',true,'',m.widgetId==='training-week'?'training-week-detail':'');
+  return api.sheet(label(m.widgetId),body,'',true);
  }
  if(m.type!=='dashboard-merge')return null;
  const items=candidates(p,m.groupId),stale=m.original!==fingerprint(d),valid=!stale&&m.widgets.every(id=>items.some(w=>w.id===id))&&m.widgets[0]!==m.widgets[1];

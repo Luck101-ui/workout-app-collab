@@ -70,7 +70,6 @@
 .dashboard-full-widget{min-width:0}
 .dashboard-full-widget .basic-card{margin:0}
 .dashboard-full-widget .dashboard-module-body{display:block}
-.sheet.training-week-detail{height:var(--training-week-detail-height,var(--dashboard-medium-height))}
 @media(max-width:359px){.dashboard-merge-part{padding-inline:12px}.dashboard-merge-part .focus-heading h2{flex-basis:100%}.dashboard-merge-part .focus-heading .focus-lift-title{min-height:32px}.dashboard-merge-part .focus-heading .dashboard-merge-expand{margin-left:auto}.merge-weekly-bars{gap:3px}}
 @media(min-width:760px){.workout-dashboard .dashboard-merge-parts{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}}
 

@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261227-linked-week-3';
+const APP_RELEASE='20261227-content-week-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -803,14 +803,10 @@ function fitWidgetGrid(grid,nav){
   const name='--dashboard-'+size+'-height',value=height.toFixed(6)+'px';
   if(grid.style.getPropertyValue(name)!==value)grid.style.setProperty(name,value);
  }
- if(grid.closest('.workout-dashboard')){
-  const modalRoot=$('#modal-root'),height=grid.style.getPropertyValue('--dashboard-large-height');
-  if(modalRoot.style.getPropertyValue('--training-week-detail-height')!==height)modalRoot.style.setProperty('--training-week-detail-height',height);
- }
+
 }
 function layoutDashboardCharts({grid,nav}){
  fitWidgetGrid(grid,nav);
- window.WorkoutFocusWidgets.fitTrainingWeek(grid);
  if(grid.matches('.profile-widget-grid'))window.WorkoutProfileWidgets.layoutControls(grid);
  for(const card of grid.querySelectorAll(':scope>.dashboard-module'))pinDashboardControls(card);
  window.WorkoutCoreAnalytics.layoutWeeklyCharts(grid);

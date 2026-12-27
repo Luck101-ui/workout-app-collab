@@ -5917,16 +5917,6 @@
         "static/style.css"
       ]
     },
-    "focus-set-count": {
-      "definitions": [
-        "static/focus-widgets.css"
-      ],
-      "owner": "ui.analytics",
-      "references": [
-        "static/focus-widgets.css",
-        "static/focus-widgets.js"
-      ]
-    },
     "focus-week": {
       "definitions": [
         "static/focus-widgets.css",
@@ -7031,7 +7021,6 @@
         "static/element-help.css",
         "static/flourish-studio.css",
         "static/focus-widgets.css",
-        "static/focus-widgets.js",
         "static/friend-profile.css",
         "static/groups.css",
         "static/library-browser.css",
@@ -8026,7 +8015,6 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
-        "static/focus-widgets.js",
         "static/style.css"
       ]
     },
@@ -8093,7 +8081,6 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
-        "static/focus-widgets.js",
         "static/style.css"
       ]
     },
@@ -16184,7 +16171,6 @@
     },
     "sheet": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/effort.css",
         "static/element-help.css",
         "static/groups.css",
@@ -16201,7 +16187,6 @@
         "static/axo-drawer.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
         "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/effort.css",
@@ -17493,16 +17478,6 @@
         "static/style.css"
       ]
     },
-    "training-week-detail": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.sheet",
-      "references": [
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js"
-      ]
-    },
     "truncate": {
       "definitions": [
         "static/style.css"
@@ -17559,7 +17534,6 @@
         "static/element-help.css",
         "static/element-help.js",
         "static/exercise-analytics.js",
-        "static/focus-widgets.js",
         "static/friend-presence.js",
         "static/friend-profile.js",
         "static/group-proposals.js",
@@ -19466,7 +19440,7 @@
   },
   "components": {
     "ui.analytics": {
-      "classCount": 194,
+      "classCount": 193,
       "classes": [],
       "consumers": [
         "static/adaptive-ui.js",
@@ -19706,7 +19680,6 @@
         "static/exercise-analytics.js",
         "static/exercise-records.js",
         "static/focus-widgets.css",
-        "static/focus-widgets.js",
         "static/friend-profile.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -20155,7 +20128,7 @@
       ]
     },
     "ui.sheet": {
-      "classCount": 22,
+      "classCount": 21,
       "classes": [
         "sheet",
         "sheet-header",
@@ -20189,7 +20162,6 @@
         "static/chat-viewport.js",
         "static/classification.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
         "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/disciplines.js",
@@ -20716,12 +20688,10 @@
       "static/widget-editor.js"
     ],
     "--dashboard-large-height": [
-      "static/app.js",
       "static/needs-widgets.css",
       "static/style.css"
     ],
     "--dashboard-medium-height": [
-      "static/dashboard-merge.css",
       "static/style.css"
     ],
     "--dashboard-radar-label-size": [
@@ -21202,10 +21172,6 @@
     ],
     "--toolbar-shade": [
       "static/style.css"
-    ],
-    "--training-week-detail-height": [
-      "static/app.js",
-      "static/dashboard-merge.css"
     ],
     "--value": [
       "static/style.css"
