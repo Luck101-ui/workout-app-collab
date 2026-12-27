@@ -415,16 +415,7 @@
     if(!current||current.topic==='draft')return `<div class="ask-welcome">${window.WorkoutElementHelp.axoFace}<h2>Axo Quick Help</h2><p>Rule-based answers to training questions and using the app.</p>${more?'':questionList()}</div>`;
     const past=(current.past||[]).map(item=>user(item.question)+(item.answer?`<p>${host.esc(item.answer)}</p>`:'')).join('');
     let body='';
-    if(current.topic==='guide'){
-      const trail=current.guideTrail||[];
-      const step=trail.at(-1)||{node:guide.root()};
-      const earlier=trail.slice(0,-1).filter(turn=>turn.node.page==='answer');
-      if(earlier.length){
-        body='<details><summary>Earlier help answers ('+earlier.length+')</summary>'+
-          earlier.map(turn=>user(turn.prompt||guide.view(turn.node).title)+'<p>'+host.esc(guide.view(turn.node).lines.join(' '))+'</p>').join('')+'</details>';
-      }
-      body+=user(step.prompt||current.prompt||titles.guide)+guide.markup(step.node,trail.length>1);
-    }
+    if(current.topic==='guide')body=guide.transcript(current);
     if(current.topic==='pro')body=user(current.prompt||titles.pro)+window.WorkoutSubscriptions.planGuide(current.proPlan);
     if(current.topic==='routine')body=routine(replies);
     if(current.topic==='today')body=today(replies);
@@ -521,7 +512,10 @@
     if(!old)return;
     // Replace only the thread and replies. Keep the live keyboard, header and tab bar mounted.
     const replies=[], section=old.querySelector('.ask-thread');
-    section.innerHTML=conversation(replies);
+    window.WorkoutAxoReplies.finish(section);
+    const log=section.querySelector('[data-guide-log]');
+    if(kind==='guideNext' && log)guide.append(log,current);
+    else section.innerHTML=conversation(replies);
     const previous=old.querySelector('.ask-footer');
     const box=previous.querySelector('.ask-composer');
     const area=box.querySelector('textarea');
@@ -539,6 +533,32 @@
       if(more)transition(previous.querySelector('.ask-prompts'));
       box.firstElementChild.focus({preventScroll:true});
       return;
+    }
+    if(current?.topic==='guide' && ['guideNext','guideNew','topic'].includes(kind)){
+      guide.play(section.querySelector('[data-guide-log]'));
+      return;
+    }
+    // Only new conversational prose is typed. Editing a previous choice and
+    // opening a card or a saved chat retain their existing interaction model.
+    if(['send','topic','goal','days','single','equipment','sets','why','plan','explain'].includes(kind)){
+      const turn=section.querySelector('.ask-turn');
+      if(turn){
+        const children=[...turn.children];
+        const lastBubble=children.findLastIndex(el=>el.matches('.ask-answer,.ask-review'));
+        const latest=children.slice(lastBubble+1);
+        const blocks=kind==='explain' && turn.querySelector('.ask-card')
+          ? [...turn.querySelectorAll('.ask-info p')]
+          : latest.filter(el=>el.matches('p'));
+        if(!blocks.length && current.topic==='pro'){
+          const question=turn.querySelector('.axo-plan-guide > p');
+          if(question)blocks.push(question);
+        }
+        if(blocks.length){
+          const after=latest.filter(el=>!blocks.includes(el)&&!el.contains(blocks[0]));
+          window.WorkoutAxoReplies.write(section,blocks,after);
+          return;
+        }
+      }
     }
     const inline=['slot','explain','detail','why'].includes(kind);
     if(inline&&selected)selected.focus({preventScroll:true});
@@ -604,8 +624,9 @@
   // Save plain text in reading order. Only the live turn can carry actions.
   function previousTurns(){
     if(current.topic==='draft')return [];
-    if(current.topic==='guide')return (current.guideTrail||[]).filter(step=>step.node.page==='answer')
-      .map(step=>({question:step.prompt||guide.view(step.node).title,answer:guide.view(step.node).lines.join(' ')}));
+    if(current.topic==='guide')return guide.turns(current)
+      .map(turn=>({question:turn.prompt,answer:[turn.title,...turn.lines].join(' ')}));
+    window.WorkoutAxoReplies.finish(live()?.querySelector('.ask-thread'));
     const turns=[];
     const nodes=live()?.querySelectorAll('.ask-turn > :is(p,.ask-answer,.ask-summary,.ask-card),.ask-review summary');
     for(const node of nodes||[]){
@@ -648,7 +669,7 @@
     if(node && !(intent.topic==='sets' && /sets and reps/i.test(text))){
       if(current)current.draft='';else blankDraft='';
       if(!inside){ask({topic:'guide'},text);guide.refresh();}
-      moveGuide(node,text);
+      moveGuide(node,text,inside?'next':'start');
       return;
     }
     if(current)current.draft='';else blankDraft='';
@@ -674,21 +695,17 @@
   }
 
 
-  function moveGuide(node,prompt){
-    current.guideTrail||=[{node:guide.root()}];
-    if(node.page==='home')current.guideTrail=[{node,prompt}];
-    else current.guideTrail.push({node,prompt});
+  function moveGuide(node,prompt,action='next'){
+    guide.record(current,node,prompt,action);
     more=false;
     remember();
-    redraw('topic');
-    live()?.querySelector('[data-guide-heading]')?.focus({preventScroll:true});
+    redraw(action==='start'?'guideNew':'guideNext');
   }
   async function handle({kind,value,id,row}) {
     if(kind==='guide' && current?.topic==='guide'){
       if(value==='back'){
-        current.guideTrail?.pop();
-        remember();redraw('topic');
-        live()?.querySelector('[data-guide-heading]')?.focus({preventScroll:true});
+        const prior=current.guideTrail?.at(-2);
+        if(prior)moveGuide(prior.node,'Back','back');
       }else{
         const target=guide.choice(current.guideTrail?.at(-1)?.node,value);
         if(target)moveGuide(target.node,target.label);
@@ -720,7 +737,10 @@
       else begin(value);
       if(value==='recap')current.sessionId=latest()?.id;
       if(value==='today')current.workout=host.active()?.name||plans()[0]?.name;
-      if(value==='guide')guide.refresh();
+      if(value==='guide'){
+        guide.record(current,guide.root(),titles.guide,'start');
+        guide.refresh();
+      }
     }else if(!current)return;
     else if(kind==='save'){
       const thread=current;

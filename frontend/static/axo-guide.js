@@ -87,7 +87,7 @@
       return {title,lines,options,common:bank.featured.map(id=>button(topic(id).question||topic(id).title,read(id)))};
     }
     if(page==='branch' && Object.hasOwn(branches,branch)){
-      title=branches[branch];
+      title={tour:'Which walkthrough would you like?',how:'Which part of the app are you using?',meaning:'Where did you see the term?',missing:'Where were you looking?'}[branch];
       if(branch==='tour') bank.tours.forEach(tour=>options.push(button(tour.title,{page:'tour',tour:tour.id,step:0})));
       else for(const group of new Set(bank.topics.map(t=>t.group)))options.push(button(group,{page:'group',branch,group}));
     }else if(page==='tour' && bank.tours.find(t=>t.id===node.tour)?.steps[node.step]){
@@ -97,7 +97,7 @@
       else options.push(button('Finish walkthrough',root()));
       options.push(button('More about '+current.title,read(current.id)));
     }else if(page==='group'){
-      title=group;
+      title=branch==='how'?'What would you like to use?':branch==='missing'?'Which value is missing?':'Which metric would you like explained?';
       for(const t of bank.topics.filter(t=>t.group===group))options.push(button(t.title,read(t.id,branch)));
     }else if(page==='answer'&&topic(id)){
       const t=topic(id);
@@ -148,16 +148,64 @@
     const page=view(node);
     return [...page.options,...(page.common||[])].find(item=>JSON.stringify(item.node)===value);
   }
-  function markup(node,back){
-    const page=view(node);
+  const reply=(node,prompt)=>{
+    const {title,lines}=view(node);
+    return {prompt,title,lines};
+  };
+  function turns(state){
+    if(state.guideLog?.length)return state.guideLog;
+    // Older conversations saved their current route and the path leading to it.
+    if(state.guideTrail?.length)return state.guideTrail.map(step=>reply(step.node,step.prompt||'Help me use the app'));
+    return [reply(root(),state.prompt||'Help me use the app')];
+  }
+  function record(state,node,prompt,action){
+    if(!state.guideLog)state.guideLog=action==='start'?[]:turns(state);
+    const trail=state.guideTrail||=[];
+    if(action==='back')trail.pop();
+    else if(node.page==='home')trail.splice(0,trail.length,{node,prompt});
+    else {
+      if(!trail.length)trail.push({node:root()});
+      trail.push({node,prompt});
+    }
+    state.guideLog.push(reply(node,prompt));
+  }
+  function turnMarkup(turn,page,back){
     const control=(label,value)=>window.WorkoutUI.button({action:'ask-axo',html:esc(label),variant:'secondary',
       attributes:'data-kind="guide" data-value="'+esc(value)+'"'});
     const choices=items=>'<div data-guide-choices>'+items.map(item=>control(item.label,JSON.stringify(item.node))).join('')+'</div>';
-    const manual=node?.page==='search' && !node.ids?.length?'<a href="'+esc(manualURL)+'" target="_blank" rel="noopener">Search the app manual</a>':'';
-    return '<section data-axo-guide><h3 data-guide-heading tabindex="-1">'+esc(page.title)+'</h3>'+
-      page.lines.map(line=>'<p>'+esc(line)+'</p>').join('')+choices(page.options)+manual+
-      (page.common?'<h4>Common questions</h4>'+choices(page.common):'')+
-      (node?.page && node.page!=='home'?'<nav aria-label="Help navigation">'+(back?control('Back','back'):'')+control('All help topics','home')+'</nav>':'')+'</section>';
+    let actions='';
+    if(page){
+      actions=choices(page.options);
+      if(page.common)actions+='<h4>Common questions</h4>'+choices(page.common);
+      if(page.options.length===0 && !page.common)actions+='<a href="'+esc(manualURL)+'" target="_blank" rel="noopener">Search the app manual</a>';
+      if(back)actions+='<nav aria-label="Help navigation">'+control('Back','back')+control('All help topics','home')+'</nav>';
+    }
+    return '<div class="ask-answer"><span>'+esc(turn.prompt)+'</span></div>'+
+      '<section '+(page?'data-axo-guide':'data-guide-history')+'><h3 data-guide-heading tabindex="-1">'+esc(turn.title)+'</h3>'+
+      turn.lines.map(line=>'<p>'+esc(line)+'</p>').join('')+(page?'<div data-guide-actions>'+actions+'</div>':'')+'</section>';
   }
-  window.WorkoutAxoGuide={markup,choice,view,resolve,fromEntry,refresh,root,edition:()=>bank.edition};
+  function latestMarkup(state){
+    const node=state.guideTrail?.at(-1)?.node||root();
+    return turnMarkup(turns(state).at(-1),view(node),node.page!=='home');
+  }
+  function transcript(state){
+    return '<div data-guide-log>'+turns(state).slice(0,-1).map(t=>turnMarkup(t)).join('')+latestMarkup(state)+'</div>';
+  }
+  function append(log,state){
+    window.WorkoutAxoReplies.finish(log);
+    const previous=log.querySelector('[data-axo-guide]');
+    if(previous){
+      previous.querySelector('[data-guide-actions]')?.remove();
+      previous.removeAttribute('data-axo-guide');
+      previous.setAttribute('data-guide-history','');
+    }
+    log.insertAdjacentHTML('beforeend',latestMarkup(state));
+  }
+  function play(log){
+    const active=log.querySelector('[data-axo-guide]');
+    const heading=active.querySelector('h3');
+    if(!document.activeElement?.matches('textarea,input')){active.tabIndex=-1;active.focus({preventScroll:true});}
+    window.WorkoutAxoReplies.write(log,[heading,...active.querySelectorAll(':scope > p')],[active.querySelector('[data-guide-actions]')]);
+  }
+  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,fromEntry,refresh,root,edition:()=>bank.edition};
 })();

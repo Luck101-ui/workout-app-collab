@@ -62,6 +62,7 @@ const {chromium} = require('playwright');
     await viewport(470);
     await field.press('Enter');
     await page.locator('.ask-turn').waitFor();
+    await page.waitForFunction(()=>!document.querySelector('.ask-thread [aria-busy=true]'));
     assert.match(await page.locator('.ask-thread').innerText(),/reserve/);
     await page.waitForTimeout(250);
     await capture('axo-keyboard');
