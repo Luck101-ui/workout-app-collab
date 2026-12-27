@@ -45,7 +45,7 @@ function canViewPost(s,p){
 }
 function activityFeed(s,max=20){
  const muted=new Set(s.feedHiddenGroups||[]),seen=new Set();
- return s.posts.filter(p=>p.kind==='workout'&&Array.isArray(p.snapshot?.exercises)&&canViewPost(s,p)&&(!p.groupId||!muted.has(p.groupId))&&Number.isFinite(Date.parse(p.createdAt)))
+ return s.posts.filter(p=>p.authorId!==s.actorId&&p.kind==='workout'&&Array.isArray(p.snapshot?.exercises)&&canViewPost(s,p)&&(!p.groupId||!muted.has(p.groupId))&&Number.isFinite(Date.parse(p.createdAt)))
  .sort((a,b)=>Date.parse(b.updatedAt||b.createdAt)-Date.parse(a.updatedAt||a.createdAt)||Number(!!a.groupId)-Number(!!b.groupId)||a.id.localeCompare(b.id))
  .filter(p=>{const key=p.kind==='workout'&&p.snapshot?.sessionId?`${p.authorId}:workout:${p.snapshot.sessionId}`:p.id;if(seen.has(key))return false;seen.add(key);return true;})
  .sort((a,b)=>Date.parse(activityTime(b))-Date.parse(activityTime(a))||Date.parse(b.createdAt)-Date.parse(a.createdAt)||a.id.localeCompare(b.id))
