@@ -88,14 +88,12 @@
     },
     "active-bar": {
       "definitions": [
-        "static/accounts.css",
         "static/motion.css",
         "static/style.css",
         "static/themes.css"
       ],
       "owner": "ui.page",
       "references": [
-        "static/accounts.css",
         "static/app.js",
         "static/ask-axo.js",
         "static/gestures.js",
@@ -11051,7 +11049,6 @@
       ],
       "owner": "ui.utility",
       "references": [
-        "static/accounts.css",
         "static/accounts.js",
         "static/activity-feed.js",
         "static/analytics/basic-ui.js",
@@ -14856,7 +14853,6 @@
       ],
       "owner": "ui.utility",
       "references": [
-        "static/accounts.css",
         "static/accounts.js",
         "static/adaptive-ui.js",
         "static/adaptive.js",

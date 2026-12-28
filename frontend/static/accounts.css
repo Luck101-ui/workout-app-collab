@@ -17,5 +17,3 @@ body > .alpha-space-banner {
  padding-top: calc(var(--safe-top) + 8px);
 }
 body:has(> .alpha-space-banner):not(:has(.onboarding-account)) #app > .screen:not(.editor) { padding-top: 0; }
-/* A scheduled workout already has its resume control on the selected day. */
-#app:has([aria-label="Today"] [data-dashboard-module="training-week"] [data-action="resume"]) > .active-bar { display: none; }

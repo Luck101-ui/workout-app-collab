@@ -70,6 +70,20 @@ await p.screenshot({path:dir+'/today-week.png'});
 await workout.getByRole('button',{name:'Start workout'}).click();
 await p.locator('.active-workout').waitFor();
 await p.reload();
+const bottomResume=p.locator('#app > .active-bar[data-action=resume]');
+for(const layout of ['pill','bar']){
+ await p.evaluate(layout=>{
+  const settings=JSON.parse(localStorage.getItem('workout.settings'));
+  localStorage.setItem('workout.settings',JSON.stringify({...settings,resumeLayout:layout}));
+ },layout);
+ await p.reload();
+ await week.getByRole('button',{name:'Resume workout'}).waitFor();
+ assert(await bottomResume.isVisible());
+ assert.equal(await bottomResume.evaluate(el=>el.classList.contains('resume-dock')),layout==='bar');
+ await bottomResume.click();
+ await p.locator('.active-workout').waitFor();
+}
+await p.reload();
 await week.getByRole('button',{name:'Resume workout'}).click();
 await p.locator('.active-workout').waitFor();
 assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,native,evidence:dir,checks:'single flow, quiz keep choice, goals/focus caps, starters, tool override, removal, responsive geometry, apply, record preservation, offline, draft resume'}));

@@ -546,3 +546,9 @@ Core, manual and worker use 20261229-shared-week-2. Optional viewer 20261219-sha
 Focused Today uses the shared toolbar button styling for its single Settings gear. It has a circular shaded background, the same theme foreground and icon size as Social, and a 44-pixel tap target. The phone-width browser test compares the computed foreground, shade, dimensions and icon size on Today and Social. A v357 offline upgrade retained the active session and queued edit through sync.
 
 Core, manual and worker use 20261229-today-gear-1. Optional viewer 20261219-shared-periods-viewer-1, help edition 1, web schema 8 and native schema 6 continue. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v359 · 29 December 2026 · Bottom Resume control on Today
+
+An active workout shows the selected floating pill or slim bottom bar on Focused Today, including when the expanded Training week card also offers Resume workout. Both controls use the existing active-session action. Core, manual and worker use 20261229-today-resume-1. Optional viewer 20261219-shared-periods-viewer-1 and help edition 1 continue. Web schema 8, native schema 6 and saved preferences remain compatible.
+
+Validation covers the web and UI checks, tapping both bottom layouts and the day-card action after reload, and upgrading from v358 with an active session and queued offline edit. The operations guide records actual deployment and backup verification. Physical iPhone acceptance is pending.
