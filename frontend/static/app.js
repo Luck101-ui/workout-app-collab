@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261228-today-week-4';
+const APP_RELEASE='20261229-shared-week-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -333,13 +333,16 @@ function dashboardDestination(layout){
   return surface.innerHTML;
  }finally{dashboardSample=null;}
 }
+function dashboardCard(m,editing,modules,options={}){
+ return `<article class="dashboard-module ${m.merged?'dashboard-merged':''} dashboard-size-${m.size}" data-dashboard-module="${m.id}" aria-label="${esc(m.name)}" ${editing?`data-reorder-key="${m.id}"`:''}>${editing?dashboardArrangementControls(m,modules):''}${m.merged?window.WorkoutDashboardMerge.parts(m):dashboardWidgetMarkup(m.id,{size:m.size,...options})}</article>`;
+}
 function dashboardMarkup(){
  const p=prefs(),D=window.WorkoutDashboard,G=window.WorkoutGroupsUI,editing=!!state.dashboardEditing,focus=G.dashboardFocus(),chosen=D.dashboardUnits(p.layoutEdition===1?{...p.dashboard,modules:p.dashboard.modules.filter(id=>{
   const feature=D.modules.find(widget=>widget.id===id)?.feature;
   return !feature||p[feature]!==false;
  })}:p.dashboard),modules=chosen.filter(m=>m.placement!=='header');
 
- return `${trainingHeader()}<section class="workout-dashboard ${editing?'is-editing':''}" aria-label="Training dashboard" ${focus?`data-goal-focus="${esc(focus.goal.id)}"`:''}>${focus?G.goalBar():''}${G.goalFocusPanel(focus)}${G.goalExercisePanel(focus)}<div class="dashboard-modules basic-distribution" ${editing?'data-reorder-list="dashboard"':''}>${modules.map(m=>`<article class="dashboard-module ${m.merged?'dashboard-merged':''} dashboard-size-${m.size}" data-dashboard-module="${m.id}" aria-label="${esc(m.name)}" ${editing?`data-reorder-key="${m.id}"`:''}>${editing?dashboardArrangementControls(m,modules):''}${m.merged?window.WorkoutDashboardMerge.parts(m):dashboardWidgetMarkup(m.id,{size:m.size})}</article>`).join('')||(chosen.some(m=>m.placement==='header')?'':`<div class="empty compact"><p>No widgets added.</p>${button('training-customise','Customise dashboard')}</div>`)}${window.WorkoutBasicAnalyticsUI.renderDialog(all('sessions'),all('exercises'),true)}</div>${!focus?`<div class="dashboard-review-footer">${button('weekly-review','Weekly review','text-button')}</div>`:''}${!focus?window.WorkoutSetupPreview.guidanceCard(p,all('weekly_plans').some(w=>!w.archived)):''}</section>`;
+ return `${trainingHeader()}<section class="workout-dashboard ${editing?'is-editing':''}" aria-label="Training dashboard" ${focus?`data-goal-focus="${esc(focus.goal.id)}"`:''}>${focus?G.goalBar():''}${G.goalFocusPanel(focus)}${G.goalExercisePanel(focus)}<div class="dashboard-modules basic-distribution" ${editing?'data-reorder-list="dashboard"':''}>${modules.map(m=>dashboardCard(m,editing,modules)).join('')||(chosen.some(m=>m.placement==='header')?'':`<div class="empty compact"><p>No widgets added.</p>${button('training-customise','Customise dashboard')}</div>`)}${window.WorkoutBasicAnalyticsUI.renderDialog(all('sessions'),all('exercises'),true)}</div>${!focus?`<div class="dashboard-review-footer">${button('weekly-review','Weekly review','text-button')}</div>`:''}${!focus?window.WorkoutSetupPreview.guidanceCard(p,all('weekly_plans').some(w=>!w.archived)):''}</section>`;
 }
 
 // Keep an expanded dashboard chart current without replacing its sheet or controls.
@@ -600,7 +603,12 @@ function syncDescription() {
 function syncNeedsAttention() { const s=state.store;return !!(s?.saveError||s?.conflict||(syncUiEnabled()&&(s?.pending||s?.error||(!s?.online&&(!window.WorkoutNative||window.WorkoutNative.syncConfigured?.()))))); }
 function syncMarkup() { return button('sync-options',`${icon(state.store?.online?'cloud':'offline')}<span>${esc(syncDescription())}</span>`,'sync-line'+(state.store?.conflict?' problem':''),`data-sync-line ${syncNeedsAttention()?'':'hidden'}`); }
 function profileIndicator() { return iconButton('profile-open','profile','Profile'); }
-function mainHeaderActions() { return `${profileIndicator()}${iconButton('settings','settings','Settings')}`; }
+function mainHeaderActions() {
+ if(window.WorkoutSetupApplication.focused(prefs())){
+  if(['history','axo'].includes(state.tab))return '';
+  if(state.tab==='start')return iconButton('settings','settings','Settings');
+ }
+ return `${profileIndicator()}${iconButton('settings','settings','Settings')}`; }
 function updateSync() {
  $$('[data-sync-line]').forEach(el=>{el.innerHTML=`${icon(state.store?.online?'cloud':'offline')}<span>${esc(syncDescription())}</span>`;el.hidden=!syncNeedsAttention();el.classList.toggle('problem',!!state.store?.conflict);});
  $$('[data-sync-icon]').forEach(el=>{el.innerHTML=icon(state.store?.online?'cloud':'offline');el.setAttribute('aria-label',syncDescription());el.setAttribute('title',syncDescription());el.classList.toggle('attention',syncNeedsAttention());});
@@ -982,8 +990,9 @@ function renderStart() {
  const p=prefs();
  if(window.WorkoutSetupApplication.focused(p)){
   const last=sessions()[0];
-  return topBar('Today')+syncMarkup()+'<section class="workout-dashboard" aria-label="Today"><article class="dashboard-module" data-dashboard-module="training-week">'+window.WorkoutFocusWidgets.render('training-week',{size:'today'})+'</article>'+
-   window.WorkoutSetupPreview.guidanceCard(p,all('weekly_plans').some(plan=>!plan.archived))+
+  const week=window.WorkoutDashboard.modules.find(m=>m.id==='training-week');
+  return topBar('Today')+syncMarkup()+'<section class="workout-dashboard" aria-label="Today"><div class="dashboard-modules basic-distribution">'+
+   dashboardCard(week,false,[week],{today:true})+'</div>'+
    (last?'<h2 class="history-month">Last workout</h2>'+historyCard(last):'')+'</section>';
  }
  const planner=window.WorkoutPlanningUI,view=planner?.getView();if(view==='dashboard')return dashboardMarkup();

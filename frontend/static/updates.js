@@ -2,7 +2,7 @@
    Navigation is explicit and waits for local saves; personal storage is untouched. */
 (()=>{
 'use strict';
-const REVISION='20261228-today-week-4';
+const REVISION='20261229-shared-week-2';
 const CHECK_INTERVAL=60000;
 let registrationPromise=null,maintaining=null,checking=null,lastCheck=-Infinity,listening=false;
 let readyVersion=null,hasVerifiedRelease=false,requestSequence=0,verifiedSequence=0,applying=false;

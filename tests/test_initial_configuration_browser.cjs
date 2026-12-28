@@ -31,7 +31,14 @@ await p.getByText('See everything',{exact:true}).click();
 await p.locator('[data-action=onboarding-v2-apply]').click();
 await p.getByRole('heading',{name:'Today',exact:true}).waitFor();
 assert.deepEqual(await p.locator('.nav-item .nav-label').allTextContents(),['Today','History','Axo','Social']);
-assert(await p.getByRole('heading',{name:'Your starting guide'}).isVisible());
+assert.equal(await p.getByRole('heading',{name:'Your starting guide'}).count(),0);
+const headerActions=p.locator('#app>.screen>.page-top>.header-actions');
+for(const [tab,count] of [['history',0],['axo',0],['groups',2],['start',1]]){
+ await p.locator('.bottom-nav [data-tab="'+tab+'"]').click();
+ await p.waitForFunction(key=>document.querySelector('.bottom-nav [aria-current=page]')?.dataset.tab===key,tab);
+ assert.equal(await headerActions.locator('[data-action=settings],[data-action=profile-open]').count(),count);
+}
+assert(await headerActions.locator('[data-action=settings]').isVisible());
 assert.equal(await p.evaluate(()=>WorkoutPreferences.get().dropEnabled),false);
 assert.equal(await p.evaluate(()=>JSON.stringify({sessions:WorkoutStore.getState().sessions,templates:WorkoutStore.getState().templates,plans:WorkoutStore.getState().weekly_plans})),baseline);
 assert.equal(await p.locator('[data-action=quick-start]').count(),0);
@@ -48,10 +55,11 @@ assert(await p.getByRole('dialog').isVisible());
 await p.locator('[data-action=library-browser-detail]').first().click();
 await p.locator('[data-action=split-download]').click();
 await p.locator('.sheet-grabber').last().click();
-const week=p.locator('[data-widget-size=today]');
+const week=p.locator('.dashboard-modules .dashboard-size-small [data-widget-size=small]');
 const scheduled=week.locator('.focus-day').filter({hasText:'●'}).first();
 await scheduled.click();
 const workout=week.locator('.focus-planned-workout').first();
+await p.screenshot({path:dir+'/today-week.png'});
 await workout.getByRole('button',{name:'Start workout'}).click();
 await p.locator('.active-workout').waitFor();
 await p.reload();

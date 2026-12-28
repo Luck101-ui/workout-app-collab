@@ -11,8 +11,8 @@ const descriptions={
  detailed:'Use every training workspace, including programming, muscle mapping and detailed set controls.'
 };
 const guidance=[
- ['guided','Step by step','Show a starting checklist on the dashboard.'],
- ['occasional','Occasional guidance','Show a compact link to the starting guide.'],
+ ['guided','Step by step','Show a starting checklist on the Complete and Full control dashboards.'],
+ ['occasional','Occasional guidance','Show a starting-guide link on the Complete and Full control dashboards.'],
  ['minimal','On request','Keep help available when I ask and leave prompts off my dashboard.']
 ];
 const levelControls={
