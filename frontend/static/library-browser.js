@@ -13,6 +13,10 @@ const library=()=>window.WorkoutSplitLibrary;
 const dataset=()=>api.getData()||{};
 const isManager=m=>m?.type==='library-browser';
 function remember(m){if(!isManager(m))return;m.scroll=document.querySelector('#modal-root .sheet-content')?.scrollTop||0;m.focusId=document.activeElement?.id||'';}
+function canAddTraining(m){
+ const p=api.prefs();
+ return p.templates||(m.kind==='weekly'&&window.WorkoutSetupApplication.focused(p));
+}
 function open(kind='template',tab=null,returnTo=null,restoreSelector=''){
  if(kind==='basic'&&tab!=='archive'){window.WorkoutDashboardBrowser.openAnalytics('basic',returnTo,restoreSelector);return;}
  api.openModal({type:'library-browser',kind:labels[kind]?kind:'template',tab:normalizeTab(kind,tab),query:'',sort:'default',filter:'all',scroll:0,returnTo,restoreSelector});
@@ -94,7 +98,7 @@ function preview(m,x){
 }
 function canReorder(m){return m.kind==='basic'&&m.tab==='added'&&m.sort==='default'&&api.prefs().coreAnalytics&&!m.saving;}
 function card(m,x){
- const id=`data-id="${esc(x.id)}"`,disabled=m.saving?'disabled':'',enabled=m.kind==='basic'?api.prefs().coreAnalytics:api.prefs().templates;
+ const id=`data-id="${esc(x.id)}"`,disabled=m.saving?'disabled':'',enabled=m.kind==='basic'?api.prefs().coreAnalytics:canAddTraining(m);
  let action='detail',label='Open',extra='';
  if(x.origin==='tool'){action=x.archived?'restore':x.added?'detail':'add';label=x.archived?'Restore':x.added?'Manage':'Add to page';}
  else if(x.origin==='preset'){action=x.added?(x.added.archived?'restore':'open-added'):library().isReady(x.pack.id)?'add':'download';label=x.added?(x.added.archived?'Restore':'Open'):m.kind==='weekly'?'Add plan':'Add template';}
@@ -128,7 +132,7 @@ function detail(m){
  return `<h3 class="library-detail-title">${esc(x.name)}</h3>${body}`;
 }
 function markup(m){
- const enabled=m.kind==='basic'?api.prefs().coreAnalytics:api.prefs().templates;
+ const enabled=m.kind==='basic'?api.prefs().coreAnalytics:canAddTraining(m);
  const back=m.detail?button('back','‹ Back to library','data-library-browser-back','text-button'):'';
  const notice=m.error?`<p class="notice" role="alert">${esc(m.error)}</p>`:m.notice?`<p class="library-browser-notice" role="status">${esc(m.notice)}</p>`:'';
  const body=m.detail?`${back}${notice}${detail(m)}`:`${tabs(m)}${toolbar(m)}${!enabled?`<p class="notice">${m.kind==='basic'?'Basic Analytics is off. Dashboard widgets and Archive remain available. Enable Basic Analytics to change its page.':'Templates is off. You can browse here and enable it to add content.'}</p>${button('enable','Open plugin settings','','text-button')}`:''}${m.kind!=='basic'?`<div class="library-browser-create">${m.kind==='template'&&enabled&&api.prefs().adaptiveTemplates?'<button type="button" class="secondary" data-action="adaptive-home">Adaptive Templates</button>':''}${m.tab!=='archive'?button('tab','Archive','data-tab="archive"','text-button')+button('create',api.icon('plus')+' Create your own',`${!enabled?'disabled':''} ${hint('Create your own',m.kind==='weekly'?'Create an empty weekly plan and assign your own templates.':'Create a reusable workout from your own exercises and sets.')}`,'secondary'):button('bulk','Select items',`${!enabled?'disabled':''} `+hint('Select items','Select saved templates or weekly plans to archive, restore or delete.'),'text-button')}</div>`:''}${notice}<p class="library-browser-count" role="status" aria-live="polite">${visibleRows(m).length} ${m.kind==='basic'?'tools':'items'}${m.kind==='basic'&&m.tab==='added'&&m.sort!=='default'?' · Choose Page order to rearrange':''}</p><div class="library-browser-list" ${canReorder(m)?'data-reorder-list="analytics-basic"':''}>${list(m)}</div>`;
@@ -204,11 +208,11 @@ async function handleAction(action,el){
   if(['add','remove','move','dashboard'].includes(op)){api.savePrefs(p);m.notice=op==='remove'?'Removed from Basic Analytics. Workout data is kept.':op==='dashboard'?'Added to Dashboard.':op==='move'?'Page order updated.':'Added to Basic Analytics.';refresh(m,true);}return true;
  }
  if(x&&['add','download'].includes(op)){
-  if(op==='add'&&!api.prefs().templates)return true;
+  if(op==='add'&&!canAddTraining(m))return true;
   m.saving=true;refresh(m);
-  try{if(!api.prefs().templates)return true;
+  try{if(!canAddTraining(m))return true;
    if(op==='download')await library().download(x.pack.id);
-   if(api.getModal()!==m||!api.prefs().templates)return true;
+   if(api.getModal()!==m||!canAddTraining(m))return true;
    await api.addPreset(m.kind,x.id);m.notice=m.kind==='weekly'?'Weekly plan added.':'Template added to My templates.';}
 
   catch(error){m.error=error.message||'This action could not finish. Try again.';}

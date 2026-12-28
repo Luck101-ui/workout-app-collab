@@ -88,12 +88,14 @@
     },
     "active-bar": {
       "definitions": [
+        "static/accounts.css",
         "static/motion.css",
         "static/style.css",
         "static/themes.css"
       ],
       "owner": "ui.page",
       "references": [
+        "static/accounts.css",
         "static/app.js",
         "static/ask-axo.js",
         "static/gestures.js",
@@ -4499,12 +4501,14 @@
     },
     "editor": {
       "definitions": [
+        "static/accounts.css",
         "static/library-browser.css",
         "static/set-keypad.css",
         "static/style.css"
       ],
       "owner": "ui.utility",
       "references": [
+        "static/accounts.css",
         "static/adaptive-ui.js",
         "static/app.js",
         "static/dashboard-browser.js",
@@ -11048,6 +11052,7 @@
       ],
       "owner": "ui.utility",
       "references": [
+        "static/accounts.css",
         "static/accounts.js",
         "static/activity-feed.js",
         "static/analytics/basic-ui.js",
@@ -11123,10 +11128,12 @@
     },
     "onboarding-account": {
       "definitions": [
+        "static/accounts.css",
         "static/onboarding.css"
       ],
       "owner": "ui.help",
       "references": [
+        "static/accounts.css",
         "static/onboarding.css",
         "static/onboarding.js",
         "static/setup-preview.js"
@@ -14638,6 +14645,7 @@
     },
     "screen": {
       "definitions": [
+        "static/accounts.css",
         "static/ask-axo.css",
         "static/element-help.css",
         "static/groups.css",
@@ -14648,6 +14656,7 @@
       ],
       "owner": "ui.page",
       "references": [
+        "static/accounts.css",
         "static/accounts.js",
         "static/activity-feed.js",
         "static/anatomy-launcher.js",
@@ -14848,6 +14857,7 @@
       ],
       "owner": "ui.utility",
       "references": [
+        "static/accounts.css",
         "static/accounts.js",
         "static/adaptive-ui.js",
         "static/adaptive.js",
@@ -19915,6 +19925,7 @@
       "classCount": 57,
       "classes": [],
       "consumers": [
+        "static/accounts.css",
         "static/app.js",
         "static/axo-replies.js",
         "static/element-help.css",
@@ -20114,6 +20125,7 @@
         "ask-screen"
       ],
       "consumers": [
+        "static/accounts.css",
         "static/accounts.js",
         "static/activity-feed.js",
         "static/anatomy-launcher.js",
@@ -21149,6 +21161,7 @@
       "static/style.css"
     ],
     "--safe-top": [
+      "static/accounts.css",
       "static/anatomy/range-picker.js",
       "static/app.js",
       "static/ask-axo.css",

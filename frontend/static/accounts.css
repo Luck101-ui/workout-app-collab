@@ -9,3 +9,13 @@
 .alpha-disclosure summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}.alpha-disclosure summary::-webkit-details-marker{display:none}.alpha-disclosure summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);margin-right:4px;flex-shrink:0}.alpha-disclosure[open]>summary::after{transform:rotate(45deg)}
 
 .alpha-settings-page .sheet-header h2{min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
+/* The account strip owns the top inset while it is in the document flow. */
+body > .alpha-space-banner {
+ position: relative;
+ z-index: 31;
+ padding-top: calc(var(--safe-top) + 8px);
+}
+body:has(> .alpha-space-banner):not(:has(.onboarding-account)) #app > .screen:not(.editor) { padding-top: 0; }
+/* A scheduled workout already has its resume control on the selected day. */
+#app:has([data-widget-size="today"] [data-action="resume"]) > .active-bar { display: none; }

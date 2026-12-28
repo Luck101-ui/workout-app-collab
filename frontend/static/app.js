@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261228-training-layouts-2';
+const APP_RELEASE='20261228-today-week-4';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -982,7 +982,7 @@ function renderStart() {
  const p=prefs();
  if(window.WorkoutSetupApplication.focused(p)){
   const last=sessions()[0];
-  return topBar('Today')+syncMarkup()+'<section class="workout-dashboard" aria-label="Today">'+quickWorkoutMarkup()+
+  return topBar('Today')+syncMarkup()+'<section class="workout-dashboard" aria-label="Today"><article class="dashboard-module" data-dashboard-module="training-week">'+window.WorkoutFocusWidgets.render('training-week',{size:'today'})+'</article>'+
    window.WorkoutSetupPreview.guidanceCard(p,all('weekly_plans').some(plan=>!plan.archived))+
    (last?'<h2 class="history-month">Last workout</h2>'+historyCard(last):'')+'</section>';
  }
@@ -1260,7 +1260,9 @@ async function beginWeeklyWorkout(week,slotId){
  const current=active();if(current){openEditor('session',current);toast('Finish or cancel your active workout before starting another.');return;}
  const session=window.WorkoutPlanner.buildWeeklySession(store.getState(),week,slotId,{id,now:now(),includeSetups:exerciseSetupsEnabled()});
  session.exercises=session.exercises.map(attributionDefault);
- const saved=await store.save('session',session);openEditor('session',saved);
+ const saved=await store.save('session',session);
+ try{localStorage.setItem('workout.weekly-start',JSON.stringify({session:saved.id,slot:slotId}));}catch{}
+ openEditor('session',saved);
 }
 function plannedTargetMarkup(ex,set,index){
  const snapshot=state.editor?.entity?.adaptive_snapshot||state.editor?.entity?.plan_snapshot?.plan;
@@ -1456,7 +1458,7 @@ function splitLibraryMarkup(m){
   const entity=single?lib.prepareSingle(item.id,previewData)[0].entity:lib.preview(item.id,previewData);
   destination=trainingPreview(m.kind,entity);
  }
- return previewSheet(item.name,`${destination}<details class="split-day"><summary>About this ${single?'template':'plan'}</summary>${summary}<p class="sheet-note">${p.starter?'Included Starter collection':'Downloaded on this device'} · Available offline</p>${p.guidance?`<p class="sheet-note">${esc(p.guidance)}</p>`:''}${prescriptions}<h3>Progression & recovery</h3><p>${esc(p.progression)}</p><p class="sheet-note">Working sets are prescribed; warm up as needed. Loads and completed reps start blank. Added copies are editable.</p><details class="split-day"><summary>Evidence & programming choices</summary><p>${esc(lib.principles)}</p>${p.sources.map(s=>`<p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></p>`).join('')}</details></details>${!single&&!added?`<label class="field">Link periodization period (optional)<select id="split-phase"><option value="">Not linked</option>${all('phases').filter(x=>!x.archived).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></label>`:''}${missing.length&&!added?'<p role="status">Required exercises are unavailable. Sync your exercise library or restore its archived exercises.</p>':''}${savedNote}${!p.starter?button('pack-remove','Remove download','text-button',`data-pack="${esc(p.id)}"`):''}${error}`,!prefs().templates?button('open-template-settings','Enable Templates to add','secondary full'):button('split-download',added?'Already added':single?'Add to My templates':'Add to My plans','primary full',`data-id="${esc(item.id)}" ${added||missing.length?'disabled':''}`),true);
+ return previewSheet(item.name,`${destination}<details class="split-day"><summary>About this ${single?'template':'plan'}</summary>${summary}<p class="sheet-note">${p.starter?'Included Starter collection':'Downloaded on this device'} · Available offline</p>${p.guidance?`<p class="sheet-note">${esc(p.guidance)}</p>`:''}${prescriptions}<h3>Progression & recovery</h3><p>${esc(p.progression)}</p><p class="sheet-note">Working sets are prescribed; warm up as needed. Loads and completed reps start blank. Added copies are editable.</p><details class="split-day"><summary>Evidence & programming choices</summary><p>${esc(lib.principles)}</p>${p.sources.map(s=>`<p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></p>`).join('')}</details></details>${!single&&!added?`<label class="field">Link periodization period (optional)<select id="split-phase"><option value="">Not linked</option>${all('phases').filter(x=>!x.archived).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></label>`:''}${missing.length&&!added?'<p role="status">Required exercises are unavailable. Sync your exercise library or restore its archived exercises.</p>':''}${savedNote}${!p.starter?button('pack-remove','Remove download','text-button',`data-pack="${esc(p.id)}"`):''}${error}`,!prefs().templates&&!(m.browserReturn&&!single&&window.WorkoutSetupApplication.focused(prefs()))?button('open-template-settings','Enable Templates to add','secondary full'):button('split-download',added?'Already added':single?'Add to My templates':'Add to My plans','primary full',`data-id="${esc(item.id)}" ${added||missing.length?'disabled':''}`),true);
 }
 document.addEventListener('change',event=>{if(event.target.hasAttribute('data-pack-goal')&&state.modal?.type==='split-library'){state.modal.goal=event.target.value;renderModal();}});
 document.addEventListener('workout-library-archive',e=>{if(prefs().templates)libraryChangePrompt(e.detail.kind,[e.detail.id],true);});
@@ -1788,7 +1790,8 @@ async function doAction(action,el,beforeDismiss){
  if(window.WorkoutDashboardBrowser.handleAction(action,el))return;
  if(await window.WorkoutLibraryBrowser.handleAction(action,el))return;
  if(window.WorkoutOnboarding.handleAction(action,el))return;
- if(!prefs().templates&&['template-add','preset-templates','pack-collection','pack-download','pack-remove','library-kind','library-filter','library-select-all','library-change','library-apply','library-delete','library-delete-apply','delete-template-prompt','weekly-add','weekly-create','split-browse','split-filter','split-preview','split-download','new-template','new-folder','folder-options','folder-new-template','rename-folder','ungroup-folder','template-add-week','pin-template','template-options','template-preview','edit-template','duplicate-template','archive-template-prompt','start-template','history-template','save-as-template'].includes(action)&&!(state.modal?.type==='split-library'&&state.modal.browserReturn&&['pack-collection','pack-download','pack-remove','split-browse','split-filter','split-preview'].includes(action)))return;
+ const focusedPlanSave=action==='split-download'&&state.modal?.browserReturn&&state.modal.kind==='weekly'&&window.WorkoutSetupApplication.focused(prefs());
+ if(!focusedPlanSave&&!prefs().templates&&['template-add','preset-templates','pack-collection','pack-download','pack-remove','library-kind','library-filter','library-select-all','library-change','library-apply','library-delete','library-delete-apply','delete-template-prompt','weekly-add','weekly-create','split-browse','split-filter','split-preview','split-download','new-template','new-folder','folder-options','folder-new-template','rename-folder','ungroup-folder','template-add-week','pin-template','template-options','template-preview','edit-template','duplicate-template','archive-template-prompt','start-template','history-template','save-as-template'].includes(action)&&!(state.modal?.type==='split-library'&&state.modal.browserReturn&&['pack-collection','pack-download','pack-remove','split-browse','split-filter','split-preview'].includes(action)))return;
  if(await window.WorkoutGroupsUI?.handleAction(action,el.dataset,el))return;
  if(window.WorkoutProfileUI?.handleAction(action,el.dataset))return;
  if(await window.WorkoutMappingUI?.handleAction(action,el.dataset))return;
