@@ -522,3 +522,9 @@ Source tag v352. Core, worker and manual use 20261227-training-now-1. Optional v
 Axo’s guided replies, Back and All help topics use a shaded gray cell with the conversation text color. Pressing a choice deepens its shading. The chat and contextual metric guide share the styling.
 
 Source tag v353. Core, manual and worker use 20261227-axo-gray-1. Optional viewer 20261219-shared-periods-viewer-1, help edition 1, web schema 8 and native schema 6 remain compatible. Validation covers web and UI checks, conversational help and offline upgrade from v352. The operations guide records publication and backup verification. Physical iPhone verification is pending.
+
+## v355 · 28 December 2026 · Training layouts and setup guidance
+
+Focused opens Today, History, Axo and Social with contextual exercise selection and essential set logging. Complete includes RIR, RPE, warm-up, drop and failure sets. Full control adds tempo, execution, programming, equipment setups and muscle tools. Experience suggests a layout and independent starting guide. Settings → General previews the controlled features. Setup uses grouped choices and a short Focused review. Existing profiles opt in, and saved workouts and layouts survive switching. Guidance uses the existing dashboard checklist or link.
+
+Core, manual and worker use 20261228-training-layouts-2. Optional viewer 20261219-shared-periods-viewer-1 and help edition 1 continue. No API or database migration. Tested the web suite, UI contracts, 20 setup unit cases, responsive browser onboarding and Settings, contextual exercise picking, set menus, and the offline upgrade from the served v353 with an active workout and queued edit. The private operations guide records publication and backup verification. Web source follows main at v353. The separate PostgreSQL work owns v354. Native build and Apple distribution remain at their previous releases.

@@ -70,7 +70,7 @@ const {chromium,webkit}=require('playwright');
   assert.equal(await modal.locator('[data-level=some]').getAttribute('aria-pressed'),'true');
   const effective=await p.evaluate(()=>WorkoutPreferences.get());
   assert.equal(effective.appComplexity,'some');assert.equal(effective.programming,false);
-  assert.equal(effective.advancedAnalytics,true);assert.equal(effective.rirEnabled,true);
+  assert.equal(effective.advancedAnalytics,false);assert.equal(effective.rirEnabled,true);
   assert.equal(effective.rpeEnabled,true);assert.equal(effective.executionEnabled,false);
   await modal.locator('[data-action=settings-back]').click();
   const header=await modal.locator('.sheet-header').boundingBox();assert(await modal.locator('.sheet-content').evaluate(e=>{e.scrollTop=e.scrollHeight;return e.scrollTop>0;}));assert.deepEqual(await modal.locator('.sheet-header').boundingBox(),header);

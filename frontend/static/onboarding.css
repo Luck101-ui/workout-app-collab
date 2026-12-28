@@ -213,3 +213,45 @@ body:has(.onboarding-account)>.alpha-space-banner{display:none}
 .setup-quick-data details p{font-size:.8125rem;line-height:1.5;color:var(--muted);margin:0 0 12px}
 .setup-quick-options{display:block;width:auto;min-height:44px;padding:10px 0;margin-top:8px;font-size:.875rem;text-align:left}
 @media(max-width:350px){.setup-v2 [data-setup-step=quick] .onboarding-content{padding:20px 16px}}
+
+/* Use the same grouped surfaces and heading scale as the settings pages. */
+.setup-v2 .onboarding-content {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 5vw, 28px);
+  overflow-y: auto;
+}
+.setup-v2 .onboarding-content h2 {
+  font-family: var(--theme-heading-font, inherit);
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  line-height: 1.16;
+  margin: 0 0 12px;
+}
+.setup-v2 .setup-choices, .setup-v2 .setup-summary {
+  display: grid;
+  gap: 0;
+  background: var(--raised);
+  border-radius: var(--theme-card-radius, 16px);
+  padding: 0 16px;
+  margin: 14px 0 20px;
+}
+.setup-v2 .setup-choice {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  padding: 15px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.setup-v2 .setup-choice:last-child, .setup-v2 .setup-summary > div:last-child { border-bottom: 0; }
+.setup-v2 .setup-choice:has(input:checked) { background: transparent; }
+.setup-v2 .setup-choice:has(input:checked) strong { color: var(--blue); }
+.setup-v2 .setup-choice:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.setup-v2 .setup-choice strong { font-size: .95rem; }
+.setup-v2 .setup-choice small { font-size: .85rem; line-height: 1.45; }
+.setup-v2 .onboarding-content > details { border-top: 1px solid var(--line); }
+.setup-v2 .onboarding-content > details > summary { padding: 14px 0; min-height: 44px; cursor: pointer; }
+.setup-v2 .setup-footer { background: var(--bg); border-top: 1px solid var(--line); }

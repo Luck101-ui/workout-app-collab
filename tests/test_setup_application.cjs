@@ -52,7 +52,7 @@ test('account startup always dispatches to the new setup, including legacy or un
 });
 
 test('changing complexity applies only level-controlled preferences and rolls back an interrupted save',()=>{
- const original={introSetup:{familiarity:'some'},muscleMapping:true,dashboard:{days:60},theme:'midnight'};
+ const original={introSetup:{familiarity:'some'},motion:"reduce",dashboard:{days:60},theme:'midnight'};
  const storage=new Storage({'workout.settings':JSON.stringify(original),'workout.sessions':'history','workout.profile':'profile'});
  for(const level of Object.keys(A.levels)){
   A.applyLevel(level,storage);

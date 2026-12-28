@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261227-axo-gray-1';
+const APP_RELEASE='20261228-training-layouts-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -113,13 +113,14 @@ let setupTourSnapshot=null;
 window.WorkoutOnboarding.init({getModal:()=>state.modal,open:openModal,close:closeModal,render:renderModal,icon,getAppearance:prefs,
  applySetup:async d=>{if(window.WorkoutAccounts.context?.account?.kind&&window.WorkoutAccounts.context.account.kind!=='owner')await window.WorkoutAccounts.finishSetup(d);else window.WorkoutSetupApplication.apply(d.application,prefs());document.dispatchEvent(new Event('workout-preferences-changed'));applyDisplaySettings();},
  setupApplied:(application,askAxo)=>{if(window.WorkoutNativeProfile?.demo)localStorage.removeItem('workout.demo.restart-setup');closeModal(true);if(!state.editor){state.tab='start';window.WorkoutPlanningUI.setView('dashboard');}render();toast('Your setup has been applied');
+  if(window.WorkoutSetupApplication.focused(prefs()))return;
   if(askAxo && prefs().axoEnabled && !state.editor){
    window.WorkoutAskAxo.begin('routine');
    switchTab('axo');
    return;
   }
   const c=application?.configuration,pack=window.WorkoutPresetCatalogue?.packs.find(p=>p.id===c?.starterId&&/^Beginner/i.test(p.level));if(c?.starterRoute==='beginner'&&pack&&['template','weekly'].includes(c.structure))openModal({type:'split-library',kind:c.structure==='template'?'template':'weekly',id:c.structure==='template'?pack.id+':0':pack.id,collection:'all'});},
- dismissGuide:()=>{const p=prefs();if(savePrefs({...p,introSetup:{...p.introSetup,dismissed:true}}))render();},
+ dismissGuide:()=>{const p=prefs();if(savePrefs({...p,guideDismissed:true}))render();},
  tourBegin:()=>{setupTourSnapshot={tab:state.tab,editor:state.editor,templatesVisit:state.templatesVisit,templatesExpanded:state.templatesExpanded,scroll:scrollY};window.WorkoutElementHelp?.toggle(false);state.editor=null;state.modal=null;},
  tourShow:key=>{state.tab=key==='progress'?(prefs().historyEnabled?'history':'profile'):'start';state.modal=key==='settings'?{type:'settings',section:'main'}:null;render();renderModal();window.scrollTo(0,0);},
  tourTarget:key=>key==='settings'?document.querySelector('#modal-root [data-section="tracking"]'):key==='progress'?document.querySelector('#app .page-top,#app .profile-back-row'):document.querySelector('#app .page-top .header-leading'),
@@ -152,6 +153,11 @@ function normaliseBottomOrder(value){
 }
 function bottomTabs(){
  const p=prefs(),visible=navigationTabs.filter(([key])=>(key!=='axo'||p.axoEnabled)&&(key!=='history'||p.historyEnabled)&&(key!=='exercises'||p.exercisesEnabled)&&(key!=='groups'||window.WorkoutGroupsUI?.enabled()));
+ if(window.WorkoutSetupApplication.focused(p)){
+  const order=p.bottomTabOrder||['start','history','exercises','axo','groups'];
+  return visible.map(([key,im,label])=>[key,im,key==='start'?'Today':label])
+   .sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0]));
+ }
  if(p.bottomTabOrder)return [...visible].sort((a,b)=>p.bottomTabOrder.indexOf(a[0])-p.bottomTabOrder.indexOf(b[0]));
  // The default follows the visible tab definitions above.
  // Saved orders still take priority, including those created before Axo.
@@ -162,7 +168,7 @@ function prepareOpeningAnatomy(){
  const p=prefs(),tab=location.hash?state.tab:launchTab();
  if(tab!=='start'||(location.hash==='#programming'&&p.programming!==false))return;
  const available=workspaceFeatures().filter(item=>item.enabled),view=available.find(item=>item.key===p.workspaceStart)?.key||available[0]?.key;
- const modelCard=view==='dashboard'&&window.WorkoutDashboard.modules.some(module=>module.anatomyMode&&p.dashboard.modules.includes(module.id));
+ const modelCard=p.anatomy&&view==='dashboard'&&window.WorkoutDashboard.modules.some(module=>module.anatomyMode&&p.dashboard.modules.includes(module.id));
  if(view==='anatomy'||modelCard)window.WorkoutAnatomy?.preload();
 }
 function launchTab(){const selected=prefs().startTab;return bottomTabs().some(([key])=>key===selected)?selected:'start';}
@@ -328,7 +334,10 @@ function dashboardDestination(layout){
  }finally{dashboardSample=null;}
 }
 function dashboardMarkup(){
- const p=prefs(),D=window.WorkoutDashboard,G=window.WorkoutGroupsUI,editing=!!state.dashboardEditing,focus=G.dashboardFocus(),chosen=D.dashboardUnits(p.dashboard),modules=chosen.filter(m=>m.placement!=='header');
+ const p=prefs(),D=window.WorkoutDashboard,G=window.WorkoutGroupsUI,editing=!!state.dashboardEditing,focus=G.dashboardFocus(),chosen=D.dashboardUnits(p.layoutEdition===1?{...p.dashboard,modules:p.dashboard.modules.filter(id=>{
+  const feature=D.modules.find(widget=>widget.id===id)?.feature;
+  return !feature||p[feature]!==false;
+ })}:p.dashboard),modules=chosen.filter(m=>m.placement!=='header');
 
  return `${trainingHeader()}<section class="workout-dashboard ${editing?'is-editing':''}" aria-label="Training dashboard" ${focus?`data-goal-focus="${esc(focus.goal.id)}"`:''}>${focus?G.goalBar():''}${G.goalFocusPanel(focus)}${G.goalExercisePanel(focus)}<div class="dashboard-modules basic-distribution" ${editing?'data-reorder-list="dashboard"':''}>${modules.map(m=>`<article class="dashboard-module ${m.merged?'dashboard-merged':''} dashboard-size-${m.size}" data-dashboard-module="${m.id}" aria-label="${esc(m.name)}" ${editing?`data-reorder-key="${m.id}"`:''}>${editing?dashboardArrangementControls(m,modules):''}${m.merged?window.WorkoutDashboardMerge.parts(m):dashboardWidgetMarkup(m.id,{size:m.size})}</article>`).join('')||(chosen.some(m=>m.placement==='header')?'':`<div class="empty compact"><p>No widgets added.</p>${button('training-customise','Customise dashboard')}</div>`)}${window.WorkoutBasicAnalyticsUI.renderDialog(all('sessions'),all('exercises'),true)}</div>${!focus?`<div class="dashboard-review-footer">${button('weekly-review','Weekly review','text-button')}</div>`:''}${!focus?window.WorkoutSetupPreview.guidanceCard(p,all('weekly_plans').some(w=>!w.archived)):''}</section>`;
 }
@@ -383,7 +392,7 @@ function settingsIndex(){
  return `<label class="settings-search">${icon('search')}<input type="search" id="settings-search" aria-label="Search settings" placeholder="Search settings…" autocomplete="off" value="${esc(state.modal.query||'')}"></label>
  <div id="settings-index"><section class="settings-index-group"><h3>Preferences</h3><div class="settings-group">
  ${row('subscriptions','Plans & subscriptions','profile','stats pro social pro axo pro intelligent axo billing membership')}
- ${row('defaults','General','settings','app complexity simple basic advanced custom preset help light bulb lightbulb')}
+ ${row('defaults','General','settings','app detail complexity focused complete full control guidance simple basic advanced custom preset help light bulb lightbulb')}
  ${row('layout','Navigation & layout','dashboard','core features interface starting bottom tab app launch startup training opening screen history completed workouts exercises social resume workout control floating pill slim bottom bar timer density spacing compact comfortable previews equipment setup summaries dashboard order hide visible templates')}
  ${row('tracking','Workout settings','dumbbell','set options units metric imperial kg kilograms lb pounds km miles RPE RIR effort tempo execution range partials pulses control warm-up drop failure supersets rest timer sound countdown')}
  ${row('display','Appearance','edit','visual style')}
@@ -472,21 +481,23 @@ async function nativeProfileAction(action,el){
 function exerciseSetupsEnabled(){return window.WorkoutSetupApplication.exerciseSetupsEnabled();}
 function complexityMarkup(p,modal){
  const setup=window.WorkoutSetupApplication,choices=Object.entries(setup.levels);
- const current=choices.find(([level])=>!setup.levelChanges(level,p).length)?.[0];
+ const current=p.layoutEdition===1?setup.savedLevel(p):null;
  const pending=modal.pendingComplexity,selected=pending||current;
  const buttons=choices.map(([level,label])=>button('complexity-select',label,level===selected?'selected':'',
   `data-level="${level}" aria-pressed="${level===selected}"`)).join('');
- let details=current&&setup.levelChanges(current,p).length?'Individual settings have been customised.':'';
- if(!current)details='<strong>Custom</strong> · Your settings differ from the presets.';
- if(pending){
-  const changes=setup.levelChanges(pending,p);
-  const list=changes.map(([key,on])=>`<li>${setup.levelControls[key]} — ${on?'On':'Off'}</li>`).join('');
-  details=`<strong>Apply ${setup.levels[pending]}?</strong>${list?`<ul>${list}</ul>`:'<p>Your controls already match this level.</p>'}
-   <div class="row">${button('complexity-apply','Apply','primary')}${button('complexity-cancel','Cancel','secondary')}</div>`;
- }
- return `<h3 class="appearance-heading">App complexity</h3><div class="settings-card">
-  <div class="segmented" role="group" aria-label="App complexity">${buttons}</div>
-  <div aria-live="polite" data-help-keep>${details}</div></div>`;
+ const changed=current&&setup.levelChanges(current,p).length>0;
+ const summary=selected?setup.levelSummary(selected,pending?setup.levelDefaults(selected):p):'<p>Choose a layout to preview its tools.</p>';
+ const support=p.guidance||p.introSetup?.support||'minimal';
+ const description=setup.guidance.find(([id])=>id===support)?.[2]||'';
+ return `<h3 class="appearance-heading">App detail</h3><div class="settings-card">
+  <div class="segmented" role="group" aria-label="App detail">${buttons}</div>
+  <div aria-live="polite" data-help-keep>${summary}
+   ${!pending&&changed?'<small>Individual settings have been customised.</small>':''}
+   ${pending?`<div class="row">${button('complexity-apply','Apply','primary')}${button('complexity-cancel','Cancel','secondary')}</div>`:''}</div></div>
+  <h3 class="appearance-heading">Guidance</h3><div class="settings-group"><label class="field">Starting guide
+  <select data-guide-choice>${setup.guidance.map(([id,label])=>`<option value="${id}" ${support===id?'selected':''}>${label}</option>`).join('')}</select></label>
+  <p class="sheet-note" data-help-keep>${description}</p></div>`;
+
 }
 function settingsMarkup(){const p=prefs(),section=state.modal.section||'main';let content='';const headings={subscriptions:'Plans & subscriptions','alpha-testers':window.WorkoutAccounts.title('real'),'demo-profiles':window.WorkoutNativeProfiles?'Local demo profiles':window.WorkoutAccounts.title('demo'),developer:'Flourish appearance','setup-launcher':'Setup Launcher',main:'Settings','core-features':'Core Features',privacy:'Privacy',accessibility:'Accessibility',history:'History',exercises:'Exercises',groups:'Social Beta',goals:'Goals Alpha',features:'Features',style:'Visual style',type:'Typography','app-icon':'App icon',about:'About & support',layout:'Navigation & layout',display:'Appearance',themes:'Themes',defaults:'General',tracking:'Workout settings',dashboard:'Edit dashboard',data:'Data & sync','import-export':'Import data','import-source':window.WorkoutImportSources.get(state.modal.importSource)?.name||'Import source',install:'Add to Home Screen',...Object.fromEntries(settingsFeatures.map(f=>['feature-'+f[0],f[1]]))};
  if(section==='main')content=settingsIndex();
@@ -528,7 +539,7 @@ function settingsMarkup(){const p=prefs(),section=state.modal.section||'main';le
  if(section==='themes')content=appearanceThemes(p);
  if(section==='tracking')content=`<h3 class="appearance-heading">Measurement units</h3><div class="settings-group tracking-settings"><label class="field">Units<select data-setting="unitSystem"><option value="metric" ${p.unitSystem==='metric'?'selected':''}>Metric · kg / km</option><option value="imperial" ${p.unitSystem==='imperial'?'selected':''}>Imperial · lb / miles</option></select></label><p class="sheet-note">Applies to workout entry, history, plans and charts. Equipment markings keep their recorded units.</p></div><h3 class="appearance-heading">Set features</h3><div class="settings-group">${[['rpeEnabled','RPE'],['rirEnabled','RIR'],['warmupEnabled','Warm-up sets'],['dropEnabled','Drop sets'],['failureEnabled','Failure sets'],['advancedSetMeasures','Advanced set measures'],['supersetsEnabled','Supersets']].map(([key,label])=>settingToggle(key,label,p[key],key==='advancedSetMeasures'?'Tempo and execution focus':'')).join('')}</div><p class="sheet-note">Hide controls without deleting saved set details. Normal sets are always available.</p><h3 class="appearance-heading">Effort tracking</h3><div class="settings-group tracking-settings"><label class="field">Workout effort entry<select data-setting="effortEntry"><option value="logged" ${p.effortEntry==='logged'?'selected':''}>Logged effort</option><option value="target" ${p.effortEntry==='target'?'selected':''}>Target effort</option></select></label><p class="sheet-note">Workouts record how a set felt by default. Choose Target effort to plan new ratings instead. Templates always use targets. Existing ratings and targets keep their meaning.</p><label class="field">Default effort scale<select data-setting="effortScale" ${T.scales().length?'':'disabled'}>${T.scales().length?T.scales().map(scale=>`<option value="${scale}" ${T.scale(p.effortScale)===scale?'selected':''}>${scale.toUpperCase()} · ${scale==='rpe'?'Rating of perceived exertion':'Reps in reserve'}</option>`).join(''):'<option value="">Effort tracking off</option>'}</select></label><p class="sheet-note">Used for new ratings and targets. Existing ratings keep their recorded scale. Only enabled scales appear when editing a set.</p></div><h3 class="appearance-heading">Rest between sets</h3><div class="settings-group">${settingToggle('restTimer','Rest timer',p.restTimer,'Start a countdown after a completed set. Manual timers are also available.')}${settingToggle('restSound','Rest timer sound',p.restSound,'Play a sound when the countdown finishes.',!p.restTimer)}</div><p class="sheet-note">Turning the timer off stops the current countdown. Each exercise keeps its saved rest duration.</p>`;
  if(section==='defaults')content=complexityMarkup(p,state.modal)+'<h3 class="appearance-heading">Help</h3>'+coreFeatureSettingsMarkup('help',p);
- if(section==='layout')content=`<h3 class="appearance-heading">App launch</h3><div class="settings-group"><label class="field">Starting tab<select data-setting="startTab">${navigationTabs.map(([key,,label])=>{const available=bottomTabs().some(([id])=>id===key);return `<option value="${key}" ${p.startTab===key?'selected':''} ${available?'':'disabled'}>${label}${available?'':' (disabled)'}</option>`;}).join('')}</select></label></div><p class="sheet-note">Choose which bottom tab opens on a fresh app launch. Returning to an already open app keeps your current screen. Saved on this device.</p>${['history','exercises','axo'].includes(p.startTab)&&!p[p.startTab+'Enabled']?`<p class="small muted" role="status" data-help-keep>${p.startTab==='history'?'History':p.startTab==='axo'?'Axo':'Exercises'} is hidden. Training will open until you show that tab again or choose another starting tab.</p>`:''}${p.startTab==='groups'&&!window.WorkoutGroupsUI.enabled()?'<p class="sheet-note">Social is off. Training will open until you enable Social again or choose another starting tab.</p>':''}<h3 class="appearance-heading">Visible tabs</h3><div class="settings-group">
+ if(section==='layout')content=`<h3 class="appearance-heading">App launch</h3><div class="settings-group"><label class="field">Starting tab<select data-setting="startTab">${navigationTabs.map(([key,,label])=>{const available=bottomTabs().some(([id])=>id===key);return `<option value="${key}" ${p.startTab===key?'selected':''} ${available?'':'disabled'}>${key==='start'&&window.WorkoutSetupApplication.focused(p)?'Today':label}${available?'':' (disabled)'}</option>`;}).join('')}</select></label></div><p class="sheet-note">Choose which bottom tab opens on a fresh app launch. Returning to an already open app keeps your current screen. Saved on this device.</p>${['history','exercises','axo'].includes(p.startTab)&&!p[p.startTab+'Enabled']?`<p class="small muted" role="status" data-help-keep>${p.startTab==='history'?'History':p.startTab==='axo'?'Axo':'Exercises'} is hidden. Training will open until you show that tab again or choose another starting tab.</p>`:''}${p.startTab==='groups'&&!window.WorkoutGroupsUI.enabled()?'<p class="sheet-note">Social is off. Training will open until you enable Social again or choose another starting tab.</p>':''}<h3 class="appearance-heading">Visible tabs</h3><div class="settings-group">
  ${settingToggle('historyEnabled','History',p.historyEnabled,'Completed workouts stay saved and available from Profile.')}
  ${settingToggle('axoEnabled','Axo',p.axoEnabled,'Guided questions, routine suggestions and your next workout.')}
  ${settingToggle('exercisesEnabled','Exercises',p.exercisesEnabled,'Your exercise library stays available when logging.')}
@@ -544,7 +555,9 @@ function settingsMarkup(){const p=prefs(),section=state.modal.section||'main';le
 }
 function resetSettings(section){const p=prefs(),defaults=clone(settingDefaults);if(section==='app-icon')p.appIcon='original';if(section==='history')p.historyEnabled=true;if(section==='exercises')p.exercisesEnabled=true;if(section==='features'){p.dashboardLibrary=window.WorkoutDashboard.libraryPreferences();p.coreGoals=true;p.adaptiveTemplates=false;p.coreAnalytics=false;p.templates=true;p.programming=true;p.anatomy=true;p.muscleMapping=false;writeLocal('workout.analyticsBeta',false);if(state.tab==='analytics')state.tab='start';}if(section==='type')p.font=defaults.font;if(section==='style')for(const k of ['scheme','theme','accent','flourishLevel'])p[k]=defaults[k];if(section==='layout'){p.startTab=defaults.startTab;p.historyEnabled=p.exercisesEnabled=p.axoEnabled=true;localStorage.setItem('workout.groups.enabled','true');state.dashboardFeature=false;for(const k of ['density','resumeLayout','previews','setupSummary','bottomTabOrder','hiddenWorkspaces','workspaceStart','workspaceOrder','order','visible','weeklyExpanded','templatesExpanded'])p[k]=defaults[k];state.templatesExpanded=p.templatesExpanded;window.WorkoutWeeklyUI?.setExpanded(p.weeklyExpanded);}if(section==='display')for(const k of ['scheme','theme','accent','font','flourishLevel'])p[k]=defaults[k];if(section==='accessibility')for(const k of ['textSize','increaseContrast','motion'])p[k]=defaults[k];if(section==='defaults')p.startTab='start';if(section==='tracking'){Object.assign(p,T.defaults);writeLocal('workout.sound',true);writeLocal('workout.effortScale','rpe');}savePrefs(p);}
 document.addEventListener('basic-analytics-change',()=>{render();if(['profile-widget-details','dashboard-widget-detail'].includes(state.modal?.type))renderModal();});
-document.addEventListener('change',event=>{const el=event.target;if(el.dataset.widgetVisible){const p=prefs(),source=el.dataset.widgetSource,id=el.dataset.widgetVisible,list=p.analyticsWidgets[source];if(!list||!window.WorkoutDashboard.widgets(source).some(w=>w.id===id))return;p.analyticsWidgets[source]=el.checked?[...new Set([...list,id])]:list.filter(v=>v!==id);savePrefs(p);refreshWidgetControls();return;}const key=el.dataset.setting;if(!key)return;if(key==='flourishLevel'){if(!setFlourishLevel(el.value))el.value=prefs().flourishLevel;return;}if(Object.hasOwn(window.WorkoutAppearance.themes[prefs().theme].locks||{},key))return;if(key==='accent'){saveAccent(el.value);return;}if(key==='anatomyRecoveryHours'&&!el.reportValidity())return;const p=prefs(),value=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;if(key==='anatomyRecoveryHours'&&value===p.anatomyRecoveryHours)return;if(key==='analytics'){writeLocal('workout.analyticsBeta',value);if(!value&&state.tab==='analytics')state.tab='start';}else if(key==='sound'){p.restSound=value;writeLocal('workout.sound',value);}else if(key.startsWith('dashboardLibrary.')&&Object.hasOwn(window.WorkoutDashboard.libraryDefaults,key.slice(17)))p.dashboardLibrary[key.slice(17)]=value;else if(key.startsWith('visible.'))p.visible[key.slice(8)]=value;else if(key in settingDefaults)p[key]=value;else return;if(!savePrefs(p)){if(key==='resumeLayout')el.value=prefs().resumeLayout==='bar'?'bar':'pill';if(key==='syncEnabled')el.checked=prefs().syncEnabled;return;}if(key==='restTimer'&&!value){timer=null;writeLocal('workout.rest',null);}if(key==='syncEnabled'){updateSync();updateEditorSaveState();const area=$('[data-sync-settings-status]');if(area)area.textContent=syncDescription();const syncRow=$('.settings-page [data-action="sync-now"]');if(syncRow)syncRow.hidden=!value;const previewNote=$('[data-sync-preview-note]');if(previewNote)previewNote.hidden=!value;const errorRow=$('[data-sync-settings-error]');if(errorRow)errorRow.hidden=!(state.store?.saveError||(value&&state.store?.error));return;}if((key==='restSound'||key==='sound')&&value)prepareAudio();if(key==='weeklyExpanded')window.WorkoutWeeklyUI?.setExpanded(value);if(key==='templatesExpanded')state.templatesExpanded=value;render();const scroll=$('.settings-page .sheet-content')?.scrollTop||0;renderModal();if($('.settings-page .sheet-content'))$('.settings-page .sheet-content').scrollTop=scroll;});
+document.addEventListener('change',event=>{const el=event.target;if(el.hasAttribute('data-guide-choice')){
+ const p=prefs();if(window.WorkoutSetupApplication.guidance.some(([id])=>id===el.value)&&savePrefs({...p,guidance:el.value,guideDismissed:false})){render();renderModal();$('[data-guide-choice]')?.focus({preventScroll:true});}return;
+ }if(el.dataset.widgetVisible){const p=prefs(),source=el.dataset.widgetSource,id=el.dataset.widgetVisible,list=p.analyticsWidgets[source];if(!list||!window.WorkoutDashboard.widgets(source).some(w=>w.id===id))return;p.analyticsWidgets[source]=el.checked?[...new Set([...list,id])]:list.filter(v=>v!==id);savePrefs(p);refreshWidgetControls();return;}const key=el.dataset.setting;if(!key)return;if(key==='flourishLevel'){if(!setFlourishLevel(el.value))el.value=prefs().flourishLevel;return;}if(Object.hasOwn(window.WorkoutAppearance.themes[prefs().theme].locks||{},key))return;if(key==='accent'){saveAccent(el.value);return;}if(key==='anatomyRecoveryHours'&&!el.reportValidity())return;const p=prefs(),value=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;if(key==='anatomyRecoveryHours'&&value===p.anatomyRecoveryHours)return;if(key==='analytics'){writeLocal('workout.analyticsBeta',value);if(!value&&state.tab==='analytics')state.tab='start';}else if(key==='sound'){p.restSound=value;writeLocal('workout.sound',value);}else if(key.startsWith('dashboardLibrary.')&&Object.hasOwn(window.WorkoutDashboard.libraryDefaults,key.slice(17)))p.dashboardLibrary[key.slice(17)]=value;else if(key.startsWith('visible.'))p.visible[key.slice(8)]=value;else if(key in settingDefaults)p[key]=value;else return;if(!savePrefs(p)){if(key==='resumeLayout')el.value=prefs().resumeLayout==='bar'?'bar':'pill';if(key==='syncEnabled')el.checked=prefs().syncEnabled;return;}if(key==='restTimer'&&!value){timer=null;writeLocal('workout.rest',null);}if(key==='syncEnabled'){updateSync();updateEditorSaveState();const area=$('[data-sync-settings-status]');if(area)area.textContent=syncDescription();const syncRow=$('.settings-page [data-action="sync-now"]');if(syncRow)syncRow.hidden=!value;const previewNote=$('[data-sync-preview-note]');if(previewNote)previewNote.hidden=!value;const errorRow=$('[data-sync-settings-error]');if(errorRow)errorRow.hidden=!(state.store?.saveError||(value&&state.store?.error));return;}if((key==='restSound'||key==='sound')&&value)prepareAudio();if(key==='weeklyExpanded')window.WorkoutWeeklyUI?.setExpanded(value);if(key==='templatesExpanded')state.templatesExpanded=value;render();const scroll=$('.settings-page .sheet-content')?.scrollTop||0;renderModal();if($('.settings-page .sheet-content'))$('.settings-page .sheet-content').scrollTop=scroll;});
 document.addEventListener('change',event=>{const key=event.target.dataset.workspaceVisible;if(!key)return;const p=prefs(),selected=workspaceFeatures().filter(f=>f.enabled);if(event.target.checked&&selected.length>=workspaceCapacity()){event.target.checked=false;toast(`Choose up to ${workspaceCapacity()} tabs on this screen.`);return;}if(!event.target.checked&&selected.length===1){event.target.checked=true;toast('Keep at least one Training screen selected.');return;}p.hiddenWorkspaces=event.target.checked?p.hiddenWorkspaces.filter(k=>k!==key):[...new Set([...p.hiddenWorkspaces,key])];if(p.hiddenWorkspaces.includes(p.workspaceStart))p.workspaceStart='first';savePrefs(p);render();renderModal();});
 window.addEventListener('resize',()=>{if(state.modal?.type==='settings')$$('[data-workspace-capacity]').forEach(el=>{el.outerHTML=workspaceCapacityMarkup();});});
 function saveAccent(value){if(!/^#[a-f\d]{6}$/i.test(value))return;const p=prefs();if(window.WorkoutAppearance.themes[p.theme].locks?.accent)return;p.accent=value;savePrefs(p);applyDisplaySettings();}
@@ -966,6 +979,13 @@ function backFromGoalManager(){
  const selector=origin.action?`[data-action="${CSS.escape(origin.action)}"]${origin.id?`[data-id="${CSS.escape(origin.id)}"]`:''}`:'[data-action=groups-goal-workspace]';$(selector)?.focus({preventScroll:true});
 }
 function renderStart() {
+ const p=prefs();
+ if(window.WorkoutSetupApplication.focused(p)){
+  const last=sessions()[0];
+  return topBar('Today')+syncMarkup()+'<section class="workout-dashboard" aria-label="Today">'+quickWorkoutMarkup()+
+   window.WorkoutSetupPreview.guidanceCard(p,all('weekly_plans').some(plan=>!plan.archived))+
+   (last?'<h2 class="history-month">Last workout</h2>'+historyCard(last):'')+'</section>';
+ }
  const planner=window.WorkoutPlanningUI,view=planner?.getView();if(view==='dashboard')return dashboardMarkup();
  if(view==='setups'&&exerciseSetupsEnabled())return trainingHeader()+window.WorkoutSetup.workspace();
  if(view==='muscleMapping')return trainingHeader()+window.WorkoutMappingUI.workspace();
@@ -1554,7 +1574,7 @@ function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget'
   const number=ex.sets.indexOf(s)+1,target=defaultEffortField(state.editor.kind==='template')==='target_effort';
   const attrs=`data-ex-id="${esc(m.exId)}" data-set-id="${esc(m.setId)}"`;
   const details=setDetails(s,target).map(([action,label,value,active])=>button(action,esc(label),'set-detail-control'+(active?' set-detail-active':''),`${attrs} aria-expanded="false" aria-label="${esc(label+': '+value+', set '+number)}" title="${esc(value)}"`)).join('');
-  const types=[['warmup','Warm-up'],['drop','Drop set'],['failure','Failure']].filter(([v])=>T.setTypes().includes(v)||s.type===v);
+  const types=[['warmup','Warm-up'],['drop','Drop set'],['failure','Failure']].filter(([v])=>T.setTypes().includes(v)||s.type===v&&!window.WorkoutSetupApplication.focused(prefs()));
   const marks={warmup:'W',drop:'D',failure:'F'};
   const rows=types.map(([v,label])=>button('set-type',
    `<b aria-hidden="true">${marks[v]}</b><span>${label}</span>${s.type===v?icon('check'):''}`,
@@ -1663,20 +1683,20 @@ function exerciseAbout(m,e){
  const origin=!confirmed&&parent?`<p class="small muted">Guidance from ${esc(parent.name)}</p>`:'';
 
  return `<div data-exercise-about><div data-movement-preview aria-hidden="true"></div>
- ${section('The movement',`<p>${esc(description)}</p><p class="small muted">${chips}</p>${bench?'<ol><li>Set your feet and support your upper back on a flat bench.</li><li>Press the dumbbells upwards with your wrists over your forearms.</li><li>Lower smoothly through a comfortable range.</li></ol>':''}${guidance}`)}
+ ${section('The movement',`<p>${esc(description)}</p><p class="small muted">${chips}</p>${bench?'<ol><li>Set your feet and support your upper back on a flat bench.</li><li>Press the dumbbells upwards with your wrists over your forearms.</li><li>Lower smoothly through a comfortable range.</li></ol>':''}${prefs().muscleMapping?guidance:''}`)}
  ${section('Muscles worked',selector+(embedded?window.WorkoutMappingUI.aboutReview(m,library,setup):origin+(roles.length?`<p class="small muted">${status}</p>${summary}`:`<p class="muted">${confirmed?'Reviewed with no muscle groups assigned.':'No muscle groups available yet.'}</p>`))+viewer)}
  ${section(withSetups?'Your setup & notes':'Your notes',(withSetups?`<p>${esc(setup?window.WorkoutSetup.summary(setup):'Exercise default')}</p>`:'')+`<p class="detail-copy">${esc(e.notes||'No personal notes yet.')}</p>`+(library?button('edit-exercise','Edit exercise notes','text-button',`data-id="${esc(m.id)}"`):''))}
  ${variants.length?section('Related variations',variants.map(v=>button('picker-detail',esc(v.name),'text-button',`data-id="${esc(v.id)}"`)).join('')):''}
  </div>`;
 }
-function exerciseDetail(m){if(!m.preserveRecordScope&&(!exerciseSetupsEnabled()||!detailSetupChoices(m).some(o=>o.setup)))m.setupSelection=null;const e=entityById('exercise',m.id)||state.editor?.entity.exercises.find(v=>v.exercise_id===m.id);if(!e)return sheet('Exercise','<p>This exercise is not available on this device.</p>');const matching=sessions().filter(s=>s.exercises.some(v=>v.exercise_id===m.id&&v.sets.some(x=>x.completed)));let content='';
+function exerciseDetail(m){const focused=window.WorkoutSetupApplication.focused(prefs()),tabs=focused?['about','history']:['about','history','records','analytics'];if(!tabs.includes(m.tab))m.tab='about';if(!m.preserveRecordScope&&(!exerciseSetupsEnabled()||!detailSetupChoices(m).some(o=>o.setup)))m.setupSelection=null;const e=entityById('exercise',m.id)||state.editor?.entity.exercises.find(v=>v.exercise_id===m.id);if(!e)return sheet('Exercise','<p>This exercise is not available on this device.</p>');const matching=sessions().filter(s=>s.exercises.some(v=>v.exercise_id===m.id&&v.sets.some(x=>x.completed)));let content='';
 if(m.tab==='analytics'){content=window.WorkoutExerciseAnalytics.render(all('sessions'),{...e,id:m.id},m.analytics??={});}else if(m.tab==='history'){content=matching.length?matching.map(s=>{const entries=s.exercises.filter(v=>v.exercise_id===m.id);return `<div class="history-card"><div class="history-date">${esc(dateLabel(s.started_at))}</div><h3>${esc(s.name)}</h3>${entries.flatMap(ex=>ex.sets.filter(v=>v.completed).map(v=>({v,ex}))).map(({v,ex},i)=>`<div class="record-row">${historySetMarker(v,i)}<strong>${esc(formatSet(v,ex.measurement))}</strong></div>`).join('')}</div>`;}).join(''):'<div class="empty compact"><p>No completed sets yet.</p></div>';}else if(m.tab==='records'){const picker=detailSetupPicker(m);content=(picker?`<details class="exrecords-setups" ${m.recordsSetupsOpen?'open':''}><summary>${m.setupSelection===null||m.setupSelection===undefined?'All setups':m.setupSelection.length+' selected setup'+(m.setupSelection.length===1?'':'s')}</summary>${picker}</details>`:'')+(m.setupSelection?.length===0?'<p class="empty compact">Select at least one setup to view records.</p>':window.WorkoutExerciseRecords.render(matching,m.id,e.measurement,!!m.recordsHistory,m.setupSelection??null));}else{
  content=exerciseAbout(m,e);
  if(!state.editor&&prefs().axoEnabled&&state.tab==='exercises')content+=window.WorkoutUI.button({
   action:'ask-axo',html:'Ask Axo',variant:'secondary',modifiers:['full'],
   attributes:`data-kind="launch" data-id="${esc(m.id)}"`
  });
-}return sheet(e.name,`<div class="segmented exercise-detail-tabs" role="tablist" aria-label="Exercise details">${['about','history','records','analytics'].map(t=>button('detail-tab',t[0].toUpperCase()+t.slice(1),' '+(m.tab===t?'selected':''),`data-tab="${t}" role="tab" aria-selected="${m.tab===t}"`)).join('')}</div><div data-exercise-panel>${content}</div>`,'',true,entityById('exercise',m.id)?button('edit-exercise','Edit','text-button',`data-id="${esc(m.id)}"`):'');}
+}return sheet(e.name,`<div class="segmented exercise-detail-tabs" role="tablist" aria-label="Exercise details">${tabs.map(t=>button('detail-tab',t[0].toUpperCase()+t.slice(1),' '+(m.tab===t?'selected':''),`data-tab="${t}" role="tab" aria-selected="${m.tab===t}"`)).join('')}</div><div data-exercise-panel>${content}</div>`,'',true,entityById('exercise',m.id)?button('edit-exercise','Edit','text-button',`data-id="${esc(m.id)}"`):'');}
 function confirmAction(title,message,fn,confirmLabel='Confirm',danger=false){openModal({type:'confirm',title,message,fn,confirmLabel,danger});}
 
 async function moveExercise(exId,step){const list=state.editor.entity.exercises,at=list.findIndex(e=>e.id===exId),to=at+step;if(to<0||to>=list.length){toast(step<0?'Already first':'Already last');return;}[list[at],list[to]]=[list[to],list[at]];await persistEditor();closeModal();render();}

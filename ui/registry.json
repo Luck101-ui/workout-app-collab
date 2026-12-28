@@ -467,10 +467,12 @@
         "static/axo-guide.js",
         "static/axo-replies.js",
         "static/onboarding.js",
-        "static/setup-preview.js"
+        "static/setup-preview.js",
+        "static/onboarding.css"
       ],
       "classes": [],
       "tests": [
+        "tests/test_initial_configuration_browser.cjs",
         "tests/test_element_help_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
         "tests/test_ask_axo_browser.cjs"

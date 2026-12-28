@@ -9,8 +9,8 @@ location: "Settings → General"
 
 Choose the complexity preset and Help button visibility. Use Navigation & layout for the starting tab. Returning to an app that is already open keeps the current screen.
 
-## App complexity
-Simple, Basic and Advanced use the same tracking defaults as initial setup. Choose a level to preview changes, then Apply or Cancel. Individual controls remain adjustable in Workout settings and Features. Profiles keep their dashboard layouts and workout history.
+## App detail
+Focused opens Today with essential logging. Complete adds planning, effort ratings, drop sets and failure sets. Full control includes programming, muscle tools, tempo and execution. Guidance independently controls the starting checklist or guide link. Choose a level to preview changes, then Apply or Cancel. Individual controls remain adjustable in Workout settings and Features. Profiles keep their dashboard layouts and workout history.
 
 ## Opening the app
 The graphite muscle mark and Axo name use a fixed 1.5-second in-app launch sequence. Account, saved-workout and feature loading runs in parallel and does not extend that sequence. If core content is still opening, the app layout shows loading placeholders until it is ready; optional models keep their own loading states. The logo clears before the app fades in. Reduce Motion keeps the same duration with a still logo. Returning to an already open app does not replay it. If app files cannot load, use Try again or Open latest app.

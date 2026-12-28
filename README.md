@@ -30,6 +30,10 @@ In active workouts, tap the RIR cell beside Reps to open the RiR keypad. Choose 
 
 In the set pad, Execution opens ROM and Focus for the current set. Choose a row to edit it. The right-hand controls stay in place while either list is open.
 
+## Layout and guidance
+
+Setup suggests a layout and guide from training experience. Focused opens Today with Start or Resume, your latest completed workout and your chosen starting guide. Its other tabs are History, Axo and Social. Select exercises inside a workout. Complete adds the exercise library, templates, basic analytics, RIR, RPE, drop sets and failure sets. Full control also enables programming, equipment setups, tempo, execution and muscle tools. Settings → General previews each layout and lists its switches under See everything. Step by step, Occasional guidance and On request control the existing dashboard guide independently. Previously configured profiles adopt a layout when you choose and apply one.
+
 ## First run
 
 Use macOS with symlink support, Node 26 (tested with 26.13.1), npm and Python 3.14. Clone with Git so internal symlinks survive. No personal database, account, API key or signing identity is required for the browser.

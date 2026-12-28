@@ -3604,6 +3604,7 @@
         "static/onboarding.css",
         "static/profile-widgets.js",
         "static/record-book-ui.js",
+        "static/setup-application.js",
         "static/setup-preview.js",
         "static/style.css",
         "static/themes.css",
@@ -4478,6 +4479,7 @@
         "static/exercise-analytics.js",
         "static/import-ui.js",
         "static/planner-ui.js",
+        "static/setup-application.js",
         "static/sharing.js",
         "static/style.css",
         "static/tracking.js"
@@ -5662,6 +5664,7 @@
         "static/exercise-analytics.js",
         "static/import-ui.js",
         "static/planner-ui.js",
+        "static/setup-application.js",
         "static/sharing.js",
         "static/split-library.js",
         "static/style.css",
@@ -6684,6 +6687,7 @@
         "static/record-book-ui.js",
         "static/reorder.js",
         "static/set-keypad.js",
+        "static/setup-application.js",
         "static/setup-preview.js",
         "static/setup.js",
         "static/sharing.js",
@@ -19931,10 +19935,12 @@
         "static/axo-guide.js",
         "static/axo-replies.js",
         "static/onboarding.js",
-        "static/setup-preview.js"
+        "static/setup-preview.js",
+        "static/onboarding.css"
       ],
       "status": "catalogued",
       "tests": [
+        "tests/test_initial_configuration_browser.cjs",
         "tests/test_element_help_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
         "tests/test_ask_axo_browser.cjs"

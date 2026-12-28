@@ -4,15 +4,39 @@
 const keys=['workout.settings','workout.analyticsBeta','workout.profile'];
 const journal='workout.setup.transaction';
 const tools=['rirEnabled','rpeEnabled','executionEnabled','coreAnalytics','advancedAnalytics','programming','anatomy'];
-const levels=Object.freeze({simple:'Simple',some:'Basic',detailed:'Advanced'});
-const levelControls=Object.freeze({
- exerciseSetups:'Setups',rirEnabled:'Reps in reserve (RIR)',rpeEnabled:'Perceived exertion (RPE)',
- executionEnabled:'Tempo and execution',advancedAnalytics:'Advanced Analytics',programming:'Programming'
-});
+const levels=Object.freeze({simple:'Focused',some:'Complete',detailed:'Full control'});
+const descriptions={
+ simple:'Open Today to start or resume a workout, log reps and weight, and find finished workouts in History.',
+ some:'Plan workouts, review progress, and record effort, drop sets and failure sets.',
+ detailed:'Use every training workspace, including programming, muscle mapping and detailed set controls.'
+};
+const guidance=[
+ ['guided','Step by step','Show a starting checklist on the dashboard.'],
+ ['occasional','Occasional guidance','Show a compact link to the starting guide.'],
+ ['minimal','On request','Keep help available when I ask and leave prompts off my dashboard.']
+];
+const levelControls={
+ coreDashboard:'Training dashboard',historyEnabled:'History tab',axoEnabled:'Axo tab',exercisesEnabled:'Exercise library tab',
+ templates:'Templates and weekly plans',adaptiveTemplates:'Adaptive templates',coreGoals:'Goal tools',
+ coreAnalytics:'Basic Analytics',advancedAnalytics:'Advanced Analytics',programming:'Programming',
+ anatomy:'Muscle Visualizer',muscleMapping:'Muscle Mapping',exerciseSetups:'Equipment setups',
+ rirEnabled:'Reps in reserve (RIR)',rpeEnabled:'Perceived exertion (RPE)',warmupEnabled:'Warm-up sets',
+ dropEnabled:'Drop sets',failureEnabled:'Failure sets',supersetsEnabled:'Supersets',executionEnabled:'Tempo and execution'
+};
 function levelDefaults(level){
  if(!Object.hasOwn(levels,level))throw Error('Choose an app complexity level.');
- const effort=level!=='simple',advanced=level==='detailed';
- return {rirEnabled:effort,rpeEnabled:effort,executionEnabled:advanced,advancedAnalytics:effort,programming:advanced};
+ const regular=level!=='simple',full=level==='detailed';
+ return {coreDashboard:true,historyEnabled:true,axoEnabled:true,exercisesEnabled:regular,
+  templates:regular,adaptiveTemplates:full,coreGoals:regular,coreAnalytics:regular,advancedAnalytics:full,
+  programming:full,anatomy:full,muscleMapping:full,rirEnabled:regular,rpeEnabled:regular,
+  warmupEnabled:true,dropEnabled:regular,failureEnabled:regular,supersetsEnabled:regular,executionEnabled:full};
+}
+function focused(settings){return settings.layoutEdition===1&&settings.appComplexity==='simple';}
+function levelSummary(level,values=levelDefaults(level),includeDescription=true){
+ const flags={...values,exerciseSetups:level==='detailed'};
+ return (includeDescription?'<p>'+descriptions[level]+'</p>':'')+'<details><summary>See everything</summary><ul>'+
+  Object.entries(levelControls).map(([key,label])=>'<li>'+label+' · '+(flags[key]?'On':'Off')+'</li>').join('')+
+  '</ul><p>Social follows your Social setting. Exercise selection is available inside workouts.</p></details>';
 }
 function savedLevel(settings){
  return [settings.appComplexity,settings.introSetup?.configuration?.detail,settings.introSetup?.familiarity].find(level=>Object.hasOwn(levels,level));
@@ -36,7 +60,8 @@ function applyLevel(level,storage=localStorage){
  recover(storage);
  const settings=parse(storage,'workout.settings',{});
  const {advancedAnalytics,...tracking}=defaults;
- const updated={...settings,...tracking,appComplexity:level,
+ const updated={...settings,...tracking,navigationVersion:2,layoutEdition:1,appComplexity:level,
+  ...(level==='simple'?{startTab:'start'}:{}),
   advancedSetMeasures:tracking.executionEnabled,tempoEnabled:tracking.executionEnabled};
  commit(storage,{'workout.settings':updated,'workout.analyticsBeta':advancedAnalytics});
 }
@@ -59,7 +84,7 @@ function plan(d,r,learning=[]){
  if(d.dashboardChoice&&!selected)throw Error('Choose an available starting dashboard.');
  const modules=selected?['start-workout',selected.id]:Array.isArray(r.dashboard?.modules)?r.dashboard.modules.filter(id=>!window.WorkoutDashboard.retiredModules.includes(id)):r.dashboard?.modules;
  if(!Array.isArray(modules)||modules.some(id=>!window.WorkoutDashboard.modules.some(m=>m.id===id&&!m.legacy)))throw Error('Review the dashboard before applying.');
- return {version:2,...(d.needsConfig||d.configuration?{configuration:window.WorkoutDashboard.needsConfiguration(d.configuration||{...d,detail:d.familiarity}).needs}:{}),name,theme:r.theme,scheme:r.scheme,unitSystem:r.unitSystem,flourishLevel:r.theme==='axo'?'minimal':'none',tools:Object.fromEntries(tools.map(k=>[k,r[k]])),modules:[...new Set(modules)],...(selected?{dashboardChoice:selected.id}:{}),dashboardMode:selected?'replace':['keep','add','replace'].includes(d.dashboardMode)?d.dashboardMode:'add',experience:['new','developing','returning','experienced','unspecified'].includes(d.experience)?d.experience:'unspecified',familiarity:['simple','some','detailed'].includes(d.familiarity)?d.familiarity:'simple',support:d.support,goals:(r.configuration?.setupModel===3?r.configuration.selectedGoals.map(id=>window.WorkoutDashboard.setupGoals.find(g=>g[0]===id)[1]):d.configuration?.setupModel===3?d.configuration.selectedGoals.map(id=>window.WorkoutDashboard.setupGoals.find(g=>g[0]===id)[1]):d.needsConfig||d.configuration?[window.WorkoutDashboard.needsConfiguration(d.configuration||d).needs.primary,window.WorkoutDashboard.needsConfiguration(d.configuration||d).needs.secondary].filter(Boolean).map(id=>window.WorkoutDashboard.needGoals.find(g=>g.id===id).name):d.goals||[]).filter(x=>typeof x==='string').slice(0,8),learning:learning.filter(x=>typeof x==='string').slice(0,10)};
+ return {version:2,...(d.layoutEdition===1?{layoutEdition:1}:{}),...(d.needsConfig||d.configuration?{configuration:window.WorkoutDashboard.needsConfiguration(d.configuration||{...d,detail:d.familiarity}).needs}:{}),name,theme:r.theme,scheme:r.scheme,unitSystem:r.unitSystem,flourishLevel:r.theme==='axo'?'minimal':'none',tools:Object.fromEntries(tools.map(k=>[k,r[k]])),modules:[...new Set(modules)],...(selected?{dashboardChoice:selected.id}:{}),dashboardMode:selected?'replace':['keep','add','replace'].includes(d.dashboardMode)?d.dashboardMode:'add',experience:['new','developing','returning','experienced','unspecified'].includes(d.experience)?d.experience:'unspecified',familiarity:['simple','some','detailed'].includes(d.familiarity)?d.familiarity:'simple',support:d.support,goals:(r.configuration?.setupModel===3?r.configuration.selectedGoals.map(id=>window.WorkoutDashboard.setupGoals.find(g=>g[0]===id)[1]):d.configuration?.setupModel===3?d.configuration.selectedGoals.map(id=>window.WorkoutDashboard.setupGoals.find(g=>g[0]===id)[1]):d.needsConfig||d.configuration?[window.WorkoutDashboard.needsConfiguration(d.configuration||d).needs.primary,window.WorkoutDashboard.needsConfiguration(d.configuration||d).needs.secondary].filter(Boolean).map(id=>window.WorkoutDashboard.needGoals.find(g=>g.id===id).name):d.goals||[]).filter(x=>typeof x==='string').slice(0,8),learning:learning.filter(x=>typeof x==='string').slice(0,10)};
 }
 function validate(p){
  if(p?.version!==2)throw Error('This setup version is not supported.');
@@ -76,10 +101,10 @@ function prepare(raw,current={},profile={}){
  const modules=p.dashboardMode==='keep'?existing.modules:p.dashboardMode==='replace'?suggested:[...new Set([...existing.modules,...suggested])];
  const layouts=D.widgetLayouts(current.analyticsWidgets);
  if(p.dashboardMode!=='keep')for(const source of ['basic','advanced'])layouts[source]=[...new Set([...layouts[source],...suggested.filter(id=>D.widgetSource(id)===source)])];
- const settings={...current,appComplexity:p.familiarity,...p.tools,advancedSetMeasures:p.tools.executionEnabled,tempoEnabled:p.tools.executionEnabled,...(p.dashboardChoice?{startTab:'start'}:{}),theme:p.theme,scheme:p.scheme,accent:p.theme==='axo'?'#a97ca6':'#8e9eaa',flourishLevel:p.flourishLevel,unitSystem:p.unitSystem,templates:true,coreDashboard:true,navigationVersion:2,workspaceStart:'dashboard',hiddenWorkspaces:(current.hiddenWorkspaces||[]).filter(k=>k!=='dashboard'),dashboard:{...existing,modules},analyticsArchive,analyticsWidgets:layouts,introSetup:{...p,dismissed:false,appliedAt:new Date().toISOString()}};
+ const settings={...current,...(p.layoutEdition===1?{...levelDefaults(p.familiarity),layoutEdition:1,startTab:'start',guidance:p.support,guideDismissed:false}:{}),appComplexity:p.familiarity,...p.tools,advancedSetMeasures:p.tools.executionEnabled,tempoEnabled:p.tools.executionEnabled,...(p.dashboardChoice?{startTab:'start'}:{}),theme:p.theme,scheme:p.scheme,accent:p.theme==='axo'?'#a97ca6':'#8e9eaa',flourishLevel:p.flourishLevel,unitSystem:p.unitSystem,templates:p.layoutEdition!==1||p.familiarity!=='simple',coreDashboard:true,navigationVersion:2,workspaceStart:'dashboard',hiddenWorkspaces:(current.hiddenWorkspaces||[]).filter(k=>k!=='dashboard'),dashboard:{...existing,modules},analyticsArchive,analyticsWidgets:layouts,introSetup:{...p,dismissed:false,appliedAt:new Date().toISOString()}};
  // The analytics switch has a legacy storage key which its consumers still read.
  delete settings.advancedAnalytics;
- if(p.configuration){const config=D.needsConfiguration(p.configuration);if(p.configuration.setupModel===3){config.modules=p.modules;settings.coreGoals=config.modules.includes('bodyweight-trend')?true:current.coreGoals;settings.hiddenWorkspaces=settings.hiddenWorkspaces.filter(k=>!({anatomy:p.tools.anatomy,'core-analytics':p.tools.coreAnalytics,'advanced-analytics':p.tools.advancedAnalytics,programming:p.tools.programming,templates:true})[k]);}let dashboard=D.presets(current.dashboard);const make=(layout,label)=>{let id='setup-'+Date.now().toString(36),n=0;while(dashboard.presets.some(x=>x.id===id))id='setup-'+Date.now().toString(36)+'-'+(++n);let name=label.slice(0,60),suffix=1;while(dashboard.presets.some(x=>x.name.toLocaleLowerCase()===name.toLocaleLowerCase()))name=label.slice(0,54)+' ('+(++suffix)+')';dashboard=D.createPreset(dashboard,name,id,false);const visible=layout.modules.filter(id=>!analyticsArchive[id]);dashboard=D.presets({...dashboard,...layout,modules:visible,mergedWidgets:layout.mergedWidgets.filter(g=>g.widgets.every(id=>visible.includes(id)))});return id;};const homeId=make(config,config.name);if(config.review)make(config.review,'Training review');dashboard=D.selectPreset(dashboard,homeId);settings.dashboard=dashboard;settings.introSetup.configuration=config.needs;settings.introSetup.modules=dashboard.modules;settings.adaptiveTemplates=config.needs.structure==='adaptive'?true:settings.adaptiveTemplates;}
+ if(p.configuration){const config=D.needsConfiguration(p.configuration);if(p.configuration.setupModel===3){config.modules=p.modules;if(p.layoutEdition!==1)settings.coreGoals=config.modules.includes('bodyweight-trend')?true:current.coreGoals;settings.hiddenWorkspaces=settings.hiddenWorkspaces.filter(k=>!({anatomy:p.tools.anatomy,'core-analytics':p.tools.coreAnalytics,'advanced-analytics':p.tools.advancedAnalytics,programming:p.tools.programming,templates:true})[k]);}let dashboard=D.presets(current.dashboard);const make=(layout,label)=>{let id='setup-'+Date.now().toString(36),n=0;while(dashboard.presets.some(x=>x.id===id))id='setup-'+Date.now().toString(36)+'-'+(++n);let name=label.slice(0,60),suffix=1;while(dashboard.presets.some(x=>x.name.toLocaleLowerCase()===name.toLocaleLowerCase()))name=label.slice(0,54)+' ('+(++suffix)+')';dashboard=D.createPreset(dashboard,name,id,false);const visible=layout.modules.filter(id=>!analyticsArchive[id]);dashboard=D.presets({...dashboard,...layout,modules:visible,mergedWidgets:layout.mergedWidgets.filter(g=>g.widgets.every(id=>visible.includes(id)))});return id;};const homeId=make(config,config.name);if(config.review)make(config.review,'Training review');dashboard=D.selectPreset(dashboard,homeId);settings.dashboard=dashboard;settings.introSetup.configuration=config.needs;settings.introSetup.modules=dashboard.modules;settings.adaptiveTemplates=config.needs.structure==='adaptive'?true:settings.adaptiveTemplates;}
  return {settings,advanced:p.tools.advancedAnalytics,profile:{...profile,name:p.name},skipped:p.modules.filter(id=>analyticsArchive[id])};
 }
 function apply(p,current,storage=localStorage){
@@ -99,5 +124,5 @@ function commit(storage,changes){
   throw Error('Setup could not be saved. Your previous settings were restored. Free some device storage and try again.');
  }
 }
-window.WorkoutSetupApplication={plan,prepare,apply,recover,levels,savedLevel,exerciseSetupsEnabled,levelControls,levelDefaults,levelChanges,applyLevel};
+window.WorkoutSetupApplication={plan,prepare,apply,recover,levels,descriptions,guidance,levelSummary,focused,savedLevel,exerciseSetupsEnabled,levelControls,levelDefaults,levelChanges,applyLevel};
 })();
