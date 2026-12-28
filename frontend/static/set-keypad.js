@@ -261,7 +261,7 @@ function init({context,toast,positionMenu}){
   const signature=[mode,...features,scale,target].join('/');
   if(signature!==layout){
    layout=signature;
-   const alt=mode==='effort'&&!rirMode?['effort']:features.length===2&&scale?['effort',features.find(f=>f!=='effort')]:features;
+   const alt=mode==='effort'?['effort']:features.length===2&&scale?['effort',features.find(f=>f!=='effort')]:features;
    dock.classList.toggle('is-effort',mode==='effort');dock.classList.toggle('is-rir',rirMode);strip.hidden=mode!=='effort';
    strip.classList.remove('rir-numbers');dock.classList.remove('rir-editing');
    strip.innerHTML=mode==='effort'?effortChoices(scale):'';

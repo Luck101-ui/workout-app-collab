@@ -552,3 +552,9 @@ Core, manual and worker use 20261229-today-gear-1. Optional viewer 20261219-shar
 An active workout shows the selected floating pill or slim bottom bar on Focused Today, including when the expanded Training week card also offers Resume workout. Both controls use the existing active-session action. Core, manual and worker use 20261229-today-resume-1. Optional viewer 20261219-shared-periods-viewer-1 and help edition 1 continue. Web schema 8, native schema 6 and saved preferences remain compatible.
 
 Validation covers the web and UI checks, tapping both bottom layouts and the day-card action after reload, and upgrading from v358 with an active session and queued offline edit. The operations guide records actual deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v360 · 29 December 2026 · RIR keypad action row
+
+The logged RIR keypad places Unsure to the left of Clear in content-sized buttons. Target RIR keeps Clear alone. Tempo and Execution remain available from the number keypad and set options. Core, manual and worker use 20261229-rir-actions-1. Optional viewer 20261219-shared-periods-viewer-1 and help edition 1 continue.
+
+Validation covers the shared web and UI checks, phone and landscape keypad geometry, logged and target effort, advanced controls, and a synthetic offline upgrade from v359. Web schema 8, native schema 6 and saved ratings remain compatible. The operations guide records publication and backup verification. Physical iPhone acceptance is pending.
