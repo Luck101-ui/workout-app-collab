@@ -540,3 +540,9 @@ The disposable browser checks covered first setup, plan preview and addition, st
 Focused Today uses the Training dashboard card renderer and the registered small Training week widget with its day expanded. New profiles see the weekday strip and weekly-plan chooser. The starting guide card is removed from Today. Today shows a Settings gear, History and Axo keep their page-specific actions, and Social retains Inbox, Profile and Settings. Standard Training dashboards retain their existing widget interactions.
 
 Core, manual and worker use 20261229-shared-week-2. Optional viewer 20261219-shared-periods-viewer-1 and help edition 1 continue. Browser checks covered the shared card at phone width, all four headers, empty plan selection, starting from a selected day, resume after reload, the regular dashboard widget and a v356 offline upgrade with an active session and queued edit. Web schema 8 and native schema 6 remain compatible. The operations guide records publication and backup verification. Physical iPhone acceptance remains pending.
+
+## v358 · 29 December 2026 · Shaded Settings gear on Today
+
+Focused Today uses the shared toolbar button styling for its single Settings gear. It has a circular shaded background, the same theme foreground and icon size as Social, and a 44-pixel tap target. The phone-width browser test compares the computed foreground, shade, dimensions and icon size on Today and Social. A v357 offline upgrade retained the active session and queued edit through sync.
+
+Core, manual and worker use 20261229-today-gear-1. Optional viewer 20261219-shared-periods-viewer-1, help edition 1, web schema 8 and native schema 6 continue. The operations guide records deployment and backup verification. Physical iPhone acceptance is pending.

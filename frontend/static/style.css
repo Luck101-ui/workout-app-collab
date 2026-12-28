@@ -303,14 +303,14 @@ body[data-resume-layout=bar] {--resume-offset:0px}
 }
 .profile-back-row>[data-action=profile-back],
 .profile-back-row .header-actions:has(>[data-action=settings]),
-.page-top .header-actions:has(>[data-action=profile-open]),
+.page-top .header-actions:has(>[data-action=profile-open],>[data-action=settings]:only-child),
 .page-top .header-leading>.icon-button:is(.social-inbox,[data-kind=history],[data-action=dashboard-edit],[data-action=analytics-edit]) {
   background:var(--toolbar-shade);
   border-radius:999px;
 }
 .profile-back-row>[data-action=profile-back],
 .profile-back-row .header-actions:has(>[data-action=settings])>.icon-button,
-.page-top .header-actions:has(>[data-action=profile-open])>.icon-button,
+.page-top .header-actions:has(>[data-action=profile-open],>[data-action=settings]:only-child)>.icon-button,
 .page-top .header-leading>.icon-button:is(.social-inbox,[data-kind=history],[data-action=dashboard-edit],[data-action=analytics-edit]) {
   width:44px;
   height:44px;
@@ -320,7 +320,7 @@ body[data-resume-layout=bar] {--resume-offset:0px}
   transition:background-color .14s ease,transform .14s ease;
 }
 .profile-back-row .icon-button .icon,
-.page-top :is(.header-actions:has(>[data-action=profile-open]),.header-leading)>.icon-button .icon {
+.page-top :is(.header-actions:has(>[data-action=profile-open],>[data-action=settings]:only-child),.header-leading)>.icon-button .icon {
   width:22px;
   height:22px;
 }
@@ -330,7 +330,7 @@ body[data-resume-layout=bar] {--resume-offset:0px}
 }
 .profile-back-row>[data-action=profile-back]:active,
 .profile-back-row .header-actions:has(>[data-action=settings])>.icon-button:active,
-.page-top .header-actions:has(>[data-action=profile-open])>.icon-button:active,
+.page-top .header-actions:has(>[data-action=profile-open],>[data-action=settings]:only-child)>.icon-button:active,
 .page-top .header-leading>.icon-button:is(.social-inbox,[data-kind=history],[data-action=dashboard-edit],[data-action=analytics-edit]):active {
   background:color-mix(in srgb,var(--text) 15%,transparent);
   transform:scale(.94);

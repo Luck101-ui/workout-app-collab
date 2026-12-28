@@ -33,10 +33,17 @@ await p.getByRole('heading',{name:'Today',exact:true}).waitFor();
 assert.deepEqual(await p.locator('.nav-item .nav-label').allTextContents(),['Today','History','Axo','Social']);
 assert.equal(await p.getByRole('heading',{name:'Your starting guide'}).count(),0);
 const headerActions=p.locator('#app>.screen>.page-top>.header-actions');
+let socialGear;
+const gearStyle=()=>headerActions.locator('[data-action=settings]').evaluate(el=>({
+ color:getComputedStyle(el).color,shade:getComputedStyle(el.parentElement).backgroundColor,
+ width:el.offsetWidth,height:el.offsetHeight,iconWidth:el.querySelector('svg').getBoundingClientRect().width
+}));
 for(const [tab,count] of [['history',0],['axo',0],['groups',2],['start',1]]){
  await p.locator('.bottom-nav [data-tab="'+tab+'"]').click();
  await p.waitForFunction(key=>document.querySelector('.bottom-nav [aria-current=page]')?.dataset.tab===key,tab);
  assert.equal(await headerActions.locator('[data-action=settings],[data-action=profile-open]').count(),count);
+ if(tab==='groups')socialGear=await gearStyle();
+ if(tab==='start'){assert.deepEqual(await gearStyle(),socialGear);assert.notEqual(socialGear.shade,'rgba(0, 0, 0, 0)');}
 }
 assert(await headerActions.locator('[data-action=settings]').isVisible());
 assert.equal(await p.evaluate(()=>WorkoutPreferences.get().dropEnabled),false);
