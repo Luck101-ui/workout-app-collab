@@ -124,7 +124,7 @@
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs"
       ],
-      "contract": "Preserve event namespaces, caller-owned state and accessible names. Use registered action variants and theme tokens. Give each screen or sheet at most one leading action."
+      "contract": "Preserve event namespaces, caller-owned state, accessible names and current markup. New callers use WorkoutUI and registered variants."
     },
     {
       "id": "ui.sheet",

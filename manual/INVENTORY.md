@@ -564,10 +564,10 @@ This source review inventories static control identities, including reusable hel
 | `attribute.filter.movement` | covered | [attribute.filter.movement](entries/attribute.filter.movement.md) | `static/classification.js:36`, `static/classification.js:39` |
 | `attribute.filter.muscle` | covered | [attribute.filter.muscle](entries/attribute.filter.muscle.md) | `static/classification.js:36`, `static/classification.js:39` |
 | `attribute.focusSetting` | covered | [attribute.focusSetting](entries/attribute.focusSetting.md) | `static/focus-widgets.js:12` |
-| `attribute.focusSetting.interval` | covered | [attribute.focusSetting.interval](entries/attribute.focusSetting.interval.md) | `static/focus-widgets.js:161` |
-| `attribute.focusSetting.logTime` | covered | [attribute.focusSetting.logTime](entries/attribute.focusSetting.logTime.md) | `static/focus-widgets.js:161` |
-| `attribute.focusSetting.metric` | covered | [attribute.focusSetting.metric](entries/attribute.focusSetting.metric.md) | `static/focus-widgets.js:164` |
-| `attribute.focusSetting.smooth` | covered | [attribute.focusSetting.smooth](entries/attribute.focusSetting.smooth.md) | `static/focus-widgets.js:161` |
+| `attribute.focusSetting.interval` | covered | [attribute.focusSetting.interval](entries/attribute.focusSetting.interval.md) | `static/focus-widgets.js:160` |
+| `attribute.focusSetting.logTime` | covered | [attribute.focusSetting.logTime](entries/attribute.focusSetting.logTime.md) | `static/focus-widgets.js:160` |
+| `attribute.focusSetting.metric` | covered | [attribute.focusSetting.metric](entries/attribute.focusSetting.metric.md) | `static/focus-widgets.js:163` |
+| `attribute.focusSetting.smooth` | covered | [attribute.focusSetting.smooth](entries/attribute.focusSetting.smooth.md) | `static/focus-widgets.js:160` |
 | `attribute.friendsAuto` | covered | [attribute.friendsAuto](entries/attribute.friendsAuto.md) | `static/groups-ui.js:220` |
 | `attribute.friendsSearch` | self-evident | [attribute.friendsSearch](entries/attribute.friendsSearch.md) | `static/groups-ui.js:255` |
 | `attribute.goalIntent` | covered | [attribute.goalIntent](entries/attribute.goalIntent.md) | `static/groups-ui.js:332` |
@@ -651,8 +651,8 @@ This source review inventories static control identities, including reusable hel
 | `attribute.name.auto` | covered | [attribute.name.auto](entries/attribute.name.auto.md) | `static/groups-ui.js:452` |
 | `attribute.name.averageBpm` | covered | [attribute.name.averageBpm](entries/attribute.name.averageBpm.md) | `static/groups-ui.js:227` |
 | `attribute.name.body` | self-evident | [attribute.name.body](entries/attribute.name.body.md) | `static/groups-ui.js:227`, `static/groups-ui.js:429`, `static/groups-ui.js:486` |
-| `attribute.name.bodyweight_date` | covered | [attribute.name.bodyweight_date](entries/attribute.name.bodyweight_date.md) | `static/focus-widgets.js:199` |
-| `attribute.name.bodyweight_value` | covered | [attribute.name.bodyweight_value](entries/attribute.name.bodyweight_value.md) | `static/focus-widgets.js:199` |
+| `attribute.name.bodyweight_date` | covered | [attribute.name.bodyweight_date](entries/attribute.name.bodyweight_date.md) | `static/focus-widgets.js:198` |
+| `attribute.name.bodyweight_value` | covered | [attribute.name.bodyweight_value](entries/attribute.name.bodyweight_value.md) | `static/focus-widgets.js:198` |
 | `attribute.name.code` | shared | [form.presence-connect-form](entries/form.presence-connect-form.md) | `static/friend-presence.js:73` |
 | `attribute.name.date` | covered | [attribute.name.date](entries/attribute.name.date.md) | `static/nutrition-ui.js:24` |
 | `attribute.name.description` | self-evident | [attribute.name.description](entries/attribute.name.description.md) | `static/groups-ui.js:452` |
@@ -819,14 +819,14 @@ This source review inventories static control identities, including reusable hel
 | `attribute.widgetVisible` | covered | [attribute.widgetVisible](entries/attribute.widgetVisible.md) | `static/app.js:964` |
 | `attribute.workoutPhoto` | covered | [attribute.workoutPhoto](entries/attribute.workoutPhoto.md) | `static/groups-ui.js:227` |
 | `attribute.workspaceVisible` | covered | [attribute.workspaceVisible](entries/attribute.workspaceVisible.md) | `static/app.js:220` |
-| `focus.add-workout` | covered | [focus.add-workout](entries/focus.add-workout.md) | `static/focus-widgets.js:100`, `static/focus-widgets.js:102` |
-| `focus.choose-lift` | covered | [focus.choose-lift](entries/focus.choose-lift.md) | `static/focus-widgets.js:14`, `static/focus-widgets.js:143`, `static/focus-widgets.js:164` |
-| `focus.day` | covered | [focus.day](entries/focus.day.md) | `static/focus-widgets.js:100`, `static/focus-widgets.js:239`, `static/focus-widgets.js:83`, `static/weekly-ui.js:55`, `static/weekly-ui.js:69` |
+| `focus.add-workout` | covered | [focus.add-workout](entries/focus.add-workout.md) | `static/focus-widgets.js:101`, `static/focus-widgets.js:99` |
+| `focus.choose-lift` | covered | [focus.choose-lift](entries/focus.choose-lift.md) | `static/focus-widgets.js:14`, `static/focus-widgets.js:142`, `static/focus-widgets.js:163` |
+| `focus.day` | covered | [focus.day](entries/focus.day.md) | `static/focus-widgets.js:238`, `static/focus-widgets.js:83`, `static/focus-widgets.js:99`, `static/weekly-ui.js:55`, `static/weekly-ui.js:69` |
 | `focus.edit-workout` | covered | [focus.edit-workout](entries/focus.edit-workout.md) | `static/focus-widgets.js:63` |
-| `focus.log-weight` | covered | [focus.log-weight](entries/focus.log-weight.md) | `static/focus-widgets.js:188` |
-| `focus.remove-weight` | covered | [focus.remove-weight](entries/focus.remove-weight.md) | `static/focus-widgets.js:199` |
-| `focus.settings` | covered | [focus.settings](entries/focus.settings.md) | `static/focus-widgets.js:14`, `static/focus-widgets.js:214`, `static/focus-widgets.js:217` |
-| `focus.settings-done` | self-evident | [focus.settings-done](entries/focus.settings-done.md) | `static/focus-widgets.js:197` |
+| `focus.log-weight` | covered | [focus.log-weight](entries/focus.log-weight.md) | `static/focus-widgets.js:187` |
+| `focus.remove-weight` | covered | [focus.remove-weight](entries/focus.remove-weight.md) | `static/focus-widgets.js:198` |
+| `focus.settings` | covered | [focus.settings](entries/focus.settings.md) | `static/focus-widgets.js:14`, `static/focus-widgets.js:213`, `static/focus-widgets.js:216` |
+| `focus.settings-done` | self-evident | [focus.settings-done](entries/focus.settings-done.md) | `static/focus-widgets.js:196` |
 | `focus.start` | covered | [focus.start](entries/focus.start.md) | `static/focus-widgets.js:52` |
 | `focus.templates` | covered | [focus.templates](entries/focus.templates.md) | `static/focus-widgets.js:76`, `static/focus-widgets.js:85` |
 | `form.adaptive-form` | covered | [form.adaptive-form](entries/form.adaptive-form.md) | `static/adaptive-ui.js:8` |
@@ -839,7 +839,7 @@ This source review inventories static control identities, including reusable hel
 | `form.execution-form` | covered | [form.execution-form](entries/form.execution-form.md) | `static/app.js:1633` |
 | `form.exercise-form` | covered | [form.exercise-form](entries/form.exercise-form.md) | `static/app.js:1752` |
 | `form.finish-form` | covered | [form.finish-form](entries/form.finish-form.md) | `static/app.js:1672` |
-| `form.focus-weight-form` | covered | [form.focus-weight-form](entries/form.focus-weight-form.md) | `static/focus-widgets.js:199` |
+| `form.focus-weight-form` | covered | [form.focus-weight-form](entries/form.focus-weight-form.md) | `static/focus-widgets.js:198` |
 | `form.folder-form` | covered | [form.folder-form](entries/form.folder-form.md) | `static/app.js:1615` |
 | `form.groups-goal-form` | covered | [form.groups-goal-form](entries/form.groups-goal-form.md) | `static/groups-ui.js:438` |
 | `form.groups-goal-start-form` | covered | [form.groups-goal-start-form](entries/form.groups-goal-start-form.md) | `static/groups-ui.js:336` |

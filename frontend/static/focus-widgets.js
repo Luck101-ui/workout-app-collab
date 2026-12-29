@@ -46,10 +46,10 @@ function exerciseRows(exercises){
   return `<li><strong>${esc(ex.name)}</strong>${details||'<span>No sets planned</span>'}</li>`;
  }).join('');
 }
-function plannedWorkout(entry,plan,active,variant,hasResumeShortcut){
+function plannedWorkout(entry,plan,active,hasResumeShortcut){
  const template=entry.template,exercises=template?.exercises||[],attrs=`data-plan="${esc(plan.id)}" data-slot="${esc(entry.id)}"`;
  const heading=`<h4>${esc(template?.name||'Workout unavailable')}</h4>`;
- let start=action('start','Start workout',attrs,variant);
+ let start=action('start','Start workout',attrs,'primary');
  if(active){
   const source=active.plan_snapshot?.weekly_plan;
   let origin;
@@ -58,7 +58,7 @@ function plannedWorkout(entry,plan,active,variant,hasResumeShortcut){
    (origin?.session===active.id?origin.slot===entry.id:source.template_id===template?.id);
   if(!matches)start='<p class="muted">Finish your active workout to start another.</p>';
   else if(hasResumeShortcut)start='<p class="muted">Workout in progress</p>';
-  else start=window.WorkoutUI.button({action:'resume',variant,html:'Resume workout'});
+  else start=window.WorkoutUI.button({action:'resume',variant:'primary',html:'Resume workout'});
  }
  if(!exercises.length)return `<article class="focus-planned-workout">${heading}<p class="muted">${template?'No exercises yet.':'Workout details are unavailable.'}</p>${template?action('edit-workout','Edit workout',attrs):''}</article>`;
  return `<article class="focus-planned-workout">${heading}<ul>${exerciseRows(exercises)}</ul><footer>${start}</footer></article>`;
@@ -91,15 +91,14 @@ function libraryWeek(plan){
 function dayWorkouts(entries,plan,day,today=false,library=false){
  const scheduled=entries.filter(entry=>entry.weekday===day);
  const active=(data().sessions||[]).find(session=>session.status==='active');
- const variant=scheduled.length===1&&!library?'primary':'secondary';
  const hasResumeShortcut=!today&&!library&&prefs().dashboard.modules?.some(id=>id==='start-workout'||id==='start-workout-pill');
- const workouts=scheduled.map(entry=>plannedWorkout(entry,plan,active,variant,hasResumeShortcut));
+ const workouts=scheduled.map(entry=>plannedWorkout(entry,plan,active,hasResumeShortcut));
  if(workouts.length)return workouts.join('');
  if(today){
   const next=Array.from({length:6},(_,i)=>(day+i+1)%7).find(d=>entries.some(e=>e.weekday===d));
   return '<p class="muted">No workout planned for this day.</p>'+(next===undefined?action('add-workout','Add workout',`data-plan="${esc(plan.id)}" data-day="${day}"`):action('day','Next workout · '+days[next],`data-day="${next}"`));
  }
- return `<p class="muted">No workout planned for this day.</p><div class="focus-day-actions">${active?'':window.WorkoutUI.button({action:'start-empty',variant:library?'secondary':'primary',html:'Start workout'})}${action('add-workout','Add workout',`data-plan="${esc(plan.id)}" data-day="${day}"`)}</div>`;
+ return `<p class="muted">No workout planned for this day.</p><div class="focus-day-actions">${active?'':window.WorkoutUI.button({action:'start-empty',variant:'primary',html:'Start workout'})}${action('add-workout','Add workout',`data-plan="${esc(plan.id)}" data-day="${day}"`)}</div>`;
 }
 // Keep the live day buttons in place while the card reveals the workout below them.
 function toggleInlineDay(widget,button,day,expanded){

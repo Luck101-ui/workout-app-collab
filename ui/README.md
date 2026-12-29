@@ -40,22 +40,9 @@ The ten existing button wrappers preserve their positional APIs and route throug
 
 Styles remain in the existing stylesheets. This phase does not move CSS declarations, eliminate every override, enforce a spacing scale or convert every hand-written control. Register a justified feature-specific exception when semantics require it. The registry does not substitute for accessibility or physical-device testing.
 
-## Action hierarchy
+## Button styling
 
-Give the current task at most one leading action within its screen or open sheet. Use primary for the next meaningful commitment, such as Resume workout, Save plan or Send. Browsing can have no primary. A selected day, tab, checkmark or switch describes state and keeps its own accent. Use secondary for enabled alternatives, text or icon for low-emphasis navigation, and danger for destructive confirmations. Keep disabled styling, focus indicators and touch targets distinct.
-
-The theme palette supplies a muted accent surface with the theme's text for primary actions and a neutral surface with readable text for secondary actions. Use the shared variants or their palette tokens for specialized controls. Respect custom accents, locked theme palettes, Increase Contrast and scoped setup previews.
-
-On Training, a single selected planned workout leads when idle. A generic Start control leads when no single planned start is open. During an active session Resume leads. Multiple workouts offered together have equal weight. Catalogue rows, repeated widget actions and optional setup choices give way to their enclosing task. The bottom timer provides persistent access to the active session. Test presets both with and without a dedicated Start card or header pill, the Focused Today layout and inline day changes.
-
-| Surface | Leading action | Other available actions |
-| --- | --- | --- |
-| Active session | Finish opens the review. Finish Workout submits that sheet. | Add set, timer and set options |
-| Weekly planner | Add to week or Save plan inside its form | Choosing a template or applying a subset of rules while editing a phase |
-| Libraries | Add the chosen item from its detail view | Actions on repeated catalogue rows |
-| Messaging and Axo | Send when a draft is ready | Attachments, navigation and suggestions |
-| Optional setup quiz | Take the quiz on first entry, Continue after accepting a suggestion | Skip for now or review a completed quiz |
-| Social and History | A browse view usually has no main action. A compose or edit sheet can have one. | Opening a post, workout, friend or group |
+The shared primary button uses the selected accent fill. The secondary button uses the tinted background and accent text. Training uses these variants for Start workout and Choose a Template. The planned workout card and header pill retain their own softer treatment.
 
 ## Popup and equipment styling
 
