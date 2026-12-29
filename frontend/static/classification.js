@@ -38,13 +38,23 @@ function filters(context,movementValue='',muscleValue='',body='',group=''){
  muscleValue=normalizeMuscleFilter(body,muscleValue);
  return `<select aria-label="Filter by movement" data-filter="movement" data-context="${esc(context)}"><option value="">Any Movement</option><option value="unclassified" ${movementValue==='unclassified'?'selected':''}>Unclassified</option>${families.map(f=>`<option value="${f.id}" ${movementValue===f.id?'selected':''}>${esc(f.label)}</option>`).join('')}</select><select aria-label="Filter by attributed muscle" data-filter="muscle" data-context="${esc(context)}"><option value="">Any Attributed Muscle</option><option value="unmapped" ${muscleValue==='unmapped'?'selected':''}>Not yet mapped</option>${optionsForBody(body).map(t=>`<option value="${t.entity_id}" ${muscleValue===t.entity_id?'selected':''}>${esc(t.label)}</option>`).join('')}</select>`;
 }
-function form(e){
- if(['1.1.0','1.2.0','1.3.0'].includes(e.muscle_attribution?.catalogue_version)){const m=movement(e);return `<label class="field">Movement<select name="movement_family"><option value="">Unclassified</option>${families.map(f=>`<option value="${f.id}" ${m.id===f.id?'selected':''}>${esc(f.label)}</option>`).join('')}</select></label><p class="sheet-note">${esc(summary(e))}</p><button type="button" class="text-button" data-action="mapping-open" data-id="${esc(e.id)}">Review muscle mapping</button>`;}
-
+function movementField(e){
+ const m=movement(e);
+ return `<label class="field">Movement<select name="movement_family"><option value="">Unclassified</option>${families.map(f=>`<option value="${f.id}" ${m.id===f.id?'selected':''}>${esc(f.label)}</option>`).join('')}</select></label>`;
+}
+function form(e,includeMovement=true){
+ const field=includeMovement?movementField(e):'';
+ if(['1.1.0','1.2.0','1.3.0'].includes(e.muscle_attribution?.catalogue_version)){
+  const review=window.WorkoutUI.button({
+   action:'mapping-open',className:'exercise-mapping-link',attributes:`data-id="${esc(e.id)}"`,
+   html:`<span>Review muscle mapping<small>${esc(summary(e))}</small></span><span aria-hidden="true">›</span>`
+  });
+  return field+review;
+ }
  const m=movement(e),a=e.muscle_attribution,roleMap=new Map((a?.roles||[]).map(r=>[r.target_id,r.role]));
  const mode=a?(a.roles.length?'mapped':'none'):'unmapped';
  const display=t=>(typeof window!=='undefined'?window.WorkoutTaxonomy?.path(t.entity_id):null)||t.display_group;const groupNames=[...new Set(options.map(display))];
- return `<label class="field">Movement<select name="movement_family"><option value="">Unclassified</option>${families.map(f=>`<option value="${f.id}" ${m.id===f.id?'selected':''}>${esc(f.label)}</option>`).join('')}</select></label>${m.source==='suggested'?'<p class="sheet-note">Suggested from this built-in exercise. Saving confirms your movement selection.</p>':''}<details class="classification-editor"><summary>Muscle attribution · ${mode==='unmapped'?'not yet mapped':mode==='none'?'explicitly none':a.roles.length+' targets'}</summary><p class="sheet-note">Choose your hypertrophy-exposure targets. New workouts retain these mappings for the 3D view. Review volume classifications in Settings → Data management → Muscle mapping.</p><label class="field">Attribution status<select name="attribution_status"><option value="unmapped" ${mode==='unmapped'?'selected':''}>Not yet mapped</option><option value="mapped" ${mode==='mapped'?'selected':''}>Assign muscle roles</option><option value="none" ${mode==='none'?'selected':''}>Explicitly no attribution</option></select></label><div class="classification-roles" ${mode!=='mapped'?'hidden':''}>${groupNames.map(g=>`<details ${options.some(t=>display(t)===g&&roleMap.has(t.entity_id))?'open':''}><summary>${esc(g)}</summary>${options.filter(t=>display(t)===g).map(t=>`<label class="classification-role"><span>${esc(t.label)}</span><select name="attribution:${t.entity_id}" aria-label="Role for ${esc(t.label)}"><option value="">Not assigned</option><option value="direct" ${roleMap.get(t.entity_id)==='direct'?'selected':''}>Direct</option><option value="assisting" ${roleMap.get(t.entity_id)==='assisting'?'selected':''}>Assisting</option></select></label>`).join('')}</details>`).join('')}</div><p class="sheet-note">Use specific regions or their region-unspecified fallback, never both. Unassigned does not mean untrained.</p></details>`;
+ return `${field}${m.source==='suggested'?'<p class="sheet-note">Suggested from this built-in exercise. Saving confirms your movement selection.</p>':''}<details class="classification-editor"><summary>Muscle attribution · ${mode==='unmapped'?'not yet mapped':mode==='none'?'explicitly none':a.roles.length+' targets'}</summary><p class="sheet-note">Choose your hypertrophy-exposure targets. New workouts retain these mappings for the 3D view. Review volume classifications in Settings → Data management → Muscle mapping.</p><label class="field">Attribution status<select name="attribution_status"><option value="unmapped" ${mode==='unmapped'?'selected':''}>Not yet mapped</option><option value="mapped" ${mode==='mapped'?'selected':''}>Assign muscle roles</option><option value="none" ${mode==='none'?'selected':''}>Explicitly no attribution</option></select></label><div class="classification-roles" ${mode!=='mapped'?'hidden':''}>${groupNames.map(g=>`<details ${options.some(t=>display(t)===g&&roleMap.has(t.entity_id))?'open':''}><summary>${esc(g)}</summary>${options.filter(t=>display(t)===g).map(t=>`<label class="classification-role"><span>${esc(t.label)}</span><select name="attribution:${t.entity_id}" aria-label="Role for ${esc(t.label)}"><option value="">Not assigned</option><option value="direct" ${roleMap.get(t.entity_id)==='direct'?'selected':''}>Direct</option><option value="assisting" ${roleMap.get(t.entity_id)==='assisting'?'selected':''}>Assisting</option></select></label>`).join('')}</details>`).join('')}</div><p class="sheet-note">Use specific regions or their region-unspecified fallback, never both. Unassigned does not mean untrained.</p></details>`;
 }
 function read(formData,original={}){
  const movement_family=String(formData.get('movement_family')||'')||null;
@@ -101,5 +111,5 @@ function undoProposalBatch(batch,current){
  });
 }
 function roleLabel(id){return options.find(t=>t.entity_id===id)?.label||id;}
-return {families,targets,options,optionsForBody,normalizeMuscleFilter,movement,movementLabel,matches,searchText,filters,form,read,summary,proposal,referenceEvidence,proposedAttribution,proposalBatch,undoProposalBatch,roleLabel};
+return {families,targets,options,optionsForBody,normalizeMuscleFilter,movement,movementLabel,matches,searchText,filters,movementField,form,read,summary,proposal,referenceEvidence,proposedAttribution,proposalBatch,undoProposalBatch,roleLabel};
 });

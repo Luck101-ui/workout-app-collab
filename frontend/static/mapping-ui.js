@@ -320,7 +320,12 @@ async function saveDecision(defer){
    return;
   }
   for(const [index,row] of m.navigation.entries.entries())if(row.id===m.id)delete m.navigation.drafts[index];
-  const parent=m.returnTo;if(m.continuous&&parent?.type==='mapping-home'&&m.navigation.index<m.navigation.entries.length-1){await moveCard(1,false);return;}
+  const parent=m.returnTo;
+  if(parent?.type==='exercise-form'&&parent.entity.id===m.id){
+   parent.entity=clone(saved[0]);
+   parent.draft.muscle_attribution=clone(saved[0].muscle_attribution);
+  }
+  if(m.continuous&&parent?.type==='mapping-home'&&m.navigation.index<m.navigation.entries.length-1){await moveCard(1,false);return;}
   if(m.continuous)remember(parent,null);
   api.close();api.toast(m.layer==='anatomy'?(defer?'Anatomical detail saved for later':'Anatomical detail accepted; group review is separate'):(defer?'Group mapping saved for later':'Muscle groups accepted; anatomical review is separate'));
  }finally{m.saving=false;if(current()===m)redrawReview();}

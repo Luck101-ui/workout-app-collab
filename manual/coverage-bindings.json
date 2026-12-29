@@ -1,4 +1,14 @@
 {
+  "action.exercise-keep": {
+    "entry": "action.edit-exercise",
+    "disposition": "shared",
+    "reason": "Keep editing resumes the current exercise draft."
+  },
+  "action.exercise-discard": {
+    "entry": "action.edit-exercise",
+    "disposition": "shared",
+    "reason": "Discard returns to the previous page without saving the draft."
+  },
   "action.share-thread": {
     "entry": "action.share-inbox",
     "disposition": "shared",

@@ -7,7 +7,7 @@ location: "Exercises and Add Exercises"
 ---
 # Edit exercise
 
-Change this exercise’s library details. Review the measurement type and classification before saving; recorded workout results remain separate.
+Use Back to return to the exercise. After editing, choose Keep editing or Discard changes. Expand Aliases to see whether alternate names are available. Choose Body Region and Movement, then Track and Equipment. Select Varies by setup if you use different equipment. Tap Review muscle mapping to see contributions. Save Exercise updates the library entry.
 
 For a custom variant, **Muscle guidance from** chooses a supplied parent exercise. Current analytics can reuse its supplied guidance or your reviewed parent mapping as a labelled estimate. Your own mapping on the variant takes priority. Choose **No parent exercise** to remove the link. Names, equipment, load conventions, records and saved workout mappings stay separate.
 

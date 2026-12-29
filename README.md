@@ -6,7 +6,7 @@ Open Axo beside Training or select “Let Axo guide me” during setup. Type a q
 
 In Axo, choose **Help me use the app** to explore workout metrics, or type a question such as “Why is my estimated 1RM missing?” Select **Ask Axo about this** in a supported control’s Help explanation to keep the current screen open. Tap a suggested question to add your choice and watch Axo write the reply beneath it. Suggested replies appear one at a time after Axo finishes writing. Scroll up to read an earlier turn while Axo finishes. Reduce Motion shows the complete reply immediately. Guidance works offline and checks for new editions when opened online. See the [question bank publishing instructions](manual/README.md#publishing-axo-metric-questions-independently).
 
-Profile and Settings share a pill on the main tabs. Profile groups Edit and Settings in a pill with a separate Back arrow. In Exercise Library, search for the exercise name. If there are no matches, Create exercise opens with the search text in the name field.
+Profile and Settings share a pill on the main tabs. Profile groups Edit and Settings in a pill with a separate Back arrow. In Exercise Library, open an exercise and tap Edit. Back returns to the exercise and prompts before discarding edits. Aliases opens a read-only empty list. Search for the exercise name. If there are no matches, Create exercise opens with the search text in the name field.
 
 Adding a weekly plan from Explore saves its day workouts in My Templates. Under Weekly plans, each card opens on a scheduled day. Tap another weekday to view its linked workouts. Deleting a library template lists the affected plans before removing its assignments. For an older downloaded plan, choose Add day templates to My Templates.
 

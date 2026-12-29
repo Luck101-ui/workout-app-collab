@@ -1911,3 +1911,23 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
 .subscription-card p {margin: 6px 0 0}
 
 .wk-folder [data-library-week] .focus-week{flex:none}
+
+#exercise-form{container-type:inline-size}
+.exercise-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin-bottom:14px}
+.exercise-pair .exercise-choice-field,.sheet .exercise-pair label.field{min-width:0;margin:0;gap:7px}
+.exercise-pair legend,.sheet .exercise-pair label.field{font-size:.88rem;line-height:1.35;color:var(--text)}
+.exercise-pair legend{margin-bottom:7px}
+.exercise-pair select,.exercise-pair summary{min-width:0;min-height:48px;padding:10px 8px;overflow-wrap:anywhere;line-height:1.4}
+.exercise-pair select{text-overflow:ellipsis}
+.exercise-pair .exercise-choice-grid{grid-template-columns:1fr}
+.exercise-aliases{margin:-6px 0 14px}
+.exercise-aliases summary{cursor:pointer;padding:10px 0;min-height:44px;color:var(--blue)}
+.exercise-mapping-link{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;margin:0 0 16px;padding:12px;border:1px solid var(--border);border-radius:var(--card-radius,12px);background:transparent;text-align:left;color:var(--blue);white-space:normal}
+.exercise-mapping-link small{display:block;margin-top:4px;color:var(--muted);font-weight:400;line-height:1.4}
+#exercise-discard{width:min(320px,90vw);margin:auto;padding:18px;background:var(--raised);color:var(--text);border:0;border-radius:18px;text-align:center}
+#exercise-discard button{margin-top:12px}
+#exercise-discard::backdrop{background:rgba(0,0,0,.45)}
+@container (max-width:19em){
+ .exercise-pair{grid-template-columns:1fr}
+ .exercise-pair .exercise-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

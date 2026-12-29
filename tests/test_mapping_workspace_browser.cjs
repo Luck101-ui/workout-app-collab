@@ -47,6 +47,8 @@ async function run() {
     await click('[data-tab="start"]');
     await action('settings');
     const toggle = page.locator('#core-switch-muscleMapping');
+    assert.equal(await toggle.isChecked(),true);
+    await toggle.uncheck();
     assert.equal(await toggle.isChecked(), false);
     await toggle.check();
     await action('settings-close');
@@ -301,6 +303,12 @@ async function run() {
     const advancedLibrary=await records();
     for(const level of ['simple','some','detailed']){
       await setLevel(level);
+      const library=page.locator('.bottom-nav [data-tab="exercises"]');
+      if(level==='simple'){
+        assert.equal(await library.count(),0);
+        continue;
+      }
+      await library.click();
       await click('[data-action="exercise-detail"][data-id="ex-bench-press-dumbbell"]');
       assert.equal(await page.locator('[data-about-setup]').count(),level==='detailed'?1:0);
       await action('close-modal');

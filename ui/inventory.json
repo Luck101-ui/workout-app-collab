@@ -5226,6 +5226,16 @@
         "static/set-keypad.js"
       ]
     },
+    "exercise-aliases": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.library",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "exercise-card": {
       "definitions": [
         "static/style.css"
@@ -5376,6 +5386,16 @@
         "static/style.css"
       ]
     },
+    "exercise-mapping-link": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.library",
+      "references": [
+        "static/classification.js",
+        "static/style.css"
+      ]
+    },
     "exercise-meta": {
       "definitions": [
         "static/needs-widgets.css",
@@ -5387,6 +5407,16 @@
         "static/mapping-ui.js",
         "static/needs-widgets.css",
         "static/record-book-ui.js",
+        "static/style.css"
+      ]
+    },
+    "exercise-pair": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.library",
+      "references": [
+        "static/app.js",
         "static/style.css"
       ]
     },
@@ -16560,6 +16590,7 @@
         "static/app.js",
         "static/ask-axo.css",
         "static/axo-bank.js",
+        "static/classification.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.css",
         "static/dashboard-merge.js",
@@ -17122,7 +17153,6 @@
         "static/app-icons.js",
         "static/app.js",
         "static/ask-axo.css",
-        "static/classification.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.js",
         "static/dashboard-presets.js",
@@ -19691,7 +19721,6 @@
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/chat-viewport.js",
-        "static/classification.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.js",
         "static/dashboard-presets.js",
@@ -19977,11 +20006,12 @@
       "tests": []
     },
     "ui.library": {
-      "classCount": 80,
+      "classCount": 83,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",
         "static/app.js",
+        "static/classification.js",
         "static/dashboard-browser.js",
         "static/element-help.js",
         "static/friend-profile.css",
@@ -20016,6 +20046,7 @@
       "tests": [
         "tests/test_exercise_library_layout_browser.cjs",
         "tests/test_exercise_choices_browser.cjs",
+        "tests/test_disciplines_browser.cjs",
         "tests/test_library_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_history_import_browser.cjs",
@@ -20658,8 +20689,8 @@
       ]
     }
   },
-  "legacyExceptions": 146,
-  "legacyMarkupCount": 161,
+  "legacyExceptions": 145,
+  "legacyMarkupCount": 160,
   "schemaVersion": 1,
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {

@@ -564,3 +564,9 @@ Validation covers the shared web and UI checks, phone and landscape keypad geome
 On Today and Training, the widget’s ellipsis opens the weekly plan library as a bottom sheet. Choosing a saved plan updates the widget for the active preset and returns to the dashboard. Automatic follows the first pinned or available plan. Explore adds and selects a catalogue week. Social Activity omits the Social Pro offer. Subscription settings and active Social features retain their existing access.
 
 Core, worker and manual use `20261229-widget-week-library-2`. The optional viewer uses `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6 and existing widget preferences remain compatible. The web and UI gates and disposable Chrome suites covered Today, preset switching, offline plan selection, the library, subscriptions and the Activity feed. A v360 upgrade retained an active workout and synced its queued edit. This source checkpoint precedes publication. The owner operations guide records the deployed revision and backup verification.
+
+## v362 · 29 December 2026 · Edit Exercise layout and navigation
+
+Edit Exercise returns to the originating page with a choice to keep editing or discard changes. A read-only Aliases disclosure sits below Name. Body Region pairs with Movement and Track with Equipment. The fields stack when space is tight. The mapping row opens review and retains the draft. New Exercise shares the paired fields.
+
+Core, manual and worker use `20261229-exercise-editor-2`, optional viewer `20261219-shared-periods-viewer-1`. Web schema 8 and native schema 6 stay compatible. Web and UI checks, classification and discipline tests, Chrome library, editor, equipment and mapping tests passed. A disposable v361 upgrade retained an active session and synced a queued edit. Source checkpoint before web publication. See the owner operations guide for publication and backup evidence. Physical device acceptance pending.

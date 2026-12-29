@@ -451,6 +451,7 @@
       "tests": [
         "tests/test_exercise_library_layout_browser.cjs",
         "tests/test_exercise_choices_browser.cjs",
+        "tests/test_disciplines_browser.cjs",
         "tests/test_library_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_history_import_browser.cjs",

@@ -466,7 +466,7 @@
     "kind": "button",
     "markup": "<button class=\"primary full\" type=\"submit\">",
     "path": "static/app.js",
-    "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
+    "reason": "Native submit buttons preserve implicit keyboard submission and browser form validation. WorkoutUI.button emits type=\"button\"."
   },
   "static/app.js:button:3eef536b12cb2c06d871": {
     "count": 1,
@@ -537,13 +537,6 @@
     "markup": "<button class=\"template-open\" data-action=\"template-preview\" data-id=\"${esc(t.id)}\">",
     "path": "static/app.js",
     "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/classification.js:button:f0f99039211e65f8ffff": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"text-button\" data-action=\"mapping-open\" data-id=\"${esc(e.id)}\">",
-    "path": "static/classification.js",
-    "reason": "Existing button in static/classification.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
   "static/dashboard-browser.js:button:1984007fd302259659d4": {
     "count": 1,

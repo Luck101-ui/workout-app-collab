@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261229-widget-week-library-2';
+const APP_RELEASE='20261229-exercise-editor-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1384,7 +1384,12 @@ function closeModal(all=false,swiped=false){
  const restoreSelector=state.modal?.restoreSelector;const restoreHelp=state.modal?.type==='screen-help',restoreLauncher=state.modal?.type==='onboarding';state.modal=all?null:state.modal?.returnTo||null;if(state.modal?.workspace)state.modal=null;renderModal();
  if(outgoing)window.WorkoutMotion.slideMessage($('#modal-root .sheet'),outgoing,-1);
  if(restoreHelp&&!state.modal)$('#app [data-action="screen-help"]')?.focus({preventScroll:true});if(restoreLauncher)$('#modal-root [data-action="onboarding-v2-configure"]')?.focus({preventScroll:true});if(restoreSelector)(state.modal?$('#modal-root'):$('#app'))?.querySelector(restoreSelector)?.focus({preventScroll:true});}
-async function dismissModal(beforeDismiss){if(state.modal?.saving||(state.modal?.type==='onboarding'&&state.modal.live))return;const modal=state.modal,layer=$('#modal-root .modal-backdrop');const commit=()=>{if(state.modal===modal&&$('#modal-root .modal-backdrop')===layer)closeModal(false,!!beforeDismiss);};if(modal?.messagePage&&!beforeDismiss){commit();}else if(beforeDismiss){if(await beforeDismiss())commit();}else if(window.WorkoutMotion?.changingPage()){commit();}else if(modal?.quick){window.WorkoutMotion?.reset('quick-card');commit();}else if(window.WorkoutMotion){window.WorkoutGestures.show(modalOrigins.get(modal?.returnTo),'sheet');await window.WorkoutMotion.dismiss(layer,commit);}else commit();}
+async function dismissModal(beforeDismiss){
+ if(state.modal?.type==='exercise-form'&&state.modal.entity&&exerciseValues()!==state.modal.originalValues){
+  $('#exercise-discard').showModal();
+  return;
+ }
+ if(state.modal?.saving||(state.modal?.type==='onboarding'&&state.modal.live))return;const modal=state.modal,layer=$('#modal-root .modal-backdrop');const commit=()=>{if(state.modal===modal&&$('#modal-root .modal-backdrop')===layer)closeModal(false,!!beforeDismiss);};if(modal?.messagePage&&!beforeDismiss){commit();}else if(beforeDismiss){if(await beforeDismiss())commit();}else if(window.WorkoutMotion?.changingPage()){commit();}else if(modal?.quick){window.WorkoutMotion?.reset('quick-card');commit();}else if(window.WorkoutMotion){window.WorkoutGestures.show(modalOrigins.get(modal?.returnTo),'sheet');await window.WorkoutMotion.dismiss(layer,commit);}else commit();}
 function sheet(title,body,footer='',large=false,headerRight='',className=''){return window.WorkoutUI.sheet({title,body,footer,large,headerRight,className});}
 function mountAnatomy(element,exerciseId=null){if(element)window.WorkoutAnatomy?.open(element,{getData:()=>store.getState(),subscribe:cb=>store.subscribe(cb),exerciseId,initialMode:element.dataset.anatomyInitialMode,dashboard:element.classList.contains('dashboard-anatomy-root')})?.then(()=>pinDashboardControls(element.closest('.dashboard-modules>.dashboard-module')));}
 const largeTasks=new Set(['settings','picker','dashboard-widgets','profile-widget-library']);
@@ -1419,6 +1424,7 @@ function navigateSettings(m,section){
 
 }
 function renderModal(){quickCardObserver?.disconnect();quickCardObserver=null;if(state.modal||$('#modal-root .set-pad-dock'))setKeypad?.close({immediate:true});window.WorkoutGroupsUI?.cancelSocialContent();window.WorkoutMotion?.cancelTab();window.WorkoutGestures?.reset();const snap=focusSnapshot(),m=state.modal;const profileScroll=m?.type==='groups-shared-profile'?$('#modal-root .shared-profile-window .sheet-content')?.scrollTop:undefined;normalizeSettingsDestination(m);const returning=m&&modalOrigins.get(m);if(returning){const viewer=$('#modal-root #anatomy-root');if(viewer)window.WorkoutAnatomy?.close(viewer);window.WorkoutGestures.restore(returning,$('#modal-root'));modalOrigins.delete(m);}if(!m)discardModalOrigins();if(m?.type==='anatomy'&&$('#anatomy-root')){if(returning&&$('#anatomy-root').dataset.state!=='ready')mountAnatomy($('#anatomy-root'),m.exerciseId);return;}const previousViewer=$('#modal-root #anatomy-root');if(previousViewer)window.WorkoutAnatomy?.close(previousViewer);document.body.classList.toggle('modal-open',!!m);$('#modal-root').innerHTML=m?modalMarkup(m):'';const task=prepareTaskSheet(m);
+ if(m?.type==='exercise-form'&&m.entity)m.originalValues??=exerciseValues();
  if(m?.type==='share-live-workout')window.WorkoutSharing.update();
  if(m?.messagePage)$('#modal-root .sheet')?.setAttribute('data-message-page','');
  if(m?.type==='settings'&&m.section==='main')filterSettings();restoreFocus(snap);if(m?.quick){positionQuickCard();quickCardObserver=new ResizeObserver(positionQuickCard);quickCardObserver.observe($('#modal-root .quick-card'));quickCardObserver.observe($('#modal-root .quick-card .sheet-content'));window.WorkoutMotion?.[returning?'settle':'enter']($('#modal-root .quick-card'),m.type,'quick-card');}else{window.WorkoutMotion?.reset('quick-card');if(m)window.WorkoutMotion?.[returning||m.messagePage?'settle':'enter']($('#modal-root .sheet'),task?.type||m.type,'sheet');else window.WorkoutMotion?.reset('sheet');}if(m&&(!snap||m.quick)){const el=$('#modal-root .library-destination .sheet-footer button:not(:disabled)')||$('#modal-root button')||$('#modal-root .quick-card');el?.focus({preventScroll:true});}if(m?.type==='anatomy')mountAnatomy($('#anatomy-root'),m.exerciseId);if(m?.type==='quick-templates'){const root=$('#modal-root');root.querySelector('.sheet-content').scrollTop=m.scroll||0;if(m.focus)[...root.querySelectorAll('[data-action]')].find(el=>el.dataset.action===m.focus.action&&el.dataset.id===m.focus.id&&el.dataset.folder===m.focus.folder)?.focus({preventScroll:true});}if(m?.settingsAnchor){focusSettingsGroup(m.settingsAnchor);delete m.settingsAnchor;}window.WorkoutLibraryBrowser.afterRender(m);window.WorkoutDashboardBrowser.afterRender(m);window.WorkoutProfileWidgets.afterRender(m);window.WorkoutDashboardPresets.afterRender(m);window.WorkoutDashboardMerge.afterRender(m);window.WorkoutFlourishStudio.sync();const scroll=returning?.sheetScroll??profileScroll;if(scroll!=null&&$('#modal-root .sheet-content'))$('#modal-root .sheet-content').scrollTop=scroll;}
@@ -1668,7 +1674,38 @@ function muscleParentForm(e){
  const G=window.WorkoutGroupProposals;if(G.currentProposals.exercises[e.id])return '';
  return `<div class="exercise-choice-field"><span>Muscle guidance from</span>${button('choose-parent-exercise',`<span>${esc(G.parentOptions.find(p=>p.id===e.muscle_parent_id)?.name||'No parent exercise')}</span><span aria-hidden="true">⌄</span>`,'focus-lift-select','aria-label="Choose parent exercise" aria-haspopup="dialog"')}<input type="hidden" name="muscle_parent_id" value="${esc(e.muscle_parent_id||'')}"></div><p class="sheet-note">Use a similar exercise’s muscle contributions as an estimate. Your own reviewed mapping takes priority. Names, equipment, loads and records stay separate.</p>`;
 }
-function exerciseForm(m){const e=m.draft||m.entity||{name:m.initialName||'',body_part:'Other',category:'Other',measurement:'weight_reps',notes:''};return sheet(m.entity?'Edit Exercise':'New Exercise',`<form id="exercise-form"><label class="field">Name<input name="name" value="${esc(e.name)}" maxlength="160" required></label>${exerciseChoices('body_part','Body Region',bodies,e.body_part)}${window.WorkoutDisciplines.form(e)}${C()?.form(e)||''}${muscleParentForm(e)}${exerciseChoices('category','Equipment',categories,e.category)}<p class="sheet-note">Choose “Varies by setup” if this exercise uses different equipment. Record the actual machine and settings in the exercise’s setup.</p><label class="field">Track<select name="measurement">${Object.entries(measurements).map(([v,label])=>`<option value="${v}" ${v===e.measurement?'selected':''}>${label}</option>`).join('')}</select></label><label class="field">Notes<textarea name="notes" maxlength="10000" placeholder="Your setup, technique cues or instructions…">${esc(e.notes)}</textarea></label><button class="primary full" type="submit">Save Exercise</button></form>`, '',true);}
+function exerciseForm(m){
+ const e=m.draft||m.entity||{name:m.initialName||'',body_part:'Other',category:'Other',measurement:'weight_reps',notes:''};
+ const back=m.entity?button('close-modal',icon('back'),'icon-button','aria-label="Back"'):'';
+ const aliases=m.entity?`<details class="exercise-aliases"><summary>Aliases</summary><p class="sheet-note">No aliases yet.</p></details>`:'';
+ const body=`<form id="exercise-form">
+  <label class="field">Name<input name="name" value="${esc(e.name)}" maxlength="160" required></label>
+  ${aliases}
+  <div class="exercise-pair">
+   ${exerciseChoices('body_part','Body Region',bodies,e.body_part)}
+   ${C().movementField(e)}
+  </div>
+  <div class="exercise-pair">
+   <label class="field">Track<select name="measurement">${Object.entries(measurements).map(([v,label])=>`<option value="${v}" ${v===e.measurement?'selected':''}>${label}</option>`).join('')}</select></label>
+   ${exerciseChoices('category','Equipment',categories,e.category)}
+  </div>
+  ${window.WorkoutDisciplines.form(e)}
+  ${C().form(e,false)}
+  ${muscleParentForm(e)}
+  <label class="field">Notes<textarea name="notes" maxlength="10000" placeholder="Your setup, technique cues or instructions…">${esc(e.notes)}</textarea></label>
+  <button class="primary full" type="submit">Save Exercise</button>
+ </form>
+ <dialog id="exercise-discard" aria-labelledby="exercise-discard-title">
+  <h3 id="exercise-discard-title">Discard changes?</h3>
+  ${button('exercise-keep','Keep editing','secondary full')}
+  ${button('exercise-discard','Discard changes','danger-soft full')}
+ </dialog>`;
+ return window.WorkoutUI.sheet({title:m.entity?'Edit Exercise':'New Exercise',body,large:true,headerLeft:back});
+}
+function exerciseValues(){
+ return JSON.stringify([...new FormData($('#exercise-form'))]);
+}
+
 function detailSetupChoices(m){return window.WorkoutExerciseDetails.choices(state.store,m.id);}
 function detailSetupPicker(m){if(!exerciseSetupsEnabled())return '';const options=detailSetupChoices(m);if(!options.some(o=>o.setup))return '';const selected=m.setupSelection??options.map(o=>o.key),allSelected=options.every(o=>selected.includes(o.key));return `<fieldset class="detail-setups"><legend>Your setups</legend><label class="detail-setup-choice"><input type="checkbox" data-detail-all data-focus="detail-all" ${allSelected?'checked':''}><strong>Select all setups</strong></label>${options.map((o,i)=>`<label class="detail-setup-choice"><input type="checkbox" data-detail-setup="${esc(o.key)}" data-focus="detail-setup-${i}" ${selected.includes(o.key)?'checked':''}><span>${esc(o.setup?window.WorkoutSetup.summary(o.setup):'Setup not recorded')}<small>${o.count} completed working set${o.count===1?'':'s'}</small></span></label>`).join('')}</fieldset><p class="sheet-note">Your selection filters Records. History shows all setups.</p>`;}
 function exerciseAbout(m,e){
@@ -1803,6 +1840,10 @@ async function doAction(action,el,beforeDismiss){
  if(!focusedPlanSave&&!prefs().templates&&['template-add','preset-templates','pack-collection','pack-download','pack-remove','library-kind','library-filter','library-select-all','library-change','library-apply','library-delete','library-delete-apply','delete-template-prompt','weekly-add','weekly-create','split-browse','split-filter','split-preview','split-download','new-template','new-folder','folder-options','folder-new-template','rename-folder','ungroup-folder','template-add-week','pin-template','template-options','template-preview','edit-template','duplicate-template','archive-template-prompt','start-template','history-template','save-as-template'].includes(action)&&!(state.modal?.type==='split-library'&&state.modal.browserReturn&&['pack-collection','pack-download','pack-remove','split-browse','split-filter','split-preview'].includes(action)))return;
  if(await window.WorkoutGroupsUI?.handleAction(action,el.dataset,el))return;
  if(window.WorkoutProfileUI?.handleAction(action,el.dataset))return;
+ if(action==='mapping-open'&&state.modal?.type==='exercise-form'){
+  const editor=state.modal,data=new FormData($('#exercise-form'));
+  editor.draft={...editor.entity,...Object.fromEntries(data),...C().read(data,editor.entity),...window.WorkoutDisciplines.read(data)};
+ }
  if(await window.WorkoutMappingUI?.handleAction(action,el.dataset))return;
  if(await window.WorkoutSetup?.handleAction(action,el.dataset))return;
  const d=el.dataset,m=state.modal,ed=state.editor;
@@ -1911,6 +1952,8 @@ async function doAction(action,el,beforeDismiss){
  case 'settings-data':await navigateSettings(m,'data');break;
  case 'sync-options':openModal({type:'settings',section:'data'});break;
  case 'task-back':if(!m?.saving){if(m?.returnTo)closeModal();else await dismissModal();}break;
+ case 'exercise-keep':$('#exercise-discard').close();break;
+ case 'exercise-discard':$('#exercise-discard').close();closeModal();break;
  case 'close-modal':await dismissModal(beforeDismiss);break;
  case 'backdrop':if(el===eventTargetBackdrop)await dismissModal();break;
  case 'sync-now':await store.sync();renderModal();toast(state.store?.pending?'Changes are saved on this phone':syncDescription());break;
