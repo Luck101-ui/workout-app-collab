@@ -340,6 +340,7 @@
       "status": "catalogued",
       "sources": [
         "static/app.js",
+        "static/train-together.js",
         "static/set-keypad.js",
         "static/set-keypad.css",
         "static/gestures.js",
@@ -348,6 +349,8 @@
       ],
       "classes": [],
       "tests": [
+        "tests/test_together_demo_browser.cjs",
+        "tests/test_friend_presence_browser.cjs",
         "tests/test_set_keypad_browser.cjs",
         "tests/test_activity_feed_browser.cjs",
         "tests/test_activity_feed.cjs",

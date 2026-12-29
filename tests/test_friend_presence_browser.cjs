@@ -218,6 +218,16 @@ const {chromium}=require('playwright');
   assert.equal(await viewer.locator('.set-row.complete .set-number').innerText(),'2');
   assert.equal(await viewer.locator('.set-row.complete .set-effort').innerText(),'1.5');
   assert(!((await viewer.innerText()).includes('PRIVATE')));
+  for(const [person,weight] of [[alex,100],[jess,80]]){
+   await person.p.evaluate(async weight=>{
+    const e=WorkoutStore.getState().exercises.find(x=>x.id==='ex-leg-press');
+    const started='2026-01-01T10:00:00.000Z',ended='2026-01-01T10:30:00.000Z';
+    const exercise={id:'prior-leg',exercise_id:e.id,name:e.name,category:e.category,body_part:e.body_part,measurement:e.measurement,notes:'',rest_seconds:90,
+     sets:[{id:'prior-row',type:'normal',weight,reps:9,completed:true,completed_at:ended}]};
+    await WorkoutStore.save('session',{id:'prior-workout',version:0,name:'Past session',notes:'',status:'completed',started_at:started,ended_at:ended,exercises:[exercise]});
+    await WorkoutStore.sync();
+   },weight);
+  }
   // Join the real partner's workout. Each editor still owns its own set log.
   await jess.p.evaluate(async()=>{
    const started=new Date().toISOString(),e=WorkoutStore.getState().exercises.find(x=>x.id==='ex-tricep-pushdown');
@@ -231,18 +241,109 @@ const {chromium}=require('playwright');
   await alex.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
   await alex.p.getByRole('button',{name:'Accept',exact:true}).click();
   await jess.p.locator('[data-together-header]').getByText('Training with Alex').waitFor();
-  await jess.p.locator('[data-together-slot]').getByText('Alex logged set 2').waitFor();
+  const alexProfile=jess.p.locator('[data-together-slot] [data-person=view]').first();
+  await alexProfile.click();
+  await jess.p.locator('[data-partner-sets] .complete').getByText('1.5').waitFor();
+  await jess.p.locator('[data-person=self]').first().click();
   await jess.p.locator('[data-exercise-card]').last().locator('[data-action=toggle-set]').first().click();
   await jess.p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);
   // Alex's fixture was seeded during the session; reopen the editor on the saved exercise.
   await alex.p.locator('[data-action=minimize-editor]').click();
   await alex.p.locator('[data-action=resume]').first().click();
-  await alex.p.locator('[data-together-slot]').getByText('Jess logged set 1').waitFor();
+  await alex.p.locator('[data-together-slot]').getByText('Jess').waitFor();
+  await alex.p.locator('[data-person=view]').click();
+  await alex.p.locator('[data-partner-sets] .complete').first().waitFor();
+  await alex.p.locator('[data-person=self]').click();
   const counts=await Promise.all([alex,jess].map(({p})=>p.evaluate(()=>WorkoutStore.getState().sessions.find(s=>s.status==='active').exercises.find(e=>e.exercise_id==='ex-ab-wheel').sets.map(v=>v.completed))));
   assert.deepEqual(counts,[[false,true],[true,false]]);
+  // Draft rows stay out of the logs. First join freezes targets for the second person.
+  const press=p=>p.locator('[data-exercise-card]').filter({hasText:'Leg Press'}).first();
+  const field=(p,name)=>press(p).locator('[data-set-field='+name+']').first();
+  const refresh=p=>p.evaluate(()=>WorkoutFriendPresence.refresh(true));
+  const joinPress=p=>press(p).locator('[data-action=share-together-participate]').click();
+  const alexPage=alex.p,jessPage=jess.p;
+  await alexPage.locator('[data-action=add-exercises]').click();
+  await alexPage.locator('[data-search=picker]').fill('Leg Press');
+  await alexPage.locator('[data-action=pick-exercise][data-id="ex-leg-press"]').first().click();
+  await alexPage.locator('[data-action=add-picked]').click();
+  await press(alexPage).waitFor();
+  await refresh(jessPage);
+  await press(jessPage).waitFor();
+  assert.equal(await field(alexPage,'weight').inputValue(),'100');
+  assert.equal(await field(jessPage,'weight').inputValue(),'80');
+  assert.equal(await press(jessPage).locator('[data-person]').count(),0);
+  await field(alexPage,'weight').fill('105');
+  await alex.c.setOffline(true);
+  await alexPage.getByText('Reconnect to resume shared planning.').waitFor();
+  await alex.c.setOffline(false);
+  await refresh(alexPage);
+  await press(alexPage).waitFor();
+  assert.equal(await field(alexPage,'weight').inputValue(),'105');
+  await field(alexPage,'reps').fill('10');
+  await press(alexPage).locator('[data-effort-field=target_effort]').first().click();
+  await alexPage.locator('#workout-set-keypad [data-key=rate-2]').click();
+  await alexPage.locator('#workout-set-keypad [data-key=next]').click();
+  await press(alexPage).locator('[data-action=add-set]').click();
+  await press(jessPage).locator('.set-entry').nth(1).waitFor();
+  assert.equal(await field(jessPage,'weight').inputValue(),'80');
+  assert.equal(await field(jessPage,'reps').inputValue(),'10');
+  await press(jessPage).locator('[data-effort-field=target_effort]').first().filter({hasText:/2/}).waitFor();
+  await joinPress(jessPage);
+  await press(jessPage).locator('[data-person=self]').waitFor();
+  await field(jessPage,'reps').fill('8');
+  await press(jessPage).locator('[data-action=toggle-set]').first().click();
+  await jessPage.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);
+  await refresh(alexPage);
+  const peer=press(alexPage).locator('[data-person=view]');
+  await peer.waitFor();
+  assert.equal(await field(alexPage,'weight').inputValue(),'105');
+  assert.equal(await field(alexPage,'reps').inputValue(),'10');
+  await peer.click();
+  await press(alexPage).locator('[data-partner-sets] .complete').waitFor();
+  assert.equal(await press(alexPage).locator('[data-partner-value]').first().innerText(),'80');
+  assert.equal(await press(alexPage).locator('input,[data-action=toggle-set]').count(),0);
+  await press(alexPage).scrollIntoViewIfNeeded();
+  await alexPage.screenshot({path:out+'/joint-read-only.png'});
+  await peer.click();
+  assert.equal(await field(alexPage,'weight').inputValue(),'105');
+  await joinPress(alexPage);
+  await press(alexPage).locator('[data-person=self]').waitFor();
+  await press(alexPage).locator('[data-action=add-set]').click();
+  await press(alexPage).locator('.set-entry').nth(2).waitFor();
+  for(const [p,name] of [[alexPage,'Alex'],[jessPage,'Jess']]){
+   const me=press(p).locator('[data-person=self]'),other=press(p).locator('[data-person=view]');
+   await other.waitFor();
+   assert.equal(await me.innerText(),name);
+   assert((await me.boundingBox()).x<(await other.boundingBox()).x);
+   assert.equal(await press(p).locator('[data-action=share-together-participate]').count(),0);
+  }
+  assert.equal(await press(jessPage).locator('.set-entry').count(),2);
+  assert.equal(await field(alexPage,'weight').inputValue(),'105');
+  assert.equal(await field(jessPage,'reps').inputValue(),'8');
+  await press(jessPage).scrollIntoViewIfNeeded();
+  await jessPage.screenshot({path:out+'/joint-both.png'});
+  // Repeating an exercise creates a distinct occurrence. Join it from both phones together.
+  await jessPage.locator('[data-action=add-exercises]').click();
+  await jessPage.locator('[data-search=picker]').fill('Leg Press');
+  await jessPage.locator('[data-action=pick-exercise][data-id="ex-leg-press"]').first().click();
+  await jessPage.locator('[data-action=add-picked]').click();
+  const phones=[alexPage,jessPage],joinSecond='[data-together-drafts] [data-action=share-together-participate]';
+  await Promise.all(phones.map(p=>p.locator(joinSecond).waitFor()));
+  await Promise.all(phones.map(p=>p.locator(joinSecond).click()));
+  for(const p of phones){
+   await p.locator('[data-exercise-card]').filter({hasText:'Leg Press'}).nth(1).locator('[data-person=view]').waitFor();
+   await p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);
+   const logged=await p.evaluate(()=>WorkoutStore.getState().sessions.find(s=>s.status==='active').exercises.filter(e=>e.exercise_id==='ex-leg-press'));
+   assert.equal(logged.length,2);
+   assert.notEqual(logged[0].id,logged[1].id);
+   assert.equal(logged[1].sets.length,1);
+  }
   await jess.p.locator('[data-action=share-together-end]').click();
   await jess.p.getByRole('button',{name:'Leave session'}).click();
   await jess.p.locator('[data-together-header-line]').waitFor({state:'detached'});
+  await alexPage.locator('[data-together-header-line]').waitFor({state:'detached'});
+  assert.equal(await alexPage.locator('[data-together-people]').count(),0);
+  assert.equal(await field(alexPage,'weight').inputValue(),'105');
   await jess.p.locator('[data-action=minimize-editor]').click();
   await choosePartner(jess.p,'');
   assert.equal(await working.locator('[data-action=share-live-workout]').count(),0);
@@ -292,7 +393,7 @@ const {chromium}=require('playwright');
   await jess.p.screenshot({path:out+'/training-profile-dark.png',fullPage:true});
   // A viewer cannot see private workouts via presence.
   const ownSessions=await jess.p.evaluate(()=>WorkoutStore.getState().sessions);
-  assert.deepEqual(ownSessions.map(s=>s.id),['jess-own-session']);
+  assert.deepEqual(ownSessions.map(s=>s.id).sort(),['jess-own-session','prior-workout']);
   assert.equal(ownSessions[0].notes,'My private note');assert.equal(ownSessions[0].exercises[0].sets[0].weight,15);
   for(const scheme of ['light','dark'])for(const width of [320,390,430]){await jess.p.setViewportSize({width,height:844});await jess.p.evaluate(scheme=>WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme,textSize:120}),scheme);assert(await jess.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await jess.p.locator('[data-action=groups-person-back]').click();assert(await jess.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await row.click();}
   // Offline clears the green state, preserves normal local friend navigation.

@@ -3,7 +3,7 @@
 (()=>{
 'use strict';
 let api,connection;
-const init=(host,source)=>{api=host;connection=source;window.WorkoutTogether.init(host,{live,call,device:source.device,selectedPartner,training,replace});};
+const init=(host,source)=>{api=host;connection=source;window.WorkoutTogether.init(host,{live,call,device:source.device,selectedPartner,training,replace,partnerTable,avatar,contact});};
 const live=()=>connection?.live(),esc=x=>api.esc(String(x)),b=(...args)=>api.button(...args);
 const action=(key,label,attrs='',cls='text-button')=>{
  const topic=['checkin','stop','start','map','view','pin'].includes(key)?'checkin':'inbox';
@@ -93,6 +93,9 @@ function partnerExercise(ex){
  const title=`<div class="exercise-heading"><h3 class="exercise-title grow">${esc(ex.name)}</h3></div>`;
  const summary=`<p class="sheet-note" data-partner-summary>${esc(ex.completed)} of ${esc(ex.planned)} sets complete</p>`;
  if(!Array.isArray(ex.sets))return `<section class="exercise-card">${title}${summary}</section>`;
+ return `<section class="exercise-card">${title}${partnerTable(ex)}${summary}</section>`;
+}
+function partnerTable(ex){
  const tracking=window.WorkoutTracking,measurement=ex.measurement;
  const fields=measurement==='duration'?['duration']:measurement==='reps'?['reps']:measurement==='distance_duration'?['distance','duration']:['weight','reps'];
  const rir=fields.includes('reps');
@@ -103,10 +106,11 @@ function partnerExercise(ex){
    const display=value==null?'—':['weight','distance'].includes(field)?tracking.format(value,field):value;
    return `<span data-partner-value>${esc(display)}</span>`;
   }).join('');
-  const effort=set.effort_scale?(set.effort_value??'?')+(set.effort_scale==='rpe'?' RPE':''):'—';
+  const scale=set.effort_scale||set.target_effort_scale;
+  const effort=scale?(set.effort_scale?(set.effort_value??'?'):'Target '+set.target_effort_value)+(scale==='rpe'?' RPE':''):'—';
   return `<div class="set-row ${fields.length===1?'one-value':''} ${set.completed?'complete':''}"><span class="set-number ${esc(set.type)}">${badge}</span><span class="previous">${esc(api.formatSet(set.previous,measurement,false))}</span>${values}${rir?`<span class="set-effort readonly-effort"><span>${esc(effort)}</span></span>`:''}<span class="set-check" role="img" aria-label="${set.completed?'Complete':'Incomplete'}">${api.icon('check')}</span></div>`;
  }).join('');
- return `<section class="exercise-card">${title}<div class="set-table${rir?' with-rir-column':''}">${api.workoutSetHeader(measurement,rir)}${rows}</div>${summary}</section>`;
+ return `<div class="set-table${rir?' with-rir-column':''}">${api.workoutSetHeader(measurement,rir)}${rows}</div>`;
 }
 function liveWorkoutDetails(id){
  const person=training().find(p=>p.id===id&&p.canViewLiveWorkout);
@@ -121,7 +125,7 @@ function liveWorkoutDetails(id){
  }
  const progress=friend(peerId(id))?.workout_progress;
  if(!progress)return heading+'<p class="sheet-note" role="status">Loading workout…</p>';
- if(!progress.length)return heading+'<p class="sheet-note">No exercises added yet.</p>';
+ if(!progress.length)return heading+window.WorkoutTogether.joinButton(person)+'<p class="sheet-note">No exercises added yet.</p>';
  return heading+window.WorkoutTogether.joinButton(person)+progress.map(partnerExercise).join('');
 }
 function messageButton(person,identity){

@@ -7,8 +7,10 @@ help: true
 ---
 # Train with a partner
 
-Under Training now, tap View beside your partner, then Train together. Select all exercises to follow the workout or choose the exercises to share. The app matches or adds them to your active session. Each person sets their own load and logs their own sets. Connected partners must be online with activity sharing enabled. The other partner accepts in their workout sheet.
+Under Training now, tap View beside your partner, then Train together. Select the existing exercises you both want to do, or leave the list empty to plan together. Your partner accepts in their active workout. Both people need to be online with activity sharing enabled.
 
-A shared exercise shows the latest partner set and a suggested turn. Tap the partner row to see earlier sets. Use an exercise’s options to do it separately or pair it with a matching exercise. Use Add Exercises for your own movements. At a later shared exercise, tap I’m ready. Leaving ends coordination and keeps your workout open. Ending the workout ends the pairing.
+Use Add Exercises to plan another exercise. Both people see the planned sets, reps and target RIR. Previous and suggested weights come from your own history. Tap the centered plus to join before checking off sets. From the first join, changes to sets and targets apply to your own rows.
 
-For a walkthrough, use Jess in the demo friends list. Jess accepts automatically and logs fictional sets on a timer. Only your own set entries count toward your workout history.
+Your profile appears on the left when you join. Tap your partner on the right to view their sets, even before you join. Tap their name again or select yourself to return. Only you can edit your rows.
+
+Leave keeps your active workout, joined exercises and personal draft weights. Untouched plans drop out. In the demo, Jess accepts automatically and logs fictional sets on a timer.

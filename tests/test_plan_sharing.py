@@ -47,6 +47,29 @@ class Sharing(unittest.TestCase):
         self.assertEqual(command('jess','accept',token=token,peer=self.owner_id)[0],403)
         self.assertEqual(command('owner','ready',token=token,peer=self.peer,slot='host-slot')[0],403)
         self.assertEqual(command('owner','accept',token=token,peer=self.peer)[1]['together']['state'],'joined')
+        owner = dict(token=token, peer=self.peer)
+        guest_args = dict(token=token, peer=self.owner_id)
+        rows = [{'id':'s1','type':'normal','reps':10,'target_effort':{'scale':'rir','value':2}}]
+        plans = [{'id':'a','exercise_id':'ex-leg-press','sets':rows},
+                 {'id':'b','exercise_id':'ex-leg-press','sets':rows}]
+        self.assertEqual(command('owner','add-plans',plans=plans,**owner)[0],200)
+        copied = command('owner','add-plans',plans=plans,**owner)[1]['together']['plans']
+        self.assertEqual(len(copied),2)
+        self.assertIsNone(copied[0]['mine'])
+        self.assertIsNone(copied[0]['other'])
+        edit = dict(plan='a',revision=1)
+        self.assertEqual(command('jess','edit-plan',sets=[dict(rows[0],weight=90)],**edit,**guest_args)[0],400)
+        changed = command('jess','edit-plan',sets=rows+[dict(rows[0],id='s2')],**edit,**guest_args)
+        self.assertEqual(changed[1]['together']['plans'][0]['revision'],2)
+        self.assertEqual(command('owner','edit-plan',sets=rows,**edit,**owner)[0],409)
+        for who, args in [('owner',owner), ('jess',guest_args), ('owner',owner)]:
+            joined = command(who,'join-plan',plan='a',slot=who+'-slot',**args)[1]['together']['plans']
+            self.assertEqual(joined[0]['mine'],who+'-slot')
+            self.assertIsNone(joined[1]['mine'])
+            self.assertEqual(command(who,'edit-plan',plan='a',revision=2,sets=rows,**args)[0],409)
+        self.assertEqual(joined[0]['other'],'jess-slot')
+        self.assertEqual(command('owner','remove-plan',plan='a',revision=2,**owner)[0],409)
+        self.assertEqual(command('owner','remove-plan',plan='b',revision=1,**owner)[0],200)
         state = command('owner','ready',token=token,peer=self.peer,slot='host-slot')[1]['together']
         self.assertEqual(state['pairs'],{'host-slot':'guest-slot'})
         self.assertEqual(self.presence('state','jess',together_client=True)[1]['together']['peer_ready'],'host-slot')

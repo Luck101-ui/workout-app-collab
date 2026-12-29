@@ -171,6 +171,62 @@ class Sharing:
             if person in key:
                 del self.workouts_together[key]
 
+    def plan_sets(self, exercise, rows):
+        require(isinstance(rows, list) and len(rows) <= 100, 'Choose up to 100 sets.', 400)
+        fields = {'id', 'type', 'reps', 'duration', 'target_effort'}
+        result = []
+        for raw in rows:
+            obj(raw, fields, 'planned set')
+            checked = validate_set(raw, self.catalog[exercise]['measurement'], True)
+            result.append({key: checked[key] for key in fields})
+        require(len({entry['id'] for entry in result}) == len(result), 'Duplicate planned set.', 400)
+        return result
+
+    def change_plan(self, room, me, data):
+        # Presence holds the account lock across this transition. The first join
+        # freezes the shared prescription, even with two simultaneous requests.
+        plans = room['plans']
+        op = data['operation']
+        if op == 'add-plans':
+            additions = data.get('plans')
+            require(isinstance(additions, list) and 0 < len(additions) <= 100, 'Choose exercises.', 400)
+            pending = {}
+            for entry in additions:
+                obj(entry, {'id', 'exercise_id', 'sets'}, 'planned exercise')
+                key = ident(entry.get('id'), 'plan id')
+                exercise = ident(entry.get('exercise_id'), 'exercise id')
+                require(exercise in self.catalog, 'Choose a shared library exercise.', 400)
+                require(key not in pending, 'Duplicate exercise occurrence.', 400)
+                if key in plans:
+                    require(plans[key]['exercise_id'] == exercise, 'Exercise already exists.', 409)
+                    continue
+                pending[key] = {'id':key, 'exercise_id':exercise, 'revision':1,
+                                'sets':self.plan_sets(exercise, entry.get('sets')), 'members':{}}
+            require(len(plans) + len(pending) + len(room['pairs']) <= 100, 'Too many exercises.', 400)
+            plans.update(pending)
+            return
+        plan = plans.get(ident(data.get('plan'), 'plan id'))
+        require(plan, 'This exercise is no longer available.', 409)
+        members = plan['members']
+        if op == 'join-plan':
+            slot = ident(data.get('slot'), 'exercise occurrence')
+            if me in members:
+                require(slot == members[me], 'Already joined on another device.', 409)
+                return
+            used = room['pairs'].keys() if room['guest'] == me else room['pairs'].values()
+            require(slot not in used and all(p['members'].get(me) != slot for p in plans.values()),
+                    'Exercise occurrence already joined.', 409)
+            members[me] = slot
+            return
+        require(not members, 'Someone joined. Your changes are now personal.', 409)
+        require(integer(data.get('revision'), 'revision') == plan['revision'],
+                'Your partner edited this plan. Refresh and check the sets.', 409)
+        if op == 'remove-plan':
+            del plans[plan['id']]
+        else:
+            plan['sets'] = self.plan_sets(plan['exercise_id'], data.get('sets'))
+            plan['revision'] += 1
+
     def together(self, c, row, me, peer, data, now, snapshot, training):
         """A temporary invitation binds two personal workouts. Never write either log."""
         action = data['action'] == 'together'
@@ -216,12 +272,12 @@ class Sharing:
                 own_ids = {ex['slot']:ex['exercise_id'] for ex in own}
                 peer_ids = {ex['slot']:ex['exercise_id'] for ex in peer_rows}
                 pairs = data.get('pairs')
-                require(isinstance(pairs,dict) and 0 < len(pairs) <= 100 and
+                require(isinstance(pairs,dict) and len(pairs) <= 100 and (pairs or data.get('plans_client') is True) and
                         all(isinstance(b,str) and a in own_ids and b in peer_ids and own_ids[a] == peer_ids[b]
                             for a,b in pairs.items()) and len(set(pairs.values())) == len(pairs),
                         'Choose matching exercises in the two workouts.', 400)
                 room = {'token':str(uuid.uuid4()),'guest':me,'sessions':{me:guest_session,peer:peer_session},
-                        'accepted':False,'pairs':pairs,'ready':{},'expires':now+300}
+                        'accepted':False,'pairs':pairs,'plans':{},'ready':{},'expires':now+300}
                 self.workouts_together[key] = room
         elif action:
             require(room and room['token'] == data.get('token'), 'This invitation has ended.', 409)
@@ -229,6 +285,9 @@ class Sharing:
                 require(me != room['guest'], 'Only the invited partner can accept.')
                 room['accepted'] = True
                 room['expires'] = now+86400
+            elif op in ('add-plans', 'edit-plan', 'remove-plan', 'join-plan'):
+                require(room['accepted'], 'Accept the invitation first.')
+                self.change_plan(room, me, data)
             elif op in ('ready','pair','unpair'):
                 require(room['accepted'], 'Accept the invitation first.')
                 mine = data.get('slot')
@@ -257,7 +316,11 @@ class Sharing:
         if not room:
             return None
         guest = me == room['guest']
-        return {'token':room['token'],'peer':peer,'session':room['sessions'][me],
+        plans = []
+        for plan in room['plans'].values():
+            plans.append({key:plan[key] for key in ('id', 'exercise_id', 'sets', 'revision')})
+            plans[-1].update(mine=plan['members'].get(me), other=plan['members'].get(peer))
+        return {'plans':plans, 'token':room['token'],'peer':peer,'session':room['sessions'][me],
                 'state':'joined' if room['accepted'] else ('waiting' if guest else 'invited'),
                 'pairs':room['pairs'] if guest else {b:a for a,b in room['pairs'].items()},
                 'ready':room['ready'].get(me),'peer_ready':room['ready'].get(peer),

@@ -116,7 +116,8 @@
         "static/gestures.js",
         "static/motion.js",
         "static/set-keypad.js",
-        "static/style.css"
+        "static/style.css",
+        "static/train-together.js"
       ]
     },
     "activity-achievement": {
@@ -3723,8 +3724,7 @@
         "static/setup-preview.js",
         "static/sharing.js",
         "static/style.css",
-        "static/time-periods.js",
-        "static/train-together.js"
+        "static/time-periods.js"
       ]
     },
     "completed": {
@@ -4682,7 +4682,8 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
-        "static/style.css"
+        "static/style.css",
+        "static/train-together.js"
       ]
     },
     "editor-readonly": {
@@ -4759,7 +4760,6 @@
         "static/split-library.js",
         "static/style.css",
         "static/sw.js",
-        "static/train-together.js",
         "static/weekly-review.js"
       ]
     },
@@ -5152,6 +5152,7 @@
         "static/startup.js",
         "static/store.js",
         "static/sw.js",
+        "static/train-together.js",
         "static/updates.js",
         "static/weekly-ui.js",
         "static/widget-editor.js"
@@ -5650,7 +5651,8 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
-        "static/style.css"
+        "static/style.css",
+        "static/train-together.js"
       ]
     },
     "exercises-toolbar": {
@@ -8538,6 +8540,7 @@
         "static/style.css",
         "static/sw.js",
         "static/themes.css",
+        "static/train-together.js",
         "static/weekly-ui.js",
         "static/widget-editor.js"
       ]
@@ -15116,6 +15119,7 @@
     "set-check": {
       "definitions": [
         "static/effort.css",
+        "static/groups.css",
         "static/motion.css",
         "static/style.css"
       ],
@@ -15123,6 +15127,7 @@
       "references": [
         "static/app.js",
         "static/effort.css",
+        "static/groups.css",
         "static/motion.css",
         "static/sharing.js",
         "static/style.css"
@@ -16646,6 +16651,7 @@
       "definitions": [
         "static/accounts.css",
         "static/effort.css",
+        "static/groups.css",
         "static/onboarding.css",
         "static/style.css"
       ],
@@ -16668,6 +16674,7 @@
         "static/friend-presence.js",
         "static/friend-profile.js",
         "static/groups-ui.js",
+        "static/groups.css",
         "static/import-ui.js",
         "static/mapping-ui.js",
         "static/onboarding.css",
@@ -17878,6 +17885,7 @@
         "static/store.js",
         "static/style.css",
         "static/themes.css",
+        "static/train-together.js",
         "static/updates.js",
         "static/weekly-ui.js",
         "static/widget-inspector.css"
@@ -20054,7 +20062,8 @@
         "static/style.css",
         "static/subscriptions.js",
         "static/sw.js",
-        "static/themes.css"
+        "static/themes.css",
+        "static/train-together.js"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified.",
       "id": "ui.card",
@@ -20359,6 +20368,7 @@
       "name": "Workout logging and keypad",
       "sources": [
         "static/app.js",
+        "static/train-together.js",
         "static/set-keypad.js",
         "static/set-keypad.css",
         "static/gestures.js",
@@ -20367,6 +20377,8 @@
       ],
       "status": "catalogued",
       "tests": [
+        "tests/test_together_demo_browser.cjs",
+        "tests/test_friend_presence_browser.cjs",
         "tests/test_set_keypad_browser.cjs",
         "tests/test_activity_feed_browser.cjs",
         "tests/test_activity_feed.cjs",

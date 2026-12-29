@@ -608,9 +608,9 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 .partner-workout-sheet [data-partner-meta]{position:sticky;top:0;z-index:1;background:var(--bg);text-align:center;color:var(--muted);font-size:.9375rem;font-weight:600;font-variant-numeric:tabular-nums;padding-bottom:16px}
 .partner-workout-sheet .editor-header h1{padding:4px 0;font-weight:650}
 .partner-workout-sheet .exercise-title{display:flex;align-items:center;margin:0}
-.partner-workout-sheet .set-number,.partner-workout-sheet [data-partner-value]{display:grid;place-items:center}
-.partner-workout-sheet [data-partner-value]{min-height:44px;border-block:6px solid transparent;background:var(--deep);background-clip:padding-box;border-radius:var(--control-radius,12px);font-weight:550;font-variant-numeric:tabular-nums}
-.partner-workout-sheet .complete [data-partner-value]{background:transparent}
+:is(.partner-workout-sheet,[data-partner-sets]) .set-number,:is(.partner-workout-sheet,[data-partner-sets]) [data-partner-value]{display:grid;place-items:center}
+:is(.partner-workout-sheet,[data-partner-sets]) [data-partner-value]{min-height:44px;border-block:6px solid transparent;background:var(--deep);background-clip:padding-box;border-radius:var(--control-radius,12px);font-weight:550;font-variant-numeric:tabular-nums}
+:is(.partner-workout-sheet,[data-partner-sets]) .complete [data-partner-value]{background:transparent}
 .partner-workout-sheet [data-partner-summary]{margin:6px 0 0}
 @media(max-width:359px){.partner-workout-sheet .sheet-content{padding-inline:12px}}
 @media(min-width:700px){.partner-workout-sheet .sheet-content{padding-inline:26px}}
@@ -627,7 +627,24 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 [data-together-strip]>button:first-child{text-align:start;color:var(--text);flex:1;padding:5px 0}
 [data-together-strip] button{min-height:44px}
 [data-together-strip]>button+button{flex:none}
-[data-together-cue]{font-size:.82rem;color:var(--blue);margin:6px 0;font-weight:600}
+[data-together-people]{
+ display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;
+ padding:3px 4px;border-radius:var(--control-radius,12px);background:var(--raised)
+}
+[data-together-people] button{
+ display:flex;align-items:center;justify-content:center;gap:7px;
+ min-height:44px;max-width:100%;min-width:0;grid-row:1;padding:4px 10px;
+ border-radius:var(--control-radius,12px);font-size:.94rem;font-weight:600
+}
+[data-together-people] [data-person]{color:var(--text)}
+[data-together-people] [data-person] span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-together-people] [data-person=self]{grid-column:1;justify-self:start}
+[data-together-people] [data-person=view]{grid-column:3;justify-self:end}
+[data-together-people] [data-action=share-together-participate]{grid-column:2;color:var(--blue)}
+[data-together-people] [aria-pressed=true]{background:color-mix(in srgb,var(--blue) 15%,transparent);box-shadow:inset 0 0 0 1.5px var(--blue)}
+[data-together-people] .person-avatar{width:26px;height:26px;flex:none}
+[data-partner-sets] .sheet-note{text-align:center;margin:8px 0}
+[data-together-drafts] .set-check:disabled{opacity:.32}
 [data-together-slot]:not(:empty){margin-bottom:10px}
 
 .screen:has(.social-empty-card) > .social-header{margin-bottom:16px}

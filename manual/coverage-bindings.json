@@ -289,12 +289,22 @@
     "disposition": "shared",
     "reason": "Part of the Train together invitation and shared exercise workflow."
   },
-  "action.share-together-ready": {
+  "action.share-together-participate": {
     "entry": "topic.train-together",
     "disposition": "shared",
     "reason": "Part of the Train together invitation and shared exercise workflow."
   },
-  "action.share-together-sets": {
+  "action.share-together-remove": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "Part of the Train together invitation and shared exercise workflow."
+  },
+  "action.share-together-self": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "Part of the Train together invitation and shared exercise workflow."
+  },
+  "action.share-together-view": {
     "entry": "topic.train-together",
     "disposition": "shared",
     "reason": "Part of the Train together invitation and shared exercise workflow."
