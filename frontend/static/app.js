@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261229-title-unfold-1';
+const APP_RELEASE='20261229-exercise-controls-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1670,8 +1670,27 @@ function appDataMarkup(about=false){
  return `${s.conflict?`<div class="notice"><strong>This record changed on another device.</strong><p style="margin:8px 0">Choose which version to keep. Export a backup first if you want to retain both.</p><div class="stack">${button('conflict-local','Keep This Phone’s Version','secondary full')}${button('conflict-server','Use Server Version','secondary full')}</div></div>`:''}${native?`<div class="settings-group">${settingToggle('syncEnabled','Sync · Pro',enabled,'Preview sync status. Sync across devices is coming soon.')}</div>`:''}<p class="sheet-note" data-sync-settings-status role="status">${esc(syncDescription())}</p>${native?`<p class="sheet-note" data-sync-preview-note data-help-keep ${enabled?'':'hidden'}>Sync across devices is coming soon.</p>`:''}<p class="small muted" data-sync-settings-error data-help-keep role="alert" ${warning?'':'hidden'}>${esc(warning||s.error||'')}</p><div class="settings-group">${row('sync-now','Sync Now','refresh',`${enabled?'':'hidden'} ${configured?'':'disabled aria-disabled="true" title="Sync is not connected yet"'}`)}</div><h3 class="appearance-heading">Backup & transfer</h3><div class="settings-group">${row('export-data','Export Backup','export')}${row('groups-settings','Groups & goals backup','groups')}${row('settings-section','Import data','sort','data-section="import-export"')}</div><p class="sheet-note" style="margin:20px 0 0">${native?'Workouts save on this phone. Export a backup to keep a separate copy.':'Workouts save on this phone first. Open the app when your private server is reachable to sync. Unsynced entries are only on this device.'}</p>`;
 }
 function installMarkup(){return `<p class="sheet-note">Open this private address in Safari on your iPhone.</p><ol class="install-steps"><li>Tap Safari’s Share button.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Keep <strong>Open as Web App</strong> enabled, then tap Add.</li><li>Open Workout while connected once so it can save the app and exercise library.</li></ol><p class="sheet-note">After that, logging works offline. Reopen the app when your Mac and Tailscale are reachable to sync.</p>`;}
-function exerciseChoices(name,label,options,selected){return `<fieldset class="exercise-choice-field"><legend>${label}</legend><details class="exercise-choices"><summary>${esc(selected)}</summary><div class="exercise-choice-grid">${[...new Set([...options,selected])].filter(Boolean).sort().map(value=>`<label><input type="radio" name="${name}" value="${esc(value)}" ${value===selected?'checked':''}><span>${esc(value)}</span></label>`).join('')}</div></details></fieldset>`;}
-document.addEventListener('change',event=>{const el=event.target;if(el.matches?.('#exercise-form .exercise-choices input[type="radio"]')){const choices=el.closest('details');choices.querySelector('summary').textContent=el.value;choices.open=false;choices.querySelector('summary').focus();}});
+function exerciseChoices(name,label,options,selected){
+ const values=[...new Set([...options,selected])].filter(Boolean).sort();
+ return `<label class="field">${label}<select name="${name}">${values.map(value=>
+  `<option ${value===selected?'selected':''} value="${esc(value)}">${esc(value)}</option>`
+ ).join('')}</select></label>`;
+}
+function exerciseAliases(exercise){
+ const aliases=Array.isArray(exercise.aliases)?exercise.aliases:[];
+ return `<span class="exercise-aliases">${icon('chevron')}
+  <select aria-label="Choose exercise alias">
+   <option value="">${aliases.length?'Choose alias':'No aliases yet'}</option>
+   ${aliases.map(alias=>`<option value="${esc(alias)}">${esc(alias)}</option>`).join('')}
+  </select>
+ </span>`;
+}
+document.addEventListener('change',event=>{
+ const selector=event.target;
+ if(!selector.matches('.exercise-aliases select')||!selector.value)return;
+ selector.form.elements.namedItem('name').value=selector.value;
+ selector.selectedIndex=0;
+});
 function attributionRows(m){
  const usage=recentExerciseUsage(all('sessions'));
  return exercises().filter(e=>!e.muscle_attribution).map(e=>({e,p:C().proposal(e),usage:usage.get(e.id)})).filter(({e,p,usage})=>(m.scope==='recent'?!!usage:m.scope==='ready'?!!p?.roles:m.scope==='manual'?!p?.roles:true)&&(!m.query||e.name.toLowerCase().includes(m.query.toLowerCase()))).sort((a,b)=>(b.usage?.count||0)-(a.usage?.count||0)||(b.usage?.last||0)-(a.usage?.last||0)||a.e.name.localeCompare(b.e.name));
@@ -1705,10 +1724,12 @@ function muscleParentForm(e){
 function exerciseForm(m){
  const e=m.draft||m.entity||{name:m.initialName||'',body_part:'Other',category:'Other',measurement:'weight_reps',notes:''};
  const back=m.entity?button('close-modal',icon('back'),'icon-button','aria-label="Back"'):'';
- const aliases=m.entity?`<details class="exercise-aliases"><summary>Aliases</summary><p class="sheet-note">No aliases yet.</p></details>`:'';
  const body=`<form id="exercise-form">
-  <label class="field">Name<input name="name" value="${esc(e.name)}" maxlength="160" required></label>
-  ${aliases}
+ <div class="exercise-fields">
+  <div class="exercise-name">
+   <label class="field">Name<input name="name" value="${esc(e.name)}" maxlength="160" required></label>
+   ${m.entity?exerciseAliases(m.entity):''}
+  </div>
   <div class="exercise-pair">
    ${exerciseChoices('body_part','Body Region',bodies,e.body_part)}
    ${C().movementField(e)}
@@ -1721,6 +1742,7 @@ function exerciseForm(m){
   ${C().form(e,false)}
   ${muscleParentForm(e)}
   <label class="field">Notes<textarea name="notes" maxlength="10000" placeholder="Your setup, technique cues or instructions…">${esc(e.notes)}</textarea></label>
+ </div>
   <button class="primary full" type="submit">Save Exercise</button>
  </form>
  <dialog id="exercise-discard" aria-labelledby="exercise-discard-title">

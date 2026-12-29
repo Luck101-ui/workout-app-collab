@@ -431,7 +431,7 @@ body[data-resume-layout=bar] {--resume-offset:0px}
 
 .equipment-setup-summary .setup-summary-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
-.exercise-choice-field{border:0;padding:0;margin:0 0 16px;min-width:0}.exercise-choice-field legend{color:var(--muted);font-size:.875rem;margin-bottom:8px;padding:0}.exercise-choices{background:var(--deep);border-radius:var(--card-radius,9px)}.exercise-choices summary{padding:12px;min-height:48px;cursor:pointer}.exercise-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 8px 8px}.exercise-choice-grid label{display:flex;align-items:center;gap:7px;min-height:44px;padding:7px;border-radius:var(--card-radius,6px);font-size:.875rem;overflow-wrap:anywhere}.exercise-choice-grid label:has(input:checked){background:var(--blue-soft)}.exercise-choice-grid input{width:16px;height:16px;min-width:16px;padding:0;margin:0;accent-color:var(--blue)}
+.exercise-choice-field{border:0;padding:0;margin:0 0 16px;min-width:0}
 
 .setups-workspace .row{display:flex;align-items:center;gap:8px}
 .setups-workspace h2{font-size:1.15rem;margin:0}
@@ -1054,7 +1054,11 @@ body:has(.training-screen>.anatomy-workspace){overflow:hidden;overscroll-behavio
 
 /* Independent, multi-select exercise disciplines. */
 .discipline-editor{margin:16px 0;padding:12px;border:1px solid var(--border);border-radius:var(--card-radius,12px)}
-.discipline-editor summary{cursor:pointer;padding:10px 0;font-weight:600;overflow-wrap:anywhere}
+.discipline-editor summary{position:relative;cursor:pointer;list-style:none;overflow-wrap:anywhere;padding:12px 40px 12px 12px;margin:-12px;color:var(--blue)}
+.discipline-editor summary::-webkit-details-marker{display:none}
+.discipline-editor summary::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-75%) rotate(45deg)}
+.discipline-editor[open] summary::after{transform:translateY(-25%) rotate(225deg)}
+.discipline-editor[open] summary{margin-bottom:0}
 .discipline-choice{padding:10px 0;border-bottom:1px solid var(--border)}
 .discipline-choice:last-child{border-bottom:0}
 .discipline-choice>label:first-child{display:flex;align-items:center;gap:10px;min-height:44px}
@@ -1915,24 +1919,34 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
 
 .wk-folder [data-library-week] .focus-week{flex:none}
 
-#exercise-form{container-type:inline-size}
-.exercise-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin-bottom:14px}
-.exercise-pair .exercise-choice-field,.sheet .exercise-pair label.field{min-width:0;margin:0;gap:7px}
-.exercise-pair legend,.sheet .exercise-pair label.field{font-size:.88rem;line-height:1.35;color:var(--text)}
-.exercise-pair legend{margin-bottom:7px}
-.exercise-pair select,.exercise-pair summary{min-width:0;min-height:48px;padding:10px 8px;overflow-wrap:anywhere;line-height:1.4}
-.exercise-pair select{text-overflow:ellipsis}
-.exercise-pair .exercise-choice-grid{grid-template-columns:1fr}
-.exercise-aliases{margin:-6px 0 14px}
-.exercise-aliases summary{cursor:pointer;padding:10px 0;min-height:44px;color:var(--blue)}
+/* The form owns submission. Only its editable fields scroll. */
+.sheet-content:has(>#exercise-form){min-height:0;overflow:hidden;padding-bottom:0}
+#exercise-form{
+ --exercise-field-height:max(48px,2.6rem);
+ display:flex;flex-direction:column;height:100%;gap:12px;
+}
+.exercise-fields{container-type:inline-size;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#exercise-form>button[type=submit]{flex:none}
+#exercise-form :is(input[name=name],select){
+ box-sizing:border-box;height:var(--exercise-field-height);min-height:var(--exercise-field-height);
+ padding-block:0;font-size:1rem;text-overflow:ellipsis;
+}
+.exercise-name{position:relative}
+.exercise-name:has(.exercise-aliases) input{padding-right:48px}
+.exercise-aliases{position:absolute;right:0;bottom:0;width:48px;height:var(--exercise-field-height);display:grid;place-items:center}
+.exercise-aliases select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.exercise-aliases:focus-within{outline:2px solid var(--blue);outline-offset:-3px;border-radius:var(--control-radius,9px)}
+.exercise-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.sheet .exercise-pair label.field{min-width:0;margin:0;gap:7px;line-height:1.35}
+.exercise-pair select{padding-inline:8px;margin-top:auto}
+.mapping-card-heading[data-single-exercise]{display:block;margin-inline:0}
 .exercise-mapping-link{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;margin:0 0 16px;padding:12px;border:1px solid var(--border);border-radius:var(--card-radius,12px);background:transparent;text-align:left;color:var(--blue);white-space:normal}
-.exercise-mapping-link small{display:block;margin-top:4px;color:var(--muted);font-weight:400;line-height:1.4}
+.discipline-editor summary small,.exercise-mapping-link small{display:block;margin-top:4px;color:var(--muted);font-weight:400;line-height:1.4}
 #exercise-discard{width:min(320px,90vw);margin:auto;padding:18px;background:var(--raised);color:var(--text);border:0;border-radius:18px;text-align:center}
 #exercise-discard button{margin-top:12px}
 #exercise-discard::backdrop{background:rgba(0,0,0,.45)}
 @container (max-width:19em){
  .exercise-pair{grid-template-columns:1fr}
- .exercise-pair .exercise-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* An open, single scheduled start owns emphasis over the generic start shortcut.

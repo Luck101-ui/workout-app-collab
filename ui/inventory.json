@@ -5285,26 +5285,6 @@
         "static/style.css"
       ]
     },
-    "exercise-choice-grid": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.card",
-      "references": [
-        "static/app.js",
-        "static/style.css"
-      ]
-    },
-    "exercise-choices": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.card",
-      "references": [
-        "static/app.js",
-        "static/style.css"
-      ]
-    },
     "exercise-collection-card": {
       "definitions": [
         "static/style.css"
@@ -5340,6 +5320,16 @@
         "static/style.css"
       ],
       "owner": "ui.card",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "exercise-fields": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.library",
       "references": [
         "static/app.js",
         "static/style.css"
@@ -5407,6 +5397,16 @@
         "static/mapping-ui.js",
         "static/needs-widgets.css",
         "static/record-book-ui.js",
+        "static/style.css"
+      ]
+    },
+    "exercise-name": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.library",
+      "references": [
+        "static/app.js",
         "static/style.css"
       ]
     },
@@ -9250,6 +9250,7 @@
         "static/friend-profile.js",
         "static/groups.css",
         "static/library-browser.css",
+        "static/mapping-ui.js",
         "static/motion.js",
         "static/planner-ui.js",
         "static/planner.css",
@@ -16596,6 +16597,7 @@
         "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
+        "static/disciplines.js",
         "static/element-help.js",
         "static/exercise-analytics.js",
         "static/exercise-details.js",
@@ -19792,7 +19794,7 @@
       ]
     },
     "ui.card": {
-      "classCount": 103,
+      "classCount": 101,
       "classes": [
         "template-card",
         "ask-card",
@@ -20009,7 +20011,7 @@
       "tests": []
     },
     "ui.library": {
-      "classCount": 83,
+      "classCount": 85,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",
@@ -20039,6 +20041,8 @@
       "sources": [
         "static/app.js",
         "static/style.css",
+        "static/disciplines.js",
+        "static/mapping-ui.js",
         "static/library-browser.js",
         "static/import-ui.js",
         "static/library-browser.css",
@@ -20930,6 +20934,9 @@
     ],
     "--erase-text": [
       "static/set-keypad.css"
+    ],
+    "--exercise-field-height": [
+      "static/style.css"
     ],
     "--green": [
       "static/groups.css",

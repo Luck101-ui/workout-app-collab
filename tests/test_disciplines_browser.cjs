@@ -22,14 +22,29 @@ const {chromium}=require('playwright');
   const name=p.locator('#exercise-form [name=name]');
   const originalName=await name.inputValue();
   for(const pair of await p.locator('.exercise-pair').all()){
-   const [left,right]=await pair.locator('summary,select').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect()));
+   const [left,right]=await pair.locator('select').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect()));
    assert(Math.abs(left.top-right.top)<2 && Math.abs(left.width-right.width)<2 && right.left>left.right);
   }
-  await p.locator('.exercise-aliases summary').click();
+  const controls=p.locator('#exercise-form input[name=name],.exercise-pair select');
+  assert.deepEqual(await controls.evaluateAll(items=>items.map(item=>item.offsetHeight)),[48,48,48,48,48]);
+  const aliases=p.getByRole('combobox',{name:'Choose exercise alias'});
+  assert.equal(await aliases.locator('option:checked').innerText(),'No aliases yet');
+  await aliases.evaluate(el=>el.add(new Option('Alternate press','Alternate press')));
+  await aliases.selectOption('Alternate press');
+  assert.equal(await name.inputValue(),'Alternate press');
+  await name.fill(originalName);
   await back.click();
   await p.getByRole('button',{name:'Edit',exact:true}).click();
   await p.screenshot({path:dir+'/paired.png'});
   await name.fill('Disposable edit');
+  await p.locator('#exercise-form [data-action=mapping-open]').click();
+  await p.getByRole('button',{name:'Back to Edit Exercise'}).waitFor();
+  assert.equal(await p.locator('.mapping-card-arrow').count(),0);
+  await p.screenshot({path:dir+'/single-review.png'});
+  await p.evaluate(()=>WorkoutMappingUI.handleAction('mapping-forward',{}));
+  assert.equal(await p.locator('.mapping-card-heading h3').innerText(),originalName);
+  await p.getByRole('button',{name:'Back to Edit Exercise'}).click();
+  assert.equal(await name.inputValue(),'Disposable edit');
   await p.locator('#exercise-form [data-action=mapping-open]').click();
   await p.locator('[data-action=mapping-defer]').click();
   assert.equal(await name.inputValue(),'Disposable edit');
@@ -41,7 +56,31 @@ const {chromium}=require('playwright');
   await p.getByRole('button',{name:'Edit',exact:true}).click();
   assert.equal(await name.inputValue(),originalName);
   await p.locator('.discipline-editor summary').click();assert.equal(await p.locator('[name="discipline_mode"]').inputValue(),'catalogue');assert(await p.locator('[name="disciplines"][value="powerlifting"]').isDisabled());await p.locator('[name="discipline_mode"]').selectOption('custom');await p.locator('[name="disciplines"][value="calisthenics"]').check();await p.locator('[name="discipline_role:powerlifting"]').selectOption('assistance');
-  for(const scheme of ['light','dark']){await p.evaluate(s=>WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme:s,textSize:120}),scheme);for(const width of [320,390,430]){await p.setViewportSize({width,height:844});assert(await p.locator('.sheet').evaluate(e=>e.scrollWidth<=e.clientWidth+1));assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}await p.locator('.discipline-editor').scrollIntoViewIfNeeded();await p.screenshot({path:dir+'/editor-'+scheme+'.png'});}
+  assert.match(await p.locator('.discipline-editor summary small').innerText(),/Calisthenics/);
+  const submit=p.getByRole('button',{name:'Save Exercise'});
+  const position=await submit.boundingBox();
+  await p.locator('[name=notes]').scrollIntoViewIfNeeded();
+  assert.deepEqual(await submit.boundingBox(),position);
+  assert(position.y+position.height<=844);
+  for(const scheme of ['light','dark']){
+   await p.evaluate(s=>WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme:s,textSize:120}),scheme);
+   for(const width of [320,390,430]){
+    await p.setViewportSize({width,height:844});
+    assert(await p.locator('.sheet').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    const heights=await controls.evaluateAll(items=>items.map(item=>item.offsetHeight));
+    assert.equal(new Set(heights).size,1);
+    const fields=p.locator('.exercise-fields');
+    assert(await fields.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await fields.evaluate(el=>el.scrollTop=0);
+    const top=await submit.boundingBox();
+    await fields.evaluate(el=>el.scrollTop=el.scrollHeight);
+    assert.deepEqual(await submit.boundingBox(),top);
+    assert(top.y+top.height<=844);
+   }
+   await p.locator('.discipline-editor').scrollIntoViewIfNeeded();
+   await p.screenshot({path:dir+'/editor-'+scheme+'.png'});
+  }
   const save=async()=>{await p.locator('#exercise-form [type="submit"]').click();await p.locator('#exercise-form').waitFor({state:'hidden'});};await save();await sync();let bench=(await(await p.request.get(origin+'/api/state')).json()).exercises.find(e=>e.id==='ex-bench-press-barbell');assert(bench.disciplines.includes('calisthenics'));assert.equal(bench.discipline_roles.powerlifting,'assistance');
   await p.getByRole('button',{name:'Edit',exact:true}).click();await p.locator('.discipline-editor summary').click();for(const input of await p.locator('[name="disciplines"]').all())await input.uncheck();await save();await sync();assert.equal(await p.evaluate(()=>WorkoutDisciplines.resolve(WorkoutStore.getState().exercises.find(e=>e.id==='ex-bench-press-barbell')).disciplines.length),0);
   await p.getByRole('button',{name:'Edit',exact:true}).click();await p.locator('.discipline-editor summary').click();await p.locator('[name="discipline_mode"]').selectOption('catalogue');await save();await sync();assert(await p.evaluate(()=>WorkoutDisciplines.matches(WorkoutStore.getState().exercises.find(e=>e.id==='ex-bench-press-barbell'),'powerlifting','competition')));

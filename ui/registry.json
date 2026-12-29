@@ -446,6 +446,8 @@
       "sources": [
         "static/app.js",
         "static/style.css",
+        "static/disciplines.js",
+        "static/mapping-ui.js",
         "static/library-browser.js",
         "static/import-ui.js",
         "static/library-browser.css",

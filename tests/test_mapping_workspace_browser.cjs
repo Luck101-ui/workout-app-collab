@@ -90,6 +90,12 @@ async function run() {
     const bg=await card.evaluate(el=>getComputedStyle(el).backgroundColor);
     const initialRecords=await records();
     await card.locator('[data-id="ex-hip-abduction-machine"]').first().click();
+    const heading=sheet.locator('.mapping-card-heading h3');
+    const firstName=await heading.innerText();
+    await modalAction('mapping-forward');
+    assert.notEqual(await heading.innerText(),firstName);
+    await modalAction('mapping-previous');
+    assert.equal(await heading.innerText(),firstName);
     const group=sheet.locator('[data-mapping-group="muscle-group.glutes"]');
     async function verifyOrder(row,selectors){
       const boxes=await Promise.all(selectors.map(selector=>row.locator(selector).boundingBox()));
