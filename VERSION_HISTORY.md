@@ -612,3 +612,9 @@ Core, worker and manual use `20261229-title-reveal-1`. Optional viewer `20261219
 Reapplied the pre-v364 button colors and visual emphasis on top of v368. Training uses the selected accent for Start or Resume and a tinted Choose a Template. Restored the corresponding planner, library, help, Axo, setup and preview treatments. Kept active-session handling, the weekly plan picker, updated exercise controls, title dropdowns and the Data & sync retry.
 
 Core, manual and worker use `20261229-restore-buttons-1`. Optional viewer `20261219-shared-periods-viewer-1`, web schema 8, native schema 6 and preferences remain compatible. The web and UI gates, theme gallery, dashboard button states, title menus and Data & sync retry passed. A disposable offline upgrade from v368 preserved an active workout and synced a queued edit. This checkpoint precedes web publication. The operations guide records deployment and backup verification.
+
+## v370 · 29 December 2026 · Full-width Activity workouts
+
+Social Activity presents each completed workout as a feed-width band with an inset header, stats and actions. The exercise overview opens first. An attached photo occupies the second page. Each page sets its own height. Posts without photos omit paging controls.
+
+Core, manual and worker use `20261229-activity-bands-2`. Optional viewer `20261219-shared-periods-viewer-1`, web schema 8, native schema 6 and stored post formats stay compatible. Web and UI gates, touch swipes, responsive photo-free geometry, eight theme/width layouts, sharing, reactions, details and offline persistence passed. A disposable v369 upgrade preserved an active session and synced a queued edit. This source checkpoint precedes publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.

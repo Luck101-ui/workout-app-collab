@@ -550,7 +550,11 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 .message-compose .primary:disabled{color:var(--muted);background:var(--deep);opacity:1}
 .message-sheet .sheet-footer{padding-top:8px;margin-top:4px}
 
-.activity-workout{container-type:inline-size}
+.activity-page{max-width:none}
+.activity-page>.activity-feed{gap:0;margin-inline:calc(-1 * var(--screen-gutter))}
+.activity-feed>.activity-workout{container-type:inline-size;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:var(--bg);padding:16px var(--screen-gutter)}
+.activity-workout>.activity-media{margin-inline:calc(-1 * var(--screen-gutter));border:0;border-radius:0;background:transparent}
+.activity-workout .activity-media .friend-activity-open{padding-inline:var(--screen-gutter);border-radius:0;border-top:1px solid var(--line)}
 .activity-workout .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .activity-workout h3{font-size:1.1rem;line-height:1.35;margin:12px 0 4px;overflow-wrap:anywhere}
 .activity-description summary{display:flex;align-items:baseline;gap:8px;min-height:44px;padding:8px 0;cursor:pointer;list-style:none}
@@ -585,8 +589,11 @@ html[data-color-scheme=light] .activity-stats div:nth-child(3) .icon{color:#8662
 .activity-detail-link{display:flex;align-items:center;gap:3px;color:var(--blue);font-size:.8rem}
 .activity-detail-link .icon{width:12px;height:12px;transform:rotate(-90deg)}
 .activity-pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
-.activity-pages>div{flex:0 0 100%;min-width:0;scroll-snap-align:start;align-self:center}
-.activity-pages .activity-photo{margin:0;max-height:300px;border-radius:0}
+.activity-pages>div{flex:0 0 100%;min-width:0;scroll-snap-align:start;align-self:flex-start}
+/* Let the selected page set the band height while its neighbour stays swipeable. */
+.activity-media:has([data-page="0"][aria-pressed=true]) .activity-pages>div:nth-child(2),
+.activity-media:has([data-page="1"][aria-pressed=true]) .activity-pages>div:first-child{height:0}
+.activity-pages .activity-photo{margin:0;max-height:none;border-radius:0}
 .activity-page-controls{display:flex;justify-content:center;align-items:center}
 .activity-page-controls button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0}
 .activity-page-controls button::after{content:"";width:7px;height:7px;border-radius:100%;background:var(--muted)}

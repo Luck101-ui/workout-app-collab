@@ -7,4 +7,4 @@ location: "Social → Activity → Workout post"
 ---
 # Workout photo and overview
 
-Swipe across the photo or use the page dots. A plain circle marks each lift beside its working-set count and name. Tap the overview to see all exercises, individual sets and shared load PRs.
+The exercise overview appears first. When a photo is attached, swipe left or use the second page dot to see it across the width of the feed. A plain circle marks each lift beside its working-set count and name. Tap the overview to see all exercises, individual sets and shared load PRs.
