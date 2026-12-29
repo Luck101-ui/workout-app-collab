@@ -8,11 +8,16 @@ function normalize(prefs={}){return {setRole:['direct','indirect'].includes(pref
 prefs=normalize(prefs);let pagePrefs=prefs,dashboardContext='';
 function context(dashboard){const d=dashboard?window.WorkoutPreferences?.get().dashboard:null,key=d?.activePresetId||'';if(key!==dashboardContext){popup=[];error='';afterDismiss=null;returnTarget=null;}dashboardContext=key;prefs=key?normalize(d.widgetSettings.basic||{}):pagePrefs;}
 let popup=[],error='',returnTarget=null,afterDismiss=null;
+let inspectedRegion='';
 function save(){try{if(dashboardContext){if(!window.WorkoutPreferences.saveDashboardWidgetSettings('basic',prefs,dashboardContext))throw Error('storage');}else{localStorage.setItem(KEY,JSON.stringify(prefs));pagePrefs=prefs;}error='';return true;}catch{error='These display choices could not be saved on this device.';return false;}}
 function layers(key,displayPrefs=prefs){const v=displayPrefs.layers[key];return {volume:true,effort:v?.effort===true};}
 const fmt=n=>n==null?'—':Number(n.toFixed(1)).toLocaleString();
 function rowValue(v,layer){return layer==='volume'?v.sets:v.effort;}
-function chart(axes,data,l,main=false,bars=false,showScale=true){
+function regionReading(label,value){
+ const sets=value?.sets??0,effort=value?.effort;
+ return `${label} · ${fmt(sets)} ${sets===1?'set':'sets'} · ${effort==null?'No logged effort':fmt(effort)+'/10 effort'}`;
+}
+function chart(axes,data,l,{main=false,bars=false,showScale=true,inspection=null}={}){
  const rows=axes.map(a=>({...a,v:data.values[a.id]||{...A.blank(),effort:null}})),max=Math.max(1,...rows.map(r=>r.v.sets));
  if(bars||!main&&rows.length<=5)return `<div class="basic-bars">${rows.map(r=>`<div class="basic-bar-row"><div class="basic-bar-heading">${r.open?`<button type="button" class="basic-bar-label" data-basic-open="${esc(r.open)}">${esc(r.label)}</button>`:`<strong>${esc(r.label)}</strong>`}<button type="button" class="text-button basic-total" data-basic-explain="${esc(r.id)}" aria-label="Explain ${esc(r.label)} total">${fmt(r.v.sets)}</button></div><div class="basic-bar-track" role="img" aria-label="${esc(r.label)}: ${fmt(r.v.sets)} set equivalents${l.effort?', '+(r.v.effort==null?'no logged effort':fmt(r.v.effort)+' out of 10 effort'):''}"><div class="basic-bar volume" style="width:${r.v.sets/max*100}%"></div>${l.effort?`<div class="basic-bar effort" style="width:${(r.v.effort??0)*10}%;border-right-width:${r.v.effort>0?2:0}px"></div>`:''}</div></div>`).join('')}</div>${showScale?`<p class="basic-scale-note">Estimated sets · set equivalents${l.effort?' · Effort · 0–10':''}</p>`:''}`;
  const gridRadius=main?142:120,labelRadius=main?175:154;const n=rows.length,pt=(i,r)=>[200+Math.sin(i*2*Math.PI/n)*r,190-Math.cos(i*2*Math.PI/n)*r],point=(i,r)=>pt(i,r).map(x=>x.toFixed(2)).join(',');
@@ -20,12 +25,24 @@ function chart(axes,data,l,main=false,bars=false,showScale=true){
  for(const layer of ['volume','effort'])if(l[layer]){const values=rows.map(r=>rowValue(r.v,layer)),radius=v=>gridRadius*(layer==='volume'?(v??0)/max:(v??0)/10);
  svg+=`<polygon class="basic-shape ${layer}" points="${values.map((v,i)=>point(i,radius(v))).join(' ')}"/>`;
  svg+=values.map((v,i)=>`<circle class="basic-dot ${layer}" cx="${pt(i,radius(v))[0]}" cy="${pt(i,radius(v))[1]}" r="3"><title>${esc(rows[i].label)}: ${v==null?'No logged '+(layer==='effort'?'effort':'volume')+' · shown at zero':fmt(v)+(layer==='volume'?' set equivalents':' / 10 effort')}</title></circle>`).join('');}
+ // Give each region one keyboard stop and a touch target spanning its plotted spoke and label.
+ if(inspection!==null){
+  const selected=rows.findIndex(r=>r.id===inspection);
+  if(selected>=0){
+   const [x,y]=pt(selected,gridRadius*rows[selected].v.sets/max);
+   svg+=`<circle class="basic-inspected-point" cx="${x}" cy="${y}" r="6" aria-hidden="true"/>`;
+  }
+  return svg+rows.map((r,i)=>{
+   const [x,y]=pt(i,labelRadius),edge=(gridRadius+12)/Math.cos(Math.PI/n);
+   return `<g role="button" tabindex="0" data-basic-inspect="${esc(r.id)}" aria-label="Inspect ${esc(r.label)}" aria-pressed="${i===selected}" aria-description="${esc(regionReading(r.label,r.v))}"><path d="M200 190 L${point(i-.5,edge)} L${point(i+.5,edge)} Z" fill="transparent"/><rect x="${x-48}" y="${y-22}" width="96" height="44" fill="transparent"/><text x="${x}" y="${y}" text-anchor="middle">${esc(r.label)}</text></g>`;
+  }).join('')+'</svg>';
+ }
  svg+=rows.map((r,i)=>{const [x,y]=pt(i,labelRadius),words=(n>8?String(i+1):r.label).replace(' — ',' ').split(' '),lines=[];for(const w of words){if(!lines.length||lines.at(-1).length+w.length>17)lines.push(w);else lines[lines.length-1]+=' '+w;}return `<g ${r.open?`data-basic-open="${esc(r.open)}" role="button" tabindex="0" aria-label="Open ${esc(r.label)}"`:`data-basic-explain="${esc(r.id)}" role="button" tabindex="0" aria-label="Explain ${esc(r.label)} total"`}><rect x="${x-48}" y="${y-22}" width="96" height="${Math.max(44,lines.length*16+18)}" fill="transparent"/><text x="${x}" y="${y}" text-anchor="middle">${lines.map((line,j)=>`<tspan x="${x}" dy="${j?16:0}">${esc(line)}</tspan>`).join('')}</text></g>`;}).join('')+'</svg>';if(n>8)svg+=`<div class="basic-axis-key">${rows.map((r,i)=>r.open?`<button type="button" data-basic-open="${esc(r.open)}">${i+1}. ${esc(r.label)}</button>`:`<button type="button" data-basic-explain="${esc(r.id)}">${i+1}. ${esc(r.label)}</button>`).join('')}</div>`;return svg;
 }
-const icons={more:'<circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/>',pin:'<path d="m16 3 5 5-4 1-4 4 1 4-2 2-7-7 2-2 4 1 4-4zM9 15l-6 6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',settings:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',back:'<path d="m15 5-7 7 7 7"/>'};
+const icons={forward:'<path d="m9 5 7 7-7 7"/>',more:'<circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/>',pin:'<path d="m16 3 5 5-4 1-4 4 1 4-2 2-7-7 2-2 4 1 4-4zM9 15l-6 6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',settings:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',back:'<path d="m15 5-7 7 7 7"/>'};
 const icon=k=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]}</svg>`;
 function control(attr,label,im,extra=''){return `<button type="button" class="basic-icon" ${attr} aria-label="${esc(label)}" title="${esc(label)}" ${extra}>${icon(im)}</button>`;}
-function card(key,data,modal=false,showTitle=true,displayPrefs=prefs){
+function card(key,data,modal=false,showTitle=true,displayPrefs=prefs,selection=''){
  const l=layers(key,displayPrefs),pinned=displayPrefs.pins.includes(key),name=chartLabel(key),bars=key==='volume-bars',compact=!showTitle&&!modal&&key==='main';
  const period=key==='main'||bars?`<select class="basic-period-select widget-period-select" aria-label="${bars?'Muscle volume':'Muscle distribution'} period" data-basic-period>${Periods.options(displayPrefs.days)}</select>`:'';
  const sourceChart=key==='main'&&showTitle&&!modal;
@@ -33,14 +50,22 @@ function card(key,data,modal=false,showTitle=true,displayPrefs=prefs){
  const overlays=`<div class="basic-layers" role="group" aria-label="${esc(name)} overlays"><span class="volume basic-volume-key">${sourceChart?'Sets':'Estimated sets'}</span>${effort}</div>`;
  if(sourceChart){
   const role=`<select class="basic-period-select widget-period-select" data-basic-set-role aria-label="Set contribution">${['direct','indirect','mixed'].map(value=>`<option value="${value}" ${value===displayPrefs.setRole?'selected':''}>${value[0].toUpperCase()+value.slice(1)}</option>`).join('')}</select>`;
-  return `<article class="basic-card basic-main" data-basic-card="main" aria-label="Muscle distribution"><header><h3>Muscle distribution</h3>${period}</header><div class="basic-chart-controls">${role}${overlays}</div>${chart(axesFor(key),data,l,true)}</article>`;
+  const axes=axesFor(key),selected=axes.find(axis=>axis.id===selection);
+  let detail='';
+  if(selected){
+   const reading=regionReading(selected.label,data.values[selected.id]);
+   detail=window.WorkoutUI.button({namespace:'basic-open',action:selected.open,variant:'text',
+    className:'text-button basic-region-detail',html:`<span>${esc(reading)}</span>${icon('forward')}`,
+    attributes:`aria-label="${esc(reading)}. Open ${esc(selected.label)} breakdown"`});
+  }
+  return `<article class="basic-card basic-main" data-basic-card="main" aria-label="Muscle distribution"><header><h3>Muscle distribution</h3>${period}</header><div class="basic-chart-controls">${role}${overlays}</div>${chart(axes,data,l,{main:true,inspection:selection})}${detail}</article>`;
  }
  const tools=`<div class="basic-tools">${key!=='main'&&!bars?control(`data-basic-pin="${esc(key)}"`,(pinned?'Unpin ':'Pin ')+name,'pin',`aria-pressed="${pinned}"`):''}${control(`data-basic-settings="${esc(key)}"`,'Chart settings for '+name,'settings')}${modal?control('data-basic-dismiss','Close chart','close'):''}</div>`;
- return `<article class="basic-card ${key==='main'?'basic-main':modal?'basic-popup-card':'basic-pinned'}${compact?' basic-compact':''}${bars?' basic-volume-bars':''}" data-basic-card="${esc(key)}" aria-label="${key==='main'?'Muscle distribution':esc(name)}"><header>${showTitle?`<h3>${key==='main'?'Muscle distribution':esc(name)}</h3>`:''}${compact?period:''}${tools}</header><div class="basic-chart-controls">${compact?'':period}${overlays}</div>${chart(axesFor(key),data,l,key==='main',bars)}<button type="button" class="text-button basic-count-note" data-basic-explain="${esc(key)}">How this is counted${data.coverage.library?' · includes library estimates':''}</button></article>`;
+ return `<article class="basic-card ${key==='main'?'basic-main':modal?'basic-popup-card':'basic-pinned'}${compact?' basic-compact':''}${bars?' basic-volume-bars':''}" data-basic-card="${esc(key)}" aria-label="${key==='main'?'Muscle distribution':esc(name)}"><header>${showTitle?`<h3>${key==='main'?'Muscle distribution':esc(name)}</h3>`:''}${compact?period:''}${tools}</header><div class="basic-chart-controls">${compact?'':period}${overlays}</div>${chart(axesFor(key),data,l,{main:key==='main',bars})}<button type="button" class="text-button basic-count-note" data-basic-explain="${esc(key)}">How this is counted${data.coverage.library?' · includes library estimates':''}</button></article>`;
 }
 function volumeBarsCard(data,showTitle=true,merged=false){
  const axes=A.axes('main');
- return `<article class="basic-card basic-volume-bars basic-volume-summary${merged?' basic-merged-muscles basic-volume-inline':!showTitle?' basic-compact':''}" data-basic-card="volume-bars" aria-label="Muscle volume bar chart"><header>${showTitle?'<h3>Muscle volume</h3>':''}${control('data-basic-settings="volume-bars"','Muscle volume options','more')}</header>${merged?mergedVolumeBars(axes,data):chart(axes,data,{volume:true,effort:false},false,true,false)}</article>`;
+ return `<article class="basic-card basic-volume-bars basic-volume-summary${merged?' basic-merged-muscles basic-volume-inline':!showTitle?' basic-compact':''}" data-basic-card="volume-bars" aria-label="Muscle volume bar chart"><header>${showTitle?'<h3>Muscle volume</h3>':''}${control('data-basic-settings="volume-bars"','Muscle volume options','more')}</header>${merged?mergedVolumeBars(axes,data):chart(axes,data,{volume:true,effort:false},{bars:true,showScale:false})}</article>`;
 }
 function mergedVolumeBars(axes,data){
  const max=Math.max(1,...axes.map(a=>data.values[a.id]?.sets||0));
@@ -62,7 +87,7 @@ function monthlyCard(sessions,selectedMonth,now=Date.now()){
  const P=window.WorkoutProfile,c=P.calendar(sessions,selectedMonth,now),month=P.monthDate(c.month).toLocaleDateString(undefined,{month:'long',year:'numeric'});
  return `<article class="basic-card monthly-workouts-widget" aria-label="Workouts This Month"><header><div><h3>Workouts This Month</h3><p class="sheet-note">${esc(month)}</p></div></header><div class="monthly-workouts-total"><strong>${c.workouts}</strong><span>completed workout${c.workouts===1?'':'s'}<small>${c.trainingDays} training day${c.trainingDays===1?'':'s'}</small></span></div><div class="monthly-workouts-calendar" style="--calendar-weeks:${Math.ceil((c.offset+c.days.length)/7)}" aria-label="Workout days this month">${['M','T','W','T','F','S','S'].map(d=>`<span class="weekday" aria-hidden="true">${d}</span>`).join('')}${'<span aria-hidden="true"></span>'.repeat(c.offset)}${c.days.map(d=>`<span class="${d.count?'has-workout ':''}${d.today?'is-today ':''}${d.future?'is-future':''}" aria-label="${esc(d.key)}: ${d.count} workout${d.count===1?'':'s'}">${d.number}${d.count?'<i aria-hidden="true"></i>':''}</span>`).join('')}</div>${c.workouts?'':'<p class="sheet-note">Your completed workouts will appear here.</p>'}</article>`;
 }
-function renderWidget(id,sessions,exercises=[],dashboard=false){context(dashboard);if(id==='monthly-workouts')return monthlyCard(sessions);if(id==='activity-calendar')return `<article class="basic-card activity-calendar-widget" aria-label="Workout days active"><header><h3>Workout days active</h3></header>${window.WorkoutProfileWidgets.activity(sessions)}</article>`;const data=A.aggregate(sessions,prefs.days,Date.now(),{exercises,source:prefs.mappingSource,defaults:prefs.libraryDefaults,active:!!dashboardContext,setRole:!dashboard&&id==='muscle-distribution'?prefs.setRole:'mixed'});let html=id==='muscle-volume-bars'?volumeBarsCard(data):id==='muscle-distribution'?card('main',data,false,!dashboard)+`<div class="basic-pinned-charts">${prefs.pins.map(k=>card(k,data,false,!dashboard)).join('')}</div>`:id==='weekly-workouts'?weeklyCard(sessions):id==='core-overview'?overviewCard(sessions):'';return html;}
+function renderWidget(id,sessions,exercises=[],dashboard=false){context(dashboard);if(id==='monthly-workouts')return monthlyCard(sessions);if(id==='activity-calendar')return `<article class="basic-card activity-calendar-widget" aria-label="Workout days active"><header><h3>Workout days active</h3></header>${window.WorkoutProfileWidgets.activity(sessions)}</article>`;const data=A.aggregate(sessions,prefs.days,Date.now(),{exercises,source:prefs.mappingSource,defaults:prefs.libraryDefaults,active:!!dashboardContext,setRole:!dashboard&&id==='muscle-distribution'?prefs.setRole:'mixed'});let html=id==='muscle-volume-bars'?volumeBarsCard(data):id==='muscle-distribution'?card('main',data,false,!dashboard,prefs,inspectedRegion)+`<div class="basic-pinned-charts">${prefs.pins.map(k=>card(k,data,false,!dashboard)).join('')}</div>`:id==='weekly-workouts'?weeklyCard(sessions):id==='core-overview'?overviewCard(sessions):'';return html;}
 // Summary adapters keep labels and exact values; detailed controls remain in the existing views.
 function renderCompact(id,sessions,exercises=[],options={}){
  context(true);
@@ -83,9 +108,13 @@ function render(sessions,exercises=[],ids=['muscle-distribution','weekly-workout
 function refresh(focusSelector){const y=window.scrollY;document.dispatchEvent(new CustomEvent('basic-analytics-change'));syncDialog();window.scrollTo(0,y);if(focusSelector)document.querySelector(focusSelector)?.focus({preventScroll:true});}
 function dismiss(){const callback=afterDismiss;afterDismiss=null;popup=[];refresh();if(returnTarget)document.querySelector(returnTarget)?.focus({preventScroll:true});returnTarget=null;callback?.();}
 function openSettings(key,onClose){if(!['main','volume-bars'].includes(key))return;context(false);popup=[{key,settings:true}];returnTarget=null;afterDismiss=typeof onClose==='function'?onClose:null;refresh();}
-document.addEventListener('click',e=>{const el=e.target.closest('[data-basic-explain],[data-basic-layer],[data-basic-open],[data-basic-pin],[data-basic-settings],[data-basic-dismiss],[data-basic-back]');if(!el)return;const d=el.dataset,distribution=!!el.closest('[data-analytics-widget-id="muscle-distribution"]');if(d.basicLayer){if(d.basicLayer==='volume')return;const v=layers(d.basicKey);v[d.basicLayer]=!v[d.basicLayer];prefs.layers[d.basicKey]=v;save();refresh(`${popup.length?'#basic-chart-dialog ':''}[data-basic-card="${d.basicKey}"] [data-basic-layer="${d.basicLayer}"]`);return;}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-basic-inspect],[data-basic-explain],[data-basic-layer],[data-basic-open],[data-basic-pin],[data-basic-settings],[data-basic-dismiss],[data-basic-back]');if(!el)return;const d=el.dataset,distribution=!!el.closest('[data-analytics-widget-id="muscle-distribution"]');if(d.basicInspect&&distribution){
+  inspectedRegion=inspectedRegion===d.basicInspect?'':d.basicInspect;
+  refresh(`[data-analytics-widget-id="muscle-distribution"] [data-basic-inspect="${CSS.escape(d.basicInspect)}"]`);return;
+ }
+ if(d.basicLayer){if(d.basicLayer==='volume')return;const v=layers(d.basicKey);v[d.basicLayer]=!v[d.basicLayer];prefs.layers[d.basicKey]=v;save();refresh(`${popup.length?'#basic-chart-dialog ':''}[data-basic-card="${d.basicKey}"] [data-basic-layer="${d.basicLayer}"]`);return;}
  if(d.basicExplain){if(!popup.length)returnTarget=`${el.closest('.basic-volume-bars')?'.basic-volume-bars ':''}[data-basic-explain="${d.basicExplain}"]`;popup.push({key:d.basicExplain,explain:true,distribution});}
- else if(d.basicOpen&&valid(d.basicOpen)){if(!popup.length)returnTarget=`${el.closest('.basic-volume-bars')?'.basic-volume-bars ':''}[data-basic-open="${d.basicOpen}"]`;popup.push({key:d.basicOpen,distribution});}
+ else if(d.basicOpen&&valid(d.basicOpen)){if(!popup.length)returnTarget=`${el.closest('.basic-region-detail')?'.basic-main ':el.closest('.basic-volume-bars')?'.basic-volume-bars ':''}[data-basic-open="${d.basicOpen}"]`;popup.push({key:d.basicOpen,distribution});}
  else if(d.basicSettings){if(['weekly','overview'].includes(d.basicSettings))return;if(!popup.length)returnTarget=`[data-basic-settings="${d.basicSettings}"]`;popup.push({key:d.basicSettings,settings:true,distribution});}
  else if(d.basicPin){const was=prefs.pins.includes(d.basicPin);prefs.pins=was?prefs.pins.filter(k=>k!==d.basicPin):[...prefs.pins,d.basicPin];save();popup=was?[{key:d.basicPin,distribution}]:[];refresh();if(!was){const c=document.querySelector(`.basic-pinned [data-basic-pin="${d.basicPin}"]`);c?.focus({preventScroll:true});c?.closest('article')?.scrollIntoView({block:'nearest'});}return;}
  else if(el.hasAttribute('data-basic-back'))popup.pop();else if(el.hasAttribute('data-basic-dismiss')){dismiss();return;}refresh();});
@@ -97,7 +126,7 @@ document.addEventListener('change',e=>{
   refresh('[data-basic-set-role]');return;
  }
  if(e.target.hasAttribute('data-basic-defaults')){prefs.libraryDefaults=e.target.checked;save();refresh('[data-basic-defaults]');return;}if(e.target.hasAttribute('data-basic-mapping-source')){prefs.mappingSource=e.target.value==='recorded'?'recorded':'current';save();refresh('[data-basic-mapping-source]');return;}if(e.target.hasAttribute('data-basic-period')){const previous=prefs.days;e.target.setCustomValidity('');prefs.days=Periods.normalize(e.target.value);if(!save()){prefs.days=previous;e.target.value=previous;e.target.setCustomValidity(error);e.target.reportValidity();return;}refresh((e.target.closest('#basic-chart-dialog')?'#basic-chart-dialog ':e.target.closest('.basic-volume-bars')?'.basic-volume-bars ':e.target.closest('.basic-overview')?'.basic-overview ':'.basic-main ')+'[data-basic-period]');}});
-document.addEventListener('keydown',e=>{const el=e.target.closest('[data-basic-open],[data-basic-explain]');if(['Enter',' '].includes(e.key)&&el&&el.tagName.toLowerCase()!=='button'){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+document.addEventListener('keydown',e=>{const el=e.target.closest('[data-basic-inspect],[data-basic-open],[data-basic-explain]');if(['Enter',' '].includes(e.key)&&el&&el.tagName.toLowerCase()!=='button'){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
 // The library uses the same components as live widgets, with deterministic examples.
 // Supplying display preferences avoids changing the current dashboard/page context.
 function previewWidget(id,dashboard=false,size){

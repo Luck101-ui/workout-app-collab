@@ -73,10 +73,40 @@ const {chromium} = require('playwright');
     await role.selectOption('indirect');
     assert.equal(await arms.textContent(),'Arms: 0.5 set equivalents');
     assert.equal(await main.locator('.basic-dot.effort title').first().textContent(),'Arms: 4 / 10 effort');
-    await main.getByRole('button',{name:'Open Arms'}).click();
+    const readout=main.locator('.basic-region-detail');
+    const inspectArms=main.getByRole('button',{name:'Inspect Arms',exact:true});
+    const overlay=main.locator('polygon.effort');
+    assert.deepEqual(await overlay.evaluate(el=>{
+      const style=getComputedStyle(el);return [style.fill,style.strokeDasharray!=='none'];
+    }),['none',true]);
+    assert.equal(await main.locator('.basic-volume-key').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+    assert.equal(await readout.count(),0);
+    await inspectArms.locator('text').click();
+    assert.equal(await page.locator('#basic-chart-dialog').count(),0);
+    assert.equal(await inspectArms.getAttribute('aria-pressed'),'true');
+    assert.equal(await main.locator('.basic-inspected-point').count(),1);
+    assert.equal(await readout.innerText(),'Arms · 0.5 sets · 4/10 effort');
+    await role.selectOption('mixed');
+    assert.equal(await readout.innerText(),'Arms · 1.5 sets · 6/10 effort');
+    await main.getByRole('button',{name:'Effort',exact:true}).click();
+    assert.equal(await overlay.count(),0);
+    assert.equal(await readout.innerText(),'Arms · 1.5 sets · 6/10 effort');
+    await main.getByRole('button',{name:'Effort',exact:true}).click();
+    const inspectBack=main.getByRole('button',{name:'Inspect Back',exact:true});
+    await inspectBack.press('Space');
+    assert.equal(await readout.innerText(),'Back · 0 sets · No logged effort');
+    await inspectBack.press('Enter');
+    assert.equal(await readout.count(),0);
+    // Hit the plotted Arms point, independently of the text label.
+    const point=await main.locator('.basic-dot.volume').first().boundingBox();
+    await page.mouse.click(point.x+point.width/2,point.y+point.height/2);
+    assert.equal(await inspectArms.getAttribute('aria-pressed'),'true');
+    await role.selectOption('indirect');
+    await readout.click();
     const details=page.locator('#basic-chart-dialog');
     assert.equal(await details.locator('[data-basic-explain="muscle-group.biceps"]').first().textContent(),'0.5');
     await details.getByRole('button',{name:'Close chart',exact:true}).click();
+    assert(await readout.evaluate(el=>document.activeElement===el));
     for (const scheme of ['light','dark']) {
       await page.evaluate(scheme => WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme,textSize:120}), scheme);
       for (const width of [320,390,430]) {
@@ -87,6 +117,10 @@ const {chromium} = require('playwright');
         const layers = await main.locator('.basic-layers').boundingBox();
         assert(time.x >= header.x && Math.abs(time.x + time.width - header.x - header.width) < 2);
         assert(type.x + type.width <= layers.x && Math.abs(type.y - layers.y) < 4);
+        assert(await readout.evaluate(el=>{
+          const b=el.getBoundingClientRect(),card=el.closest('.dashboard-module').getBoundingClientRect();
+          return b.height>=44 && b.left>=card.left && b.right<=card.right+1 && b.bottom<=card.bottom+1;
+        }));
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
     }
@@ -100,6 +134,11 @@ const {chromium} = require('playwright');
     await page.waitForFunction(() => window.WorkoutStore?.getState().initialized);
     assert.equal(await role.inputValue(), 'indirect');
     assert.equal(await period.inputValue(), '7');
+    assert.equal(await readout.count(),0);
+    await inspectArms.press('Enter');
+    assert.equal(await readout.innerText(),'Arms · 0.5 sets · 4/10 effort');
+    await readout.press('Enter');
+    assert.equal(await details.locator('[data-basic-explain="muscle-group.biceps"]').first().textContent(),'0.5');
     assert.deepEqual(errors, []);
     console.log('PASS inline week, template surfaces, distribution controls, mobile layout and offline choices');
   } finally {

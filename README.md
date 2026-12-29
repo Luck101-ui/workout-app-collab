@@ -18,6 +18,8 @@ Collections stay in the current profile on this device. Export a device backup t
 
 Adding a weekly plan from Explore saves its day workouts in My Templates. Under Weekly plans, tap a weekday on the Training week widget to see its workouts and start one. Tap the day again to collapse it. Deleting a library template lists the affected plans before removing its assignments.
 
+In Basic Analytics → Muscle distribution, tap a region to see its sets and average effort below the chart. Tap the value row for the muscle breakdown. The Effort toggle shows a dashed orange outline.
+
 Use the plus beside My Templates or Weekly plans to open its library. Explore offers catalogue items and Shared opens the incoming collection for that type. Preview the workout or week, then use the floating controls to go back or save a copy. Tap the Training or Exercises title to unfold its menu from the arrow. The title and arrow stay bright while the page dims and the menu reveals its rows from top to bottom. A checkmark shows the current view. You can reorder Training views in Settings → Navigation & layout. Tap the round sliders button at the top left of Training or either Analytics dashboard to arrange widgets. Tap Done to finish. In Training, Edit → Presets opens your saved dashboard layouts. Use a layout’s options to preview it, or choose New preset to create one.
 
 In the widget library, drag a preview’s bottom-right corner or tap it to try a supported size. On the dashboard, tap an outlined Add record slot in Record book to choose its exercise. Medium has two slots and Large has three. Exercise searches use the system keyboard. The numeric workout keypad still has a handle to collapse it.

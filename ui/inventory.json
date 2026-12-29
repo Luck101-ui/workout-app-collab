@@ -2965,6 +2965,16 @@
         "static/style.css"
       ]
     },
+    "basic-inspected-point": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.analytics",
+      "references": [
+        "static/analytics/basic-ui.js",
+        "static/style.css"
+      ]
+    },
     "basic-layers": {
       "definitions": [
         "static/style.css"
@@ -3102,6 +3112,16 @@
         "static/element-help.js",
         "static/friend-profile.css",
         "static/profile-widgets.js",
+        "static/style.css"
+      ]
+    },
+    "basic-region-detail": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.analytics",
+      "references": [
+        "static/analytics/basic-ui.js",
         "static/style.css"
       ]
     },
@@ -19755,7 +19775,7 @@
   },
   "components": {
     "ui.analytics": {
-      "classCount": 193,
+      "classCount": 195,
       "classes": [],
       "consumers": [
         "static/adaptive-ui.js",

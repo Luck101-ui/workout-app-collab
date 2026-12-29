@@ -15,4 +15,4 @@ When Muscle distribution opens first, or directly below Start Workout and Choose
 
 For horizontal bars, add **Muscle volume (bars)** from Basic Analytics in the widget library. Both versions can be placed together and use the same set-equivalent calculations.
 
-In Basic Analytics, choose the period at the top right. Choose Direct, Indirect or Mixed on the left. Mixed includes both contributions. Direct sets count as one and indirect sets as half a set. Effort shows the average for rated sets in the selected view. Tap a region to explore its muscles.
+In Basic Analytics, choose the period at the top right. Choose Direct, Indirect or Mixed on the left. Mixed includes both contributions. Direct sets count as one and indirect sets as half a set. Effort shows the average for rated sets in the selected view. The blue dot marks Sets. Turn on Effort to show its dashed orange outline. Tap a region or its label to highlight its set count and see the values below the chart. Tap the value row to explore that region’s muscles, or tap the selected region again to clear it.

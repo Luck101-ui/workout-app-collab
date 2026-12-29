@@ -24,7 +24,8 @@
         "import-action",
         "widget-library-back",
         "key",
-        "basic-layer"
+        "basic-layer",
+        "basic-open"
       ]
     },
     "sheet": {

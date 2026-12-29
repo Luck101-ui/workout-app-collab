@@ -529,19 +529,19 @@ This source review inventories static control identities, including reusable hel
 | `attribute.axoLib.delete` | covered | [attribute.axoLib.delete](entries/attribute.axoLib.delete.md) | `static/flourish-studio.js:52` |
 | `attribute.axoLib.preview` | covered | [attribute.axoLib.preview](entries/attribute.axoLib.preview.md) | `static/flourish-studio.js:52` |
 | `attribute.axoUpload` | covered | [attribute.axoUpload](entries/attribute.axoUpload.md) | `static/flourish-studio.js:52` |
-| `attribute.basicBack` | shared | [topic.navigation](entries/topic.navigation.md) | `static/analytics/basic-ui.js:59` |
-| `attribute.basicDefaults` | covered | [attribute.basicDefaults](entries/attribute.basicDefaults.md) | `static/analytics/basic-ui.js:52` |
-| `attribute.basicDismiss` | shared | [topic.navigation](entries/topic.navigation.md) | `static/analytics/basic-ui.js:38`, `static/analytics/basic-ui.js:52`, `static/analytics/basic-ui.js:57` |
-| `attribute.basicExplain` | covered | [attribute.basicExplain](entries/attribute.basicExplain.md) | `static/analytics/basic-ui.js:17`, `static/analytics/basic-ui.js:23`, `static/analytics/basic-ui.js:39`, `static/analytics/basic-ui.js:47` |
-| `attribute.basicExplain.main` | shared | [attribute.basicExplain](entries/attribute.basicExplain.md) | `static/analytics/basic-ui.js:49`, `static/analytics/basic-ui.js:77` |
-| `attribute.basicMappingSource` | covered | [attribute.basicMappingSource](entries/attribute.basicMappingSource.md) | `static/analytics/basic-ui.js:52` |
-| `attribute.basicOpen` | self-evident | [attribute.basicOpen](entries/attribute.basicOpen.md) | `static/analytics/basic-ui.js:17`, `static/analytics/basic-ui.js:23`, `static/analytics/basic-ui.js:47` |
-| `attribute.basicOpen.main` | shared | [attribute.basicOpen](entries/attribute.basicOpen.md) | `static/analytics/basic-ui.js:77` |
-| `attribute.basicOpen.volume-bars` | shared | [attribute.basicOpen](entries/attribute.basicOpen.md) | `static/analytics/basic-ui.js:49` |
-| `attribute.basicPeriod` | covered | [attribute.basicPeriod](entries/attribute.basicPeriod.md) | `static/analytics/basic-ui.js:30`, `static/analytics/basic-ui.js:49` |
-| `attribute.basicPin` | self-evident | [attribute.basicPin](entries/attribute.basicPin.md) | `static/analytics/basic-ui.js:38` |
-| `attribute.basicSetRole` | covered | [attribute.basicSetRole](entries/attribute.basicSetRole.md) | `static/analytics/basic-ui.js:35` |
-| `attribute.basicSettings` | self-evident | [attribute.basicSettings](entries/attribute.basicSettings.md) | `static/analytics/basic-ui.js:38`, `static/analytics/basic-ui.js:43`, `static/analytics/basic-ui.js:77` |
+| `attribute.basicBack` | shared | [topic.navigation](entries/topic.navigation.md) | `static/analytics/basic-ui.js:84` |
+| `attribute.basicDefaults` | covered | [attribute.basicDefaults](entries/attribute.basicDefaults.md) | `static/analytics/basic-ui.js:77` |
+| `attribute.basicDismiss` | shared | [topic.navigation](entries/topic.navigation.md) | `static/analytics/basic-ui.js:63`, `static/analytics/basic-ui.js:77`, `static/analytics/basic-ui.js:82` |
+| `attribute.basicExplain` | covered | [attribute.basicExplain](entries/attribute.basicExplain.md) | `static/analytics/basic-ui.js:22`, `static/analytics/basic-ui.js:40`, `static/analytics/basic-ui.js:64`, `static/analytics/basic-ui.js:72` |
+| `attribute.basicExplain.main` | shared | [attribute.basicExplain](entries/attribute.basicExplain.md) | `static/analytics/basic-ui.js:102`, `static/analytics/basic-ui.js:74` |
+| `attribute.basicMappingSource` | covered | [attribute.basicMappingSource](entries/attribute.basicMappingSource.md) | `static/analytics/basic-ui.js:77` |
+| `attribute.basicOpen` | self-evident | [attribute.basicOpen](entries/attribute.basicOpen.md) | `static/analytics/basic-ui.js:22`, `static/analytics/basic-ui.js:40`, `static/analytics/basic-ui.js:72` |
+| `attribute.basicOpen.main` | shared | [attribute.basicOpen](entries/attribute.basicOpen.md) | `static/analytics/basic-ui.js:102` |
+| `attribute.basicOpen.volume-bars` | shared | [attribute.basicOpen](entries/attribute.basicOpen.md) | `static/analytics/basic-ui.js:74` |
+| `attribute.basicPeriod` | covered | [attribute.basicPeriod](entries/attribute.basicPeriod.md) | `static/analytics/basic-ui.js:47`, `static/analytics/basic-ui.js:74` |
+| `attribute.basicPin` | self-evident | [attribute.basicPin](entries/attribute.basicPin.md) | `static/analytics/basic-ui.js:63` |
+| `attribute.basicSetRole` | covered | [attribute.basicSetRole](entries/attribute.basicSetRole.md) | `static/analytics/basic-ui.js:52` |
+| `attribute.basicSettings` | self-evident | [attribute.basicSettings](entries/attribute.basicSettings.md) | `static/analytics/basic-ui.js:102`, `static/analytics/basic-ui.js:63`, `static/analytics/basic-ui.js:68` |
 | `attribute.cameraInteractive` | self-evident | [attribute.cameraInteractive](entries/attribute.cameraInteractive.md) | `static/anatomy/viewer.js:88` |
 | `attribute.cameraPan.x` | shared | [attribute.cameraPan](entries/attribute.cameraPan.md) | `static/anatomy/viewer.js:80` |
 | `attribute.cameraPan.y` | shared | [attribute.cameraPan](entries/attribute.cameraPan.md) | `static/anatomy/viewer.js:80` |
