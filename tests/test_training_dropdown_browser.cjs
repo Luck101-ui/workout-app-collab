@@ -6,6 +6,7 @@ const path = require('node:path');
 const {spawn} = require('node:child_process');
 const {once} = require('node:events');
 const {chromium} = require('playwright');
+const {PNG} = require('pngjs');
 
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'training-dropdown-'));
@@ -14,7 +15,7 @@ const {chromium} = require('playwright');
   try {
     await Promise.race([once(server.stdout, 'data'), once(server, 'exit').then(() => { throw Error('Fixture server exited'); })]);
     browser = await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
-    const context = await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
+    const context = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:3});
     const page = await context.newPage(), errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.addInitScript(() => {
@@ -25,46 +26,69 @@ const {chromium} = require('playwright');
     });
     await page.goto('http://127.0.0.1:18982');
     await page.waitForFunction(() => WorkoutStore.getState().initialized && navigator.serviceWorker.controller);
-    // Pause the real entrance so a fast browser cannot skip the first frame.
+    // Observe normal taps across paints, including hit testing through the moving clip.
     await page.evaluate(() => {
-      const animate = Element.prototype.animate;
-      Element.prototype.animate = function(...args) {
-        const animation = animate.apply(this,args);
-        if (this.matches('.title-view-menu')) animation.pause();
-        return animation;
-      };
+      document.addEventListener('click',event=>{
+        if(!event.target.closest('[data-training-trigger],[data-exercises-trigger]'))return;
+        window.titleMenuPaints=new Promise(resolve=>{
+          const frames=[],deadline=performance.now()+1100;
+          function sample(){
+            const card=document.querySelector('.title-view-menu');
+            if(card){
+              const box=card.getBoundingClientRect(),rows=Array.from(card.querySelectorAll('.training-view-option'));
+              const visible=rows.map(row=>{
+                const r=row.getBoundingClientRect();
+                return card.contains(document.elementFromPoint(box.x+box.width/2,r.y+r.height/2));
+              });
+              frames.push({box:box.toJSON(),visible,clipped:getComputedStyle(card).clipPath!=='none',labelHeight:rows[0].querySelector('span').getBoundingClientRect().height});
+              if(!frames.at(-1).clipped&&frames.length>1)return resolve(frames);
+            }
+            if(performance.now()>deadline)return resolve(frames);
+            requestAnimationFrame(sample);
+          }
+          requestAnimationFrame(sample);
+        });
+      },true);
     });
     async function open(family, reduced=false) {
       const title = page.locator(`[data-${family}-trigger][tabindex="0"]`);
       const menu = page.locator('.title-view-menu');
+      const capture = async () => PNG.sync.read(await title.screenshot({timeout:5000}));
+      const parts = await title.evaluate(el=>Array.from(el.children,child=>{
+        const r=child.getBoundingClientRect(),a=el.getBoundingClientRect();
+        return {x:r.x-a.x,y:r.y-a.y,w:r.width,h:r.height,color:getComputedStyle(child).color.match(/[0-9.]+/g).slice(0,3).map(Number)};
+      }));
+      const before=await capture();
       await title.tap();
       await menu.waitFor();
+      const frames=await page.evaluate(()=>window.titleMenuPaints);
       assert.equal(await title.getAttribute('aria-expanded'),'true');
-      const anchor = await title.boundingBox(), arrow = await title.locator('.icon').boundingBox();
-      const frames = await menu.evaluate((el,reduced) => {
-        const [animation] = el.getAnimations();
-        if (reduced) {
-          if (animation) throw Error('Unexpected animation with Reduce Motion');
-          return [];
-        }
-        if (!animation) throw Error('Missing dropdown entrance');
-        const length = animation.effect.getTiming().duration;
-        const frames = [0,length/2,length].map(time => {
-          animation.currentTime = time;
-          return el.getBoundingClientRect().toJSON();
-        });
-        animation.finish();
-        return frames;
-      },reduced);
-      const box = await menu.boundingBox(), {width,height} = page.viewportSize();
+      const anchor=await title.boundingBox(),box=await menu.boundingBox(),{width,height}=page.viewportSize();
       assert(Math.abs(box.y-(anchor.y+anchor.height+4))<=1);
       assert(Math.abs(box.x-Math.max(12,Math.min(anchor.x,width-12-box.width)))<=1);
       assert(box.width<=268 && box.y+box.height<=height-11);
-      if (frames.length) {
-        const [start,middle,end] = frames, pivot = arrow.x+arrow.width/2;
-        assert(start.height < end.height*.1 && start.height < middle.height && middle.height < end.height);
-        assert(frames.every(r=>Math.abs(r.y-box.y)<=1));
-        assert(Math.abs(start.x-(pivot+(end.x-pivot)*start.width/end.width))<=1);
+      assert(frames.length>=2);
+      for(const f of frames){
+        assert(Math.abs(f.box.y-box.y)<1 && Math.abs(f.box.width-box.width)<1);
+        assert(Math.abs(f.labelHeight-frames.at(-1).labelHeight)<1);
+        assert(!f.visible.join(',').includes('false,true'),JSON.stringify(f));
+      }
+      if(reduced)assert(frames.every(f=>!f.clipped));
+      else assert(frames.some(f=>f.clipped&&f.visible[0]&&!f.visible[1]),'First row should appear before the second');
+      assert.equal(frames.at(-1).clipped,false);
+      const after=await capture(),scale=before.width/anchor.width;
+      // Compare the actual title and chevron ink, including the pinned header.
+      for(const part of parts){
+        let ink=0,matched=0;
+        for(let y=Math.max(0,Math.ceil(part.y*scale));y<Math.min(before.height,(part.y+part.h)*scale);y++){
+          for(let x=Math.max(0,Math.ceil(part.x*scale));x<Math.min(before.width,(part.x+part.w)*scale);x++){
+            const i=(y*before.width+x)*4;
+            if(part.color.every((v,k)=>Math.abs(before.data[i+k]-v)<5)){
+              ink++;if(part.color.every((v,k)=>Math.abs(after.data[i+k]-v)<8))matched++;
+            }
+          }
+        }
+        assert(ink>3 && matched/ink>.93,JSON.stringify({family,part,ink,matched}));
       }
       assert.equal(await menu.locator('[data-sheet-drag-region],[data-reorder-handle],[data-reorder-list]').count(),0);
       assert.equal(await menu.evaluate(el => {
@@ -109,7 +133,7 @@ const {chromium} = require('playwright');
       assert(await title.evaluate(el=>el===document.activeElement));
     }
     assert.deepEqual(errors,[]);
-    console.log('Both menus passed chevron origin, downward expansion, backdrop, pinned title, view selection, dismissal, focus, reduced motion and offline checks.');
+    console.log('Both title menus passed real-time row reveal, title and arrow pixel checks, shared scrim, pinned headers, offline switching, dismissal, focus and reduced motion.');
   } finally {
     await browser?.close();
     server.kill();

@@ -600,3 +600,9 @@ Core, manual and worker use `20261229-exercise-controls-2`. Optional viewer `202
 Settings → Data & sync offers Update App beside Sync Now. The manual updater shows its progress and any retry instructions inside the sheet. About & support shares the same control. A failed check or incomplete download keeps the current workout open and permits another attempt.
 
 Core, worker and manual use `20261229-data-update-2`. The optional viewer remains `20261219-shared-periods-viewer-1`, with web schema 8 and native schema 6. Disposable browser tests cover a failed check, interrupted download and successful retry with an active workout and pending edit, plus an offline upgrade from v366. The native source reports its installation channel. The operations guide records web publication and backup verification separately.
+
+## v368 · 29 December 2026 · Bright title and downward menu reveal
+
+The Training and Exercises menus keep the active title and chevron at their original colours over the shaded page. A 360 ms reveal exposes the rows from top to bottom at their final width and text size. Large and pinned titles share the behaviour. Reduce Motion shows the complete menu immediately.
+
+Core, worker and manual use `20261229-title-reveal-1`. Optional viewer `20261219-shared-periods-viewer-1`, web schema 8, native schema 6 and saved preferences remain compatible. The web and UI gates passed. Real-tap browser tests sampled successive paints, compared title and chevron pixels, switched views offline and checked focus, dismissal and reduced motion. Data settings passed. A v367 upgrade recovered the active workout and synced a queued edit. An older compact-menu test timed out at the Tempo keypad selector on both the initial candidate and v366. This checkpoint precedes publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.

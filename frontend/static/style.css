@@ -1554,6 +1554,8 @@ body.workout-sheet-open{overflow:hidden}
 .exercise-reorder-hint{margin:0 0 16px;color:var(--muted);font-size:.85rem}
 .quick-backdrop{display:block;padding:0;background:var(--modal-scrim)}
 .quick-card{position:absolute;display:flex;flex-direction:column;min-width:0;max-width:none;border-radius:var(--dialog-radius,22px);padding:12px;overflow:hidden;box-shadow:var(--popup-shadow);border:0}
+.title-menu-caption{position:absolute;inset:0;pointer-events:none}
+.title-menu-caption>*{position:absolute;display:block;pointer-events:none}
 .quick-card.title-view-menu{padding:6px}
 .title-view-menu .training-view-list{gap:1px}
 .title-view-menu .training-view-option{min-height:46px;padding:8px;gap:10px}

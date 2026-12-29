@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261229-data-update-2';
+const APP_RELEASE='20261229-title-reveal-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1359,6 +1359,28 @@ function openQuickMenu(modal,trigger){
 function quickCard(title,body,extra=''){
  return window.WorkoutUI.sheet({title,body,variant:'quick',className:extra,headingHidden:extra==='set-options-sheet'});
 }
+// Paint only the title glyphs above the scrim. The real button keeps focus
+// and the backdrop still receives taps across the whole header.
+function paintMenuTitle(layer,trigger){
+ let caption=layer.querySelector('.title-menu-caption');
+ if(!caption){
+  caption=document.createElement('span');
+  caption.className='title-menu-caption';
+  caption.setAttribute('aria-hidden','true');
+  caption.inert=true;
+  caption.append(document.createElement('span'),trigger.querySelector('.icon').cloneNode(true));
+  layer.prepend(caption);
+ }
+ const frame=layer.getBoundingClientRect();
+ for(const [index,source] of Array.from(trigger.children).entries()){
+  const copy=caption.children[index],box=source.getBoundingClientRect(),style=getComputedStyle(source);
+  Object.assign(copy.style,{left:(box.left-frame.left)+'px',top:(box.top-frame.top)+'px',width:box.width+'px',height:box.height+'px',color:style.color});
+  if(index===0){
+   copy.textContent=source.textContent;
+   Object.assign(copy.style,{fontFamily:style.fontFamily,fontSize:style.fontSize,fontWeight:style.fontWeight,lineHeight:style.lineHeight,letterSpacing:style.letterSpacing,whiteSpace:style.whiteSpace,overflow:style.overflow,textOverflow:style.textOverflow,overflowWrap:style.overflowWrap,textAlign:style.textAlign});
+  }
+ }
+}
 let quickCardObserver=null;
 function positionQuickCard(){
  const m=state.modal,card=$('#modal-root .quick-card');if(!m?.quick||!card)return;
@@ -1369,13 +1391,13 @@ function positionQuickCard(){
  if(card.classList.contains('title-view-menu')){
   const trigger=$(m.anchorSelector);
   if(!trigger)return;
-  const anchor=trigger.getBoundingClientRect(),arrow=trigger.querySelector('.icon').getBoundingClientRect();
+  const anchor=trigger.getBoundingClientRect();
+  paintMenuTitle(card.parentElement,trigger);
   const menuWidth=Math.min(268,width-2*edge);
   const y=Math.max(minY,Math.min(anchor.bottom+4,maxY-44));
   card.style.width=menuWidth+'px';
   const x=Math.max(left+edge,Math.min(anchor.left,left+width-edge-menuWidth));
   card.style.left=x+'px';
-  card.style.transformOrigin=(arrow.left+arrow.width/2-x)+'px top';
   card.style.top=y+'px';
   card.style.maxHeight=(maxY-y)+'px';
   return;

@@ -17411,6 +17411,16 @@
         "static/style.css"
       ]
     },
+    "title-menu-caption": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "title-view-menu": {
       "definitions": [
         "static/style.css"
@@ -20159,12 +20169,13 @@
       ]
     },
     "ui.page": {
-      "classCount": 82,
+      "classCount": 83,
       "classes": [
         "screen",
         "page-top",
         "page-title",
         "page-title-large",
+        "title-menu-caption",
         "title-view-menu",
         "bottom-nav",
         "nav-item",

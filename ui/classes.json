@@ -1488,6 +1488,7 @@
   "tiny": "ui.utility",
   "tracking-settings": "ui.logging",
   "trained": "ui.utility",
+  "title-menu-caption": "ui.page",
   "title-view-menu": "ui.page",
   "training-compact-title": "ui.page",
   "training-contact": "ui.social",
