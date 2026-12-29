@@ -83,7 +83,7 @@ Use a stable ID for one user goal. Link the source Markdown entry and write the 
 
 For a new edition, increment the edition in the catalogue, run `python3 -B build_axo_help.py --snapshot`, then `node scripts/build_axo_search.cjs` and `python3 -B build_axo_help.py --check`. Commit the new edition directory. Keep prior index directories and the v1 help channel available to older shells. The build verifies route ordering, corpus fingerprint and vector digest. On-device search loads the index by guide edition and verifies the fingerprint and digest before use. A newer native package includes the guide, encoder and matching index for offline use.
 
-Keep independently phrased acceptance questions out of the catalogue. Check correct answers, choices for ambiguity, and explicit misses with `node tests/test_axo_guide_retrieval_browser.cjs`. Review both incorrect direct answers and unexpected clarifications when widening a topic.
+Keep independently phrased acceptance questions out of the catalogue. Check correct answers, choices for ambiguity, and ranked suggestions for unresolved questions with `node tests/test_axo_guide_retrieval_browser.cjs`. Review both incorrect direct answers and unexpected clarifications when widening a topic.
 
 ### Metric coverage and calculation owners
 

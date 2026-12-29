@@ -128,14 +128,16 @@
       for(const [key,label] of Object.entries(facets))if(key!==facet)options.push(button(label,read(id,key)));
       for(const link of t.related) options.push(button(topic(link).title,read(link)));
       return {title,lines,options,entry:t.entry};
-    }else if(page==='search'){
-      title=node.ids?.length?'Which one do you mean?':'I couldn’t match that question.';
-      if(!node.ids?.length)lines.push('Try the name of a screen or button, or search the app manual.');
-      if(node.ids?.length===2){
+    }else if(page==='suggestions'||page==='search'){
+      // Older saved searches can contain no topic IDs.
+      if(!node.ids?.some(topic))return view(suggestions(''));
+      title=page==='suggestions'?'These guide topics may help':'Which one do you mean?';
+      if(page==='search' && node.ids.length===2){
         const pair=bank.clarifications.find(item=>item.ids.every(id=>node.ids.includes(id)));
         if(pair)title=pair.prompt;
       }
-      for(const key of node.ids||[]){const t=topic(key);if(t)options.push(button(t.title,read(key,node.answers?.[key]||facet)));}
+      for(const key of node.ids){const t=topic(key);if(t)options.push(button(t.title,read(key,node.answers?.[key]||facet)));}
+      return {title,lines,options,manualSearch:page==='suggestions'};
     }else return view(root());
     return {title,lines,options};
   }
@@ -151,7 +153,8 @@
   }
   function gettingStarted(q){
     // Keep named destinations and workouts available to their own guide entries.
-    const question=q.replace(/^(?:(?:im |i am )?(?:not sure|unsure)|i (?:dont know|have no idea)) /,'')
+    const question=q.replace(/^(?:(?:ive|i have) just opened (?:this|the app)|im new here) /,'')
+      .replace(/^(?:(?:im |i am )?(?:not sure|unsure)|i (?:dont know|have no idea)) /,'')
       .replace(/ (?:here|(?:in|with) (?:this|the) app|with axo)$/,'');
     if(bank.startQuestions.some(example=>normalize(example)===question))return true;
     return /^(?:where|how) (?:to|(?:should|can|do) (?:i|we)) (?:start|begin|get started)$/.test(question)
@@ -182,8 +185,69 @@
     if(!best && inside && current?.id && topic(current.id) &&
        /^(?:(?:where|how|why|what|can|do|does|is)\b.*\b(?:it|this|that|they)(?: (?:mean|work|count|go|missing|hidden|calculated|available|again|here|there|show up))?|which sets (?:count|are included)|what counts|how calculated|why|where|how so|why missing)$/.test(q))return read(current.id,facet);
     if(!inside && best<1000 && !/\b(what|whats|why|where|mean|explain|enter|log|how|show|missing|which|can i|cant|cannot)\b/.test(q))return null;
+    // A request to switch units can mention the same unit name as the logged-load field.
+    if(ids.length===1 && ids[0]==='load' && /\b(pounds|kilograms|kilos|lbs?|kgs?)\b/.test(q) && /\b(switch|convert|instead)\b/.test(q))
+      return {page:'search',ids:[],facet};
     if(!best && !inside)return null;
     return ids.length===1?read(ids[0],facet):{page:'search',ids,facet};
+  }
+  const commonWords=new Set('a about again also am an and any app are as at back be been before can cant could did do does dont for from get has have how i if im in into is it its just like me my of on one or should show so some still than that the them there these they this to too up want what whats when where wheres which why will with would you your'.split(' '));
+  function searchWords(text){
+    return new Set(normalize(text).replace(/\bget back (?:to|into)\b/g,'return')
+      .replace(/\bbetween (?:my )?sets\b/g,'rest timer')
+      .replace(/\bgetting (?:better|stronger)\b/g,'strength progression')
+      .replace(/\b(wi fi|wifi|internet|no signal|offline|reconnect|connection)\b/g,'sync')
+      .split(' ').filter(word=>word.length>1 && !commonWords.has(word)));
+  }
+  // The bundled text also works before the optional model has been cached.
+  let wordIndex;
+  function wordMatches(text){
+    if(wordIndex?.bank!==bank){
+      const documents=bank.topics.map(t=>({id:t.id,labels:searchWords([t.title,...t.terms].join(' ')),words:searchWords([
+        t.title,...t.terms,...Object.values(t.examples).flat(),t.answer,t.where,t.how,t.missing
+      ].join(' '))}));
+      const frequency=new Map();
+      for(const {words} of documents)for(const word of words)frequency.set(word,(frequency.get(word)||0)+1);
+      wordIndex={bank,documents,frequency};
+    }
+    const query=[...searchWords(text)].filter(word=>wordIndex.frequency.has(word));
+    const weighted=query.map(word=>[word,Math.log(1+bank.topics.length/wordIndex.frequency.get(word))]);
+    const total=weighted.reduce((sum,[,weight])=>sum+weight,0);
+    if(!total)return [];
+    return wordIndex.documents.map(({id,labels,words})=>{
+      let score=0;
+      for(const [word,weight] of weighted){
+        if(labels.has(word))score+=weight;
+        else if(words.has(word))score+=weight*0.4;
+      }
+      return {id,score:score/total};
+    }).filter(row=>row.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+  }
+  function suggestions(text,current,ranked=[]){
+    const q=normalize(text), facet=intent(q);
+    const scores=new Map(), answers={};
+    function add(id,score,answer){
+      if(!topic(id))return;
+      scores.set(id,(scores.get(id)||0)+score);
+      answers[id]??=answer;
+    }
+    ranked.forEach((hit,i)=>add(hit.id,1/(i+1),facet==='meaning'?hit.facet:facet));
+    wordMatches(text).forEach((hit,i)=>add(hit.id,1.5*hit.score/(i+1),facet));
+    if(current && /\b(it|that|they|those|them|this)\b/.test(q)){
+      if(current.id)add(current.id,2,facet);
+      // A follow-up can refer back to a choice the user has not selected yet.
+      for(const id of current.ids||[]){
+        if(scores.has(id))add(id,0.3,facet);
+      }
+    }
+    if(!scores.size){
+      for(const id of ['start-workout','past-session',...bank.featured,bank.topics[0].id]){
+        add(id,1,'how');
+        if(scores.size===3)break;
+      }
+    }
+    const ids=[...scores.keys()].sort((a,b)=>scores.get(b)-scores.get(a)).slice(0,3);
+    return {page:'suggestions',ids,answers:Object.fromEntries(ids.map(id=>[id,answers[id]]))};
   }
   // Load the optional pack only for a question the authored matcher could not resolve.
   let worker, idleTimer;
@@ -191,7 +255,7 @@
     worker?.terminate();
     worker=null;
   }
-  async function semantic(text){
+  async function semantic(text,current,choicesOnly=false){
     clearTimeout(idleTimer);
     const active=worker ||= new Worker('/axo-search/engine-v1/search.js',{type:'module'});
     const edition=bank.edition, fingerprint=bank.searchFingerprint;
@@ -215,7 +279,7 @@
       });
       if(bank.edition!==edition)return null;
       const ranked=matches.filter(hit=>topic(hit.id)&&Object.hasOwn(facets,hit.facet));
-      if(!ranked.length||ranked[0].score<0.54)return null;
+      if(choicesOnly||!ranked.length||ranked[0].score<0.54)return suggestions(text,current,ranked);
       const hint=intent(normalize(text));
       const choices=ranked.filter(hit=>hit.score>=0.54 && ranked[0].score-hit.score<0.075).slice(0,2);
       const answers=Object.fromEntries(choices.map(hit=>[hit.id,hint==='meaning'?hit.facet:hint]));
@@ -262,7 +326,7 @@
     let actions='';
     if(page){
       actions=choices(page.options);
-      if(page.options.length===0)actions+='<a href="'+esc(manualURL+'#search='+encodeURIComponent(turn.prompt))+'" target="_blank" rel="noopener">Search the app manual</a>';
+      if(page.manualSearch||page.options.length===0)actions+='<a href="'+esc(manualURL+'#search='+encodeURIComponent(turn.prompt))+'" target="_blank" rel="noopener">Search the app manual</a>';
       if(page.entry && window.WorkoutManual?.entries.some(e=>e.id===page.entry))
         actions+='<a href="'+esc(manualURL)+'#'+encodeURIComponent(page.entry)+'" target="_blank" rel="noopener">Read the manual entry</a>';
       if(back)actions+='<nav aria-label="Help navigation">'+control('Back','back')+control('All help topics','home')+'</nav>';
@@ -271,9 +335,19 @@
       '<section '+(page?'data-axo-guide':'data-guide-history')+'><p data-guide-prompt>'+esc(turn.title)+'</p>'+
       turn.lines.map(line=>'<p>'+esc(line)+'</p>').join('')+(page?'<div data-guide-actions>'+actions+'</div>':'')+'</section>';
   }
+  function suggestedTurn(prompt){
+    const node=suggestions(prompt);
+    return turnMarkup(reply(node,prompt),view(node),false);
+  }
+  function currentNode(state){
+    const trail=state.guideTrail, step=trail?.at(-1);
+    if(step?.node?.page==='search'&&!step.node.ids?.length)
+      return suggestions(step.prompt||state.prompt||'',trail.at(-2)?.node);
+    return step?.node||root();
+  }
   function latestMarkup(state){
-    const node=state.guideTrail?.at(-1)?.node||root();
-    return turnMarkup(turns(state).at(-1),view(node),node.page!=='home');
+    const node=currentNode(state), page=view(node), turn=turns(state).at(-1);
+    return turnMarkup(node.page==='suggestions'?{...turn,title:page.title,lines:page.lines}:turn,page,node.page!=='home');
   }
   function transcript(state){
     return '<div data-guide-log>'+turns(state).slice(0,-1).map(t=>turnMarkup(t)).join('')+latestMarkup(state)+'</div>';
@@ -294,5 +368,5 @@
     if(!document.activeElement?.matches('textarea,input')){active.tabIndex=-1;active.focus({preventScroll:true});}
     window.WorkoutAxoReplies.write(log,[...active.querySelectorAll(':scope > p')],[actions],actions.querySelectorAll('button, a'));
   }
-  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,semantic,fromEntry,refresh,root,edition:()=>bank.edition};
+  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,semantic,suggestions,suggestedTurn,currentNode,fromEntry,refresh,root,edition:()=>bank.edition};
 })();

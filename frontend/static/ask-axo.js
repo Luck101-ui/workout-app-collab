@@ -423,11 +423,11 @@
     if(current.topic==='exercise')body=exercisePicker();
     if(current.topic==='term')body=user(current.prompt)+`<p>${host.esc(language.terms[current.term])}</p>`;
     if(current.topic==='recap')body=user(current.prompt||titles.recap)+recap();
-    if(current.topic==='clarify')body=user(current.prompt)+'<p>I’m not sure which you mean. Would you like help with one of these?</p>'+questionList(true);
+    if(current.topic==='clarify')body=guide.suggestedTurn(current.prompt||'Help me use the app');
     if(current.topic==='sets'||current.sets){
       body+=user(current.topic==='sets'&&current.prompt||titles.sets)+'<p>One rep is one complete movement. A set is a group of reps you do before resting.</p><p><strong>3 × 8–12</strong> means three sets of 8 to 12 reps. Log what you did and tap the check mark after each set.</p>';
     }
-    if(current.unclear)body+=user(current.unclear)+'<p>I couldn’t match that. Try an exercise name, a goal or one of the choices above.</p>';
+    if(current.unclear)body+=guide.suggestedTurn(current.unclear);
     return past+`<div class="ask-turn">${body}</div>`;
   }
   function completions(value) {
@@ -670,31 +670,33 @@
   async function submit(text){
     const intent=language.interpret(text,current,host.data().exercises);
     const inside=current?.topic==='guide';
-    const activeNode=inside && current.guideTrail?.at(-1)?.node;
+    const activeNode=inside && guide.currentNode(current);
     let node=guide.resolve(text,activeNode,inside);
     const questionLike=/^(?:how|where|why|can|could|is there|i want|i need)\b/i.test(text)||text.includes('?');
     const guideMiss=!node || (node.page==='search' && !node.ids.length);
     const knownPrompt=Object.values(titles).some(title=>title.toLowerCase().replace(/[?!]$/,'')===text.toLowerCase().replace(/[?!]$/,''));
-    const inGuide=inside && guideMiss && intent.topic!=='exercise';
-    const generalQuestion=!intent.kind && (questionLike||!current||['clarify','draft'].includes(current.topic)) &&
-      (!intent.topic || (questionLike && ['routine','today'].includes(intent.topic) && !intent.goal && !intent.days));
-    if(!knownPrompt && guideMiss && (inGuide||generalQuestion) && text.trim().split(/\s+/).length>=3){
+    const setMention=intent.topic==='sets' && !/^(?:(?:what (?:are|is)|explain) (?:an? |the )?)?(?:sets?|reps?|repetitions?)(?: and (?:sets?|reps?))?[?.!]*$/i.test(text);
+    const needsSuggestions=(!intent.kind&&!intent.topic)||setMention;
+    const generalQuestion=needsSuggestions || (questionLike && ['routine','today'].includes(intent.topic) && !intent.goal && !intent.days);
+    const tryGuide=inside && !intent.kind && intent.topic!=='exercise' || generalQuestion;
+    if(!knownPrompt && guideMiss && tryGuide && text.trim().split(/\s+/).length>=3){
       const turn=searchTurn, thread=current, area=live()?.querySelector('.ask-composer textarea');
       const status=live()?.querySelector('[data-guide-status]');
       if(status)status.textContent='Searching the guide on this device…';
       try {
-        const result=await guide.semantic(text);
-        if(turn!==searchTurn||thread!==current||!area?.isConnected)return;
-        if(result)node=result;
-        else if(!intent.topic && questionLike)node={page:'search',ids:[]};
+        node=await guide.semantic(text,activeNode,setMention);
       } catch {
-        if(turn!==searchTurn||thread!==current||!area?.isConnected)return;
-        host.toast('Local guide search is unavailable. You can still browse guide topics.');
+        node=null;
       } finally {
         if(turn===searchTurn && status)status.textContent='';
       }
+      if(turn!==searchTurn||thread!==current||!area?.isConnected)return;
     }
-    if(node?.page==='search' && !node.ids?.length && intent.topic && ['today','recap','routine','pro','exercise'].includes(intent.topic))node=null;
+    const uncertain=!node || node.page==='suggestions' || (node.page==='search' && !node.ids.length);
+    if(uncertain){
+      if(!needsSuggestions)node=null;
+      else if(node?.page!=='suggestions')node=guide.suggestions(text,activeNode);
+    }
     if(node && !(intent.topic==='sets' && /sets and reps/i.test(text))){
       if(current)current.draft='';else blankDraft='';
       if(!inside){ask({topic:'guide'},text);guide.refresh();}
@@ -714,8 +716,6 @@
       if(intent.kind==='why')current.why=true;
       if(intent.kind==='detail')current.detail=true;
       delete current.unclear;
-    }else if(!intent.topic&&current&&!['draft','clarify'].includes(current.topic)){
-      current.unclear=text;
     }else{
       ask(intent,text);
     }
@@ -736,12 +736,19 @@
     searchTurn++;
     const status=live()?.querySelector('[data-guide-status]');
     if(status)status.textContent='';
+    // Reopened pre-suggestions chats may still carry a legacy unresolved turn.
+    if(kind==='guide' && current?.topic!=='guide'){
+      const prompt=current?.unclear||current?.prompt;
+      const target=prompt && guide.choice(guide.suggestions(prompt),value);
+      if(target){ask({topic:'guide'},target.label);guide.refresh();moveGuide(target.node,target.label,'start');}
+      return;
+    }
     if(kind==='guide' && current?.topic==='guide'){
       if(value==='back'){
         const prior=current.guideTrail?.at(-2);
         if(prior)moveGuide(prior.node,'Back','back');
       }else{
-        const target=guide.choice(current.guideTrail?.at(-1)?.node,value);
+        const target=guide.choice(guide.currentNode(current),value);
         if(target)moveGuide(target.node,target.label);
       }
       return;

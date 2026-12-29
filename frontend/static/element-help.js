@@ -251,14 +251,16 @@ async function submitGuide(){
  if(!prompt)return;
  const guide=window.WorkoutAxoGuide;
  const request=++guideRequest;
- let node=guide.resolve(prompt,guideChat.guideTrail.at(-1)?.node,true)||guide.root();
+ const current=guide.currentNode(guideChat);
+ let node=guide.resolve(prompt,current,true);
  if(node.page==='search' && !node.ids.length && prompt.split(/\s+/).length>=3){
    const button=dialog.querySelector('[data-guide-submit]');
    button.textContent='Searching…';
-   try{node=await guide.semantic(prompt)||node;}catch{/* Browsing remains available offline before model setup. */}
+   try{node=await guide.semantic(prompt,current);}catch{node=null;}
    if(button.isConnected && request===guideRequest)button.textContent='Ask';
    if(request!==guideRequest||!dialog.open||!field.isConnected||field.value.trim()!==prompt)return;
  }
+ if(!node || (node.page==='search' && !node.ids.length))node=guide.suggestions(prompt,current);
  field.value='';
  showMetricGuide(node,prompt);
 }
@@ -297,7 +299,7 @@ window.addEventListener('click',e=>{
        const prior=trail.at(-2);
        if(prior)showMetricGuide(prior.node,'Back','back');
      }else{
-       const next=window.WorkoutAxoGuide.choice(trail.at(-1)?.node,choice.dataset.value);
+       const next=window.WorkoutAxoGuide.choice(window.WorkoutAxoGuide.currentNode(guideChat),choice.dataset.value);
        if(next)showMetricGuide(next.node,next.label);
      }
      return;

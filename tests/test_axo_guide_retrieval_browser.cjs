@@ -5,6 +5,8 @@ const cases=[
  ['Where can I start?','start'],
  ['I don’t know where to begin with this app.','start'],
  ['What should I do first?','start'],
+ ["I've just opened this. What do I do first?",'start'],
+ ['Where can I switch the app to pounds?','measurement-units','where'],
  ['Where do I start a workout?','start-workout','where'],
  ['How can I begin tracking the lifts in this session?','start-workout','how'],
  ['How do I include another lift while I am training?','add-movement','how'],
@@ -19,8 +21,8 @@ const cases=[
  ['What does RIR mean?','rir','meaning'],
  ['Where is the microphone for dictating my question?','dictate','where'],
  ['How do I add an exercise?','add-movement|create-exercise'],
- ['Can I buy a train ticket to Paris here?','none'],
- ['What will the weather be tomorrow?','none']
+ ['Can I buy a train ticket to Paris here?','suggestions'],
+ ['What will the weather be tomorrow?','suggestions']
 ];
 (async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'axo-guide-retrieval-'));
@@ -40,7 +42,7 @@ const cases=[
     if(!node||node.page==='search'&&!node.ids.length)node=await g.semantic(q);
     return node;
    },q);
-   const actual=result?.id||result?.ids?.join('|')||result?.page||'none';
+   const actual=result?.page==='suggestions'?'suggestions':result?.id||result?.ids?.join('|')||result?.page||'none';
    if(actual!==id||(facet&&result?.facet!==facet))failures.push({q,id,facet,result});
   }
   assert.deepEqual(failures,[]);
@@ -79,6 +81,36 @@ const cases=[
   }
   await card.getByRole('button',{name:'Finish walkthrough',exact:true}).click();
   await card.getByRole('button',{name:'Show me around',exact:true}).waitFor();
+  // No model has loaded in this context. A short query still ranks the bundled terms.
+  await send('wifi connection');
+  await card.getByText('These guide topics may help',{exact:true}).waitFor();
+  const sync=card.getByRole('button',{name:'Understand pending sync changes',exact:true});
+  await sync.click();
+  await card.getByRole('link',{name:'Read the manual entry'}).waitFor();
+  assert.equal(await card.locator('[data-guide-prompt]').textContent(),'Understand pending sync changes');
+  await card.getByRole('button',{name:'Back',exact:true}).click();
+  await sync.waitFor();
+  await send('Will they show up when I’m back on wifi?');
+  await sync.click();
+  assert.equal(await card.locator('[data-guide-prompt]').textContent(),'Understand pending sync changes');
+  // Old chats store either an empty guide result or an unresolved non-guide turn.
+  for(const old of ['guide','today']){
+    await screen.evaluate(old=>{
+      const prompt='wifi connection', id='older-chat';
+      const thread={topic:old,id,time:Date.now()};
+      if(old==='guide'){
+        thread.guideTrail=[{node:{page:'home'}},{prompt,node:{page:'search',ids:[]}}];
+        thread.guideLog=[{prompt,title:'I couldn’t match that question.',lines:[]}];
+      }else thread.unclear=prompt;
+      localStorage.setItem('workout.askAxo.v1',JSON.stringify({open:id,threads:[thread]}));
+    },old);
+    await screen.reload();
+    await screen.locator('.bottom-nav [data-tab=axo]').click();
+    await card.getByText('These guide topics may help',{exact:true}).waitFor();
+    await sync.click();
+    await card.getByRole('link',{name:'Read the manual entry'}).waitFor();
+    assert.equal(await card.locator('[data-guide-prompt]').textContent(),'Understand pending sync changes');
+  }
   console.log('Passed',cases.length,'held-out guide questions including facets, ambiguity and unsupported questions.');
  }finally{await browser?.close();server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1});

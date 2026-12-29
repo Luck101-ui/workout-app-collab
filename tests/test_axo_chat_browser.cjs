@@ -102,7 +102,7 @@ const {chromium} = require('playwright');
     assert.equal(await page.evaluate(()=>WorkoutStore.getState().weekly_plans.length),0);
     await newConversation();
     await say('Where is <img src=x>?');
-    await page.getByText('I couldn’t match that question.',{exact:true}).last().waitFor({timeout:60000});
+    await page.getByText('These guide topics may help',{exact:true}).last().waitFor({timeout:60000});
     assert.equal(await page.locator('.ask-turn img').count(),0);
     await newConversation();
     const answers=page.locator('.ask-thread [data-kind=explain]');

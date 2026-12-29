@@ -724,3 +724,11 @@ Core, manual and worker use `20261229-personal-collections-2`. The optional view
 The web and UI gates, nine disposable browser suites and 39 native tests passed. The v384 web upgrade preserved an active session and replayed a queued edit. The new flow passed at 320 and 390 pixels, including offline reload, archive recovery and backup restore. Native tests covered interrupted migration, retry, stale edits and rollback. The full suite met its baseline with 55 existing JavaScript failures and one Python skip.
 
 This checkpoint precedes private web publication. The owner operations guide records publication and backup verification. No installed profile was migrated and no physical device or Apple distribution was updated.
+
+## v386 · 29 December 2026 · Related guide topics in Axo
+
+Uncertain questions offer up to three selectable topics and a search of the manual using the original prompt. The local ranking uses MiniLM when available, the bundled guide vocabulary and relevant conversation context. The main composer and contextual Help share the choices. Saved unresolved chats can open a suggested answer. Explicit exercise requests and guided workout actions keep their established routes.
+
+Core, manual and worker use `20261229-axo-related-topics-4`. Guide edition 3, the search pack, optional viewer `20261229-exercise-names-viewer-1`, web schema 8, native schema 8 and all data contracts remain compatible. The web and UI gates, five Axo browser suites and a v385 recovery with an active workout and queued edit passed. Replaying 24 usability questions across 16 conversations produced 13 ranked lists and zero generic no-match replies. Cold offline choices, cached-model search, saved legacy turns and return navigation were verified. Some broad prompts still lead to loosely related suggestions.
+
+This source checkpoint precedes private web publication. The owner operations guide records the observed deployment and verified backup. Physical iPhone acceptance is pending.
