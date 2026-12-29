@@ -7,4 +7,4 @@ location: "Workout post"
 ---
 # Remove workout photo
 
-Remove the photo from this draft. Save post & audience applies the change. Closing without saving keeps the existing photo.
+Open the workout post, tap Remove photo and tap Save post & audience. Keep the audiences selected to keep sharing the post. Closing without saving keeps the existing photo.

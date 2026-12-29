@@ -7,4 +7,4 @@ location: "Workout editor"
 ---
 # Workout note
 
-Add or edit a note for this workout. Close the note editor to return to your exercises.
+Open the workout options and choose Add Workout Note or Edit Workout Note. Type your note. Close the note editor to return to your exercises.

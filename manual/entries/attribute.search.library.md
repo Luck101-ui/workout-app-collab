@@ -3,7 +3,7 @@ id: "attribute.search.library"
 title: "Search exercises"
 category: "Templates and plans"
 help: false
-location: "Templates and weekly plans"
+location: "Exercises → Exercise Library"
 ---
 # Search exercises
 

@@ -1,4 +1,4 @@
-/* A content-only contract. The same routes serve typing, browsing guide topics. */
+/* A content-only contract. The same routes serve typing and browsing guide topics. */
 (() => {
   'use strict';
   const branches = {tour:'Show me around', how:'How do I do something?', meaning:'What does something mean?', missing:'I can’t find something'};
@@ -103,6 +103,7 @@
   });
   const topic=id=>bank.topics.find(t=>t.id===id);
   const read=(id,facet='meaning')=>({page:'answer',id,facet});
+  const unresolved=node=>!node || (node.page==='search' && !node.ids.length);
   const root=()=>({page:'home'});
   const button=(label,node)=>({label,node});
   // A named task selected while browsing is more specific than the opening category.
@@ -193,6 +194,41 @@
     const {page,branch,group,id,facet}=node;
     const options=[], lines=[];
     let title='What would you like help with?';
+    if(page==='referral'){
+      const reasons={
+        schedule:'Deciding how to fit training around your schedule belongs to Axo Pro. I can show you how to move a workout yourself.',
+        training:'Personal training recommendations belong to Axo Pro. Quick Help explains how to use the app.',
+        technique:'Exercise technique and personal training advice belong to Axo Pro. Quick Help explains how to use the app.',
+        review:'Personal workout reviews belong to Axo Pro. I can show you where to find your recorded sets.',
+        action:'Requests to make changes for you belong to Axo Pro. Quick Help can only show you the steps.',
+        unknown:'I couldn’t find instructions for that in Quick Help. You can search the manual or explore Axo Pro for help beyond the app guide.'
+      };
+      title=node.reason==='unknown'?'That’s outside Quick Help':'That’s a question for Axo Pro';
+      lines.push(reasons[node.reason]||reasons.unknown);
+      if(node.reason==='training'&&node.help==='weekly-schedule')lines.push('I can show you how to set up a weekly plan yourself.');
+      if(node.reason==='action'&&topic(node.help))lines.push('You can learn how to '+topic(node.help).title.toLowerCase()+'.');
+      if(topic(node.help))options.push(button('Show me how',read(node.help,'how')));
+      return {title,lines,options,pro:true,manualSearch:node.reason==='unknown'};
+    }
+    if(page==='exercise'){
+      title='What would you like to do with this exercise?';
+      for(const key of ['add-movement','exercise-name','exercise-collection','previous-lift'])
+        if(topic(key))options.push(button(topic(key).title,read(key,'how')));
+      return {title,lines,options};
+    }
+    if(page==='manual'){
+      const entry=window.WorkoutManual?.entries.find(e=>e.id===node.entry && e.listed!==false);
+      const body=node.heading?entry?.sections?.find(([heading])=>heading===node.heading)?.[1]:entry?.body;
+      if(!body)return view({page:'referral',reason:'unknown'});
+      if(!node.heading && entry.location)lines.push(entry.location);
+      lines.push(...body.split(/\n\s*\n/).slice(0,node.heading?3:1).map(p=>p.replaceAll('**','')));
+      return {title:node.heading||entry.title,lines,options,entry:entry.id};
+    }
+    if(page==='clarify'){
+      title=node.question;
+      for(const target of node.targets)options.push(button(view(target).title,target));
+      return {title,lines,options};
+    }
     if(page==='start'){
       title='Would you like to start a workout or take a quick tour?';
       options.push(button('Start a workout',read('start-workout','how')),button('Take a quick tour',{page:'tour',tour:'first-workout',step:0}));
@@ -221,10 +257,16 @@
       for(const t of bank.topics.filter(t=>t.group===group))options.push(button(t.title,read(t.id,browseFacet(t,branch))));
     }else if(page==='answer'&&topic(id)){
       const t=topic(id);
+      if(id==='weekly-schedule' && facet==='how')return view(manual(t.entry,'Set up a repeating weekly workout plan'));
+      if(id==='move-planned-day' && ['where','how'].includes(facet))
+        return view(manual(t.entry,'Move a planned workout'));
       title=t.title;
       let steps=false;
       if(facet==='how'){
-        lines.push(...instructionLines(t));
+        if(['rest','text-size','exercise-name','past-session','distribution','dictate'].includes(id))lines.push(t.where);
+        if(id==='workout-audience')lines.push(t.where);
+        if(id==='measurement-units')lines.push(t.answer);
+        else lines.push(...instructionLines(t));
         steps=lines.length>1;
       }else if(facet==='where'){
         lines.push(t.where);
@@ -234,10 +276,11 @@
         lines.push(t.answer);
         if(examples[id])lines.push('Example: '+examples[id]);
       }
+      if(id==='equipment-booking')lines.push('For personal training advice, explore Axo Pro.');
       const next={how:'missing',missing:'where',where:'how',meaning:'where'}[facet]||'where';
       const label=next==='missing'?(missingLabels[id]||facets[next]):facets[next];
       options.push(button(label,read(id,next)));
-      return {title,lines,steps,prerequisite:facet==='how'?t.requires:null,options,entry:t.entry,
+      return {title,lines,steps,prerequisite:facet==='how'?t.requires:null,options,entry:t.entry,pro:id==='equipment-booking',
         destination:['how','where'].includes(facet)?destinations[id]:null};
     }else if(page==='suggestions'||page==='search'){
       // Older saved searches can contain no topic IDs.
@@ -248,6 +291,7 @@
         if(pair)title=pair.prompt;
       }
       for(const key of node.ids){const t=topic(key);if(t)options.push(button(t.title,read(key,node.answers?.[key]||facet)));}
+      if(page==='suggestions')lines.push('If none of these fit, search the manual. Personal guidance belongs to Axo Pro.');
       return {title,lines,options,manualSearch:page==='suggestions'};
     }else return view(root());
     return {title,lines,options};
@@ -273,8 +317,102 @@
     return /^(?:where|how) (?:to|(?:should|can|do) (?:i|we)) (?:start|begin|get started)$/.test(question)
       || /^(?:what (?:should|do|can) i do first|whats (?:my |the )?first step)$/.test(question);
   }
+  // A small set of additional tasks can use the manual verbatim. Store stable
+  // entry IDs and section headings so a wording change reaches both surfaces.
+  const manual=(entry,heading)=>({page:'manual',entry,heading});
+  function appTask(q,current){
+    const how=id=>read(id,'how');
+    const chat=heading=>manual('screen.axo',heading);
+    const clarify=(question,...targets)=>({page:'clarify',question,targets});
+    const previous=current?.id;
+    if(/^(?:show me how|how do i do (?:it|that))$/.test(q)&&topic(current?.help))return how(current.help);
+    if(/^(?:what (?:are|is)|explain|whats)? ?(?:a |the )?(?:sets?|reps?|repetitions?)(?: and (?:sets?|reps?|repetitions?))?$/.test(q))
+      return manual('attribute.setField','Sets and reps');
+    if(/\b(axo|chats?|conversations?)\b/.test(q) || current?.entry==='screen.axo' && /\b(it|one|them)\b/.test(q)){
+      if(/\b(bottom bar|hide|unhide|turn off|tabs?)\b/.test(q))return chat('Show or hide Axo');
+      if(/\b(talk|speak|voice|microphone|dictat\w*)\b/.test(q))return read('dictate',intent(q)==='where'?'where':'how');
+      if(/\b(rename|change .*name|change .*title)\b/.test(q))return chat('Rename a conversation');
+      if(/\b(pin|unpin|above|at the top|pinned)\b/.test(q))return chat('Pin a conversation');
+      if(/\b(delete|remove|clear|erase)\b/.test(q))return chat('Delete conversations');
+      if(/\b(new|another|fresh|clean|start|open a chat|speech bubble)\b/.test(q))return chat('Start a new conversation');
+      if(/\b(find|search|locate|forgot|previous|old|reopen)\b/.test(q))return chat('Find a conversation');
+    }
+    if(previous==='dictate' && /\b(edit|change|fix|correct|heard|draft)\b/.test(q))return chat('Edit a dictated question');
+    if(/\b(walk me through|show me around|quick tour|tour of)\b/.test(q))return {page:'start'};
+    const workout=/\b(workouts?|sessions?|training)\b/.test(q);
+    const schedule=/\b(day|week|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|planned|scheduled|schedule|later|earlier)\b/.test(q);
+    if((workout||schedule) && (/\b(reschedule|postpone|switch days|change (?:the |my )?(?:workout |training )?day)\b/.test(q)
+        || /\b(move|shift)\b/.test(q) && (schedule||/\bmove (?:my |a |the )?(?:workout|session)$/.test(q))) &&
+        !/\b(machine|movement|exercise|tab|widget|bar|set|history|device|phone)\b/.test(q))return how('move-planned-day');
+    if(/\b(start|create|add|begin) (?:a |an |my )?(?:new |first )?(workout|session)$/.test(q))return read('start-workout',intent(q)==='where'?'where':'how');
+    if(/\b(find|see|where|open|view|review)\b/.test(q)&&/\b(last|old|past|previous|completed|finished) (workouts?|sessions?)\b/.test(q))return how('past-session');
+    if(/\bplan (?:my |the )?(?:workouts|week|sessions)\b/.test(q))return how('weekly-schedule');
+    if(/\b(wrong|correct|fix|edit|mistake|typo|change|add reps)\b/.test(q)&&
+       /\b(yesterdays?|last|finished|saved|completed|past|history|old)\b/.test(q)&&
+       /\b(session|workout|weight|reps?|set)\b/.test(q)){
+      if(/\bplan\b/.test(q))return clarify('Which would you like to edit?',how('move-planned-day'),how('edit-history'));
+      if(!/\b(duration|time|overnight)\b/.test(q))return how('edit-history');
+    }
+    if(/\b(weeks?|weekly)\b/.test(q)&&/\b(same days|every week|set up a weekly plan)\b/.test(q))return how('weekly-schedule');
+    if(/\b(log|record|enter)\b/.test(q)&&/\bsets?\b/.test(q)&&!/\b(offlin\w*|reception|signal|internet|warm|failure|drop|rir|rpe|wrong|fix|change|effort)\b/.test(q))return how('log-set');
+    if(/\b(log|check|mark|complete|record)\b/.test(q)&&/\bset\b/.test(q)&&/\b(done|completed|check off)\b/.test(q))return how('log-set');
+    if(/\b(mark|flag|label|tag|change .* to)\b/.test(q)){
+      if(/\bdrop\b/.test(q))return how('drop');
+      if(/\bwarm ?up\b/.test(q))return how('warmup');
+      if(/\bfailure\b/.test(q))return how('failure');
+    }
+    if(/\b(workout|session)\b/.test(q)&&/\bnotes?\b/.test(q))return manual('action.workout-note');
+    if(/\b(empty|blank|no plan)\b/.test(q)&&/\b(workout|session)\b/.test(q)&&/\b(start|begin)\b/.test(q))return how('start-workout');
+    if(/\b(finish|done|end)\b/.test(q)&&/\bsave\b/.test(q)&&/\bworkout\b/.test(q)&&!/\b(template|repeat)\b/.test(q))return how('finish-workout');
+    if(/\btrained\b/.test(q)&&/\b(used|logged|weights?)\b/.test(q))return how('past-session');
+    if(/\b(template|routine)\b/.test(q)&&/\b(reusable|turn .* into)\b/.test(q))return how('save-template');
+    if(/\b(from|using) (?:a |my )?(?:saved )?template\b/.test(q)&&/\b(train|start)\b/.test(q))return how('choose-template');
+    if(/\b(timer|countdown|rest)\b/.test(q)&&/\b(running|trim|shorten|longer|increase|adjust|extend|add time)\b/.test(q)
+       || previous==='rest' && /\b(break|every set)\b/.test(q))return how('rest');
+    if(/\b(kg|lbs?|kilograms?|pounds?)\b/.test(q)&&/\b(stop entering|switch|instead|change units)\b/.test(q))return read('measurement-units',intent(q)==='where'?'where':'how');
+    if(/\b(exercise|movement|lift)\b/.test(q)&&/\b(rename|change .*called|change .*name)\b/.test(q))return how('exercise-name');
+    if(/\b(exercise|movement|lift)\b/.test(q)&&/\b(my own|custom|not listed|not in the list)\b/.test(q)&&/\b(make|create|add|missing)\b/.test(q))return how('create-exercise');
+    if(/\b(mid workout|halfway through|during a workout|while training)\b/.test(q)&&/\b(add|throw in|include)\b/.test(q)&&!/\bsets?\b/.test(q))return how('add-movement');
+    if(/\b(load|restore|recover)\b/.test(q)&&/\bcollections?\b/.test(q)&&/\b(backup|device|saved|file)\b/.test(q))return how('collection-restore');
+    if((previous==='exercise-collection'||/\bcollection\b/.test(q))&&/\b(order|arrange|move|reorder)\b/.test(q))return manual('screen.exercises','Reorder a collection');
+    if(/\b(named list|list of .*exercises|collection)\b/.test(q)&&/\b(make|create|organise)\b/.test(q))return how('exercise-collection');
+    if(/\b(exercise|library|list)\b/.test(q)&&/\b(narrow|filters?|filtering)\b/.test(q))return manual('action.library-filters');
+    if(/\b(search\w*|look up)\b/.test(q)&&/\b(alias|rdl|abbreviation|deadlifts?)\b/.test(q))return manual('attribute.search.library');
+    if(/\b(review|inspect|check)\b/.test(q)&&/\bmuscles?\b/.test(q)&&/\b(lift|exercise|mapping)\b/.test(q))return manual('action.mapping-review');
+    if(/\b(undo|reverse)\b/.test(q)&&(/\bimport\b/.test(q)||previous==='import-strong'))return manual('import.undo');
+    if(/\bwidgets?\b/.test(q)){
+      if(/\b(remove|hide|take .* off)\b/.test(q))return manual('section.dashboard','Remove a widget');
+      if(/\b(merge|combine|share .*space|side by side)\b/.test(q))return manual('action.dashboard-merge');
+    }
+    if(/\b(dashboard|preset)\b/.test(q)&&/\b(save|copy|duplicate)\b/.test(q))return manual('section.dashboard','Save a dashboard');
+    if(/\b(dark|light) (?:mode|theme|background|scheme)\b/.test(q))return manual('setting.scheme');
+    if(/\b(simpler layout|fewer features|focused layout|app detail)\b/.test(q))return manual('action.complexity-apply');
+    if(/\b(estimated|estimate|1rm|one rep max)\b/.test(q)&&/\b(dont get|dont i get|no estimate|doesnt show)\b/.test(q))return read('estimated','missing');
+    if(/\beffort\b/.test(q)&&/\b(no logged|no data|no effort|missing|nothing)\b/.test(q))return read('effort','missing');
+    if(/\bmuscle\b/.test(q)&&/\bchart\b/.test(q)&&/\b(sets|count|tapping)\b/.test(q))return manual('attribute.basicSetRole');
+    if(/\b(direct|indirect)\b/.test(q)&&/\b(sets?|mixed|count)\b/.test(q))return manual('attribute.basicSetRole');
+    if(/\b(photo|picture|image)\b/.test(q)&&/\b(post|workout)\b/.test(q)&&/\b(remove|delete|clear|take .* off)\b/.test(q))return manual('action.groups-photo-remove');
+    if(/\b(add|connect|find)\b/.test(q)&&/\b(friends?|someone as a friend)\b/.test(q))return manual('action.groups-find-friends');
+    if(/\bpoll\b/.test(q)&&/\b(start|create|make|options|answers)\b/.test(q))return manual('action.groups-compose','Create a poll');
+    if(/\b(new|create|start|set up|make) (?:a |my |our |first |training )*group\b/.test(q))return manual('action.groups-create');
+    if(/\b(choose|set|select|change)\b/.test(q)&&/\btraining partner\b/.test(q))return manual('action.share-partner');
+    if(/\bfriends?\b/.test(q)&&/\b(training|working out|active)\b/.test(q)&&/\b(now|currently|live)\b/.test(q))return manual('action.share-live-workout');
+    if(/\b(who|audience|visible|visibility)\b/.test(q)&&/\b(post|posting|workout)\b/.test(q))return how('workout-audience');
+    if(/\b(message|send|share)\b/.test(q)&&/\b(templates?|routines?|splits?)\b/.test(q)&&/\b(friend|partner)\b/.test(q))return how('send-template');
+    if(previous==='send-template' && /\b(they|friend|recipient)\b/.test(q))return how('receive-template');
+    if(/\b(rename|change the name of) (?:it|something|this)\b/.test(q))
+      return clarify('What do you want to rename?',chat('Rename a conversation'),how('exercise-name'));
+    if(/\b(remove|delete|get rid of) (?:it|something|this)$/.test(q))
+      return clarify('What would you like to remove?',manual('section.dashboard','Remove a widget'),how('remove-workout-exercise'),chat('Delete conversations'));
+    if(/\bshare (?:it|something|this)\b/.test(q))return clarify('What would you like to share?',how('send-template'),how('workout-audience'));
+    if(/^(?:can i |how do i )?change (?:the |my )?weight$/.test(q))
+      return clarify('Which weight do you mean?',how('load'),how('measurement-units'),how('bodyweight'));
+    if(/\brestore\b/.test(q)&&/\bbackup\b/.test(q)&&!/\b(group|groups|collection|collections)\b/.test(q))
+      return clarify('Which backup do you have?',how('groups-backup'),how('collection-restore'));
+    return null;
+  }
   function resolve(text,current,inside=false){
-    const q=normalize(text);
+    const q=normalize(text).replace(/\br i r\b/g,'rir').replace(/\br p e\b/g,'rpe');
     if(!q)return null;
     if(['help me use the app','axo help','app help','all help topics'].includes(q))return root();
     for(const [branch,label] of Object.entries(branches))if(normalize(label)===q)return {page:'branch',branch};
@@ -284,13 +422,17 @@
       return {...read('add-widget','missing'),control:'plus'};
     if(/^(?:(?:i )?(?:cant|cannot) find|where is|wheres) (?:a|my|the) (?:dashboard )?widget$/.test(q))
       return {page:'widget-check',id:'add-widget'};
+    // Authored examples are complete app questions. Never treat a partial
+    // keyword or semantic similarity as permission to cross the guide boundary.
     for(const t of bank.topics){
       for(const [facet,questions] of Object.entries(t.examples)){
         if(questions.some(example=>normalize(example)===q))return read(t.id,facet);
       }
     }
-    const namedTask=bank.topics.find(t=>isTask(t)&&normalize(t.title)===q);
-    if(namedTask)return read(namedTask.id,'how');
+    const named=bank.topics.find(t=>normalize(t.title)===q);
+    if(named)return read(named.id,isTask(named)?'how':'meaning');
+    const route=window.WorkoutAxoLanguage.boundary(q)||appTask(q,current);
+    if(route)return route;
     const phrase=' '+q+' ';
     const hasCue=cue=>phrase.includes(' '+normalize(cue)+' ');
     // A short follow-up can change the subject within a task, e.g. sender to recipient.
@@ -321,7 +463,7 @@
     if(!best && !inside)return null;
     return ids.length===1?read(ids[0],facet):{page:'search',ids,facet};
   }
-  const commonWords=new Set('a about again also am an and any app are as at back be been before can cant could did do does dont for from get has have how i if im in into is it its just like me my of on one or should show so some still than that the them there these they this to too up want what whats when where wheres which why will with would you your'.split(' '));
+  const commonWords=new Set('a about again also am an and any app are as at back be been before can cant could did do does dont for from get has have how i if im in into is it its just like me my of on one or should show so some still than that the them there these they this to too train unknown up want what whats when where wheres which why will with would you your'.split(' '));
   function searchWords(text){
     return new Set(normalize(text).replace(/\bget back (?:to|into)\b/g,'return')
       .replace(/\bbetween (?:my )?sets\b/g,'rest timer')
@@ -340,6 +482,7 @@
       for(const {words} of documents)for(const word of words)frequency.set(word,(frequency.get(word)||0)+1);
       wordIndex={bank,documents,frequency};
     }
+    // A single incidental word in a paragraph should not pass as a subject.
     const query=[...searchWords(text)].filter(word=>wordIndex.frequency.has(word));
     const weighted=query.map(word=>[word,Math.log(1+bank.topics.length/wordIndex.frequency.get(word))]);
     const total=weighted.reduce((sum,[,weight])=>sum+weight,0);
@@ -361,21 +504,17 @@
       scores.set(id,(scores.get(id)||0)+score);
       answers[id]??=answer;
     }
-    ranked.forEach((hit,i)=>add(hit.id,1/(i+1),facet==='meaning'?hit.facet:facet));
-    wordMatches(text).forEach((hit,i)=>add(hit.id,1.5*hit.score/(i+1),facet));
-    if(current && /\b(it|that|they|those|them|this)\b/.test(q)){
+    const strong=wordMatches(text).filter(hit=>hit.score>=0.5);
+    ranked.filter(hit=>hit.score>=0.46).forEach((hit,i)=>add(hit.id,1/(i+1),facet==='meaning'?hit.facet:facet));
+    strong.forEach((hit,i)=>add(hit.id,1.5*hit.score/(i+1),facet));
+    if(scores.size && current && /\b(it|that|they|those|them|this)\b/.test(q)){
       if(current.id)add(current.id,2,facet);
       // A follow-up can refer back to a choice the user has not selected yet.
       for(const id of current.ids||[]){
         if(scores.has(id))add(id,0.3,facet);
       }
     }
-    if(!scores.size){
-      for(const id of ['start-workout','past-session',...bank.featured,bank.topics[0].id]){
-        add(id,1,'how');
-        if(scores.size===3)break;
-      }
-    }
+    if(!scores.size)return {page:'referral',reason:'unknown'};
     const ids=[...scores.keys()].sort((a,b)=>scores.get(b)-scores.get(a)).slice(0,3);
     return {page:'suggestions',ids,answers:Object.fromEntries(ids.map(id=>[id,answers[id]]))};
   }
@@ -461,7 +600,12 @@
           actions=window.WorkoutUI.button({action:'ask-axo',variant:'primary',html:esc(label),attributes:'data-kind="guide-open" data-value="'+esc(destination)+'"'});
       }
       actions+=choices(page.options);
-      if(page.manualSearch||page.options.length===0){
+      if(chat && page.pro){
+        const subscriptions=window.WorkoutSubscriptions;
+        actions+=subscriptions.axoLink();
+        if(subscriptions.planState('axo').label==='Coming soon')actions+='<small>Axo Pro · Coming soon</small>';
+      }
+      if(page.manualSearch||(!page.pro&&!page.entry&&page.options.length===0)){
         const suggestions=page.options.map(option=>topic(option.node.id)?.entry);
         const entries=[...new Set(suggestions)].filter(id=>id&&window.WorkoutManual?.entries.some(entry=>entry.id===id&&entry.listed!==false)).slice(0,3);
         const link=manualURL+'#search='+encodeURIComponent(turn.prompt)+entries.map(id=>'&entry='+encodeURIComponent(id)).join('');
@@ -509,5 +653,5 @@
     if(!document.activeElement?.matches('textarea,input')){active.tabIndex=-1;active.focus({preventScroll:true});}
     window.WorkoutAxoReplies.write(log,[...active.querySelectorAll(':scope > p,:scope > ol')],[actions],actions.querySelectorAll('button, a'));
   }
-  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,semantic,suggestions,suggestedTurn,currentNode,refresh,root,edition:()=>bank.edition};
+  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,unresolved,semantic,suggestions,suggestedTurn,currentNode,refresh,root,edition:()=>bank.edition};
 })();

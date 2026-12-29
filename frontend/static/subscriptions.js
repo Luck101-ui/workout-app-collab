@@ -5,7 +5,7 @@
   const plans = Object.freeze({
     stats: {name: 'Stats Pro', benefit: 'Expanded workout statistics.', goal: 'Understand my progress', fit: 'Stats Pro adds workout statistics for a closer look at how your training changes over time.'},
     social: {name: 'Social Pro', benefit: 'Additional social features for training with others.', goal: 'Train with others', fit: 'Social Pro focuses on training with other people. Choose it if the social side of training is what you want to expand.'},
-    axo: {name: 'Axo Pro', benefit: 'Ask about workouts, technique, and exercise science.', goal: 'Ask a training question', fit: 'Axo Pro is for open-ended questions about your training. For a routine suggestion or an explanation of a movement, start with free Axo Quick Help.'}
+    axo: {name: 'Axo Pro', benefit: 'Ask about workouts, technique, and exercise science.', goal: 'Ask a training question', fit: 'Axo Pro is for open-ended questions about your training. Free Axo Quick Help explains how to use the app.'}
   });
   const pending = new Set();
   const escape = text => String(text).replace(/[&<>"']/g, c => ({
@@ -66,6 +66,12 @@
     return `<div class="subscription-list">${Object.keys(plans).map(id => card(id)).join('')}</div>`;
   }
 
+  function axoLink() {
+    const id='axo';
+    const ready=planState(id).active && window.WorkoutProFeatures?.available(id);
+    return button(id,ready?'open-intelligent-axo':'view-subscription',ready?'Open Axo Pro':'Explore Axo Pro','secondary');
+  }
+
   function feature(id) {
     const state = planState(id);
     const ready = state.active && window.WorkoutProFeatures?.available(id);
@@ -96,5 +102,5 @@
     }
   }
 
-  window.WorkoutSubscriptions = Object.freeze({plans, card, catalogue, feature, accountAction, planState, planGuide});
+  window.WorkoutSubscriptions = Object.freeze({plans, card, catalogue, feature, axoLink, accountAction, planState, planGuide});
 })();

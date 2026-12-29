@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261230-retire-context-3';
+const APP_RELEASE='20261230-axo-help-only-7';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -113,7 +113,7 @@ window.WorkoutOnboarding.init({getModal:()=>state.modal,open:openModal,close:clo
  setupApplied:(application,askAxo)=>{if(window.WorkoutNativeProfile?.demo)localStorage.removeItem('workout.demo.restart-setup');closeModal(true);if(!state.editor){state.tab='start';window.WorkoutPlanningUI.setView('dashboard');}render();toast('Your setup has been applied');
   if(window.WorkoutSetupApplication.focused(prefs()))return;
   if(askAxo && prefs().axoEnabled && !state.editor){
-   window.WorkoutAskAxo.begin('routine');
+   window.WorkoutAskAxo.begin();
    switchTab('axo');
    return;
   }
@@ -585,9 +585,7 @@ window.WorkoutAskAxo.init({
    if(['layout','tracking','style','accessibility'].includes(value))
      openModal({type:'settings',section:value,restoreSelector:'[data-kind=guide-open]'});
  },
- data:()=>state.store, active, readLocal, prefs, icon, esc, addPreset, render, toast, mainHeaderActions, switchTab,
- confirmSave:fn=>confirmAction('Save weekly plan?','Add this plan and its workouts to Training?',async()=>{closeModal(true);await fn();},'Save plan'), startWeekly:beginWeeklyWorkout, resume:()=>openEditor('session',active()),
- library:()=>window.WorkoutLibraryBrowser.open('weekly','browse')
+ data:()=>state.store, icon, esc, toast, mainHeaderActions
 });
 const entityById = (kind, entityId) => all(kind === 'exercise' ? 'exercises' : kind === 'template' ? 'templates' : 'sessions').find(e => e.id === entityId);
 const exercises = () => all('exercises').filter(e => !e.archived);
@@ -2140,19 +2138,12 @@ async function doAction(action,el,beforeDismiss){
    if(state.editor)return;
    const exercise=el.dataset.id;
    if(state.modal)closeModal(true);
-   window.WorkoutAskAxo.begin(exercise?'exercise':el.dataset.value,exercise);
+   window.WorkoutAskAxo.begin(exercise);
    if(state.tab==='axo'){render();window.scrollTo(0,0);}
    else await switchTab('axo');
    return;
   }
-  if(state.tab==='axo'&&!state.editor&&!state.modal)return exclusive(async()=>{
-   if(el.dataset.kind!=='download')return window.WorkoutAskAxo.handle(el.dataset);
-   const label=el.querySelector('span');
-   el.disabled=true;
-   label.textContent='Downloading…';
-   try{await window.WorkoutAskAxo.handle(el.dataset);}
-   finally{el.disabled=false;label.textContent='Download workouts';}
-  });
+  if(state.tab==='axo'&&!state.editor&&!state.modal)return exclusive(()=>window.WorkoutAskAxo.handle(el.dataset));
   return;
  }
  if(await window.WorkoutAdaptiveUI?.action(action,el))return;

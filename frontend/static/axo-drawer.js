@@ -28,7 +28,7 @@
       heading.textContent=selecting?`${selected.size} selected`:'Conversations';
       deleteButton.disabled=!selected.size;
       const q=input.value.trim().toLowerCase();
-      const filtered=getThreads().filter(t=>!q||[title(t),t.prompt,t.draft,...(t.past||[]).map(p=>p.question)]
+      const filtered=getThreads().filter(t=>!q||[title(t),t.prompt,t.draft,...(t.past||[]).map(p=>p.question),...(t.guideLog||[]).map(p=>p.prompt)]
         .some(s=>s?.toLowerCase().includes(q)));
       const group=(label,rows)=>rows.length?`<h3>${label}</h3>`+rows.map(t=>{
         const name=esc(title(t));

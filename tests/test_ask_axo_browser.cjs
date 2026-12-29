@@ -1,4 +1,4 @@
-/* End-to-end guided workout checks run against a disposable database. */
+/* End-to-end guide-only chat checks run against a disposable database. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -58,7 +58,8 @@ const {chromium} = require('playwright');
     await next();
     await action('onboarding-v2-apply');
     await page.locator('.ask-thread').waitFor();
-    assert.match(await text(),/Build a habit/);
+    assert.match(await text(),/What would you like help with/);
+    assert.doesNotMatch(await text(),/Build a habit|Choose a routine/);
     const axoTab = page.locator('.bottom-nav').getByRole('button',{name:'Axo',exact:true});
     const verifyIcon = async selected => {
       assert.equal(await axoTab.getAttribute('aria-current'),selected?'page':'false');
@@ -91,172 +92,77 @@ const {chromium} = require('playwright');
     await page.getByRole('button',{name:'Ask Axo',exact:true}).click();
     await page.locator('.ask-thread').waitFor();
     assert.match(await text(),/Goblet Squat/);
-    await pick('more');
-    await pick('topic','routine');
-    await pick('edit','goal');
-    await pick('goal','strength');
-    await pick('days','2');
-    assert.match(await text(), /one workout/);
-    await pick('single');
-    await pick('equipment','other');
-    assert.match(await text(), /matches that equipment/);
-    await pick('edit','equipment');
-    await pick('equipment','yes');
-    assert.equal(await page.locator('.ask-week, .ask-card [data-kind=save], .ask-saved').count(),0);
-    assert.equal(await page.locator('.ask-meta').innerText(),'4 exercises · 11 sets');
-    const summary = page.locator('.ask-review summary');
-    await summary.click();
-    assert.equal(await page.locator('.ask-review [data-kind=edit]:visible').count(),3);
-    await pick('edit','days');
-    await pick('days','3');
-    await pick('equipment','yes');
-    await page.locator('.ask-card').waitFor();
-    assert.match(await summary.innerText(),/Get stronger · 3 days a week/);
-    assert.equal(await page.locator('.ask-review [data-kind=edit]:visible').count(),0);
-    assert.equal(await page.locator('.ask-meta').innerText(),'Monday · 4 exercises · 11 sets');
-    assert.equal(await page.locator('.ask-card-title').getByRole('button',{name:'Save plan'}).count(),1);
-    assert.equal(await page.locator('.ask-actions button').count(),1);
-    assert.equal(await page.locator('.ask-card li').count(),4);
-    const checkSurface = async (theme,scheme) => page.evaluate(({theme,scheme})=>{
-      WorkoutAppearance.apply({...WorkoutPreferences.get(),theme,scheme,accent:'#32a8ff'});
-      const probe = document.createElement('div');
-      probe.className='history-card history-menu-card';
-      document.body.append(probe);
-      const card = getComputedStyle(document.querySelector('.ask-card'));
-      const history = getComputedStyle(probe);
-      const shared = ['backgroundColor','borderRadius','boxShadow','borderWidth'].every(k=>history[k]===card[k]);
-      const hasContrast = card.backgroundColor!==getComputedStyle(document.body).backgroundColor;
-      probe.style.background='color-mix(in srgb,var(--blue) 13%,var(--raised))';
-      const bubble = getComputedStyle(document.querySelector('.ask-review summary span'));
-      const unchanged = bubble.backgroundColor===getComputedStyle(probe).backgroundColor;
-      probe.remove();
-      return shared && hasContrast && unchanged;
-    },{theme,scheme});
-    for(const theme of ['graphite','midnight','performance','axo','typewriter']) {
-      for(const scheme of ['light','dark']) assert(await checkSurface(theme,scheme),theme+' '+scheme);
-    }
-    if (process.env.QA_OUT) await page.waitForFunction(()=>getComputedStyle(document.querySelector('#toast')).opacity==='0');
-    await checkSurface('graphite','light');
-    await shot('light');
-    await checkSurface('graphite','dark');
-    await shot('routine');
-    const startBox = await page.locator('.ask-actions .primary').boundingBox();
-    assert(startBox.height>=48 && startBox.width>=300);
-    assert((await page.locator('.ask-card').boundingBox()).y+startBox.height<startBox.y);
-    await summary.press('Enter');
-    assert(await page.locator('.ask-review[open]').isVisible());
-    await summary.press('Enter');
-    assert.equal(await page.locator('.ask-review[open]').count(),0);
-    await pick('explain','ex-goblet-squat');
-    assert.match(await page.locator('.ask-info').innerText(),/3 × 8–12/);
-    await pick('explain','ex-goblet-squat');
-    assert.equal(await page.locator('.ask-info').count(),0);
-    await pick('detail');
-    await page.getByRole('button',{name:/Friday · Foundation C/}).click();
-    assert.equal(await page.locator('.ask-meta').innerText(),'Friday · 4 exercises · 12 sets');
-    await page.getByRole('button',{name:/Monday · Foundation A/}).click();
-    await pick('detail');
-    assert.equal(await page.locator('.ask-week').count(),0);
-    await pick('why');
-    await pick('detail');
-    assert.match(await text(), /3 × 8–12/);
-    await pick('explain','ex-goblet-squat');
-    assert.equal(((await page.locator('.ask-card li').first().innerText()).match(/3 × 8–12/g)||[]).length,1);
-    await action('exercise-detail');
-    await page.getByRole('dialog').first().waitFor();
-    await action('close-modal');
-    await pick('history');
-    assert.equal(await page.getByRole('button',{name:'Back to Axo',exact:true}).count(),1);
-    await pick('open');
-    assert.match(await text(), /Foundation A/);
-    for (const width of [320,390,430,760]) {
-      await page.setViewportSize({width,height:740});
-      await page.evaluate(()=>WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme:'light',textSize:120}));
-      assert.equal(await page.evaluate(()=>document.documentElement.style.fontSize),'19.2px');
-      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1 &&
-        [...document.querySelectorAll('.bottom-nav button,.ask-screen button')].every(b=>b.scrollWidth<=b.clientWidth+1)), 'overflow '+width);
-      if (width===320) {
-        assert(await page.locator('.ask-week strong').evaluateAll(days=>days.every(el=>el.scrollWidth<=el.clientWidth+1)));
-        await shot('narrow');
-        await page.locator('.ask-card').evaluate(el=>el.scrollIntoView({block:'end'}));
-        const start = await page.locator('.ask-actions .primary').boundingBox();
-        assert(start.y + start.height <= (await page.locator('.ask-footer').boundingBox()).y);
-        await shot('targets');
-      }
-    }
-    await page.setViewportSize({width:390,height:844});
-    await ctx.setOffline(true);
-    await page.reload();
-    await ready();
-    await tab('axo');
-    await page.getByRole('button',{name:/Wednesday · Foundation B/}).click();
-    assert.equal(await countPlans(),0);
-    await pick('save');
-    assert.equal(await countPlans(),0);
-    await action('confirm-action');
-    await page.waitForFunction(()=>WorkoutStore.getState().weekly_plans.length===1);
-    assert.equal(await countPlans(),1);
-    assert.match(await text(),/Foundation B/);
-    assert.equal(await page.locator('.ask-card [data-kind=save]').count(),0);
-    assert.equal(await page.locator('.ask-saved').count(),1);
-    await pick('start');
-    await page.locator('.editor-toolbar').waitFor();
-    const active = () => page.evaluate(()=>WorkoutStore.getState().sessions.filter(s=>s.status==='active'));
-    assert.equal((await active())[0].name,'Foundation B');
-    assert.equal((await active())[0].exercises.length,4);
-    await action('minimize-editor');
+    assert.match(await text(),/What would you like to do with this exercise/);
     await newConversation();
-    assert.deepEqual(await page.locator('.ask-welcome [data-kind=topic]').allTextContents(),['Help me use the app']);
-    await pick('more');
-    await pick('topic','today');
-    assert.match(await text(),/partway through/);
-    assert.equal(await page.locator('.ask-card [data-kind=start]').count(),0);
-    await action('resume');
-    await page.locator('.editor-toolbar').waitFor();
-    await action('minimize-editor');
-    assert.equal((await active()).length,1);
-    await ctx.setOffline(false);
-    await page.evaluate(()=>WorkoutStore.sync());
-    await page.waitForFunction(()=>!WorkoutStore.getState().pending && !WorkoutStore.getState().syncing);
-    await page.evaluate(async()=>{
-      const session=WorkoutStore.getState().sessions.find(s=>s.status==='active');
-      const time=new Date().toISOString();
-      session.exercises[0].sets[0].completed=true;
-      session.exercises[0].sets[0].completed_at=time;
-      await WorkoutStore.save('session',{...session,status:'completed',ended_at:time});
-      await WorkoutStore.sync();
+    const input=page.getByRole('textbox',{name:'Ask Axo',exact:true});
+    const reply=page.locator('[data-axo-guide]');
+    const ask=async question=>{
+      await input.fill(question);
+      await input.press('Enter');
+      await page.locator('.ask-answer').getByText(question,{exact:true}).last().waitFor();
+      return reply.innerText();
+    };
+    const records=()=>page.evaluate(()=>{
+      const {weekly_plans,templates,sessions}=WorkoutStore.getState();
+      return {weekly_plans,templates,sessions};
     });
-    await newConversation();
-    await pick('topic','recap');
-    assert.match(await text(),/1 completed set across 1 exercise/);
-    await newConversation();
-    await pick('topic','today');
-    assert.match(await text(),/workout is|Up next/);
-    const today=await page.evaluate(()=>new Date().getDay());
-    const due=today===1?'Foundation A':today>=2 && today<=5?'Foundation C':'Foundation A';
-    assert.equal(await page.locator('.ask-card h2').innerText(),due);
-    await pick('detail');
-    await pick('slot');
-    await pick('more');
-    await pick('topic','sets');
-    assert.match(await text(),/one complete movement/);
-    await pick('history');
-    await page.locator('.ask-list [data-kind=open]').first().waitFor();
-    await page.locator('.ask-drawer [data-kind=new]').click();
-    await page.locator('.ask-welcome').waitFor();
-    await pick('topic','routine');
-    await pick('edit','goal');
-    await pick('goal','hypertrophy');
-    await pick('days','3');
-    await pick('equipment','yes');
-    await pick('download');
-    await page.locator('.ask-card').waitFor();
-    assert.match(await text(), /Push/);
-    await pick('start');
-    await page.locator('.editor-toolbar').waitFor();
-    assert.equal(await countPlans(),1);
-    assert.equal((await active())[0].name,'Push');
-    await action('minimize-editor');
+    const before=await records();
+    const model=[];
+    ctx.on('request',r=>{if(r.url().includes('/axo-search/'))model.push(r.url());});
+    await ctx.setOffline(true);
+    assert.match(await ask('I’m busy on Tuesday. What do I do?'),/Axo Pro/);
+    const explore=reply.getByRole('button',{name:'Explore Axo Pro'});
+    await reply.getByText('Axo Pro · Coming soon',{exact:true}).waitFor();
+    await explore.click();
+    await page.locator('[data-plan-card=axo]').getByText('Coming soon',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Close sheet'}).click();
+    await reply.getByRole('button',{name:'Show me how'}).click();
+    assert.match(await reply.innerText(),/original weekday.*Start workout/s);
+    assert.match(await reply.innerText(),/Open weekly plan.*Save assignment/s);
+    for(const question of ['Build me a workout plan','What should I do today?','Can you reschedule my Tuesday workout?','Choose a routine for me','I want to get stronger','How many reps should I do?','What should my RIR be?','Review my last workout','Explain goblet squat','Log my sets','Can the camera count my reps?']){
+      assert.match(await ask(question),/Axo Pro/,question);
+      assert(await explore.isVisible(),question);
+      assert.equal(await reply.locator('[data-kind=save],[data-kind=start],.ask-card').count(),0);
+    }
+    assert.deepEqual(model,[]);
+    assert.deepEqual(await records(),before);
+    for(const [question,pattern] of [
+      ['I’m busy on Tuesday. How do I move my workout to Friday?',/Save assignment/],
+      ['How do I edit a finished workout?',/Edit Workout/],
+      ['What is RIR?',/reps in reserve/i],
+      ['How do I log a set?',/checkmark/],
+      ['How do I open a new chat?',/speech bubble/],
+      ['Can I rename an Axo chat?',/Rename.*Save/s],
+      ['How do I pin a conversation?',/Pin.*top/s],
+      ['Where can I search old conversations?',/Search conversations/],
+      ['How do I delete several chats?',/Select chats.*confirm/s],
+      ['How do I change the weight?',/Which weight/],
+      ['How can I talk to Axo?',/microphone/],
+      ['Can I fix what it heard?',/edit any words/],
+      ['How do I make an exercise collection?',/Save Collection/],
+      ['Can I change the order?',/Tap Edit.*arrows/s],
+      ['How do I set up a weekly plan?',/Week of blank.*Open weekly plan/s],
+      ['How do I start a poll in my group?',/Poll.*Post to group/s],
+      ['How do I remove a picture from my workout post?',/Remove photo.*Keep the audiences/s]
+    ])assert.match(await ask(question),pattern,question);
+    assert.deepEqual(await records(),before);
+    await ctx.setOffline(false);
+    await page.evaluate(()=>{
+      const id='legacy-plan';
+      localStorage.setItem('workout.askAxo.v1',JSON.stringify({open:id,threads:[{id,topic:'routine',time:Date.now(),days:'3',goal:'strength',equipment:'yes',name:'Old plan',pinned:true,draft:'keep my draft'}]}));
+    });
+    await page.reload();await ready();await tab('axo');
+    assert.equal(await input.inputValue(),'keep my draft');
+    assert.match(await text(),/Get stronger.*3 days.*earlier conversation/s);
+    await page.evaluate(async()=>{
+      for(const kind of ['start','download','save','equipment','plan'])await WorkoutAskAxo.handle({kind,value:'yes'});
+    });
+    assert.deepEqual(await records(),before);
+    await ask('How do I start a workout?');
+    assert.match(await text(),/Get stronger.*Start Workout/s);
+    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('workout.askAxo.v1')).threads[0]);
+    assert.equal(saved.id,'legacy-plan');assert.equal(saved.name,'Old plan');assert(saved.pinned);
+    assert.equal(saved.topic,'guide');
     await page.locator('.ask-screen [data-action=settings]').click();
     await page.locator('[data-section=layout]').click();
     assert.equal(await page.locator('[data-setting=axoEnabled]').getAttribute('aria-label'),'Axo');
@@ -275,7 +181,7 @@ const {chromium} = require('playwright');
     await page.reload();
     await ready();
     assert.equal(await page.locator('.bottom-nav [aria-current=page]').getAttribute('data-tab'),'axo');
-    assert.equal((await active()).length,1);
+    assert.deepEqual(await records(),before);
     assert.deepEqual(errors,[]);
     console.log('Axo browser checks passed');
   } finally {

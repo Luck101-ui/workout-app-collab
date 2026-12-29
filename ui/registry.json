@@ -519,6 +519,8 @@
       "status": "catalogued",
       "sources": [
         "static/axo-guide.js",
+        "static/axo-language.js",
+        "static/ask-axo.js",
         "static/axo-replies.js",
         "static/onboarding.js",
         "static/setup-preview.js",
@@ -528,6 +530,9 @@
       "tests": [
         "tests/test_initial_configuration_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
+        "tests/test_axo_language.cjs",
+        "tests/test_axo_guide_retrieval_browser.cjs",
+        "tests/test_axo_local_search_browser.cjs",
         "tests/test_ask_axo_browser.cjs",
         "tests/test_context_help_retired_browser.cjs"
       ],

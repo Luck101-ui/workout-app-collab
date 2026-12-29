@@ -60,6 +60,12 @@ The manual page has search, subject sections, stable function links and the edit
 
 If the generator fails, fix the named source entry or add a justified binding, then regenerate. Do not silence a new non-obvious control with a generic explanation merely to pass the check. If a published explanation is wrong, correct the canonical entry, issue a new manual/app edition and republish the matching website copy. Preserve existing workout storage and queued changes.
 
+## Quick Help and the manual
+
+Quick Help uses the authored guide and a small set of direct manual answers. For example, the new conversation reply reads the “Start a new conversation” section of `screen.axo`. Edit its Markdown to change both surfaces. For a heading change, update the matching route in `frontend/static/axo-guide.js` and the browser checks together. These sections ship with the core and manual. They are separate from the independent guide edition below.
+
+Keep training decisions and requests to act on the user’s behalf outside Quick Help. Test an instruction such as “How do I move a workout?” beside a decision such as “I’m busy on Tuesday. What do I do?” Run `node tests/test_axo_language.cjs` and the `test_ask_axo_browser`, `test_axo_guide_retrieval_browser`, `test_axo_local_search_browser` and `test_axo_metric_help_browser` scripts after the web build. Check the actual controls in a disposable profile.
+
 ## Publishing Axo metric questions independently
 
 Edit the stable topic in `manual/axo-catalogue.json`. Each topic links to a canonical manual entry for its definition and supplies its location, how-to, missing-data guidance, search terms, related topics and contextual control IDs. The first manual paragraph supplies the definition unless the topic requests additional paragraphs. Reuse an existing topic ID when adding a search phrase. List intentionally shared search terms in `ambiguous` so the guide can ask the user to choose. Tours link to topic IDs. For an app task, use phrases people would type, the exact screen and button labels, short instructions, and a specific reason the option might be missing. Check each task through typing, browsing, a follow-up, a similar but distinct question, and offline reload. Pack any new feature-dependent answers with the release that provides the feature.

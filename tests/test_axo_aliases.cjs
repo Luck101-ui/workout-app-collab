@@ -1,10 +1,10 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {interpret,complete}=require('../static/axo-language.js');
+const {exercise,complete}=require('../static/axo-language.js');
 const I=require('../static/exercise-identity.js');
 const library=require('../seed_exercises.json');
 const {shared_keys}=require('../database/alias_sources.json');
-const question=(text,rows=library)=>interpret(text,null,rows);
+const question=(text,rows=library)=>exercise(text,rows);
 
 test('Axo identifies each supplied title and display choice and keeps shared terms ambiguous',()=>{
   for (const e of library) assert.equal(question(e.name).exerciseId,e.id,e.name);
@@ -29,7 +29,7 @@ test('a shared alias requires a choice even with an exact personal title or hidd
   assert.equal(complete('db rdl',library)[0],db.name);
   assert.equal(question('Explain gobelt squat').topic,'exercise');
   assert.equal(question('Explain plank').exerciseId,'ex-plank');
-  assert.equal(question('My next workout').topic,'today');
-  assert.equal(question('How do I use RIR?').term,'rir');
+  assert.deepEqual(question('My next workout'),{});
+  assert.deepEqual(question('How do I use RIR?'),{});
   assert.deepEqual(question('no'),{});
 });

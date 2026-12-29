@@ -44,6 +44,12 @@ const {chromium}=require('playwright');
     const broken=await p.evaluate(()=>{
       const {view,resolve}=WorkoutAxoGuide;
       return WorkoutAxoBank.topics.filter(t=>{
+        for(const [facet,examples] of Object.entries(t.examples)){
+          for(const text of examples){
+            const match=resolve(text,null,true);
+            if(match.id!==t.id||match.facet!==facet)return true;
+          }
+        }
         const found=resolve(t.title,null,true);
         return found?.id!==t.id ||
           ['meaning','how','where','missing'].some(facet=>!view({...found,facet}).lines[0]);
@@ -121,9 +127,9 @@ const {chromium}=require('playwright');
     await ask('Arrange the tabs');assert.match(await answer(),/six-dot handle/);
     await button('Open Navigation & layout');await p.locator('[data-groups-enabled]').waitFor();
     await p.locator('[data-action=settings-close]').click();
-    await ask('How do I delete this account?');await p.locator('[data-axo-guide]').getByText('These guide topics may help',{exact:true}).waitFor({timeout:30000});assert.match(await answer(),/Search the app manual/);
+    await ask('How do I delete this account?');await p.locator('[data-axo-guide] a[href*="#search="]').waitFor({timeout:30000});assert.match(await answer(),/Axo Pro/);
     await ask('unknown aardvark');assert.match(await answer(),/Search the app manual/);
-    await ask('What should I do today?');assert.equal(await p.locator('[data-axo-guide]:visible').count(),0);
+    await ask('What should I do today?');assert.match(await answer(),/Axo Pro/);
 
     await tab('start');
 

@@ -32,3 +32,7 @@ Tap an exercise to see its details, previous results and setup options.
 ## Add your own
 
 In Exercise Library, search for the exercise name. If nothing matches your search, tap Create exercise below the message to use your search as the starting name. Saved exercises become available when building templates or logging workouts.
+
+## Reorder a collection
+
+Open Exercises → Exercise Collections and tap the saved collection. Tap Edit. Use the arrows beside an exercise to move it up or down, then tap Save Collection.

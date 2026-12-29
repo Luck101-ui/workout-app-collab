@@ -1,25 +1,18 @@
 const assert=require('node:assert/strict');
-const {interpret,complete}=require('../frontend/static/axo-language.js');
+const {exercise,complete,boundary,subscription}=require('../frontend/static/axo-language.js');
 const exercises=[{name:'Goblet Squat',id:'g'},{name:'Bench Press (Dumbbell)',id:'db'},
   {name:'Bench Press (Barbell)',id:'bb'},{name:'Squat',archived:true,id:'old'}];
-const read=(text,context=null)=>interpret(text,context,exercises);
+const read=text=>exercise(text,exercises);
 assert.equal(read('Explain gobelt squat').exerciseId,'g');
 assert.equal(read('how do I do a db bench press?').exerciseId,'db');
 assert.deepEqual(read('bench press').candidates.sort(),['bb','db']);
 assert.deepEqual(complete('gobl',exercises),['Goblet Squat']);
-assert.equal(read('What is R.I.R.?').term,'rir');
-assert.equal(read('RPE').term,'rpe');
-assert.equal(read('What are sets?').topic,'sets');
-assert.equal(read('My last workout').topic,'recap');
-assert.equal(read('What should I do toady?').topic,'today');
-assert.equal(read('I do not want to build muscle').goal,undefined);
-assert.deepEqual(read('build muscle three days a week'),{topic:'routine',goal:'hypertrophy',days:'3'});
-const routine={topic:'routine',goal:'strength',days:'3'};
-assert.equal(read('Why?',routine).kind,undefined);
-assert.equal(read('yes',routine).value,'yes');
-assert.equal(read('no',routine).value,'other');
-assert.equal(read('why this plan?',{...routine,equipment:'yes'}).kind,'why');
-assert.deepEqual(read('Yes'),{});
-assert.deepEqual(read('buy some milk'),{});
-for(const text of ['delete all workouts','save weekly plan','start my workout','log my sets'])assert.equal(read(text).kind,undefined);
+assert.equal(subscription('Why Stats Pro?').plan,'stats');
+assert.equal(subscription('Which Pro plan fits me?').topic,'pro');
+for(const question of ['what should i do today','review my last workout','build muscle three days a week','can you make a weekly plan','how many reps should i do','im busy on tuesday what do i do','should i skip leg day','move my workout to friday','log my sets','how heavy should i lift']){
+  assert.equal(boundary(question)?.page,'referral',question);
+}
+for(const question of ['how do i move my workout from tuesday to friday','what is rir','how can i edit my last workout','how do i start a workout today','how can i add sets','which sets count','where do i find my plan']){
+  assert.equal(boundary(question),null,question);
+}
 console.log('Axo language checks passed');

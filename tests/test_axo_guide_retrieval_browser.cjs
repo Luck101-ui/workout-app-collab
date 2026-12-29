@@ -21,8 +21,8 @@ const cases=[
  ['What does RIR mean?','rir','meaning'],
  ['Where is the microphone for dictating my question?','dictate','where'],
  ['How do I add an exercise?','add-movement|create-exercise'],
- ['Can I buy a train ticket to Paris here?','suggestions'],
- ['What will the weather be tomorrow?','suggestions']
+ ['Can I buy a train ticket to Paris here?','referral'],
+ ['What will the weather be tomorrow?','referral']
 ];
 (async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'axo-guide-retrieval-'));
@@ -64,7 +64,7 @@ const cases=[
   const input=screen.getByRole('textbox',{name:'Ask Axo',exact:true});
   const send=async text=>{await input.fill(text);await input.press('Enter');};
   await send('What should I do today?');
-  await screen.locator('.ask-card h2').waitFor();
+  await screen.getByRole('button',{name:'Explore Axo Pro'}).waitFor();
   await chat.setOffline(true);
   const card=screen.locator('[data-axo-guide]');
   for(const prompt of ['Where do I start','Where to begin','Not sure where to start','How should I get started here?']){

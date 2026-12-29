@@ -316,6 +316,8 @@ html[data-appearance-theme=typewriter] .ask-footer > [data-plan=axo] strong {col
 [data-axo-guide] p {line-height:1.5;margin:0}
 [data-axo-guide] p + p {margin-top:.45rem}
 [data-guide-actions] {padding-top:.65rem}
+[data-guide-actions] > [data-plan=axo] {display:block;width:100%;min-height:44px;margin-top:.4rem}
+[data-guide-actions] > small {display:block;margin-top:.4rem;text-align:center;color:var(--muted)}
 [data-guide-actions] button.secondary {background:color-mix(in srgb, currentColor 9%, transparent);color:var(--text)}
 [data-guide-actions] button.secondary:active {background:color-mix(in srgb, currentColor 17%, transparent)}
 [data-guide-choices] {display:grid;gap:.4rem}

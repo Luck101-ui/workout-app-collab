@@ -7,23 +7,41 @@ location: "Axo"
 ---
 # Axo guide
 
-Axo Quick Help answers on your device. Look for the small sparkle beside Axo Pro. Tap anywhere on the row above the chat field to explore Axo Pro and keep your draft. Open “Which Pro plan fits me?” and choose a goal to see the matching plan and its current status. You can also ask that question in Quick Help or find it under +.
+Axo Quick Help is an on-device guide to using the app. Ask where a control is, how to use it, or what a recorded metric means. Quick Help does not choose your training, analyse your records or make changes. Personal training advice belongs to Axo Pro. Explore Axo Pro shows its current availability. Coming soon means the feature is still in preview. Your question stays in this conversation.
+
+Tap the Axo Pro row above the message field to view the plan and keep your draft. Ask “Which Pro plan fits me?” or find it under +. Tap the conversation background or swipe down to dismiss the keyboard.
 
 ## Dictate a question
 
 Tap the microphone in Axo. In the web app, tap again to load the optional English voice pack while online. When Voice ready appears, tap the microphone, allow access, and speak. Tap again to stop, or wait for the 30-second limit. Whisper transcribes on your device. Check the words in the draft and tap Send when ready. The cached pack can also work offline. Future Workout Local packages include the voice files.
 
-## Choose a routine
+## Edit a dictated question
 
-Type a question in Ask Axo or tap a suggestion. Tap the conversation background or swipe down to dismiss your device keyboard. Use + for more options. Try “I want to get stronger”, “three days a week”, “Explain goblet squat” or “What is RIR?”. The local guide recognises common questions and exercise names. Select a match if several movements share a name. Axo can use a goal from setup. Tap the summary bubble to review your answers. The pencil beside each answer lets you change it. Review the equipment, days and suggested workout. Both beginner plans use three days. For other schedules you can preview one workout. Everyday functional strength is included offline. Push / Pull / Legs needs a one-time download.
+Tap the draft beside the microphone to edit any words it got wrong. Nothing is sent until you tap Send.
 
-## Start or save
+## Start a new conversation
 
-Tap See my week and choose a day. Tap an exercise to expand its targets and description. Start workout opens just the selected session. Tap the bookmark and confirm Save plan to add the weekly plan to Training. A filled bookmark means you’re viewing a saved plan. Single workouts have no bookmark.
+In Axo, tap the three lines at the top left or swipe right from the left edge to open Conversations. Tap the speech bubble with a plus at the top right. Your previous chat stays in the list.
 
-## Return to a question
+## Rename a conversation
 
-Tap the three lines or swipe right from the left edge to open Conversations. Search by title or question. Hold a title for half a second, or choose Select chats from its options menu. Tap more titles to select them. The count includes selections hidden by search. Tap Delete and confirm to remove those conversations, or Cancel to leave selection. The row menu also lets you pin, rename or delete one conversation. Swipe left to close. In Conversations, tap the bubble with a plus at the top right to start a new conversation. Drafts and conversations stay on this device for this profile. Deleting a conversation leaves workouts and plans intact. Choose What should I do today? to find your ongoing session or the next scheduled workout. You can hide Axo in Settings → Navigation & layout.
+Open Conversations from the three lines in Axo. Tap the three dots beside the chat, choose Rename, enter a name and tap Save.
+
+## Pin a conversation
+
+Open Conversations from the three lines in Axo. Tap the three dots beside the chat and choose Pin to keep it at the top. Choose Unpin to put it back.
+
+## Find a conversation
+
+Open Conversations from the three lines in Axo. Type part of the title, a question or a draft in Search conversations, then tap a result. Conversations and drafts stay on this device for this profile.
+
+## Delete conversations
+
+Open Conversations from the three lines in Axo. Hold a chat for half a second or tap its three dots and choose Select chats. Tap the chats to remove, check the count, then tap Delete and confirm. The count includes selections hidden by search. Cancel leaves selection. Deleting chats keeps workouts and plans intact.
+
+## Show or hide Axo
+
+Open Settings → Navigation & layout and turn Axo on or off. Hiding the tab keeps your conversations.
 
 ## Help me use the app
 

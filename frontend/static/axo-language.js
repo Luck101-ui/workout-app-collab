@@ -45,39 +45,13 @@
       return [{e,score:10+Math.max(0,tokens.length-words.length)}];
     }).sort((a,b)=>Number(!!b.exact)-Number(!!a.exact)||a.score-b.score||a.e.name.localeCompare(b.e.name));
   }
-  function interpret(text,context={},exercises=[]) {
-    context=context||{};
+  function subscription(text) {
     const q=clean(text);
-    const words=q.split(' ');
-    const has=(...keys)=>keys.some(k=>words.some(w=>near(w,k)));
-    const routine=context.topic==='routine';
     const namedPlans=[...q.matchAll(/\b(axo|stats|social) pro\b/g)];
     if(namedPlans.length===1)return {topic:'pro',plan:namedPlans[0][1]};
     if(namedPlans.length || /\bpro (plans?|models?|tiers?|subscriptions?)\b|^(compare|explore) pro$/.test(q))return {topic:'pro'};
-    if (/^(yes( i have all of that)?|yeah|yep|i do|i have (it|everything|all of that)|no|nope|im missing equipment)$/.test(q) && routine) {
-      const yes=!/^(no|im missing)/.test(q);
-      if(context.goal && context.days && context.days!=='3'&&!context.tryOne)return yes?{kind:'single'}:{};
-      if(context.goal && context.days && !context.equipment)return {kind:'equipment',value:yes?'yes':'other'};
-    }
-    if(routine && context.goal && context.days && context.days!=='3' && /^(show me |try )?(one|a single) workout$/.test(q))return {kind:'single'};
-    if(context.equipment==='yes'&&routine&&/^(why|why this (plan|routine|workout))$/.test(q))return {kind:'why'};
-    if((routine&&context.equipment==='yes'||context.topic==='today') && /^(see |show |show me )?(my |the )?(week|set targets)$/.test(q))return {kind:'detail'};
-    if(/\b(rir|rpe|pr|pb|reps in reserve|personal (best|record)|warm ?up set|drop ?set)\b/.test(q)){
-      const term=/rir|reps in reserve/.test(q)?'rir':/rpe/.test(q)?'rpe':/warm/.test(q)?'warmup':/drop/.test(q)?'dropset':'pb';
-      return {topic:'term',term};
-    }
-    if (/\b(last workout|latest workout|last session|how did i do|workout summary|workout recap)\b/.test(q))return {topic:'recap'};
-    if (/\b(current exercise|this exercise|active exercise)\b/.test(q))return {topic:'exercise',active:true};
-    if (has('today','todays')||/^(whats next|what should i do|next workout|resume workout|my next workout)$/.test(q))return {topic:'today'};
-    const day=q.match(/\b(once|twice|one|two|three|four|five|six|seven|[1-7]\+?)(?: days?\b| times?\b|x\b|\s*(?:a|per) week|$)/);
-    const number=day && (parseInt(day[1])||({once:1,twice:2,one:1,two:2,three:3,four:4,five:5,six:6,seven:7})[day[1]]);
-    const days=number?String(number>=4?'4+':number):undefined;
-    const goal=has('strength','stronger','strong')?'strength':has('muscle','muscles','hypertrophy','mass')?'hypertrophy':
-      has('fitness','health','healthy','fitter')?'health':has('habit','consistent','consistency','beginner')?'consistency':undefined;
-    if((goal||days)&&!/\b(dont|not|cant|never|avoid|instead of)\b/.test(q))return {topic:'routine',goal,days};
-    if(has('routine','program','programme','workout')||words.some(w=>w!=='plank'&&near(w,'plan'))||/get started|new to lifting/.test(q))return {topic:'routine'};
-    if (/\b(sets?|reps?|repetitions?)\b/.test(q))return {topic:'sets'};
-    if (/^(explain (an |another )?exercise|exercises?|another exercise)$/.test(q))return {topic:'exercise'};
+  }
+  function exercise(text,exercises=[]) {
     const found=matches(text,exercises);
     if(found.length){
       // A typed name may be a shared alias, even when it is also a personal title.
@@ -89,8 +63,7 @@
     }
     return {};
   }
-  const prompts=['What should I do today?','Choose a routine for me','Get stronger','Build muscle','Build a habit',
-    'Improve general fitness','Explain an exercise','What are sets and reps?','What is RIR?','What is RPE?','What is a drop set?','Which Pro plan fits me?'];
+  const prompts=['Where do I start?','How do I log a set?','How do I add a widget?','What are sets and reps?','What is RPE?','What is a drop set?'];
   function complete(text,exercises,extra=[]) {
     const q=clean(text);
     if(!q)return [];
@@ -98,7 +71,42 @@
     if(q.length>=2)options.push(...matches(text,exercises,true).slice(0,3).map(m=>identity.displayName(m.e)));
     return [...new Set(options)].slice(0,3);
   }
-  const api={interpret,complete,terms};
+  // Classify the request before searching for similar words. Never return a command.
+  function boundary(q){
+    const referral=(reason,help)=>({page:'referral',reason,help});
+    const instruction=/\b(how (?:can i|do i|to|would i)|where|which (?:button|menu|screen)|show me how|steps to)\b/.test(q);
+    const controls=/\b(button|menu|screen|field|tap|click|press|open|setting|select)\b/.test(q);
+    const scheduling=/\b(busy|cant make|cannot make|cant train|unavailable|reschedule|schedule|move|skip|missed|conflict|clash|instead|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/.test(q);
+    const planning=/\b(plan|program(?:me)?|routine|split|workouts?|session|train(?:ing)?)\b/.test(q);
+    const personal=/\b(what (?:should|do|would|can) i do|what would you|what to do|do you think i|should i|should my|which .* for me|is it ok|advice|advise|recommend|suggest|best for me|help me decide|what do you think)\b/.test(q);
+    const prescription=/\b(what to train|workout for (?:me|today)|train (?:my|for)|how many (?:reps|sets) (?:for|to)|what weight (?:for|to)|how much (?:to|should i) lift|plan for me)\b/.test(q);
+    const optimization=/\b(best|ideal|optimal|better|enough|too much|too many)\b/.test(q) &&
+      /\b(reps?|sets?|rir|rpe|workouts?|exercises?|hypertrophy|training|protein|diet|routine)\b/.test(q);
+    const command=/^(?:(?:can|could|would|will) you |please |axo )*(?:make|write|build|plan|design|create|change|choose|pick|update|adjust|swap|move|reschedule|edit|rearrange|delete|remove|cancel|save|start|log|send|add)\b/.test(q);
+    const act=command && (/\b(you|for me|my|me)\b/.test(q) || /^(please|axo) /.test(q));
+    const advice=!controls && (personal || !instruction && (prescription || optimization));
+    const unavailable=/\b(barcode|watch face|garmin|translate|translation|pdf|email me)\b/.test(q) ||
+      /\bcamera\b/.test(q) && /\b(reps|count|watching|detect)\b/.test(q);
+    if(unavailable)return referral('unknown');
+    if(!controls && /\b(technique|proper form|my form|exercise science|muscle gain|lose weight|build muscle|get stronger|gain strength|improve my|stalled|plateau|injury|pain|sore|hurt|how to perform)\b/.test(q) &&
+       !/\b(record|log|chart|track)\b/.test(q))return referral('technique');
+    const conflict=!instruction && /\b(im busy|i am busy|busy on|cant make|cant train|conflict|clash|unavailable on)\b/.test(q);
+    if(scheduling && (advice||act||conflict) && !/\b(widget|tab|dashboard|screen|equipment|machine)\b/.test(q))
+      return referral('schedule','move-planned-day');
+    const review=/\b(recap|summari[sz]e|analy[sz]e|review my|how did i do|how am i doing|what did i|what was my|how much did i|(?:what is|whats) my (?:best|max|weight|rir|rpe|last|weekly|total))\b/.test(q);
+    if(!instruction && (review||/^(?:my )?(?:last|latest|previous) (workout|session)$/.test(q)))
+      return referral('review','past-session');
+    if(act){
+      const help=/\b(start|begin)\b/.test(q)&&planning?'start-workout':
+        /\b(log|record)\b/.test(q)&&/\b(sets?|reps?)\b/.test(q)?'log-set':undefined;
+      if(help||!planning)return referral('action',help);
+    }
+    const routine=planning && (act || /^(?:get|give|find|show|make|design|build|write|create) (?:me |a |an )|^i (?:want|need) (?:a |an )/.test(q));
+    const shortcut=/^(?:whats |what is )?(?:my )?(?:next workout|todays workout|whats next|.*days (?:a|per) week|build a habit|improve general fitness|explain an exercise)$/.test(q);
+    if(advice||routine||shortcut)return referral('training',planning?'weekly-schedule':undefined);
+    return null;
+  }
+  const api={subscription,exercise,complete,terms,boundary};
   if(typeof module!=='undefined')module.exports=api;
   else window.WorkoutAxoLanguage=api;
 })();
