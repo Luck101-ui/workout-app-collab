@@ -85,7 +85,9 @@ test('a preferred label survives a reopen, export and sync without changing exer
   assert.equal(store.exportData().exercise_display_labels[db.id],'DB RDL');
   const read=async (idb,ref)=> (await open(idb,ref,remote)).preferredLabel(db.id);
   assert.equal(await read(new IDBFactory(),labels),null);
-  assert.equal(await read(local,identity),null);
+  const historyOnly=identity.create({...catalogue,aliases:catalogue.aliases.filter(a=>a.scope==='historical')});
+  assert.equal(await read(local,historyOnly),null);
+  assert.equal(await read(local,identity),'DB RDL');
   assert.equal(await read(local,labels),'DB RDL');
   const reopened=await open(local,labels,remote);
   await reopened.save('exercise',{...db,name:'Personal movement'});
@@ -122,4 +124,30 @@ test('edition 2 qualifies verified names and protects personal names, archived v
   await store.save('exercise',{...prior,notes:'A queued change'});
   assert.equal(store.getState().outbox[0].entity.name,prior.name);
   assert.equal(store.getState().exercises.find(e=>e.id===bar.id).name,bar.name);
+});
+
+test('reviewed terms resolve to the right variants without becoming identity or source rules',()=>{
+  const find=q=>identity.candidates(q).map(e=>e.id).sort();
+  const variants=identity.variants('romanian_deadlift').map(e=>e.id).sort();
+  assert.deepEqual(find('RDL'),variants);
+  assert.deepEqual(find('Romanian deadlift'),variants);
+  assert.deepEqual(find(' DB–rdl '),[db.id]);
+  assert.deepEqual(find('bb RDL'),[bar.id]);
+  assert.deepEqual(find('smith RDL'),['ex-romanian-deadlift-smith-machine']);
+  assert.deepEqual(find('SLDL'),[...variants.filter(id=>id.includes('single-leg')),seed.find(e=>e.name.startsWith('Stiff Leg Deadlift')).id].sort());
+  assert.deepEqual(find('Air Squat'),[seed.find(e=>e.name==='Squat (Bodyweight)').id]);
+  assert.equal(find('PU').length,5);
+  assert.equal(find('RFESS').length,4);
+  assert.deepEqual(find('Box Jump Hieght'),[]);
+  assert.deepEqual(identity.candidates('Box Jump Hieght',{source:'strong'}).map(e=>e.id),['ex-box-jump']);
+  assert.deepEqual(identity.candidates('RDL',{source:'strong'}),[]);
+  assert.deepEqual(identity.candidates('DB RDL',{source:'strong'}),[]);
+  for (const a of catalogue.aliases) {
+    const e=identity.get(a.exercise_id);
+    assert.equal(identity.key(a.label),a.key);
+    const ids=identity.candidates(a.label,a.scope==='import'?{source:a.source}:{}).map(row=>row.id);
+    assert.ok(ids.includes(e.id));
+    if (a.scope==='display') assert.deepEqual(ids,[e.id]);
+    if (a.scope!=='historical') assert.equal(identity.resolve({...e,name:a.label}),null);
+  }
 });

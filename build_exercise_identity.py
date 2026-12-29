@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent
 SEEDS = ROOT / 'database' / 'seeds'
 REFERENCE = SEEDS / 'exercise_identity.json'
 VERSIONS = SEEDS / 'exercise_identity_versions.json'
+REVIEW = ROOT / 'database' / 'alias_sources.json'
 
 
 def text(value):
@@ -74,6 +75,42 @@ def validate(data, seeds):
             require(displayed.setdefault(key, ident) == ident, 'Ambiguous display alias ' + label)
 
 
+def validate_review(data, review):
+    """Keep the attribution ledger out of runtime storage, with stable source IDs on the device."""
+    require(review['edition'] == data['version'], 'Alias review and catalogue editions differ')
+    sources = review['sources']
+    require(set(sources) == {a['source'] for a in data['aliases']},
+            'Missing or unused alias source')
+    for key, source in sources.items():
+        ref = source['reference']
+        require(text(key) and text(source['term']) and text(source['note']) and
+                (ref in ('database/seeds/exercise_identity_versions.json', 'frontend/static/import-catalogue.json')
+                 or re.fullmatch(r'https://[^/\s]+/\S*', ref)), 'Invalid alias source ' + key)
+
+    # A common abbreviation may be safe for search, even if one variant once
+    # held the unqualified name. Only the original ID can use that history.
+    public = {lookup_key(e['name']): {e['id']} for e in data['exercises']}
+    displays = set()
+    imports = set()
+    for alias in data['aliases']:
+        ident, key = alias['exercise_id'], alias['key']
+        require(alias['locale'] == 'en', 'Review shared keys separately before adding a locale')
+        if alias['scope'] == 'import':
+            candidate = (alias['source'], key, ident)
+            require(candidate not in imports, 'Duplicate import candidate ' + key)
+            imports.add(candidate)
+            continue
+        require(alias['source'] != 'strong', 'Strong labels require import scope')
+        ids = public.setdefault(key, set())
+        require(ident not in ids, 'Repeated lookup key for the same exercise ' + key)
+        ids.add(ident)
+        if alias['scope'] == 'display':
+            displays.add(key)
+    shared = {key for key, ids in public.items() if len(ids) > 1}
+    require(not shared & displays, 'Display label is also a candidate for another exercise')
+    require(sorted(shared) == review['shared_keys'], 'Review changed shared alias keys')
+
+
 def digest(data):
     stable = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     return hashlib.sha256(stable.encode()).hexdigest()
@@ -86,6 +123,7 @@ def main():
     data = json.loads(REFERENCE.read_text())
     seeds = json.loads((SEEDS / 'seed_exercises.json').read_text())
     validate(data, seeds)
+    validate_review(data, json.loads(REVIEW.read_text()))
     additions = [e for e in seeds if e['id'] in ADDITION_IDS]
     require(len(additions) == len(ADDITION_IDS) == len(set(ADDITION_IDS)), 'Invalid catalogue additions')
     versions = json.loads(VERSIONS.read_text())

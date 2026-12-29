@@ -28,6 +28,8 @@ In the web app, open Settings → Data & sync → Update App to retry a failed u
 
 The [exercise identity catalogue](database/README.md#supplied-exercise-identity) links 356 exercises to families and equipment offline. Equipment labels distinguish variations such as Romanian Deadlift (Barbell), (Cable) and (Trap Bar). Older workout names and personal edits stay intact. Six built-in collections remain. Bodybuilding is still available as a training goal. The 66 historical labels protect existing exercise records. They do not populate the optional display menu.
 
+The [offline alias reference](database/README.md#alias-scopes) covers all 356 built-in exercises. Each name has a scope and a source. The reference distinguishes shared search terms such as RDL from variant-specific choices such as DB RDL. Search and editor integration are pending.
+
 In Muscle Mapping, open an exercise to check its movement assumptions and sources. The [guidance supplement](attribution/README.md#exercise-guidance-310) covers six Olympic lifts and eight additional variants. Olympic lifting proposals assume technique or power work. They show the muscles involved and leave working-set credit at zero unless you change it. Choose Later when the setup or available targets leave a decision open.
 
 Use `npm run build:web` for a browser preview and `npm run test:web` for focused checks. The [release policy](SOURCE_CONTROL.md) makes the web app the default destination during owner-authorized tasks. Updating Workout Local requires a separate request. A browser update does not sync workouts with the iPhone database.

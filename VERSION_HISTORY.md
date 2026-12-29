@@ -690,3 +690,11 @@ Core, manual and worker use `20261229-axo-dictation-1`. Optional viewer `2026121
 The guide covers 80 topics with written definitions, locations, instructions and troubleshooting. The local MiniLM index routes 777 phrases to specific answers. Getting-started questions open a workout explanation or a six-step tour. Related topics, targeted clarification questions and manual search help readers continue. The v2 help channel pairs each catalogue edition with its own search index. Older shells retain their v1 channel and model pack.
 
 Core, worker and manual use `20261229-guide-catalogue-3`; the optional viewer uses `20261219-shared-periods-viewer-1`. Web schema 8 and native schema 7 remain compatible. The web and UI gates, 16 held-out questions, end-to-end workout tour, contextual help, cold offline reload, native asset comparison and disposable v380 upgrade with queued edit replay passed. This checkpoint precedes web deployment. Owner operations records the observed release and backup verification. Physical iPhone acceptance remains pending.
+
+## v382 · 29 December 2026 · Offline exercise aliases
+
+Exercise identity edition 3 covers 356 exercises with 552 eligible display names, 1,674 search associations, 51 Strong source associations and all 66 earlier titles. The source ledger records reviewed terminology and 193 shared keys. The catalogue keeps equipment, unilateral variants and tracking distinct. This phase supplies data for later search, editor and importer integration. Existing importer rules, exercise names and user choices are unchanged.
+
+Core, manual and worker use `20261229-exercise-aliases-1`. Optional viewer `20261219-shared-periods-viewer-1`. Web schema 8 and native schema 7 are unchanged. Web and UI checks, nine disposable browser suites and 33 native tests passed. Tests covered a v381 upgrade with queued edits and an active session, offline label persistence, a resumed Strong draft and an interrupted edition 2 SQLite upgrade with rollback, retry and complete package comparison. The broader suite met its baseline with 55 known JavaScript failures and one Python skip.
+
+Source checkpoint precedes private web publication. The owner operations guide records observed publication and backup verification. No device installation or Apple upload.

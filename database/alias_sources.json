@@ -1,0 +1,1891 @@
+{
+  "edition": 3,
+  "reviewed": "2026-12-29",
+  "sources": {
+    "acefitness-barbell-hip-thrust-bht": {
+      "reference": "https://www.acefitness.org/continuing-education/certified/november-2019/7403/understanding-the-barbell-hip-thrust/",
+      "term": "Barbell hip thrust (BHT)",
+      "note": "Short name specific to the barbell variation."
+    },
+    "acefitness-front-plank": {
+      "reference": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/",
+      "term": "Front plank",
+      "note": "The front name distinguishes a standard plank from a side plank."
+    },
+    "acefitness-incline-chest-press": {
+      "reference": "https://www.acefitness.org/resources/everyone/exercise-library/25/incline-chest-press/",
+      "term": "Incline Chest Press",
+      "note": "The dumbbells distinguish the variant from the incline machine."
+    },
+    "acefitness-supinated-underhand-grip": {
+      "reference": "https://www.acefitness.org/continuing-education/prosource/february-2016/5799/ace-technique-series-chin-ups/",
+      "term": "supinated (underhand) grip",
+      "note": "The chin-up grip is underhand. Keep assistance and load distinct."
+    },
+    "ahc-standing-heel-raises": {
+      "reference": "https://ahc.aurorahealthcare.org/FYWB/x08332r144.pdf#page=1",
+      "term": "Standing heel raises",
+      "note": "Alternate wording qualified by the catalogue implement."
+    },
+    "anytimefitness-standing-cable-row": {
+      "reference": "https://www.anytimefitness.com/blog/cable-machine-exercises",
+      "term": "Standing cable row",
+      "note": "Keep standing and seated cable rows distinct."
+    },
+    "apexfitness-tib-raises": {
+      "reference": "https://www.apexfitness.com/blogs/apex-ecosystem-learn/tibialis-raises",
+      "term": "Tib raises",
+      "note": "Shorthand refers to lifting the forefoot."
+    },
+    "aspireathletics-supine-leg-raise": {
+      "reference": "https://aspireathletics.ca/exercises/supine-leg-raise/",
+      "term": "Supine Leg Raise",
+      "note": "Supine specifies lying on the back."
+    },
+    "assets-hspu": {
+      "reference": "https://assets.crossfit.com/pdfs/seminars/CFJ_level2_trainingguide.pdf#page=60",
+      "term": "HSPU",
+      "note": "Abbreviation for the inverted press. No depth or kipping standard is implied."
+    },
+    "assets-kbs": {
+      "reference": "https://assets.crossfit.com/pdfs/seminars/CFJ_level2_trainingguide.pdf#page=60",
+      "term": "KBS",
+      "note": "Common training abbreviation. No swing height is implied."
+    },
+    "barbend-bayesian-curl": {
+      "reference": "https://barbend.com/bayesian-curl/",
+      "term": "Bayesian curl",
+      "note": "Dropping cable is useful for search."
+    },
+    "barbend-scott-curl": {
+      "reference": "https://barbend.com/news/3-ways-samson-dauda-preacher-curls/",
+      "term": "Scott curl",
+      "note": "Scott is a historical preacher curl name. The term can refer to a particular bench angle, so only the documented EZ bar version is offered for display."
+    },
+    "barbend-wide-grip-seated-cable-row": {
+      "reference": "https://barbend.com/seated-cable-row/",
+      "term": "Wide-grip seated cable row",
+      "note": "Retain width, seated posture and cable on display."
+    },
+    "betterbodyacademy-decline-barbell-chest-press": {
+      "reference": "https://www.betterbodyacademy.com/trainingchest/category/CHEST%202",
+      "term": "Decline Barbell Chest Press",
+      "note": "Retain bench angle and implement."
+    },
+    "biggerfasterstronger-hex-bar": {
+      "reference": "https://biggerfasterstronger.com/blogs/news/dominate-with-the-hex-bar-deadlift",
+      "term": "Hex bar",
+      "note": "Hex bar is a name for the implement. Require Romanian or RDL to distinguish a conventional trap bar deadlift."
+    },
+    "blastworkout-hammer-grip-pull-up": {
+      "reference": "https://blastworkout.app/en/guides/exercise-directory/back/close-grip-pull-up/",
+      "term": "Hammer grip pull up",
+      "note": "The source also specifies a narrower grip, so use only for search."
+    },
+    "blog-hanging-windscreen-wiper": {
+      "reference": "https://blog.dynamofitness.com.au/exercise-archives/hanging-windscreen-wiper",
+      "term": "Hanging Windscreen Wiper",
+      "note": "Regional spelling for the hanging wiper."
+    },
+    "bodi-side-bridge": {
+      "reference": "https://www.bodi.com/blog/?p=110814",
+      "term": "Side bridge",
+      "note": "Side bridge describes the static exercise. Hip dips are a separate entry."
+    },
+    "bodycraft-lat-pull-down": {
+      "reference": "https://www.bodycraft.com/media/product_custom_files/e/x/exercisebook.pdf#page=32",
+      "term": "Lat pull down",
+      "note": "Split the compound word without changing equipment."
+    },
+    "bodytone-quad-extension": {
+      "reference": "https://www.bodytone.eu/wp-content/uploads/2022/07/Catalogo_Bold_ENG-1-fusionado-2.pdf#page=46",
+      "term": "Quad extension",
+      "note": "The alternative name identifies the quadriceps machine."
+    },
+    "boxrox-cable-french-press": {
+      "reference": "https://www.boxrox.com/3-top-cable-exercises-for-jacked-arms/",
+      "term": "Cable French press",
+      "note": "French press can imply other setups. Keep cable and overhead context."
+    },
+    "bretcontreras-nordic-ham-curl": {
+      "reference": "https://bretcontreras.com/nordic-ham-curl-staple-exercise-athletes/",
+      "term": "Nordic ham curl",
+      "note": "The reverse Nordic is a separate movement."
+    },
+    "britishweightlifting-c-j": {
+      "reference": "https://britishweightlifting.org/wp-content/uploads/2026/11/2026-annual-report-and-accounts-280926152904.pdf#page=3",
+      "term": "C&J",
+      "note": "Lifting shorthand omits the implement. Keep the barbell in the preferred label."
+    },
+    "burnfit-barbell-floor-chest-press": {
+      "reference": "https://burnfit.io/en/library/barbell-floor-chest-press/",
+      "term": "Barbell Floor Chest Press",
+      "note": "The floor and barbell remain explicit."
+    },
+    "burnthefatinnercircle-reverse-dips": {
+      "reference": "https://www.burnthefatinnercircle.com/public/Bench-Dips.cfm",
+      "term": "Reverse Dips",
+      "note": "Keep the bodyweight qualifier as bench dips can be loaded."
+    },
+    "calisthenics-bodyweight-row": {
+      "reference": "https://calisthenics.com/exercise/australian-pull-up/",
+      "term": "Bodyweight row",
+      "note": "The source describes a horizontal row. Ring rows remain a separate entry."
+    },
+    "calisthenics-kneeling-quad-extension": {
+      "reference": "https://calisthenics.com/exercise/reverse-nordic-curl/",
+      "term": "kneeling quad extension",
+      "note": "The kneeling quad movement is distinct from the hamstring curl."
+    },
+    "calisthenics-sliding-hamstring-curl": {
+      "reference": "https://calisthenics.com/exercise/sliding-hamstring-curl/",
+      "term": "Sliding hamstring curl",
+      "note": "The sliding setup distinguishes this from a machine curl."
+    },
+    "calisthenics-wide-pull-up": {
+      "reference": "https://calisthenics.com/exercise/wide-pull-up/",
+      "term": "Wide pull-up",
+      "note": "Shorter name for a wide grip."
+    },
+    "canalisystem-knee-extension": {
+      "reference": "https://www.canalisystem.com/wp-content/uploads/2024/10/5_ENG_leg_extension_scheda_tecnica.pdf#page=1",
+      "term": "Knee extension",
+      "note": "The machine isolates extension at the knee."
+    },
+    "catalogue-1": {
+      "reference": "database/seeds/exercise_identity_versions.json",
+      "term": "Edition 1",
+      "note": "Exact previous titles qualify a compatible saved ID only."
+    },
+    "catalogue-2": {
+      "reference": "database/seeds/exercise_identity_versions.json",
+      "term": "Edition 2",
+      "note": "Editorial wording based on the approved name, including equipment order, singulars, plurals, word spacing and spelling."
+    },
+    "catalystathletics-bench-row": {
+      "reference": "https://www.catalystathletics.com/exercise/807/Bench-Row/",
+      "term": "Bench row",
+      "note": "The supported barbell version distinguishes the bench row from supported machine and dumbbell variants."
+    },
+    "catalystathletics-org-full-clean": {
+      "reference": "https://catalystathletics-org.catalystathletics.com/exercise/67/Power-Clean/",
+      "term": "Full Clean",
+      "note": "Full can imply a particular catch depth."
+    },
+    "catalystathletics-org-hyperextension": {
+      "reference": "https://catalystathletics-org.catalystathletics.com/exercise/425/Back-Extension-Hyperextension/",
+      "term": "Hyperextension",
+      "note": "Established alternative name for the supported back extension."
+    },
+    "catalystathletics-side-raise": {
+      "reference": "https://www.catalystathletics.com/exercise/825/Dumbbell-Lateral-Raise/",
+      "term": "Side raise",
+      "note": "Use the side-raise name for the matching implement. Lateral fly stays in search."
+    },
+    "catalystathletics-side-raise-2": {
+      "reference": "https://www.catalystathletics.com/exercise/825/Dumbbell-Lateral-Raise/",
+      "term": "Side raise",
+      "note": "Use side for lateral while retaining cable resistance and the lying position."
+    },
+    "catalystathletics-stiff-legged-deadlift": {
+      "reference": "https://www.catalystathletics.com/exercise/86/Stiff-Legged-Deadlift-SLDL/",
+      "term": "Stiff-legged deadlift",
+      "note": "SLDL can also denote a single leg deadlift. Keep it as a search term."
+    },
+    "catalystathletics-tricep-pressdown": {
+      "reference": "https://www.catalystathletics.com/exercise/911/Tricep-Pushdown/",
+      "term": "Tricep pressdown",
+      "note": "No grip, attachment or arm count is implied."
+    },
+    "cdn-banded-face-pull": {
+      "reference": "https://cdn.muscleandstrength.com/exercises/banded-face-pull",
+      "term": "Banded Face Pull",
+      "note": "Keep the band qualifier without requiring a particular stance."
+    },
+    "cdn-one-arm-machine-row": {
+      "reference": "https://cdn.muscleandstrength.com/exercises/one-arm-machine-row.html",
+      "term": "One-arm machine row",
+      "note": "One arm identifies the unilateral machine row."
+    },
+    "cdn-single-leg-extension": {
+      "reference": "https://cdn.muscleandstrength.com/exercises/single-leg-extension.html",
+      "term": "Single leg extension",
+      "note": "Preserve the single-leg qualifier and machine."
+    },
+    "changingshape-single-arm-cable-fly": {
+      "reference": "https://www.changingshape.com/exercises/armcablefly1a",
+      "term": "Single Arm Cable Fly",
+      "note": "One arm denotes the single-arm cable fly."
+    },
+    "coachrx": {
+      "reference": "https://intercom.help/coachrx/en/articles/18464471-smart-exercise-recognition-abbreviations-coachrx-understands",
+      "term": "DB RDL, DB RFESS",
+      "note": "Combine a documented exercise abbreviation with an explicit implement. Preserve the variant."
+    },
+    "coachweb-one-arm-at-a-time": {
+      "reference": "https://www.coachweb.com/tricep-exercises/6053/how-to-do-an-overhead-dumbbell-tricep-extension",
+      "term": "one arm at a time",
+      "note": "The dumbbell and overhead qualifiers retain the setup."
+    },
+    "concept2-erg": {
+      "reference": "https://www.concept2.com/blog/what-is-the-erg",
+      "term": "erg",
+      "note": "The erg nickname spans machines. A RowErg is a model and is only a discovery term."
+    },
+    "concept2-rowerg": {
+      "reference": "https://www.concept2.com/ergs/rowerg",
+      "term": "RowErg",
+      "note": "Concept2 uses this product name for a rowing machine. Keep brand-specific terms in discovery."
+    },
+    "concept2-skierg": {
+      "reference": "https://www.concept2.com/ergs/skierg",
+      "term": "SkiErg",
+      "note": "Joined spelling used by the manufacturer. The trainer description is broader."
+    },
+    "crazybulk-seated-side-raise": {
+      "reference": "https://crazybulk.com/blogs/training-recovery/perfect-dumbbell-lateral-raise/",
+      "term": "Seated side raise",
+      "note": "Side raise is an alternative name for a lateral raise. Keep the seated setup."
+    },
+    "criticalbody-concentrated-curls": {
+      "reference": "https://criticalbody.com/dumbbell-concentration-curls/",
+      "term": "concentrated curls",
+      "note": "An alternative inflection for the braced curl."
+    },
+    "criticalbody-crucifix-curls": {
+      "reference": "https://criticalbody.com/overhead-high-cable-curl/",
+      "term": "Crucifix curls",
+      "note": "Nicknames can imply a double-arm setup. Preserve cable position in the alternate title."
+    },
+    "crossfit-single-leg-squat": {
+      "reference": "https://www.crossfit.com/essentials/the-single-leg-squat",
+      "term": "Single-leg squat",
+      "note": "A pistol is a single-leg squat, but other single-leg styles exist."
+    },
+    "crossfit-split-jerk": {
+      "reference": "https://www.crossfit.com/essentials/foundational-movement-jerk-what-is-a-jerk",
+      "term": "Split jerk",
+      "note": "The split is one possible receiving stance. The supplied jerk does not require it."
+    },
+    "dgathlete-triceps-bench-dips": {
+      "reference": "https://www.dgathlete.com/tricep-dips",
+      "term": "Triceps Bench Dips",
+      "note": "The bench and bodyweight distinguish loaded or suspended dips."
+    },
+    "dictionary-jogging": {
+      "reference": "https://dictionary.cambridge.org/dictionary/english/jogging",
+      "term": "Jogging",
+      "note": "Pace-specific running terms belong in discovery."
+    },
+    "dictionary-press-up": {
+      "reference": "https://dictionary.cambridge.org/dictionary/english/push-up",
+      "term": "Press-up",
+      "note": "Use the British spelling with all the original qualifiers."
+    },
+    "download-french-press": {
+      "reference": "https://download.bowflex.com/supportdocs/OM/Bowflex/BFX_Conquest_OM_RevA_web.pdf#page=31",
+      "term": "French press",
+      "note": "Similar names occur on lying extensions. Confirm the overhead position."
+    },
+    "dumbbellsworkouts-dumbbell-floor-chest-press": {
+      "reference": "https://www.dumbbellsworkouts.com/exercises/chest/dumbbell-floor-chest-press/",
+      "term": "Dumbbell Floor Chest Press",
+      "note": "The floor and dumbbells remain explicit."
+    },
+    "equipment": {
+      "reference": "https://modernathletics.com/courses/foundations/lessons/strength-training-basics/topic/how-to-read-programs/",
+      "term": "BB, DB, KB, BW",
+      "note": "Abbreviate the stated implement. No load or number of implements is inferred."
+    },
+    "ericcressey-low-to-high-cable-lift": {
+      "reference": "https://ericcressey.com/exercise-of-the-week-standing-low-to-high-cable-lift/",
+      "term": "Low-to-High Cable Lift",
+      "note": "Retain the upward path without specifying stance."
+    },
+    "erikakehrwaldfitness-ohp": {
+      "reference": "https://www.erikakehrwaldfitness.com/exercise-library/barbell-overhead-press",
+      "term": "OHP",
+      "note": "Strict, military and standing can imply a specific stance or technique."
+    },
+    "erikakehrwaldfitness-ohp-2": {
+      "reference": "https://www.erikakehrwaldfitness.com/exercise-library/barbell-overhead-press",
+      "term": "OHP",
+      "note": "The general overhead press abbreviation is shared with barbell."
+    },
+    "exercisebikeshop-fan-bike": {
+      "reference": "https://www.exercisebikeshop.co.uk/air-bikes",
+      "term": "fan bike",
+      "note": "Assault is also a product name. Keep it out of preferred labels."
+    },
+    "exercises-rope-crunch": {
+      "reference": "https://www.exercises.com.au/rope-crunch/",
+      "term": "Rope Crunch",
+      "note": "A rope is one possible attachment. The torso position may also vary."
+    },
+    "experiencelife-weighted-abdominal-crunch": {
+      "reference": "https://experiencelife.lifetime.life/article/the-dumbbell-complex-workout/",
+      "term": "weighted abdominal crunch",
+      "note": "Keep external loading explicit."
+    },
+    "fisherdemirov-anti-rotation-press": {
+      "reference": "https://www.fisherdemirov.com.au/exercises/pallof-press/",
+      "term": "Anti-rotation press",
+      "note": "Retain the half-kneeling stance and cable."
+    },
+    "fisherdemirov-anti-rotation-press-2": {
+      "reference": "https://www.fisherdemirov.com.au/exercises/pallof-press/",
+      "term": "Anti-rotation press",
+      "note": "Keep the implement visible. A half-kneeling option has its own record."
+    },
+    "fitbod-cable-shoulder-press": {
+      "reference": "https://fitbod.me/workouts/beginner-workouts-with-cable-machines-to-build-strength",
+      "term": "Cable Shoulder Press",
+      "note": "The shoulder press title and overhead press abbreviation retain cable resistance."
+    },
+    "fitbod-running-plank": {
+      "reference": "https://fitbod.me/exercises/Mountain-climber",
+      "term": "Running Plank",
+      "note": "Name for the alternating plank movement."
+    },
+    "fitliferegime-high-to-low-cable-crossover": {
+      "reference": "https://fitliferegime.com/cable-crossover",
+      "term": "High to low cable crossover",
+      "note": "Crossing the hands can vary. Retain the high-to-low direction."
+    },
+    "fitness-exercise-bike": {
+      "reference": "https://www.fitness.org.uk/equipment/exercise-bike.html",
+      "term": "Exercise bike",
+      "note": "Indoor cycling can refer to a class or a different type of bike."
+    },
+    "fitnessai-narrow-grip-pull-up": {
+      "reference": "https://www.fitnessai.com/exercise/narrow-grip-pull-up",
+      "term": "Narrow Grip Pull Up",
+      "note": "Narrow denotes the close grip."
+    },
+    "fitnessgiant-elliptical-cross-trainer": {
+      "reference": "https://www.fitnessgiant.com/ellipticals.html",
+      "term": "Elliptical Cross Trainer",
+      "note": "Cross trainer alone is broader than elliptical equipment."
+    },
+    "fitnessinstitute-seated-tricep-dip-machine": {
+      "reference": "https://fitnessinstitute.com.au/seated-dip/",
+      "term": "Seated tricep dip machine",
+      "note": "The machine and seated posture remain in the full name."
+    },
+    "fitnessvolt-cyclist-squat": {
+      "reference": "https://fitnessvolt.com/HEELS-ELEVATED-GOBLET-SQUATS/",
+      "term": "Cyclist squat",
+      "note": "Cyclist squats can imply a narrower stance. Keep the term out of display choices."
+    },
+    "fitnessvolt-penguin-taps": {
+      "reference": "https://fitnessvolt.com/PENGUIN-TAPS-GUIDE/",
+      "term": "Penguin taps",
+      "note": "Both nicknames refer to alternating lateral heel touches."
+    },
+    "fitour-aerobic-dance": {
+      "reference": "https://www.fitour.com/sites/default/files/PrimaryGroupExercise.pdf#page=55",
+      "term": "aerobic dance",
+      "note": "A class format within the broader activity."
+    },
+    "fitsociety-pike-press": {
+      "reference": "https://www.fitsociety.nl/fitness-oefeningen/schouders/pike-press",
+      "term": "Pike Press",
+      "note": "Bodyweight shoulder press from a pike position."
+    },
+    "fortabo-captain-s-chair-straight-leg-raise": {
+      "reference": "https://fortabo.com/en/exercises/captain-s-chair-straight-leg-raise/",
+      "term": "Captain's Chair Straight Leg Raise",
+      "note": "A straight leg distinguishes this from the knee raise."
+    },
+    "freedomfitnessequipment-vertical-knee-raise": {
+      "reference": "https://freedomfitnessequipment.com/products/hammer-strength-vertical-knee-raise-captains-chair-vkr",
+      "term": "Vertical Knee Raise",
+      "note": "VKR can refer to the station itself. Preserve bent knees."
+    },
+    "frenchfitness-hip-abductor": {
+      "reference": "https://frenchfitness.com/products/french-fitness-shasta-inner-outer-thigh-machine-new",
+      "term": "Hip abductor",
+      "note": "The leg moves outward. Use the machine direction rather than its combined station name."
+    },
+    "frenchfitness-hip-adductor": {
+      "reference": "https://frenchfitness.com/products/french-fitness-shasta-inner-outer-thigh-machine-new",
+      "term": "Hip adductor",
+      "note": "The leg moves inward. Use the machine direction rather than its combined station name."
+    },
+    "garagegymrevisited-squat-clean": {
+      "reference": "https://garagegymrevisited.com/clean-and-snatch/",
+      "term": "Squat Clean",
+      "note": "Catch depth can differ from a generic clean."
+    },
+    "gegnsgym-dumbbell-russian-twist": {
+      "reference": "https://gegnsgym.com/exercise/dumbbell-russian-twist/",
+      "term": "Dumbbell Russian Twist",
+      "note": "The exercise uses a seated twist and a dumbbell. Other weighted versions also exist."
+    },
+    "generationiron-side-lateral-raise": {
+      "reference": "https://generationiron.com/side-cable-laterals/",
+      "term": "Side lateral raise",
+      "note": "Keep the implement with this alternative lateral raise name."
+    },
+    "goodrx-overhand-grip": {
+      "reference": "https://www.goodrx.com/well-being/movement-exercise/chin-up-vs-pull-up",
+      "term": "overhand grip",
+      "note": "Grip terminology helps discovery but the catalogue does not require an explicit grip."
+    },
+    "gravitus-machine-row": {
+      "reference": "https://gravitus.com/guides/exercises/machine-row/",
+      "term": "Machine row",
+      "note": "This abbreviated gym term can also be interpreted as a cardio rower or another row setup."
+    },
+    "gym-neutral-grip-curl": {
+      "reference": "https://gym.co.my/exercises/hammer-curl/",
+      "term": "Neutral-grip curl",
+      "note": "The implement keeps the neutral-grip variant distinct."
+    },
+    "gymdesk-stepmill": {
+      "reference": "https://gymdesk.com/blog/cardio-equipment-machines-gyms-need",
+      "term": "Stepmill",
+      "note": "A revolving staircase is a particular kind of climber."
+    },
+    "gymkc-cable-hip-extension": {
+      "reference": "https://gymkc.org/en/exercise/cable-glute-kickback/",
+      "term": "Cable hip extension",
+      "note": "Hip extension specifies the glute exercise. A cable kickback can also refer to the triceps."
+    },
+    "gymkc-hanging-knee-tuck": {
+      "reference": "https://gymkc.org/en/exercise/hanging-knee-raise/",
+      "term": "Hanging knee tuck",
+      "note": "The flexed knee distinguishes the leg-raise variation."
+    },
+    "gymkc-hip-extension-machine": {
+      "reference": "https://gymkc.org/en/exercise/lever-standing-hip-extension/",
+      "term": "Hip extension machine",
+      "note": "Hip extension machines vary. Keep the broader term for discovery."
+    },
+    "gymkc-kneeling-rope-crunch": {
+      "reference": "https://gymkc.org/en/exercise/cable-kneeling-crunch/",
+      "term": "Kneeling rope crunch",
+      "note": "The handle is unspecified, so rope terms stay in search."
+    },
+    "gymkc-lat-pushdown": {
+      "reference": "https://gymkc.org/en/exercise/cable-straight-arm-pulldown/",
+      "term": "Lat pushdown",
+      "note": "These terms can refer to a cable pullover or a straight arm pulldown. Keep both candidates available."
+    },
+    "gymkc-machine-overhead-press": {
+      "reference": "https://gymkc.org/en/exercise/machine-shoulder-press/",
+      "term": "Machine overhead press",
+      "note": "The machine distinguishes this from the other overhead press variants."
+    },
+    "gymkc-slant-board-sit-up": {
+      "reference": "https://gymkc.org/en/exercise/decline-sit-up/",
+      "term": "Slant board sit-up",
+      "note": "The declined board supports the movement."
+    },
+    "gymnastgem-l-support": {
+      "reference": "https://gymnastgem.com/gymnastics-moves/",
+      "term": "L-support",
+      "note": "The support position is a static hold."
+    },
+    "gymvault-sled-leg-press": {
+      "reference": "https://gymvault.co/equipment/hammer-strength-plate-loaded-linear-leg-press",
+      "term": "Sled leg press",
+      "note": "The catalogue does not specify the sled or angle."
+    },
+    "hadleyhelps-banded-chest-press": {
+      "reference": "https://hadleyhelps.org/sites/default/files/2023-11/Banded_Workout_Program_Exercise_Directory_Nov2023.pdf#page=17",
+      "term": "Banded Chest Press",
+      "note": "Banded denotes resistance from the band."
+    },
+    "healthline-air-squat": {
+      "reference": "https://www.healthline.com/health/air-squats",
+      "term": "Air squat",
+      "note": "Refers to an unweighted squat."
+    },
+    "healthline-walking-lunges": {
+      "reference": "https://www.healthline.com/health/exercise-fitness/walking-lunges",
+      "term": "Walking lunges",
+      "note": "Keep the walking pattern for all three variants."
+    },
+    "healthywomen-bike-riding": {
+      "reference": "https://www.healthywomen.org/content/article/beat-boredom-bike-riding",
+      "term": "Bike Riding",
+      "note": "General activity wording without a stationary bike qualifier."
+    },
+    "heftivo-hollow-hold": {
+      "reference": "https://heftivo.com/en/exercises/hollow-body-hold",
+      "term": "Hollow Hold",
+      "note": "The hold distinguishes the static position from hollow rocks."
+    },
+    "hercules-gym-banded-side-steps": {
+      "reference": "https://www.hercules-gym.com/exercises/band-lateral-walks",
+      "term": "Banded side steps",
+      "note": "An unqualified crab walk can also mean a hands-and-feet exercise."
+    },
+    "hercules-gym-wrist-extension": {
+      "reference": "https://www.hercules-gym.com/exercises/reverse-wrist-curls",
+      "term": "Wrist extension",
+      "note": "Wrist extension describes the movement. Preserve the implement on a display name."
+    },
+    "inspirefulwomen-front-delt-raise": {
+      "reference": "https://inspirefulwomen.com/exercises/womens-dumbbell-front-raise-shoulder-anterior-deltoid-front-arm-lever-raise-exercise-proper-form/",
+      "term": "Front Delt Raise",
+      "note": "Apply the attested shoulder-raise wording to the same movement with the stated implement."
+    },
+    "inspireusafoundation-machine-rear-delt-fly": {
+      "reference": "https://www.inspireusafoundation.org/pec-deck-machine-rear-delt-fly/",
+      "term": "Machine rear delt fly",
+      "note": "A pec deck is used in reverse. Generic rear delt terminology can include cables and free weights."
+    },
+    "inspireusafoundation-parallel-bar-dips": {
+      "reference": "https://www.inspireusafoundation.org/parallel-dips/",
+      "term": "Parallel Bar Dips",
+      "note": "The load qualifier distinguishes variants. Chest dip may imply a particular lean."
+    },
+    "inspireusafoundation-pec-deck-machine-rear-delt-fly": {
+      "reference": "https://www.inspireusafoundation.org/pec-deck-machine-rear-delt-fly/",
+      "term": "Pec deck machine rear delt fly",
+      "note": "Preserve the reverse direction to distinguish the chest fly."
+    },
+    "inspireusafoundation-resistance-band-pull-aparts": {
+      "reference": "https://www.inspireusafoundation.org/band-pull-aparts/",
+      "term": "Resistance Band Pull Aparts",
+      "note": "Use the full band name or a joined spelling."
+    },
+    "intercom-ps": {
+      "reference": "https://intercom.help/coachrx/en/articles/18464471-smart-exercise-recognition-abbreviations-coachrx-understands",
+      "term": "PS",
+      "note": "Short workout notation is ambiguous and cannot choose equipment."
+    },
+    "intercom-pu": {
+      "reference": "https://intercom.help/coachrx/en/articles/18464471-smart-exercise-recognition-abbreviations-coachrx-understands",
+      "term": "PU",
+      "note": "Push-ups and pull-ups share this abbreviation. Never use it to preselect a movement."
+    },
+    "intercom-su": {
+      "reference": "https://intercom.help/coachrx/en/articles/18464471-smart-exercise-recognition-abbreviations-coachrx-understands",
+      "term": "SU",
+      "note": "Shared by sit-ups and step-ups. A rope single under is a separate movement outside these entries."
+    },
+    "iridium-behind-the-back-cable-lateral-raise": {
+      "reference": "https://iridium.fit/exercises/shoulders/behind-the-back-cable-lateral-raise",
+      "term": "Behind the Back Cable Lateral Raise",
+      "note": "The cable starts behind the body."
+    },
+    "iridium-hanging-wipers": {
+      "reference": "https://iridium.fit/exercises/core/hanging-windshield-wiper",
+      "term": "Hanging Wipers",
+      "note": "The hanging position distinguishes floor wipers."
+    },
+    "ironcompany-glute-drive": {
+      "reference": "https://www.ironcompany.com/mwdownloads/download/link/id/491#page=1",
+      "term": "Glute Drive",
+      "note": "Glute Drive is a product line. It does not identify the actual machine used."
+    },
+    "ironroulette-echo-bike": {
+      "reference": "https://ironroulette.com/equipment/assault-air-bike",
+      "term": "Echo Bike",
+      "note": "Product names may help find fan cycling without assuming a specific model."
+    },
+    "jasestuart-decline-dumbbell-chest-press": {
+      "reference": "https://www.jasestuart.com/decline-dumbbell-chest-press",
+      "term": "Decline Dumbbell Chest Press",
+      "note": "Retain bench angle and implement."
+    },
+    "jasestuart-flat-dumbbell-chest-press": {
+      "reference": "https://www.jasestuart.com/flat-dumbbell-chest-press",
+      "term": "Flat Dumbbell Chest Press",
+      "note": "The flat press remains separate from the decline and incline variants."
+    },
+    "jefit-machine-decline-bench-press": {
+      "reference": "https://www.jefit.com/exercises/179/machine-decline-chest-press",
+      "term": "machine decline bench press",
+      "note": "The decline machine is distinct from the decline Smith bench."
+    },
+    "kernwerk-gymnastic-rings": {
+      "reference": "https://kernwerk.com/en/exercises/push/ring-push-up",
+      "term": "gymnastic rings",
+      "note": "Gymnastic clarifies the type of rings."
+    },
+    "kernwerk-one-arm-cable-row": {
+      "reference": "https://kernwerk.com/en/exercises/pull/one-arm-cable-row",
+      "term": "One arm cable row",
+      "note": "No additional posture or grip is assumed."
+    },
+    "kernwerk-scott-curl": {
+      "reference": "https://kernwerk.com/en/exercises/pull/ez-bar-preacher-curl",
+      "term": "Scott curl",
+      "note": "Scott is a historical preacher curl name. The term can refer to a particular bench angle, so only the documented EZ bar version is offered for display."
+    },
+    "legionathletics-hip-bridge": {
+      "reference": "https://legionathletics.com/glute-bridge/",
+      "term": "Hip bridge",
+      "note": "Specify the load on the floor bridge. Keep hip thrusts separate."
+    },
+    "liftmanual-cable-one-arm-tricep-pushdown": {
+      "reference": "https://liftmanual.com/cable-one-arm-tricep-pushdown/",
+      "term": "Cable one arm tricep pushdown",
+      "note": "No grip or attachment implied."
+    },
+    "liftmanual-stationary-lunge": {
+      "reference": "https://liftmanual.com/static-lunge/",
+      "term": "Stationary lunge",
+      "note": "Fixed stance is essential. Keep this terminology out of the moving lunge entries."
+    },
+    "liftorra-iso-lateral-high-row": {
+      "reference": "https://liftorra.com/exercises/machine-high-row",
+      "term": "Iso-lateral high row",
+      "note": "These name common machine designs rather than every high row."
+    },
+    "liveleantv-backward-lunge": {
+      "reference": "https://www.liveleantv.com/how-to-do-a-barbell-backward-lunge/",
+      "term": "Backward lunge",
+      "note": "Use the attested direction and keep the approved equipment or bodyweight qualifier."
+    },
+    "liveleantv-behind-the-back-single-arm-cable-curl": {
+      "reference": "https://www.liveleantv.com/how-to-do-a-standing-one-arm-cable-curl/",
+      "term": "behind the back single arm cable curl",
+      "note": "Keep the cable and behind-body position without prescribing one arm."
+    },
+    "liveleantv-dumbbell-forward-lunge": {
+      "reference": "https://www.liveleantv.com/how-to-do-a-forward-dumbbell-lunge/",
+      "term": "Dumbbell forward lunge",
+      "note": "The supplied lunge leaves step direction open."
+    },
+    "liveleantv-french-press": {
+      "reference": "https://www.liveleantv.com/how-to-do-a-seated-dumbbell-triceps-extension/",
+      "term": "French press",
+      "note": "A French press may also be performed in other positions or with other implements."
+    },
+    "liveleantv-seated-barbell-shoulder-press": {
+      "reference": "https://www.liveleantv.com/seated-barbell-overhead-press/",
+      "term": "seated barbell shoulder press",
+      "note": "Shoulder press is the alternative press name. Seated and barbell distinguish the variant."
+    },
+    "maniacmuscle-resistance-band-clam": {
+      "reference": "https://maniacmuscle.com/resistance-band-clam/",
+      "term": "Resistance Band Clam",
+      "note": "The band qualifier distinguishes resisted clams."
+    },
+    "masterclass-hex-bar-deadlift": {
+      "reference": "https://www.masterclass.com/articles/trap-bar-deadlift-guide",
+      "term": "Hex bar deadlift",
+      "note": "Hex bar refers to the implement. Keep the Romanian variation separate."
+    },
+    "mayoclinic-abdominal-crunch": {
+      "reference": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851?s=3",
+      "term": "abdominal crunch",
+      "note": "A bare abdominal crunch may match other loading choices."
+    },
+    "mayoclinic-modified-pushup": {
+      "reference": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/modified-pushup/vid-20084674",
+      "term": "Modified pushup",
+      "note": "Other modifications exist. Use the knees variation as a search candidate only."
+    },
+    "mayoclinic-seated-hamstring-curl": {
+      "reference": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/seated-hamstring-curl/vid-20084685",
+      "term": "Seated hamstring curl",
+      "note": "This name specifies the same seated machine knee flexion."
+    },
+    "medicinenet-lat-raises": {
+      "reference": "https://www.medicinenet.com/what_do_lateral_raises_do/article.htm",
+      "term": "Lat raises",
+      "note": "Abbreviation can be confused with the latissimus muscles. Keep it search only."
+    },
+    "menshealth-body-drag-curl": {
+      "reference": "https://www.menshealth.com/uk/building-muscle/a71001695/drag-curl-bicep-exercise-benefits/",
+      "term": "Body Drag Curl",
+      "note": "Use the common name with the current implement."
+    },
+    "menshealth-chest-fly-machine": {
+      "reference": "https://www.menshealth.com/fitness/a74761877/pec-deck/",
+      "term": "Chest fly machine",
+      "note": "Keep the reverse pec deck separate from the chest fly."
+    },
+    "menshealth-chest-fly-machine-2": {
+      "reference": "https://www.menshealth.com/fitness/a74761877/pec-deck/",
+      "term": "Chest fly machine",
+      "note": "Pec dec is a spelling variant for discovery."
+    },
+    "menshealth-dumbbell-around-the-worlds": {
+      "reference": "https://www.menshealth.com/uk/building-muscle/a74342793/dumbbell-around-the-worlds/",
+      "term": "Dumbbell Around-the-Worlds",
+      "note": "The movement path is unresolved. Avoid naming a specific chest or shoulder variant."
+    },
+    "merachfit-stair-stepper": {
+      "reference": "https://merachfit.com/blogs/merach-equipment/stair-stepper-vs-stairmaster-vs-stair-climber",
+      "term": "Stair stepper",
+      "note": "Similar equipment and brand names, with different mechanisms."
+    },
+    "mkpersonaltraining-dumbbell-squat-and-press": {
+      "reference": "https://mkpersonaltraining.ie/dumbbell-squat-and-press-also-known-as-a-thruster/",
+      "term": "Dumbbell squat and press",
+      "note": "A combined squat and press can also describe two separate movements."
+    },
+    "modernathletics-bor": {
+      "reference": "https://modernathletics.com/courses/foundations/lessons/strength-training-basics/topic/how-to-read-programs/",
+      "term": "BOR",
+      "note": "Bent-over row is a possible setup, without confirmation of torso angle."
+    },
+    "modernathletics-bw": {
+      "reference": "https://modernathletics.com/courses/foundations/lessons/strength-training-basics/topic/how-to-read-programs/",
+      "term": "BW",
+      "note": "Short equipment codes can follow a movement as well as precede it."
+    },
+    "modernathletics-rdl": {
+      "reference": "https://modernathletics.com/courses/foundations/lessons/strength-training-basics/topic/how-to-read-programs/",
+      "term": "RDL",
+      "note": "Retain the implement on display. Search can return multiple Romanian deadlifts."
+    },
+    "modernathletics-rdl-2": {
+      "reference": "https://modernathletics.com/courses/foundations/lessons/strength-training-basics/topic/how-to-read-programs/",
+      "term": "RDL",
+      "note": "Also include single-leg variations as discovery candidates."
+    },
+    "msk-bexley-seated-heel-raises": {
+      "reference": "https://msk-bexley.nhs.uk/conditions/foot-and-ankle-pain/ankle-sprain",
+      "term": "Seated heel raises",
+      "note": "Use the movement name from the heel raise example and add the catalogue load source to distinguish these variants."
+    },
+    "muscleandfitness-barbell-forward-lunge": {
+      "reference": "https://www.muscleandfitness.com/exercise/workouts/leg-exercises/alternating-barbell-forward-lunge/",
+      "term": "Barbell forward lunge",
+      "note": "The catalogue specifies a forward step without an alternating requirement."
+    },
+    "muscleandfitness-cable-curl": {
+      "reference": "https://www.muscleandfitness.com/exercise/workouts/arm-exercises/standing-cable-curl/",
+      "term": "Cable Curl",
+      "note": "A short curl name also covers other grips and setups."
+    },
+    "muscleandfitness-decline-dumbbell-flye": {
+      "reference": "https://www.muscleandfitness.com/exercise/workouts/chest-exercises/decline-dumbbell-flye/",
+      "term": "Decline Dumbbell Flye",
+      "note": "The bench angle and device distinguish this flye."
+    },
+    "muscleandfitness-dumbbell-flye": {
+      "reference": "https://www.muscleandfitness.com/exercise/workouts/chest-exercises/dumbbell-flye/",
+      "term": "Dumbbell Flye",
+      "note": "Keep the chest qualifier to distinguish the reverse fly."
+    },
+    "muscleandfitness-flat-barbell-bench-press": {
+      "reference": "https://www.muscleandfitness.com/workouts/workout-tips/back-to-basics-flat-barbell-bench-press/",
+      "term": "Flat Barbell Bench Press",
+      "note": "This is the flat variant. Unqualified flat presses may use other equipment."
+    },
+    "muscleandfitness-glute-hamstring-raise": {
+      "reference": "https://www.muscleandfitness.com/workouts/glute-exercises/glute-ham-raise-exercise-how-to-benefits-programming/",
+      "term": "Glute hamstring raise",
+      "note": "GHR abbreviates the movement. GHD also names a piece of equipment and is omitted."
+    },
+    "muscleandfitness-hex-press": {
+      "reference": "https://www.muscleandfitness.com/workouts/chest-exercises/the-dumbbell-squeeze-press-how-to-tips/",
+      "term": "Hex press",
+      "note": "Both names refer to pressing the dumbbells together."
+    },
+    "muscleandfitness-incline-cable-flye": {
+      "reference": "https://www.muscleandfitness.com/workouts/chest-exercises/incline-cable-flye-stronger-chest/",
+      "term": "Incline Cable Flye",
+      "note": "Common flye spelling with cable resistance."
+    },
+    "muscleandfitness-incline-dumbbell-biceps-curl": {
+      "reference": "https://www.muscleandfitness.com/exercise/workouts/arm-exercises/incline-dumbbell-biceps-curl/",
+      "term": "Incline dumbbell biceps curl",
+      "note": "Expand the abbreviated curl name while retaining the bench position."
+    },
+    "muscleandfitness-narrow-grip-barbell-curls": {
+      "reference": "https://www.muscleandfitness.com/flexonline/training/wide-grip-vs-close-grip-barbell-curls/",
+      "term": "narrow-grip barbell curls",
+      "note": "Narrow and close describe the same grip choice here."
+    },
+    "muscleandfitness-reverse-curl-up": {
+      "reference": "https://www.muscleandfitness.com/exercise/workouts/abs-and-core-exercises/reverse-curl/",
+      "term": "Reverse curl-up",
+      "note": "An abdominal curl with hips lifting is distinct from a reverse biceps curl. Exact leg posture varies."
+    },
+    "muscleandfitness-reverse-grip-triceps-pressdown": {
+      "reference": "https://www.muscleandfitness.com/exercise/workouts/arm-exercises/reverse-grip-triceps-pressdown/",
+      "term": "Reverse-grip triceps pressdown",
+      "note": "The alternate pressdown wording retains the reverse grip."
+    },
+    "muscleandfitness-seated-alternating-dumbbell-biceps-cur": {
+      "reference": "https://www.muscleandfitness.com/exercise/workouts/arm-exercises/seated-alternating-dumbbell-biceps-curl/",
+      "term": "Seated alternating dumbbell biceps curl",
+      "note": "Seated and alternating retain both posture and repetition pattern."
+    },
+    "muscleandfitness-side-lying-lateral-raise": {
+      "reference": "https://www.muscleandfitness.com/exercise/workouts/shoulder-exercises/side-lying-lateral-raise/",
+      "term": "Side-Lying Lateral Raise",
+      "note": "The cited setup places the lifter on one side of an inclined bench."
+    },
+    "muscleandfitness-smith-machine-overhead-press": {
+      "reference": "https://www.muscleandfitness.com/exercise/workouts/shoulder-exercises/smith-machine-overhead-press/",
+      "term": "Smith machine overhead press",
+      "note": "Retain the specific guided bar setup."
+    },
+    "muscleandfitness-standing-alternating-dumbbell-curls": {
+      "reference": "https://www.muscleandfitness.com/exercise/workouts/arm-exercises/standing-alternating-dumbbell-curls/",
+      "term": "Standing alternating dumbbell curls",
+      "note": "Preserve posture and alternating arms."
+    },
+    "muscleandfitness-standing-cable-crunch": {
+      "reference": "https://www.muscleandfitness.com/exercise/workouts/abs-and-core-exercises/standing-cable-crunch/",
+      "term": "Standing cable crunch",
+      "note": "The rope is an attachment option only."
+    },
+    "muscleandstrength-barbell-curl": {
+      "reference": "https://www.muscleandstrength.com/exercises/standing-barbell-curl.html",
+      "term": "Barbell Curl",
+      "note": "A short curl name also covers other grips and setups."
+    },
+    "muscleandstrength-crush-press": {
+      "reference": "https://www.muscleandstrength.com/node/4096",
+      "term": "Crush press",
+      "note": "Keep the implement to distinguish other squeeze variations."
+    },
+    "muscleandstrength-deadbug": {
+      "reference": "https://www.muscleandstrength.com/exercises/dead-bug",
+      "term": "deadbug",
+      "note": "Joined spelling of the floor exercise."
+    },
+    "muscleandstrength-decline-smith-machine-bench-press": {
+      "reference": "https://www.muscleandstrength.com/node/3829",
+      "term": "Decline Smith machine bench press",
+      "note": "Keep the Smith machine and decline angle in the alternative word order."
+    },
+    "muscleandstrength-dumbbell-curl": {
+      "reference": "https://www.muscleandstrength.com/exercises/seated-dumbbell-curl.html",
+      "term": "Dumbbell Curl",
+      "note": "A short curl name also covers other grips and setups."
+    },
+    "muscleandstrength-dumbbell-side-bends": {
+      "reference": "https://www.muscleandstrength.com/exercises/dumbbell-side-bends.html",
+      "term": "Dumbbell side bends",
+      "note": "An oblique muscle cue is useful for discovery. The source identifies obliques as the target."
+    },
+    "muscleandstrength-one-arm-cable-curl": {
+      "reference": "https://www.muscleandstrength.com/exercises/one-arm-cable-curl.html",
+      "term": "One-arm cable curl",
+      "note": "The short name retains the single-arm cable setup."
+    },
+    "muscleandstrength-one-arm-cable-overhead-tricep-extensio": {
+      "reference": "https://www.muscleandstrength.com/node/4123",
+      "term": "One-Arm Cable Overhead Tricep Extension",
+      "note": "The cable and overhead qualifiers retain the setup."
+    },
+    "muscleandstrength-one-arm-dumbbell-bench-press": {
+      "reference": "https://www.muscleandstrength.com/node/3806",
+      "term": "One-arm dumbbell bench press",
+      "note": "One arm is equivalent to single arm. Bench and dumbbell both matter."
+    },
+    "muscleandstrength-one-arm-dumbbell-row": {
+      "reference": "https://www.muscleandstrength.com/exercises/one-arm-dumbbell-row.html",
+      "term": "One Arm Dumbbell Row",
+      "note": "Keep the implement explicit since one arm rows can also use cables or machines."
+    },
+    "muscleandstrength-pinwheel-curls": {
+      "reference": "https://www.muscleandstrength.com/exercises/hammer-curl-across-the-body.html",
+      "term": "Pinwheel Curls",
+      "note": "The name describes the cross-body hammer path."
+    },
+    "muscleandstrength-rear-delt-fly": {
+      "reference": "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-reverse-fly.html",
+      "term": "rear delt fly",
+      "note": "The bent-over example supports the alternate muscle name. The angle is search-only."
+    },
+    "muscleandstrength-seated-cable-curl": {
+      "reference": "https://www.muscleandstrength.com/node/3731",
+      "term": "Seated cable curl",
+      "note": "A shorter elbow curl name, with seated and cable retained."
+    },
+    "muscleandstrength-seated-dumbbell-curl": {
+      "reference": "https://www.muscleandstrength.com/exercises/seated-dumbbell-curl.html",
+      "term": "Seated dumbbell curl",
+      "note": "A short name used for a standard seated dumbbell biceps curl."
+    },
+    "muscleandstrength-seated-hammer-curl": {
+      "reference": "https://www.muscleandstrength.com/exercises/seated-hammer-curl.html",
+      "term": "Seated hammer curl",
+      "note": "The grip describes the hammer form. Shortening this to seated curl would lose the grip."
+    },
+    "muscleandstrength-tricep-extension": {
+      "reference": "https://www.muscleandstrength.com/node/49462",
+      "term": "Tricep extension",
+      "note": "Use plural wording without assuming an overhead or lying position."
+    },
+    "muscletech-australian-pull-up": {
+      "reference": "https://www.muscletech.com/blogs/journal/inverted-row",
+      "term": "Australian pull-up",
+      "note": "This horizontal pull differs from a vertical pull-up."
+    },
+    "myworkouts-ab-rollout": {
+      "reference": "https://www.myworkouts.io/exercise/ab-roller/36540",
+      "term": "Ab Rollout",
+      "note": "A rollout can use implements other than a wheel."
+    },
+    "myworkouts-bicycle-kicks": {
+      "reference": "https://www.myworkouts.io/exercise/bicycle-crunch/78596",
+      "term": "Bicycle Kicks",
+      "note": "Kicks may omit trunk flexion. Air Bike alone is cardio."
+    },
+    "myworkouts-cable-standing-chest-press": {
+      "reference": "https://www.myworkouts.io/exercise/standing-cable-chest-press/84093",
+      "term": "Cable standing chest press",
+      "note": "Keep standing position. Bench terminology may also describe a supported press."
+    },
+    "myworkouts-dumbbell-side-lunge": {
+      "reference": "https://www.myworkouts.io/exercise/dumbbell-side-lunge/75645",
+      "term": "Dumbbell Side Lunge",
+      "note": "Side and lateral describe the same step direction."
+    },
+    "myworkouts-hands-elevated-push-up": {
+      "reference": "https://www.myworkouts.io/exercise/incline-push-up-medium/92337",
+      "term": "Hands-Elevated Push Up",
+      "note": "Hand elevation differentiates this from the feet-elevated decline variation."
+    },
+    "myworkouts-hanging-straight-leg-raise": {
+      "reference": "https://www.myworkouts.io/exercise/hanging-straight-leg-raise/93214",
+      "term": "Hanging straight leg raise",
+      "note": "The library leaves the knee angle open. A straight-leg raise is one variant."
+    },
+    "myworkouts-jack-knife-sit-up": {
+      "reference": "https://www.myworkouts.io/exercise/v-ups/52965",
+      "term": "Jack-knife sit-up",
+      "note": "A dynamic trunk and leg raise. Avoid the static V sit."
+    },
+    "myworkouts-machine-bench-press": {
+      "reference": "https://www.myworkouts.io/exercise/machine-bench-press/88186",
+      "term": "Machine Bench Press",
+      "note": "The term can also refer to a Smith machine."
+    },
+    "myworkouts-one-arm-lat-pulldown": {
+      "reference": "https://www.myworkouts.io/exercise/one-arm-lat-pulldown/93959",
+      "term": "One arm lat pulldown",
+      "note": "The cable qualification distinguishes the equipment."
+    },
+    "myworkouts-single-leg-hip-thrust": {
+      "reference": "https://www.myworkouts.io/exercise/single-leg-hip-thrust/20768",
+      "term": "Single-leg hip thrust",
+      "note": "Keep external loading explicit."
+    },
+    "myworkouts-triceps-rope-pressdown": {
+      "reference": "https://www.myworkouts.io/exercise/rope-cable-triceps-extension/76635",
+      "term": "Triceps Rope Pressdown",
+      "note": "Keep the rope and cable qualifiers. The source uses pressdown for pushdown."
+    },
+    "nasm-cable-crossover": {
+      "reference": "https://www.nasm.org/resource-center/exercise-library/cable-crossover",
+      "term": "Cable Crossover",
+      "note": "A crossover can continue past the midline."
+    },
+    "nasm-opposite-arm-and-leg-extensions": {
+      "reference": "https://www.nasm.org/resource-center/exercise-library/bird-dog",
+      "term": "opposite arm and leg extensions",
+      "note": "Retain the all-fours position and opposite limbs."
+    },
+    "nasm-single-leg-seated-leg-curl": {
+      "reference": "https://www.nasm.org/resource-center/exercise-library/single-leg-seated-leg-curl",
+      "term": "Single-leg seated leg curl",
+      "note": "Use the muscle name while retaining seated position."
+    },
+    "nasm-squat-thrust-burpees": {
+      "reference": "https://www.nasm.org/resource-center/exercise-library/squat-thrust-burpees",
+      "term": "Squat Thrust Burpees",
+      "note": "A plain squat thrust may omit the jump."
+    },
+    "nerdfitness-olympic-squat": {
+      "reference": "https://www.nerdfitness.com/wp-content/uploads/2017/07/Strength101.pdf#page=16",
+      "term": "Olympic squat",
+      "note": "Olympic and Oly are common shorthand but can imply a specific depth or style."
+    },
+    "nerdfitness-ring-dips": {
+      "reference": "https://www.nerdfitness.com/blog/lord-of-the-rings-how-to-get-in-great-shape-using-gymnastic-rings/",
+      "term": "Ring dips",
+      "note": "The gymnastic rings are the supporting equipment."
+    },
+    "nickhallbodytransformations-cross-body-cable-extension": {
+      "reference": "https://www.nickhallbodytransformations.com/blog/best-tricep-exercises",
+      "term": "Cross-Body Cable Extension",
+      "note": "Retain the default triceps wording for display since extension is broad."
+    },
+    "nordiclifting-inverted-row": {
+      "reference": "https://nordiclifting.com/pages/exercises/ring-rows",
+      "term": "inverted row",
+      "note": "Keep the rings to distinguish the generic inverted row."
+    },
+    "nutritionsource-bicycling": {
+      "reference": "https://nutritionsource.hsph.harvard.edu/bicycling/",
+      "term": "Bicycling",
+      "note": "General cycling keeps its own entry alongside stationary equipment."
+    },
+    "oahct-single-leg-heel-raise": {
+      "reference": "https://oahct.com/wp-content/uploads/2020/04/OAH-ACHILLES-TENDINITIS-EXERCISES.pdf#page=3",
+      "term": "Single leg heel raise",
+      "note": "Heel raise is an alternate label for the calf raise. Keep load explicit."
+    },
+    "onefitness-cable-side-leg-raise": {
+      "reference": "https://onefitness.com/blog/8-cable-leg-exercises-for-your-next-leg-workout",
+      "term": "Cable side leg raise",
+      "note": "Keep the resistance and lateral direction."
+    },
+    "onepeloton-oblique-heel-taps": {
+      "reference": "https://www.onepeloton.com/en-GB/blog/oblique-exercises",
+      "term": "Oblique heel taps",
+      "note": "Unqualified heel taps may refer to other exercises."
+    },
+    "onnit-jm-blakley": {
+      "reference": "https://www.onnit.com/blogs/the-edge/how-to-properly-do-the-jm-press-get-stronger-bigger",
+      "term": "JM Blakley",
+      "note": "The press is named after JM Blakley. The full name is a lookup hint."
+    },
+    "onnit-single-leg-glute-bridge": {
+      "reference": "https://www.onnit.com/blogs/the-edge/how-to-do-the-single-leg-glute-bridge-like-a-pro",
+      "term": "Single-leg glute bridge",
+      "note": "Do not merge with elevated hip thrusts."
+    },
+    "origym-landmine-shoulder-press": {
+      "reference": "https://www.origym.co.uk/blog/landmine-press/",
+      "term": "Landmine shoulder press",
+      "note": "The expanded name identifies the shoulder press movement."
+    },
+    "orthopedicone-wrist-flexion-curl": {
+      "reference": "https://www.orthopedicone.com/wp-content/uploads/2022/09/Ortho-ONE_Tennis-Elbow-Handout_Interactive.pdf#page=4",
+      "term": "Wrist flexion curl",
+      "note": "Apply the flexion term to each listed implement. Reverse curls stay distinct."
+    },
+    "outdoor-fit-plyo-box": {
+      "reference": "https://outdoor-fit.com/plyo-box-station/box-jump",
+      "term": "plyo box",
+      "note": "Find jumps onto a plyometric box."
+    },
+    "overachiever-kneeling-press-up": {
+      "reference": "https://overachiever.eu/exercises/knee-push-up/",
+      "term": "Kneeling press-up",
+      "note": "The knee-supported push-up differs from a kneeling overhead press."
+    },
+    "oxfordlearnersdictionaries-press-up": {
+      "reference": "https://www.oxfordlearnersdictionaries.com/definition/english/press-up",
+      "term": "Press-up",
+      "note": "British name with the catalogue loading state retained."
+    },
+    "physera-full-plank-with-shoulder-taps": {
+      "reference": "https://physera.com/exercise/plank-shoulder-taps",
+      "term": "Full plank with shoulder taps",
+      "note": "The supplied tap action is retained."
+    },
+    "physioprint-side-plank-hip-dips": {
+      "reference": "https://www.physioprint.org/en/exercise/side-plank-hip-dips",
+      "term": "Side plank hip dips",
+      "note": "Dips and lifts describe opposite phases of the dynamic side plank."
+    },
+    "pmc-cgbp": {
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968970/",
+      "term": "CGBP",
+      "note": "The abbreviation omits the implement."
+    },
+    "pmc-good-morning-gm": {
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4304869/",
+      "term": "Good morning (GM)",
+      "note": "Short research abbreviation for the barbell lift."
+    },
+    "powerliftingtechnique-bodyweight-sissy-squat": {
+      "reference": "https://powerliftingtechnique.com/sissy-squat/",
+      "term": "Bodyweight sissy squat",
+      "note": "A search description of the bodyweight entry, without assuming a machine or external load."
+    },
+    "powerliftingtechnique-incline-hammer-curl": {
+      "reference": "https://powerliftingtechnique.com/incline-dumbbell-curls/",
+      "term": "Incline hammer curl",
+      "note": "The source specifies a neutral grip for this incline curl."
+    },
+    "pubmed-bss": {
+      "reference": "https://pubmed.ncbi.nlm.nih.gov/34055144/",
+      "term": "BSS",
+      "note": "The research abbreviation applies to the split squat family."
+    },
+    "pubmed-hbbs": {
+      "reference": "https://pubmed.ncbi.nlm.nih.gov/28570490/",
+      "term": "HBBS",
+      "note": "The abbreviation preserves the high-bar position."
+    },
+    "pubmed-lbbs": {
+      "reference": "https://pubmed.ncbi.nlm.nih.gov/28570490/",
+      "term": "LBBS",
+      "note": "Retain the bar position when shortening the name."
+    },
+    "pullup-dip-parallel-grip": {
+      "reference": "https://www.pullup-dip.com/blogs/training-camp/pull-up-grip-position",
+      "term": "Parallel grip",
+      "note": "The palms face each other."
+    },
+    "puregym-ab-wheel-rollout": {
+      "reference": "https://www.puregym.com/exercises/abs/ab-wheel-rollouts/",
+      "term": "Ab Wheel Rollout",
+      "note": "The rollout uses the wheel, also called an ab roller."
+    },
+    "puregym-barbell-bent-over-row": {
+      "reference": "https://www.puregym.com/exercises/back/rows/dumbbell-bent-over-row/",
+      "term": "Barbell Bent Over Row",
+      "note": "A bent-over setup is common but not required by the generic row record."
+    },
+    "puregym-cable-chest-fly": {
+      "reference": "https://www.puregym.com/exercises/chest/chest-fly/seated-cable-fly/",
+      "term": "Cable chest fly",
+      "note": "The seated and cable qualifiers identify the variant."
+    },
+    "puregym-cable-rear-delt-fly": {
+      "reference": "https://www.puregym.com/exercises/arms-and-shoulders/rear-delt-exercises/cable-rear-delt-flyes/",
+      "term": "Cable rear delt fly",
+      "note": "The cable qualifier distinguishes the free-weight and machine variations."
+    },
+    "puregym-conventional-barbell-deadlifts": {
+      "reference": "https://www.puregym.com/exercises/legs/hamstring-exercises/deadlifts/conventional-deadlift/",
+      "term": "Conventional Barbell Deadlifts",
+      "note": "Conventional is a common barbell setup. The entry does not fix stance."
+    },
+    "puregym-dead-stop": {
+      "reference": "https://www.puregym.com/exercises/back/rows/pendlay-row/",
+      "term": "Dead stop",
+      "note": "A dead stop is characteristic of a Pendlay row but can occur in other rows."
+    },
+    "puregym-dumbbell-bent-over-row": {
+      "reference": "https://www.puregym.com/exercises/back/rows/dumbbell-bent-over-row/",
+      "term": "Dumbbell Bent Over Row",
+      "note": "A bent-over setup is common but not required by the generic row record."
+    },
+    "puregym-feet-elevated-push-ups": {
+      "reference": "https://www.puregym.com/exercises/chest/press-up/decline-push-ups/",
+      "term": "Feet elevated push ups",
+      "note": "Feet elevated distinguishes these from hands elevated presses."
+    },
+    "puregym-goblet-squat": {
+      "reference": "https://www.puregym.com/exercises/legs/quad-exercises/squats/goblet-squat/",
+      "term": "Goblet squat",
+      "note": "This shared name can refer to either a dumbbell or kettlebell. Preserve the implement when choosing a title."
+    },
+    "puregym-hamstring-curl": {
+      "reference": "https://www.puregym.com/exercises/legs/hamstring-exercises/hamstring-curls/lying-leg-curl/",
+      "term": "Hamstring curl",
+      "note": "Use the generic hamstring-curl name without a position for the unspecified machine."
+    },
+    "puregym-incline-dumbbell-fly": {
+      "reference": "https://www.puregym.com/exercises/chest/chest-fly/incline-dumbbell-chest-fly/",
+      "term": "Incline Dumbbell Fly",
+      "note": "Short form retains the angle and dumbbell."
+    },
+    "puregym-incline-press": {
+      "reference": "https://www.puregym.com/exercises/chest/bench-press/barbell-incline-bench-press/",
+      "term": "Incline press",
+      "note": "The abbreviated lift name keeps the equipment qualifier."
+    },
+    "puregym-incline-row": {
+      "reference": "https://www.puregym.com/exercises/back/rows/incline-row/",
+      "term": "Incline Row",
+      "note": "Incline is a supported setup but the entry allows other bench angles."
+    },
+    "puregym-leg-press-calf-raises": {
+      "reference": "https://www.puregym.com/exercises/legs/calf-exercises/leg-press-calf-raises/",
+      "term": "Leg Press Calf Raises",
+      "note": "Retain the leg press as the apparatus."
+    },
+    "puregym-lying-hamstring-curl": {
+      "reference": "https://www.puregym.com/exercises/legs/hamstring-exercises/hamstring-curls/lying-leg-curl/",
+      "term": "Lying hamstring curl",
+      "note": "The source describes a face-down lying curl."
+    },
+    "puregym-narrow-grip": {
+      "reference": "https://www.puregym.com/exercises/back/lat-exercises/close-grip-lat-pulldown/",
+      "term": "narrow grip",
+      "note": "The cable remains explicit without inferring a handle or hand orientation."
+    },
+    "puregym-nordic-curl": {
+      "reference": "https://www.puregym.com/exercises/legs/hamstring-exercises/hamstring-curls/nordic-curls/",
+      "term": "Nordic curl",
+      "note": "Shortened exercise name."
+    },
+    "puregym-one-arm-kettlebell-swing": {
+      "reference": "https://www.puregym.com/exercises/plyometrics/kettlebells/one-arm-kb-swing/",
+      "term": "One arm kettlebell swing",
+      "note": "The source uses one arm for the unilateral swing."
+    },
+    "puregym-pronated-curl": {
+      "reference": "https://www.puregym.com/exercises/arms-and-shoulders/bicep-curl/pronated-bicep-curls/",
+      "term": "Pronated curl",
+      "note": "The source names the grip. Keep the library implement to distinguish reverse curl variations."
+    },
+    "puregym-prone-leg-curl": {
+      "reference": "https://www.puregym.com/exercises/legs/hamstring-exercises/hamstring-curls/lying-leg-curl/",
+      "term": "Prone leg curl",
+      "note": "Prone identifies lying face down. Retain the single-leg qualifier."
+    },
+    "puregym-rear-delt-fly": {
+      "reference": "https://www.puregym.com/exercises/arms-and-shoulders/rear-delt-exercises/rear-delt-flyes/",
+      "term": "Rear delt fly",
+      "note": "Seated posture distinguishes this fly from the unqualified dumbbell version."
+    },
+    "puregym-single-arm-chest-press": {
+      "reference": "https://www.puregym.com/exercises/chest/bench-press/single-arm-chest-press/",
+      "term": "Single arm chest press",
+      "note": "The source includes the chest press machine. Keep the machine qualifier for display."
+    },
+    "puregym-squat-jumps": {
+      "reference": "https://www.puregym.com/exercises/legs/quad-exercises/squats/squat-jumps/",
+      "term": "Squat jumps",
+      "note": "Common reversed wording."
+    },
+    "puregym-supinated-underhand-grip": {
+      "reference": "https://www.puregym.com/exercises/back/lat-exercises/reverse-grip-lat-pulldown/",
+      "term": "supinated (underhand) grip",
+      "note": "The alternate terms describe the reverse grip. The supplied equipment is cable."
+    },
+    "puregym-triangle-push-ups": {
+      "reference": "https://www.puregym.com/exercises/chest/press-up/diamond-press-ups/",
+      "term": "triangle push ups",
+      "note": "Hand position gives both names."
+    },
+    "puregym-tricep-kickbacks": {
+      "reference": "https://www.puregym.com/exercises/arms-and-shoulders/tricep-extension/tricep-kickbacks/",
+      "term": "Tricep kickbacks",
+      "note": "Retain equipment. An unqualified kickback may also involve the hips."
+    },
+    "puregym-unilateral-leg-press": {
+      "reference": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/single-leg-press/",
+      "term": "Unilateral leg press",
+      "note": "Both terms refer to using one leg."
+    },
+    "puregym-wide-grip-press-ups": {
+      "reference": "https://www.puregym.com/exercises/chest/press-up/wide-grip-push-ups/",
+      "term": "Wide grip press ups",
+      "note": "Retain hand spacing on display."
+    },
+    "puregym-wide-stance": {
+      "reference": "https://www.puregym.com/exercises/legs/hamstring-exercises/deadlifts/sumo-deadlift/",
+      "term": "Wide stance",
+      "note": "Stance alone does not confirm that the hands are inside the legs."
+    },
+    "puregym-zercher-squats": {
+      "reference": "https://www.puregym.com/exercises/legs/quad-exercises/squats/zercher-squat/",
+      "term": "Zercher squats",
+      "note": "Use the plural with the original lift."
+    },
+    "puregym-zottman-curls": {
+      "reference": "https://www.puregym.com/exercises/arms-and-shoulders/bicep-curl/zottman-curls/",
+      "term": "Zottman curls",
+      "note": "Preserve the Zottman name as the distinguishing movement."
+    },
+    "pursuitathleticperformance-rear-foot-elevated-split-squat": {
+      "reference": "https://pursuitathleticperformance.com/restore-the-legs-program/the-quadriceps/rfess/",
+      "term": "Rear-Foot Elevated Split Squat",
+      "note": "RFESS names the family. The display choice retains the catalogue loading variant."
+    },
+    "push511-bp": {
+      "reference": "https://www.push511.com/schedule/wod/acronyms/",
+      "term": "BP",
+      "note": "Bench press shorthand omits the equipment."
+    },
+    "push511-bs": {
+      "reference": "https://www.push511.com/schedule/wod/acronyms/",
+      "term": "BS",
+      "note": "Bar height unspecified. Offer the back squat options for discovery."
+    },
+    "push511-c-j": {
+      "reference": "https://www.push511.com/schedule/wod/acronyms/",
+      "term": "C&J",
+      "note": "Abbreviation for the combined lift."
+    },
+    "push511-cln": {
+      "reference": "https://www.push511.com/schedule/wod/acronyms/",
+      "term": "CLN",
+      "note": "Weightlifting abbreviation. Excludes hang and power catches."
+    },
+    "push511-dl": {
+      "reference": "https://www.push511.com/schedule/wod/acronyms/",
+      "term": "DL",
+      "note": "Deadlift shorthand without any extra variation."
+    },
+    "push511-fs": {
+      "reference": "https://www.push511.com/schedule/wod/acronyms/",
+      "term": "FS",
+      "note": "Front squat shorthand with and without the implement."
+    },
+    "push511-pc": {
+      "reference": "https://www.push511.com/schedule/wod/acronyms/",
+      "term": "PC",
+      "note": "Power clean abbreviation, distinct from a full clean."
+    },
+    "push511-pp": {
+      "reference": "https://www.push511.com/schedule/wod/acronyms/",
+      "term": "PP",
+      "note": "Abbreviation for push press. Keep out of the overhead press menu."
+    },
+    "push511-psn": {
+      "reference": "https://www.push511.com/schedule/wod/acronyms/",
+      "term": "PSN",
+      "note": "Power snatch abbreviation, distinct from a full snatch."
+    },
+    "push511-sn": {
+      "reference": "https://www.push511.com/schedule/wod/acronyms/",
+      "term": "SN",
+      "note": "Snatch shorthand. Do not infer a power catch."
+    },
+    "push511-sq": {
+      "reference": "https://www.push511.com/schedule/wod/acronyms/",
+      "term": "SQ",
+      "note": "Squat shorthand does not specify the implement."
+    },
+    "rangeofmotion-hip-belt-squat": {
+      "reference": "https://rangeofmotion.net.au/belt-squats-versus-barbell-squats/",
+      "term": "hip belt squat",
+      "note": "The load attaches at the hips."
+    },
+    "rarnex-prone-incline-curl": {
+      "reference": "https://rarnex.com/spider-curl-alternatives",
+      "term": "Prone incline curl",
+      "note": "Face-down incline curl, distinct from the supine incline curl."
+    },
+    "repcountapp-low-to-high-cable-crossover": {
+      "reference": "https://www.repcountapp.com/exercises/low-to-high-cable-fly",
+      "term": "Low-to-high cable crossover",
+      "note": "Hand crossover varies, so retain this for discovery with the low pulley position."
+    },
+    "repcountapp-straight-arm-lat-pulldown": {
+      "reference": "https://www.repcountapp.com/exercises/straight-arm-pulldown",
+      "term": "Straight-arm lat pulldown",
+      "note": "Retain the arm position to distinguish other pulldowns."
+    },
+    "repfitness-battling-ropes": {
+      "reference": "https://repfitness.com/blogs/training/battle-rope-exercises",
+      "term": "battling ropes",
+      "note": "Two alternative names for rope conditioning."
+    },
+    "ritfitsports-flat-smith-machine-bench-press": {
+      "reference": "https://www.ritfitsports.com/blogs/article/best-smith-machine-exercises-for-muscle-building",
+      "term": "Flat Smith machine bench press",
+      "note": "Flat distinguishes the other bench angles."
+    },
+    "roan-gym-tracker-parallel-grip-pulldown": {
+      "reference": "https://roan-gym-tracker.com/exercises/neutral-grip-lat-pulldown/",
+      "term": "Parallel Grip Pulldown",
+      "note": "A V-bar is one attachment, not a required grip width."
+    },
+    "russhowepti-band-biceps-curl": {
+      "reference": "https://russhowepti.com/exercises/band-biceps-curl/",
+      "term": "Band Biceps Curl",
+      "note": "Shorten the equipment name without changing the implement."
+    },
+    "russhowepti-neutral-grip": {
+      "reference": "https://russhowepti.com/exercises/rope-hammer-curl/",
+      "term": "neutral grip",
+      "note": "The rope attachment with a neutral grip distinguishes the hammer curl. Generic rope curls may include other grips."
+    },
+    "russhowepti-underhand-grip": {
+      "reference": "https://russhowepti.com/exercises/reverse-grip-triceps-pushdown/",
+      "term": "underhand grip",
+      "note": "Keep the cable and grip on the personal label."
+    },
+    "russhowepti-wide-grip-barbell-curl": {
+      "reference": "https://russhowepti.com/exercises/wide-grip-barbell-curl/",
+      "term": "Wide-grip barbell curl",
+      "note": "Keep the grip width separate from close-grip curls."
+    },
+    "setforset-supine-cable-biceps-curl": {
+      "reference": "https://www.setforset.com/blogs/news/bicep-cable-workout/",
+      "term": "Supine cable biceps curl",
+      "note": "Supine identifies the face-up curl."
+    },
+    "setlistlog-cable-skull-crushers": {
+      "reference": "https://setlistlog.com/exercises/skullcrusher-cable",
+      "term": "Cable Skull Crushers",
+      "note": "The cable distinguishes this from free-weight skull crushers."
+    },
+    "shapefit-reverse-grip-bent-over-row": {
+      "reference": "https://www.shapefit.com/exercise-guides/middle-back-exercises-reverse-grip-bent-over-rows.html",
+      "term": "Reverse grip bent over row",
+      "note": "Reverse grip describes the hand position. No fixed torso angle is assumed."
+    },
+    "sides": {
+      "reference": "https://www.frv.vic.gov.au/exercises-individual-pat-tasks/glossary",
+      "term": "SA, SL",
+      "note": "Use Single Arm and Single Leg shorthand for discovery only. Keep left and right unspecified."
+    },
+    "simplesolutionsfitness-slrdl": {
+      "reference": "https://www.simplesolutionsfitness.com/single-leg-romanian-deadlift-how-to",
+      "term": "SLRDL",
+      "note": "Keep the one-leg qualifier as well as the implement on display."
+    },
+    "skimble-seated-resistance-band-row": {
+      "reference": "https://www.skimble.com/exercises/23821-seated-row-how-to-do-exercise",
+      "term": "Seated resistance band row",
+      "note": "Band stands for the supplied resistance band. Seated distinguishes the posture."
+    },
+    "sportaretusa-swing-squat-machine": {
+      "reference": "https://sportaretusa.it/en/pendulum-squat-swing-squat-machine",
+      "term": "Swing Squat Machine",
+      "note": "The machine qualifier distinguishes pendulum equipment."
+    },
+    "stayonprotocol-shoulder-shrug": {
+      "reference": "https://stayonprotocol.com/exercises/barbell-shrug",
+      "term": "Shoulder shrug",
+      "note": "Keep the implement and clarify shoulder elevation. Trap is a muscle nickname here."
+    },
+    "steelsupplements-lat-pullover": {
+      "reference": "https://steelsupplements.com/blogs/steel-blog/how-to-do-lat-pullovers-form-benefits",
+      "term": "Lat pullover",
+      "note": "The term indicates muscle emphasis and can describe other equipment."
+    },
+    "straydogstrength-standing-hamstring-curl": {
+      "reference": "https://straydogstrength.com/blogs/articles/different-ways-to-train-hamstrings-on-sds-equipment",
+      "term": "Standing hamstring curl",
+      "note": "Specify the machine so the name does not imply a band."
+    },
+    "strengthandphysique-cliffhanger-pull-up": {
+      "reference": "https://strengthandphysique.wordpress.com/2017/10/09/variations-of-the-commando-pull-up-aka-cliffhanger-pull-up/",
+      "term": "Cliffhanger Pull-up",
+      "note": "The body is oriented along the bar."
+    },
+    "strengthminded-hip-pull": {
+      "reference": "https://www.strengthminded.com/cable-pull-through-hip-pull-exercise/",
+      "term": "Hip Pull",
+      "note": "The qualifier distinguishes the cable exercise."
+    },
+    "strong": {
+      "reference": "frontend/static/import-catalogue.json",
+      "term": "Strong import labels",
+      "note": "Use explicit destinations only. The source rules still govern decisions, setup, measurement and load."
+    },
+    "support-indoor-workout": {
+      "reference": "https://support.apple.com/en-in/105002",
+      "term": "Indoor workout",
+      "note": "Bare equipment cannot distinguish walking and running."
+    },
+    "support-outdoor-run": {
+      "reference": "https://support.apple.com/en-in/102128",
+      "term": "Outdoor run",
+      "note": "Environment is a search cue, not proof of recorded terrain."
+    },
+    "support-outdoor-walk": {
+      "reference": "https://support.apple.com/en-in/102128",
+      "term": "Outdoor Walk",
+      "note": "Activity search only. Never infer where a session took place."
+    },
+    "support-pool-swim": {
+      "reference": "https://support.apple.com/en-ca/guide/watch/apd09135915f/watchos",
+      "term": "Pool swim",
+      "note": "These are activity searches. No stroke, venue or distance is inferred."
+    },
+    "syattfitness-elbows-out-tricep-extension": {
+      "reference": "https://www.syattfitness.com/powerlifting/exercise-video-of-the-week-dumbbell-elbows-out-tricep-extension-tate-press/",
+      "term": "Elbows out tricep extension",
+      "note": "Retain the elbow orientation and implement."
+    },
+    "tennisfitnesslove-side-to-side-squat": {
+      "reference": "https://www.tennisfitnesslove.com/2017/05/cossack-squat-aka-side-side-squat/",
+      "term": "Side to Side Squat",
+      "note": "The phrase also applies to shallower lateral squats."
+    },
+    "tetsu-sled-hack-squat": {
+      "reference": "https://www.tetsu.fitness/exercises/sled-hack-squat/",
+      "term": "Sled Hack Squat",
+      "note": "The machine type is unspecified, so retain the sled term only for lookup."
+    },
+    "thegymrevolution-safety-squat-bar": {
+      "reference": "https://www.thegymrevolution.co.uk/atx-olympic-safety-squat-bar.html",
+      "term": "Safety squat bar",
+      "note": "SSB is the implement abbreviation. Use the full bar name for display."
+    },
+    "thephysiqueprotocol-donkey-calf-machine": {
+      "reference": "https://www.thephysiqueprotocol.com/blogs/best-muscle-building-blogs/turn-those-calves-into-cows",
+      "term": "donkey calf machine",
+      "note": "A machine name helps discovery without replacing the movement."
+    },
+    "theprehabguys-box-back-squat": {
+      "reference": "https://theprehabguys.com/vimeo-video/box-back-squat-barbell-2/",
+      "term": "Box Back Squat",
+      "note": "The bar lies on the upper back."
+    },
+    "theprehabguys-single-arm-overhead-press": {
+      "reference": "https://theprehabguys.com/vimeo-video/standing-single-arm-overhead-press-kettlebell-2/",
+      "term": "Single arm overhead press",
+      "note": "Retain one-arm execution and the kettlebell."
+    },
+    "theprehabguys-single-leg-hamstring-curl": {
+      "reference": "https://theprehabguys.com/vimeo-video/single-leg-hamstring-curl-quick-machine/",
+      "term": "Single leg hamstring curl",
+      "note": "The generic curl leaves body position unspecified."
+    },
+    "tigerfitness-one-arm-dumbbell-shoulder-press": {
+      "reference": "https://tigerfitness.com/blogs/exercise-database/one-arm-dumbbell-shoulder-press",
+      "term": "One arm dumbbell shoulder press",
+      "note": "One arm identifies the unilateral version. Overhead is the press direction."
+    },
+    "tulsafoot-toe-raises": {
+      "reference": "https://tulsafoot.com/wp-content/uploads/2025/01/Dr.-Albright-Exercise-Recommendations.pdf#page=9",
+      "term": "Toe raises",
+      "note": "Toe raising can mean different actions. This entry lifts the toes rather than the heel."
+    },
+    "us-abdominal-machine-crunch": {
+      "reference": "https://us.physitrack.com/home-exercise-video/abdominal-machine-crunch",
+      "term": "Abdominal Machine Crunch",
+      "note": "Short form of the machine exercise."
+    },
+    "us-rope-skipping": {
+      "reference": "https://us.physitrack.com/home-exercise-video/rope-skipping-%28version-2%29",
+      "term": "Rope skipping",
+      "note": "Skipping can also describe a gait. Keep the rope in display names."
+    },
+    "us-single-leg-calf-press": {
+      "reference": "https://us.physitrack.com/home-exercise-video/leg-press---version-1",
+      "term": "Single-leg calf press",
+      "note": "Do not assume a specific sled angle."
+    },
+    "us-supine-flutter-kicks": {
+      "reference": "https://us.physitrack.com/home-exercise-video/supine-flutter-kicks---version-2",
+      "term": "Supine flutter kicks",
+      "note": "The floor exercise is distinct from a swimming kick."
+    },
+    "valda-cable-upright-pull": {
+      "reference": "https://valda.fit/exercises/cable-upright-row",
+      "term": "Cable upright pull",
+      "note": "Upright pull is also used for other pulls. Keep it in search."
+    },
+    "valdhealth-nordic-hamstring-exercise": {
+      "reference": "https://valdhealth.com/news/understanding-the-nordic-hamstring-exercise",
+      "term": "Nordic hamstring exercise",
+      "note": "Keep natural glute-ham raises separate from the machine glute-ham raise."
+    },
+    "verywellfit-hip-thruster": {
+      "reference": "https://www.verywellfit.com/how-to-do-a-hip-thrust-techniques-benefits-variations-5076783",
+      "term": "Hip thruster",
+      "note": "Disambiguate the hip exercise by load. Thruster alone also names a squat into an overhead press."
+    },
+    "verywellfit-lying-triceps-extension": {
+      "reference": "https://www.verywellfit.com/doing-the-triceps-extension-skullcrusher-3498313",
+      "term": "Lying triceps extension",
+      "note": "French press can also mean overhead work. Keep it out of the name menu."
+    },
+    "verywellfit-step-up": {
+      "reference": "https://www.verywellfit.com/weighted-step-up-exercise-3120001",
+      "term": "Step-up",
+      "note": "A box is one possible platform. Retain all implements as candidates."
+    },
+    "verywellfit-triceps-dips": {
+      "reference": "https://www.verywellfit.com/the-chair-dip-triceps-exercise-3120734",
+      "term": "Triceps dips",
+      "note": "Dip terminology alone does not specify bars, bench or the type of loading."
+    },
+    "vimeo-sldl": {
+      "reference": "https://vimeo.com/560272757",
+      "term": "SLDL",
+      "note": "Also used for stiff-legged deadlifts. Offer candidates only."
+    },
+    "vshred-perpendicular-landmine-row": {
+      "reference": "https://vshred.com/blog/6-new-row-variations-to-try-on-back-day/",
+      "term": "Perpendicular Landmine Row",
+      "note": "A landmine supports other rows, so retain the perpendicular orientation in the title."
+    },
+    "watchletic-indoor-run": {
+      "reference": "https://www.watchletic.com/blog/treadmill-apple-watch-runn",
+      "term": "Indoor run",
+      "note": "An indoor run could also be on a track."
+    },
+    "watchletic-indoor-walk": {
+      "reference": "https://www.watchletic.com/blog/treadmill-apple-watch-runn",
+      "term": "Indoor walk",
+      "note": "Indoor walking need not use a treadmill."
+    },
+    "wefit-ez-bar-biceps-curl": {
+      "reference": "https://wefit.es/en/workouts/biceps-curl-ez-bar/",
+      "term": "EZ Bar Biceps Curl",
+      "note": "The implement stays explicit."
+    },
+    "weighttraining-seated-dumbbell-overhead-press": {
+      "reference": "https://weighttraining.guide/exercises/seated-dumbbell-overhead-press/",
+      "term": "Seated dumbbell overhead press",
+      "note": "Keep seated as a required display qualifier."
+    },
+    "weighttraining-seated-french-press-with-ez-curl-bar": {
+      "reference": "https://weighttraining.guide/exercises/overhead-ez-bar-triceps-extension/",
+      "term": "Seated French press with EZ curl bar",
+      "note": "A French press may also be performed in other positions or with other implements."
+    },
+    "weighttrainingexercises4you-hammer-grip-dumbbell-bench-press": {
+      "reference": "https://weighttrainingexercises4you.com/hammer-grip-dumbbell-bench-press/",
+      "term": "Hammer grip dumbbell bench press",
+      "note": "The grip is palms facing one another."
+    },
+    "whitecoattrainer-bodyweight-tricep-extension": {
+      "reference": "https://whitecoattrainer.com/blog/bodyweight-tricep-exercises",
+      "term": "Bodyweight Tricep Extension",
+      "note": "The bodyweight qualifier separates these from loaded skull crushers."
+    },
+    "wwl-heel-raises": {
+      "reference": "https://www.wwl.nhs.uk/media/Services/MSK%20Physio/Exercise%20Programs/ANKLE%20EXERCISES%20LEVEL%202.pdf#page=2",
+      "term": "Heel raises",
+      "note": "The common heel raise name needs the catalogue load qualifier."
+    },
+    "yourhousefitness-cable-chop": {
+      "reference": "https://www.yourhousefitness.com/blog/learning-the-cable-chop",
+      "term": "Cable Chop",
+      "note": "Short name for the chop, distinct from the upward cable lift."
+    },
+    "yourhousefitness-woodchopper-cable": {
+      "reference": "https://www.yourhousefitness.com/blog/learning-the-cable-chop",
+      "term": "Woodchopper (Cable)",
+      "note": "The joined chop spelling is also common."
+    },
+    "youtube-arnold-dumbbell-press": {
+      "reference": "https://www.youtube.com/watch?v=X60-yTMOJfw",
+      "term": "Arnold Dumbbell Press",
+      "note": "The exercise is named with its implement."
+    },
+    "youtube-cable-rope-face-pull": {
+      "reference": "https://www.youtube.com/watch?v=5ZC4LagfDQ4",
+      "term": "Cable Rope Face Pull",
+      "note": "A rope is one possible cable attachment."
+    },
+    "youtube-chest-supported-machine-row": {
+      "reference": "https://www.youtube.com/watch?v=RfblWBArs4k",
+      "term": "Chest Supported Machine Row",
+      "note": "This phrasing puts machine immediately before row."
+    },
+    "youtube-db-chest-supported-rear-delt-fly": {
+      "reference": "https://www.youtube.com/watch?v=iCbVhDNpG-Y",
+      "term": "DB Chest Supported Rear Delt Fly",
+      "note": "Expand DB and retain support."
+    },
+    "youtube-dumbbell-overhead-press": {
+      "reference": "https://www.youtube.com/watch?v=Did01dFR3Lk",
+      "term": "Dumbbell overhead press",
+      "note": "Generic overhead press language does not require a seated or standing posture."
+    },
+    "youtube-incline-dumbbell-flyes": {
+      "reference": "https://www.youtube.com/watch?v=L2xca0TdREM",
+      "term": "Incline Dumbbell Flyes",
+      "note": "Use the singular spelling with the matching implement."
+    },
+    "youtube-landmine-attachment": {
+      "reference": "https://www.youtube.com/watch?v=FfQ79gO2Br0",
+      "term": "Landmine attachment",
+      "note": "A landmine attachment is one possible setup for a T-bar row."
+    },
+    "youtube-low-pulley-row": {
+      "reference": "https://www.youtube.com/watch?v=xQNrFHEMhI4",
+      "term": "low pulley row",
+      "note": "Pulley height is a setup detail."
+    },
+    "youtube-lying-t-bar-row": {
+      "reference": "https://www.youtube.com/watch?v=w0KnlQ-b7jw",
+      "term": "Lying T-Bar Row",
+      "note": "The T-bar distinguishes this supported variation from other rows."
+    },
+    "youtube-seated-machine-curl": {
+      "reference": "https://www.youtube.com/watch?v=6UUvRYsDyEU",
+      "term": "Seated machine curl",
+      "note": "The shorter machine name can also mean a leg curl, so keep it in search."
+    },
+    "youtube-smith-machine-bent-over-row": {
+      "reference": "https://www.youtube.com/watch?v=2fG37eaPuAA",
+      "term": "Smith Machine Bent Over Row",
+      "note": "A bent-over setup is common but not required by the generic row record."
+    },
+    "youtube-step-back-lunge": {
+      "reference": "https://www.youtube.com/watch?v=3z6ygUlk9Fc",
+      "term": "Step back lunge",
+      "note": "Step back describes the direction across setups. The source demonstrates a supported version."
+    }
+  },
+  "shared_keys": [
+    "abdominal crunch",
+    "anti rotation press",
+    "back squat",
+    "backward lunge",
+    "belly press",
+    "bench press",
+    "bent over row",
+    "bentover row",
+    "bicep curl",
+    "biceps curl",
+    "body drag curl",
+    "bor",
+    "box step up",
+    "box step ups",
+    "bp",
+    "bs",
+    "bss",
+    "bulgarian split squat",
+    "butt bridge",
+    "cable kickback",
+    "cable lat pullover",
+    "calf raise",
+    "chest dip",
+    "chest press",
+    "chest supported row",
+    "chin up",
+    "chin ups",
+    "chinup",
+    "crunch",
+    "crunches",
+    "deadlift",
+    "decline bench press",
+    "dip",
+    "dips",
+    "dl",
+    "drag curl",
+    "face pull",
+    "flat bench press",
+    "floor press",
+    "forward lunge",
+    "french extension",
+    "french press",
+    "front arm raise",
+    "front delt raise",
+    "front deltoid raise",
+    "front raise",
+    "front squat",
+    "fs",
+    "glute bridge",
+    "glute kick back",
+    "glute kickback",
+    "goblet squat",
+    "heel raise",
+    "hip abduction",
+    "hip bridge",
+    "hip thrust",
+    "hip thruster",
+    "incline bench press",
+    "incline press",
+    "landmine row",
+    "lat prayer",
+    "lat pull down",
+    "lat pulldown",
+    "lat pullover",
+    "lat push down",
+    "lat pushdown",
+    "lat raise",
+    "lat raises",
+    "lateral fly",
+    "lateral raise",
+    "lunge",
+    "lying tricep extension",
+    "lying triceps extension",
+    "ohp",
+    "one arm overhead tricep extension",
+    "one arm overhead triceps extension",
+    "one arm row",
+    "one arm shoulder press",
+    "one leg hip thrust",
+    "one leg romanian deadlift",
+    "overhand curl",
+    "overhand pull up",
+    "overhand wrist curl",
+    "overhead press",
+    "pallof press",
+    "parallel bar dip",
+    "preacher curl",
+    "press up",
+    "pressup",
+    "pronated curl",
+    "prone incline curl",
+    "pu",
+    "pull up",
+    "pull ups",
+    "pullover",
+    "pullup",
+    "push up",
+    "push ups",
+    "pushup",
+    "rdl",
+    "rdls",
+    "rear delt fly",
+    "rear delt flyes",
+    "rear foot elevated split squat",
+    "rearfoot elevated split squat",
+    "reverse curl",
+    "reverse fly",
+    "reverse flye",
+    "reverse lunge",
+    "reverse wrist curl",
+    "rfess",
+    "romanian deadlift",
+    "romanian deadlifts",
+    "romanian dl",
+    "rope crunch",
+    "row",
+    "sa overhead tricep extension",
+    "sa row",
+    "sa shoulder press",
+    "scott curl",
+    "seated bicep curl",
+    "seated biceps curl",
+    "seated calf raise",
+    "seated french press",
+    "seated heel raise",
+    "seated ohp",
+    "seated overhead tricep extension",
+    "seated overhead triceps extension",
+    "seated row",
+    "seated shoulder press",
+    "shoulder press",
+    "shoulder shrug",
+    "shrug",
+    "side lateral raise",
+    "side laterals",
+    "side raise",
+    "single arm overhead tricep extension",
+    "single arm overhead triceps extension",
+    "single arm row",
+    "single arm shoulder press",
+    "single leg deadlift",
+    "single leg hip thrust",
+    "single leg rdl",
+    "single leg romanian deadlift",
+    "sit up",
+    "sit ups",
+    "situp",
+    "skull crusher",
+    "skullcrusher",
+    "skullcrushers",
+    "sl hip thrust",
+    "sl rdl",
+    "sl romanian deadlift",
+    "sldl",
+    "slrdl",
+    "spider curl",
+    "split squat",
+    "sq",
+    "squat",
+    "standing calf raise",
+    "standing heel raise",
+    "static lunge",
+    "stationary lunge",
+    "step back lunge",
+    "step up",
+    "step ups",
+    "stepup",
+    "su",
+    "supinated pull up",
+    "trap shrug",
+    "treadmill",
+    "tricep dip",
+    "tricep dips",
+    "tricep extension",
+    "tricep kick back",
+    "tricep kickback",
+    "tricep kickbacks",
+    "triceps dip",
+    "triceps dips",
+    "triceps extension",
+    "triceps extensions",
+    "triceps kickback",
+    "triceps kickbacks",
+    "underhand pull up",
+    "underhand pullup",
+    "upright pull",
+    "upright row",
+    "walking lunge",
+    "walking lunges",
+    "wrist curl",
+    "wrist extension",
+    "wrist flexion",
+    "wrist flexion curl"
+  ]
+}

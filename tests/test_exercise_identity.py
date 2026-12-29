@@ -50,3 +50,38 @@ class IdentityCatalogueTests(unittest.TestCase):
         ):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 identity.validate({**self.data, 'aliases': invalid}, self.seeds)
+
+    def test_alias_edition_is_additive_and_supports_every_exercise(self):
+        data = self.data
+        review = json.loads(identity.REVIEW.read_text())
+        identity.validate_review(data, review)
+        history = [a for a in data['aliases'] if a['scope'] == 'historical']
+        old = {**data, 'version': 2, 'aliases': history}
+        self.assertEqual(identity.digest(old), json.loads(identity.VERSIONS.read_text())['2'])
+        researched = {a['exercise_id'] for a in data['aliases'] if a['scope'] in ('display', 'search')
+                      and review['sources'][a['source']]['reference'].startswith('https://')}
+        self.assertEqual(researched, {e['id'] for e in self.seeds})
+
+    def test_unreviewed_ambiguity_and_missing_provenance_block_packaging(self):
+        review = json.loads(identity.REVIEW.read_text())
+        data = copy.deepcopy(self.data)
+        with self.assertRaisesRegex(ValueError, 'shared alias keys'):
+            identity.validate_review(data, {**review, 'shared_keys': []})
+        next(a for a in data['aliases'] if a['label'] == 'RDL')['scope'] = 'display'
+        with self.assertRaisesRegex(ValueError, 'another exercise'):
+            identity.validate_review(data, review)
+        review['sources'].pop('strong')
+        with self.assertRaisesRegex(ValueError, 'alias source'):
+            identity.validate_review(self.data, review)
+
+    def test_source_labels_come_from_explicit_strong_destinations(self):
+        current = json.loads((identity.ROOT / 'static/import-catalogue.json').read_text())
+        targets = {a['label']: a['exercise_id'] for a in self.data['aliases'] if a['scope'] == 'historical'}
+        targets.update({e['name']: e['id'] for e in self.seeds})
+        rules = {s: r.get('target_id') for r in current['strong_matching'] for s in r['aliases']}
+        for a in self.data['aliases']:
+            if a['scope'] != 'import':
+                continue
+            term = a['label']
+            self.assertEqual(a['source'], 'strong')
+            self.assertEqual(a['exercise_id'], rules.get(term, targets.get(current['strong_aliases'].get(term))), term)

@@ -23,14 +23,14 @@ const edition={...reference,version:reference.version+1,aliases:[
   alias('search','Shared hinge'),alias('search','Shared hinge',id+'-dumbbell'),
   alias('import','Import-only test',id,'test-app')
 ]};
-async function open(t,data=reference){
+async function open(t,data=reference,identity=Identity){
   const driver=new NodeDriver();
   t.after(()=>driver.close());
   await migrate(driver,migrations);
   await driver.execute(seed);
   // The installer must not conceal an incomplete clean SQL seed.
   assert.equal((await driver.query('SELECT count(*) AS n FROM exercises'))[0].n,web.length);
-  assert.equal(await installExerciseIdentity(driver,data,Identity),true);
+  assert.equal(await installExerciseIdentity(driver,data,identity),true);
   const repo=new Repository(driver);
   await repo.init();
   return repo;
@@ -296,4 +296,35 @@ test('supplemental evidence, proposed anatomy and explicit movement keys round-t
     assert.equal(Mapping.evidence(a,e).name,e.name);
   }
   assert.deepEqual(motions.map(id=>get(state,id).movement_family),['jump','hip_external_rotation','hip_extension','ankle_dorsiflexion']);
+});
+
+test('historical-only SQL upgrades atomically to offline search, display and import aliases',async t=>{
+  const v2={...reference,version:2,aliases:reference.aliases.filter(a=>a.scope==='historical')};
+  const repo=await open(t,v2,Identity.create(v2,Identity.missingAdditions([]))), {driver}=repo;
+  await repo.transact(s=>{
+    const e=get(s);
+    e.notes='Pending local edit';
+    e.movement_family=null;
+    s.outbox=[{op_id:'hinge',kind:'exercise',base_version:1,entity:structuredClone(e)}];
+  });
+  const before=await repo.load();
+  await driver.execute("CREATE TRIGGER interrupted_alias BEFORE INSERT ON exercise_aliases WHEN NEW.label='DB RDL' BEGIN SELECT RAISE(ABORT,'Interrupted aliases'); END;");
+  await assert.rejects(installExerciseIdentity(driver,reference,Identity),/Interrupted aliases/);
+  assert.equal((await driver.query('SELECT version FROM exercise_catalogue_version'))[0].version,2);
+  assert.equal((await driver.query('SELECT count(*) AS n FROM exercise_aliases'))[0].n,66);
+  await driver.execute('DROP TRIGGER interrupted_alias;');
+  assert.equal(await installExerciseIdentity(driver,reference,Identity),true);
+  assert.equal(await installExerciseIdentity(driver,reference,Identity),false);
+  assert.deepEqual(await repo.load(),before);
+  const sql=await driver.query('SELECT exercise_id, label, lookup_key AS key, scope, locale, source FROM exercise_aliases');
+  const ordered=rows=>rows.map(r=>[r.exercise_id,r.label,r.key,r.scope,r.locale,r.source]).sort();
+  assert.deepEqual(ordered(sql),ordered(reference.aliases));
+  const set=label=>repo.transact(s=>{s.exercise_display_labels={[id]:label};});
+  for(const label of ['DB RDL','RDL','Romanian Deadlift'])await assert.rejects(set(label),/display alias/);
+  await set('BB RDL');
+  const reopened=await new Repository(driver).init();
+  assert.equal(reopened.exercise_display_labels[id],'BB RDL');
+  assert.deepEqual(reopened.outbox,before.outbox);
+  assert.deepEqual(reopened.exercises,before.exercises);
+  assert.ok((await repo.integrity()).ok);
 });

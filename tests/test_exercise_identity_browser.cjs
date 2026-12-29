@@ -130,7 +130,21 @@ async function stop() {
       variants:['barbell','cable','dumbbell','dumbbell','kettlebell','kettlebell','smith_machine','trap_bar'],
       movement:{id:null,source:'saved'}, groups:[], proposal:null, rdl:'hip_hinge', preference:null});
     await assert.rejects(p.evaluate(() => WorkoutStore.setPreferredLabel('ex-romanian-deadlift','Unregistered alias')), /display alias/i);
-    await p.evaluate(() => WorkoutStore.setPreferredLabel('ex-romanian-deadlift',null));
+    const hinge='ex-romanian-deadlift';
+    assert.deepEqual(await p.evaluate(() => ({
+      rdl:WorkoutExerciseIdentity.candidates('RDL').length,
+      exact:WorkoutExerciseIdentity.candidates('db rdl').map(e=>e.name),
+      privateTerms:WorkoutExerciseIdentity.candidates('Box Jump Hieght').length
+    })),{rdl:8,exact:['Romanian Deadlift (Dumbbell)'],privateTerms:0});
+    for (const alias of ['RDL','DB RDL','Romanian Deadlift']) {
+      await assert.rejects(p.evaluate(label => WorkoutStore.setPreferredLabel('ex-romanian-deadlift',label),alias),/display alias/i);
+    }
+    await p.evaluate(id => WorkoutStore.setPreferredLabel(id,'BB RDL'),hinge);
+    await boot(null, edition(root));
+    await idle();
+    assert.equal(await p.evaluate(id => WorkoutStore.preferredLabel(id),hinge),'BB RDL');
+    assert.deepEqual(await inspect(),before);
+    await p.evaluate(id => WorkoutStore.setPreferredLabel(id,null),hinge);
     assert.deepEqual(await inspect(), before);
 
     await context.setOffline(false);
