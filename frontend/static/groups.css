@@ -551,11 +551,10 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 .message-sheet .sheet-footer{padding-top:8px;margin-top:4px}
 
 .activity-page{max-width:none}
-.activity-page>.activity-feed{gap:0;margin-inline:calc(-1 * var(--screen-gutter))}
-.activity-feed>.activity-workout{container-type:inline-size;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:color-mix(in srgb,var(--bg) 35%,black);padding:16px var(--screen-gutter)}
-html[data-color-scheme=light] .activity-feed>.activity-workout{background:color-mix(in srgb,var(--bg) 92%,black)}
+.activity-page>.activity-feed{gap:var(--dashboard-widget-gap);margin-inline:calc(-1 * var(--screen-gutter))}
+.activity-feed>.activity-workout{container-type:inline-size;padding:16px var(--screen-gutter)}
 .activity-workout>.activity-media{margin-inline:calc(-1 * var(--screen-gutter));border:0;border-radius:0;background:transparent}
-.activity-workout .activity-media .friend-activity-open{padding-inline:var(--screen-gutter);border-radius:0;border-top:1px solid var(--line)}
+.activity-workout .activity-media .friend-activity-open{padding-inline:var(--screen-gutter);border-radius:0;border-top:0}
 .activity-workout .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .activity-workout h3{font-size:1.1rem;line-height:1.35;margin:12px 0 4px;overflow-wrap:anywhere}
 .activity-description summary{display:flex;align-items:baseline;gap:8px;min-height:44px;padding:8px 0;cursor:pointer;list-style:none}
@@ -575,9 +574,6 @@ html[data-color-scheme=light] .activity-feed>.activity-workout{background:color-
  .activity-stats dd{font-size:.78rem;column-gap:2px}
  .activity-stats .icon{width:12px;height:12px}
 }
-.activity-stats div:nth-child(3) .icon{color:#e6b75d}
-html[data-color-scheme=light] .activity-stats div:nth-child(3) .icon{color:#86621c}
-.activity-stats div:nth-child(4) .icon{color:var(--red)}
 .activity-media{overflow:hidden;border:1px solid var(--line);border-radius:var(--card-radius,14px);background:var(--surface)}
 .activity-media .friend-activity-open{padding:12px 14px 10px;gap:8px}
 .activity-media .friend-activity-open:focus-visible{outline-offset:-3px}
@@ -587,8 +583,7 @@ html[data-color-scheme=light] .activity-stats div:nth-child(3) .icon{color:#8662
 .activity-exercise-tile{width:36px;height:36px;border-radius:50%;background:var(--deep)}
 .activity-record{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;color:var(--blue)}
 .activity-record .icon{width:15px;height:15px}
-.activity-detail-link{display:flex;align-items:center;gap:3px;color:var(--blue);font-size:.8rem}
-.activity-detail-link .icon{width:12px;height:12px;transform:rotate(-90deg)}
+.activity-detail-link{color:var(--muted);font-size:.8rem}
 .activity-pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .activity-pages>div{flex:0 0 100%;min-width:0;scroll-snap-align:start;align-self:flex-start}
 /* Let the selected page set the band height while its neighbour stays swipeable. */

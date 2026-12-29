@@ -624,3 +624,9 @@ Core, manual and worker use `20261229-activity-bands-2`. Optional viewer `202612
 Social Activity uses a darker edge-to-edge background for workout posts. In Graphite dark the post is near-black against the grey page. Light mode uses a lighter tint. Web and UI gates passed. Activity tests measured darker post backgrounds, square corners and primary text contrast of at least 4.5:1 across eight responsive light/dark layouts. A disposable v370 upgrade retained an active workout and synced its queued edit.
 
 Core, manual and worker use `20261229-darker-activity-1`. Optional viewer `20261219-shared-periods-viewer-1`, web schema 8 and native schema 6 remain compatible. This checkpoint precedes publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v372 · 29 December 2026 · Activity post surfaces and spacing
+
+Full-width Activity posts use the shared History card surface and rounded corners. Dashboard widget spacing separates posts. The stats row uses neutral icons with no divider below it. Tap the exercise overview to open workout details. Longer lists retain the extra exercise count. Attached photos remain on the second page.
+
+Core, worker and manual use `20261229-activity-surface-1`. Optional viewer `20261219-shared-periods-viewer-1`, web schema 8 and native schema 6 stay compatible. The web and UI gates and disposable Activity suite passed, including eight light/dark layouts, shared surface and spacing comparisons, overview navigation, actual touch swipes and offline use. A v371 upgrade retained an active workout and synced a queued edit. This checkpoint precedes publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.

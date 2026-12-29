@@ -20895,6 +20895,7 @@
     ],
     "--dashboard-widget-gap": [
       "static/friend-profile.css",
+      "static/groups.css",
       "static/style.css"
     ],
     "--deep": [

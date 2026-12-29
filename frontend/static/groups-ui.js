@@ -188,7 +188,7 @@ function workoutOverview(post){
   const count=exercise.sets.length;
   return `<span class="activity-exercise"><span class="activity-exercise-tile" aria-hidden="true"></span><span><small>${count} ${count===1?'set':'sets'}</small> ${esc(exercise.name)}</span></span>`;
  }).join('');
- return b('groups-friend-activity',`<span class="friend-activity-exercises">${rows}</span><span class="activity-detail-link">${more>0?`+${more} more ${more===1?'exercise':'exercises'}`:'View workout'} ${api.icon('chevron')}</span>`,'friend-activity-open',`${attr(post.id)} aria-label="Open ${esc(post.title)} workout details"`);
+ return b('groups-friend-activity',`<span class="friend-activity-exercises">${rows}</span>${more>0?`<span class="activity-detail-link">+${more} more ${more===1?'exercise':'exercises'}</span>`:''}`,'friend-activity-open',`${attr(post.id)} aria-label="Open ${esc(post.title)} workout details"`);
 }
 function sharedVolume(w){
  return w.exercises.reduce((total,e)=>total+e.sets.reduce((sum,set)=>sum+(set.weight||0)*(set.reps||0),0),0);
@@ -205,7 +205,7 @@ function activityCard(post){
  const description=[post.body,post.highlight].filter(Boolean).join('\n');
  const caption=description?`<details class="activity-description"><summary><span class="activity-caption">${esc(description)}</span><span class="activity-more">See more</span><span class="activity-less">See less</span></summary></details>`:'';
  const media=photo?`<div class="activity-pages" data-page-swipe="ignore" role="region" aria-label="Workout photo and overview"><div>${overview}</div><div>${photo}</div></div><nav class="activity-page-controls" aria-label="Workout pages">${['Workout overview','Photo'].map((label,i)=>b('groups-workout-page','<span class="sr-only">'+label+'</span>','text-button',`data-page="${i}" title="${label}" aria-pressed="${i===0}"`)).join('')}</nav>`:overview;
- return `<article class="friend-activity-card activity-workout" data-activity="${esc(post.id)}" data-activity-key="${esc(window.WorkoutActivityFeed.key(post))}">
+ return `<article class="friend-activity-card social-surface activity-workout" data-activity="${esc(post.id)}" data-activity-key="${esc(window.WorkoutActivityFeed.key(post))}">
   <header>${authorButton(post.authorId,'friend-activity-author')}<time title="${esc(stamp(time))}" datetime="${esc(time)}">${esc(/^\d+[mhd]$/.test(relative)?relative+' ago':relative)}</time>${post.authorId===data().actorId?ic('groups-post-options','more','Post options',attr(post.id)):''}</header>
   <h3>${esc(post.title)}</h3>${caption}${postStats(post)}<div class="activity-media">${media}</div>${postActions(post)}</article>`;
 }
