@@ -9,11 +9,17 @@ location: "Exercises"
 
 ## Choose a view
 
-Tap the heading arrow for Exercise Library or Exercise Collections. Collections provides discipline cards, a short purpose introduction and a searchable list of included exercises. Powerlifting and Olympic lifting also offer an exercise-role filter. The collapsed direction preview describes possible future guides; skill paths and difficulty rankings are not implemented.
+Tap the heading arrow for Exercise Library or Exercise Collections. Your collections appear above the built-in cards. Open any collection to search its exercises. Powerlifting and Olympic lifting also offer an exercise-role filter. Open a built-in card to read its purpose.
+
+## Create a collection
+
+In Exercise Collections, tap the plus at the top left. Name the collection and tap the plus beside Exercises. Select several exercises, then tap Use exercises. The arrows move an entry up or down. Removing an entry leaves it in your library. Tap Save Collection. To revise a list later, open the collection and tap Edit.
+
+Collections stay on this device for your current profile. Export a device backup before changing devices. To copy collections from that backup, choose Restore collections from backup below the built-in cards and review the counts. Existing names are skipped. You can review archived or unavailable members in Edit.
 
 ## Find an exercise
 
-Search by name. The library groups compact exercise rows inside rounded alphabetical sections. Last-set summaries show weight × reps (or the exercise’s time/distance result), without execution, tempo or effort details. This compact display also applies in exercise pickers and collection lists. Below Search, use the body-region dropdown on the left and Previously performed on the right. The toggle shows exercises with completed sets in completed workouts; turning it off returns to all exercises matching your other filters.
+Search by name, alias or earlier title. The library groups compact exercise rows inside rounded alphabetical sections. Last-set summaries show weight × reps (or the exercise’s time/distance result), without execution, tempo or effort details. This compact display also applies in exercise pickers and collection lists. Below Search, use the body-region dropdown on the left and Previously performed on the right. The toggle shows exercises with completed sets in completed workouts; turning it off returns to all exercises matching your other filters.
 
 Filters beside Search expands extra controls directly below that row: activity, equipment, training discipline, muscle and movement choices, and sorting. Tap Filters again to collapse them. Choices apply immediately and remain selected when collapsed. There is no applied-filter chip row or separate filter sheet. Clear filters in the expanded controls keeps your search text. Previously performed and Recently completed group results by body region.
 

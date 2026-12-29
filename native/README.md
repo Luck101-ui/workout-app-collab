@@ -8,11 +8,19 @@ Native preparation copies the Whisper English pack in `frontend/static/axo-voice
 
 ## Offline exercise catalogue
 
-The [reviewed SQL seed](../database/seeds/catalogue.sql) supplies 356 exercises to a fresh profile. The [catalogue edition](../database/README.md#supplied-exercise-identity) is separate from the native schema version. Edition 2 uses schema 7. When an existing profile first receives this edition, the app installs the supplied references and any missing members of the [eight additions](../database/seeds/exercise_additions.json) in a single transaction. A matching ID or normalised title, including an archived one, blocks that addition. A first transfer from an older backup applies the same rule.
+The [reviewed SQL seed](../database/seeds/catalogue.sql) supplies 356 exercises to a fresh profile. The [catalogue edition](../database/README.md#supplied-exercise-identity) is separate from the native schema version. The current package uses catalogue edition 3 and SQLite schema 8. When an existing profile first receives this edition, the app installs the supplied references and any missing members of the [eight additions](../database/seeds/exercise_additions.json) in a single transaction. A matching ID or normalised title, including an archived one, blocks that addition. A first transfer from an older backup applies the same rule.
 
 The library projects equipment qualifiers for recognised historical names. Saved exercise names, past sets and queued changes keep their original text. New local variants have a null SQLite version until edited or supplied by sync. Installing them adds no pending operations. Their first edit uses base version zero on a service without those IDs. If an upgrade fails, retain the profile and retry with the matching package. Do not replace the profile with the clean seed.
 
 Run `node --test native/tests/exercise-identity.test.mjs` against the supplied files to test fresh profiles, upgrades, rollback and transfers with disposable databases. The packaged store tests in `npm run test:native` also check reconnecting to an earlier library.
+
+## Personal exercise collections
+
+Schema 8 adds ordered exercise collections and memberships to each local profile. SQLite applies migration 008 in a single transaction. Opening an existing profile keeps workouts, preferences and unsent operations. Exercise IDs survive an archive or a temporary absence from the library. Removing a list or one of its members leaves the exercises and logged history intact.
+
+Collections stay on this device and accompany Export Backup. Transfer a fully synced device backup into an empty local profile. A profile containing only custom exercise collections already has personal data and cannot be overwritten. Older backups can omit collections. If migration fails, keep the database intact and retry with a compatible package. Do not downgrade an upgraded profile to a build that only understands schema 7.
+
+Run `node --test native/tests/exercise-collections.test.mjs` with disposable SQLite databases to check fresh installs, upgrades, interrupted transactions, ordering and backup validation. The packaged store tests exercise first transfer and stale edits.
 
 ## Unsigned verification
 

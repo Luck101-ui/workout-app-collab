@@ -124,7 +124,8 @@
         "tests/test_axo_voice_browser.cjs",
         "tests/test_ui_app_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
-        "native/test-profiles-browser.mjs"
+        "native/test-profiles-browser.mjs",
+        "tests/test_custom_collections_browser.cjs"
       ],
       "contract": "Preserve event namespaces, caller-owned state, accessible names and current markup. New callers use WorkoutUI and registered variants."
     },
@@ -174,7 +175,8 @@
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs",
         "tests/test_settings_fullscreen_browser.cjs",
-        "tests/test_saved_layouts_browser.cjs"
+        "tests/test_saved_layouts_browser.cjs",
+        "tests/test_custom_collections_browser.cjs"
       ],
       "contract": "Shared app, planner and anchored quick sheets. Borderless surfaces, one light modal scrim, caller-owned dismissal/drafts and visible keyboard focus; see ui/README.md."
     },
@@ -209,7 +211,8 @@
         "tests/test_native_sync_settings_browser.cjs",
         "tests/test_disciplines.cjs",
         "tests/test_disciplines_browser.cjs",
-        "tests/test_exercise_alias_editor_browser.cjs"
+        "tests/test_exercise_alias_editor_browser.cjs",
+        "tests/test_custom_collections_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
@@ -322,7 +325,8 @@
         "tests/test_history_preview_browser.cjs",
         "tests/test_ask_axo_browser.cjs",
         "tests/test_subscriptions_browser.cjs",
-        "tests/test_exercise_collections_browser.cjs"
+        "tests/test_exercise_collections_browser.cjs",
+        "tests/test_custom_collections_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
@@ -470,7 +474,8 @@
         "static/exercise-identity.js",
         "static/exercise-collections.js",
         "static/import-model.js",
-        "static/axo-language.js"
+        "static/axo-language.js",
+        "static/store.js"
       ],
       "classes": [],
       "tests": [
@@ -491,7 +496,9 @@
         "tests/test_axo_aliases.cjs",
         "tests/test_import_aliases.cjs",
         "tests/test_import_aliases_browser.cjs",
-        "tests/test_shared_picker_sheets_browser.cjs"
+        "tests/test_shared_picker_sheets_browser.cjs",
+        "tests/test_custom_collections_browser.cjs",
+        "tests/test_collection_store.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

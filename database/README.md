@@ -2,13 +2,21 @@
 
 | Store | Definition | Access |
 | --- | --- | --- |
-| iPhone SQLite, schema 7 | migrations/001_relational.sql through 007_exercise_identity.sql | native/database/repository.mjs, codec.mjs, validation.mjs |
+| iPhone SQLite, schema 8 | migrations/001_relational.sql through 008_exercise_collections.sql | native/database/repository.mjs, codec.mjs, validation.mjs |
 | Web SQLite, schema 8 | backend/database.py at the repository root | backend/server.py |
 | Browser preferences and offline queue | frontend/static/store.js and app.js | Browser profile |
 
 The version sequences are independent. The web and native files are not interchangeable. seeds/seed_exercises.json contains the built-in library. seeds/catalogue.sql is a reviewed native reference catalogue. Personal data is unnecessary. Use the tests for synthetic workouts, including migration, retry and rollback examples.
 
 Append new native migrations and register them in native/database/files.mjs. Test a fresh install and an upgrade, failed transactions, duplicate retries and reopening after restart. Preserve IDs, version checks, queued edits and immutable snapshots. Check SQLite integrity and foreign keys. Never rebuild the catalogue from a personal database or add private imports, database files or WAL sidecars to Git.
+
+## Personal exercise collections
+
+The shared store keeps an optional ordered `exercise_collections` array in the current device profile. Rows contain a private collection ID, a name, an ordered `exercise_ids` list and a positive version. Personal names must be unique after Unicode normalisation, whitespace folding and case conversion. A personal title may match a built-in. The six supplied collections have their own stable IDs. No discipline is assigned when a collection changes.
+
+The web client uses the existing account-scoped IndexedDB transaction. Saving or deleting checks the committed version to reject stale drafts. The server API, server schema and outbox are unchanged. The native v8 migration adds `exercise_collections` and `exercise_collection_members` with unique positions. Removing a collection removes only the membership links. Archived or unavailable IDs retain their slots for later recovery. Use Edit to remove them explicitly.
+
+Device backups include collections. First transfer into an empty native profile preserves IDs, order and versions. A collections-only restore reads the device backup locally, previews additions and skips conflicting IDs or normalised names. It creates copies at version 1 with new IDs to isolate them from stale editors. Renaming a copy and restoring the same file again can add the earlier name. Unavailable exercise IDs remain attached. This operation leaves other data, pending edits and conflict records intact. For upgrades from native schema 7, test interruption and retry, then reopen and check order and active workouts. Do not open a migrated profile with an older binary.
 
 ## Supplied exercise identity
 

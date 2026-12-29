@@ -198,6 +198,12 @@ export class Encoder {
     for (const revision of revisions) { this.add('entity_versions', fields(revision, 'version_id user_id entity_kind entity_id created_at')); this.entity(revision.entity_kind, revision.entity, revision.version_id); }
     for(const [exercise_id,label] of Object.entries(state.exercise_display_labels||[]))
       this.add('exercise_display_labels',{user_id:this.userId,exercise_id,label});
+    for(const [position,collection] of (state.exercise_collections||[]).entries()){
+      const {id:collection_id,name,version,exercise_ids}=collection;
+      this.add('exercise_collections',{collection_id,user_id:this.userId,name,version,position});
+      for(const [index,exercise_id] of exercise_ids.entries())
+        this.add('exercise_collection_members',{collection_id,exercise_id,position:index});
+    }
     this.provenance(state.history_imports||[], 'history-imports');
     const n = state.nutrition || {}, j = state.journal || {};
     for (const e of n.entries || []) this.add('nutrition_entries', { entry_id: e.id, user_id: this.userId, ...fields(e, 'date name calories protein carbs fat source version created_at updated_at'), calories_estimated: Number(!!e.calories_estimated) });
@@ -297,6 +303,13 @@ export class Decoder {
     }
     const labels=this.all('exercise_display_labels','user_id',userId);
     if(labels.length)state.exercise_display_labels=Object.fromEntries(labels.map(r=>[r.exercise_id,r.label]));
+    const collections=this.all('exercise_collections','user_id',userId);
+    if(collections.length){
+      const byPosition=(a,b)=>a.position-b.position;
+      state.exercise_collections=collections.sort(byPosition).map(({collection_id:id,name,version})=>({
+        id,name,version,exercise_ids:this.all('exercise_collection_members','collection_id',id).sort(byPosition).map(m=>m.exercise_id)
+      }));
+    }
     state.history_imports=decodeProvenance(this.rows.import_provenance||[],'history-imports')||[];
     state.nutrition.entries=this.all('nutrition_entries','user_id',userId).map(r=>({id:r.entry_id,...fields(r,'date name calories protein carbs fat source version created_at updated_at'),calories_estimated:!!r.calories_estimated}));
     state.nutrition.targets=Object.fromEntries(this.all('nutrition_targets','user_id',userId).map(r=>[r.nutrient,r.amount]));

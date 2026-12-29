@@ -278,6 +278,99 @@
     if(!db) throw new Error('Device storage is not ready.');
     return transaction(s=>changeLabel(s,id,label));
   }
+  // Collections are profile-local, like display choices. Keep them out of
+  // lists and the outbox so a server refresh cannot replace or upload them.
+  const invalidCollectionText=/[\u0000-\u001f\u007f\ud800-\udfff]/u;
+  const collectionNameKey=name=>name.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+  const validCollectionId=id=>typeof id==='string'&&/^custom-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id);
+  function collectionMembers(name,members){
+    if(typeof name!=='string'||!name||name!==name.trim()||name.length>80||invalidCollectionText.test(name)){
+      throw Error('Enter a collection name of 1 to 80 characters.');
+    }
+    if(!Array.isArray(members))throw Error('Choose exercises from the library.');
+    const ids=[...members];
+    if(ids.some(key=>typeof key!=='string'||!key.trim()||invalidCollectionText.test(key))||new Set(ids).size!==ids.length){
+      throw Error('Choose each exercise only once.');
+    }
+    return ids;
+  }
+  function collectionIndex(rows,id,version){
+    if(!validCollectionId(id))throw Error('Invalid collection ID.');
+    const index=rows.findIndex(row=>row.id===id);
+    if(!Number.isSafeInteger(version)||version!==(index<0?0:rows[index].version)){
+      throw Error('This collection changed or was deleted. Reopen Collections before editing.');
+    }
+    return index;
+  }
+  async function saveExerciseCollection(input){
+    if(!db)throw Error('Device storage is not ready.');
+    const {id,version}=input||{};
+    const name=typeof input?.name==='string'?input.name.trim():'';
+    const ids=collectionMembers(name,input?.exercise_ids);
+    // Read the committed version and membership inside the same transaction.
+    // A prior member can survive archival or temporarily missing library data.
+    return transaction(s=>{
+      const rows=s.exercise_collections||[],index=collectionIndex(rows,id,version);
+      if(!Number.isSafeInteger(version+1))throw Error('This collection cannot be updated.');
+      const key=collectionNameKey(name);
+      if(rows.some(row=>row.id!==id&&collectionNameKey(row.name)===key))throw Error('You already have a collection with this name.');
+      const available=new Set(rows[index]?.exercise_ids);
+      for(const e of libraryExercises(s))if(!e.archived&&!e.deleted)available.add(e.id);
+      if(ids.some(member=>!available.has(member)))throw Error('A selected exercise is no longer available. Remove it before saving.');
+      const row={id,name,exercise_ids:ids,version:version+1};
+      if(index<0)rows.push(row);else rows[index]=row;
+      s.exercise_collections=rows;
+      return clone(row);
+    });
+  }
+  async function deleteExerciseCollection(id,version){
+    if(!db)throw Error('Device storage is not ready.');
+    return transaction(s=>{
+      const rows=s.exercise_collections||[],index=collectionIndex(rows,id,version);
+      if(index<0)throw Error('This collection was already deleted.');
+      rows.splice(index,1);
+      if(!rows.length)delete s.exercise_collections;
+    });
+  }
+  // This additive restore reads only the collection section of a device
+  // backup. Preserve the original member order, including unavailable IDs.
+  function backupCollections(backup){
+    if(backup?.format!=='workout-device-backup-v1'||!Array.isArray(backup.exercise_collections)){
+      throw Error('Choose a Workout device backup containing exercise collections.');
+    }
+    const ids=new Set(),names=new Set(),incoming=[];
+    for(const row of backup.exercise_collections){
+      if(!row||typeof row!=='object'||Object.keys(row).length!==4||!validCollectionId(row.id)||
+        !Number.isSafeInteger(row.version)||row.version<1)throw Error('Invalid collection in this backup.');
+      const {id,name}=row,members=collectionMembers(name,row.exercise_ids),key=collectionNameKey(name);
+      if(ids.has(id)||names.has(key))throw Error('Duplicate collections in this backup.');
+      ids.add(id);
+      names.add(key);
+      incoming.push({id,name,exercise_ids:members});
+    }
+    return incoming;
+  }
+  function collectionRestorePlan(rows,incoming){
+    const ids=new Set(rows.map(row=>row.id)),names=new Set(rows.map(row=>collectionNameKey(row.name)));
+    const additions=incoming.filter(row=>!ids.has(row.id)&&!names.has(collectionNameKey(row.name)));
+    return {additions,counts:{add:additions.length,skip:incoming.length-additions.length}};
+  }
+  function collectionRestorePreview(backup){
+    if(!db)throw Error('Device storage is not ready.');
+    return collectionRestorePlan(state.exercise_collections||[],backupCollections(backup)).counts;
+  }
+  async function restoreExerciseCollections(backup,preview){
+    if(!db)throw Error('Device storage is not ready.');
+    const incoming=backupCollections(backup),{add,skip}=preview||{};
+    return transaction(s=>{
+      const rows=s.exercise_collections||[],{additions,counts}=collectionRestorePlan(rows,incoming);
+      if(counts.add!==add||counts.skip!==skip)throw Error('Collections changed. Review the backup again.');
+      // New IDs prevent an editor for a deleted collection from changing a copy.
+      for(const row of additions)rows.push({...row,id:'custom-'+crypto.randomUUID(),version:1});
+      if(additions.length)s.exercise_collections=rows;
+      return counts;
+    });
+  }
   // Nutrition is device-local: transactions and exports include it, sync/outbox do not.
   function nutritionChange(change) {
     if(!db)return Promise.reject(new Error('Device storage is not ready.'));
@@ -300,5 +393,5 @@
     return data;
   }
   async function flushLocal(){await lock(async()=>{});if(saveError)throw Error(saveError);}
-  window.WorkoutStore={init,getState,exerciseName,preferredLabel,setPreferredLabel,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
+  window.WorkoutStore={init,getState,exerciseName,preferredLabel,setPreferredLabel,saveExerciseCollection,deleteExerciseCollection,collectionRestorePreview,restoreExerciseCollections,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
 })();

@@ -127,6 +127,19 @@ document.addEventListener('click',event=>{
   if(!event.target.closest('[data-action="native-import-backup"]'))return;
   event.preventDefault();event.stopImmediatePropagation();
   const input=document.createElement('input');input.type='file';input.accept='.json,application/json';
-  input.onchange=async()=>{try{const file=input.files?.[0];if(!file)return;if(file.size>100*1024*1024)throw Error('Backup is too large.');const backup=JSON.parse(await file.text());const repo=await open(),next=prepareBackupImport(repo.state,backup,window.WorkoutExerciseIdentity);if(!window.confirm('Import '+next.sessions.length+' workouts and '+next.templates.length+' routines into this empty local profile?'))return;await repo.importState(next);location.reload();}catch(error){window.alert(error.message||'Could not import this backup.');}};
+  input.onchange=async()=>{
+    try{
+      const file=input.files?.[0];
+      if(!file)return;
+      if(file.size>100*1024*1024)throw Error('Backup is too large.');
+      const backup=JSON.parse(await file.text()),repo=await open();
+      const next=prepareBackupImport(repo.state,backup,window.WorkoutExerciseIdentity);
+      const count=next.exercise_collections?.length||0;
+      const lists=count?' and '+count+' exercise collection'+(count===1?'':'s'):'';
+      if(!window.confirm('Import '+next.sessions.length+' workouts'+(count?', ':' and ')+next.templates.length+' routines'+lists+' into this empty local profile?'))return;
+      await repo.importState(next);
+      location.reload();
+    }catch(error){window.alert(error.message||'Could not import this backup.');}
+  };
   input.click();
 },true);

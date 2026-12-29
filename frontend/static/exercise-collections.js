@@ -9,15 +9,27 @@ const definitions=[
  {id:'olympic_weightlifting',label:'Olympic lifting',icon:'trophy',discipline:'olympic_weightlifting',tagline:'Snatch, clean & jerk',intro:'Explore the competition lifts, their variations and related assistance exercises.',direction:'Technique pathways',idea:'A future view could connect positions, lift variations and technical drills to the full lifts.'},
  {id:'cardio',label:'Cardio',icon:'history',discipline:'cardio',tagline:'Endurance & conditioning',intro:'Explore the cardio exercises available in your library.',direction:'Training purpose',idea:'A future view could connect activities to different session purposes and duration-based plans.'}
 ];
-function get(id){return definitions.find(d=>d.id===id)||null;}
-function matches(e,id){
- const d=get(id);if(!d||e.archived||e.deleted)return false;
+function get(id,personal=[]){
+ const supplied=definitions.find(d=>d.id===id);
+ if(supplied)return supplied;
+ const record=personal.find(c=>c.id===id);
+ return record?{id,label:record.name,personal:true,icon:'folder',ids:record.exercise_ids}:null;
+}
+function matches(e,id,personal=[]){
+ const d=get(id,personal);if(!d||e.archived||e.deleted)return false;
+ if(d.personal)return d.ids.includes(e.exercise_id||e.id);
  if(d.discipline)return D.matches(e,d.discipline);
  // Explicit starter lists, not equipment/name guesses or saved discipline overrides.
  return d.ids.includes(e.exercise_id||e.id)&&!!D.defaults(e);
 }
-function rows(exercises,id,query='',role=''){
- const d=get(id);
+function rows(exercises,id,query='',role='',personal=[]){
+ const d=get(id,personal);
+ if(d?.personal){
+  const byId=new Map(exercises.map(e=>[e.exercise_id||e.id,e]));
+  return d.ids.map(key=>byId.get(key)).filter(e=>e&&!e.archived&&!e.deleted)
+   .map(e=>({e,rank:D.searchRank(e,query)})).filter(r=>Number.isFinite(r.rank))
+   .sort((a,b)=>a.rank-b.rank).map(r=>r.e);
+ }
  return exercises.filter(e=>matches(e,id)&&(!role||d.discipline&&D.matches(e,d.discipline,role)))
    .map(e=>({e,rank:D.searchRank(e,query)})).filter(r=>Number.isFinite(r.rank))
    .sort((a,b)=>a.rank-b.rank||a.e.name.localeCompare(b.e.name)).map(r=>r.e);

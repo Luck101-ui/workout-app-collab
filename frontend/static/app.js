@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261229-exercise-lookup-5';
+const APP_RELEASE='20261229-personal-collections-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1108,11 +1108,12 @@ function libraryQuickFilters(context='library'){
  return `<div class="filters exercise-library-quick-filters" role="group" aria-label="Quick exercise filters"><select aria-label="Filter by body region" data-filter="body" data-context="${context}" data-focus="${context}-quick-body" class="${source.body?'is-active':''}">${bodyRegionOptions(source.body,'All regions')}</select>${button('library-toggle-performed','Previously performed','library-performed-toggle',`data-context="${context}" aria-pressed="${source.activity==='performed'}"`)}</div>`;
 }
 function filterMarkup(prefix, body, category, allFilters=false) {
+ const personal=prefix==='collection'&&currentCollection()?.personal;
  const source=exerciseFilterSource(prefix),collection=prefix==='collection';
  const cats=[...new Set([...categories,...exercises().map(e=>e.category)])].sort();
- const expanded=allFilters||!!source?.advancedSearch,active=[category,source?.discipline,source?.movement,source?.muscle,source?.group,source?.disciplineRole,source?.descending].filter(Boolean).length;
+ const expanded=allFilters||!!source?.advancedSearch,active=[category,source?.discipline,source?.movement,source?.muscle,source?.group,source?.disciplineRole,personal?source?.descending!=null:source?.descending].filter(Boolean).length;
  const classificationFilters=C()?.filters(prefix,source?.movement,source?.muscle,body,source?.group)||'',detailFilters=collection?classificationFilters.replace(/data-filter="([^"]+)"/g,`$& data-focus="${prefix}-$1"`):classificationFilters;
- return `<div class="exercise-search-filters"><div class="filters basic-filters"><select aria-label="Filter by body region" data-filter="body" data-context="${prefix}" data-focus="${prefix}-body">${bodyRegionOptions(body)}</select><select class="activity-filter" aria-label="Filter by exercise activity" data-filter="activity" data-context="${prefix}" data-focus="${prefix}-activity"><option value="">All exercises</option><option value="performed" ${source?.activity==='performed'?'selected':''}>Previously performed</option><option value="recent" ${source?.activity==='recent'?'selected':''}>Recently completed · 30 days</option></select></div>${allFilters?'':button('toggle-advanced-search',`<span>Advanced search${active?` <span class="advanced-active">· ${active} active</span>`:''}</span>${icon('chevron')}`,'advanced-search-toggle',`data-context="${prefix}" aria-expanded="${expanded}" aria-controls="${prefix}-advanced-search"`)}<div id="${prefix}-advanced-search" class="filters advanced-filters" ${expanded?'':'hidden'}>${collection?'':window.WorkoutDisciplines.filter(prefix,source?.discipline)}<select aria-label="Filter by equipment" data-filter="category" data-context="${prefix}" data-focus="${prefix}-category"><option value="">Any Equipment</option>${cats.map(v=>`<option ${v===category?'selected':''}>${esc(v)}</option>`).join('')}</select>${detailFilters}${collection?'':window.WorkoutDisciplines.roleFilter(prefix,source?.discipline,source?.disciplineRole)}${button('sort-exercises',`${icon('sort')}<span>Alphabetical: ${source?.descending?'Z–A':'A–Z'}</span>`,'advanced-sort',`data-context="${prefix}"`)}</div></div>`;
+ return `<div class="exercise-search-filters"><div class="filters basic-filters"><select aria-label="Filter by body region" data-filter="body" data-context="${prefix}" data-focus="${prefix}-body">${bodyRegionOptions(body)}</select><select class="activity-filter" aria-label="Filter by exercise activity" data-filter="activity" data-context="${prefix}" data-focus="${prefix}-activity"><option value="">All exercises</option><option value="performed" ${source?.activity==='performed'?'selected':''}>Previously performed</option><option value="recent" ${source?.activity==='recent'?'selected':''}>Recently completed · 30 days</option></select></div>${allFilters?'':button('toggle-advanced-search',`<span>Advanced search${active?` <span class="advanced-active">· ${active} active</span>`:''}</span>${icon('chevron')}`,'advanced-search-toggle',`data-context="${prefix}" aria-expanded="${expanded}" aria-controls="${prefix}-advanced-search"`)}<div id="${prefix}-advanced-search" class="filters advanced-filters" ${expanded?'':'hidden'}>${collection?'':window.WorkoutDisciplines.filter(prefix,source?.discipline)}<select aria-label="Filter by equipment" data-filter="category" data-context="${prefix}" data-focus="${prefix}-category"><option value="">Any Equipment</option>${cats.map(v=>`<option ${v===category?'selected':''}>${esc(v)}</option>`).join('')}</select>${detailFilters}${collection?'':window.WorkoutDisciplines.roleFilter(prefix,source?.discipline,source?.disciplineRole)}${button('sort-exercises',`${icon('sort')}<span>${personal&&source?.descending==null?'Saved order':'Alphabetical: '+(source?.descending?'Z–A':'A–Z')}</span>`,'advanced-sort',`data-context="${prefix}"`)}</div></div>`;
 }
 function filteredExerciseRows(query,body,category,descending=false,activity='',movement='',muscle='',group='',discipline='',disciplineRole='',candidates=exercises()) {
  const usage=exerciseUsage(activity),D=window.WorkoutDisciplines,T=window.WorkoutTaxonomy;
@@ -1164,13 +1165,13 @@ function libraryExerciseName(e) {
 function createExerciseButton(){
  return window.WorkoutUI.button({action:'new-exercise',html:icon('plus')+'Create exercise',attributes:'aria-haspopup="dialog"'});
 }
-function libraryList(rows, picker=false,activity=(picker?state.modal:state)?.activity,grouped=false,query='') {
+function libraryList(rows, picker=false,activity=(picker?state.modal:state)?.activity,grouped=false,query='',savedOrder=false) {
  // One pass over completed history supplies every row's last recorded set.
  const previous=new Map();for(const session of sessions())for(const exercise of session.exercises){if(!previous.has(exercise.exercise_id)&&exercise.sets.some(set=>set.completed))previous.set(exercise.exercise_id,exercise);}
  const usage=exerciseUsage(activity);let section='',opened=false;
  const markup=rows.map(e=>{
   const name=exerciseName(e);
-  const group=query.trim()?'Search results':usage?(e.body_part||'Other'):(name[0]?.toUpperCase()||'#');let head='';
+  const group=savedOrder?'':query.trim()?'Search results':usage?(e.body_part||'Other'):(name[0]?.toUpperCase()||'#');let head='';
   if(group!==section){head=grouped?`${opened?'</div></section>':''}<section class="library-section" aria-label="${esc(group)}"><h2 class="letter-heading">${esc(group)}</h2><div class="library-group">`:`<div class="letter-heading" role="heading" aria-level="2">${esc(group)}</div>`;section=group;opened=true;}
   const p=previous.get(e.id),v=p?.sets.filter(v=>v.completed).at(-1),selected=picker&&state.modal.selected.includes(e.id);
   const meta=[e.body_part,name!==e.name?e.name:'',usage?`${usage.get(e.id)?.count||0} workout${usage.get(e.id)?.count===1?'':'s'}`:''].filter(Boolean);
@@ -1219,7 +1220,8 @@ function exercisePickerSheet(m){
 
 function exercisesHeader(title,back=false){
  const trigger=compact=>button('exercises-views',`<span>${esc(title)}</span>${icon('chevron')}`,'training-view-trigger',`data-exercises-trigger="${compact?'compact':'large'}" tabindex="${compact?-1:0}" aria-label="${esc(title)} — switch Exercises view" aria-haspopup="dialog" aria-expanded="${state.modal?.type==='exercises-views'}"`);
- const left=back?button('exercise-collections-back',`${icon('back')}<span>Back</span>`,'text-button collection-back','aria-label="Back to Exercise Collections"'):'';
+ const left=back?button('exercise-collections-back',`${icon('back')}<span>Back</span>`,'text-button collection-back','aria-label="Back to Exercise Collections"'):
+  state.exerciseView==='collections'?iconButton('collection-new','plus','New collection'):'';
  return `<header class="page-top exercises-toolbar" aria-label="Exercises navigation"><div class="header-leading">${left}</div><div class="page-title training-compact-title" role="heading" aria-level="1" aria-hidden="true" inert>${trigger(true)}</div><div class="header-actions">${mainHeaderActions()}</div></header><div class="page-title-area"><h1 class="page-title-large">${trigger(false)}</h1></div>`;
 }
 function focusExercisesHeader(){
@@ -1232,18 +1234,164 @@ function exercisesViewsMarkup(){
   {key:'collections',label:'Exercise Collections',icon:'folder'}
  ],state.exerciseView);
 }
+document.addEventListener('change',event=>{
+ const el=event.target;
+ if(el.id!=='collection-file')return;
+ const file=el.files[0];
+ el.value='';
+ previewCollectionRestore(file).catch(error=>toast(error.message));
+});
+function currentCollection(key=state.collectionId){
+ return window.WorkoutExerciseCollections.get(key,all('exercise_collections'));
+}
+function showCollection(key){
+ if(!currentCollection(key))return;
+ if(!state.collectionId)state.collectionsScroll=window.scrollY;
+ state.collectionId=key;
+ state.collectionQuery='';state.collectionRole='';state.collectionFilters={};
+ render();window.scrollTo(0,0);focusExercisesHeader();
+}
 function collectionExerciseResults(){
- const C=window.WorkoutExerciseCollections,d=C.get(state.collectionId);if(!d)return '';
- const f=state.collectionFilters,total=C.rows(exercises(),d.id).length,members=new Set(C.rows(exercises(),d.id,'',state.collectionRole).map(e=>e.id)),rows=exerciseRowsFor({...f,query:state.collectionQuery}).filter(e=>members.has(e.id));
- const filtered=!!(state.collectionQuery||state.collectionRole||['body','activity','category','movement','group','muscle','descending'].some(key=>f[key]));
- return `<div class="collection-results-heading"><p class="collection-count" role="status">${rows.length===total?`${total} exercise${total===1?'':'s'}`:`${rows.length} of ${total} exercises`}</p>${filtered?button('collection-clear','Clear collection filters','text-button'): ''}</div>${rows.length?libraryList(rows,false,f.activity,false,state.collectionQuery):!total?'<div class="empty compact"><p>No exercises from this collection are available in your library yet.</p></div>':`<div class="empty compact"><p>No exercises match these filters.</p></div>`}`;
+ const C=window.WorkoutExerciseCollections,d=currentCollection();if(!d)return '';
+ const f=state.collectionFilters,library=exercises(),personal=all('exercise_collections');
+ const available=C.rows(library,d.id,'','',personal),total=available.length;
+ const members=state.collectionRole?C.rows(library,d.id,'',state.collectionRole):available;
+ const positions=new Map(members.map((e,i)=>[e.id,i]));
+ const rows=exerciseRowsFor({...f,query:state.collectionQuery}).filter(e=>positions.has(e.id));
+ const savedOrder=d.personal&&f.descending==null&&!state.collectionQuery.trim();
+ if(savedOrder)rows.sort((a,b)=>positions.get(a.id)-positions.get(b.id));
+ const filtered=!!(state.collectionQuery||state.collectionRole||['body','activity','category','movement','group','muscle'].some(key=>f[key])||(d.personal?f.descending!=null:f.descending));
+ const count=rows.length===total?`${total} exercise${total===1?'':'s'}`:`${rows.length} of ${total} exercises`;
+ const hidden=d.personal?d.ids.length-total:0;
+ const status=hidden?` · ${hidden} archived or unavailable`:'';
+ const empty=total?'No exercises match these filters.':d.personal?(hidden?'Open Edit to review unavailable exercises.':'Open Edit to add exercises.'):'No exercises from this collection are available in your library yet.';
+ return `<div class="collection-results-heading"><p class="collection-count" role="status">${count}${status}</p>${filtered?button('collection-clear','Clear collection filters','text-button'): ''}</div>${rows.length?libraryList(rows,false,f.activity,false,state.collectionQuery,savedOrder):`<div class="empty compact"><p>${empty}</p></div>`}`;
+}
+function collectionCard(item,library){
+ const rows=window.WorkoutExerciseCollections.rows(library,item.id,'','',all('exercise_collections'));
+ const count=rows.length,summary=`${count} exercise${count===1?'':'s'}`;
+ const names=item.personal?rows.slice(0,2).map(exerciseName):[];
+ const description=item.personal?(names.length?names.join(' · '):item.ids.length?'Archived or unavailable':'No exercises yet'):item.tagline;
+ return button('exercise-collection',`<span class="collection-card-icon">${icon(item.icon)}</span><span class="collection-card-copy"><strong>${esc(item.label)}</strong><span>${esc(description)}</span><small>${summary}</small></span>${icon('back','collection-forward')}`,'exercise-collection-card',`data-id="${esc(item.id)}" aria-label="${esc(item.label)}, ${summary}"`);
+}
+function collectionList(){
+ const C=window.WorkoutExerciseCollections,library=exercises(),personal=all('exercise_collections');
+ const grid=items=>`<div class="exercise-collection-grid">${items.map(d=>collectionCard(d,library)).join('')}</div>`;
+ const groups=personal.length?`<h2 class="collection-list-title">My collections</h2>${grid(personal.map(row=>C.get(row.id,personal)))}<h2 class="collection-list-title">Built-in collections</h2>`:'';
+ return `${exercisesHeader('Collections')}${syncMarkup()}<section class="exercise-collections" aria-label="Exercise Collections">${groups}${grid(C.definitions)}
+   <div class="collection-transfer">${button('collection-restore','Restore collections from backup')}<input type="file" id="collection-file" accept=".json,application/json" hidden></div></section>`;
 }
 function renderExerciseCollections(){
- const C=window.WorkoutExerciseCollections,d=C.get(state.collectionId);
- if(!d)return `${exercisesHeader('Collections')}${syncMarkup()}<section class="exercise-collections" aria-label="Exercise Collections"><div class="exercise-collection-grid">${C.definitions.map(item=>{const count=C.rows(exercises(),item.id).length;return button('exercise-collection',`<span class="collection-card-icon">${icon(item.icon)}</span><span class="collection-card-copy"><strong>${esc(item.label)}</strong><span>${esc(item.tagline)}</span><small>${count} exercise${count===1?'':'s'}</small></span>${icon('back','collection-forward')}`,'exercise-collection-card',`data-id="${item.id}" aria-label="${esc(item.label)}, ${count} exercises"`);}).join('')}</div></section>`;
+ const d=currentCollection();
+ if(!d){state.collectionId=null;return collectionList();}
+ const intro=d.personal?`<div class="collection-list-bar"><h2>Exercises</h2>${button('collection-edit','Edit','text-button','aria-label="Edit collection"')}</div>`:
+  `<div class="collection-overview"><p class="collection-eyebrow">${esc(d.tagline)}</p><p>${esc(d.intro)}</p><details class="collection-direction"><summary>Where this collection could go</summary><h2>${esc(d.direction)} <span>Preview</span></h2><p>${esc(d.idea)}</p></details></div><h2 class="collection-list-title">Exercises in this collection</h2>`;
  const roles=window.WorkoutDisciplines.browseDefinitions.find(x=>x.id===d.discipline)?.roles||[];
- return `${exercisesHeader(d.label,true)}${syncMarkup()}<section class="exercise-collection-detail" aria-label="${esc(d.label)} collection"><div class="collection-overview"><p class="collection-eyebrow">${esc(d.tagline)}</p><p>${esc(d.intro)}</p><details class="collection-direction"><summary>Where this collection could go</summary><h2>${esc(d.direction)} <span>Preview</span></h2><p>${esc(d.idea)}</p></details></div><h2 class="collection-list-title">Exercises in this collection</h2><div class="search">${icon('search')}<input type="search" placeholder="Search this collection" aria-label="Search this collection" data-search="collection" data-focus="collection-search" value="${esc(state.collectionQuery)}" autocomplete="off"></div>${roles.length?`<div class="collection-role-filter"><label for="collection-role">Exercise role</label><select id="collection-role" data-collection-role data-focus="collection-role"><option value="">All exercises</option>${roles.map(role=>`<option value="${role}" ${state.collectionRole===role?'selected':''}>${esc(window.WorkoutDisciplines.catalogue.role_labels[role])}</option>`).join('')}</select></div>`:''}${filterMarkup('collection',state.collectionFilters.body||'',state.collectionFilters.category||'')}<div data-search-results="collection">${collectionExerciseResults()}</div></section>`;
+ return `${exercisesHeader(d.label,true)}${syncMarkup()}<section class="exercise-collection-detail" aria-label="${esc(d.label)} collection">${intro}<div class="search">${icon('search')}<input type="search" placeholder="Search this collection" aria-label="Search this collection" data-search="collection" data-focus="collection-search" value="${esc(state.collectionQuery)}" autocomplete="off"></div>${roles.length?`<div class="collection-role-filter"><label for="collection-role">Exercise role</label><select id="collection-role" data-collection-role data-focus="collection-role"><option value="">All exercises</option>${roles.map(role=>`<option value="${role}" ${state.collectionRole===role?'selected':''}>${esc(window.WorkoutDisciplines.catalogue.role_labels[role])}</option>`).join('')}</select></div>`:''}${filterMarkup('collection',state.collectionFilters.body||'',state.collectionFilters.category||'')}<div data-search-results="collection">${collectionExerciseResults()}</div></section>`;
 }
+function openCollectionEditor(existing){
+ const draft=existing?clone(existing):{id:'custom-'+id(),name:'',exercise_ids:[],version:0};
+ openModal({type:'collection-form',draft,original:JSON.stringify(draft),restoreSelector:existing?'[data-action="collection-edit"]':'[data-action="collection-new"]'});
+}
+function collectionEditor(m){
+ const draft=m.draft,ids=draft.exercise_ids,library=new Map(all('exercises').map(e=>[e.id,e]));
+ const row=(key,index)=>{
+  const e=library.get(key),name=exerciseName(e)||'Unavailable exercise';
+  const attrs=`data-id="${esc(key)}"`;
+  const extra=e?.archived?'Archived':e?.deleted?'Unavailable':'';
+  return `<li class="collection-member">
+   <span>${esc(name)}${extra?`<small>${extra}</small>`:''}</span>
+   <div>${iconButton('collection-up','up',`Move ${name} up`,attrs+(index?'':' disabled'))}${iconButton('collection-down','down',`Move ${name} down`,attrs+(index===ids.length-1?' disabled':''))}${iconButton('collection-remove','close',`Remove ${name} from collection`,attrs)}</div>
+  </li>`;
+ };
+ const list=ids.length?`<ol class="collection-members">${ids.map(row).join('')}</ol>`:
+  `<div class="collection-empty">${icon('dumbbell')}<strong>No exercises yet</strong><span>Tap + to choose from your library.</span></div>`;
+ const body=`<form id="collection-form">
+  <label class="field">Name<input name="name" autocomplete="off" maxlength="80" required value="${esc(draft.name)}" placeholder="Collection name" data-focus="collection-name"></label>
+  <div class="collection-list-bar"><h3>Exercises${ids.length?` <span>${ids.length}</span>`:''}</h3>${iconButton('collection-add','plus','Add exercises')}</div>${list}
+  </form>`;
+ const footer=`<p class="collection-save-note" role="status">Saves to this profile on this device.</p>${button('collection-save','Save Collection','primary full',draft.name.trim()&&!m.saving?'':'disabled')}`;
+ return window.WorkoutUI.sheet({title:draft.version?'Edit Collection':'New Collection',large:true,body,footer,
+  headerLeft:iconButton('collection-back','back','Back'),
+  headerRight:draft.version?iconButton('collection-delete','trash','Delete collection'):''});
+}
+function addCollectionMembers(m){
+ const ids=m.draft.exercise_ids,added=new Set(ids);
+ const available=exercises().filter(e=>!added.has(e.id)&&!e.deleted).map(e=>e.id);
+ if(!available.length){toast('All available exercises are already in this collection.');return;}
+ openExercisePicker({pickerIds:available,restoreSelector:'[data-action="collection-add"]',
+  onSelectMany:selection=>{ids.push(...selection);}});
+}
+function changeCollectionMember(m,key,action){
+ const ids=m.draft.exercise_ids,index=ids.indexOf(key);
+ if(index<0)return;
+ const removing=action==='collection-remove',next=removing?index:index+(action==='collection-up'?-1:1);
+ if(removing)ids.splice(index,1);
+ else if(next>=0&&next<ids.length)[ids[index],ids[next]]=[ids[next],ids[index]];
+ const scroll=$('#modal-root .sheet-content').scrollTop;
+ renderModal();
+ $('#modal-root .sheet-content').scrollTop=scroll;
+ const target=$$('.collection-member')[Math.min(next,ids.length-1)];
+ const focus=target?.querySelector(`[data-action="${action}"]:enabled`)||target?.querySelector('button:enabled')||$('[data-action="collection-add"]');
+ focus?.focus({preventScroll:true});
+ target?.scrollIntoView({block:'nearest'});
+}
+function confirmCollectionClose(m,remove=false){
+ openModal({type:'confirm',returnTo:m,danger:true,
+  title:remove?'Delete collection?':'Discard changes?',
+  message:remove?`Delete “${JSON.parse(m.original).name}” from this device? Your exercises and workout history will stay in place.`:'Your changes to this collection will be lost.',
+  confirmLabel:remove?'Delete collection':'Discard changes',
+  fn:async()=>{
+   if(remove){
+    const prompt=state.modal;
+    prompt.saving=true;
+    try{await store.deleteExerciseCollection(m.draft.id,m.draft.version);}
+    finally{prompt.saving=false;}
+    state.collectionId=null;
+   }
+   closeModal(true);render();
+   if(remove)window.scrollTo(0,state.collectionsScroll);
+   $(remove?'[data-action="collection-new"]':m.restoreSelector)?.focus({preventScroll:true});
+  }});
+}
+async function saveCollection(m,form){
+ if(m.saving)return;
+ m.draft.name=form.elements.namedItem('name').value;
+ m.saving=true;
+ const save=$('[data-action="collection-save"]');
+ save.disabled=true;
+ try{
+  const saved=await store.saveExerciseCollection(m.draft);
+  closeModal(true);showCollection(saved.id);
+ }catch(error){
+  const note=$('#modal-root .collection-save-note');
+  if(note){note.textContent=error.message;note.classList.add('red');}
+  else throw error;
+ }finally{m.saving=false;save.disabled=false;}
+}
+async function previewCollectionRestore(file){
+ if(!file)return;
+ if(file.size>100*1024*1024)throw Error('Backup is too large.');
+ let backup;
+ try{backup=JSON.parse(await file.text());}
+ catch{throw Error('Choose a Workout device backup in JSON format.');}
+ // Retain only the section being restored while the confirmation is open.
+ backup={format:backup?.format,exercise_collections:backup?.exercise_collections};
+ const preview=store.collectionRestorePreview(backup);
+ if(!preview.add){toast('No new collections to restore.');return;}
+ if(state.modal||state.tab!=='exercises'||state.exerciseView!=='collections'||state.collectionId)return;
+ const count=`${preview.add} collection${preview.add===1?'':'s'}`;
+ openModal({type:'confirm',title:'Restore collections?',confirmLabel:'Restore collections',cancelLabel:'Cancel',
+  message:`Copy ${count} to this profile? ${preview.skip?`${preview.skip} already present will be skipped. `:''}Your existing collections, exercises and workouts will stay unchanged.`,
+  fn:async()=>{
+   const prompt=state.modal;
+   prompt.saving=true;
+   try{await store.restoreExerciseCollections(backup,preview);}
+   finally{prompt.saving=false;}
+   closeModal(true);render();window.scrollTo(0,0);focusExercisesHeader();toast('Collections restored');
+  }});
+}
+
 function renderExercises() {
  if(state.exerciseView==='collections')return renderExerciseCollections();
  const rows=exerciseRowsFor(state),count=libraryFilterEntries().length;
@@ -1456,6 +1604,11 @@ function closeModal(all=false,swiped=false){
  if(outgoing)window.WorkoutMotion.slideMessage($('#modal-root .sheet'),outgoing,-1);
  if(restoreHelp&&!state.modal)$('#app [data-action="screen-help"]')?.focus({preventScroll:true});if(restoreLauncher)$('#modal-root [data-action="onboarding-v2-configure"]')?.focus({preventScroll:true});if(restoreSelector)(state.modal?$('#modal-root'):$('#app'))?.querySelector(restoreSelector)?.focus({preventScroll:true});}
 async function dismissModal(beforeDismiss){
+ if(state.modal?.type==='collection-form'){
+  const m=state.modal;
+  if(m.saving)return;
+  if(JSON.stringify(m.draft)!==m.original){confirmCollectionClose(m);return;}
+ }
  if(state.modal?.type==='exercise-form'&&state.modal.entity&&exerciseValues()!==state.modal.originalValues){
   $('#exercise-discard').showModal();
   return;
@@ -1463,7 +1616,7 @@ async function dismissModal(beforeDismiss){
  if(state.modal?.saving||(state.modal?.type==='onboarding'&&state.modal.live))return;const modal=state.modal,layer=$('#modal-root .modal-backdrop');const commit=()=>{if(state.modal===modal&&$('#modal-root .modal-backdrop')===layer)closeModal(false,!!beforeDismiss);};if(modal?.messagePage&&!beforeDismiss){commit();}else if(beforeDismiss){if(await beforeDismiss())commit();}else if(window.WorkoutMotion?.changingPage()){commit();}else if(modal?.quick){window.WorkoutMotion?.reset('quick-card');commit();}else if(window.WorkoutMotion){window.WorkoutGestures.show(modalOrigins.get(modal?.returnTo),'sheet');await window.WorkoutMotion.dismiss(layer,commit);}else commit();}
 function sheet(title,body,footer='',large=false,headerRight='',className=''){return window.WorkoutUI.sheet({title,body,footer,large,headerRight,className});}
 function mountAnatomy(element,exerciseId=null){if(element)window.WorkoutAnatomy?.open(element,{getData:()=>store.getState(),subscribe:cb=>store.subscribe(cb),exerciseId,initialMode:element.dataset.anatomyInitialMode,dashboard:element.classList.contains('dashboard-anatomy-root')})?.then(()=>pinDashboardControls(element.closest('.dashboard-modules>.dashboard-module')));}
-const largeTasks=new Set(['settings','picker','dashboard-widgets','profile-widget-library']);
+const largeTasks=new Set(['settings','collection-form','picker','dashboard-widgets','profile-widget-library']);
 function largeTaskOwner(modal){
  if(!modal)return null;
  if(largeTasks.has(modal.type))return modal;
@@ -1643,7 +1796,8 @@ function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget'
  if(m.type==='analytics-widget-settings'){const w=window.WorkoutDashboard.widgets('advanced').find(w=>w.id===m.widget);return sheet((w?.name||'Widget')+' · Settings',window.WorkoutAnalyticsUI.renderWidgetSettings(m.widget,state.store,m.dashboard));}
  if(m.type==='widget-manager')return sheet(m.source==='basic'?'Basic Analytics widgets':'Advanced Analytics widgets',analyticsWidgetManager(m.source));
  if(m.type==='existing-active')return sheet('Workout in Progress',`<p class="sheet-note">${esc(active()?.name||'Your workout')} is still running. Resume it before starting another workout.</p><div class="stack">${button('resume','Resume Workout','primary full')}${button('cancel-existing-prompt','Discard Current Workout','danger-soft full')}</div>`);
- if(m.type==='confirm')return sheet(m.title,`<p class="sheet-note">${esc(m.message)}</p><div class="stack">${button('confirm-action',esc(m.confirmLabel||'Confirm'),m.danger?'danger-soft full':'primary full')}${button('close-modal','Keep Editing','secondary full')}</div>`);
+ if(m.type==='confirm')return sheet(m.title,`<p class="sheet-note">${esc(m.message)}</p><div class="stack">${button('confirm-action',esc(m.confirmLabel||'Confirm'),m.danger?'danger-soft full':'primary full')}${button('close-modal',esc(m.cancelLabel||'Keep Editing'),'secondary full')}</div>`);
+ if(m.type==='collection-form')return collectionEditor(m);
  if(m.type==='picker')return exercisePickerSheet(m);
  if(m.type==='exercise-form')return exerciseForm(m);
  if(m.type==='detail')return exerciseDetail(m);
@@ -2005,7 +2159,21 @@ async function doAction(action,el,beforeDismiss){
  case 'privacy-data':openModal({type:'settings',section:'data',privacyDataEntry:true,returnTo:m,restoreSelector:'[data-action="privacy-data"]'});break;
  case 'open-template-settings':openModal({type:'settings',section:'feature-templates',returnTo:m});break;
  case 'exercises-view':if(['library','collections'].includes(d.view)){closeModal(true);state.exerciseView=d.view;state.collectionId=null;render();window.scrollTo(0,0);focusExercisesHeader();}break;
- case 'exercise-collection':if(window.WorkoutExerciseCollections.get(d.id)){state.collectionsScroll=window.scrollY;state.collectionId=d.id;state.collectionQuery='';state.collectionRole='';state.collectionFilters={};render();window.scrollTo(0,0);focusExercisesHeader();}break;
+ case 'exercise-collection':showCollection(d.id);break;
+ case 'collection-new':openCollectionEditor();break;
+ case 'collection-edit':{
+  const record=all('exercise_collections').find(row=>row.id===state.collectionId);
+  if(record)openCollectionEditor(record);else render();
+  break;
+ }
+ case 'collection-back':await dismissModal(beforeDismiss);break;
+ case 'collection-add':if(!m.saving)addCollectionMembers(m);break;
+ case 'collection-up':case 'collection-down':case 'collection-remove':
+  if(!m.saving)changeCollectionMember(m,d.id,action);
+  break;
+ case 'collection-delete':if(!m.saving)confirmCollectionClose(m,true);break;
+ case 'collection-save':$('#collection-form')?.requestSubmit();break;
+ case 'collection-restore':$('#collection-file')?.click();break;
  case 'exercise-collections-back':{const previous=state.collectionId;state.collectionId=null;render();window.scrollTo(0,state.collectionsScroll);$(`[data-action="exercise-collection"][data-id="${previous}"]`)?.focus({preventScroll:true});break;}
  case 'collection-clear':state.collectionQuery='';state.collectionRole='';state.collectionFilters={advancedSearch:state.collectionFilters.advancedSearch};render();$('[data-search="collection"]')?.focus({preventScroll:true});break;
  case 'exercises-views':case 'training-views':{
@@ -2199,7 +2367,11 @@ async function doAction(action,el,beforeDismiss){
  case 'library-filters':{const context=d.context||'library',source=exerciseFilterSource(context);source.filtersExpanded=!source.filtersExpanded;if(context==='picker')renderModal();else render();$(context==='picker'?'#modal-root [data-action=library-filters]':'#app [data-action=library-filters]')?.focus({preventScroll:true});break;}
  case 'library-clear-filters':{const context=d.context||'library',source=exerciseFilterSource(context);for(const key of libraryFilterKeys)source[key]=key==='descending'?false:'';if(context==='picker')renderModal();else render();$(context==='picker'?'#modal-root [data-action=library-filters]':'#app [data-action=library-filters]')?.focus({preventScroll:true});break;}
  case 'toggle-advanced-search':{const source=exerciseFilterSource(d.context);source.advancedSearch=!source.advancedSearch;if(d.context==='picker')renderModal();else render();const toggle=document.querySelector(`[data-action="toggle-advanced-search"][data-context="${d.context}"]`);toggle?.focus({preventScroll:true});break;}
- case 'sort-exercises':{const source=exerciseFilterSource(d.context);source.descending=!source.descending;if(d.context==='picker')renderModal();else render();$(`[data-action=sort-exercises][data-context="${d.context}"]`)?.focus({preventScroll:true});break;}
+ case 'sort-exercises':{const source=exerciseFilterSource(d.context);
+ if(d.context==='collection'&&currentCollection()?.personal){
+  if(source.descending)delete source.descending;
+  else source.descending=source.descending===false;
+ }else source.descending=!source.descending;if(d.context==='picker')renderModal();else render();$(`[data-action=sort-exercises][data-context="${d.context}"]`)?.focus({preventScroll:true});break;}
  case 'anatomy-open':openModal({type:'anatomy',exerciseId:d.id||null,returnTo:m});break;
  case 'review-attributions':{const recent=recentExerciseUsage(all('sessions'));openModal({type:'attribution-review',scope:exercises().some(e=>!e.muscle_attribution&&recent.has(e.id))?'recent':'ready',query:'',selected:new Map(),returnTo:m?.type==='anatomy'?m:null});break;}
  case 'attribution-edit':m.selected.delete(d.id);openModal({type:'exercise-form',entity:clone(entityById('exercise',d.id)),returnTo:m});break;
@@ -2262,6 +2434,13 @@ let eventTargetBackdrop=null;
 document.addEventListener('click',event=>{const el=event.target.closest('[data-action]');if(!el)return;if(el.disabled)return;if(el.dataset.action==='backdrop'&&event.target!==el)return;eventTargetBackdrop=event.target;event.preventDefault();Promise.resolve(activateAction(el.dataset.action,el)).catch(err=>{console.error(err);toast(err.message||'Something went wrong. Your local data has been kept.');});});
 document.addEventListener('input',event=>{
  const el=event.target,d=el.dataset,ed=state.editor;
+ if(el.matches('#collection-form [name=name]')){
+  state.modal.draft.name=el.value;
+  const note=$('#modal-root .collection-save-note.red');
+  if(note){note.classList.remove('red');note.textContent='Saves to this profile on this device.';}
+  $('[data-action="collection-save"]').disabled=!el.value.trim()||state.modal.saving;
+  return;
+ }
  if(d.search==='collection'){state.collectionQuery=el.value;const results=$('[data-search-results="collection"]');if(results)results.innerHTML=collectionExerciseResults();return;}
  if(d.search){const picker=d.search==='picker',source=picker?state.modal:state;source.query=el.value;const results=$(`[data-search-results="${d.search}"]`);if(results)results.innerHTML=exerciseResults(exerciseRowsFor(source),picker);return;}
  if(!ed||ed.readonly)return;
@@ -2289,6 +2468,7 @@ async function submitForm(form){
  if(await window.WorkoutGroupsUI?.submit(form))return;
  if(window.WorkoutProfileUI?.submit(form))return;
  const data=new FormData(form),m=state.modal,ed=state.editor;
+ if(form.id==='collection-form'){await saveCollection(m,form);return;}
  if(form.id==='equipment-setup-form'){await window.WorkoutSetup.save();return;}
  if(form.id==='duration-form'){const ended=window.WorkoutSetup.durationEnd(ed.entity.started_at,data.get('duration_minutes'));await flushEditor();const saved=await store.save('session',{...clone(ed.entity),ended_at:ended});ed.entity=clone(saved);closeModal(true);render();return;}
  if(form.id==='execution-form'){

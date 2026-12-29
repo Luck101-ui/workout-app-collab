@@ -136,3 +136,27 @@ test('saving a note and a display name is one offline transaction with only the 
   assert.equal(store.exerciseName(saved),original.name);
   assert.equal(store.getState().pending,1);
 });
+
+test('offline exercise collections protect stale edits and transfer by device backup without queueing',async t=>{
+  const {driver,store,repo}=await phone(null,Identity.catalogue);
+  t.after(()=>driver.close());
+  const input={id:'custom-'+crypto.randomUUID(),version:0,name:'Home gym',
+    exercise_ids:['ex-romanian-deadlift-dumbbell','ex-bench-press-barbell']};
+  const saved=await store.saveExerciseCollection(input);
+  const changed=await store.saveExerciseCollection({...saved,exercise_ids:[...input.exercise_ids].reverse()});
+  assert.equal(changed.version,2);
+  await assert.rejects(store.saveExerciseCollection(saved),/changed/);
+  await assert.rejects(store.deleteExerciseCollection(saved.id,saved.version),/changed/);
+  const rows=[structuredClone(changed)];
+  assert.deepEqual((await repo.load()).exercise_collections,rows);
+  const backup=store.exportData();
+  assert.equal(backup.outbox.length,0);
+  assert.deepEqual(structuredClone(backup.exercise_collections),rows);
+  const copy=await phone(null,Identity.catalogue,backup);
+  t.after(()=>copy.driver.close());
+  assert.deepEqual((await copy.repo.load()).exercise_collections,rows);
+  await copy.store.deleteExerciseCollection(changed.id,changed.version);
+  assert.equal((await copy.repo.load()).exercise_collections,undefined);
+  assert.equal(copy.store.getState().pending,0);
+  assert.deepEqual((await repo.load()).exercise_collections,rows);
+});

@@ -1,7 +1,33 @@
 import { kinds } from './codec.mjs';
 const fail=message=>{throw Error(message);};
 const range=(n,min,max,label,integer=false)=>{if(n==null)return;if(typeof n!=='number'||!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))fail('Invalid '+label);};
+const collectionId=/^custom-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const invalidText=/[\u0000-\u001f\u007f\uD800-\uDFFF]/u;
+function validateCollections(rows){
+  if(!Array.isArray(rows))fail('Invalid exercise collections');
+  const ids=new Set(),names=new Set();
+  for(const row of rows){
+    if(!row||typeof row!=='object'||Object.keys(row).length!==4)fail('Invalid exercise collection');
+    const {id,name,exercise_ids,version}=row;
+    if(typeof id!=='string'||!collectionId.test(id)||ids.has(id))fail('Invalid or duplicate collection ID');
+    ids.add(id);
+    if(typeof name!=='string'||!name||name!==name.trim()||name.length>80||invalidText.test(name))
+      fail('Invalid collection name');
+    const key=name.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+    if(names.has(key))fail('Duplicate collection name');
+    names.add(key);
+    if(!Number.isSafeInteger(version)||version<1)fail('Invalid collection version');
+    if(!Array.isArray(exercise_ids))fail('Invalid collection members');
+    const members=new Set();
+    for(const member of exercise_ids){
+      if(typeof member!=='string'||!member.trim()||invalidText.test(member)||members.has(member))
+        fail('Invalid or duplicate collection member');
+      members.add(member);
+    }
+  }
+}
 export function validateState(state){
+  if(state.exercise_collections!==undefined)validateCollections(state.exercise_collections);
   const labels=state.exercise_display_labels;
   if(labels!==undefined&&(!labels||typeof labels!=='object'||Array.isArray(labels)||
     Object.entries(labels).some(([id,label])=>!id.trim()||typeof label!=='string'||!label.trim()||label!==label.trim())))

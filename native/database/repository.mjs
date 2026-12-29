@@ -2,11 +2,11 @@ import { validateState, assertPreserved } from './validation.mjs';
 import { validateLabelChanges } from './exercise-identity.mjs';
 import { Encoder, Decoder, kinds, emptyState } from './codec.mjs';
 
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 const clone = x => JSON.parse(JSON.stringify(x));
 const uuid = () => crypto.randomUUID();
 const now = () => new Date().toISOString();
-const domainTables = ['body_parts','exercise_categories','measurement_types','anatomical_targets','muscle_roles','stimulus_types','entity_versions','muscle_maps','muscle_map_targets','muscle_map_emphasis','emphasis_comparisons','emphasis_evidence','muscle_map_resolution_adjustments','muscle_map_assumptions','mapping_reviews','gyms','equipment','equipment_adjustments','equipment_setups','setup_adjustments','exercises','exercise_setup_mappings','exercise_mapping_history','phases','phase_muscle_rules','workout_contents','templates','plans','sessions','weekly_plans','weekly_plan_slots','session_plan_history','workout_exercises','workout_sets','bodyweights','nutrition_entries','nutrition_targets','nutrition_provider_totals','journal_checkins','body_measurements','exercise_disciplines','exercise_display_labels','adaptive_configs','adaptive_sources','adaptive_weekdays','adaptive_history','adaptive_reasons','adaptive_history_sessions','import_provenance','native_identifiers','sync_operations','sync_conflicts','recovery_records'];
+const domainTables = ['body_parts','exercise_categories','measurement_types','anatomical_targets','muscle_roles','stimulus_types','entity_versions','muscle_maps','muscle_map_targets','muscle_map_emphasis','emphasis_comparisons','emphasis_evidence','muscle_map_resolution_adjustments','muscle_map_assumptions','mapping_reviews','gyms','equipment','equipment_adjustments','equipment_setups','setup_adjustments','exercises','exercise_setup_mappings','exercise_mapping_history','phases','phase_muscle_rules','workout_contents','templates','plans','sessions','weekly_plans','weekly_plan_slots','session_plan_history','workout_exercises','workout_sets','bodyweights','nutrition_entries','nutrition_targets','nutrition_provider_totals','journal_checkins','body_measurements','exercise_disciplines','exercise_display_labels','exercise_collections','exercise_collection_members','adaptive_configs','adaptive_sources','adaptive_weekdays','adaptive_history','adaptive_reasons','adaptive_history_sessions','import_provenance','native_identifiers','sync_operations','sync_conflicts','recovery_records'];
 
 export function insert(table, row) {
   const columns=Object.keys(row);
@@ -70,6 +70,7 @@ export class Repository {
   }
   async persist(next,{operation='save',auditFields=true}={}){
     validateState(next);
+    if(next.exercise_collections?.length===0)delete next.exercise_collections;
     if(operation!=='import')await validateLabelChanges(this.driver,this.state,next);
     const revisions=clone(this.revisions),revisionMap=new Map(revisions.map(r=>[r.version_id,r]));
     const addRevision=(kind,entity,id=uuid())=>{if(!entity)return null;if(!revisionMap.has(id)){const r={version_id:id,user_id:this.userId,entity_kind:kind,entity_id:entity.id,created_at:now(),entity:clone(entity)};revisions.push(r);revisionMap.set(id,r);}return id;};
@@ -81,7 +82,7 @@ export class Repository {
     const encoded=encoder.encode(next,revisions);encoded.sync_operations=operations;encoded.sync_conflicts=conflicts;encoded.recovery_records=recovery;
     const decoded=new Decoder(encoded).decode(this.userId);
     for(const list of Object.values(kinds))assertPreserved(next[list],decoded.state[list],list);
-    for(const feature of ['nutrition','journal','history_imports','exercise_display_labels'])assertPreserved(next[feature],decoded.state[feature],feature);
+    for(const feature of ['nutrition','journal','history_imports','exercise_display_labels','exercise_collections'])assertPreserved(next[feature],decoded.state[feature],feature);
     revisions.forEach(r=>assertPreserved(r.entity,decoded.revisions.find(v=>v.version_id===r.version_id)?.entity,'queued-revision/'+r.version_id));
     const statements=[];
     // Stable relational identifiers allow small transactional changes instead of
@@ -92,6 +93,18 @@ export class Repository {
       const key=row=>JSON.stringify(pk.map(k=>row[k]));
       const previous=new Map((this.rows[table]||[]).map(r=>[key(r),r])),current=new Map((encoded[table]||[]).map(r=>[key(r),r]));
       for(const[k,row]of previous)if(!current.has(k))statements.push({statement:'DELETE FROM '+table+' WHERE '+pk.map(k=>k+'=?').join(' AND '),values:pk.map(k=>row[k])});
+      // Unique positions are enforced immediately, even with deferred FKs.
+      // Move rows that change slots first, using the full key for membership.
+      if(operation!=='import'&&['workout_exercises','workout_sets','exercise_collections','exercise_collection_members'].includes(table)){
+        let offset=1;
+        for(const rows of [previous,current])for(const row of rows.values())offset=Math.max(offset,row.position+1);
+        const statement='UPDATE '+table+' SET position=? WHERE '+pk.map(k=>k+'=?').join(' AND ');
+        for(const [key,row] of previous){
+          const nextRow=current.get(key);
+          if(nextRow&&nextRow.position!==row.position)
+            statements.push({statement,values:[row.position+offset,...pk.map(k=>row[k])]});
+        }
+      }
       for(const[k,row]of current){const old=previous.get(k);if(old&&Object.keys(row).every(f=>(old[f]??null)===(row[f]??null)))continue;
         const item=insert(table,row),updated=Object.keys(row).filter(k=>!pk.includes(k));
         if(old)item.statement+=' ON CONFLICT('+pk.join(',')+') DO UPDATE SET '+updated.map(k=>k+'=excluded.'+k).join(',');
@@ -102,14 +115,6 @@ export class Repository {
       statements.length=0;additions.length=0;
       for(const table of [...domainTables].reverse())statements.push({statement:'DELETE FROM '+table,values:[]});
       for(const table of domainTables)for(const row of encoded[table]||[])additions.push(insert(table,row));
-    }else{
-      // Move changed positions out of the way before a reorder. UNIQUE(parent,
-      // position) is immediate in SQLite even when foreign keys are deferred.
-      for(const table of ['workout_exercises','workout_sets']){
-        const pk=this.primaryKeys[table][0],old=this.rows[table]||[],rows=encoded[table]||[],byId=new Map(rows.map(r=>[r[pk],r]));
-        const offset=Math.max(0,...old.map(r=>r.position),...rows.map(r=>r.position))+old.length+rows.length+1;
-        for(const r of old){const n=byId.get(r[pk]);if(n&&n.position!==r.position)statements.push({statement:'UPDATE '+table+' SET position=? WHERE '+pk+'=?',values:[r.position+offset,r[pk]]});}
-      }
     }
     statements.push(...additions);
     let changes=0;
@@ -122,7 +127,7 @@ export class Repository {
         if(auditFields){const a=flattened(old),b=flattened(updated);for(const path of new Set([...Object.keys(a),...Object.keys(b)])){if(a[path]===b[path])continue;statements.push(insert('audit_field_changes',{event_id:eventId,field_path:path,...auditScalar('old',a[path]),...auditScalar('new',b[path])}));}}
       }
     }
-    for(const feature of ['nutrition','journal','exercise_display_labels'])if(JSON.stringify(this.state[feature])!==JSON.stringify(next[feature]))statements.push(insert('audit_events',{event_id:uuid(),actor_id:this.actorId,device_id:this.deviceId,occurred_at:now(),entity_kind:feature,entity_id:this.userId,operation,version_id:null,app_version:this.appVersion,schema_version:SCHEMA_VERSION,outcome:'committed'}));
+    for(const feature of ['nutrition','journal','exercise_display_labels','exercise_collections'])if(JSON.stringify(this.state[feature])!==JSON.stringify(next[feature]))statements.push(insert('audit_events',{event_id:uuid(),actor_id:this.actorId,device_id:this.deviceId,occurred_at:now(),entity_kind:feature,entity_id:this.userId,operation,version_id:null,app_version:this.appVersion,schema_version:SCHEMA_VERSION,outcome:'committed'}));
     await this.driver.execute('BEGIN IMMEDIATE; PRAGMA defer_foreign_keys=ON;');
     try{await this.driver.batch(statements);const bad=await this.driver.query('PRAGMA foreign_key_check');if(bad.length)throw Error('Save rejected: relational references are invalid ('+JSON.stringify(bad.slice(0,2))+').');await this.driver.execute('COMMIT;');}
     catch(e){await this.driver.execute('ROLLBACK;');throw e;}

@@ -714,3 +714,13 @@ Search recognises current and earlier exercise names, public aliases and abbrevi
 Core, manual and worker use `20261229-exercise-lookup-5`. The optional viewer uses `20261229-exercise-names-viewer-1`. No schema or API change. Web schema 8, native schema 7 and exercise catalogue edition 3 remain compatible. The web and UI checks, 18 disposable browser suites and 34 native tests passed. A v383 upgrade preserved an active workout and replayed a queued edit. A rehearsal with the older service found all eight RDL variants and offered only the six synced destinations. The full suite met the existing baseline with 55 known JavaScript failures and one Python skip.
 
 This checkpoint precedes private web publication. The owner operations guide records publication and backup verification. No physical installation or Apple upload.
+
+## v385 · 29 December 2026 · Personal exercise collections
+
+The plus in Exercise Collections opens a named draft with an empty list. Search the library by exercise or alias, select several items across filters and arrange them in a saved order. Personal cards sit above the six built-in collections. Renaming, removing members or deleting a collection leaves the library and history intact. Archived and unavailable links stay visible in Edit.
+
+Core, manual and worker use `20261229-personal-collections-2`. The optional viewer remains `20261229-exercise-names-viewer-1`. Collections are local to each device profile. Web schema 8, the server API and outbox are unchanged. Native migration 008 upgrades schema 7 to 8 and adds ordered collections and membership. Device backups include collections. A collections-only restore copies new lists after preview and skips existing IDs and names. First transfer into an empty native profile preserves the original collection IDs.
+
+The web and UI gates, nine disposable browser suites and 39 native tests passed. The v384 web upgrade preserved an active session and replayed a queued edit. The new flow passed at 320 and 390 pixels, including offline reload, archive recovery and backup restore. Native tests covered interrupted migration, retry, stale edits and rollback. The full suite met its baseline with 55 existing JavaScript failures and one Python skip.
+
+This checkpoint precedes private web publication. The owner operations guide records publication and backup verification. No installed profile was migrated and no physical device or Apple distribution was updated.

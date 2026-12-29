@@ -3512,6 +3512,16 @@
         "static/style.css"
       ]
     },
+    "collection-empty": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.library",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "collection-eyebrow": {
       "definitions": [
         "static/style.css"
@@ -3541,11 +3551,41 @@
         "static/library-browser.css"
       ]
     },
+    "collection-list-bar": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.library",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "collection-list-title": {
       "definitions": [
         "static/style.css"
       ],
       "owner": "ui.card",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "collection-member": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.library",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "collection-members": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.library",
       "references": [
         "static/app.js",
         "static/style.css"
@@ -3576,6 +3616,26 @@
         "static/style.css"
       ],
       "owner": "ui.card",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "collection-save-note": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.library",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "collection-transfer": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.library",
       "references": [
         "static/app.js",
         "static/style.css"
@@ -4535,6 +4595,7 @@
         "static/set-keypad.css",
         "static/set-keypad.js",
         "static/setup.js",
+        "static/store.js",
         "static/style.css",
         "static/train-together.js"
       ]
@@ -5562,6 +5623,16 @@
         "static/style.css"
       ],
       "owner": "ui.card",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "exercises-toolbar": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.library",
       "references": [
         "static/app.js",
         "static/style.css"
@@ -14990,6 +15061,7 @@
         "static/setup-preview.js",
         "static/setup.js",
         "static/sharing.js",
+        "static/store.js",
         "static/style.css",
         "static/subscriptions.js",
         "static/themes.css",
@@ -16616,13 +16688,15 @@
       "owner": "ui.utility",
       "references": [
         "static/adaptive.js",
+        "static/app.js",
         "static/chat-viewport.js",
         "static/element-help.js",
         "static/import-model.js",
         "static/import-ui.js",
         "static/manual.css",
         "static/manual.html",
-        "static/onboarding.js"
+        "static/onboarding.js",
+        "static/store.js"
       ]
     },
     "small": {
@@ -19871,7 +19945,8 @@
         "tests/test_axo_voice_browser.cjs",
         "tests/test_ui_app_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
-        "native/test-profiles-browser.mjs"
+        "native/test-profiles-browser.mjs",
+        "tests/test_custom_collections_browser.cjs"
       ]
     },
     "ui.card": {
@@ -19946,7 +20021,8 @@
         "tests/test_history_preview_browser.cjs",
         "tests/test_ask_axo_browser.cjs",
         "tests/test_subscriptions_browser.cjs",
-        "tests/test_exercise_collections_browser.cjs"
+        "tests/test_exercise_collections_browser.cjs",
+        "tests/test_custom_collections_browser.cjs"
       ]
     },
     "ui.field": {
@@ -20048,7 +20124,8 @@
         "tests/test_native_sync_settings_browser.cjs",
         "tests/test_disciplines.cjs",
         "tests/test_disciplines_browser.cjs",
-        "tests/test_exercise_alias_editor_browser.cjs"
+        "tests/test_exercise_alias_editor_browser.cjs",
+        "tests/test_custom_collections_browser.cjs"
       ]
     },
     "ui.help": {
@@ -20101,7 +20178,7 @@
       "tests": []
     },
     "ui.library": {
-      "classCount": 85,
+      "classCount": 92,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",
@@ -20141,7 +20218,8 @@
         "static/exercise-identity.js",
         "static/exercise-collections.js",
         "static/import-model.js",
-        "static/axo-language.js"
+        "static/axo-language.js",
+        "static/store.js"
       ],
       "status": "catalogued",
       "tests": [
@@ -20162,7 +20240,9 @@
         "tests/test_axo_aliases.cjs",
         "tests/test_import_aliases.cjs",
         "tests/test_import_aliases_browser.cjs",
-        "tests/test_shared_picker_sheets_browser.cjs"
+        "tests/test_shared_picker_sheets_browser.cjs",
+        "tests/test_custom_collections_browser.cjs",
+        "tests/test_collection_store.cjs"
       ]
     },
     "ui.logging": {
@@ -20508,7 +20588,8 @@
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs",
         "tests/test_settings_fullscreen_browser.cjs",
-        "tests/test_saved_layouts_browser.cjs"
+        "tests/test_saved_layouts_browser.cjs",
+        "tests/test_custom_collections_browser.cjs"
       ]
     },
     "ui.social": {
