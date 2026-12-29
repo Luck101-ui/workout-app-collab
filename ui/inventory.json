@@ -14957,7 +14957,8 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
-        "static/effort.css"
+        "static/effort.css",
+        "static/train-together.js"
       ]
     },
     "set-execution-summary": {
@@ -20416,7 +20417,7 @@
         "static/themes.css",
         "static/widget-editor.js"
       ],
-      "contract": "Shared exercises use independent progress and timers. Only the owner can edit or leave their slot.",
+      "contract": "Shared exercises keep both profile positions fixed with independent progress and timers. Only the owner can edit or leave their slot. Leaving shows checked rows when present and otherwise keeps the full preview.",
       "id": "ui.social",
       "name": "Profile and social",
       "sources": [

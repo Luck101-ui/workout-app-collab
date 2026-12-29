@@ -94,7 +94,7 @@ function modal(m){
   return api.sheet('Train with '+m.name,`<p class="sheet-note">${m.demo?'Jess accepts automatically in this demo.':'Your partner will receive an invitation.'} ${m.expected?'Join the selected exercises in your active workout.':'Join the selected exercises. You can also start with none selected.'} Each person logs their own sets.</p><h3>Shared exercises</h3>${list||'<p>Add exercises together once connected.</p>'}`,button('join','Join workout','','primary'));
  }
  if(m.type==='share-together-exit')return api.sheet('Leave exercise?',
-  '<p>Stop sharing '+esc(m.name)+' with '+esc(m.partner)+'? Your sets stay in your workout. You can rejoin with +.</p>',
+  '<p>Stop sharing '+esc(m.name)+' with '+esc(m.partner)+'? Only checked sets will show here. Rejoin with + to see all your sets.</p>',
   button('exit','Leave exercise','data-slot="'+esc(m.slot)+'"','primary'));
  if(m.type==='share-together-end')return api.sheet('Leave partner session?', '<p>Your workout and logged sets stay open.</p>',button('leave','Leave session','','primary'));
  return null;
@@ -472,7 +472,11 @@ function partnerBody(room,partner,id){
  return (partner?source.partnerTable(partner,true,!!draft(id)):'<p class="sheet-note">Partner sets unavailable</p>')+
   `<div data-joint-footer>${rest}<span data-view-only>${lock}<span>${esc(room.name)}’s sets · View only</span></span></div>`;
 }
+function checkedOnly(ex,joined){
+ return !joined&&!draft(ex.id)&&ex.sets.some(set=>set.completed);
+}
 function personalControls(card,ex,joined){
+ if(card.hasAttribute('data-checked-only'))return;
  if(!card.querySelector('[data-joint-footer]')){
   const add=card.querySelector('.add-set'),rest=card.querySelector('.rest-divider');
   const footer=document.createElement('div');
@@ -489,6 +493,15 @@ function personalControls(card,ex,joined){
    if(ex.sets[i]?.type!=='warmup')number++;
    if(ex.sets[i]?.type==='normal')node.textContent=number;
   });
+ }
+ // Filter the rendered entries after numbering. The personal log, drafts and
+ // history comparisons keep their original row IDs and positions for rejoining.
+ if(checkedOnly(ex,joined)){
+  card.setAttribute('data-checked-only','');
+  for(const entry of card.querySelectorAll('.set-entry')){
+   if(!entry.querySelector('.set-row.complete'))entry.remove();
+  }
+  card.querySelector('[data-joint-footer]').remove();
  }
  card.querySelectorAll('.set-check').forEach(check=>check.disabled=!joined);
 }
@@ -541,7 +554,8 @@ function updateCard(room,node,entity){
  const {ex,joined,other,partner}=state;
  if(!other)viewing.delete(id);
  const selected=viewing.has(id);
- if(!selected&&card.hasAttribute('data-viewing-partner')){
+ const restoreRows=card.hasAttribute('data-checked-only')&&!checkedOnly(ex,joined);
+ if(!selected&&(card.hasAttribute('data-viewing-partner')||restoreRows)){
   const restored=document.createElement('template');
   restored.innerHTML=api.renderExerciseCard(ex);
   const slot=restored.content.querySelector('[data-together-slot]');

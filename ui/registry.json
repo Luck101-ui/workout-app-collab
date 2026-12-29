@@ -431,7 +431,7 @@
         "tests/test_together_demo_browser.cjs",
         "tests/test_friend_presence_browser.cjs"
       ],
-      "contract": "Shared exercises use independent progress and timers. Only the owner can edit or leave their slot."
+      "contract": "Shared exercises keep both profile positions fixed with independent progress and timers. Only the owner can edit or leave their slot. Leaving shows checked rows when present and otherwise keeps the full preview."
     },
     {
       "id": "ui.nutrition",

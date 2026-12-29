@@ -76,15 +76,63 @@ const {spawn}=require('node:child_process'),{chromium}=require('playwright');
   await bench.locator('[data-person=self]').click();
   assert.equal(await load.inputValue(),'60');
   assert.equal(await bench.locator('[data-person=self] [data-progress] i').count(),3);
+  // Zero checked rows keeps the preview. The partner and progress segments
+  // occupy identical coordinates on either side of the membership change.
+  const positions=card=>card.locator('[data-person=view]').evaluate(el=>{
+   const rail=el.closest('[data-together-people]').getBoundingClientRect();
+   return [el,...el.querySelectorAll('.person-avatar,[data-person-name],[data-progress],i')].map(node=>{
+    const rect=node.getBoundingClientRect();
+    return [rect.left-rail.left,rect.top-rail.top,rect.width,rect.height];
+   });
+  });
+  const plus=card=>card.locator('[data-action=share-together-participate]');
+  for(const width of [320,390,430]){
+   await page.setViewportSize({width,height:844});
+   const before=await positions(lat);
+   await lat.locator('[data-action=share-together-exit]').click();
+   await plus(lat).waitFor();
+   assert.deepEqual(await positions(lat),before);
+   assert.equal(await lat.locator('.set-entry').count(),3);
+   assert.equal(await lat.locator('[data-action=add-set]').count(),1);
+   const center=await plus(lat).evaluate(el=>{
+    const rail=el.parentNode.getBoundingClientRect(),icon=el.querySelector('.icon').getBoundingClientRect();
+    return Math.abs(rail.left+rail.width/2-icon.left-icon.width/2);
+   });
+   assert(center<1);
+   await lat.locator('[data-person=view] .person-avatar').evaluate(node=>{
+    const r=node.getBoundingClientRect();
+    if(document.elementFromPoint(r.left+2,r.top+r.height/2)?.closest('[data-person]')?.dataset.person!=='view')throw Error('Avatar is obstructed');
+   });
+   await plus(lat).click();
+   await lat.locator('[data-person=self]').waitFor();
+   assert.deepEqual(await positions(lat),before);
+  }
+  await page.setViewportSize({width:390,height:844});
   const exit=bench.locator('[data-action=share-together-exit]');
+  const unfinished=bench.locator('input[data-set-field=weight]').nth(1);
+  await unfinished.fill('62');
+  await unfinished.dispatchEvent('change');
+  const original=await positions(bench);
   await exit.click();
   await page.getByRole('button',{name:'Leave exercise',exact:true}).click();
   await bench.locator('[data-action=share-together-participate]').waitFor();
   assert.equal(await bench.locator('[data-person=self]').count(),0);
+  assert.deepEqual(await positions(bench),original);
+  if(process.env.QA_OUT)await bench.screenshot({path:path.join(process.env.QA_OUT,'left-checked.png')});
+  assert.equal(await bench.locator('.set-entry').count(),1);
+  assert.equal(await bench.locator('[data-action=add-set]').count(),0);
   assert(await bench.locator('.set-check').first().isDisabled());
+  await bench.locator('[data-person=view]').click();
+  await bench.locator('[data-partner-sets]').waitFor();
+  assert.equal(await bench.locator('[data-partner-sets] .set-row:not(.header)').count(),3);
+  if(process.env.QA_OUT)await bench.screenshot({path:path.join(process.env.QA_OUT,'left-view.png')});
+  await bench.locator('[data-person=view]').click();
+  await bench.locator('.set-entry').waitFor();
   assert.equal(await load.inputValue(),'60');
   await bench.locator('[data-action=share-together-participate]').click();
   await bench.locator('[data-person=self] [data-progress] [data-done]').waitFor();
+  assert.equal(await bench.locator('.set-entry').count(),3);
+  assert.equal(await unfinished.inputValue(),'62');
   await bench.locator('[data-action=set-options]').nth(1).click();
   await page.locator('[data-action=set-type][data-type=warmup]').click();
   await bench.locator('.set-number.warmup').waitFor();
@@ -101,6 +149,12 @@ const {spawn}=require('node:child_process'),{chromium}=require('playwright');
   }
   await bench.locator('[data-person=self] [data-progress] i').nth(1).waitFor();
   assert.equal(await bench.locator('[data-person=self] [data-finished]').count(),0);
+  await bench.locator('[data-action=toggle-set]').nth(1).click();
+  await bench.locator('.complete .set-number.warmup').waitFor();
+  await exit.click();
+  await page.getByRole('button',{name:'Leave exercise',exact:true}).click();
+  await plus(bench).waitFor();
+  assert.deepEqual(await bench.locator('.set-number').allTextContents(),['1','W']);
   await click('add-exercises');
   await page.locator('[data-search="picker"]').fill('Leg Press');
   await page.locator('[data-action=pick-exercise][data-id="ex-leg-press"]').first().click();
@@ -120,6 +174,7 @@ const {spawn}=require('node:child_process'),{chromium}=require('playwright');
   if(!await page.locator('.editor').isVisible())await click('resume');
   await page.getByText('Training with Jess').waitFor();
   assert.equal(await draft.locator('[data-set-field=weight]').first().inputValue(),'95');
+  assert.deepEqual(await bench.locator('.set-number').allTextContents(),['1','W']);
   assert.equal(await bench.locator('.rest-divider,[data-countdown]').count(),0);
   await bench.locator('[data-person=view]').click();
   await bench.locator('[data-view-only]').waitFor();
@@ -145,6 +200,7 @@ const {spawn}=require('node:child_process'),{chromium}=require('playwright');
   const after=await session();assert.equal(after.id,started.id);assert.equal(after.exercises[0].sets[0].weight,60);
   assert(after.exercises[0].sets[0].completed);assert.equal(await page.locator('[data-together-header-line]').count(),0);
   assert.equal(after.exercises.length,3);
+  assert.equal(after.exercises[0].sets.length,4);
   assert.equal(after.exercises[2].sets[0].weight,95);
   assert.equal(after.exercises[2].sets.length,2);
   assert.equal(await page.locator('[data-together-people]').count(),0);

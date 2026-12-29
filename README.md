@@ -36,7 +36,7 @@ In a partner session, Add Exercises creates a shared plan. Both people can chang
 
 Each segment under a name represents one working set. Warm-ups stay in the table. A green check means all current working sets are complete. Add another set to reopen progress. With rest timers enabled, each profile can show its own countdown between sets.
 
-Tap × on your profile to leave just that exercise. Your partner stays in it. Your sets stay in your workout and the centered plus lets you rejoin. Use Leave at the top to end the partner session.
+Tap × on your profile to leave just that exercise. Your partner stays on the right. If you checked off any sets, only those sets remain visible, including warm-ups. Otherwise you keep the full preview. Tap the centered plus to rejoin and restore all rows, including unfinished entries. Use Leave at the top to end the partner session.
 
 On Today or Training, tap the Training week ellipsis to open the weekly plan library. Tap a saved plan to use it immediately, choose Automatic to follow the first pinned or available plan, or explore a new week. Tap a day in Training week to open its workout below the weekday buttons. Tap another day to switch, or tap the open day to collapse the card. The weekday cells stay in place as the chosen workout slides open. The card fits every workout on the selected day. Each exercise shows its planned sets and available targets. Start workout appears below each session’s exercise list.
 
