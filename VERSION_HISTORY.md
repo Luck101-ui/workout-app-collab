@@ -594,3 +594,9 @@ Core, worker and manual use `20261229-title-unfold-1`. Optional viewer `20261219
 Name and the four native selectors share a height. The Name chevron opens the alias menu, currently empty. Training disciplines shows the current selections on a separate line. Save Exercise stays visible while the form scrolls. Muscle mapping from Edit Exercise stays on one exercise and returns to the draft. The mapping workspace retains its previous and next actions.
 
 Core, manual and worker use `20261229-exercise-controls-2`. Optional viewer `20261219-shared-periods-viewer-1`, web schema 8 and native schema 6 remain compatible. Web, UI, classification, discipline and disposable Chrome checks passed, including paired field geometry, a synthetic alias, pinned Save, draft return and workspace navigation. A v365 upgrade retained an active session and synced a queued edit. This checkpoint precedes publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v367 · 29 December 2026 · Update App in Data & sync
+
+Settings → Data & sync offers Update App beside Sync Now. The manual updater shows its progress and any retry instructions inside the sheet. About & support shares the same control. A failed check or incomplete download keeps the current workout open and permits another attempt.
+
+Core, worker and manual use `20261229-data-update-2`. The optional viewer remains `20261219-shared-periods-viewer-1`, with web schema 8 and native schema 6. Disposable browser tests cover a failed check, interrupted download and successful retry with an active workout and pending edit, plus an offline upgrade from v366. The native source reports its installation channel. The operations guide records web publication and backup verification separately.

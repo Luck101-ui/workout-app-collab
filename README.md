@@ -22,6 +22,8 @@ On Training, Resume takes priority during an active workout. When idle, opening 
 
 Training → Muscle Mapping has My exercises and Full library tabs. Filter by All, Custom or Default beside search. Tap Review to open the queue and Mapping rules. In a completed workout, W marks a warm-up, D a drop set and F a failure set.
 
+In the web app, open Settings → Data & sync → Update App to retry a failed update.
+
 ## Development workflow
 
 Use `npm run build:web` for a browser preview and `npm run test:web` for focused checks. The [release policy](SOURCE_CONTROL.md) makes the web app the default destination during owner-authorized tasks. Updating Workout Local requires a separate request. A browser update does not sync workouts with the iPhone database.

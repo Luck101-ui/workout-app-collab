@@ -7,4 +7,4 @@ location: "Settings → Data & sync"
 ---
 # Update App
 
-Check for and install the current app release. The update reloads the interface while retaining workout storage and pending changes.
+In the web app, tap Update App to download and open the latest release. If the update fails, read the message here, reconnect to the private server and tap Update App again. The update reloads the interface while retaining workout storage and pending changes.

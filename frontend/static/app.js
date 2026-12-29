@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261229-exercise-controls-2';
+const APP_RELEASE='20261229-data-update-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -403,7 +403,7 @@ function settingsIndex(){
  </div></section>
  ${featureList()}
  <section class="settings-index-group"><h3>System</h3><div class="settings-group">
- ${row('data','Data & sync','refresh','app & data sync pro across devices backup export','settings-data')}
+ ${row('data','Data & sync','refresh','app & data sync pro across devices backup export retry update','settings-data')}
  ${row('about','About & support','info','update version repair recovery installation add home screen')}
  ${row('screen','Help for this screen','bulb','guide instructions explain controls','settings-screen-help')}
  </div></section>
@@ -1662,12 +1662,15 @@ function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget'
 }
 function durationFields(e,finishing=false){return `<label class="field">Duration (minutes)<input name="duration_minutes" type="number" inputmode="decimal" min="0.0166666667" step="any" placeholder="${Math.round(elapsed(e)/60)}" value="${finishing?'':Number((elapsed(e)/60).toFixed(4))}" ${finishing?'':'required'}></label>`;}
 function localDateValue(value){const d=new Date(value);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
+let appUpdateMessage='',appUpdateBusy=false;
 function appDataMarkup(about=false){
  const s=state.store,native=!!window.WorkoutNative,enabled=syncUiEnabled(),configured=!native||!!window.WorkoutNative.syncConfigured?.();
  const row=(action,label,im,attributes='')=>button(action,`${icon(im)}<span ${action==='check-app-update'?'data-app-update-label':''}>${esc(label)}</span>${icon('chevron')}`,'settings-link',attributes);
- if(about)return `<div class="settings-group">${row('install-help','Add to Home Screen','plus')}${row('check-app-update','Update App','refresh')}${row('repair-app','Repair App','refresh')}${button('privacy-open',`${icon('info')}<span>Privacy & your data</span>${icon('chevron')}`,'settings-link','data-privacy-origin="data"')}</div><h3 class="appearance-heading">Versions</h3><div class="settings-group"><p>Workout · ${esc(APP_RELEASE)}</p>${settingsFeatures.filter(([id])=>pluginVersions[id]).map(([id,title])=>`<p>${settingTitle(title)} · ${esc(pluginVersions[id])}</p>`).join('')}</div>`;
+ const updateRow=row('check-app-update',appUpdateBusy?'Updating…':'Update App','refresh',appUpdateBusy?'disabled':'');
+ const updateStatus=`<p class="sheet-note" data-app-update-status role="status" ${appUpdateMessage?'':'hidden'}>${esc(appUpdateMessage)}</p>`;
+ if(about)return `<div class="settings-group">${row('install-help','Add to Home Screen','plus')}${updateRow}${row('repair-app','Repair App','refresh')}${button('privacy-open',`${icon('info')}<span>Privacy & your data</span>${icon('chevron')}`,'settings-link','data-privacy-origin="data"')}</div>${updateStatus}<h3 class="appearance-heading">Versions</h3><div class="settings-group"><p>Workout · ${esc(APP_RELEASE)}</p>${settingsFeatures.filter(([id])=>pluginVersions[id]).map(([id,title])=>`<p>${settingTitle(title)} · ${esc(pluginVersions[id])}</p>`).join('')}</div>`;
  const warning=!s.saveError&&enabled&&s.online?s.error:'';
- return `${s.conflict?`<div class="notice"><strong>This record changed on another device.</strong><p style="margin:8px 0">Choose which version to keep. Export a backup first if you want to retain both.</p><div class="stack">${button('conflict-local','Keep This Phone’s Version','secondary full')}${button('conflict-server','Use Server Version','secondary full')}</div></div>`:''}${native?`<div class="settings-group">${settingToggle('syncEnabled','Sync · Pro',enabled,'Preview sync status. Sync across devices is coming soon.')}</div>`:''}<p class="sheet-note" data-sync-settings-status role="status">${esc(syncDescription())}</p>${native?`<p class="sheet-note" data-sync-preview-note data-help-keep ${enabled?'':'hidden'}>Sync across devices is coming soon.</p>`:''}<p class="small muted" data-sync-settings-error data-help-keep role="alert" ${warning?'':'hidden'}>${esc(warning||s.error||'')}</p><div class="settings-group">${row('sync-now','Sync Now','refresh',`${enabled?'':'hidden'} ${configured?'':'disabled aria-disabled="true" title="Sync is not connected yet"'}`)}</div><h3 class="appearance-heading">Backup & transfer</h3><div class="settings-group">${row('export-data','Export Backup','export')}${row('groups-settings','Groups & goals backup','groups')}${row('settings-section','Import data','sort','data-section="import-export"')}</div><p class="sheet-note" style="margin:20px 0 0">${native?'Workouts save on this phone. Export a backup to keep a separate copy.':'Workouts save on this phone first. Open the app when your private server is reachable to sync. Unsynced entries are only on this device.'}</p>`;
+ return `${s.conflict?`<div class="notice"><strong>This record changed on another device.</strong><p style="margin:8px 0">Choose which version to keep. Export a backup first if you want to retain both.</p><div class="stack">${button('conflict-local','Keep This Phone’s Version','secondary full')}${button('conflict-server','Use Server Version','secondary full')}</div></div>`:''}${native?`<div class="settings-group">${settingToggle('syncEnabled','Sync · Pro',enabled,'Preview sync status. Sync across devices is coming soon.')}</div>`:''}<p class="sheet-note" data-sync-settings-status role="status">${esc(syncDescription())}</p>${native?`<p class="sheet-note" data-sync-preview-note data-help-keep ${enabled?'':'hidden'}>Sync across devices is coming soon.</p>`:''}<p class="small muted" data-sync-settings-error data-help-keep role="alert" ${warning?'':'hidden'}>${esc(warning||s.error||'')}</p><div class="settings-group">${row('sync-now','Sync Now','refresh',`${enabled?'':'hidden'} ${configured?'':'disabled aria-disabled="true" title="Sync is not connected yet"'}`)}${updateRow}</div>${updateStatus}<h3 class="appearance-heading">Backup & transfer</h3><div class="settings-group">${row('export-data','Export Backup','export')}${row('groups-settings','Groups & goals backup','groups')}${row('settings-section','Import data','sort','data-section="import-export"')}</div><p class="sheet-note" style="margin:20px 0 0">${native?'Workouts save on this phone. Export a backup to keep a separate copy.':'Workouts save on this phone first. Open the app when your private server is reachable to sync. Unsynced entries are only on this device.'}</p>`;
 }
 function installMarkup(){return `<p class="sheet-note">Open this private address in Safari on your iPhone.</p><ol class="install-steps"><li>Tap Safari’s Share button.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Keep <strong>Open as Web App</strong> enabled, then tap Add.</li><li>Open Workout while connected once so it can save the app and exercise library.</li></ol><p class="sheet-note">After that, logging works offline. Reopen the app when your Mac and Tailscale are reachable to sync.</p>`;}
 function exerciseChoices(name,label,options,selected){
@@ -2227,6 +2230,10 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function updateAppStatus(kind,message){
  const notice=$('#app-update'),label=notice?.querySelector?.('span');
  const busy=kind==='checking'||kind==='opening';
+ appUpdateBusy=busy;
+ appUpdateMessage=message||'';
+ const status=$('[data-app-update-status]');
+ if(status){status.textContent=appUpdateMessage;status.hidden=!appUpdateMessage;}
  $$('[data-action="apply-app-update"], [data-action="check-app-update"]').forEach(el=>{
   el.disabled=busy;
   const target=el.querySelector('[data-app-update-label]')||el;target.textContent=busy?(kind==='checking'?'Checking…':'Opening…'):(el.dataset.action==='apply-app-update'?'Update now':'Update App');

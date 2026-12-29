@@ -106,7 +106,7 @@ window.WorkoutNativeProfiles={
   }
  }
 };
-window.WorkoutNativeUpdates={version:document.querySelector('meta[name="workout-release"]')?.content,async init(options={}){this.options=options;options.onReady?.(null);},async check(){return null;},async apply(){return false;},async refresh(){this.options?.onStatus?.('Native updates are installed through Xcode or TestFlight.');return null;}};
+window.WorkoutNativeUpdates={version:document.querySelector('meta[name="workout-release"]')?.content,async init(options={}){this.options=options;options.onReady?.(null);},async check(){return null;},async apply(){return false;},async refresh(){this.options?.onStatus?.('current','Native updates are installed through Xcode or TestFlight.');return null;}};
 Network.addListener('networkStatusChange',({connected})=>{if(connected)window.WorkoutStore?.sync();else window.dispatchEvent(new Event('offline'));});
 App.addListener('appStateChange',({isActive})=>{if(isActive)window.WorkoutStore?.sync();});
 document.addEventListener('click',event=>{if(event.target.closest('[data-action="repair-app"]')){event.preventDefault();event.stopImmediatePropagation();location.replace('/');}},true);
