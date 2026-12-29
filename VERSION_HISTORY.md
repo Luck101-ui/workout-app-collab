@@ -618,3 +618,9 @@ Core, manual and worker use `20261229-restore-buttons-1`. Optional viewer `20261
 Social Activity presents each completed workout as a feed-width band with an inset header, stats and actions. The exercise overview opens first. An attached photo occupies the second page. Each page sets its own height. Posts without photos omit paging controls.
 
 Core, manual and worker use `20261229-activity-bands-2`. Optional viewer `20261219-shared-periods-viewer-1`, web schema 8, native schema 6 and stored post formats stay compatible. Web and UI gates, touch swipes, responsive photo-free geometry, eight theme/width layouts, sharing, reactions, details and offline persistence passed. A disposable v369 upgrade preserved an active session and synced a queued edit. This source checkpoint precedes publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v371 · 29 December 2026 · Darker Activity post bands
+
+Social Activity uses a darker edge-to-edge background for workout posts. In Graphite dark the post is near-black against the grey page. Light mode uses a lighter tint. Web and UI gates passed. Activity tests measured darker post backgrounds, square corners and primary text contrast of at least 4.5:1 across eight responsive light/dark layouts. A disposable v370 upgrade retained an active workout and synced its queued edit.
+
+Core, manual and worker use `20261229-darker-activity-1`. Optional viewer `20261219-shared-periods-viewer-1`, web schema 8 and native schema 6 remain compatible. This checkpoint precedes publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.

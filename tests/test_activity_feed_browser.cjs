@@ -112,6 +112,21 @@ for(const [audience,title] of [['private','Private finish'],['friends','Automati
 await go('activity');assert.equal(await p.locator('.friend-activity-card').filter({hasText:'Private finish'}).count(),0);assert.equal(await p.locator('.friend-activity-card').filter({hasText:'Automatic finish'}).count(),0);
 const finished=await social();assert(finished.posts.some(p=>p.authorId===finished.actorId&&p.title==='Automatic finish'));
 // Complete Help binding, responsive cards and composer, then offline persistence.
-let layouts=0;for(const scheme of ['dark','light'])for(const width of [320,390,430,960]){await p.setViewportSize({width,height:844});await p.evaluate(v=>WorkoutAppearance.apply({...WorkoutPreferences.get(),...v,textSize:120}),{scheme});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert(await p.locator('.activity-feed .group-post-actions button').evaluateAll(es=>es.every(e=>e.getBoundingClientRect().height>=32&&e.getBoundingClientRect().height<=36&&e.getBoundingClientRect().width>=44)));layouts++;if(width===390)await p.screenshot({path:out+'/feed-'+scheme+'.png',fullPage:true});}
+async function checkBandShade(){
+ const colors=await card().evaluate(el=>{
+  const ctx=document.createElement('canvas').getContext('2d');
+  function lum(color){
+   ctx.fillStyle=color;ctx.fillRect(0,0,1,1);
+   const [r,g,b]=Array.from(ctx.getImageData(0,0,1,1).data,value=>value/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+   return .2126*r+.7152*g+.0722*b;
+  }
+  const style=getComputedStyle(el);
+  return {band:lum(style.backgroundColor),page:lum(style.getPropertyValue('--bg')),ink:lum(style.color),radius:style.borderRadius};
+ });
+ assert(colors.band<colors.page);
+ assert((Math.max(colors.band,colors.ink)+.05)/(Math.min(colors.band,colors.ink)+.05)>=4.5);
+ assert.equal(colors.radius,'0px');
+}
+let layouts=0;for(const scheme of ['dark','light'])for(const width of [320,390,430,960]){await p.setViewportSize({width,height:844});await p.evaluate(v=>WorkoutAppearance.apply({...WorkoutPreferences.get(),...v,textSize:120}),{scheme});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert(await p.locator('.activity-feed .group-post-actions button').evaluateAll(es=>es.every(e=>e.getBoundingClientRect().height>=32&&e.getBoundingClientRect().height<=36&&e.getBoundingClientRect().width>=44)));await checkBandShade();layouts++;if(width===390)await p.screenshot({path:out+'/feed-'+scheme+'.png',fullPage:true});}
 await p.setViewportSize({width:390,height:844});assert.equal(await p.locator('.activity-page [data-action=groups-share-pick]').count(),0);const savedSocial=JSON.stringify(await social());await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized&&WorkoutGroupsStore.get());await go('activity');assert.equal(JSON.stringify(await social()),savedSocial);assert.equal(await p.locator('.friend-activity-card').count(),1);assert.equal((await p.evaluate(()=>WorkoutStore.getState().sessions)).length,4);assert.deepEqual(errors,[]);fs.writeFileSync(out+'/browser-verification.json',JSON.stringify({passed:true,layouts,photos:true,separateThreads:true,privateFinish:true,automaticFinish:true,offline:true,pageErrors:errors},null,2));console.log('PASS workout-only Activity, Friends without groups, photo/caption/PR post, audience changes, separate comments, reactions, group mute, nonfriend group authors, save-failure retry, actual private/automatic completion, updates, eight layouts and offline persistence.');
 }catch(e){if(p){await p.screenshot({path:out+'/failure.png',fullPage:true}).catch(()=>{});fs.writeFileSync(out+'/failure.txt',(await p.locator('body').innerText().catch(()=>''))+'\n'+e.stack);}throw e;}finally{server.kill('SIGKILL');await browser?.close();fs.rmSync(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
