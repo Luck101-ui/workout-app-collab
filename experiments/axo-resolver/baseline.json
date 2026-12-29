@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Where can I switch the app to pounds?",
+    "target": "setting.unitSystem"
+  },
+  {
+    "query": "Where do I start a workout?",
+    "target": "action.start-empty"
+  },
+  {
+    "query": "How do I include another lift while I am training?",
+    "target": "action.add-exercises"
+  },
+  {
+    "query": "How do I check off a set I just did?",
+    "target": "action.toggle-set"
+  },
+  {
+    "query": "How can I end the session when I am done lifting?",
+    "target": "action.finish-prompt"
+  },
+  {
+    "query": "Where can I look up the sets I did yesterday?",
+    "target": "action.open-session"
+  },
+  {
+    "query": "How can I repeat the workout I just did another day?",
+    "target": "action.history-template"
+  },
+  {
+    "query": "Where is the option to increase the size of the writing?",
+    "target": "setting.textSize"
+  },
+  {
+    "query": "Why is my estimated 1RM blank?",
+    "target": "topic.exercise-chart.estimated"
+  },
+  {
+    "query": "What does RIR mean?",
+    "target": "setting.rirEnabled"
+  },
+  {
+    "query": "Where is the microphone for dictating my question?",
+    "target": "screen.axo"
+  },
+  {
+    "query": "How do I add a widget to my training screen?",
+    "target": "action.dashboard-browser-add"
+  },
+  {
+    "query": "How do I put my tabs in a different order?",
+    "target": "section.layout"
+  },
+  {
+    "query": "My break is too short, can I give the countdown a little more time?",
+    "target": "action.timer-plus"
+  },
+  {
+    "query": "I want to end the rest countdown early",
+    "target": "action.timer-stop"
+  },
+  {
+    "query": "Where can I look up someone in my friends list by name?",
+    "target": "attribute.friendsSearch"
+  },
+  {
+    "query": "How can I combine two dashboard widgets?",
+    "target": "action.dashboard-merge"
+  },
+  {
+    "query": "How can I load my saved exercise collections from a backup?",
+    "target": "action.collection-restore"
+  },
+  {
+    "query": "How do I stop the beep after my rest between sets?",
+    "target": "setting.restSound"
+  },
+  {
+    "query": "Where do I pick the CSV that I exported from Strong?",
+    "target": "import.choose"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {"query":"Is there somewhere to see groups we archived?","target":"action.groups-archived"},
+  {"query":"How do I take a picture off a workout post?","target":"action.groups-photo-remove"},
+  {"query":"How do I cast my vote in the group poll?","target":"action.groups-vote"},
+  {"query":"Can I get rid of the photo on my profile?","target":"action.profile-avatar-remove"},
+  {"query":"Which name will other people see on my profile?","target":"attribute.name.profile_name"},
+  {"query":"I need to remove an entry from my record book.","target":"needs.record-remove"},
+  {"query":"Can I search Settings instead of opening every section?","target":"topic.settings-search"},
+  {"query":"Where do I enter the possible answers for a poll?","target":"attribute.name.options"}
+]
