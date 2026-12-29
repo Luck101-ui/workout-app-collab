@@ -1974,3 +1974,9 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
 @container (max-width:19em){
  .exercise-pair{grid-template-columns:1fr}
 }
+.basic-main:has([data-basic-set-role])>header {gap:6px;min-height:44px}
+.basic-main:has([data-basic-set-role])>header .basic-period-select {width:auto;max-width:45%;margin-left:auto;text-align:end}
+.basic-main:has([data-basic-set-role]) .basic-chart-controls {justify-content:space-between;margin:0;gap:4px;flex-wrap:wrap}
+.basic-main .basic-chart-controls [data-basic-set-role] {width:auto;min-height:44px;padding-inline:0 24px}
+.basic-chart-controls:has([data-basic-set-role]) .basic-layers {margin-inline-start:auto}
+.basic-main:has([data-basic-set-role])>.basic-radar {margin-block-start:0}

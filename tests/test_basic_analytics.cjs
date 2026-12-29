@@ -7,3 +7,18 @@ test('direct precedence and collection attribution never spread to members',()=>
 test('local period and future/incomplete sessions are excluded; zero RIR is rated',()=>{const s=session([{type:'warmup',effort:{scale:'rir',value:0}}]);const old={...s,id:'old',started_at:'2026-10-01T12:00:00'},future={...s,id:'future',started_at:'2026-12-08T12:00:00'},active={...s,id:'active',status:'active'};const v=A.aggregate([s,old,future,active],30,now);assert.equal(v.eligible,1);assert.equal(v.values['body.Arms'].effort,10);});
 
 test('indirect forearm work earns half credit without weighting effort or modifying records',()=>{const ids=T.groups.find(g=>g.id==='muscle-group.forearms').targets.slice(0,2),a=mapping(...ids);a.roles.forEach(r=>{r.role='assisting';r.volume='indirect'});const s=session(Array.from({length:16},()=>({effort:{scale:'rir',value:2}})),a),before=JSON.stringify(s),v=A.aggregate([s],30,now);assert.equal(v.values['muscle-group.forearms'].sets,8);assert.equal(v.values['muscle-group.forearms'].indirect,16);assert.equal(v.values['body.Arms'].sets,8);assert.equal(v.values['muscle-group.forearms'].effort,8);assert.equal(v.values['muscle-group.forearms'].rated,16);assert.equal(JSON.stringify(s),before);a.roles[0].volume='direct';const mixed=A.aggregate([session([{}],a)],30,now);assert.equal(mixed.values['muscle-group.forearms'].sets,1);assert.equal(mixed.values['muscle-group.forearms'].indirect,0);});
+
+test('distribution role filters use matching sets for volume, effort and drill-down',()=>{
+ const direct=mapping('muscle.biceps_brachii'),indirect=mapping('muscle.biceps_brachii');
+ indirect.roles[0]={...indirect.roles[0],role:'assisting',volume:'indirect'};
+ const workout=session([{muscle_attribution:direct,effort:{scale:'rpe',value:8}},
+  {muscle_attribution:indirect,effort:{scale:'rpe',value:4}}]);
+ for(const [setRole,sets,effort,count] of [['mixed',1.5,6,2],['direct',1,8,1],['indirect',.5,4,1]]){
+  const data=A.aggregate([workout],30,now,{setRole});
+  for(const axis of ['body.Arms','muscle-group.biceps','muscle.biceps_brachii']){
+   assert.equal(data.values[axis].sets,sets);
+   assert.equal(data.values[axis].effort,effort);
+   assert.equal(data.breakdown[axis].length,count);
+  }
+ }
+});

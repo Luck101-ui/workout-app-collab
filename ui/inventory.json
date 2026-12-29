@@ -3665,6 +3665,7 @@
         "static/mapping-ui.js",
         "static/motion.js",
         "static/onboarding.css",
+        "static/planner.css",
         "static/profile-widgets.js",
         "static/record-book-ui.js",
         "static/setup-preview.js",
@@ -4214,6 +4215,7 @@
       "definitions": [
         "static/library-browser.css",
         "static/needs-widgets.css",
+        "static/planner.css",
         "static/style.css",
         "static/themes.css"
       ],
@@ -4224,8 +4226,10 @@
         "static/dashboard-browser.js",
         "static/library-browser.css",
         "static/needs-widgets.css",
+        "static/planner.css",
         "static/style.css",
-        "static/themes.css"
+        "static/themes.css",
+        "static/weekly-ui.js"
       ]
     },
     "dashboard-preset-actions": {
@@ -7889,6 +7893,7 @@
         "static/app.js",
         "static/mapping-ui.js",
         "static/needs-widgets.css",
+        "static/planner.css",
         "static/record-book-ui.js",
         "static/setup.js",
         "static/sharing.js",
@@ -12390,8 +12395,7 @@
       ],
       "owner": "ui.planning",
       "references": [
-        "static/planner.css",
-        "static/weekly-ui.js"
+        "static/planner.css"
       ]
     },
     "pl-folder-actions": {
@@ -19297,8 +19301,7 @@
       "owner": "ui.planning",
       "references": [
         "static/planner.css",
-        "static/style.css",
-        "static/weekly-ui.js"
+        "static/style.css"
       ]
     },
     "wk-folder-heading": {
@@ -19510,16 +19513,6 @@
         "static/weekly-ui.js"
       ]
     },
-    "wk-view-plan": {
-      "definitions": [
-        "static/planner.css"
-      ],
-      "owner": "ui.planning",
-      "references": [
-        "static/planner.css",
-        "static/weekly-ui.js"
-      ]
-    },
     "wk-weekday": {
       "definitions": [
         "static/planner.css"
@@ -19615,7 +19608,8 @@
         "static/library-browser.css",
         "static/needs-widgets.css",
         "static/style.css",
-        "static/themes.css"
+        "static/themes.css",
+        "static/weekly-ui.js"
       ]
     },
     "workout-edit": {
@@ -19814,7 +19808,8 @@
       "status": "catalogued",
       "tests": [
         "tests/test_record_book_ui.cjs",
-        "tests/test_basic_analytics.cjs"
+        "tests/test_basic_analytics.cjs",
+        "tests/test_templates_distribution_browser.cjs"
       ]
     },
     "ui.anatomy": {
@@ -20060,7 +20055,8 @@
         "tests/test_ask_axo_browser.cjs",
         "tests/test_subscriptions_browser.cjs",
         "tests/test_exercise_collections_browser.cjs",
-        "tests/test_custom_collections_browser.cjs"
+        "tests/test_custom_collections_browser.cjs",
+        "tests/test_templates_distribution_browser.cjs"
       ]
     },
     "ui.field": {
@@ -20471,7 +20467,7 @@
       ]
     },
     "ui.planning": {
-      "classCount": 305,
+      "classCount": 304,
       "classes": [],
       "consumers": [
         "static/accounts.css",
@@ -20517,7 +20513,8 @@
         "tests/test_planner_ui.cjs",
         "tests/test_setups_workspace_browser.cjs",
         "tests/test_mapping_workspace_browser.cjs",
-        "tests/test_compact_menus_browser.cjs"
+        "tests/test_compact_menus_browser.cjs",
+        "tests/test_templates_distribution_browser.cjs"
       ]
     },
     "ui.sheet": {
@@ -20889,6 +20886,7 @@
         "static/motion.js",
         "static/needs-widgets.css",
         "static/nutrition.css",
+        "static/planner.css",
         "static/profile-widgets.js",
         "static/record-book-ui.js",
         "static/reorder.js",
@@ -20896,6 +20894,7 @@
         "static/sw.js",
         "static/themes.css",
         "static/time-periods.js",
+        "static/weekly-ui.js",
         "static/widget-editor.js",
         "static/widget-inspector.css",
         "static/widget-inspector.js"
@@ -20930,12 +20929,13 @@
         "tests/test_widget_hold_drag_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
-        "tests/test_exercise_widget_explorer_browser.cjs"
+        "tests/test_exercise_widget_explorer_browser.cjs",
+        "tests/test_templates_distribution_browser.cjs"
       ]
     }
   },
-  "legacyExceptions": 142,
-  "legacyMarkupCount": 157,
+  "legacyExceptions": 140,
+  "legacyMarkupCount": 155,
   "schemaVersion": 1,
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {
@@ -21111,6 +21111,7 @@
       "static/style.css"
     ],
     "--dashboard-small-height": [
+      "static/planner.css",
       "static/style.css"
     ],
     "--dashboard-title-width": [

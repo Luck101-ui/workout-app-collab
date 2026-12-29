@@ -118,13 +118,6 @@
     "path": "static/analytics/basic-ui.js",
     "reason": "Existing button in static/analytics/basic-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/analytics/basic-ui.js:button:c4cd34acd872a61dadd3": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" data-basic-layer=\"effort\" data-basic-key=\"${esc(key)}\" class=\"effort\" aria-pressed=\"${l.effort}\">",
-    "path": "static/analytics/basic-ui.js",
-    "reason": "Existing button in static/analytics/basic-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/analytics/basic-ui.js:button:cc5052c74197bea1b96d": {
     "count": 1,
     "kind": "button",
@@ -976,13 +969,6 @@
     "count": 2,
     "kind": "button",
     "markup": "<button class=\"pl-button primary\" type=\"submit\" ${m.saving?'disabled':''}>",
-    "path": "static/weekly-ui.js",
-    "reason": "Existing button in static/weekly-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/weekly-ui.js:button:c67beb9c0ede03c30c99": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"icon-button\" data-action=\"weekly-add\" aria-label=\"Add weekly plan\" aria-haspopup=\"dialog\">",
     "path": "static/weekly-ui.js",
     "reason": "Existing button in static/weekly-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },

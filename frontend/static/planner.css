@@ -51,7 +51,7 @@
 .wk-section-toggle .icon{width:16px;height:16px;flex:none;color:var(--muted)}
 .wk-section-toggle[aria-expanded=true] .icon{transform:rotate(90deg)}
 .wk-section-heading .row{flex:none}
-.wk-folders[hidden]{display:none}
+.pl-week-folders .wk-folders[hidden]{display:none}
 
 .pl-catalogue{margin:16px 0}.pl-catalogue-actions,.pl-bulk-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pl-catalogue-list{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:var(--card-radius,10px);padding:0 12px}.pl-catalogue-list h4{margin:14px 0 6px;color:var(--muted);font-size:.85rem}.pl-catalogue-row{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.pl-catalogue-row label{display:flex;gap:10px;flex:1;align-items:flex-start;min-width:0;min-height:44px}.pl-catalogue-row input{margin-top:4px;flex-shrink:0}.pl-catalogue-row strong{font-size:.9rem}.pl-catalogue-row small{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}.pl-catalogue-row button{min-height:44px;flex-shrink:0}.pl-bulk-actions{margin:16px 0}.pl-legacy-rules{margin:14px 0}.pl-legacy-rules summary{min-height:44px;padding:10px 0}
 .planner-nav button{min-width:0;overflow-wrap:anywhere;line-height:1.25}
@@ -71,18 +71,19 @@
 
 /* Weekly plan detail: clear hierarchy, a separate surface, and a persistent way back. */
 .wk-card-name{flex:1;min-width:0;padding:10px 0}.wk-card-name h3{font-size:1.0625rem;margin:0;line-height:1.35;overflow-wrap:anywhere}.wk-card-name time{display:block;text-align:left;margin-top:4px;white-space:normal}
-.wk-view-plan{flex:none;font-size:.875rem;min-height:44px;white-space:nowrap}.wk-detail .wk-back-row{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin-bottom:8px}.wk-back-button{font-weight:550;min-height:44px}
+.wk-detail .wk-back-row{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin-bottom:8px}.wk-back-button{font-weight:550;min-height:44px}
 .wk-detail-panel{background:var(--raised);border:1px solid var(--line);border-radius:var(--card-radius,18px);padding:16px;box-shadow:0 6px 22px #00000012;min-width:0}
 .wk-detail-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.wk-eyebrow{font-size:.8125rem;color:var(--muted);font-weight:600}.wk-detail-topline .pl-link{min-height:44px;font-size:.875rem}.wk-detail-heading{align-items:flex-start;gap:6px}.wk-detail-heading h1{line-height:1.3;padding-top:6px}.wk-detail-date{color:var(--muted);font-size:.875rem;margin:0 0 12px}.wk-detail .wk-days-strip{gap:3px}.wk-detail .wk-days-strip span{font-size:.75rem}.wk-detail .wk-session-main{flex-wrap:wrap}.wk-detail .wk-session-title{white-space:normal;overflow-wrap:anywhere;line-height:1.4}.wk-detail .wk-session .pl-link{min-height:44px}.wk-detail .wk-session-sub{flex-wrap:wrap}.wk-detail .wk-session-sub>span{flex-basis:100%}.wk-detail .wk-rest{flex-wrap:wrap;padding:6px 0}.wk-detail .wk-rest .pl-link{min-height:44px}
 .wk-detail-section{border-top:1px solid var(--line);margin-top:16px}.wk-detail-section>summary{cursor:pointer;min-height:52px;padding:16px 0;font-weight:600}.wk-detail-section .wk-coverage{border:0;padding:0 0 8px;margin:0}.wk-detail-section .wk-phase-label{margin:8px 0 16px}.wk-detail-section .view-note{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px}.wk-detail .wk-chart-head,.wk-detail .wk-muscle{grid-template-columns:minmax(60px,.8fr) minmax(0,1.2fr) minmax(62px,.7fr);gap:7px}.wk-detail .wk-frequency{gap:4px}
-@media(max-width:359px){.wk-detail-panel{padding:10px}.wk-view-plan{white-space:normal;max-width:66px;text-align:right}.wk-detail-heading h1{font-size:1.25rem}}
+@media(max-width:359px){.wk-detail-panel{padding:10px}.wk-detail-heading h1{font-size:1.25rem}}
 
 /* Session names open the reusable template; Start remains a separate action. */
 .wk-session .wk-session-title{color:var(--blue);min-height:44px}.wk-session .wk-session-title:hover{text-decoration:underline}.wk-session .wk-session-title:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:var(--card-radius,4px)}.wk-session .wk-session-title:disabled{color:var(--muted);text-decoration:none}
 
 /* Keep plan actions reachable beside long titles on narrow screens. */
 .wk-options-button{flex:none;width:44px;min-width:44px;height:44px}
-.wk-folder>.wk-folder-heading{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;column-gap:8px;row-gap:0;align-items:start}
+.pl-week-folders .wk-folder-heading{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;column-gap:8px;row-gap:0;align-items:start}
 .wk-folder-heading>.wk-card-name{grid-column:2;grid-row:1}
 .wk-folder-heading>.wk-options-button{grid-column:3;grid-row:1}
-.wk-folder-heading>.wk-view-plan{grid-column:2 / 4;grid-row:2;justify-self:end;max-width:none;white-space:nowrap}
+/* A wrapped plan name can grow past the compact widget height. */
+.pl-week-folders .dashboard-modules>[data-dashboard-module="training-week"] {height:auto;max-height:none;min-height:var(--dashboard-small-height)}

@@ -102,8 +102,6 @@ html[data-theme-collection=new] :is(.anatomy-navigation .anatomy-zoom button,.an
 /* Training's secondary controls and card outlines stay quiet without changing layout. */
 .training-screen .home-template-section>summary [data-action=new-folder],
 .training-screen .wk-section-heading>.row [data-weekly-action=toggle-folders]{color:var(--muted)}
-.training-screen .home-template-section .template-card{border-color:color-mix(in srgb,#465053aa 75%,transparent)}
-html[data-theme-collection=new] .training-screen .home-template-section .template-card{border-color:color-mix(in srgb,var(--line) 75%,transparent)}
 
 /* Axo: the reference board's matte neutrals and mauve, applied to existing surfaces.
    These are theme treatments, not extra illustration/mascot placements. */
@@ -165,16 +163,16 @@ html[data-color-scheme] .profile-merge-part{
 }
 
 /* History, library, Ask Axo and Social cards share flat surfaces and theme corners. */
-html[data-color-scheme][data-appearance-theme] :is(.history-card.history-menu-card,.library-group,.social-surface,.ask-card){
+html[data-color-scheme][data-appearance-theme] :is(.history-card.history-menu-card,.library-group,.social-surface,.ask-card,.home-template-section .template-card){
  border:0;
  border-radius:var(--card-radius,18px);
  background:var(--deep);
  box-shadow:none;
 }
-html[data-color-scheme=light][data-appearance-theme] :is(.history-card.history-menu-card,.library-group,.social-surface,.ask-card){
+html[data-color-scheme=light][data-appearance-theme] :is(.history-card.history-menu-card,.library-group,.social-surface,.ask-card,.home-template-section .template-card){
  background:var(--raised);
 }
-html[data-theme-collection=new][data-color-scheme] :is(.history-card.history-menu-card,.library-group,.social-surface,.ask-card){
+html[data-theme-collection=new][data-color-scheme] :is(.history-card.history-menu-card,.library-group,.social-surface,.ask-card,.home-template-section .template-card){
  border-radius:var(--theme-card-radius);
 }
 .history-card.history-menu-card>.history-card-open{border-radius:inherit}

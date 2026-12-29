@@ -70,9 +70,9 @@ function trainingWeek(options={}){
  const opts=settings('training-week'),today=options.today===true,plan=options.plan||selectedPlan(opts)||(today?plans()[0]:null),compact=options.size==='small';
  const date=new Date().toDateString(),activeWeek=today&&data().sessions.find(s=>s.status==='active')?.plan_snapshot?.weekly_plan;
  const openingDay=activeWeek&&activeWeek.id===plan?.id?activeWeek.weekday:selectedDay({});
- const day=today?(todaySelection?.plan===plan?.id&&todaySelection?.date===date?todaySelection.day:openingDay):options.plan?(libraryDays.has(plan.id)?libraryDays.get(plan.id):[...plan.slots].sort((a,b)=>a.weekday-b.weekday)[0]?.weekday??selectedDay({})):selectedDay(opts);
+ const day=today?(todaySelection?.plan===plan?.id&&todaySelection?.date===date?todaySelection.day:openingDay):options.plan?(libraryDays.get(plan.id)??null):selectedDay(opts);
  const previewId=options.plan?'week-preview-'+esc(plan.id):'focus-training-day-preview';
- const heading=options.plan?'':title('Training week',true,'Choose weekly plan');
+ const heading=options.plan?options.heading:title('Training week',true,'Choose weekly plan');
  if(!plan&&!today){
   const choose=action('templates','Choose a weekly plan');
   if(compact)return heading+choose;
@@ -81,13 +81,10 @@ function trainingWeek(options={}){
  const entries=plan?window.WorkoutPlanner.weeklyEntries(data(),plan):[],expanded=day!==null&&(today||options.plan||!compact||opts.expanded===true);
  const strip=days.map((label,i)=>{
   const count=entries.filter(e=>e.weekday===i).length;
-  return action('day',`<span>${label}</span><span class="focus-day-indicator" aria-hidden="true">${count?'●':'–'}</span>`,`data-day="${i}" aria-pressed="${day===i}" aria-expanded="${expanded&&day===i}" aria-controls="${previewId}" data-focus="focus-day-${i}" aria-label="${label}: ${count} planned workout${count===1?'':'s'}"`,'focus-day');
+  return action('day',`<span>${label}</span><span class="focus-day-indicator" aria-hidden="true">${count?'●':'–'}</span>`,`data-day="${i}" aria-pressed="${day===i}" aria-expanded="${expanded&&day===i}" aria-controls="${previewId}" data-focus="focus-day-${options.plan?esc(plan.id)+'-':''}${i}" aria-label="${label}: ${count} planned workout${count===1?'':'s'}"`,'focus-day');
  }).join('');
  const preview=!plan?action('templates','Choose a weekly plan'):expanded?dayWorkouts(entries,plan,day,today,!!options.plan):'';
  return heading+`<div class="focus-week" role="group" aria-label="Training days">${strip}</div><section id="${previewId}" class="focus-day-preview" ${expanded?'':'hidden'} aria-label="${day===null?'Day':days[day]} workout preview">${preview}</section>`;
-}
-function libraryWeek(plan){
- return `<section class="focus-widget" data-widget-size="small" data-library-week="${esc(plan.id)}">${trainingWeek({plan,size:'small'})}</section>`;
 }
 function dayWorkouts(entries,plan,day,today=false,library=false){
  const scheduled=entries.filter(entry=>entry.weekday===day);
@@ -103,9 +100,11 @@ function dayWorkouts(entries,plan,day,today=false,library=false){
 }
 // Keep the live day buttons in place while the card reveals the workout below them.
 function toggleInlineDay(widget,button,day,expanded){
- const id='training-week',opts=settings(id),plan=selectedPlan(opts);
+ const id='training-week',opts=settings(id),libraryId=widget.dataset.libraryWeek;
+ const plan=libraryId?plans().find(p=>p.id===libraryId):selectedPlan(opts);
  if(!plan){host.render();return;}
- if(!window.WorkoutPreferences.saveDashboardWidgetSettings(id,{...opts,day,expanded},widget.dataset.presetId))return;
+ if(libraryId)libraryDays.set(libraryId,expanded?day:null);
+ else if(!window.WorkoutPreferences.saveDashboardWidgetSettings(id,{...opts,day,expanded},widget.dataset.presetId))return;
  const card=widget.closest('[data-dashboard-module="training-week"]'),preview=widget.querySelector('.focus-day-preview');
  const from=card.getBoundingClientRect().height;
  const oldOffset=preview.hidden?-12:parseFloat(getComputedStyle(preview).translate.split(' ')[1])||0;
@@ -116,7 +115,7 @@ function toggleInlineDay(widget,button,day,expanded){
   dayButton.setAttribute('aria-expanded',String(dayButton===button&&expanded));
  }
  if(expanded){
-  preview.innerHTML=dayWorkouts(window.WorkoutPlanner.weeklyEntries(data(),plan),plan,day);
+  preview.innerHTML=dayWorkouts(window.WorkoutPlanner.weeklyEntries(data(),plan),plan,day,false,!!libraryId);
   preview.setAttribute('aria-label',days[day]+' workout preview');
  }
  preview.hidden=!expanded;
@@ -188,7 +187,7 @@ function bodyweight(options={}){
  const rows=M().weights(data().bodyweights),latest=rows.at(-1),{range}=M().weightSettings(settings('bodyweight-trend')),shown=rows.filter(r=>window.WorkoutTimePeriods.includesDate(window.WorkoutTimePeriods.range(range),r.date));
  return (options.merged?title('Bodyweight',true).replace('</h2>',`</h2>${action('log-weight','Log weight','','text-button focus-merge-log')}`):title('Bodyweight',true))+`<div class="focus-weight-summary"><div class="focus-weight-current">${options.merged?'':action('log-weight','Log weight','','text-button')}<strong>${latest?'<span class="focus-weight-amount">'+esc(T().format(latest.weight_kg,'weight'))+'</span> <small>'+T().unit('weight')+'</small>':'—'}</strong>${latest?'':'<span class="small muted">No entries yet</span>'}</div><aside class="focus-weigh-in" aria-label="Weigh-in schedule">${weighInWindow()}</aside></div>${rows.length?weightChart(window.WorkoutNeeds.weightTrend(rows,{range,smooth:settings('bodyweight-trend').smooth==='on'}).points,options):'<div class="empty compact"><p>Log your first weight to start this trend.</p></div>'}${shown.length?`<p class="small muted">${window.WorkoutNeeds.weightTrend(rows,{range}).days} logged days${settings('bodyweight-trend').smooth==='on'?' · 7-day average of available entries':''}${shown.length>1?' · Change '+T().format(window.WorkoutNeeds.weightTrend(rows,{range,smooth:settings('bodyweight-trend').smooth==='on'}).change,'weight')+' '+T().unit('weight'):''}</p>`:''}${shown.length&&!options.merged?`<details class="focus-weight-values"><summary>Entries · ${shown.length}</summary><ul>${[...shown].reverse().map(r=>`<li><span>${esc(r.date)} · ${esc(T().format(r.weight_kg,'weight'))} ${T().unit('weight')}</span>${action('log-weight','Edit',`data-id="${esc(r.id)}" aria-label="Edit weight for ${esc(r.date)}"`,'text-button')}</li>`).join('')}</ul></details>`:''}`;
 }
-function render(id,options={}){if(!host)return '';if(id==='macros')return window.WorkoutNutritionUI.render();const markup=({'training-week':trainingWeek,'lift-progression':liftProgression,'bodyweight-trend':bodyweight})[id];return markup?`<section class="focus-widget ${options.merged?'is-merged':''}" data-focus-widget="${id}" data-widget-size="${options.size||'detail'}" ${id==='lift-progression'?'data-widget-inspector-host="lift-progression"':''} data-preset-id="${esc(prefs().dashboard.activePresetId)}">${markup(options)}</section>`:'';}
+function render(id,options={}){if(!host)return '';if(id==='macros')return window.WorkoutNutritionUI.render();const markup=({'training-week':trainingWeek,'lift-progression':liftProgression,'bodyweight-trend':bodyweight})[id];return markup?`<section class="focus-widget ${options.merged?'is-merged':''}" data-focus-widget="${id}" data-widget-size="${options.size||'detail'}" ${options.plan?`data-library-week="${esc(options.plan.id)}"`:''} ${id==='lift-progression'?'data-widget-inspector-host="lift-progression"':''} data-preset-id="${esc(prefs().dashboard.activePresetId)}">${markup(options)}</section>`:'';}
 function modal(m){
  const needs=window.WorkoutNeedsWidgets?.modal(m);if(needs!=null)return needs;
  const nutrition=window.WorkoutNutritionUI.modal(m);if(nutrition!==null)return nutrition;
@@ -222,13 +221,6 @@ async function click(el){
   const day=Number(el.dataset.day);
   if(!Number.isInteger(day)||day<0||day>6)return;
   const expanded=el.getAttribute('aria-expanded')!=='true';
-  const library=el.closest('[data-library-week]');
-  if(library){
-   const plan=plans().find(p=>p.id===library.dataset.libraryWeek);if(!plan)return;
-   libraryDays.set(plan.id,expanded?day:null);
-   library.innerHTML=trainingWeek({plan,size:'small'});
-   library.querySelector(`[data-day="${day}"]`).focus({preventScroll:true});return;
-  }
   if(widget?.closest('.workout-dashboard[aria-label="Today"]')){
    const plan=selectedPlan(settings('training-week'))||plans()[0];
    todaySelection={plan:plan?.id,date:new Date().toDateString(),day};host.render();
@@ -255,5 +247,5 @@ function init(value){host=value;if(ready)return;ready=true;window.WorkoutNutriti
  document.addEventListener('change',event=>{const el=event.target,widget=el.closest?.('[data-focus-widget]');if(!widget)return;const key=el.dataset.focusSetting||el.dataset.exchartFilter;if(!key)return;event.stopImmediatePropagation();if(key==='logTime'&&!el.validity.valid)return;const value=key==='interval'?Number(el.value):el.value,patch={[key]:value};if(key==='exerciseId')patch.setup=null;const selector=el.dataset.focusSetting?`[data-focus-setting="${key}"]`:`[data-exchart-filter="${key}"]`;saveSettings(widget.dataset.focusWidget,patch,widget.dataset.presetId);document.querySelector(`[data-focus-widget="${widget.dataset.focusWidget}"] ${selector}`)?.focus({preventScroll:true});},true);
  document.addEventListener('submit',event=>{if(event.target.id!=='focus-weight-form')return;event.preventDefault();event.stopImmediatePropagation();submitWeight(event.target).catch(e=>host.toast(e.message));},true);
 }
-window.WorkoutFocusWidgets={init,render,modal,libraryWeek};
+window.WorkoutFocusWidgets={init,render,modal};
 })();

@@ -23,7 +23,8 @@
         "focus-action",
         "import-action",
         "widget-library-back",
-        "key"
+        "key",
+        "basic-layer"
       ]
     },
     "sheet": {
@@ -247,7 +248,8 @@
         "tests/test_widget_hold_drag_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
-        "tests/test_exercise_widget_explorer_browser.cjs"
+        "tests/test_exercise_widget_explorer_browser.cjs",
+        "tests/test_templates_distribution_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
@@ -326,7 +328,8 @@
         "tests/test_ask_axo_browser.cjs",
         "tests/test_subscriptions_browser.cjs",
         "tests/test_exercise_collections_browser.cjs",
-        "tests/test_custom_collections_browser.cjs"
+        "tests/test_custom_collections_browser.cjs",
+        "tests/test_templates_distribution_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
@@ -367,7 +370,8 @@
       "classes": [],
       "tests": [
         "tests/test_record_book_ui.cjs",
-        "tests/test_basic_analytics.cjs"
+        "tests/test_basic_analytics.cjs",
+        "tests/test_templates_distribution_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
@@ -453,7 +457,8 @@
         "tests/test_planner_ui.cjs",
         "tests/test_setups_workspace_browser.cjs",
         "tests/test_mapping_workspace_browser.cjs",
-        "tests/test_compact_menus_browser.cjs"
+        "tests/test_compact_menus_browser.cjs",
+        "tests/test_templates_distribution_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
