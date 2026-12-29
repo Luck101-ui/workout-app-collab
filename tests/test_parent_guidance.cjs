@@ -25,7 +25,41 @@ test('current totals have parent provenance, recorded snapshots and distinct his
  assert.equal(A.aggregate([s],30,now,{exercises:[child,parent],source:'recorded',defaults:true}).unknown,2);assert.equal(JSON.stringify(s),before);
 });
 test('chart and separately packaged 3D agree for inherited guidance',async()=>{
- const {historyMetrics}=await import('../static/anatomy/history.js'),s=session(),a=A.aggregate([s],30,now,{source:'current',exercises:[child,parent],defaults:true}),b=historyMetrics([s],require('../static/anatomy/mapping.json').targets,{now,range:{start:a.start,end:now},mapper:M,groups:require('../static/taxonomy.js').groups,exercises:[child,parent],source:'current',includeEstimates:true});
- for(const [id,v] of Object.entries(a.values))if(b.targets[id])assert.equal(b.targets[id].total,v.sets,id);assert.equal(b.groupSets,1);assert.equal(b.unknown,1);assert(Object.values(b.targets).every(v=>v.total===0));
- const hp=seed.find(e=>e.id==='ex-hack-squat'),hc={...child,muscle_parent_id:hp.id},hs=session([hc]),ha=A.aggregate([hs],30,now,{source:'current',exercises:[hc,hp],defaults:true}),hb=historyMetrics([hs],require('../static/anatomy/mapping.json').targets,{now,range:{start:ha.start,end:now},mapper:M,groups:require('../static/taxonomy.js').groups,exercises:[hc,hp],source:'current',includeEstimates:true});assert.equal(hb.unknown,0);for(const [id,v] of Object.entries(ha.values))if(hb.targets[id])assert.equal(hb.targets[id].total,v.sets,id);
+ const {historyMetrics}=await import('../static/anatomy/history.js');
+ const targets=require('../static/anatomy/mapping.json').targets,groups=require('../static/taxonomy.js').groups;
+ function compare(base,variant,estimates=true){
+  const workouts=[session([variant])],options={source:'current',exercises:[variant,base]};
+  const chart=A.aggregate(workouts,30,now,{...options,defaults:estimates});
+  const view=historyMetrics(workouts,targets,{...options,now,range:{start:chart.start,end:now},mapper:M,groups,includeEstimates:estimates});
+  for(const [id,target] of Object.entries(view.targets))assert.equal(target.total,chart.values[id]?.sets??0,id);
+  return {chart,view};
+ }
+
+ // Group-only estimates shade the model while individual areas remain unspecified.
+ const {chart,view}=compare(parent,child),group='muscle-group.triceps';
+ assert.equal(chart.values[group].sets,1);
+ assert.equal(view.groupSets,1);
+ assert.equal(view.estimatedSets,1);
+ assert.equal(view.mapped,1);
+ assert.equal(view.unknown,0);
+ assert.equal(view.volumeGroups[group].total,chart.values[group].sets);
+ assert.equal(view.volumeGroups[group].estimated,1);
+ assert.ok(Object.keys(view.volumeSurfaces).length>0);
+ assert.deepEqual(view.surfaces,{});
+ assert.ok(Object.values(view.targets).every(v=>v.total===0));
+
+ const strict=compare(parent,child,false);
+ assert.equal(strict.chart.unknown,1);
+ assert.equal(strict.view.unknown,1);
+ assert.equal(strict.view.mapped,0);
+ assert.deepEqual(strict.view.volumeGroups,{});
+ assert.deepEqual(strict.view.volumeSurfaces,{});
+
+ // A parent with specific anatomy supplies direct and indirect target credit.
+ const squat=seed.find(e=>e.id==='ex-hack-squat');
+ const detailed=compare(squat,{...child,muscle_parent_id:squat.id});
+ assert.equal(detailed.view.unknown,0);
+ assert.equal(detailed.view.targets['collection.vasti'].total,1);
+ assert.equal(detailed.view.targets['muscle.adductor_magnus'].total,.5);
+ assert.deepEqual(detailed.view.volumeGroups,{});
 });

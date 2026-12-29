@@ -725,6 +725,14 @@ The web and UI gates, nine disposable browser suites and 39 native tests passed.
 
 This checkpoint precedes private web publication. The owner operations guide records publication and backup verification. No installed profile was migrated and no physical device or Apple distribution was updated.
 
+### Phase 8 validation of v385 · 29 December 2026
+
+The private web app was verified on v385, core, manual and worker `20261229-personal-collections-2` and optional viewer `20261229-exercise-names-viewer-1`. Both serving routes matched 187 cached assets. All eight backed-up web files matched v384. The subsequent v386 release has its own entry below. This checkpoint adds validation and documentation only. No new runtime was published, no installed database was migrated and no physical device or Apple release was changed.
+
+The [recovery rehearsal](CONTRIBUTING.md#exercise-upgrade-and-recovery-tests) upgraded v375, loaded v384 behaviour under a fresh test ID and returned to current behaviour under another fresh ID. The active workout, original names, ordered collection, personal label and both queued writes survived. Two offline clients exercised both conflict choices and a lost completion reply. The retry left one completed set. A compatible reader reopened the native schema 8 copy. Earlier readers refused it without altering its bytes.
+
+The web and browser gates, 18 focused browser suites and 40 native tests passed. Python ran 320 cases with the optional personal CSV skipped. The JavaScript baseline registered 572 passes and 54 known failures in 626 cases. Unmodified v375 and v385 reproduced the same 55 failures before correcting a stale whole-group guidance expectation. The passing pack download test also left the register. No failures were added.
+
 ## v386 · 29 December 2026 · Related guide topics in Axo
 
 Uncertain questions offer up to three selectable topics and a search of the manual using the original prompt. The local ranking uses MiniLM when available, the bundled guide vocabulary and relevant conversation context. The main composer and contextual Help share the choices. Saved unresolved chats can open a suggested answer. Explicit exercise requests and guided workout actions keep their established routes.
@@ -732,3 +740,5 @@ Uncertain questions offer up to three selectable topics and a search of the manu
 Core, manual and worker use `20261229-axo-related-topics-4`. Guide edition 3, the search pack, optional viewer `20261229-exercise-names-viewer-1`, web schema 8, native schema 8 and all data contracts remain compatible. The web and UI gates, five Axo browser suites and a v385 recovery with an active workout and queued edit passed. Replaying 24 usability questions across 16 conversations produced 13 ranked lists and zero generic no-match replies. Cold offline choices, cached-model search, saved legacy turns and return navigation were verified. Some broad prompts still lead to loosely related suggestions.
 
 This source checkpoint precedes private web publication. The owner operations guide records the observed deployment and verified backup. Physical iPhone acceptance is pending.
+
+**Phase 8 follow-up · 29 December 2026.** Verified v386 on the private web app after its separate Axo publication. The eight backed-up files matched v385 and both origins served all 187 expected cached assets. The direct upgrade from v385, 18 exercise-related browser suites, web gate, 40 native tests and recovery rehearsal passed again. The validation checkpoint leaves v386, its app assets and all installed profiles unchanged.

@@ -12,7 +12,8 @@ const previous = process.env.QA_PREVIOUS_ROOT || root;
 const edition = dir => fs.readFileSync(path.join(dir, 'static/sw.js'), 'utf8').match(/const VERSION='([^']+)'/)[1];
 const catalogue = require('../database/seeds/exercise_identity.json');
 const seeds = require('../database/seeds/seed_exercises.json');
-const db = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'exercise-identity-')), 'test.sqlite3');
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'exercise-identity-'));
+const db = path.join(temp, 'test.sqlite3');
 let server, browser, origin;
 
 async function start(cwd) {
@@ -144,23 +145,103 @@ async function stop() {
     await idle();
     assert.equal(await p.evaluate(id => WorkoutStore.preferredLabel(id),hinge),'BB RDL');
     assert.deepEqual(await inspect(),before);
+    // A pre-collections shell can still write the active workout. It must
+    // preserve unfamiliar local state when the current client returns.
+    let expected = before, collection;
+    const rollback = process.env.QA_ROLLBACK_ROOT, recovered = process.env.QA_RECOVERED_ROOT;
+    if (rollback || recovered) {
+      assert.ok(rollback && recovered && previous !== root);
+      const versions = [previous, root, rollback, recovered].map(edition);
+      assert.equal(new Set(versions).size, versions.length, 'Recovery copies need fresh release IDs');
+      collection = await p.evaluate(() => WorkoutStore.saveExerciseCollection({
+        id:'custom-' + crypto.randomUUID(), version:0, name:'Recovery hinges',
+        exercise_ids:['ex-romanian-deadlift-cable', 'ex-romanian-deadlift']
+      }));
+      const assertPersonal = async () => {
+        const local = await p.evaluate(() => {
+          const s = WorkoutStore.getState();
+          return {collections:s.exercise_collections, labels:s.exercise_display_labels,
+            ids:s.exercises.map(e => e.id).sort(), name:s.exercises.find(e => e.id === 'ex-leg-press').name};
+        });
+        assert.deepEqual(local, {collections:[collection], labels:{[hinge]:'BB RDL'},
+          ids:seeds.map(e => e.id).sort(), name:'Personal movement'});
+      };
+      async function switchOffline(directory) {
+        await p.goto('about:blank');
+        await stop();
+        await start(directory);
+        // Download the shell through the recovery URL while data sync is unavailable.
+        await context.route('**/api/mutate', route => route.abort('internetdisconnected'));
+        await context.setOffline(false);
+        await boot('/api/open-workout', edition(directory));
+        await idle();
+        await context.setOffline(true);
+        await context.unroute('**/api/mutate');
+        for (let i = 0; i < 2; i++) {
+          await boot(null, edition(directory));
+          await idle();
+          assert.equal(await p.evaluate(() => navigator.onLine), false);
+          assert.deepEqual(await inspect(), expected);
+          await assertPersonal();
+        }
+      }
+      await switchOffline(rollback);
+      assert.equal(await p.evaluate(() => typeof WorkoutStore.saveExerciseCollection), 'undefined');
+      await p.evaluate(async () => {
+        const active = WorkoutStore.getState().sessions.find(s => s.id === 'qa-active');
+        active.exercises[0].sets[0].weight = 62.5;
+        await WorkoutStore.save('session', active);
+      });
+      await idle();
+      expected = await inspect();
+      assert.equal(expected.outbox.length, 2);
+      assert.deepEqual(expected.outbox[0], before.outbox[0]);
+      assert.equal(expected.outbox[1].entity.id, before.session.id);
+      assert.equal(expected.session.exercises[0].sets[0].weight, 62.5);
+      assert.equal(expected.session.exercises[0].name, before.session.exercises[0].name);
+      await switchOffline(recovered);
+      assert.equal(await p.evaluate(() => typeof WorkoutStore.saveExerciseCollection), 'function');
+      const cachesKept = await p.evaluate(async versions => {
+        const existing = await caches.keys();
+        return Promise.all(versions.map(async version => {
+          const key = 'workout-shell-' + version;
+          if (!existing.includes(key)) return false;
+          const cache = await caches.open(key);
+          return !!(await cache.match('/releases/' + version + '/app.js')) &&
+            !(await cache.keys()).some(r => new URL(r.url).pathname.startsWith('/api/'));
+        }));
+      }, versions);
+      assert.deepEqual(cachesKept, versions.map(() => true));
+      console.log('PASS repeated offline loads, ordered membership, original active set name,',
+        'a second queued edit while rolled back and isolated asset caches:', versions.join(' → '));
+    }
     await p.evaluate(id => WorkoutStore.setPreferredLabel(id,null),hinge);
-    assert.deepEqual(await inspect(), before);
+    assert.deepEqual(await inspect(), expected);
 
     await context.setOffline(false);
     await p.evaluate(() => WorkoutStore.sync());
     await synced();
-    assert.deepEqual(await inspect(), {...before, outbox:[]});
+    const after = await inspect();
+    // A successful server edit assigns the definitive update timestamp.
+    if (collection) {
+      assert.deepEqual(await p.evaluate(() => WorkoutStore.getState().exercise_collections), [collection]);
+      assert.equal(after.session.version, before.session.version + 1);
+      expected = {...expected, session:{...expected.session, updated_at:after.session.updated_at}};
+    }
+    assert.deepEqual(after, {...expected, outbox:[]});
     const persisted = await (await p.request.get(origin + '/api/state')).json();
     const saved = persisted.exercises.find(e => e.id === 'ex-leg-press');
     assert.equal(saved.name, 'Personal movement');
     assert.equal(saved.movement_family, null);
     assert.deepEqual(saved.disciplines, []);
-    assert.deepEqual(persisted.sessions.find(s => s.id === 'qa-active'), before.session);
+    assert.deepEqual(persisted.sessions.filter(s => s.id === 'qa-active'), [expected.session]);
+    assert.equal(persisted.exercise_collections, undefined);
+    assert.equal(persisted.exercise_display_labels, undefined);
     assert.deepEqual(errors, []);
     console.log('PASS exercise identity', edition(previous), '→', edition(root), 'offline catalogue, protected defaults, active session and queued edit replay');
   } finally {
     await browser?.close();
     await stop();
+    fs.rmSync(temp, {recursive:true, force:true});
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

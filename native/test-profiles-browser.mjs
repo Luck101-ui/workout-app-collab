@@ -45,6 +45,23 @@ try{
  const switchTo=async id=>{await p.locator(`[data-action=native-profile-switch][data-id="${id}"]`).click();await ready(id);};
  await p.goto(base);await ready('owner').catch(async error=>{console.error({pageErrors:errors,screen:(await p.locator('body').innerText()).slice(0,1500)});throw error;});
  await p.evaluate(async()=>{localStorage.setItem('qa-marker','owner');await WorkoutStore.save('gym',{id:'same-id',name:'Personal gym',notes:'',archived:false});});
+ // Both profiles use the same catalogue and collection title. Keys, labels
+ // and queued mutations must remain private to the active SQLite profile.
+ const setCollection=async(key,label)=>p.evaluate(async({key,label})=>{
+  const pending=WorkoutStore.getState().pending;
+  await WorkoutStore.setPreferredLabel(key,label);
+  await WorkoutStore.saveExerciseCollection({id:'custom-'+crypto.randomUUID(),
+    name:'Hinges',version:0,exercise_ids:[key]});
+  return pending===WorkoutStore.getState().pending;
+ },{key,label});
+ const local=()=>p.evaluate(()=>{
+  const s=WorkoutStore.getState();
+  return {labels:s.exercise_display_labels||{},collections:s.exercise_collections||[]};
+ });
+ const empty={labels:{},collections:[]};
+ assert(await setCollection('ex-romanian-deadlift','BB RDL'));
+ const personal=await local();
+ assert.equal(personal.collections.length,1);
  const owner=await p.evaluate(()=>({state:WorkoutNative.repository.state,settings:localStorage.getItem('workout.settings')}));
  await writeFile(join(dir,'owner-before.json'),JSON.stringify(owner));
  const verifyOwner=async()=>{const after=await p.evaluate(()=>({state:WorkoutNative.repository.state,settings:localStorage.getItem('workout.settings')}));await writeFile(join(dir,'owner-after.json'),JSON.stringify(after));assert.deepEqual(after,owner);};
@@ -55,15 +72,25 @@ try{
  await switchTo(a.id);await p.locator('[data-setup-step=profile]').waitFor();
  assert.equal(await p.evaluate(()=>localStorage.getItem('qa-marker')),null);assert.equal(await p.evaluate(()=>WorkoutStore.getState().gyms.length),0);
  await p.evaluate(async()=>{localStorage.setItem('qa-marker','A');await WorkoutStore.save('gym',{id:'same-id',name:'Demo gym',notes:'',archived:false});});
+ assert.deepEqual(await local(),empty);
+ assert(await setCollection('ex-romanian-deadlift-dumbbell','DB RDL'));
+ const demo=await local();
+ assert.equal(demo.collections.length,1);
+ assert.notDeepEqual(demo,personal);
  await p.locator('[data-setup-field=name]').fill('Light example');await p.locator('[data-action=onboarding-v2-next]').click();await p.locator('[data-setup-field=experience][value=new]').check();await p.locator('[data-action=onboarding-v2-next]').click();await p.locator('[data-setup-field=familiarity][value=simple]').check();
  await openManager();await switchTo(b.id);await p.locator('[data-setup-step=profile]').waitFor();assert.equal(await p.evaluate(()=>localStorage.getItem('qa-marker')),null);
+ assert.deepEqual(await local(),empty);
  await p.evaluate(()=>localStorage.setItem('qa-marker','B'));await openManager();await switchTo(a.id);await p.locator('[data-setup-step=familiarity]').waitFor();assert(await p.locator('[data-setup-field=familiarity][value=simple]').isChecked());assert.equal(await p.evaluate(()=>WorkoutStore.getState().gyms[0].name),'Demo gym');
  console.log('Switched profiles and resumed setup');
  // Repeated webview reload must reuse the plugin's still-open connection.
  await p.reload();await ready(a.id);await p.locator('[data-setup-step=familiarity]').waitFor();
- const next=()=>p.locator('[data-action=onboarding-v2-next]').click();await next();await p.locator('[data-setup-field=selectedGoal][value=hypertrophy]').check();await next();await next();await next();await p.locator('[data-setup-step=ready]').waitFor();await p.locator('[data-action=onboarding-v2-apply]').click();await p.waitForFunction(()=>!document.querySelector('.onboarding-preview'));
+ assert.deepEqual(await local(),demo);
+ // The Focused path goes from familiarity straight to the setup review.
+ await p.locator('[data-action=onboarding-v2-next]').click();
+ await p.locator('[data-setup-step=ready]').waitFor();await p.locator('[data-action=onboarding-v2-apply]').click();await p.waitForFunction(()=>!document.querySelector('.onboarding-preview'));
  assert.equal(await p.evaluate(()=>WorkoutPreferences.get().rpeEnabled),false);
  await p.reload();await ready(a.id);assert.equal(await p.locator('.onboarding-preview').count(),0);
+ assert.deepEqual(await local(),demo);
  console.log('Completed setup and reload');
  // Even explicitly enabling sync cannot make a demo contact the owner server/keychain.
  await p.evaluate(async()=>{localStorage.setItem('workout.settings',JSON.stringify({...WorkoutPreferences.get(),syncEnabled:true}));await WorkoutStore.sync();await fetch('/api/sync').catch(()=>{});await WorkoutNative.connect({url:'https://example.com',token:'test'}).catch(()=>{});});assert.equal(calls.http,0);assert.equal(calls.secrets,0);
@@ -77,8 +104,10 @@ try{
  for(const width of [320,390,430]){await p.setViewportSize({width,height:844});assert(await p.locator('.sheet').evaluate(e=>e.scrollWidth<=e.clientWidth+1));}await p.screenshot({path:join(dir,'manager.png'),fullPage:true});
  const oldRows=await p.evaluate(()=>WorkoutNative.repository.driver.query('SELECT * FROM gyms ORDER BY gym_id'));await switchTo('owner');assert.equal(await p.evaluate(()=>localStorage.getItem('qa-marker')),'owner');await verifyOwner();
  await openManager();p.once('dialog',d=>d.accept());await p.locator(`[data-action=native-profile-reset][data-id="${a.id}"]`).click();await ready(a.id);await p.locator('[data-setup-step=profile]').waitFor();assert.equal(await p.evaluate(()=>WorkoutNativeProfile.generation),2);assert.equal(await p.evaluate(()=>WorkoutStore.getState().gyms.length),0);assert.equal(await p.evaluate(()=>localStorage.getItem('qa-marker')),null);
+ assert.deepEqual(await local(),empty);
  const old=new NodeDriver(join(dir,a.database+'.db'));assert.deepEqual(JSON.parse(JSON.stringify(await old.query('SELECT * FROM gyms ORDER BY gym_id'))),oldRows);old.close();
  await openManager();await switchTo(b.id);assert.equal(await p.evaluate(()=>localStorage.getItem('qa-marker')),'B');await openManager();await switchTo('owner');
+ assert.deepEqual(await local(),personal);
  await verifyOwner();assert.deepEqual(errors,[]);
  console.log(JSON.stringify({passed:true,evidence:dir,checks:'real runtime; UI create/switch; owner state and queue preserved; scoped preferences; unfinished setup resumes; completed setup persists; rerun retains data; reset isolation and recovery; reload connections; close failure recovery; no sync or keychain; three viewport widths'}));
 }finally{clearTimeout(timeout);if(browser)await browser.close();server.kill();for(const c of connections.values())c.driver.close();}

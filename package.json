@@ -12,6 +12,7 @@
     "test:strict": "python3 -B scripts/check.py --strict",
     "test:browser": "python3 -B scripts/check.py --browser",
     "build:web": "python3 -B build_shell.py && python3 -B build_anatomy.py",
+    "test:exercise-recovery": "python3 -B scripts/check_exercise_recovery.py",
     "test:web": "python3 -B scripts/check_web.py"
   },
   "engines": {
