@@ -110,7 +110,7 @@ const {chromium}=require('playwright');
     await ask('Where do I find it?');assert.match(await answer(),/Exercise Library → Search/);
     assert.match(await p.getByRole('link',{name:'Read the manual entry'}).getAttribute('href'),/#action.new-exercise$/);
     await ask('How do I add a widget?');assert.match(await answer(),/sliders to edit/);
-    await ask('How do I delete this account?');assert.match(await answer(),/couldn’t match/);
+    await ask('How do I delete this account?');await p.locator('[data-axo-guide]').getByText('I couldn’t match that question.',{exact:true}).waitFor({timeout:30000});assert.match(await answer(),/couldn’t match/);
     await ask('unknown aardvark');assert.match(await answer(),/Search the app manual/);
     await ask('What should I do today?');assert.equal(await p.locator('[data-axo-guide]:visible').count(),0);
 

@@ -23,7 +23,7 @@
   const language=window.WorkoutAxoLanguage;
   const guide=window.WorkoutAxoGuide;
   let host, current, history = [], more = false, blankDraft='', draftTimer;
-  let lastSaved;
+  let lastSaved, searchTurn=0;
   const draft=()=>current?.draft||(!current?blankDraft:'');
   function init(adapter) {
     host = adapter;
@@ -446,6 +446,7 @@
       <div class="ask-replies" ${more||draft()?'hidden':''}>${options.join('')}</div>
       <div class="ask-completions" aria-live="polite">${draft()&&!more?completions(draft()):''}</div>
       ${!current||current.topic==='draft'?window.WorkoutSubscriptions.feature('axo'):''}
+      <small role="status" data-guide-status></small>
       <div class="ask-composer">${toggle}<textarea rows="1" maxlength="600" enterkeyhint="send" aria-label="Ask Axo" data-focus="axo-input" placeholder="Ask Axo Quick Help…">${host.esc(draft())}</textarea>${send}</div>
     </div>`;
   }
@@ -482,6 +483,8 @@
   function input(event){
     const el=event.target;
     if(!el.matches?.('.ask-composer textarea'))return;
+    searchTurn++;
+    el.closest('.ask-footer').querySelector('[data-guide-status]').textContent='';
     const footer=el.closest('.ask-footer');
     if(current)current.draft=el.value;else blankDraft=el.value;
     clearTimeout(draftTimer);
@@ -659,11 +662,32 @@
     if(topic==='today')next.workout=host.active()?.name||plans()[0]?.name;
     current=next;
   }
-  function submit(text){
+  async function submit(text){
     const intent=language.interpret(text,current,host.data().exercises);
     const inside=current?.topic==='guide';
     const activeNode=inside && current.guideTrail?.at(-1)?.node;
     let node=guide.resolve(text,activeNode,inside);
+    const questionLike=/^(?:how|where|why|can|could|is there|i want|i need)\b/i.test(text)||text.includes('?');
+    const guideMiss=!node || (node.page==='search' && !node.ids.length);
+    const knownPrompt=Object.values(titles).some(title=>title.toLowerCase().replace(/[?!]$/,'')===text.toLowerCase().replace(/[?!]$/,''));
+    const inGuide=inside && guideMiss;
+    const generalQuestion=!intent.kind && (questionLike||!current||['clarify','draft'].includes(current.topic)) &&
+      (!intent.topic || (questionLike && ['routine','today'].includes(intent.topic) && !intent.goal && !intent.days));
+    if(!knownPrompt && guideMiss && (inGuide||generalQuestion) && text.trim().split(/\s+/).length>=3){
+      const turn=searchTurn, thread=current, area=live()?.querySelector('.ask-composer textarea');
+      const status=live()?.querySelector('[data-guide-status]');
+      if(status)status.textContent='Searching the guide on this device…';
+      try {
+        const result=await guide.semantic(text);
+        if(turn!==searchTurn||thread!==current||!area?.isConnected)return;
+        if(result)node=result;
+      } catch {
+        if(turn!==searchTurn||thread!==current||!area?.isConnected)return;
+        host.toast('Local guide search is unavailable. You can still browse guide topics.');
+      } finally {
+        if(turn===searchTurn && status)status.textContent='';
+      }
+    }
     if(node?.page==='search' && !node.ids?.length && intent.topic && ['today','recap','routine','pro','exercise'].includes(intent.topic))node=null;
     if(node && !(intent.topic==='sets' && /sets and reps/i.test(text))){
       if(current)current.draft='';else blankDraft='';
@@ -701,6 +725,9 @@
     redraw(action==='start'?'guideNew':'guideNext');
   }
   async function handle({kind,value,id,row}) {
+    searchTurn++;
+    const status=live()?.querySelector('[data-guide-status]');
+    if(status)status.textContent='';
     if(kind==='guide' && current?.topic==='guide'){
       if(value==='back'){
         const prior=current.guideTrail?.at(-2);
@@ -714,7 +741,7 @@
     if(kind==='history')return conversations();
     if(kind==='send'||kind==='complete'){
       const text=(kind==='complete'?value:draft()).trim();
-      if(text)submit(text);
+      if(text)await submit(text);
       return;
     }
     if(kind==='more'){

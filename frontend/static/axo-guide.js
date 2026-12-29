@@ -142,6 +142,45 @@
     if(!best && !inside)return null;
     return ids.length===1?read(ids[0],facet):{page:'search',ids,facet};
   }
+  // Load the optional pack only for a question the authored matcher could not resolve.
+  let worker, idleTimer;
+  function releaseWorker(){
+    worker?.terminate();
+    worker=null;
+  }
+  async function semantic(text){
+    clearTimeout(idleTimer);
+    const active=worker ||= new Worker('/axo-search/minilm-v1/search.js',{type:'module'});
+    const request=crypto.randomUUID();
+    try {
+      const matches=await new Promise((resolve,reject)=>{
+        const finish=(value,failed)=>{
+          clearTimeout(timer);
+          active.removeEventListener('message',message);
+          active.removeEventListener('error',error);
+          if(failed)reject(Error('Guide search unavailable'));else resolve(value);
+        };
+        const message=event=>{
+          if(event.data.request===request)finish(event.data.matches,event.data.error);
+        };
+        const error=()=>finish(null,true);
+        const timer=setTimeout(error,90000);
+        active.addEventListener('message',message);
+        active.addEventListener('error',error);
+        active.postMessage({request,question:text});
+      });
+      const ranked=matches.filter(([id])=>topic(id));
+      if(!ranked.length||ranked[0][1]<0.54)return null;
+      const facet=intent(normalize(text));
+      const ids=ranked.filter(([,score])=>score>=0.54 && ranked[0][1]-score<0.075).map(([id])=>id);
+      return ids.length===1?read(ids[0],facet):{page:'search',ids,facet};
+    } catch(error){
+      releaseWorker();
+      throw error;
+    } finally {
+      idleTimer=setTimeout(releaseWorker,120000);
+    }
+  }
   const manualURL=new URL('manual.html',document.currentScript.src).href;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function choice(node,value){
@@ -209,5 +248,5 @@
     if(!document.activeElement?.matches('textarea,input')){active.tabIndex=-1;active.focus({preventScroll:true});}
     window.WorkoutAxoReplies.write(log,[...active.querySelectorAll(':scope > p')],[actions],actions.querySelectorAll('button, a'));
   }
-  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,fromEntry,refresh,root,edition:()=>bank.edition};
+  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,semantic,fromEntry,refresh,root,edition:()=>bank.edition};
 })();

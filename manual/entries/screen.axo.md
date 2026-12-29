@@ -7,7 +7,7 @@ location: "Axo"
 ---
 # Axo guide
 
-Axo Quick Help uses local rules. Look for the small sparkle beside Axo Pro. Tap anywhere on the row above the chat field to explore Axo Pro and keep your draft. Open “Which Pro plan fits me?” and choose a goal to see the matching plan and its current status. You can also ask that question in Quick Help or find it under +.
+Axo Quick Help answers on your device. Look for the small sparkle beside Axo Pro. Tap anywhere on the row above the chat field to explore Axo Pro and keep your draft. Open “Which Pro plan fits me?” and choose a goal to see the matching plan and its current status. You can also ask that question in Quick Help or find it under +.
 
 ## Choose a routine
 
@@ -22,6 +22,8 @@ Tap See my week and choose a day. Tap an exercise to expand its targets and desc
 Tap the three lines or swipe right from the left edge to open Conversations. Search by title or question. Hold a title for half a second, or choose Select chats from its options menu. Tap more titles to select them. The count includes selections hidden by search. Tap Delete and confirm to remove those conversations, or Cancel to leave selection. The row menu also lets you pin, rename or delete one conversation. Swipe left to close. In Conversations, tap the bubble with a plus at the top right to start a new conversation. Drafts and conversations stay on this device for this profile. Deleting a conversation leaves workouts and plans intact. Choose What should I do today? to find your ongoing session or the next scheduled workout. You can hide Axo in Settings → Navigation & layout.
 
 ## Help me use the app
+
+Type “How can I keep this session to repeat it next week?” to find the guide to reusing a completed workout. On the web, the first question that needs meaning-based matching downloads MiniLM from the app. Stay online for that first search. Later questions can use the cached files offline. Axo shows the written guide answer or offers topic choices.
 
 Choose Help me use the app for a walkthrough of your first workout, instructions for an app task, or explanations of workout metrics. Try “How do I add an exercise?” and choose whether to create a movement or add one to your workout. Ask “Where do I find it?” for the location, or open Read the manual entry for the full instructions. Type a label such as “volume” to choose between its meanings. After an answer, you can ask “Where do I find it?” or “Which sets count?” without repeating the metric. Your choice appears as a message. Axo writes the reply underneath, and the conversation follows as the text grows. Suggested replies appear one at a time after Axo finishes writing. Scroll up to read earlier messages. Reduce Motion shows each reply immediately. Back retraces your choices. All help topics returns to the starting choices. In contextual Help, Ask Axo about this opens the same guide beside a supported metric. Close the explanation to return to the screen.
 
