@@ -16,8 +16,10 @@ const pw=require('playwright');
   const point=async loc=>{await loc.evaluate(e=>e.scrollIntoView({block:'nearest'}));const r=await loc.boundingBox();return {x:r.x+8,y:r.y+Math.min(r.height-12,45)};};
   const mouseHold=async loc=>{const a=await point(loc);await p.mouse.move(a.x,a.y);await p.mouse.down();await p.waitForTimeout(520);return a;};
   const clean=async()=>{assert.equal(await moving().count(),0);assert.equal(await p.locator('.widget-drag-placeholder').count(),0);assert.equal(await p.locator('.widget-hold-pending').count(),0);assert.equal(await p.locator('body.is-reordering').count(),0);};
-  // Lists outside widget Edit mode retain their original handle interaction.
-  await p.locator('[data-action=training-views][data-training-trigger=large]').click();const menuHandle=p.locator('[data-reorder-list=workspace] [data-reorder-handle]').first(),mh=await menuHandle.boundingBox();await p.mouse.move(mh.x+22,mh.y+22);await p.mouse.down();await p.mouse.move(mh.x+22,mh.y+40);assert.equal(await p.locator('.reorder-drag-label').count(),1);assert.equal(await moving().count(),0);await p.keyboard.press('Escape');await p.mouse.up();await p.keyboard.press('Escape');
+  // View choices are navigation buttons even when the dashboard supports dragging.
+  await p.locator('[data-training-trigger=large]').click();
+  assert.equal(await p.locator('.title-view-menu [data-reorder-handle]').count(),0);
+  await p.keyboard.press('Escape');
   const initial=await order();await mouseHold(card('core-overview'));assert.equal(await moving().count(),0,'not editable');await p.mouse.up();
   // Native text selection is disabled on the card, without cancelling its controls.
   await card('core-overview').locator('h3').click({clickCount:3});assert.equal(await p.evaluate(()=>getSelection().toString()),'');

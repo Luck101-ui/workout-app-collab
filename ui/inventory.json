@@ -14200,6 +14200,7 @@
       "references": [
         "static/app.js",
         "static/groups.css",
+        "static/motion.js",
         "static/set-keypad.js",
         "static/style.css",
         "static/themes.css"
@@ -17408,6 +17409,17 @@
         "static/style.css"
       ]
     },
+    "title-view-menu": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/app.js",
+        "static/motion.js",
+        "static/style.css"
+      ]
+    },
     "tracking-settings": {
       "definitions": [
         "static/style.css"
@@ -17459,16 +17471,6 @@
       "references": [
         "static/groups.css",
         "static/sharing.js"
-      ]
-    },
-    "training-dropdown": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.page",
-      "references": [
-        "static/app.js",
-        "static/style.css"
       ]
     },
     "training-header": {
@@ -17574,16 +17576,6 @@
       ]
     },
     "training-view-option": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.page",
-      "references": [
-        "static/app.js",
-        "static/style.css"
-      ]
-    },
-    "training-view-row": {
       "definitions": [
         "static/style.css"
       ],
@@ -20163,12 +20155,13 @@
       ]
     },
     "ui.page": {
-      "classCount": 83,
+      "classCount": 82,
       "classes": [
         "screen",
         "page-top",
         "page-title",
         "page-title-large",
+        "title-view-menu",
         "bottom-nav",
         "nav-item",
         "active-bar",
@@ -20393,6 +20386,7 @@
         "tests/test_ui_components_browser.cjs",
         "tests/test_ui_app_browser.cjs",
         "tests/test_shared_picker_sheets_browser.cjs",
+        "tests/test_training_dropdown_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_together_demo_browser.cjs",
         "tests/test_friend_presence_browser.cjs",

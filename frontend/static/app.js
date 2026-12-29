@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261229-action-hierarchy-5';
+const APP_RELEASE='20261229-title-unfold-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -892,16 +892,18 @@ function trainingHeader() {
  const starter=pill?`<div class="training-title-actions">${trainingStartPill()}${editing?iconButton('dashboard-module','trash','Remove Start pill','data-module="start-workout-pill" data-operation="remove"'):''}</div>`:'';
  return `<header class="page-top training-toolbar${editing||analyticsEditing?' is-editing':''}" aria-label="${editing?'Dashboard editing controls':analyticsEditing?title+' editing controls':'Training navigation'}"><div class="header-leading">${left}</div>${editing||analyticsEditing?'':`<div class="page-title training-compact-title" ${switchable?'role="heading" aria-level="1" inert':''} aria-hidden="true">${trigger(true)}</div>`}<div class="header-actions" ${editing?'id="dashboard-preset-controls"':''}>${editing?button('dashboard-preset-manage','Presets','text-button','aria-haspopup="dialog"')+iconButton('dashboard-add-widget','plus','Add widgets','aria-haspopup="dialog"'):analyticsEditing?button('analytics-widgets','Add widgets','text-button',`data-source="${source}" aria-label="Add ${title} widgets"`):mainHeaderActions()}</div>${dashboard&&!editing?'<div id="dashboard-preset-controls" hidden></div>':''}</header><div class="page-title-area training-title-area${view==='muscleMapping'?' mapping-title':''}${dashboard?' dashboard-title-area':''}${pill?' has-start-pill':''}${editing?' is-editing':''}"><h1 class="page-title-large training-title">${heading}</h1>${view==='muscleMapping'?'<span class="mapping-pro">PRO</span>'+button('mapping-review','Review','text-button','aria-label="Review mappings" aria-haspopup="dialog"'):''}${starter}</div>${syncMarkup()}`;
 }
-function trainingViewsMarkup(){
- const current=window.WorkoutPlanningUI?.getView(),selected=current==='weekly'?'templates':current;
- const rows=trainingViews().map(view=>{
-  const label=view.key==='dashboard'?'Dashboard':view.key==='muscleMapping'?view.label:view.label.replace(/ Beta$/,'');
-  const chosen=view.key===selected;
-  const choice=button('training-view',icon(view.icon)+'<span>'+esc(label)+'</span>'+(chosen?icon('check'):''),'training-view-option',`data-view="${view.key}" aria-current="${chosen?'page':'false'}"`);
-  return `<div class="training-view-row" data-reorder-key="${view.key}">${choice}${reorderHandle(label)}</div>`;
+function titleViewsMenu(title,action,views,selected){
+ const rows=views.map(({key,label,icon:symbol})=>{
+  const chosen=key===selected;
+  return button(action,icon(symbol)+'<span>'+esc(label)+'</span>'+(chosen?icon('check'):''),'training-view-option',`data-view="${key}" aria-current="${chosen?'page':'false'}"`);
  });
- const body=`<nav class="training-view-list" aria-label="Training views" data-reorder-list="workspace">${rows.join('')}</nav>`;
- return window.WorkoutUI.sheet({title:'Training views',body,variant:'quick',className:'training-dropdown',headingHidden:true});
+ const body=`<nav class="training-view-list" aria-label="${title}">${rows.join('')}</nav>`;
+ return window.WorkoutUI.sheet({title,body,variant:'quick',className:'title-view-menu',headingHidden:true});
+}
+function trainingViewsMarkup(){
+ const current=window.WorkoutPlanningUI?.getView();
+ const views=trainingViews().map(view=>({...view,label:view.key==='dashboard'?'Dashboard':view.key==='muscleMapping'?view.label:view.label.replace(/ Beta$/,'')}));
+ return titleViewsMenu('Training views','training-view',views,current==='weekly'?'templates':current);
 }
 
 function topBar(title,leftAction=null,fixedTitle=false) {
@@ -1194,7 +1196,7 @@ function exercisePickerSheet(m){
 }
 
 function exercisesHeader(title,back=false){
- const trigger=compact=>button('exercises-views',`<span>${esc(title)}</span>${icon('chevron')}`,'training-view-trigger',`data-exercises-trigger="${compact?'compact':'large'}" tabindex="${compact?-1:0}" aria-label="${esc(title)} — switch Exercises view" aria-haspopup="dialog"`);
+ const trigger=compact=>button('exercises-views',`<span>${esc(title)}</span>${icon('chevron')}`,'training-view-trigger',`data-exercises-trigger="${compact?'compact':'large'}" tabindex="${compact?-1:0}" aria-label="${esc(title)} — switch Exercises view" aria-haspopup="dialog" aria-expanded="${state.modal?.type==='exercises-views'}"`);
  const left=back?button('exercise-collections-back',`${icon('back')}<span>Back</span>`,'text-button collection-back','aria-label="Back to Exercise Collections"'):'';
  return `<header class="page-top exercises-toolbar" aria-label="Exercises navigation"><div class="header-leading">${left}</div><div class="page-title training-compact-title" role="heading" aria-level="1" aria-hidden="true" inert>${trigger(true)}</div><div class="header-actions">${mainHeaderActions()}</div></header><div class="page-title-area"><h1 class="page-title-large">${trigger(false)}</h1></div>`;
 }
@@ -1203,7 +1205,10 @@ function focusExercisesHeader(){
  $('#app [data-exercises-trigger][tabindex="0"]')?.focus({preventScroll:true});
 }
 function exercisesViewsMarkup(){
- return sheet('Exercises views',`<nav class="training-view-list" aria-label="Exercises views">${[['library','Exercise Library','dumbbell'],['collections','Exercise Collections','folder']].map(([key,label,symbol])=>button('exercises-view',`${icon(symbol)}<span>${label}</span>${state.exerciseView===key?icon('check'):''}`,'training-view-option',`data-view="${key}" aria-current="${state.exerciseView===key?'page':'false'}"`)).join('')}</nav>`);
+ return titleViewsMenu('Exercises views','exercises-view',[
+  {key:'library',label:'Exercise Library',icon:'dumbbell'},
+  {key:'collections',label:'Exercise Collections',icon:'folder'}
+ ],state.exerciseView);
 }
 function collectionExerciseResults(){
  const C=window.WorkoutExerciseCollections,d=C.get(state.collectionId);if(!d)return '';
@@ -1361,13 +1366,16 @@ function positionQuickCard(){
  const safe=Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-top'))||0,edge=12,minY=top+Math.max(edge,safe),maxY=top+height-edge;
  const pad=$('#modal-root .set-pad-dock:not([inert])');
  const limit=maxY-(pad?.offsetHeight||0);
- if(m.type==='training-views'){
-  const anchor=$(m.anchorSelector)?.getBoundingClientRect();
-  if(!anchor)return;
+ if(card.classList.contains('title-view-menu')){
+  const trigger=$(m.anchorSelector);
+  if(!trigger)return;
+  const anchor=trigger.getBoundingClientRect(),arrow=trigger.querySelector('.icon').getBoundingClientRect();
   const menuWidth=Math.min(268,width-2*edge);
   const y=Math.max(minY,Math.min(anchor.bottom+4,maxY-44));
   card.style.width=menuWidth+'px';
-  card.style.left=Math.max(left+edge,Math.min(anchor.left,left+width-edge-menuWidth))+'px';
+  const x=Math.max(left+edge,Math.min(anchor.left,left+width-edge-menuWidth));
+  card.style.left=x+'px';
+  card.style.transformOrigin=(arrow.left+arrow.width/2-x)+'px top';
   card.style.top=y+'px';
   card.style.maxHeight=(maxY-y)+'px';
   return;
@@ -1442,12 +1450,12 @@ function navigateSettings(m,section){
 
 }
 function renderModal(){quickCardObserver?.disconnect();quickCardObserver=null;if(state.modal||$('#modal-root .set-pad-dock'))setKeypad?.close({immediate:true});window.WorkoutGroupsUI?.cancelSocialContent();window.WorkoutMotion?.cancelTab();window.WorkoutGestures?.reset();const snap=focusSnapshot(),m=state.modal;const profileScroll=m?.type==='groups-shared-profile'?$('#modal-root .shared-profile-window .sheet-content')?.scrollTop:undefined;normalizeSettingsDestination(m);const returning=m&&modalOrigins.get(m);if(returning){const viewer=$('#modal-root #anatomy-root');if(viewer)window.WorkoutAnatomy?.close(viewer);window.WorkoutGestures.restore(returning,$('#modal-root'));modalOrigins.delete(m);}if(!m)discardModalOrigins();if(m?.type==='anatomy'&&$('#anatomy-root')){if(returning&&$('#anatomy-root').dataset.state!=='ready')mountAnatomy($('#anatomy-root'),m.exerciseId);return;}const previousViewer=$('#modal-root #anatomy-root');if(previousViewer)window.WorkoutAnatomy?.close(previousViewer);document.body.classList.toggle('modal-open',!!m);$('#modal-root').innerHTML=m?modalMarkup(m):'';
- document.querySelectorAll('[data-training-trigger]').forEach(trigger=>trigger.setAttribute('aria-expanded',String(m?.type==='training-views')));
+ document.querySelectorAll('[data-training-trigger],[data-exercises-trigger]').forEach(trigger=>trigger.setAttribute('aria-expanded',String(m?.type===trigger.dataset.action)));
  const task=prepareTaskSheet(m);
  if(m?.type==='exercise-form'&&m.entity)m.originalValues??=exerciseValues();
  if(m?.type==='share-live-workout')window.WorkoutSharing.update();
  if(m?.messagePage)$('#modal-root .sheet')?.setAttribute('data-message-page','');
- if(m?.type==='settings'&&m.section==='main')filterSettings();restoreFocus(snap);if(m?.quick){positionQuickCard();quickCardObserver=new ResizeObserver(positionQuickCard);quickCardObserver.observe($('#modal-root .quick-card'));quickCardObserver.observe($('#modal-root .quick-card .sheet-content'));window.WorkoutMotion?.[returning||m.type==='training-views'?'settle':'enter']($('#modal-root .quick-card'),m.type,'quick-card');}else{window.WorkoutMotion?.reset('quick-card');if(m)window.WorkoutMotion?.[returning||m.messagePage?'settle':'enter']($('#modal-root .sheet'),task?.type||m.type,'sheet');else window.WorkoutMotion?.reset('sheet');}if(m&&(!snap||m.quick)){const el=$('#modal-root .training-dropdown [aria-current="page"]')||$('#modal-root .library-destination .sheet-footer button:not(:disabled)')||$('#modal-root button')||$('#modal-root .quick-card');el?.focus({preventScroll:true});}if(m?.type==='anatomy')mountAnatomy($('#anatomy-root'),m.exerciseId);if(m?.type==='quick-templates'){const root=$('#modal-root');root.querySelector('.sheet-content').scrollTop=m.scroll||0;if(m.focus)[...root.querySelectorAll('[data-action]')].find(el=>el.dataset.action===m.focus.action&&el.dataset.id===m.focus.id&&el.dataset.folder===m.focus.folder)?.focus({preventScroll:true});}if(m?.settingsAnchor){focusSettingsGroup(m.settingsAnchor);delete m.settingsAnchor;}window.WorkoutLibraryBrowser.afterRender(m);window.WorkoutDashboardBrowser.afterRender(m);window.WorkoutProfileWidgets.afterRender(m);window.WorkoutDashboardPresets.afterRender(m);window.WorkoutDashboardMerge.afterRender(m);window.WorkoutFlourishStudio.sync();const scroll=returning?.sheetScroll??profileScroll;if(scroll!=null&&$('#modal-root .sheet-content'))$('#modal-root .sheet-content').scrollTop=scroll;}
+ if(m?.type==='settings'&&m.section==='main')filterSettings();restoreFocus(snap);if(m?.quick){positionQuickCard();quickCardObserver=new ResizeObserver(positionQuickCard);quickCardObserver.observe($('#modal-root .quick-card'));quickCardObserver.observe($('#modal-root .quick-card .sheet-content'));window.WorkoutMotion?.[returning?'settle':'enter']($('#modal-root .quick-card'),m.type,'quick-card');}else{window.WorkoutMotion?.reset('quick-card');if(m)window.WorkoutMotion?.[returning||m.messagePage?'settle':'enter']($('#modal-root .sheet'),task?.type||m.type,'sheet');else window.WorkoutMotion?.reset('sheet');}if(m&&(!snap||m.quick)){const el=$('#modal-root .title-view-menu [aria-current="page"]')||$('#modal-root .library-destination .sheet-footer button:not(:disabled)')||$('#modal-root button')||$('#modal-root .quick-card');el?.focus({preventScroll:true});}if(m?.type==='anatomy')mountAnatomy($('#anatomy-root'),m.exerciseId);if(m?.type==='quick-templates'){const root=$('#modal-root');root.querySelector('.sheet-content').scrollTop=m.scroll||0;if(m.focus)[...root.querySelectorAll('[data-action]')].find(el=>el.dataset.action===m.focus.action&&el.dataset.id===m.focus.id&&el.dataset.folder===m.focus.folder)?.focus({preventScroll:true});}if(m?.settingsAnchor){focusSettingsGroup(m.settingsAnchor);delete m.settingsAnchor;}window.WorkoutLibraryBrowser.afterRender(m);window.WorkoutDashboardBrowser.afterRender(m);window.WorkoutProfileWidgets.afterRender(m);window.WorkoutDashboardPresets.afterRender(m);window.WorkoutDashboardMerge.afterRender(m);window.WorkoutFlourishStudio.sync();const scroll=returning?.sheetScroll??profileScroll;if(scroll!=null&&$('#modal-root .sheet-content'))$('#modal-root .sheet-content').scrollTop=scroll;}
 function actionRow(action,label,im='more',attrs='',danger=false){return button(action,icon(im)+`<span>${esc(label)}</span>`,danger?'red':'',attrs);}
 function previewTemplate(entity){
  const ed={entity,readonly:true,kind:'template',preview:true};
@@ -1871,14 +1879,13 @@ async function doAction(action,el,beforeDismiss){
  case 'privacy-open':openModal({type:'settings',section:'privacy',privacyEntry:true,privacyOrigin:d.privacyOrigin||'profile',returnTo:m||null,restoreSelector:'[data-action="privacy-open"]'});break;
  case 'privacy-data':openModal({type:'settings',section:'data',privacyDataEntry:true,returnTo:m,restoreSelector:'[data-action="privacy-data"]'});break;
  case 'open-template-settings':openModal({type:'settings',section:'feature-templates',returnTo:m});break;
- case 'exercises-views':openModal({type:'exercises-views',restoreSelector:'[data-exercises-trigger][tabindex="0"]'});break;
  case 'exercises-view':if(['library','collections'].includes(d.view)){closeModal(true);state.exerciseView=d.view;state.collectionId=null;render();window.scrollTo(0,0);focusExercisesHeader();}break;
  case 'exercise-collection':if(window.WorkoutExerciseCollections.get(d.id)){state.collectionsScroll=window.scrollY;state.collectionId=d.id;state.collectionQuery='';state.collectionRole='';state.collectionFilters={};render();window.scrollTo(0,0);focusExercisesHeader();}break;
  case 'exercise-collections-back':{const previous=state.collectionId;state.collectionId=null;render();window.scrollTo(0,state.collectionsScroll);$(`[data-action="exercise-collection"][data-id="${previous}"]`)?.focus({preventScroll:true});break;}
  case 'collection-clear':state.collectionQuery='';state.collectionRole='';state.collectionFilters={advancedSearch:state.collectionFilters.advancedSearch};render();$('[data-search="collection"]')?.focus({preventScroll:true});break;
- case 'training-views':{
-  const anchorSelector='[data-training-trigger][tabindex="0"]';
-  openModal({type:'training-views',quick:true,anchorSelector,restoreSelector:anchorSelector});break;
+ case 'exercises-views':case 'training-views':{
+  const anchorSelector=`[data-action="${action}"][tabindex="0"]`;
+  openModal({type:action,quick:true,anchorSelector,restoreSelector:anchorSelector});break;
  }
  case 'training-view':closeModal(true);await window.WorkoutPlanningUI.setView(d.view);window.scrollTo(0,0);$('#app [data-training-trigger][tabindex="0"]')?.focus({preventScroll:true});break;
  case 'training-help':case 'settings-screen-help':closeModal(true);window.WorkoutElementHelp.toggle(true);break;

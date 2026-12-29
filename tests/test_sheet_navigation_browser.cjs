@@ -35,7 +35,7 @@ const {chromium}=require('playwright');
   const entrances=[];
   for(const config of [{width:390,scheme:'dark',textSize:100},{width:320,scheme:'light',textSize:120},{width:960,scheme:'dark',textSize:100}]){
    await p.setViewportSize({width:config.width,height:844});await p.evaluate(config=>WorkoutAppearance.apply({...WorkoutPreferences.get(),...config}),config);
-   for(const spec of [{action:'open-session',id:'sheet-history-0'},{action:'exercises-views'},{action:'choose-muscles',plan:true},{action:'new',weekly:true}]){
+   for(const spec of [{action:'open-session',id:'sheet-history-0'}, {action:'quick-templates'},{action:'choose-muscles',plan:true},{action:'new',weekly:true}]){
     const sample=await p.evaluate(async spec=>{
      const b=document.createElement('button');b.dataset[spec.weekly?'weeklyAction':spec.plan?'planAction':'action']=spec.action;if(spec.id)b.dataset.id=spec.id;document.body.append(b);b.click();b.remove();
      const selector=spec.plan||spec.weekly?'#planner-modal-root .planner-modal':'#modal-root .sheet';for(let i=0;i<30&&!document.querySelector(selector);i++)await Promise.resolve();const node=document.querySelector(selector),a=node?.getAnimations()[0];if(!a)throw Error('Missing sheet entrance: '+spec.action);
@@ -60,7 +60,7 @@ const {chromium}=require('playwright');
   await drag(sheet().locator('[data-sheet-drag-region]'),0,150,{rx:.01,ry:.96});assert.equal(await sheet().count(),0);
   await openHistory();await sheet().locator('[data-action=close-modal]').last().click();await sheet().waitFor({state:'detached'});assert.equal(await sheet().count(),0);
   // Every sampled main sheet uses one full header region and preserves content scrolling.
-  for(const [name,id] of [['open-session','sheet-history-0'],['exercises-views']]){
+  for(const [name,id] of [['open-session','sheet-history-0'],['quick-templates']]){
    await action(name,id);await sheet().waitFor();await p.waitForTimeout(330);
    assert.equal(await sheet().locator('[data-sheet-drag-region] .sheet-grabber').count(),1,name);
    await drag(title(),0,150);assert.equal(await sheet().count(),0,name);

@@ -7,6 +7,4 @@ location: "Training"
 ---
 # Switch Training view
 
-Tap the page title to open a dropdown directly beneath it. Choose a view to switch, or tap outside the dropdown to close it. Each view has a text label and the current view has a check mark. If only one view is selected, no switcher is shown. Settings → Navigation & layout controls view visibility, order and the opening view; hiding a view keeps its records.
-
-Use the six-dot handle to drag items into order. Release to save; dragging a view does not open it. Keyboard: focus the handle, press Space, use arrow keys, then Enter to save or Escape to cancel. Existing move controls remain available.
+Tap the Training title to unfold its dropdown from the arrow. The background dims and a checkmark identifies the current view. Choose a view to switch, or tap outside to close. A single selected view needs no switcher. To change the order, visibility or opening view, go to Settings → Navigation & layout.

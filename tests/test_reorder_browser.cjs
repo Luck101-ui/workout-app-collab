@@ -31,7 +31,7 @@ const {chromium}=require('playwright');
   await setPrefs({coreDashboard:true,templates:true,coreAnalytics:true,anatomy:true,programming:false,hiddenWorkspaces:[],workspaceStart:'dashboard',workspaceOrder:['templates','programming','core-analytics','advanced-analytics','anatomy','dashboard','discover']});
   const normalized=rows=>rows.map(ex=>({...ex,muscle_attribution:ex.muscle_attribution??null,sets:ex.sets.map(s=>({...s,muscle_attribution:s.muscle_attribution??null}))}));
   const records=()=>p.evaluate(()=>JSON.stringify(['sessions','templates','exercises','plans','weekly_plans'].map(k=>WorkoutStore.getState()[k]))),before=await records();
-  await p.locator('.training-title-area [data-action=training-views]').click();assert.deepEqual(await order('workspace'),['templates','core-analytics','anatomy','dashboard']);
+  await settings('layout');await list('workspace').scrollIntoViewIfNeeded();assert.deepEqual(await order('workspace'),['templates','core-analytics','anatomy','dashboard']);
   await drag('workspace','dashboard','templates',false,true);assert.deepEqual(await order('workspace'),['dashboard','templates','core-analytics','anatomy']);assert.equal(await p.evaluate(()=>WorkoutPlanningUI.getView()),'dashboard');assert.equal((await prefs()).workspaceOrder[1],'programming');assert.equal((await prefs()).workspaceOrder[3],'advanced-analytics');
   await p.screenshot({path:out+'/training-views.png'});
   const saved=(await prefs()).workspaceOrder;
@@ -49,7 +49,7 @@ const {chromium}=require('playwright');
   await p.mouse.move(box.x+20,box.y+20);await p.mouse.down();await p.mouse.move(0,box.y+100,{steps:8});await p.mouse.up();assert.deepEqual(await order('workspace'),['templates','core-analytics','anatomy','dashboard']);
   // A concurrently changed setting rejects a stale drag instead of overwriting it.
   await h.focus();await p.keyboard.press('Space');await p.keyboard.press('End');await p.evaluate(()=>{const p=WorkoutPreferences.get();p.workspaceOrder.reverse();localStorage.setItem('workout.settings',JSON.stringify(p));});const concurrent=(await prefs()).workspaceOrder;await p.keyboard.press('Enter');assert.deepEqual((await prefs()).workspaceOrder,concurrent);
-  await p.keyboard.press('Escape');await p.reload();await ready();await p.locator('.training-title-area [data-action=training-views]').click();assert.deepEqual(await order('workspace'),concurrent.filter(k=>['templates','core-analytics','anatomy','dashboard'].includes(k)));
+  await p.keyboard.press('Escape');await p.reload();await ready();await p.locator('.training-title-area [data-action=training-views]').click();assert.deepEqual(await p.locator('.training-view-option').evaluateAll(es=>es.map(e=>e.dataset.view)),concurrent.filter(k=>['templates','core-analytics','anatomy','dashboard'].includes(k)));
   // Row body still chooses a view after dragging.
   await p.locator('.training-view-option[data-view=templates]').click();assert.equal(await p.evaluate(()=>WorkoutPlanningUI.getView()),'templates');
   await p.evaluate(()=>WorkoutPlanningUI.setView('dashboard'));
@@ -86,7 +86,7 @@ const {chromium}=require('playwright');
   await p.locator('[data-action=minimize-editor]').click();await p.evaluate(()=>WorkoutPlanningUI.setView('templates'));await p.locator('[data-action=template-options][data-id=order-template]').click();await p.locator('[data-action=edit-template]').click();
   const templateBefore=await p.evaluate(()=>WorkoutStore.getState().templates.find(s=>s.id==='order-template').exercises);await keyboard('exercises','order-ex-2',['Home']);await p.locator('[data-action=save-editor]').click();assert.deepEqual(normalized(await p.evaluate(()=>WorkoutStore.getState().templates.find(s=>s.id==='order-template').exercises)),normalized([templateBefore[2],templateBefore[0],templateBefore[1]]));
   await p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);const savedPrefs=await prefs();await context.setOffline(true);await p.reload();await ready();assert.deepEqual((await prefs()).workspaceOrder,savedPrefs.workspaceOrder);assert.deepEqual((await prefs()).dashboard,savedPrefs.dashboard);
-  await p.locator('.training-title-area [data-action=training-views]').click();ids=await order('workspace');await keyboard('workspace',ids.at(-1),['Home']);const offlineOrder=(await prefs()).workspaceOrder;await p.reload();await ready();assert.deepEqual((await prefs()).workspaceOrder,offlineOrder);
+  await settings('layout');ids=await order('workspace');await keyboard('workspace',ids.at(-1),['Home']);const offlineOrder=(await prefs()).workspaceOrder;await p.reload();await ready();assert.deepEqual((await prefs()).workspaceOrder,offlineOrder);
   assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,evidence:out,checks:'touch/mouse/keyboard; sparse hidden positions; drop/tap/Escape/stale cancellation; focus; navigation; all active ordering surfaces; mobile/light/dark/large text; autoscroll; offline persistence; preserved workout/template data and superset membership'}));
  }catch(e){await p?.screenshot({path:out+'/failure.png'}).catch(()=>{});console.error('Evidence: '+out);throw e;}finally{await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1});

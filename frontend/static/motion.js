@@ -122,6 +122,12 @@ function enter(node,key,channel='screen'){
  if(reduced()||typeof node.animate!=='function'){tracks.set(channel,{key,start:now-duration});return;}
  if(!closing&&old?.key===key&&now-old.start>=duration)return;
  const start=!closing&&old?.key===key?old.start:now,progress=Math.min(1,Math.max(0,(now-start)/duration));
+ if(channel==='quick-card'&&node.classList.contains('title-view-menu')){
+  const animation=animate(node,[{transform:'scale(.24,.04)',opacity:.4},{transform:'scale(1)',opacity:1}],
+   {duration,easing:'cubic-bezier(.2,.7,.25,1)',fill:'backwards'});
+  animation.currentTime=now-start;
+  tracks.set(channel,{key,start,animation,node});return;
+ }
  if(sheet){
   // Start below the viewport, including short or desktop-centred sheets.
   // Replaced markup continues the original easing timeline; it never reopens.
