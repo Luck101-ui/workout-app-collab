@@ -18,10 +18,42 @@ class MatcherTests(unittest.TestCase):
   self.assertNotEqual(self.match('Lateral Raise (Cable)')['suggested_id'],self.match('Lateral Raise (Dumbbell)')['suggested_id'])
   self.assertNotEqual(self.match('Lat Pulldown (Single Arm)')['suggested_id'],self.match('Lat Pulldown (Cable)')['suggested_id'])
   self.assertNotEqual(self.match('Chest Dip (Assisted)')['suggested_id'],self.match('Weighted Dip')['suggested_id'])
-  self.assertEqual(self.match('Skullcrusher (Barbell)')['auto_decision']['action'],'create')
+  self.assertEqual(self.match('Skullcrusher (Barbell)')['auto_decision']['target_id'],'ex-skull-crusher-barbell')
   self.assertNotEqual(self.match('Skullcrusher (Barbell)')['suggested_id'],'ex-skull-crusher-ez-bar')
   for name in ['Weird Techno Back','Deltoid Fly','Forearm Down Grip Cable','Horizontal Cable Pull','Abdominal','Row (Machine)']:
    self.assertIsNone(self.match(name)['auto_decision'],name)
+ def test_old_seed_titles_resolve_only_with_compatible_identity(self):
+  root=Path(__file__).resolve().parents[1]
+  ref=json.loads((root/'database/seeds/exercise_identity.json').read_text())
+  old={r['exercise_id']:r['label'] for r in ref['aliases'] if r['scope']=='historical' and r['source']=='catalogue-1'}
+  before=[{**e,'name':old.get(e['id'],e['name'])} for e in self.library]
+  catalogue=json.loads((root/'static/import-catalogue.json').read_text())
+  ambiguous=set(catalogue['strong_ambiguous_historical'])
+  self.assertEqual((len(old),len(ambiguous)),(66,12))
+  for library in [self.library,before]:
+   cases={title:None if title in ambiguous else ident for ident,title in old.items()}
+   cases.update({'Romanian Deadlift (Barbell)':'ex-romanian-deadlift','Leg Extension (Single Leg)':'ex-single-leg-extension'})
+   matches=suggest({'names':dict.fromkeys(cases,[])},library,[])
+   self.assertEqual({r['name']:r['suggested_id'] for r in matches},cases)
+   for r in matches:
+    if r['name'] in ambiguous:self.assertIsNone(r['auto_decision'])
+  e=next(e for e in self.library if e['id']=='ex-single-leg-extension')
+  for updates in [{'name':'My other exercise'},{'category':'Barbell'},{'measurement':'reps'}]:
+   self.assertIsNone(suggest({'names':{'Leg Extension (Single Leg)':[]}},[{**e,**updates}],[])[0]['auto_decision'])
+ def test_promoted_strong_variants_keep_supplied_or_existing_destinations(self):
+  for name,ident in [('Skull Crusher (Barbell)','ex-skull-crusher-barbell'),('Preacher Curl (Barbell)','ex-preacher-curl-barbell'),('Romanian Deadlift (Trap Bar)','ex-romanian-deadlift-trap-bar'),('Romanian Deadlift (Cable)','ex-romanian-deadlift-cable'),('Lunge (Barbell)','ex-lunge-barbell'),('Bulgarian Split Squat (Barbell)','ex-bulgarian-split-squat-barbell'),('Overhead Press (Cable)','ex-overhead-press-cable'),('Single Arm Row (Dumbbell)','ex-single-arm-row-dumbbell'),('Bent Over One Arm Row (Dumbbell)','ex-single-arm-row-dumbbell')]:
+   with self.subTest(name=name):
+    d=self.match(name)['auto_decision']
+    self.assertEqual((d['action'],d['target_id'],d['weight_mode'],d['comparison']),('map',ident,'unknown',False))
+  e=next(e for e in self.library if e['id']=='ex-skull-crusher-barbell')
+  custom={**e,'id':'strong-ex-existing'}
+  parsed={'names':{'Skullcrusher (Barbell)':[]}}
+  self.assertEqual(suggest(parsed,[custom],[])[0]['suggested_id'],custom['id'])
+  for library in [[e,custom],[{**e,'archived':True}],[{**custom,'category':'Dumbbell'}],[{**custom,'measurement':'reps'}]]:
+   self.assertIsNone(suggest(parsed,library,[])[0]['auto_decision'])
+  prior={'status':'imported','decisions':{'Romanian Deadlift':{'action':'map','target_id':'ex-romanian-deadlift-dumbbell'}}}
+  saved=suggest({'names':{'Romanian Deadlift':[]}},self.library,[prior])[0]
+  self.assertEqual((saved['match_method'],saved['suggested_id']),('personal','ex-romanian-deadlift-dumbbell'))
  def test_load_uncertainty_does_not_block_known_movement_identity(self):
   for name in ['Pull Up','Chin Up','Push Up','Bench Dip','Pistol Squat']:
    m=self.match(name);self.assertTrue(m['measurement_warning']);self.assertTrue(m['load_review']);self.assertIsNotNone(m['auto_decision']);self.assertFalse(m['auto_decision']['comparison']);self.assertEqual(m['auto_decision']['weight_mode'],'unknown')
@@ -68,7 +100,7 @@ class MatcherTests(unittest.TestCase):
   for flag in [{},{'auto_match':False}]:
    p=handle(self.db,{'text':text,'action':'preview',**flag});self.assertEqual(p['counts']['unresolved_exercises'],1)
  def test_source_rules_keep_brand_details_and_provenance(self):
-  m=self.match('Chest Press - Techno Gym')['auto_decision'];self.assertEqual(m['target_id'],'ex-chest-press-machine');self.assertIn('Techno Gym',m['variant_note']);self.assertFalse(m['comparison']);self.assertEqual(m['matcher_version'],'strong-matcher-3')
+  m=self.match('Chest Press - Techno Gym')['auto_decision'];self.assertEqual(m['target_id'],'ex-chest-press-machine');self.assertIn('Techno Gym',m['variant_note']);self.assertFalse(m['comparison']);self.assertEqual(m['matcher_version'],'strong-matcher-4')
 
  def test_emphasis_and_brand_modifiers_match_without_assuming_execution(self):
   for name in ['Chest Dip','Triceps Dips','Dip (Chest Emphasis)','Dip Triceps Focus']:

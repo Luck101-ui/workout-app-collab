@@ -3,7 +3,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-VERSION = 'strong-matcher-3'
+VERSION = 'strong-matcher-4'
 LOAD_REVIEW = 'Recorded number needs interpretation before using it with a reps-only definition.'
 
 def normalize(value):
@@ -41,9 +41,38 @@ def warning(rows,target):
     if measurement=='reps' and positive('Weight'):return LOAD_REVIEW
     return ''
 
+# Historical labels qualify an existing Workout ID. They must never become a
+# general-purpose dictionary for interpreting unqualified third-party labels.
+def _identity_index():
+    reference = json.loads((Path(__file__).resolve().parents[1] / 'database/seeds/exercise_identity.json').read_text())
+    supplied = {e['id']: e for e in reference['exercises']}
+    names = {e['id']: {e['name']} for e in supplied.values()}
+    for alias in reference['aliases']:
+        if alias['scope'] == 'historical':
+            names[alias['exercise_id']].add(alias['label'])
+    return supplied, names
+
+
+_SUPPLIED, _NAMES = _identity_index()
+_CANONICAL = {normalize(e['name']): e for e in _SUPPLIED.values()}
+
+
+def _verified(exercise):
+    row = _SUPPLIED.get(exercise['id'])
+    return (row and exercise['name'].strip() in _NAMES[row['id']]
+            and all(not exercise.get(k) or exercise[k] == row[k] for k in ('category', 'measurement')))
+
+
+def _candidate(exercise):
+    if _verified(exercise):
+        return {**exercise, 'name': _SUPPLIED[exercise['id']]['name']}
+    return exercise
+
+
 def suggest(parsed,exercises,batches,catalogue=None):
     catalogue=catalogue or json.loads(Path(__file__).with_name('static').joinpath('import-catalogue.json').read_text())
-    active=[e for e in exercises if not e.get('archived')];by_id={e['id']:e for e in active}
+    active=[_candidate(e) for e in exercises if not e.get('archived')];by_id={e['id']:e for e in active}
+    ambiguous={normalize(label) for label in catalogue.get('strong_ambiguous_historical',())}
     personal={}
     for batch in batches:
         if batch.get('status')!='imported' or batch.get('source','strong')!='strong':continue
@@ -63,6 +92,8 @@ def suggest(parsed,exercises,batches,catalogue=None):
             candidates=[by_id[x] for x in personal[key] if x in by_id]
             if len(personal[key])!=1:candidates=[];reason='Previous mappings disagree; review this name.'
             else:reason='Your saved Strong mapping';method='personal'
+        elif key in ambiguous:
+            reason='Multiple equipment variations. Choose the one used in this workout.'
         else:
             candidates=[e for e in active if normalize(e['name'])==key];method='exact';reason='Same name or spelling'
             if not candidates:
@@ -75,7 +106,9 @@ def suggest(parsed,exercises,batches,catalogue=None):
                 elif len(listed)>1:reason='Alias rules disagree; review this name.'
                 else:
                     old=next((v for k,v in catalogue.get('strong_aliases',{}).items() if normalize(k)==key),None)
-                    if old:candidates=[e for e in active if e['name']==old];method='alias';reason='Established Strong alias'
+                    if old:
+                        candidates=[e for e in active if _verified(e) and old in _NAMES[e['id']]]
+                        method='alias';reason='Established Strong alias'
                     else:
                         candidates=[e for e in active if tokens(name) in signatures(e)];method='normalized'
                         reason='Same movement words and compatible equipment' if candidates else 'No reliable equivalent; movement, equipment or variant needs review.'
@@ -84,6 +117,16 @@ def suggest(parsed,exercises,batches,catalogue=None):
         if not key:candidates=[];custom=None;reason='Name has no comparable movement words.'
         target=candidates[0] if len(candidates)==1 else None
         if len(candidates)>1:reason='Multiple compatible library exercises; review the destination.'
+        expected=_CANONICAL.get(normalize(custom['name']) if custom else key)
+        if custom and expected and not candidates and any(
+                e['id']==expected['id'] or normalize(e['name'])==normalize(expected['name']) for e in exercises):
+            custom=None
+            reason='This variant is archived or has a different definition. Review the destination.'
+        if target and method!='personal' and (
+                (target['id'] in _SUPPLIED and not _verified(target)) or
+                (expected and any(target.get(k)!=expected[k] for k in ('category','measurement')))):
+            target=None
+            reason='The library definition has changed. Review the destination.'
         proposed=target or (custom if not candidates else None)
         problem=warning(rows,proposed) if proposed else ''
         decision=None

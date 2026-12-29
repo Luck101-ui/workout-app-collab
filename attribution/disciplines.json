@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "definitions": [
     {
       "id": "olympic_weightlifting",
@@ -79,7 +79,7 @@
       "discipline_roles": {}
     },
     "ex-abdominal-crunch": {
-      "name": "Abdominal Crunch",
+      "name": "Abdominal Crunch (Machine)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -115,7 +115,7 @@
       "discipline_roles": {}
     },
     "ex-around-the-world": {
-      "name": "Around the World",
+      "name": "Around the World (Dumbbell)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -171,7 +171,7 @@
       }
     },
     "ex-bench-dip": {
-      "name": "Bench Dip",
+      "name": "Bench Dip (Bodyweight)",
       "disciplines": [
         "bodybuilding",
         "calisthenics"
@@ -269,7 +269,7 @@
       }
     },
     "ex-box-squat": {
-      "name": "Box Squat",
+      "name": "Box Squat (Barbell)",
       "disciplines": [
         "bodybuilding",
         "powerlifting"
@@ -279,7 +279,7 @@
       }
     },
     "ex-bulgarian-split-squat": {
-      "name": "Bulgarian Split Squat",
+      "name": "Bulgarian Split Squat (Dumbbell)",
       "disciplines": [
         "bodybuilding",
         "powerlifting"
@@ -442,7 +442,7 @@
       "discipline_roles": {}
     },
     "ex-chin-up": {
-      "name": "Chin Up",
+      "name": "Chin Up (Bodyweight)",
       "disciplines": [
         "bodybuilding",
         "calisthenics"
@@ -473,7 +473,7 @@
       "discipline_roles": {}
     },
     "ex-clean": {
-      "name": "Clean",
+      "name": "Clean (Barbell)",
       "disciplines": [
         "olympic_weightlifting"
       ],
@@ -482,7 +482,7 @@
       }
     },
     "ex-clean-and-jerk": {
-      "name": "Clean and Jerk",
+      "name": "Clean and Jerk (Barbell)",
       "disciplines": [
         "olympic_weightlifting"
       ],
@@ -491,7 +491,7 @@
       }
     },
     "ex-close-grip-bench-press": {
-      "name": "Close Grip Bench Press",
+      "name": "Close Grip Bench Press (Barbell)",
       "disciplines": [
         "bodybuilding",
         "powerlifting"
@@ -508,7 +508,7 @@
       "discipline_roles": {}
     },
     "ex-close-grip-lat-pulldown": {
-      "name": "Close Grip Lat Pulldown",
+      "name": "Close Grip Lat Pulldown (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -531,7 +531,7 @@
       "discipline_roles": {}
     },
     "ex-concentration-curl": {
-      "name": "Concentration Curl",
+      "name": "Concentration Curl (Dumbbell)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -546,7 +546,7 @@
       "discipline_roles": {}
     },
     "ex-cross-body-hammer-curl": {
-      "name": "Cross Body Hammer Curl",
+      "name": "Cross Body Hammer Curl (Dumbbell)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -560,7 +560,7 @@
       "discipline_roles": {}
     },
     "ex-crunch": {
-      "name": "Crunch",
+      "name": "Crunch (Bodyweight)",
       "disciplines": [
         "bodybuilding",
         "calisthenics"
@@ -667,7 +667,7 @@
       "discipline_roles": {}
     },
     "ex-dip": {
-      "name": "Dip",
+      "name": "Dip (Bodyweight)",
       "disciplines": [
         "bodybuilding",
         "calisthenics"
@@ -726,7 +726,7 @@
       "discipline_roles": {}
     },
     "ex-face-pull": {
-      "name": "Face Pull",
+      "name": "Face Pull (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -786,7 +786,7 @@
       "discipline_roles": {}
     },
     "ex-front-squat": {
-      "name": "Front Squat",
+      "name": "Front Squat (Barbell)",
       "disciplines": [
         "bodybuilding",
         "powerlifting",
@@ -812,7 +812,7 @@
       "discipline_roles": {}
     },
     "ex-glute-bridge": {
-      "name": "Glute Bridge",
+      "name": "Glute Bridge (Bodyweight)",
       "disciplines": [
         "bodybuilding",
         "calisthenics"
@@ -849,7 +849,7 @@
       "discipline_roles": {}
     },
     "ex-goblet-squat": {
-      "name": "Goblet Squat",
+      "name": "Goblet Squat (Dumbbell)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -863,7 +863,7 @@
       "discipline_roles": {}
     },
     "ex-good-morning": {
-      "name": "Good Morning",
+      "name": "Good Morning (Barbell)",
       "disciplines": [
         "bodybuilding",
         "powerlifting"
@@ -873,7 +873,7 @@
       }
     },
     "ex-hack-squat": {
-      "name": "Hack Squat",
+      "name": "Hack Squat (Machine)",
       "disciplines": [
         "bodybuilding",
         "powerlifting"
@@ -883,14 +883,14 @@
       }
     },
     "ex-half-kneeling-pallof-press": {
-      "name": "Half Kneeling Pallof Press",
+      "name": "Half Kneeling Pallof Press (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
       "discipline_roles": {}
     },
     "ex-hammer-curl": {
-      "name": "Hammer Curl",
+      "name": "Hammer Curl (Dumbbell)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -929,7 +929,7 @@
       "discipline_roles": {}
     },
     "ex-heel-elevated-goblet-squat": {
-      "name": "Heel Elevated Goblet Squat",
+      "name": "Heel Elevated Goblet Squat (Dumbbell)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -944,7 +944,7 @@
       "discipline_roles": {}
     },
     "ex-high-bar-back-squat": {
-      "name": "High Bar Back Squat",
+      "name": "High Bar Back Squat (Barbell)",
       "disciplines": [
         "bodybuilding",
         "powerlifting",
@@ -1124,7 +1124,7 @@
       "discipline_roles": {}
     },
     "ex-jerk": {
-      "name": "Jerk",
+      "name": "Jerk (Barbell)",
       "disciplines": [
         "olympic_weightlifting"
       ],
@@ -1133,7 +1133,7 @@
       }
     },
     "ex-jm-press": {
-      "name": "JM Press",
+      "name": "JM Press (Barbell)",
       "disciplines": [
         "bodybuilding",
         "powerlifting"
@@ -1195,7 +1195,7 @@
       "discipline_roles": {}
     },
     "ex-lat-pulldown": {
-      "name": "Lat Pulldown",
+      "name": "Lat Pulldown (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -1230,7 +1230,7 @@
       "discipline_roles": {}
     },
     "ex-lateral-raise": {
-      "name": "Lateral Raise",
+      "name": "Lateral Raise (Dumbbell)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -1258,14 +1258,14 @@
       "discipline_roles": {}
     },
     "ex-leg-curl": {
-      "name": "Leg Curl",
+      "name": "Leg Curl (Machine)",
       "disciplines": [
         "bodybuilding"
       ],
       "discipline_roles": {}
     },
     "ex-leg-extension": {
-      "name": "Leg Extension",
+      "name": "Leg Extension (Machine)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -1282,7 +1282,7 @@
       }
     },
     "ex-low-bar-back-squat": {
-      "name": "Low Bar Back Squat",
+      "name": "Low Bar Back Squat (Barbell)",
       "disciplines": [
         "bodybuilding",
         "powerlifting"
@@ -1320,7 +1320,7 @@
       "discipline_roles": {}
     },
     "ex-lying-leg-curl": {
-      "name": "Lying Leg Curl",
+      "name": "Lying Leg Curl (Machine)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -1365,7 +1365,7 @@
       "discipline_roles": {}
     },
     "ex-neutral-grip-lat-pulldown": {
-      "name": "Neutral Grip Lat Pulldown",
+      "name": "Neutral Grip Lat Pulldown (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -1405,7 +1405,7 @@
       "discipline_roles": {}
     },
     "ex-pallof-press": {
-      "name": "Pallof Press",
+      "name": "Pallof Press (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -1426,7 +1426,7 @@
       "discipline_roles": {}
     },
     "ex-pendlay-row": {
-      "name": "Pendlay Row",
+      "name": "Pendlay Row (Barbell)",
       "disciplines": [
         "bodybuilding",
         "powerlifting"
@@ -1478,7 +1478,7 @@
       "discipline_roles": {}
     },
     "ex-power-clean": {
-      "name": "Power Clean",
+      "name": "Power Clean (Barbell)",
       "disciplines": [
         "olympic_weightlifting"
       ],
@@ -1487,7 +1487,7 @@
       }
     },
     "ex-power-snatch": {
-      "name": "Power Snatch",
+      "name": "Power Snatch (Barbell)",
       "disciplines": [
         "olympic_weightlifting"
       ],
@@ -1524,7 +1524,7 @@
       "discipline_roles": {}
     },
     "ex-pull-up": {
-      "name": "Pull Up",
+      "name": "Pull Up (Bodyweight)",
       "disciplines": [
         "bodybuilding",
         "calisthenics"
@@ -1562,7 +1562,7 @@
       "discipline_roles": {}
     },
     "ex-push-press": {
-      "name": "Push Press",
+      "name": "Push Press (Barbell)",
       "disciplines": [
         "bodybuilding",
         "olympic_weightlifting"
@@ -1572,7 +1572,7 @@
       }
     },
     "ex-push-up": {
-      "name": "Push Up",
+      "name": "Push Up (Bodyweight)",
       "disciplines": [
         "bodybuilding",
         "calisthenics"
@@ -1631,14 +1631,14 @@
       "discipline_roles": {}
     },
     "ex-reverse-grip-lat-pulldown": {
-      "name": "Reverse Grip Lat Pulldown",
+      "name": "Reverse Grip Lat Pulldown (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
       "discipline_roles": {}
     },
     "ex-reverse-grip-tricep-pushdown": {
-      "name": "Reverse Grip Tricep Pushdown",
+      "name": "Reverse Grip Tricep Pushdown (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -1734,7 +1734,7 @@
       "discipline_roles": {}
     },
     "ex-romanian-deadlift": {
-      "name": "Romanian Deadlift",
+      "name": "Romanian Deadlift (Barbell)",
       "disciplines": [
         "bodybuilding",
         "powerlifting",
@@ -1767,14 +1767,14 @@
       "discipline_roles": {}
     },
     "ex-rope-hammer-curl": {
-      "name": "Rope Hammer Curl",
+      "name": "Rope Hammer Curl (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
       "discipline_roles": {}
     },
     "ex-rope-tricep-pushdown": {
-      "name": "Rope Tricep Pushdown",
+      "name": "Rope Tricep Pushdown (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -1885,7 +1885,7 @@
       "discipline_roles": {}
     },
     "ex-seated-calf-raise": {
-      "name": "Seated Calf Raise",
+      "name": "Seated Calf Raise (Machine)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -1920,7 +1920,7 @@
       "discipline_roles": {}
     },
     "ex-seated-leg-curl": {
-      "name": "Seated Leg Curl",
+      "name": "Seated Leg Curl (Machine)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -2086,7 +2086,7 @@
       "discipline_roles": {}
     },
     "ex-single-arm-lat-pulldown": {
-      "name": "Single Arm Lat Pulldown",
+      "name": "Single Arm Lat Pulldown (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -2128,7 +2128,7 @@
       "discipline_roles": {}
     },
     "ex-single-arm-tricep-pushdown": {
-      "name": "Single Arm Tricep Pushdown",
+      "name": "Single Arm Tricep Pushdown (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -2142,7 +2142,7 @@
       "discipline_roles": {}
     },
     "ex-single-leg-calf-raise": {
-      "name": "Single Leg Calf Raise",
+      "name": "Single Leg Calf Raise (Bodyweight)",
       "disciplines": [
         "bodybuilding",
         "calisthenics"
@@ -2150,21 +2150,21 @@
       "discipline_roles": {}
     },
     "ex-single-leg-curl": {
-      "name": "Single Leg Curl",
+      "name": "Single Leg Curl (Machine)",
       "disciplines": [
         "bodybuilding"
       ],
       "discipline_roles": {}
     },
     "ex-single-leg-extension": {
-      "name": "Single Leg Extension",
+      "name": "Single Leg Extension (Machine)",
       "disciplines": [
         "bodybuilding"
       ],
       "discipline_roles": {}
     },
     "ex-single-leg-glute-bridge": {
-      "name": "Single Leg Glute Bridge",
+      "name": "Single Leg Glute Bridge (Bodyweight)",
       "disciplines": [
         "bodybuilding",
         "calisthenics"
@@ -2172,7 +2172,7 @@
       "discipline_roles": {}
     },
     "ex-single-leg-hip-thrust": {
-      "name": "Single Leg Hip Thrust",
+      "name": "Single Leg Hip Thrust (Bodyweight)",
       "disciplines": [
         "bodybuilding",
         "calisthenics"
@@ -2187,7 +2187,7 @@
       "discipline_roles": {}
     },
     "ex-single-leg-lying-leg-curl": {
-      "name": "Single Leg Lying Leg Curl",
+      "name": "Single Leg Lying Leg Curl (Machine)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -2215,7 +2215,7 @@
       "discipline_roles": {}
     },
     "ex-single-leg-seated-leg-curl": {
-      "name": "Single Leg Seated Leg Curl",
+      "name": "Single Leg Seated Leg Curl (Machine)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -2230,7 +2230,7 @@
       "discipline_roles": {}
     },
     "ex-sit-up": {
-      "name": "Sit Up",
+      "name": "Sit Up (Bodyweight)",
       "disciplines": [
         "bodybuilding",
         "calisthenics"
@@ -2275,7 +2275,7 @@
       "discipline_roles": {}
     },
     "ex-snatch": {
-      "name": "Snatch",
+      "name": "Snatch (Barbell)",
       "disciplines": [
         "olympic_weightlifting"
       ],
@@ -2410,7 +2410,7 @@
       "discipline_roles": {}
     },
     "ex-standing-leg-curl": {
-      "name": "Standing Leg Curl",
+      "name": "Standing Leg Curl (Machine)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -2446,7 +2446,7 @@
       "discipline_roles": {}
     },
     "ex-stiff-leg-deadlift": {
-      "name": "Stiff Leg Deadlift",
+      "name": "Stiff Leg Deadlift (Barbell)",
       "disciplines": [
         "bodybuilding",
         "powerlifting"
@@ -2456,14 +2456,14 @@
       }
     },
     "ex-straight-arm-pulldown": {
-      "name": "Straight Arm Pulldown",
+      "name": "Straight Arm Pulldown (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
       "discipline_roles": {}
     },
     "ex-sumo-deadlift": {
-      "name": "Sumo Deadlift",
+      "name": "Sumo Deadlift (Barbell)",
       "disciplines": [
         "bodybuilding",
         "powerlifting"
@@ -2487,7 +2487,7 @@
       "discipline_roles": {}
     },
     "ex-tate-press": {
-      "name": "Tate Press",
+      "name": "Tate Press (Dumbbell)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -2561,7 +2561,7 @@
       "discipline_roles": {}
     },
     "ex-tricep-pushdown": {
-      "name": "Tricep Pushdown",
+      "name": "Tricep Pushdown (Cable)",
       "disciplines": [
         "bodybuilding"
       ],
@@ -2684,17 +2684,69 @@
       "discipline_roles": {}
     },
     "ex-zercher-squat": {
-      "name": "Zercher Squat",
+      "name": "Zercher Squat (Barbell)",
       "disciplines": [
         "bodybuilding"
       ],
       "discipline_roles": {}
     },
     "ex-zottman-curl": {
-      "name": "Zottman Curl",
+      "name": "Zottman Curl (Dumbbell)",
       "disciplines": [
         "bodybuilding"
       ],
+      "discipline_roles": {}
+    },
+    "ex-romanian-deadlift-trap-bar": {
+      "name": "Romanian Deadlift (Trap Bar)",
+      "disciplines": [
+        "powerlifting"
+      ],
+      "discipline_roles": {
+        "powerlifting": "assistance"
+      }
+    },
+    "ex-romanian-deadlift-cable": {
+      "name": "Romanian Deadlift (Cable)",
+      "disciplines": [],
+      "discipline_roles": {}
+    },
+    "ex-bulgarian-split-squat-barbell": {
+      "name": "Bulgarian Split Squat (Barbell)",
+      "disciplines": [
+        "powerlifting"
+      ],
+      "discipline_roles": {
+        "powerlifting": "assistance"
+      }
+    },
+    "ex-lunge-barbell": {
+      "name": "Lunge (Barbell)",
+      "disciplines": [],
+      "discipline_roles": {}
+    },
+    "ex-preacher-curl-barbell": {
+      "name": "Preacher Curl (Barbell)",
+      "disciplines": [],
+      "discipline_roles": {}
+    },
+    "ex-skull-crusher-barbell": {
+      "name": "Skull Crusher (Barbell)",
+      "disciplines": [
+        "powerlifting"
+      ],
+      "discipline_roles": {
+        "powerlifting": "assistance"
+      }
+    },
+    "ex-single-arm-row-dumbbell": {
+      "name": "Single Arm Row (Dumbbell)",
+      "disciplines": [],
+      "discipline_roles": {}
+    },
+    "ex-overhead-press-cable": {
+      "name": "Overhead Press (Cable)",
+      "disciplines": [],
       "discipline_roles": {}
     }
   },

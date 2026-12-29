@@ -15,7 +15,7 @@ test('unknown dates, unreviewed identities and unknown measurements never become
 });
 test('repeating imported history strips provenance and does not mutate the source',()=>{
  const code=fs.readFileSync('./static/app.js','utf8'),fn=code.slice(code.indexOf('function freshInstances('),code.indexOf('\n',code.indexOf('function freshInstances(')));
- const source=[{id:'old',exercise_id:'row',import_source:{batch_id:'original'},sets:[{weight:null,reps:8,import_source:{uncertain:true}}]}],before=JSON.stringify(source),ctx={window:{},clone:x=>structuredClone(x),attributionDefault:x=>x,id:()=>Math.random().toString(),newSet:s=>({weight:s.weight,reps:s.reps,completed:false})};vm.createContext(ctx);vm.runInContext(fn,ctx);
+ const source=[{id:'old',exercise_id:'row',import_source:{batch_id:'original'},sets:[{weight:null,reps:8,import_source:{uncertain:true}}]}],before=JSON.stringify(source),ctx={window:{},exerciseSetupsEnabled:()=>true,clone:x=>structuredClone(x),attributionDefault:x=>x,id:()=>Math.random().toString(),newSet:s=>({weight:s.weight,reps:s.reps,completed:false})};vm.createContext(ctx);vm.runInContext(fn,ctx);
  const repeated=ctx.freshInstances(source);assert.equal(repeated[0].import_source,undefined);assert.equal(repeated[0].sets[0].import_source,undefined);assert.equal(JSON.stringify(source),before);
 });
 test('profile totals and previous-workout suggestions respect uncertainty',()=>{
@@ -32,4 +32,28 @@ test('review separates recognised movements from uncertain source values',()=>{
  assert.equal(M.reviewState(e,{action:'skip',load_review:true},library).kind,'excluded');
  assert.equal(M.reviewState(e,{action:'defer',keep_unresolved:true},library).kind,'identity');
  assert.equal(M.reviewState({...e,rows:[{'Set Order':'Rest Timer',Weight:'82'},{'Set Order':'1',Weight:'0'}]},{action:'map',target_id:'dip'},library).kind,'resolved');
+});
+
+test('Strong can match renamed seed destinations without guessing the equipment of a bare historical name',async()=>{
+ const catalogue=require('../static/import-catalogue.json'),identity=require('../static/exercise-identity.js');
+ const library=require('../seed_exercises.json').map(e=>({...e,version:1}));
+ const names=['Leg Extension (Single Leg)','Romanian Deadlift','Romanian Deadlift (Barbell)'];
+ const file=header+names.map(n=>row.replace('Odd Row',n)).join('');
+ const targets=async list=>(await M.inspect(file,list,catalogue,identity)).exercises.map(e=>e.suggested_id);
+ assert.deepEqual(await targets(library),['ex-single-leg-extension',undefined,'ex-romanian-deadlift']);
+ const old=library.map(e=>e.id==='ex-single-leg-extension'?{...e,name:'Single Leg Extension'}:e);
+ assert.deepEqual(await targets(old),['ex-single-leg-extension',undefined,'ex-romanian-deadlift']);
+ assert.equal((await targets(old.map(e=>({...e,category:'Other'}))))[0],undefined);
+ assert.deepEqual(M.importTargets([{id:'projected'},{id:'archived',version:3,archived:true},{id:'saved',version:1}]),[{id:'saved',version:1}]);
+});
+test('a legacy server guess is held for equipment review and previous choices survive',()=>{
+ const catalogue=require('../static/import-catalogue.json'),name='Romanian Deadlift';
+ const d={action:'map',target_id:'ex-romanian-deadlift',match_origin:'automatic'};
+ const preview={decisions:{[name]:d},exercises:[{name,match_method:'exact'}]};
+ const draft={decisions:{}};
+ assert.deepEqual(M.legacyCorrections(preview,draft,catalogue),{[name]:{action:'defer',keep_unresolved:true}});
+ assert.equal(M.legacyCorrections(preview,{batch_id:'saved',decisions:preview.decisions},catalogue),null);
+ assert.equal(M.legacyCorrections({...preview,exercises:[{name,match_method:'personal'}]},draft,catalogue),null);
+ assert.equal(M.legacyCorrections({...preview,decisions:{[name]:{...d,match_origin:'manual'}}},draft,catalogue),null);
+ assert.equal(d.action,'map');
 });

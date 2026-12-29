@@ -6,7 +6,7 @@ ROOT=Path(__file__).parent.parent
 class LibraryTests(unittest.TestCase):
     def test_catalogue(self):
         rows=json.loads((ROOT/'seed_exercises.json').read_text())
-        self.assertEqual(len(rows),348)
+        self.assertEqual(len(rows),356)
         self.assertEqual(len({x['id'] for x in rows}),len(rows))
         self.assertEqual(len({x['name'].casefold() for x in rows}),len(rows))
         for row in rows: validate_entity('exercise',row)
@@ -33,7 +33,24 @@ class LibraryTests(unittest.TestCase):
             for key in ('sessions','templates','plans','phases'):self.assertEqual(before[key],after[key])
             byid={x['id']:x for x in after['exercises']}
             for row in before['exercises']:self.assertEqual(byid[row['id']],row)
-            self.assertEqual(len(after['exercises']),349)
+            self.assertEqual(len(after['exercises']),357)
             again=Database(path).state()
             for key in ('exercises','sessions','templates','plans','phases'):self.assertEqual(after[key],again[key])
+    def test_upgrade_keeps_personal_and_archived_variants_without_duplicating_titles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'exercises.db'
+            db=Database(path,seed_path=False)
+            seeds=json.loads((ROOT/'seed_exercises.json').read_text())
+            cable=next(e for e in seeds if e['id']=='ex-romanian-deadlift-cable')
+            custom={**cable,'id':'my-cable','name':'Romanian Deadlift - cable','archived':True}
+            own={**cable,'id':'ex-lunge-barbell','name':'A personal exercise','movement_family':None}
+            for i,record in enumerate([custom,own]):
+                db.mutate(mutation(record,op='custom'+str(i)))
+            previous=db.state()['exercises']
+            for _ in range(2):
+                rows=Database(path).state()['exercises']
+                self.assertEqual(len(rows),356)
+                self.assertNotIn(cable['id'],[e['id'] for e in rows])
+                for e in previous:self.assertIn(e,rows)
+
 if __name__=='__main__':unittest.main()

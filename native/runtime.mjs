@@ -36,7 +36,7 @@ async function open(){
     if(!hasExercises){const seed=await(await originalFetch('/native/catalogue.sql')).text();await driver.execute(seed);}
     // Each profile needs the packaged edition, including existing nonempty libraries.
     stage='exercise identities';
-    await installExerciseIdentity(driver,await(await originalFetch('/native/exercise_identity.json')).json());
+    await installExerciseIdentity(driver,await(await originalFetch('/native/exercise_identity.json')).json(),window.WorkoutExerciseIdentity);
     stage='repository';repository=new Repository(driver);await repository.init();
     const settings=Object.fromEntries((await driver.query('SELECT * FROM native_settings')).map(r=>[r.setting,r.value]));
     serverURL=settings.sync_url||'';syncSpace=settings.sync_space||'owner';generation=settings.sync_generation||'1';
@@ -127,6 +127,6 @@ document.addEventListener('click',event=>{
   if(!event.target.closest('[data-action="native-import-backup"]'))return;
   event.preventDefault();event.stopImmediatePropagation();
   const input=document.createElement('input');input.type='file';input.accept='.json,application/json';
-  input.onchange=async()=>{try{const file=input.files?.[0];if(!file)return;if(file.size>100*1024*1024)throw Error('Backup is too large.');const backup=JSON.parse(await file.text());const repo=await open(),next=prepareBackupImport(repo.state,backup);if(!window.confirm('Import '+next.sessions.length+' workouts and '+next.templates.length+' routines into this empty local profile?'))return;await repo.importState(next);location.reload();}catch(error){window.alert(error.message||'Could not import this backup.');}};
+  input.onchange=async()=>{try{const file=input.files?.[0];if(!file)return;if(file.size>100*1024*1024)throw Error('Backup is too large.');const backup=JSON.parse(await file.text());const repo=await open(),next=prepareBackupImport(repo.state,backup,window.WorkoutExerciseIdentity);if(!window.confirm('Import '+next.sessions.length+' workouts and '+next.templates.length+' routines into this empty local profile?'))return;await repo.importState(next);location.reload();}catch(error){window.alert(error.message||'Could not import this backup.');}};
   input.click();
 },true);

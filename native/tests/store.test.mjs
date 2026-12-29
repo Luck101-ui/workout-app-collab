@@ -11,14 +11,15 @@ import { emptyState } from '../database/codec.mjs';
 import Identity from '../../frontend/static/exercise-identity.js';
 
 async function phone(network,edition,backup){
+  const identity=edition===Identity.catalogue?Identity:edition&&Identity.create(edition);
   const driver=new NodeDriver();await migrate(driver,await readMigrations());
   if(edition){
     await driver.execute(await readFile(new URL('../dist/native/catalogue.sql',import.meta.url),'utf8'));
-    await installExerciseIdentity(driver,edition);
+    await installExerciseIdentity(driver,edition,identity);
   }
   const repo=new Repository(driver);await repo.init();
-  if(backup)await repo.importState(prepareBackupImport(repo.state,backup));
-  const window={WorkoutExerciseIdentity:edition&&Identity.create(edition),addEventListener(){},WorkoutNative:{exportData:async data=>data,open:async()=>repo,load:async()=>structuredClone(repo.state),transaction:change=>repo.transact(change),syncEnabled:()=>!!network?.enabled}};
+  if(backup)await repo.importState(prepareBackupImport(repo.state,backup,identity));
+  const window={WorkoutExerciseIdentity:identity,addEventListener(){},WorkoutNative:{exportData:async data=>data,open:async()=>repo,load:async()=>structuredClone(repo.state),transaction:change=>repo.transact(change),syncEnabled:()=>!!network?.enabled}};
   const context={window,document:{addEventListener(){},visibilityState:'visible'},navigator:{storage:{persist:async()=>true}},crypto,console,AbortController,fetch:(...args)=>network.fetch(...args),setInterval(){},setTimeout,clearTimeout,structuredClone};
   vm.runInNewContext(await readFile(new URL('../dist/native/store.js',import.meta.url),'utf8'),context);
   await window.WorkoutStore.init();return{driver,repo,store:window.WorkoutStore};
@@ -70,4 +71,44 @@ test('packaged native store validates offline display choices and backups withou
   assert.equal(await store.preferredLabel(id),null);
   assert.equal((await repo.load()).exercise_display_labels,undefined);
   assert.equal(store.getState().pending,0);
+});
+
+test('an offline variant survives sync with an older library, and its first edit starts at version zero',async t=>{
+  const sent=[],remote={exercises:[]};
+  const network={enabled:false,async fetch(url,options){
+    if(url==='/api/state')return{ok:true,json:async()=>remote};
+    const op=JSON.parse(options.body);
+    sent.push(op);
+    remote.exercises.push(op.entity);
+    return{ok:true,json:async()=>({entity:op.entity})};
+  }};
+  const {driver,store,repo}=await phone(network,Identity.catalogue);
+  t.after(()=>driver.close());
+  const id='ex-romanian-deadlift-cable',lookup=s=>s.exercises.find(e=>e.id===id);
+  assert.equal(lookup(repo.state).version,null);
+  const original=repo.state.exercises.find(e=>e.id==='ex-romanian-deadlift-trap-bar');
+  remote.exercises.push({...original,id:'my-original-trap',version:1,updated_at:new Date().toISOString()});
+  await repo.transact(s=>{s.templates=[{id:'local',name:'Offline template',version:1,
+    exercises:[{id:'slot',exercise_id:id,name:lookup(s).name,sets:[]}]}];});
+  network.enabled=true;
+  await store.sync();
+  assert.equal(store.getState().error,'');
+  assert.equal(lookup(await repo.load()).version,null);
+  const matches=store.getState().exercises.filter(e=>e.name===original.name);
+  assert.equal(matches.length,1);
+  assert.equal(matches[0].id,'my-original-trap');
+  assert.ok(repo.state.exercises.some(e=>e.id===original.id));
+  assert.equal(repo.state.templates[0].exercises[0].exercise_id,id);
+  assert.equal(sent.length,0);
+  network.enabled=false;
+  await store.save('exercise',{...lookup(store.getState()),notes:'First edit'});
+  assert.equal(repo.state.outbox[0].base_version,0);
+  network.enabled=true;
+  await store.sync();
+  assert.equal(sent.length,1);
+  assert.equal(sent[0].entity.id,id);
+  assert.equal(sent[0].base_version,0);
+  assert.equal(lookup(await repo.load()).version,1);
+  assert.equal(repo.state.outbox.length,0);
+  assert.ok((await repo.integrity()).ok);
 });

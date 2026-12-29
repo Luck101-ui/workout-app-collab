@@ -1,8 +1,10 @@
 # Customized hypertrophy attribution catalogue
 
-## Independent training disciplines — 11 December 2026
+## Independent training disciplines — 29 December 2026
 
-`disciplines.json` v1.0.0 classifies exercise browsing independently of movement patterns, equipment and muscle guidance. Its exact-ID/name defaults, explicit imported-variant entries, stable discipline IDs, search aliases and optional competition/assistance roles are validated by `build_disciplines.py` and bundled for offline use. There is no inference from `muscle_parent_id`.
+`disciplines.json` v1.1.0 classifies exercise browsing independently of movement patterns, equipment and muscle guidance. Its supplied exercise defaults, explicit imported-variant entries, stable discipline IDs, search aliases and optional competition/assistance roles are validated by `build_disciplines.py` and bundled for offline use. There is no inference from `muscle_parent_id`.
+
+The exercise editor, search and filters offer Olympic lifting, Powerlifting, Calisthenics and Cardio. Collections also includes the HIIT and Plyometrics starter lists. Exercises outside these groups remain available in the full library. A record with only the retired Bodybuilding classification appears under Not assigned. Its stored classification survives edits and exports for compatibility with older clients. New custom selections never inherit this hidden value from catalogue defaults. Training goals are independent.
 
 Exercise snapshots optionally store `disciplines` plus `discipline_roles`. Null/omission follows catalogue defaults; an empty list explicitly clears membership. Custom selections override defaults. The pair survives older-client omission and import re-review. Native export materialises effective selections and includes catalogue definitions/version; library editing leaves workout snapshots unchanged. The six new barbell weightlifting identities have movement suggestions but no invented muscle proposal or inherited muscle coefficients.
 

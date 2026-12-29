@@ -34,7 +34,7 @@ async function cache(key,value){
 }
 function remember(){clearTimeout(saveTimer);const snapshot=clone(draft);saveTimer=setTimeout(()=>cache('draft',snapshot).catch(e=>{error='Could not save the review on this device: '+e.message;refresh()}),250);}
 async function loadCatalogue(){if(catalogue)return catalogue;const url=document.querySelector('link[data-import-catalogue]')?.href,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetch(url,{signal:controller.signal});if(!r.ok)throw Error('The exercise alias catalogue is unavailable. Update the app while connected.');catalogue=await r.json();return catalogue;}catch(e){if(e.name==='AbortError')throw Error('Loading the exercise catalogue took too long. Connect to your Mac and try again.');throw e;}finally{clearTimeout(timer);}}
-async function inspect(){if(draft.source&&draft.source!=='strong')throw Error('This saved draft belongs to another import source. Open its source from Import data.');model=await M.inspect(draft.text,api.data().exercises,await loadCatalogue());}
+async function inspect(){if(draft.source&&draft.source!=='strong')throw Error('This saved draft belongs to another import source. Open its source from Import data.');model=await M.inspect(draft.text,M.importTargets(api.data().exercises),await loadCatalogue());}
 function dirty(){preview=null;draft.preview=null;remember();}
 function refresh(){
  const root=document.querySelector('.history-import-ui'),scroller=root?.closest('.sheet-content'),scroll=scroller?.scrollTop||0,active=document.activeElement;
@@ -50,7 +50,7 @@ function refresh(){
 async function run(fn){if(busy)return;busy=true;error='';try{refresh();await fn()}catch(e){error=e.message||'The import could not be completed. Your draft is retained.'}finally{busy=false;refresh();}}
 async function request(payload){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),payload.action==='detail'?15000:60000);try{const r=await fetch('/api/history-import',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify(payload),signal:controller.signal});const data=await r.json();if(!r.ok)throw Error(data.message||'Import request failed.');return data;}catch(e){if(e.name==='AbortError')throw Error(payload.action==='detail'?'Opening the import took too long. Check your connection to your Mac and try again.':'The request took too long. Check Import data before retrying; repeated imports are protected against duplicates.');if(e instanceof TypeError)throw Error('Connect to your Mac to check or save this import. The source file and draft remain on this device.');throw e;}finally{clearTimeout(timer);}}
 function payload(action){return {action,auto_match:draft.auto_match!==false,...(draft.batch_id?{batch_id:draft.batch_id,version:draft.version}:{text:draft.text,name:draft.name,request_id:draft.request_id}),options:draft.options,decisions:draft.decisions,overrides:draft.overrides};}
-async function openDraft(){const saved=await cache('draft');if(!saved)throw Error('Choose a Strong CSV first.');draft=saved;preview=draft.preview||null;await inspect();view='summary';query='';page=0;api.open({type:'history-import'});}
+async function openDraft(){const saved=await cache('draft');if(!saved)throw Error('Choose a Strong CSV first.');draft=saved;preview=draft.preview||null;await inspect();if(M.legacyCorrections(preview,draft,catalogue))dirty();view='summary';query='';page=0;api.open({type:'history-import'});}
 async function openStrongBatch(id){await run(async()=>{
  model=null;preview=null;view='summary';query='';page=0;api.open({type:'history-import'});
  let data;
@@ -65,7 +65,16 @@ async function openStrongBatch(id){await run(async()=>{
  });}
 function banner(){const batches=(api?.data().history_imports||[]).filter(b=>b.status==='imported'&&(b.counts.unresolved_exercises||b.counts.load_review_exercises||b.counts.workouts_with_issues));if(!batches.length)return '';return `<div class="import-notice"><strong>Imported history has details to review</strong><span>${batches.reduce((n,b)=>n+b.counts.unresolved_exercises,0)} exercise names unresolved${batches.some(b=>b.counts.load_review_exercises)?' · '+batches.reduce((n,b)=>n+(b.counts.load_review_exercises||0),0)+' recorded values to check':''} · units and dates may also need review</span>${btn('home','Review imports','text-button')}</div>`;}
 async function checkMatches(){
- preview=await request(payload('preview'));draft.preview=preview;draft.decisions=preview.decisions;draft.options=preview.options;
+ const input=payload('preview');
+ let checked=await request(input);
+ // Ask legacy services to recompute counts with unresolved equipment. A failed
+ // second request must never leave a partially checked preview ready to save.
+ const changes=M.legacyCorrections(checked,draft,catalogue);
+ if(changes)checked=await request({...input,decisions:{...input.decisions,...changes}});
+ for(const e of M.ambiguousSuggestions(checked,catalogue)){
+  Object.assign(e,{suggested_name:null,suggested_id:null,auto_decision:null,confidence:'review'});
+ }
+ preview=checked;draft.preview=preview;draft.decisions=preview.decisions;draft.options=preview.options;
  for(const e of model.exercises){const server=preview.exercises.find(x=>x.name===e.name);if(server)Object.assign(e,server);}
  await cache('draft',draft);
 }
@@ -130,7 +139,7 @@ async function act(action,el){
  if(['summary','exercises','workouts'].includes(action)){view=action;query='';page=0;refresh();return;}
  if(action==='exercise'||action==='workout'){selected=action==='exercise'?el.dataset.name:el.dataset.key;view=action;query='';refresh();return;}
  if(action==='previous'||action==='next'){page=Math.max(0,page+(action==='next'?1:-1));refresh();return;}
- if(action==='choose-exercise'){const sourceName=selected,parent=window.WorkoutExercisePicker.parent();window.WorkoutExercisePicker.open({singleSelect:true,selected:decision(selected).target_id?[decision(selected).target_id]:[],returnTo:parent,restoreSelector:'[data-import-action="choose-exercise"]',onSelect:exercise=>{if(selected!==sourceName||!draft)throw Error('The import review changed. Reopen this exercise.');update({dataset:{importField:'target_id'},value:exercise.id,type:'select-one'});api.open(parent);}});return;}
+ if(action==='choose-exercise'){const sourceName=selected,parent=window.WorkoutExercisePicker.parent();window.WorkoutExercisePicker.open({singleSelect:true,pickerIds:M.importTargets(api.data().exercises).map(e=>e.id),selected:decision(selected).target_id?[decision(selected).target_id]:[],returnTo:parent,restoreSelector:'[data-import-action="choose-exercise"]',onSelect:exercise=>{if(selected!==sourceName||!draft)throw Error('The import review changed. Reopen this exercise.');update({dataset:{importField:'target_id'},value:exercise.id,type:'select-one'});api.open(parent);}});return;}
  if(action==='accept'){const e=model.exercises.find(e=>e.name===selected);draft.decisions={...draft.decisions,[selected]:{...decision(selected),action:'map',target_id:e.suggested_id,comparison:false,match_origin:'manual',match_reason:'Chosen in exercise review',keep_unresolved:false}};dirty();refresh();return;}
  if(action==='suggested'){draft.auto_match=true;await run(async()=>{await checkMatches();view='exercises';page=0;});return;}
  if(action==='check'){await run(async()=>{await checkMatches();view='summary';});return;}

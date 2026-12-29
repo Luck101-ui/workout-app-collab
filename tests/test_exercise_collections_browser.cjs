@@ -54,9 +54,9 @@ const {chromium}=require('playwright');
    assert.equal(await libraryFilters.getAttribute('aria-label'),'Filter exercises, 1 active');
    assert.equal(await p.locator('[data-search-results="library"]').innerText(),libraryRows);
   };
-  await view('collections');assert.equal(await p.locator('.exercise-collection-card').count(),7);assert.equal(await p.locator('.bottom-nav [aria-current="page"]').getAttribute('data-tab'),'exercises');
+  await view('collections');assert.equal(await p.locator('.exercise-collection-card').count(),6);assert.equal(await p.locator('[data-action="exercise-collection"][data-id="bodybuilding"]').count(),0);assert.equal(await p.locator('.bottom-nav [aria-current="page"]').getAttribute('data-tab'),'exercises');
   await p.screenshot({path:path.join(out,'collections-dark.png')});
-  for(const id of ['calisthenics','plyometrics','hiit','powerlifting','olympic_weightlifting','bodybuilding','cardio']){
+  for(const id of ['calisthenics','plyometrics','hiit','powerlifting','olympic_weightlifting','cardio']){
    await open(id);const ids=await rowIds();assert(ids.length>0,id);assert(!ids.includes('qa-archived-skill'));assert.equal(new Set(ids).size,ids.length);
    const count=await p.locator('.collection-count').innerText();assert.equal(count,ids.length+' exercises');
    if(id==='calisthenics'){assert(ids.includes('qa-custom-skill'));assert(ids.includes('ex-pull-up'));assert(!ids.includes('ex-bench-press-barbell'));await p.screenshot({path:path.join(out,'calisthenics-dark.png')});}
@@ -107,6 +107,6 @@ const {chromium}=require('playwright');
   await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await p.locator('.bottom-nav [data-tab="exercises"]').click();await settle();await view('collections');await open('calisthenics');assert((await rowIds()).includes('qa-custom-skill'));await p.getByLabel('Search this collection').fill('Pull Up');assert((await rowIds()).includes('ex-pull-up'));
   await p.getByLabel('Search this collection').fill('QA');await filter('body').selectOption('Arms');await advanced().click();await filter('group').selectOption('muscle-group.biceps');await filter('muscle').selectOption('muscle.biceps_brachii');await expectRows(['alpha','zeta']);await filter('activity').selectOption('recent');await expectRows(['alpha']);
   assert.equal(await records(),baseline);assert.deepEqual(writes,[]);assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({passed:true,evidence:out,checks:'seven collections; classifications/custom/archive/overlap; explicit starter lists; body/group/muscle/equipment/movement/activity/sort filters; collection membership and role intersection; clear/reset/collapse; existing detail sheets and focus; library filter isolation; header snapping and one accessible trigger; 320–960px/themes/120% text; offline navigation; unchanged records and zero writes/errors'}));
+  console.log(JSON.stringify({passed:true,evidence:out,checks:'six collections; classifications/custom/archive/overlap; explicit starter lists; body/group/muscle/equipment/movement/activity/sort filters; collection membership and role intersection; clear/reset/collapse; existing detail sheets and focus; library filter isolation; header snapping and one accessible trigger; 320–960px/themes/120% text; offline navigation; unchanged records and zero writes/errors'}));
  }finally{await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1});

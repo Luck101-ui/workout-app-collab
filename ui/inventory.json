@@ -6706,6 +6706,7 @@
         "static/app.js",
         "static/axo-bank.js",
         "static/axo-replies.js",
+        "static/disciplines.js",
         "static/effort.css",
         "static/exercise-collections.js",
         "static/flourish-studio.js",
@@ -13477,7 +13478,9 @@
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
+        "static/disciplines.js",
         "static/exercise-analytics.js",
+        "static/exercise-identity.js",
         "static/flourishes.js",
         "static/gestures.js",
         "static/groups-ui.js",
@@ -13497,6 +13500,7 @@
         "static/setup.js",
         "static/sharing.js",
         "static/social-demo.js",
+        "static/store.js",
         "static/style.css",
         "static/time-periods.js",
         "static/train-together.js",
@@ -19888,14 +19892,17 @@
         "static/themes.css",
         "static/ask-axo.js",
         "static/ask-axo.css",
-        "static/subscriptions.js"
+        "static/subscriptions.js",
+        "static/exercise-collections.js",
+        "static/app.js"
       ],
       "status": "catalogued",
       "tests": [
         "tests/test_exercise_library_layout_browser.cjs",
         "tests/test_history_preview_browser.cjs",
         "tests/test_ask_axo_browser.cjs",
-        "tests/test_subscriptions_browser.cjs"
+        "tests/test_subscriptions_browser.cjs",
+        "tests/test_exercise_collections_browser.cjs"
       ]
     },
     "ui.field": {
@@ -19983,7 +19990,9 @@
         "static/sharing.js",
         "static/style.css",
         "static/profile-ui.js",
-        "static/friend-profile.css"
+        "static/friend-profile.css",
+        "static/disciplines.js",
+        "static/app.js"
       ],
       "status": "catalogued",
       "tests": [
@@ -19992,7 +20001,9 @@
         "tests/test_chat_keyboard_browser.cjs",
         "tests/test_settings_switches_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
-        "tests/test_native_sync_settings_browser.cjs"
+        "tests/test_native_sync_settings_browser.cjs",
+        "tests/test_disciplines.cjs",
+        "tests/test_disciplines_browser.cjs"
       ]
     },
     "ui.help": {

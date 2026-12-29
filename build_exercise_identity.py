@@ -4,19 +4,12 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import unicodedata
+from backend.catalogue_additions import ADDITION_IDS, normalised_name as lookup_key
 
 ROOT = Path(__file__).resolve().parent
 SEEDS = ROOT / 'database' / 'seeds'
 REFERENCE = SEEDS / 'exercise_identity.json'
 VERSIONS = SEEDS / 'exercise_identity_versions.json'
-
-
-def lookup_key(label):
-    # Mirror WorkoutExerciseIdentity.key. Word order distinguishes directions.
-    text = unicodedata.normalize('NFKD', label).lower()
-    text = ''.join(c for c in text if not unicodedata.category(c).startswith('M'))
-    return ' '.join(''.join(c if c.isalnum() else ' ' for c in text).split())
 
 
 def text(value):
@@ -91,7 +84,10 @@ def main():
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     data = json.loads(REFERENCE.read_text())
-    validate(data, json.loads((SEEDS / 'seed_exercises.json').read_text()))
+    seeds = json.loads((SEEDS / 'seed_exercises.json').read_text())
+    validate(data, seeds)
+    additions = [e for e in seeds if e['id'] in ADDITION_IDS]
+    require(len(additions) == len(ADDITION_IDS) == len(set(ADDITION_IDS)), 'Invalid catalogue additions')
     versions = json.loads(VERSIONS.read_text())
     require(list(versions) == [str(i) for i in range(1, len(versions) + 1)]
             and data['version'] == len(versions) and versions[str(data['version'])] == digest(data),
@@ -99,7 +95,9 @@ def main():
     packed = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     template = (ROOT / 'database' / 'exercise-identity.template.js').read_text()
     require(template.count('__CATALOGUE__') == 1, 'Missing catalogue placeholder')
-    bundle = template.replace('__CATALOGUE__', packed)
+    require(template.count('__ADDITIONS__') == 1, 'Missing additions placeholder')
+    bundle = template.replace('__CATALOGUE__', packed).replace(
+        '__ADDITIONS__', json.dumps(additions, ensure_ascii=False, separators=(',', ':')))
     target = ROOT / 'static' / 'exercise-identity.js'
     if args.check:
         require(target.read_text() == bundle, 'Rebuild exercise identity bundle')

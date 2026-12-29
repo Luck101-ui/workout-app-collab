@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "basis": "Brief movement descriptions for browsing; not technique prescriptions or muscle-attribution rules.",
   "exercises": {
     "ex-ab-wheel": {
@@ -7,7 +7,7 @@
       "text": "An exercise that extends the body away from its support and draws it back while the trunk resists arching."
     },
     "ex-abdominal-crunch": {
-      "name": "Abdominal Crunch",
+      "name": "Abdominal Crunch (Machine)",
       "text": "A trunk-curling movement that brings the ribcage and pelvis closer together."
     },
     "ex-aerobics": {
@@ -27,7 +27,7 @@
       "text": "An upper-body exercise that presses a load upward from shoulder height toward an overhead position."
     },
     "ex-around-the-world": {
-      "name": "Around the World",
+      "name": "Around the World (Dumbbell)",
       "text": "A dumbbell exercise that sweeps the arms through a wide arc around the torso while lying on a bench."
     },
     "ex-back-extension": {
@@ -55,8 +55,8 @@
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-bench-dip": {
-      "name": "Bench Dip",
-      "text": "A pressing exercise that lowers and raises the body, or moves a machine\u2019s handles, by bending and straightening the elbows with the arms alongside the torso."
+      "name": "Bench Dip (Bodyweight)",
+      "text": "A pressing exercise that lowers and raises the body, or moves a machine’s handles, by bending and straightening the elbows with the arms alongside the torso."
     },
     "ex-bench-press-barbell": {
       "name": "Bench Press (Barbell)",
@@ -103,11 +103,11 @@
       "text": "A jumping exercise that takes off from the floor and lands on a raised platform."
     },
     "ex-box-squat": {
-      "name": "Box Squat",
+      "name": "Box Squat (Barbell)",
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-bulgarian-split-squat": {
-      "name": "Bulgarian Split Squat",
+      "name": "Bulgarian Split Squat (Dumbbell)",
       "text": "A lower-body exercise performed with the feet in a split stance. The hips and knees bend to lower the body and straighten to raise it."
     },
     "ex-bulgarian-split-squat-bodyweight": {
@@ -195,7 +195,7 @@
       "text": "A pulling movement that brings resistance toward the torso as the elbows move backward."
     },
     "ex-chin-up": {
-      "name": "Chin Up",
+      "name": "Chin Up (Bodyweight)",
       "text": "A vertical pulling movement that brings the body toward an overhead grip, or an overhead handle toward the body."
     },
     "ex-chin-up-assisted": {
@@ -211,7 +211,7 @@
       "text": "A side-lying exercise that opens the top knee against a band while the knees are bent and the feet stay together."
     },
     "ex-close-grip-bench-press": {
-      "name": "Close Grip Bench Press",
+      "name": "Close Grip Bench Press (Barbell)",
       "text": "An upper-body pressing exercise that moves resistance away from the chest by extending the arms."
     },
     "ex-close-grip-bicep-curl-barbell": {
@@ -219,7 +219,7 @@
       "text": "An elbow-bending exercise that brings the hands toward the shoulders against resistance."
     },
     "ex-close-grip-lat-pulldown": {
-      "name": "Close Grip Lat Pulldown",
+      "name": "Close Grip Lat Pulldown (Cable)",
       "text": "A vertical pulling movement that brings the body toward an overhead grip, or an overhead handle toward the body."
     },
     "ex-close-grip-pull-up": {
@@ -231,7 +231,7 @@
       "text": "A vertical pulling movement that brings the body toward an overhead grip, or an overhead handle toward the body."
     },
     "ex-concentration-curl": {
-      "name": "Concentration Curl",
+      "name": "Concentration Curl (Dumbbell)",
       "text": "An elbow-bending exercise that brings the hands toward the shoulders against resistance."
     },
     "ex-cossack-squat": {
@@ -239,7 +239,7 @@
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-cross-body-hammer-curl": {
-      "name": "Cross Body Hammer Curl",
+      "name": "Cross Body Hammer Curl (Dumbbell)",
       "text": "An elbow-bending exercise that brings the hands toward the shoulders against resistance."
     },
     "ex-cross-body-tricep-extension-cable": {
@@ -247,7 +247,7 @@
       "text": "An exercise that straightens the elbows against resistance, moving the forearms away from the upper arms."
     },
     "ex-crunch": {
-      "name": "Crunch",
+      "name": "Crunch (Bodyweight)",
       "text": "A trunk-curling movement that brings the ribcage and pelvis closer together."
     },
     "ex-crunch-weighted": {
@@ -303,16 +303,16 @@
       "text": "A bodyweight pressing exercise that lowers and raises the body by bending and straightening the elbows while supported on the hands."
     },
     "ex-dip": {
-      "name": "Dip",
-      "text": "A pressing exercise that lowers and raises the body, or moves a machine\u2019s handles, by bending and straightening the elbows with the arms alongside the torso."
+      "name": "Dip (Bodyweight)",
+      "text": "A pressing exercise that lowers and raises the body, or moves a machine’s handles, by bending and straightening the elbows with the arms alongside the torso."
     },
     "ex-dip-assisted": {
       "name": "Dip (Assisted)",
-      "text": "A pressing exercise that lowers and raises the body, or moves a machine\u2019s handles, by bending and straightening the elbows with the arms alongside the torso."
+      "text": "A pressing exercise that lowers and raises the body, or moves a machine’s handles, by bending and straightening the elbows with the arms alongside the torso."
     },
     "ex-dip-weighted": {
       "name": "Dip (Weighted)",
-      "text": "A pressing exercise that lowers and raises the body, or moves a machine\u2019s handles, by bending and straightening the elbows with the arms alongside the torso."
+      "text": "A pressing exercise that lowers and raises the body, or moves a machine’s handles, by bending and straightening the elbows with the arms alongside the torso."
     },
     "ex-donkey-calf-raise-machine": {
       "name": "Donkey Calf Raise (Machine)",
@@ -328,14 +328,14 @@
     },
     "ex-elliptical": {
       "name": "Elliptical",
-      "text": "A low-impact conditioning activity using an elliptical machine\u2019s moving foot platforms."
+      "text": "A low-impact conditioning activity using an elliptical machine’s moving foot platforms."
     },
     "ex-ez-bar-curl": {
       "name": "EZ Bar Curl",
       "text": "An elbow-bending exercise that brings the hands toward the shoulders against resistance."
     },
     "ex-face-pull": {
-      "name": "Face Pull",
+      "name": "Face Pull (Cable)",
       "text": "A cable pulling exercise that brings a handle toward the face with the elbows moving outward."
     },
     "ex-face-pull-resistance-band": {
@@ -367,7 +367,7 @@
       "text": "A shoulder exercise that raises the arms in front of the body against resistance."
     },
     "ex-front-squat": {
-      "name": "Front Squat",
+      "name": "Front Squat (Barbell)",
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-front-squat-dumbbell": {
@@ -379,7 +379,7 @@
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-glute-bridge": {
-      "name": "Glute Bridge",
+      "name": "Glute Bridge (Bodyweight)",
       "text": "A hip-extension exercise in which the pelvis is raised and lowered while the upper body is supported."
     },
     "ex-glute-bridge-barbell": {
@@ -396,10 +396,10 @@
     },
     "ex-glute-kickback-machine": {
       "name": "Glute Kickback (Machine)",
-      "text": "A hip-extension exercise that pushes one leg backward against a machine\u2019s resistance."
+      "text": "A hip-extension exercise that pushes one leg backward against a machine’s resistance."
     },
     "ex-goblet-squat": {
-      "name": "Goblet Squat",
+      "name": "Goblet Squat (Dumbbell)",
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-goblet-squat-kettlebell": {
@@ -407,19 +407,19 @@
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-good-morning": {
-      "name": "Good Morning",
+      "name": "Good Morning (Barbell)",
       "text": "A movement centered on bending at the hips and then extending them to return upright."
     },
     "ex-hack-squat": {
-      "name": "Hack Squat",
+      "name": "Hack Squat (Machine)",
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-half-kneeling-pallof-press": {
-      "name": "Half Kneeling Pallof Press",
+      "name": "Half Kneeling Pallof Press (Cable)",
       "text": "A static or resisted core exercise in which the trunk maintains its position against gravity or an external load."
     },
     "ex-hammer-curl": {
-      "name": "Hammer Curl",
+      "name": "Hammer Curl (Dumbbell)",
       "text": "An elbow-bending exercise that brings the hands toward the shoulders against resistance."
     },
     "ex-handstand-push-up": {
@@ -439,7 +439,7 @@
       "text": "A hanging exercise that raises the legs and moves them from side to side while the upper body stays supported by the grip."
     },
     "ex-heel-elevated-goblet-squat": {
-      "name": "Heel Elevated Goblet Squat",
+      "name": "Heel Elevated Goblet Squat (Dumbbell)",
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-heel-touch": {
@@ -447,7 +447,7 @@
       "text": "A floor exercise that alternates reaching toward each heel by bending the torso sideways."
     },
     "ex-high-bar-back-squat": {
-      "name": "High Bar Back Squat",
+      "name": "High Bar Back Squat (Barbell)",
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-high-cable-curl": {
@@ -464,15 +464,15 @@
     },
     "ex-hip-abduction-cable": {
       "name": "Hip Abduction (Cable)",
-      "text": "An exercise that moves the leg outward, away from the body\u2019s midline, against resistance."
+      "text": "An exercise that moves the leg outward, away from the body’s midline, against resistance."
     },
     "ex-hip-abduction-machine": {
       "name": "Hip Abduction (Machine)",
-      "text": "An exercise that moves the leg outward, away from the body\u2019s midline, against resistance."
+      "text": "An exercise that moves the leg outward, away from the body’s midline, against resistance."
     },
     "ex-hip-adduction-machine": {
       "name": "Hip Adduction (Machine)",
-      "text": "An exercise that draws the leg inward toward the body\u2019s midline against resistance."
+      "text": "An exercise that draws the leg inward toward the body’s midline against resistance."
     },
     "ex-hip-thrust-barbell": {
       "name": "Hip Thrust (Barbell)",
@@ -543,7 +543,7 @@
       "text": "A pulling movement that brings resistance toward the torso as the elbows move backward."
     },
     "ex-jm-press": {
-      "name": "JM Press",
+      "name": "JM Press (Barbell)",
       "text": "A barbell exercise combining elements of a close-grip press and an elbow extension, lowering the bar toward the upper chest or chin area before extending the arms."
     },
     "ex-jump-rope": {
@@ -575,7 +575,7 @@
       "text": "A pressing movement in which the arms push resistance away from the body."
     },
     "ex-lat-pulldown": {
-      "name": "Lat Pulldown",
+      "name": "Lat Pulldown (Cable)",
       "text": "A vertical pulling movement that brings the body toward an overhead grip, or an overhead handle toward the body."
     },
     "ex-lat-pulldown-machine": {
@@ -595,7 +595,7 @@
       "text": "A lower-body exercise performed with the feet in a split stance. The hips and knees bend to lower the body and straighten to raise it."
     },
     "ex-lateral-raise": {
-      "name": "Lateral Raise",
+      "name": "Lateral Raise (Dumbbell)",
       "text": "A shoulder exercise that raises the arms outward to the sides against resistance."
     },
     "ex-lateral-raise-cable": {
@@ -611,11 +611,11 @@
       "text": "A shoulder exercise that raises the arms outward to the sides against resistance."
     },
     "ex-leg-curl": {
-      "name": "Leg Curl",
+      "name": "Leg Curl (Machine)",
       "text": "An exercise that bends the knee against resistance, bringing the heel toward the back of the thigh."
     },
     "ex-leg-extension": {
-      "name": "Leg Extension",
+      "name": "Leg Extension (Machine)",
       "text": "An exercise that straightens the knee against resistance while the thigh stays relatively stationary."
     },
     "ex-leg-press": {
@@ -623,7 +623,7 @@
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-low-bar-back-squat": {
-      "name": "Low Bar Back Squat",
+      "name": "Low Bar Back Squat (Barbell)",
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-low-to-high-cable-fly": {
@@ -643,7 +643,7 @@
       "text": "A shoulder exercise that raises the arms outward to the sides against resistance."
     },
     "ex-lying-leg-curl": {
-      "name": "Lying Leg Curl",
+      "name": "Lying Leg Curl (Machine)",
       "text": "An exercise that bends the knee against resistance, bringing the heel toward the back of the thigh."
     },
     "ex-lying-leg-raise": {
@@ -667,7 +667,7 @@
       "text": "An upper-body pressing exercise that moves resistance away from the chest by extending the arms."
     },
     "ex-neutral-grip-lat-pulldown": {
-      "name": "Neutral Grip Lat Pulldown",
+      "name": "Neutral Grip Lat Pulldown (Cable)",
       "text": "A vertical pulling movement that brings the body toward an overhead grip, or an overhead handle toward the body."
     },
     "ex-neutral-grip-pull-up": {
@@ -687,7 +687,7 @@
       "text": "An exercise that straightens the elbows against resistance, moving the forearms away from the upper arms."
     },
     "ex-pallof-press": {
-      "name": "Pallof Press",
+      "name": "Pallof Press (Cable)",
       "text": "A static or resisted core exercise in which the trunk maintains its position against gravity or an external load."
     },
     "ex-pallof-press-resistance-band": {
@@ -699,7 +699,7 @@
       "text": "An exercise that brings the arms together in front of the chest in an arc, with the elbows kept slightly bent."
     },
     "ex-pendlay-row": {
-      "name": "Pendlay Row",
+      "name": "Pendlay Row (Barbell)",
       "text": "A pulling movement that brings resistance toward the torso as the elbows move backward."
     },
     "ex-pendulum-squat": {
@@ -739,7 +739,7 @@
       "text": "An elbow-bending exercise that brings the hands toward the shoulders against resistance."
     },
     "ex-pull-up": {
-      "name": "Pull Up",
+      "name": "Pull Up (Bodyweight)",
       "text": "A vertical pulling movement that brings the body toward an overhead grip, or an overhead handle toward the body."
     },
     "ex-pull-up-assisted": {
@@ -759,11 +759,11 @@
       "text": "An exercise that draws the upper arms down from an elevated position against resistance."
     },
     "ex-push-press": {
-      "name": "Push Press",
+      "name": "Push Press (Barbell)",
       "text": "An upper-body exercise that presses a load upward from shoulder height toward an overhead position."
     },
     "ex-push-up": {
-      "name": "Push Up",
+      "name": "Push Up (Bodyweight)",
       "text": "A bodyweight pressing exercise that lowers and raises the body by bending and straightening the elbows while supported on the hands."
     },
     "ex-push-up-weighted": {
@@ -795,11 +795,11 @@
       "text": "An exercise that opens the arms outward against resistance, moving them away from a position in front of the body."
     },
     "ex-reverse-grip-lat-pulldown": {
-      "name": "Reverse Grip Lat Pulldown",
+      "name": "Reverse Grip Lat Pulldown (Cable)",
       "text": "A vertical pulling movement that brings the body toward an overhead grip, or an overhead handle toward the body."
     },
     "ex-reverse-grip-tricep-pushdown": {
-      "name": "Reverse Grip Tricep Pushdown",
+      "name": "Reverse Grip Tricep Pushdown (Cable)",
       "text": "An exercise that straightens the elbows against resistance, moving the forearms away from the upper arms."
     },
     "ex-reverse-lunge-barbell": {
@@ -840,7 +840,7 @@
     },
     "ex-ring-dip": {
       "name": "Ring Dip",
-      "text": "A pressing exercise that lowers and raises the body, or moves a machine\u2019s handles, by bending and straightening the elbows with the arms alongside the torso."
+      "text": "A pressing exercise that lowers and raises the body, or moves a machine’s handles, by bending and straightening the elbows with the arms alongside the torso."
     },
     "ex-ring-push-up": {
       "name": "Ring Push Up",
@@ -851,7 +851,7 @@
       "text": "A pulling movement that brings resistance toward the torso as the elbows move backward."
     },
     "ex-romanian-deadlift": {
-      "name": "Romanian Deadlift",
+      "name": "Romanian Deadlift (Barbell)",
       "text": "A movement centered on bending at the hips and then extending them to return upright."
     },
     "ex-romanian-deadlift-dumbbell": {
@@ -867,11 +867,11 @@
       "text": "A movement centered on bending at the hips and then extending them to return upright."
     },
     "ex-rope-hammer-curl": {
-      "name": "Rope Hammer Curl",
+      "name": "Rope Hammer Curl (Cable)",
       "text": "An elbow-bending exercise that brings the hands toward the shoulders against resistance."
     },
     "ex-rope-tricep-pushdown": {
-      "name": "Rope Tricep Pushdown",
+      "name": "Rope Tricep Pushdown (Cable)",
       "text": "An exercise that straightens the elbows against resistance, moving the forearms away from the upper arms."
     },
     "ex-row-barbell": {
@@ -931,7 +931,7 @@
       "text": "A pulling movement that brings resistance toward the torso as the elbows move backward."
     },
     "ex-seated-calf-raise": {
-      "name": "Seated Calf Raise",
+      "name": "Seated Calf Raise (Machine)",
       "text": "An ankle-extension exercise that raises the heels, then lowers them back down."
     },
     "ex-seated-calf-raise-dumbbell": {
@@ -940,7 +940,7 @@
     },
     "ex-seated-dip-machine": {
       "name": "Seated Dip (Machine)",
-      "text": "A pressing exercise that lowers and raises the body, or moves a machine\u2019s handles, by bending and straightening the elbows with the arms alongside the torso."
+      "text": "A pressing exercise that lowers and raises the body, or moves a machine’s handles, by bending and straightening the elbows with the arms alongside the torso."
     },
     "ex-seated-hammer-curl-dumbbell": {
       "name": "Seated Hammer Curl (Dumbbell)",
@@ -951,7 +951,7 @@
       "text": "A shoulder exercise that raises the arms outward to the sides against resistance."
     },
     "ex-seated-leg-curl": {
-      "name": "Seated Leg Curl",
+      "name": "Seated Leg Curl (Machine)",
       "text": "An exercise that bends the knee against resistance, bringing the heel toward the back of the thigh."
     },
     "ex-seated-overhead-press-barbell": {
@@ -1043,7 +1043,7 @@
       "text": "A hip-driven swing performed while holding a kettlebell in one hand."
     },
     "ex-single-arm-lat-pulldown": {
-      "name": "Single Arm Lat Pulldown",
+      "name": "Single Arm Lat Pulldown (Cable)",
       "text": "A vertical pulling movement that brings the body toward an overhead grip, or an overhead handle toward the body."
     },
     "ex-single-arm-overhead-tricep-extension-cable": {
@@ -1067,7 +1067,7 @@
       "text": "An upper-body exercise that presses a load upward from shoulder height toward an overhead position."
     },
     "ex-single-arm-tricep-pushdown": {
-      "name": "Single Arm Tricep Pushdown",
+      "name": "Single Arm Tricep Pushdown (Cable)",
       "text": "An exercise that straightens the elbows against resistance, moving the forearms away from the upper arms."
     },
     "ex-single-leg-calf-press-leg-press": {
@@ -1075,23 +1075,23 @@
       "text": "An ankle-extension exercise that raises the heels, then lowers them back down."
     },
     "ex-single-leg-calf-raise": {
-      "name": "Single Leg Calf Raise",
+      "name": "Single Leg Calf Raise (Bodyweight)",
       "text": "An ankle-extension exercise that raises the heels, then lowers them back down."
     },
     "ex-single-leg-curl": {
-      "name": "Single Leg Curl",
+      "name": "Single Leg Curl (Machine)",
       "text": "An exercise that bends the knee against resistance, bringing the heel toward the back of the thigh."
     },
     "ex-single-leg-extension": {
-      "name": "Single Leg Extension",
+      "name": "Single Leg Extension (Machine)",
       "text": "An exercise that straightens the knee against resistance while the thigh stays relatively stationary."
     },
     "ex-single-leg-glute-bridge": {
-      "name": "Single Leg Glute Bridge",
+      "name": "Single Leg Glute Bridge (Bodyweight)",
       "text": "A hip-extension exercise in which the pelvis is raised and lowered while the upper body is supported."
     },
     "ex-single-leg-hip-thrust": {
-      "name": "Single Leg Hip Thrust",
+      "name": "Single Leg Hip Thrust (Bodyweight)",
       "text": "A hip-extension exercise in which the pelvis is raised and lowered while the upper body is supported."
     },
     "ex-single-leg-hip-thrust-dumbbell": {
@@ -1099,7 +1099,7 @@
       "text": "A hip-extension exercise in which the pelvis is raised and lowered while the upper body is supported."
     },
     "ex-single-leg-lying-leg-curl": {
-      "name": "Single Leg Lying Leg Curl",
+      "name": "Single Leg Lying Leg Curl (Machine)",
       "text": "An exercise that bends the knee against resistance, bringing the heel toward the back of the thigh."
     },
     "ex-single-leg-press": {
@@ -1115,7 +1115,7 @@
       "text": "A movement centered on bending at the hips and then extending them to return upright."
     },
     "ex-single-leg-seated-leg-curl": {
-      "name": "Single Leg Seated Leg Curl",
+      "name": "Single Leg Seated Leg Curl (Machine)",
       "text": "An exercise that bends the knee against resistance, bringing the heel toward the back of the thigh."
     },
     "ex-sissy-squat": {
@@ -1123,7 +1123,7 @@
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-sit-up": {
-      "name": "Sit Up",
+      "name": "Sit Up (Bodyweight)",
       "text": "A trunk-curling movement that brings the ribcage and pelvis closer together."
     },
     "ex-sit-up-weighted": {
@@ -1215,7 +1215,7 @@
       "text": "An ankle-extension exercise that raises the heels, then lowers them back down."
     },
     "ex-standing-leg-curl": {
-      "name": "Standing Leg Curl",
+      "name": "Standing Leg Curl (Machine)",
       "text": "An exercise that bends the knee against resistance, bringing the heel toward the back of the thigh."
     },
     "ex-stationary-bike": {
@@ -1235,15 +1235,15 @@
       "text": "A lower-body exercise performed with the feet in a split stance. The hips and knees bend to lower the body and straighten to raise it."
     },
     "ex-stiff-leg-deadlift": {
-      "name": "Stiff Leg Deadlift",
+      "name": "Stiff Leg Deadlift (Barbell)",
       "text": "A movement centered on bending at the hips and then extending them to return upright."
     },
     "ex-straight-arm-pulldown": {
-      "name": "Straight Arm Pulldown",
+      "name": "Straight Arm Pulldown (Cable)",
       "text": "An exercise that draws the upper arms down from an elevated position against resistance."
     },
     "ex-sumo-deadlift": {
-      "name": "Sumo Deadlift",
+      "name": "Sumo Deadlift (Barbell)",
       "text": "A movement centered on bending at the hips and then extending them to return upright."
     },
     "ex-swimming": {
@@ -1255,7 +1255,7 @@
       "text": "A pulling movement that brings resistance toward the torso as the elbows move backward."
     },
     "ex-tate-press": {
-      "name": "Tate Press",
+      "name": "Tate Press (Dumbbell)",
       "text": "An exercise that straightens the elbows against resistance, moving the forearms away from the upper arms."
     },
     "ex-thruster-dumbbell": {
@@ -1295,7 +1295,7 @@
       "text": "An exercise that straightens the elbows against resistance, moving the forearms away from the upper arms."
     },
     "ex-tricep-pushdown": {
-      "name": "Tricep Pushdown",
+      "name": "Tricep Pushdown (Cable)",
       "text": "An exercise that straightens the elbows against resistance, moving the forearms away from the upper arms."
     },
     "ex-underhand-barbell-row": {
@@ -1363,12 +1363,44 @@
       "text": "An exercise that bends the wrist toward the palm side of the forearm against resistance."
     },
     "ex-zercher-squat": {
-      "name": "Zercher Squat",
+      "name": "Zercher Squat (Barbell)",
       "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
     },
     "ex-zottman-curl": {
-      "name": "Zottman Curl",
+      "name": "Zottman Curl (Dumbbell)",
       "text": "An elbow-bending exercise that brings the hands toward the shoulders against resistance."
+    },
+    "ex-romanian-deadlift-trap-bar": {
+      "name": "Romanian Deadlift (Trap Bar)",
+      "text": "A hip hinge from standing with the lifter inside a trap bar. The bar lowers as the hips move back, then returns to standing."
+    },
+    "ex-romanian-deadlift-cable": {
+      "name": "Romanian Deadlift (Cable)",
+      "text": "A hip hinge facing a low pulley. The cable attachment stays in front of the legs as the hips move back and forward."
+    },
+    "ex-bulgarian-split-squat-barbell": {
+      "name": "Bulgarian Split Squat (Barbell)",
+      "text": "A split squat with the rear foot elevated and a barbell across the upper back."
+    },
+    "ex-lunge-barbell": {
+      "name": "Lunge (Barbell)",
+      "text": "A forward step into a lunge with a barbell across the upper back, followed by a return to the starting stance."
+    },
+    "ex-preacher-curl-barbell": {
+      "name": "Preacher Curl (Barbell)",
+      "text": "An elbow curl with a straight barbell and the upper arms supported by a preacher pad."
+    },
+    "ex-skull-crusher-barbell": {
+      "name": "Skull Crusher (Barbell)",
+      "text": "A lying elbow extension with a straight barbell. The bar lowers toward the head and rises as the elbows straighten."
+    },
+    "ex-single-arm-row-dumbbell": {
+      "name": "Single Arm Row (Dumbbell)",
+      "text": "A row performed one arm at a time, pulling a dumbbell toward the torso with the upper body inclined."
+    },
+    "ex-overhead-press-cable": {
+      "name": "Overhead Press (Cable)",
+      "text": "An overhead press against cable resistance, moving the handle or bar from shoulder level to overhead."
     }
   },
   "families": {
@@ -1383,8 +1415,8 @@
     "hip_thrust": "A hip-extension exercise in which the pelvis is raised and lowered while the upper body is supported.",
     "knee_extension": "An exercise that straightens the knee against resistance while the thigh stays relatively stationary.",
     "leg_curl": "An exercise that bends the knee against resistance, bringing the heel toward the back of the thigh.",
-    "hip_abduction": "An exercise that moves the leg outward, away from the body\u2019s midline, against resistance.",
-    "hip_adduction": "An exercise that draws the leg inward toward the body\u2019s midline against resistance.",
+    "hip_abduction": "An exercise that moves the leg outward, away from the body’s midline, against resistance.",
+    "hip_adduction": "An exercise that draws the leg inward toward the body’s midline against resistance.",
     "calf_raise": "An ankle-extension exercise that raises the heels, then lowers them back down.",
     "shoulder_raise": "An exercise that raises the arms against resistance through movement at the shoulders.",
     "chest_fly": "An exercise that brings the arms together in front of the chest in an arc, with the elbows kept slightly bent.",

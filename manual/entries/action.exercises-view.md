@@ -7,4 +7,4 @@ location: "Exercises → Exercise Collections"
 ---
 # Choose an Exercises view
 
-Exercise Library keeps the existing search and filters. Exercise Collections opens cards for Calisthenics, Plyometrics, HIIT, Powerlifting, Olympic lifting, Bodybuilding and Cardio. Switching views preserves your library filters; it does not change exercise records.
+Exercise Library keeps the existing search and filters. Exercise Collections opens cards for Calisthenics, Plyometrics, HIIT, Powerlifting, Olympic lifting and Cardio. Switch back to Exercise Library to find exercises outside these collections. Switching views preserves your library filters and exercise records.

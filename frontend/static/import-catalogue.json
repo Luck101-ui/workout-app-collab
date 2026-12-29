@@ -69,7 +69,12 @@
     "Box Jump Height": "Box Jump",
     "Box Jump Hieght": "Box Jump"
   },
-  "matcher_version": "strong-matcher-3",
+  "matcher_version": "strong-matcher-4",
+  "strong_ambiguous_historical": [
+    "Bulgarian Split Squat", "Crunch", "Face Pull", "Front Squat",
+    "Glute Bridge", "Goblet Squat", "Lat Pulldown", "Lateral Raise",
+    "Pallof Press", "Romanian Deadlift", "Seated Calf Raise", "Single Leg Hip Thrust"
+  ],
   "strong_matching": [
     {
       "aliases": [

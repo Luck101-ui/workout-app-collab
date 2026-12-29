@@ -28,17 +28,22 @@ async function open(t,data=reference){
   t.after(()=>driver.close());
   await migrate(driver,migrations);
   await driver.execute(seed);
-  assert.equal(await installExerciseIdentity(driver,data),true);
+  // The installer must not conceal an incomplete clean SQL seed.
+  assert.equal((await driver.query('SELECT count(*) AS n FROM exercises'))[0].n,web.length);
+  assert.equal(await installExerciseIdentity(driver,data,Identity),true);
   const repo=new Repository(driver);
   await repo.init();
   return repo;
 }
 const keys=roles=>(roles||[]).map(r=>r.muscle+':'+r.role).sort();
 function parity(state){
-  assert.equal(state.exercises.length,348);
+  assert.equal(state.exercises.length,356);
   let entries=0,suggestions=0;
   for(const source of web){
     const e=get(state,source.id);
+    for(const field of ['name','category','body_part','measurement','notes','archived'])
+      assert.equal(e[field],source[field],e.id+' '+field);
+    assert.equal(e.version,additions.has(e.id)?null:1,e.id);
     assert.equal(Object.hasOwn(e,'movement_family'),false,e.id);
     assert.deepEqual(Classification.movement(e),Classification.movement(source),e.id);
     if(Classification.movement(e).source==='suggested')suggestions++;
@@ -46,7 +51,7 @@ function parity(state){
     assert.deepEqual(Planner.rolesInfo(e),Planner.rolesInfo(source),e.id);
     if(source.muscle_roles)entries+=Planner.rolesInfo(e).roles.length;
   }
-  assert.equal(suggestions,326);
+  assert.equal(suggestions,334);
   assert.equal(entries,531);
   assert.equal(state.exercises.filter(e=>e.muscle_attribution).length,10);
 }
@@ -57,14 +62,14 @@ test('fresh native library and all saved role keys match the web seed across a s
   parity(repo.state);
   const mappings=await driver.query('SELECT * FROM muscle_map_targets ORDER BY map_id,scope,target_id,role');
   const reviewed=repo.state.exercises.filter(e=>e.muscle_attribution);
-  assert.equal((await driver.query('SELECT * FROM exercise_catalogue')).length,348);
+  assert.equal((await driver.query('SELECT * FROM exercise_catalogue')).length,356);
   assert.equal((await driver.query('SELECT * FROM exercise_families')).length,124);
   assert.equal((await driver.query('SELECT * FROM exercise_implements')).length,33);
   assert.equal((await driver.query('SELECT * FROM exercise_aliases')).length,reference.aliases.length);
-  assert.equal((await driver.query("SELECT * FROM exercise_catalogue WHERE family_id='romanian_deadlift'")).length,6);
+  assert.equal((await driver.query("SELECT * FROM exercise_catalogue WHERE family_id='romanian_deadlift'")).length,8);
   await repo.transact(s=>{s.gyms=[{id:'test',name:'New test gym',version:1}];});
   await migrate(driver,migrations);
-  assert.equal(await installExerciseIdentity(driver,reference),false);
+  assert.equal(await installExerciseIdentity(driver,reference,Identity),false);
   const reopened=await new Repository(driver).init();
   parity(reopened);
   assert.deepEqual(reopened.exercises.filter(e=>e.muscle_attribution),reviewed);
@@ -72,12 +77,28 @@ test('fresh native library and all saved role keys match the web seed across a s
   assert.ok((await repo.integrity()).ok);
 });
 
+// Reconstitute the original catalogue in a disposable profile without storing
+// a second copy of all seed, muscle and mapping rows.
+const additions=new Set([
+  'ex-romanian-deadlift-trap-bar','ex-romanian-deadlift-cable','ex-bulgarian-split-squat-barbell','ex-lunge-barbell',
+  'ex-preacher-curl-barbell','ex-skull-crusher-barbell','ex-single-arm-row-dumbbell','ex-overhead-press-cable'
+]);
+const previousLabels=new Map(reference.aliases.filter(a=>a.scope==='historical').map(a=>[a.exercise_id,a.label]));
+async function seedOriginalLibrary(driver){
+  await driver.execute(seed);
+  await driver.batch([
+    ...[...additions].map(key=>({statement:'DELETE FROM exercises WHERE exercise_id=?',values:[key]})),
+    ...[...previousLabels].map(([key,label])=>({statement:'UPDATE exercises SET name=? WHERE exercise_id=?',values:[label,key]}))
+  ]);
+  assert.equal((await driver.query('SELECT count(*) AS n FROM exercises'))[0].n,348);
+}
+
 test('v6 upgrade recovers only pristine defaults, preserving historical snapshots, edits, queues and reviews',async t=>{
   const driver=new NodeDriver();
   t.after(()=>driver.close());
   const old=migrations.slice(0,6),upgrade=migrations[6];
   await migrate(driver,old);
-  await driver.execute(seed);
+  await seedOriginalLibrary(driver);
   await driver.execute(
     "INSERT INTO users (user_id,display_name) VALUES ('profile','Testing');"+
     "INSERT INTO devices VALUES ('device','profile','test','2026-12-01');"+
@@ -95,10 +116,13 @@ test('v6 upgrade recovers only pristine defaults, preserving historical snapshot
   await assert.rejects(migrate(driver,[{...upgrade,sql:upgrade.sql+'SELECT * FROM missing_test_table;'}]),/missing_test_table/);
   assert.equal((await driver.query("PRAGMA table_info(exercises)")).some(r=>r.name==='movement_present'),false);
   await migrate(driver,migrations);
-  await installExerciseIdentity(driver,reference);
+  await installExerciseIdentity(driver,reference,Identity);
   await migrate(driver,migrations);
-  assert.equal(await installExerciseIdentity(driver,reference),false);
+  assert.equal(await installExerciseIdentity(driver,reference,Identity),false);
   const repo=new Repository(driver),state=await repo.init();
+  assert.equal(get(state).name,'Romanian Deadlift');
+  assert.equal(get({exercises:Identity.libraryRows(state.exercises)}).name,'Romanian Deadlift (Barbell)');
+  assert.equal(state.exercises.length,356);
   assert.equal(Classification.movement(get(state)).source,'suggested');
   assert.equal(get(state,id+'-kettlebell').movement_family,'hip_hinge');
   assert.equal(get(state,id+'-dumbbell').movement_family,null);
@@ -141,7 +165,7 @@ test('atomic reference upgrades and retries keep user labels separate from names
   const invalid={...edition,aliases:[...edition.aliases,alias('display','No parent','unknown')]};
   await assert.rejects(installExerciseIdentity(repo.driver,invalid),/FOREIGN KEY/);
   assert.equal(await installExerciseIdentity(repo.driver,reference),false);
-  assert.equal((await repo.driver.query('SELECT * FROM exercise_catalogue')).length,348);
+  assert.equal((await repo.driver.query('SELECT * FROM exercise_catalogue')).length,356);
   assert.equal(await installExerciseIdentity(repo.driver,edition),true);
   assert.equal(await installExerciseIdentity(repo.driver,edition),false);
   const matches=await repo.driver.query("SELECT exercise_id FROM exercise_aliases WHERE lookup_key='shared hinge' AND scope='search'");
@@ -174,8 +198,74 @@ test('transfers keep dormant choices tied to the original ID and reject overwrit
   await repo.importState(incoming);
   const reopened=await repo.load();
   assert.deepEqual(reopened.exercise_display_labels,backup.exercise_display_labels);
-  assert.equal((await repo.driver.query('SELECT * FROM exercise_catalogue')).length,348);
+  assert.equal((await repo.driver.query('SELECT * FROM exercise_catalogue')).length,356);
   assert.throws(()=>prepareBackupImport(reopened,backup),/already has personal data/);
   assert.throws(()=>prepareBackupImport(emptyState(),{...backup,exercise_display_labels:{[id]:42}}),/Invalid exercise display labels/);
+  assert.ok((await repo.integrity()).ok);
+});
+
+test('edition 2 upgrades a populated offline profile once, preserving competing custom IDs and archived names',async t=>{
+  const driver=new NodeDriver();
+  t.after(()=>driver.close());
+  await migrate(driver,migrations);
+  await seedOriginalLibrary(driver);
+  const original={...reference,version:1,aliases:[],exercises:reference.exercises.filter(e=>!additions.has(e.id))
+    .map(e=>({...e,name:previousLabels.get(e.id)??e.name}))};
+  await installExerciseIdentity(driver,original);
+  const repo=new Repository(driver);
+  await repo.init();
+  await repo.transact(s=>{
+    const hinge=get(s);
+    hinge.movement_family=null;
+    hinge.disciplines=[];
+    hinge.notes='Private notes';
+    s.outbox=[{op_id:'pending',kind:'exercise',base_version:1,entity:structuredClone(hinge)}];
+    s.templates=[{id:'t',name:'Template',exercises:[{id:'slot',exercise_id:id,name:hinge.name,sets:[]}]}];
+    s.exercises.push(
+      {id:'import-1',name:'Preacher Curl - BARBELL',category:'Barbell',body_part:'Arms',measurement:'weight_reps'},
+      {id:'archived-1',name:'Lunge (Barbell)',archived:true,category:'Barbell',body_part:'Legs',measurement:'weight_reps'},
+      {id:'ex-romanian-deadlift-cable',name:'Custom hinge',category:'Other',body_part:'Legs',measurement:'reps'}
+    );
+  });
+  const before=await repo.load();
+  await driver.execute("CREATE TRIGGER interrupt_install BEFORE INSERT ON exercises WHEN NEW.exercise_id='ex-skull-crusher-barbell' BEGIN SELECT RAISE(ABORT,'simulated interruption'); END;");
+  await assert.rejects(installExerciseIdentity(driver,reference,Identity),/simulated interruption/);
+  assert.deepEqual(await repo.load(),before);
+  assert.equal((await driver.query('SELECT version FROM exercise_catalogue_version'))[0].version,1);
+  await driver.execute('DROP TRIGGER interrupt_install;');
+  assert.equal(await installExerciseIdentity(driver,reference,Identity),true);
+  const after=await new Repository(driver).init();
+  assert.equal(after.exercises.length,before.exercises.length+5);
+  for(const old of before.exercises)assert.deepEqual(get(after,old.id),old);
+  assert.equal(get(after,'ex-preacher-curl-barbell'),undefined);
+  assert.equal(get(after,'ex-lunge-barbell'),undefined);
+  assert.equal(get(after,'ex-romanian-deadlift-cable').name,'Custom hinge');
+  assert.equal(get(after,'ex-romanian-deadlift-trap-bar').version,null);
+  assert.deepEqual(after.outbox,before.outbox);
+  assert.deepEqual(after.templates,before.templates);
+  assert.equal(get(after).movement_family,null);
+  assert.deepEqual(get(after).disciplines,[]);
+  assert.equal(await installExerciseIdentity(driver,reference,Identity),false);
+  assert.deepEqual(await repo.load(),after);
+  assert.ok((await repo.integrity()).ok);
+});
+
+test('a legacy backup on a fresh profile restores missing additions without renaming or duplicating imports',async t=>{
+  const repo=await open(t);
+  const backup={...emptyState(),format:'workout-device-backup-v1',exercises:[
+    {...get(repo.state),name:'Romanian Deadlift',movement_family:null},
+    {...get(repo.state,'ex-overhead-press-cable'),id:'previously-imported'}
+  ]};
+  const next=prepareBackupImport(repo.state,backup,Identity);
+  assert.equal(backup.exercises.length,2);
+  await repo.importState(next);
+  const restored=await repo.load();
+  assert.equal(restored.exercises.length,9);
+  assert.equal(get(restored).name,'Romanian Deadlift');
+  assert.equal(get(restored).movement_family,null);
+  assert.equal(get(restored,'ex-overhead-press-cable'),undefined);
+  assert.equal(get(restored,'previously-imported').name,'Overhead Press (Cable)');
+  assert.equal(get(restored,'ex-lunge-barbell').version,null);
+  assert.equal(restored.outbox.length,0);
   assert.ok((await repo.integrity()).ok);
 });

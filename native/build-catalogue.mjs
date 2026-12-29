@@ -7,7 +7,8 @@ for(const {name}of database.prepare("SELECT name FROM sqlite_master WHERE type='
 const loaded=new Decoder(rows).decode(rows.users[0].user_id).state;
 const maps=new Map(loaded.exercises.map(e=>[e.id,e]));
 const state=emptyState(),seeds=JSON.parse(await readFile('seed_exercises.json','utf8'));
-state.exercises=seeds.map(seed=>{const e=maps.get(seed.id);const attribution=e?.muscle_attribution?structuredClone(e.muscle_attribution):null;if(attribution)delete attribution.setup_resolution;return{...seed,version:1,updated_at:null,muscle_roles:e?.muscle_roles??null,muscle_attribution:attribution,default_setup:null,mapping_review:null,setup_mappings:[],mapping_history:[]};});
+const additions=new Set(JSON.parse(await readFile('database/seeds/exercise_additions.json','utf8')));
+state.exercises=seeds.map(seed=>{const e=maps.get(seed.id);const attribution=e?.muscle_attribution?structuredClone(e.muscle_attribution):null;if(attribution)delete attribution.setup_resolution;return{...seed,version:additions.has(seed.id)?null:1,updated_at:null,muscle_roles:e?.muscle_roles??null,muscle_attribution:attribution,default_setup:null,mapping_review:null,setup_mappings:[],mapping_history:[]};});
 const encoded=new Encoder({userId:'unused',references:Object.fromEntries(['body_parts','exercise_categories','measurement_types','anatomical_targets','muscle_roles','stimulus_types'].map(k=>[k,rows[k]]))}).encode(state);
 const allowed=new Set(['body_parts','exercise_categories','measurement_types','anatomical_targets','muscle_roles','stimulus_types','muscle_maps','muscle_map_targets','muscle_map_emphasis','emphasis_comparisons','emphasis_evidence','muscle_map_assumptions','exercises','native_identifiers']);
 const quote=value=>value==null?'NULL':typeof value==='number'?String(value):"'"+String(value).replaceAll("'","''")+"'";

@@ -18,7 +18,29 @@ function catalogueRows(data) {
   return rows;
 }
 
-export async function installExerciseIdentity(driver,data){
+// These are new, unedited local entries. Until a sync supplies the same ID,
+// their first edit must use base version zero even on an older server. In
+// SQLite null represents this state (positive versions belong to the server).
+export function localAdditions(identity,exercises){
+  return identity.missingAdditions(exercises).map(e=>({...e,version:null,updated_at:null}));
+}
+
+async function installAdditions(driver,identity){
+  const current=await driver.query('SELECT exercise_id AS id,name FROM exercises WHERE version_id IS NULL');
+  const additions=localAdditions(identity,current);
+  if(!additions.length)return;
+  const rows=[];
+  for(const e of additions){
+    // A transferred or minimal profile may lack category reference rows.
+    for(const [table,field] of [['body_parts','body_part'],['exercise_categories','category'],['measurement_types','measurement']])
+      rows.push({statement:'INSERT OR IGNORE INTO '+table+' ('+field+') VALUES (?)',values:[e[field]]});
+    rows.push({statement:'INSERT INTO exercises (exercise_id,name,body_part,category,measurement,notes,version) VALUES (?,?,?,?,?,?,?)',
+      values:[e.id,e.name,e.body_part,e.category,e.measurement,e.notes,e.version]});
+  }
+  await driver.batch(rows);
+}
+
+export async function installExerciseIdentity(driver,data,identity){
   if(data?.schema!==1||!Number.isSafeInteger(data.version)||data.version<1||
     !['families','equipment','exercises','aliases'].every(k=>Array.isArray(data[k]))||!data.exercises.length)
     throw Error('Invalid exercise catalogue');
@@ -35,9 +57,15 @@ export async function installExerciseIdentity(driver,data){
         // All edits, custom exercises and queued or historical rows retain nulls.
         await driver.execute(
           'UPDATE exercises SET movement_present=CASE WHEN EXISTS ('+
-          'SELECT 1 FROM exercise_catalogue c WHERE c.exercise_id=exercises.exercise_id AND c.canonical_name=exercises.name '+
+          'SELECT 1 FROM exercise_catalogue c WHERE c.exercise_id=exercises.exercise_id '+
+          'AND (c.canonical_name=exercises.name OR EXISTS (SELECT 1 FROM exercise_aliases h '+
+          "WHERE h.exercise_id=c.exercise_id AND h.scope='historical' AND h.label=exercises.name)) "+
           'AND c.category=exercises.category AND c.measurement=exercises.measurement) THEN 0 ELSE 1 END WHERE movement_present=2;'
         );
+      }
+      if(data.version>=2&&(previous??0)<2){
+        if(identity?.catalogue?.version!==data.version)throw Error('Exercise package and reference versions differ.');
+        await installAdditions(driver,identity);
       }
       await driver.batch([{statement:'INSERT OR REPLACE INTO exercise_catalogue_version (singleton,version) VALUES (1,?)',values:[data.version]}]);
       if((await driver.query('PRAGMA foreign_key_check')).length)throw Error('Invalid exercise catalogue references');

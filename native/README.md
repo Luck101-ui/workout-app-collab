@@ -2,6 +2,14 @@
 
 From the repository root use npm ci, npm run build, npx cap sync ios and npm run test:native. Use Xcode 27 with the iOS platform and open ios/App/App.xcodeproj, scheme App. Android is a scaffold. The native app does not need a server to record workouts.
 
+## Offline exercise catalogue
+
+The [reviewed SQL seed](../database/seeds/catalogue.sql) supplies 356 exercises to a fresh profile. The [catalogue edition](../database/README.md#supplied-exercise-identity) is separate from the native schema version. Edition 2 uses schema 7. When an existing profile first receives this edition, the app installs the supplied references and any missing members of the [eight additions](../database/seeds/exercise_additions.json) in a single transaction. A matching ID or normalised title, including an archived one, blocks that addition. A first transfer from an older backup applies the same rule.
+
+The library projects equipment qualifiers for recognised historical names. Saved exercise names, past sets and queued changes keep their original text. New local variants have a null SQLite version until edited or supplied by sync. Installing them adds no pending operations. Their first edit uses base version zero on a service without those IDs. If an upgrade fails, retain the profile and retry with the matching package. Do not replace the profile with the clean seed.
+
+Run `node --test native/tests/exercise-identity.test.mjs` against the supplied files to test fresh profiles, upgrades, rollback and transfers with disposable databases. The packaged store tests in `npm run test:native` also check reconnecting to an earlier library.
+
 ## Unsigned verification
 
 ```sh

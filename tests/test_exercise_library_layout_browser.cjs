@@ -24,6 +24,15 @@ const pw=require('playwright');
   await search().fill('press');assert.equal(await create.count(),0);
   await search().fill('');
   const fullCount=await p.locator('.library-group .exercise-row').count();
+  assert.equal(fullCount,356);
+  await search().fill('Romanian Deadlift');
+  const rdls=p.locator('.library-group .exercise-row');
+  assert.equal(await rdls.count(),8);
+  for(const label of ['Barbell','Trap Bar','Cable','Smith Machine','Dumbbell','Kettlebell']){
+    const row=rdls.filter({hasText:'Romanian Deadlift ('+label+')'}).first();
+    assert.equal((await row.locator('.exercise-equipment').textContent()).trim(),'('+label+')');
+  }
+  await search().fill('');
   const quickBody=()=>p.locator('#app [data-focus="library-quick-body"]'),performed=()=>p.getByRole('button',{name:'Previously performed',exact:true});
   assert.equal(await performed().getAttribute('aria-pressed'),'false');assert.equal(await quickBody().locator('option:checked').innerText(),'All regions');
   await quickBody().focus();await quickBody().selectOption('Chest');assert(await quickBody().evaluate(e=>e===document.activeElement));

@@ -6,6 +6,7 @@ component owns its SQLite file; other components may open it read-only.
 from __future__ import annotations
 
 from attribution import load_catalogue, load_proposals, proposal_roles
+from catalogue_additions import ADDITION_IDS, normalised_name
 
 import hashlib
 import json
@@ -954,8 +955,13 @@ class Database:
             if seed_path is not False:
                 seed_path = Path(seed_path or Path(__file__).with_name("seed_exercises.json"))
                 seeds = json.loads(seed_path.read_text(encoding="utf-8"))
+                # Never replace a custom or imported variant, even when archived.
+                # A title collision is reason to skip an addition, never to merge IDs.
+                existing_names = {normalised_name(row[0]) for row in con.execute("SELECT name FROM exercises")}
                 for seed in seeds:
                     record = validate_entity("exercise", seed)
+                    if record["id"] in ADDITION_IDS and normalised_name(record["name"]) in existing_names:
+                        continue
                     if con.execute("SELECT 1 FROM exercises WHERE id=?", (record["id"],)).fetchone() is None:
                         record.update(version=1, updated_at=now_iso())
                         self._write(con, "exercise", record)

@@ -26,7 +26,7 @@ In the web app, open Settings → Data & sync → Update App to retry a failed u
 
 ## Development workflow
 
-The [exercise identity catalogue](database/README.md#supplied-exercise-identity) links supplied exercises to families and equipment offline. Edition 1 preserves existing exercise names. The alias list is empty until reviewed names are added.
+The [exercise identity catalogue](database/README.md#supplied-exercise-identity) links 356 exercises to families and equipment offline. Equipment labels distinguish variations such as Romanian Deadlift (Barbell), (Cable) and (Trap Bar). Older workout names and personal edits stay intact. Six built-in collections remain. Bodybuilding is still available as a training goal. The 66 historical labels protect existing exercise records. They do not populate the optional display menu.
 
 Use `npm run build:web` for a browser preview and `npm run test:web` for focused checks. The [release policy](SOURCE_CONTROL.md) makes the web app the default destination during owner-authorized tasks. Updating Workout Local requires a separate request. A browser update does not sync workouts with the iPhone database.
 

@@ -10,7 +10,7 @@
   },
   {
     "id": "ex-abdominal-crunch",
-    "name": "Abdominal Crunch",
+    "name": "Abdominal Crunch (Machine)",
     "body_part": "Core",
     "category": "Machine",
     "measurement": "weight_reps",
@@ -70,7 +70,7 @@
   },
   {
     "id": "ex-around-the-world",
-    "name": "Around the World",
+    "name": "Around the World (Dumbbell)",
     "body_part": "Chest",
     "category": "Dumbbell",
     "measurement": "weight_reps",
@@ -170,7 +170,7 @@
   },
   {
     "id": "ex-bench-dip",
-    "name": "Bench Dip",
+    "name": "Bench Dip (Bodyweight)",
     "body_part": "Arms",
     "category": "Bodyweight",
     "measurement": "reps",
@@ -353,7 +353,7 @@
   },
   {
     "id": "ex-box-squat",
-    "name": "Box Squat",
+    "name": "Box Squat (Barbell)",
     "body_part": "Legs",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -372,7 +372,7 @@
   },
   {
     "id": "ex-bulgarian-split-squat",
-    "name": "Bulgarian Split Squat",
+    "name": "Bulgarian Split Squat (Dumbbell)",
     "body_part": "Legs",
     "category": "Dumbbell",
     "measurement": "weight_reps",
@@ -727,7 +727,7 @@
   },
   {
     "id": "ex-chin-up",
-    "name": "Chin Up",
+    "name": "Chin Up (Bodyweight)",
     "body_part": "Back",
     "category": "Bodyweight",
     "measurement": "reps",
@@ -783,7 +783,7 @@
   },
   {
     "id": "ex-clean",
-    "name": "Clean",
+    "name": "Clean (Barbell)",
     "body_part": "Full Body",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -792,7 +792,7 @@
   },
   {
     "id": "ex-clean-and-jerk",
-    "name": "Clean and Jerk",
+    "name": "Clean and Jerk (Barbell)",
     "body_part": "Full Body",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -801,7 +801,7 @@
   },
   {
     "id": "ex-close-grip-bench-press",
-    "name": "Close Grip Bench Press",
+    "name": "Close Grip Bench Press (Barbell)",
     "body_part": "Arms",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -843,7 +843,7 @@
   },
   {
     "id": "ex-close-grip-lat-pulldown",
-    "name": "Close Grip Lat Pulldown",
+    "name": "Close Grip Lat Pulldown (Cable)",
     "body_part": "Back",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -912,7 +912,7 @@
   },
   {
     "id": "ex-concentration-curl",
-    "name": "Concentration Curl",
+    "name": "Concentration Curl (Dumbbell)",
     "body_part": "Arms",
     "category": "Dumbbell",
     "measurement": "weight_reps",
@@ -950,7 +950,7 @@
   },
   {
     "id": "ex-cross-body-hammer-curl",
-    "name": "Cross Body Hammer Curl",
+    "name": "Cross Body Hammer Curl (Dumbbell)",
     "body_part": "Arms",
     "category": "Dumbbell",
     "measurement": "weight_reps",
@@ -984,7 +984,7 @@
   },
   {
     "id": "ex-crunch",
-    "name": "Crunch",
+    "name": "Crunch (Bodyweight)",
     "body_part": "Core",
     "category": "Bodyweight",
     "measurement": "reps",
@@ -1224,7 +1224,7 @@
   },
   {
     "id": "ex-dip",
-    "name": "Dip",
+    "name": "Dip (Bodyweight)",
     "body_part": "Chest",
     "category": "Bodyweight",
     "measurement": "reps",
@@ -1346,7 +1346,7 @@
   },
   {
     "id": "ex-face-pull",
-    "name": "Face Pull",
+    "name": "Face Pull (Cable)",
     "body_part": "Shoulders",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -1480,7 +1480,7 @@
   },
   {
     "id": "ex-front-squat",
-    "name": "Front Squat",
+    "name": "Front Squat (Barbell)",
     "body_part": "Legs",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -1527,7 +1527,7 @@
   },
   {
     "id": "ex-glute-bridge",
-    "name": "Glute Bridge",
+    "name": "Glute Bridge (Bodyweight)",
     "body_part": "Legs",
     "category": "Bodyweight",
     "measurement": "reps",
@@ -1614,7 +1614,7 @@
   },
   {
     "id": "ex-goblet-squat",
-    "name": "Goblet Squat",
+    "name": "Goblet Squat (Dumbbell)",
     "body_part": "Legs",
     "category": "Dumbbell",
     "measurement": "weight_reps",
@@ -1646,7 +1646,7 @@
   },
   {
     "id": "ex-good-morning",
-    "name": "Good Morning",
+    "name": "Good Morning (Barbell)",
     "body_part": "Legs",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -1665,7 +1665,7 @@
   },
   {
     "id": "ex-hack-squat",
-    "name": "Hack Squat",
+    "name": "Hack Squat (Machine)",
     "body_part": "Legs",
     "category": "Machine",
     "measurement": "weight_reps",
@@ -1684,7 +1684,7 @@
   },
   {
     "id": "ex-half-kneeling-pallof-press",
-    "name": "Half Kneeling Pallof Press",
+    "name": "Half Kneeling Pallof Press (Cable)",
     "body_part": "Core",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -1699,7 +1699,7 @@
   },
   {
     "id": "ex-hammer-curl",
-    "name": "Hammer Curl",
+    "name": "Hammer Curl (Dumbbell)",
     "body_part": "Arms",
     "category": "Dumbbell",
     "measurement": "weight_reps",
@@ -1766,7 +1766,7 @@
   },
   {
     "id": "ex-heel-elevated-goblet-squat",
-    "name": "Heel Elevated Goblet Squat",
+    "name": "Heel Elevated Goblet Squat (Dumbbell)",
     "body_part": "Legs",
     "category": "Dumbbell",
     "measurement": "weight_reps",
@@ -1800,7 +1800,7 @@
   },
   {
     "id": "ex-high-bar-back-squat",
-    "name": "High Bar Back Squat",
+    "name": "High Bar Back Squat (Barbell)",
     "body_part": "Legs",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -2199,7 +2199,7 @@
   },
   {
     "id": "ex-jerk",
-    "name": "Jerk",
+    "name": "Jerk (Barbell)",
     "body_part": "Full Body",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -2208,7 +2208,7 @@
   },
   {
     "id": "ex-jm-press",
-    "name": "JM Press",
+    "name": "JM Press (Barbell)",
     "body_part": "Arms",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -2342,7 +2342,7 @@
   },
   {
     "id": "ex-lat-pulldown",
-    "name": "Lat Pulldown",
+    "name": "Lat Pulldown (Cable)",
     "body_part": "Back",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -2431,7 +2431,7 @@
   },
   {
     "id": "ex-lateral-raise",
-    "name": "Lateral Raise",
+    "name": "Lateral Raise (Dumbbell)",
     "body_part": "Shoulders",
     "category": "Dumbbell",
     "measurement": "weight_reps",
@@ -2485,7 +2485,7 @@
   },
   {
     "id": "ex-leg-curl",
-    "name": "Leg Curl",
+    "name": "Leg Curl (Machine)",
     "body_part": "Legs",
     "category": "Machine",
     "measurement": "weight_reps",
@@ -2494,7 +2494,7 @@
   },
   {
     "id": "ex-leg-extension",
-    "name": "Leg Extension",
+    "name": "Leg Extension (Machine)",
     "body_part": "Legs",
     "category": "Machine",
     "measurement": "weight_reps",
@@ -2512,7 +2512,7 @@
   },
   {
     "id": "ex-low-bar-back-squat",
-    "name": "Low Bar Back Squat",
+    "name": "Low Bar Back Squat (Barbell)",
     "body_part": "Legs",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -2589,7 +2589,7 @@
   },
   {
     "id": "ex-lying-leg-curl",
-    "name": "Lying Leg Curl",
+    "name": "Lying Leg Curl (Machine)",
     "body_part": "Legs",
     "category": "Machine",
     "measurement": "weight_reps",
@@ -2699,7 +2699,7 @@
   },
   {
     "id": "ex-neutral-grip-lat-pulldown",
-    "name": "Neutral Grip Lat Pulldown",
+    "name": "Neutral Grip Lat Pulldown (Cable)",
     "body_part": "Back",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -2788,7 +2788,7 @@
   },
   {
     "id": "ex-pallof-press",
-    "name": "Pallof Press",
+    "name": "Pallof Press (Cable)",
     "body_part": "Core",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -2833,7 +2833,7 @@
   },
   {
     "id": "ex-pendlay-row",
-    "name": "Pendlay Row",
+    "name": "Pendlay Row (Barbell)",
     "body_part": "Back",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -2941,7 +2941,7 @@
   },
   {
     "id": "ex-power-clean",
-    "name": "Power Clean",
+    "name": "Power Clean (Barbell)",
     "body_part": "Full Body",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -2950,7 +2950,7 @@
   },
   {
     "id": "ex-power-snatch",
-    "name": "Power Snatch",
+    "name": "Power Snatch (Barbell)",
     "body_part": "Full Body",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -3035,7 +3035,7 @@
   },
   {
     "id": "ex-pull-up",
-    "name": "Pull Up",
+    "name": "Pull Up (Bodyweight)",
     "body_part": "Back",
     "category": "Bodyweight",
     "measurement": "reps",
@@ -3096,7 +3096,7 @@
   },
   {
     "id": "ex-push-press",
-    "name": "Push Press",
+    "name": "Push Press (Barbell)",
     "body_part": "Shoulders",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -3119,7 +3119,7 @@
   },
   {
     "id": "ex-push-up",
-    "name": "Push Up",
+    "name": "Push Up (Bodyweight)",
     "body_part": "Chest",
     "category": "Bodyweight",
     "measurement": "reps",
@@ -3261,7 +3261,7 @@
   },
   {
     "id": "ex-reverse-grip-lat-pulldown",
-    "name": "Reverse Grip Lat Pulldown",
+    "name": "Reverse Grip Lat Pulldown (Cable)",
     "body_part": "Back",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -3284,7 +3284,7 @@
   },
   {
     "id": "ex-reverse-grip-tricep-pushdown",
-    "name": "Reverse Grip Tricep Pushdown",
+    "name": "Reverse Grip Tricep Pushdown (Cable)",
     "body_part": "Arms",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -3527,7 +3527,7 @@
   },
   {
     "id": "ex-romanian-deadlift",
-    "name": "Romanian Deadlift",
+    "name": "Romanian Deadlift (Barbell)",
     "body_part": "Legs",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -3593,7 +3593,7 @@
   },
   {
     "id": "ex-rope-hammer-curl",
-    "name": "Rope Hammer Curl",
+    "name": "Rope Hammer Curl (Cable)",
     "body_part": "Arms",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -3612,7 +3612,7 @@
   },
   {
     "id": "ex-rope-tricep-pushdown",
-    "name": "Rope Tricep Pushdown",
+    "name": "Rope Tricep Pushdown (Cable)",
     "body_part": "Arms",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -3851,7 +3851,7 @@
   },
   {
     "id": "ex-seated-calf-raise",
-    "name": "Seated Calf Raise",
+    "name": "Seated Calf Raise (Machine)",
     "body_part": "Legs",
     "category": "Machine",
     "measurement": "weight_reps",
@@ -3938,7 +3938,7 @@
   },
   {
     "id": "ex-seated-leg-curl",
-    "name": "Seated Leg Curl",
+    "name": "Seated Leg Curl (Machine)",
     "body_part": "Legs",
     "category": "Machine",
     "measurement": "weight_reps",
@@ -4377,7 +4377,7 @@
   },
   {
     "id": "ex-single-arm-lat-pulldown",
-    "name": "Single Arm Lat Pulldown",
+    "name": "Single Arm Lat Pulldown (Cable)",
     "body_part": "Back",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -4503,7 +4503,7 @@
   },
   {
     "id": "ex-single-arm-tricep-pushdown",
-    "name": "Single Arm Tricep Pushdown",
+    "name": "Single Arm Tricep Pushdown (Cable)",
     "body_part": "Arms",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -4533,7 +4533,7 @@
   },
   {
     "id": "ex-single-leg-calf-raise",
-    "name": "Single Leg Calf Raise",
+    "name": "Single Leg Calf Raise (Bodyweight)",
     "body_part": "Legs",
     "category": "Bodyweight",
     "measurement": "reps",
@@ -4548,7 +4548,7 @@
   },
   {
     "id": "ex-single-leg-curl",
-    "name": "Single Leg Curl",
+    "name": "Single Leg Curl (Machine)",
     "body_part": "Legs",
     "category": "Machine",
     "measurement": "weight_reps",
@@ -4563,7 +4563,7 @@
   },
   {
     "id": "ex-single-leg-extension",
-    "name": "Single Leg Extension",
+    "name": "Single Leg Extension (Machine)",
     "body_part": "Legs",
     "category": "Machine",
     "measurement": "weight_reps",
@@ -4578,7 +4578,7 @@
   },
   {
     "id": "ex-single-leg-glute-bridge",
-    "name": "Single Leg Glute Bridge",
+    "name": "Single Leg Glute Bridge (Bodyweight)",
     "body_part": "Legs",
     "category": "Bodyweight",
     "measurement": "reps",
@@ -4597,7 +4597,7 @@
   },
   {
     "id": "ex-single-leg-hip-thrust",
-    "name": "Single Leg Hip Thrust",
+    "name": "Single Leg Hip Thrust (Bodyweight)",
     "body_part": "Legs",
     "category": "Bodyweight",
     "measurement": "reps",
@@ -4635,7 +4635,7 @@
   },
   {
     "id": "ex-single-leg-lying-leg-curl",
-    "name": "Single Leg Lying Leg Curl",
+    "name": "Single Leg Lying Leg Curl (Machine)",
     "body_part": "Legs",
     "category": "Machine",
     "measurement": "weight_reps",
@@ -4707,7 +4707,7 @@
   },
   {
     "id": "ex-single-leg-seated-leg-curl",
-    "name": "Single Leg Seated Leg Curl",
+    "name": "Single Leg Seated Leg Curl (Machine)",
     "body_part": "Legs",
     "category": "Machine",
     "measurement": "weight_reps",
@@ -4737,7 +4737,7 @@
   },
   {
     "id": "ex-sit-up",
-    "name": "Sit Up",
+    "name": "Sit Up (Bodyweight)",
     "body_part": "Core",
     "category": "Bodyweight",
     "measurement": "reps",
@@ -4826,7 +4826,7 @@
   },
   {
     "id": "ex-snatch",
-    "name": "Snatch",
+    "name": "Snatch (Barbell)",
     "body_part": "Full Body",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -5129,7 +5129,7 @@
   },
   {
     "id": "ex-standing-leg-curl",
-    "name": "Standing Leg Curl",
+    "name": "Standing Leg Curl (Machine)",
     "body_part": "Legs",
     "category": "Machine",
     "measurement": "weight_reps",
@@ -5211,7 +5211,7 @@
   },
   {
     "id": "ex-stiff-leg-deadlift",
-    "name": "Stiff Leg Deadlift",
+    "name": "Stiff Leg Deadlift (Barbell)",
     "body_part": "Legs",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -5230,7 +5230,7 @@
   },
   {
     "id": "ex-straight-arm-pulldown",
-    "name": "Straight Arm Pulldown",
+    "name": "Straight Arm Pulldown (Cable)",
     "body_part": "Back",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -5245,7 +5245,7 @@
   },
   {
     "id": "ex-sumo-deadlift",
-    "name": "Sumo Deadlift",
+    "name": "Sumo Deadlift (Barbell)",
     "body_part": "Legs",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -5301,7 +5301,7 @@
   },
   {
     "id": "ex-tate-press",
-    "name": "Tate Press",
+    "name": "Tate Press (Dumbbell)",
     "body_part": "Arms",
     "category": "Dumbbell",
     "measurement": "weight_reps",
@@ -5454,7 +5454,7 @@
   },
   {
     "id": "ex-tricep-pushdown",
-    "name": "Tricep Pushdown",
+    "name": "Tricep Pushdown (Cable)",
     "body_part": "Arms",
     "category": "Cable",
     "measurement": "weight_reps",
@@ -5777,7 +5777,7 @@
   },
   {
     "id": "ex-zercher-squat",
-    "name": "Zercher Squat",
+    "name": "Zercher Squat (Barbell)",
     "body_part": "Legs",
     "category": "Barbell",
     "measurement": "weight_reps",
@@ -5796,7 +5796,7 @@
   },
   {
     "id": "ex-zottman-curl",
-    "name": "Zottman Curl",
+    "name": "Zottman Curl (Dumbbell)",
     "body_part": "Arms",
     "category": "Dumbbell",
     "measurement": "weight_reps",
@@ -5812,5 +5812,77 @@
         "role": "assisting"
       }
     ]
+  },
+  {
+    "id": "ex-romanian-deadlift-trap-bar",
+    "name": "Romanian Deadlift (Trap Bar)",
+    "body_part": "Legs",
+    "category": "Other",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-romanian-deadlift-cable",
+    "name": "Romanian Deadlift (Cable)",
+    "body_part": "Legs",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-bulgarian-split-squat-barbell",
+    "name": "Bulgarian Split Squat (Barbell)",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-lunge-barbell",
+    "name": "Lunge (Barbell)",
+    "body_part": "Legs",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-preacher-curl-barbell",
+    "name": "Preacher Curl (Barbell)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-skull-crusher-barbell",
+    "name": "Skull Crusher (Barbell)",
+    "body_part": "Arms",
+    "category": "Barbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-single-arm-row-dumbbell",
+    "name": "Single Arm Row (Dumbbell)",
+    "body_part": "Back",
+    "category": "Dumbbell",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
+  },
+  {
+    "id": "ex-overhead-press-cable",
+    "name": "Overhead Press (Cable)",
+    "body_part": "Shoulders",
+    "category": "Cable",
+    "measurement": "weight_reps",
+    "notes": "",
+    "archived": false
   }
 ]

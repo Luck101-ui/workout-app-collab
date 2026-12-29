@@ -28,12 +28,43 @@ function csv(text){
 }
 async function hash(text){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');}
 function measurement(rows){const sets=rows.filter(r=>r['Set Order']!=='Rest Timer');if(sets.some(r=>Number(r.Reps)>0))return sets.some(r=>Number(r.Weight)>0)?'weight_reps':'reps';return sets.some(r=>Number(r.Distance)>0)?'distance_duration':sets.some(r=>Number(r.Seconds)>0)?'duration':'weight_reps';}
-async function inspect(text,library=[],catalogue={}){
+// An older service cannot match a projected catalogue row until it exists on the server.
+function importTargets(library){return library.filter(e=>!e.archived&&e.version>0);}
+function ambiguousNames(catalogue){return new Set((catalogue.strong_ambiguous_historical||[]).map(normalize));}
+function ambiguousSuggestions(preview,catalogue){
+ const ambiguous=ambiguousNames(catalogue);
+ return (preview?.exercises||[]).filter(e=>e.match_method!=='personal'&&ambiguous.has(normalize(e.name)));
+}
+// Only new automatic guesses are eligible. Saved batches and explicit choices retain their IDs.
+function legacyCorrections(preview,draft,catalogue){
+ const changes={};
+ for(const e of ambiguousSuggestions(preview,catalogue)){
+  const d=preview.decisions[e.name],prior=draft.decisions[e.name];
+  if(d?.action!=='map'||d.match_origin!=='automatic'||(draft.batch_id&&prior?.action==='map'))continue;
+  changes[e.name]={action:'defer',keep_unresolved:true};
+ }
+ return Object.keys(changes).length?changes:null;
+}
+async function inspect(text,library=[],catalogue={},identity=globalThis.WorkoutExerciseIdentity){
  const rows=csv(text);if(!rows.length)throw Error('This file has no workout rows.');const groups=new Map(),names=new Map();
  for(const r of rows){const id=JSON.stringify([r.Date,r['Workout Name']]);if(!groups.has(id))groups.set(id,{date:r.Date,name:r['Workout Name'],duration:r.Duration,rows:[]});groups.get(id).rows.push(r);if(!names.has(r['Exercise Name']))names.set(r['Exercise Name'],[]);names.get(r['Exercise Name']).push(r);}
  const workouts=await Promise.all([...groups.values()].map(async w=>({...w,key:await hash(JSON.stringify(w.rows.map(r=>headers.map(k=>r[k]))))})));
- const active=library.filter(e=>!e.archived),exercises=[...names].map(([name,rs])=>{let matches=active.filter(e=>normalize(e.name)===normalize(name)),reason='Same name / spelling';if(matches.length!==1){const alias=Object.entries(catalogue.strong_aliases||{}).find(([key])=>normalize(key)===normalize(name))?.[1];matches=active.filter(e=>e.name===alias);reason='Reviewed source alias';}const candidate=matches.length===1?matches[0]:null;return {name,rows:rs,sets:rs.filter(r=>r['Set Order']!=='Rest Timer').length,workouts:new Set(rs.map(r=>r.Date)).size,measurement:measurement(rs),suggested_id:candidate?.id,suggested_name:candidate?.name,reason:candidate?reason:Object.entries(catalogue.strong_review_hints||{}).find(([key])=>normalize(key)===normalize(name))?.[1]||'Movement, equipment or variant needs clarification',measurement_warning:candidate?.measurement==='reps'&&rs.some(r=>Number(r.Weight)>0)};});
+ const active=library.filter(e=>!e.archived),ambiguous=ambiguousNames(catalogue);
+ const exercises=[...names].map(([name,rs])=>{
+  const key=normalize(name);
+  let matches=[],reason='Same name / spelling';
+  if(!ambiguous.has(key)){
+   matches=active.filter(e=>normalize(e.name)===key);
+   if(!matches.length){
+    const alias=Object.entries(catalogue.strong_aliases||{}).find(([name])=>normalize(name)===key)?.[1];
+    if(alias)matches=active.filter(e=>identity?identity.matches(e,alias):e.name===alias);
+    reason='Reviewed source alias';
+   }
+  }
+  const target=matches.length===1?matches[0]:null;
+  const candidate=target&&identity?.has(target.id)&&!identity.resolve(target)?null:target;
+  return {name,rows:rs,sets:rs.filter(r=>r['Set Order']!=='Rest Timer').length,workouts:new Set(rs.map(r=>r.Date)).size,measurement:measurement(rs),suggested_id:candidate?.id,suggested_name:candidate?.name,reason:candidate?reason:Object.entries(catalogue.strong_review_hints||{}).find(([key])=>normalize(key)===normalize(name))?.[1]||'Movement, equipment or variant needs clarification',measurement_warning:candidate?.measurement==='reps'&&rs.some(r=>Number(r.Weight)>0)};});
  return {rows,workouts,exercises,counts:{source_rows:rows.length,source_workouts:workouts.length,exercise_names:exercises.length,sets:rows.filter(r=>r['Set Order']!=='Rest Timer').length,rest_rows:rows.filter(r=>r['Set Order']==='Rest Timer').length}};
 }
-return {csv,hash,inspect,normalize,measurement,reviewState};
+return {csv,hash,inspect,normalize,measurement,reviewState,importTargets,legacyCorrections,ambiguousSuggestions};
 });

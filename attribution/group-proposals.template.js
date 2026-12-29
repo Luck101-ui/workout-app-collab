@@ -5,8 +5,11 @@ const DATA=__DATA__;
 const {catalogue,proposals,portionCatalogue,previousProposals,currentProposals,emphasisProposals}=DATA,options=catalogue.groups.map(g=>({entity_id:g.id,label:g.label}));
 const byTarget=new Map(catalogue.groups.flatMap(g=>[g.id,...g.targets].map(id=>[id,g])));
 function evidence(ref){const data=[currentProposals,previousProposals,proposals].find(d=>d.version===ref?.version);if(!data)return null;const e=data.exercises[ref.id],p=data.schema_version===2?e:e&&data.profiles[e.profile_id];return p?{...structuredClone(p),name:e.name,note:e.note||'',reference:{id:ref.id,version:data.version},sources:[...new Set([...p.sources,...Object.values(p.assessments||{}).flatMap(a=>a.evidence_ids)])].map(id=>({id,...data.sources[id]}))}:null;}
-const parentOptions=Object.entries(currentProposals.exercises).filter(([,e])=>e.roles?.length).map(([id,e])=>({id,name:e.name})).sort((a,b)=>a.name.localeCompare(b.name));
-function parent(e){const id=e?.muscle_parent_id,entry=currentProposals.exercises[id];return id&&id!==e.id&&!currentProposals.exercises[e.id]&&entry?.roles?.length?{id,name:entry.name}:null;}
+// Parent pickers show today's verified library title. Leave the original
+// evidence and revision labels untouched for historical review.
+const parentName=(id,entry)=>identity?.resolve({id,name:entry.name})?.name||entry.name;
+const parentOptions=Object.entries(currentProposals.exercises).filter(([,e])=>e.roles?.length).map(([id,e])=>({id,name:parentName(id,e)})).sort((a,b)=>a.name.localeCompare(b.name));
+function parent(e){const id=e?.muscle_parent_id,entry=currentProposals.exercises[id];return id&&id!==e.id&&!currentProposals.exercises[e.id]&&entry?.roles?.length?{id,name:parentName(id,entry)}:null;}
 function proposal(e){
  const from=parent(e),id=from?.id||e?.id,entry=currentProposals.exercises[id];
  if(!Object.hasOwn(currentProposals.exercises,id))return null;

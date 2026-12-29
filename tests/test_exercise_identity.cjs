@@ -27,11 +27,11 @@ test('offline package has immutable identity and variant references',()=>{
     assert.ok(identity.variants(row.family_id).includes(row));
   }
   const family=identity.variants('romanian_deadlift');
-  assert.equal(new Set(family.map(e=>e.id)).size,6);
+  assert.equal(new Set(family.map(e=>e.id)).size,8);
   assert.equal(family.find(v=>v.name.includes('Smith')).equipment_id,'smith_machine');
   assert.equal(identity.get('constructor'),null);
   family.pop();
-  assert.equal(identity.variants('romanian_deadlift').length,6);
+  assert.equal(identity.variants('romanian_deadlift').length,8);
 });
 
 test('multiple discovery matches, historical spelling, display choices and source rules stay separate',()=>{
@@ -93,4 +93,33 @@ test('a preferred label survives a reopen, export and sync without changing exer
   await assert.rejects(reopened.setPreferredLabel(db.id,'DB RDL'));
   await reopened.setPreferredLabel(db.id,null);
   assert(!Object.hasOwn(reopened.getState(),'exercise_display_labels'));
+});
+
+test('edition 2 qualifies verified names and protects personal names, archived variants and queued snapshots',async()=>{
+  const historical=catalogue.aliases.filter(a=>a.scope==='historical');
+  assert.equal(historical.length,66);
+  const added=identity.missingAdditions([]);
+  assert.equal(added.length,8);
+  const v1=seed.filter(e=>!added.some(a=>a.id===e.id)).map(e=>({...e,
+    name:historical.find(a=>a.exercise_id===e.id)?.label||e.name}));
+  const before=structuredClone(v1);
+  const projected=identity.libraryRows(v1);
+  assert.deepEqual(projected.concat(identity.missingAdditions(v1)),seed);
+  assert.deepEqual(v1,before);
+  assert.deepEqual(identity.missingAdditions(seed),[]);
+  const prior=v1.find(e=>e.id===bar.id);
+  const custom={...bar,id:'my-own-barbell',name:'Romanian Deadlift - BARBELL'};
+  assert.deepEqual(identity.libraryRows([prior,custom]),[prior,custom]);
+  const personal=[{...prior,name:'My own hinge'},{...prior,category:'Dumbbell'},{...prior,measurement:'reps'}];
+  assert.deepEqual(identity.libraryRows(personal),personal);
+  const first={...added[0],id:'my-import',name:'Romanian deadlift - TRAP bar',archived:true};
+  const second={...added[1],name:'My own variant'};
+  assert.deepEqual(identity.missingAdditions([first,second]),added.slice(2));
+  const store=await open(new IDBFactory(),identity,{exercises:[...v1,first,second]});
+  assert.equal(store.exportData().exercises.length,350);
+  assert.equal(store.getState().exercises.length,356);
+  assert.equal(store.getState().pending,0);
+  await store.save('exercise',{...prior,notes:'A queued change'});
+  assert.equal(store.getState().outbox[0].entity.name,prior.name);
+  assert.equal(store.getState().exercises.find(e=>e.id===bar.id).name,bar.name);
 });

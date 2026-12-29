@@ -8,7 +8,8 @@ export async function runSmokeTest(mode,bridge){
     const started=Date.now();await bridge.reportTest({report:{mode,passed:false,status:'Starting'}});
     while(!window.WorkoutStore?.getState().initialized||!document.querySelector('[data-tab]')){if(Date.now()-started>45000)throw Error('Application boot timed out ('+window.WorkoutNative?.stage+'): '+document.querySelector('#app')?.innerText?.slice(0,400));await new Promise(r=>setTimeout(r,200));}
     const store=window.WorkoutStore,state=store.getState();
-    check('Catalogue is bundled locally',state.exercises.length>=348);
+    const identity=window.WorkoutExerciseIdentity;
+    check('Catalogue is bundled locally',identity.catalogue.exercises.length===356&&identity.missingAdditions(state.exercises).length===0);
     check('Anatomical mappings are bundled',state.exercises.some(e=>e.muscle_attribution?.roles?.length));
     if(mode==='profiles'){
       const config=await bridge.configuration(),base=config.database;
@@ -34,8 +35,11 @@ export async function runSmokeTest(mode,bridge){
       }
       check('Original test profile unchanged',state.sessions.length===0&&state.pending===0);
     }else if(mode==='personal'){
-      check('Migrated exercise catalogue',state.exercises.length===350);check('Migrated workout history',state.sessions.length===60);check('Migrated routines',window.WorkoutNative.repository.state.templates.length===12);check('Imported history is not queued as new data',state.pending===0);
+      const addedIds=new Set(identity.missingAdditions([]).map(e=>e.id));
+      check('Migrated exercise catalogue',state.exercises.filter(e=>!addedIds.has(e.id)||e.version!=null).length===350);
+      check('Migrated workout history',state.sessions.length===60);check('Migrated routines',window.WorkoutNative.repository.state.templates.length===12);check('Imported history is not queued as new data',state.pending===0);
     }else if(mode==='write'){
+      check('Clean seed contains all supplied exercises',state.exercises.length===356);
       check('Clean seed contains no personal workouts',state.sessions.length===0&&state.templates.length===0&&state.gyms.length===0);
       const exercise=state.exercises.find(e=>e.measurement==='weight_reps');
       const gym=await store.save('gym',{id:'native-test-gym',name:'Test gym',notes:'',archived:false});

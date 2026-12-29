@@ -19,8 +19,8 @@ function modules(catalogue){
 const priorName=e=>'Previous '+e.id;
 const aliases=seed.map(e=>({exercise_id:e.id,scope:'historical',source:'',locale:'en',label:priorName(e),
  key:priorName(e).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}));
-const {C,D,K,G,E}=modules(identity.create({...identity.catalogue,aliases}));
-const original=modules(undefined);
+const {C,D,K,G,E}=modules(identity.create({...identity.catalogue,aliases:[...identity.catalogue.aliases,...aliases]}));
+const original=modules(identity);
 const prior=e=>({...e,name:priorName(e)});
 
 test('registered historical names keep all supplied lookups without mutating the record',()=>{
@@ -97,9 +97,30 @@ test('non-supplied evidence and explicit guidance parents retain separate rules'
 });
 
 test('a standalone script without the identity bundle accepts only the exact supplied name',()=>{
- const {C,D,K,G,E}=original,e=exercise('ex-leg-press'),old=prior(e);
+ const {C,D,K,G,E}=modules(undefined),e=exercise('ex-leg-press'),old=prior(e);
  assert(C.movement(e).id&&C.proposal(e)&&D.defaults(e)&&G.proposal(e));
  assert(!C.movement(old).id&&!C.proposal(old)&&!D.defaults(old)&&!G.proposal(old));
  assert.notEqual(E.description(old),E.description(e));
  assert(!K.matches(prior(exercise('ex-jump-rope')),'hiit'));
+});
+
+test('all prior titles retain their review links and the current guidance parent names',()=>{
+ const {G,C,D,E}=original;
+ for(const alias of identity.catalogue.aliases.filter(a=>a.scope==='historical')){
+  const e=exercise(alias.exercise_id),old={...e,name:alias.label};
+  assert.deepEqual(G.proposal(e),G.proposal(old),e.id);
+  assert.deepEqual(C.proposal(e),C.proposal(old),e.id);
+  assert.deepEqual(C.movement(e),C.movement(old),e.id);
+  assert.deepEqual(D.defaults(e),D.defaults(old),e.id);
+  assert.equal(E.description(e),E.description(old),e.id);
+  const option=G.parentOptions.find(x=>x.id===e.id);
+  if(G.proposal(e)?.roles?.length){
+   assert.equal(option.name,e.name);
+   assert.equal(G.parent({id:'personal',muscle_parent_id:e.id}).name,e.name);
+  }
+ }
+ const originalRows=seed.filter(e=>!identity.missingAdditions([]).some(a=>a.id===e.id));
+ assert.equal(originalRows.filter(e=>C.movement(e).id).length,326);
+ assert.equal(originalRows.filter(e=>G.proposal(e)?.roles?.length).length,338);
+ assert.equal(originalRows.filter(e=>C.proposal(e)).length,104);
 });

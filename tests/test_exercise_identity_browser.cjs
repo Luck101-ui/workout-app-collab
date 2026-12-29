@@ -67,7 +67,8 @@ async function stop() {
     await boot('/', edition(previous));
     await synced();
     const baseline = await p.evaluate(() => WorkoutStore.getState().exercises.map(e => [e.id, e.name]).sort());
-    assert.deepEqual(baseline, seeds.map(e => [e.id, e.name]).sort());
+    const previousSeeds = JSON.parse(fs.readFileSync(path.join(previous,'seed_exercises.json'),'utf8'));
+    assert.deepEqual(baseline, previousSeeds.map(e => [e.id, e.name]).sort());
     await p.evaluate(async () => {
       const {id, name, category, body_part, measurement} = WorkoutStore.getState().exercises.find(e => e.id === 'ex-romanian-deadlift');
       const exercise = {id:'qa-entry', exercise_id:id, name, category, body_part, measurement, notes:'', rest_seconds:0,
@@ -107,7 +108,10 @@ async function stop() {
     assert.deepEqual(offline, catalogue);
     assert.deepEqual(offline.exercises.map(e => [e.id,e.name,e.category,e.measurement]).sort(),
       seeds.map(e => [e.id,e.name,e.category,e.measurement]).sort());
-    assert.deepEqual(offline.aliases, []);
+    assert.equal(offline.aliases.filter(a => a.scope === 'historical').length, 66);
+    assert.equal(await p.evaluate(() => WorkoutStore.getState().exercises.find(e => e.id === 'ex-romanian-deadlift').name),
+      'Romanian Deadlift (Barbell)');
+    assert.equal(before.session.exercises[0].name, previousSeeds.find(e => e.id === 'ex-romanian-deadlift').name);
     const identity = await p.evaluate(async () => {
       const I = WorkoutExerciseIdentity, rows = WorkoutStore.getState().exercises;
       const edited = rows.find(e => e.id === 'ex-leg-press'), rdl = rows.find(e => e.id === 'ex-romanian-deadlift');
@@ -123,7 +127,7 @@ async function stop() {
       };
     });
     assert.deepEqual(identity, {accepted:seeds.length-1, edited:false, spoof:false, incompatible:false,
-      variants:['barbell','dumbbell','dumbbell','kettlebell','kettlebell','smith_machine'],
+      variants:['barbell','cable','dumbbell','dumbbell','kettlebell','kettlebell','smith_machine','trap_bar'],
       movement:{id:null,source:'saved'}, groups:[], proposal:null, rdl:'hip_hinge', preference:null});
     await assert.rejects(p.evaluate(() => WorkoutStore.setPreferredLabel('ex-romanian-deadlift','Unregistered alias')), /display alias/i);
     await p.evaluate(() => WorkoutStore.setPreferredLabel('ex-romanian-deadlift',null));

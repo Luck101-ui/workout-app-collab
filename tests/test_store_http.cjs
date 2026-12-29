@@ -17,10 +17,10 @@ const copy=value=>JSON.parse(JSON.stringify(value));
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function settled(store){for(let i=0;i<1000;i++){if(!store.getState().syncing)return;await wait(5);}throw Error('Sync did not settle');}
 
-async function serverFixture(t){
+async function serverFixture(t,cwd=path.resolve(__dirname,'..')){
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'workout-http-store-'));
   const database=path.join(directory,'test.sqlite3');
-  const process=spawn('python3',['-B','server.py','--db',database,'--port','0'],{cwd:require('node:path').resolve(__dirname,'..'),stdio:['ignore','pipe','pipe']});
+  const process=spawn('python3',['-B','server.py','--db',database,'--port','0'],{cwd,stdio:['ignore','pipe','pipe']});
   let log='';process.stderr.on('data',chunk=>{log+=chunk.toString();});
   t.after(async()=>{if(process.exitCode===null){process.kill('SIGTERM');await once(process,'exit');}fs.rmSync(directory,{recursive:true,force:true});});
   const origin=await new Promise((resolve,reject)=>{
@@ -46,7 +46,7 @@ async function serverFixture(t){
 }
 
 function phone(server,idb=new IDBFactory()){
-  const window={addEventListener(){}},document={visibilityState:'visible',addEventListener(){},createElement(){return {click(){}}}};
+  const window={WorkoutExerciseIdentity:require('../static/exercise-identity.js'),addEventListener(){}},document={visibilityState:'visible',addEventListener(){},createElement(){return {click(){}}}};
   const context={window,document,indexedDB:idb,navigator:{},crypto:{randomUUID},fetch:server.fetch.bind(server),setTimeout,clearTimeout,setInterval:()=>0,AbortController,console,Blob,URL};
   vm.createContext(context);vm.runInContext(code,context);return {store:window.WorkoutStore,idb};
 }
@@ -172,4 +172,43 @@ test('offline day plan and phase sync to SQL while started workout keeps its ori
   assert.equal(sqlSession.exercises[0].sets[0].effort.value,0);
   assert.equal(server.rows('SELECT COUNT(*) AS n FROM phases')[0].n,1);
   assert.equal(server.rows('SELECT COUNT(*) AS n FROM completed_workout_sets')[0].n,1);
+});
+
+test('bundled variants work on an older service, with no seed writes and an offline edit across two clients',async t=>{
+  const server=await serverFixture(t,process.env.QA_PREVIOUS_ROOT);
+  const first=phone(server),other=phone(server);
+  const raw=()=>server.rows('SELECT id,name FROM exercises ORDER BY id');
+  const before=raw(),variant='ex-romanian-deadlift-cable';
+  const find=(client,id)=>client.store.getState().exercises.find(e=>e.id===id);
+  await first.store.init();await settled(first.store);
+  assert.equal(first.store.getState().exercises.length,356);
+  assert.equal(find(first,'ex-romanian-deadlift').name,'Romanian Deadlift (Barbell)');
+  assert.deepEqual(raw(),before);
+  assert.equal(first.store.getState().pending,0);
+  const e=find(first,variant);
+  const existing=before.some(row=>row.id===variant);
+  assert.equal(e.version||0,existing?1:0);
+  server.online=false;
+  const saved=await first.store.save('exercise',{...e,notes:'My setting',movement_family:null,disciplines:[],discipline_roles:{}});
+  const workout=session();
+  workout.exercises=[{...instance(),exercise_id:variant,name:e.name,body_part:e.body_part,category:e.category}];
+  await first.store.save('session',workout);await settled(first.store);
+  const reopened=phone(server,first.idb);
+  await reopened.store.init();await settled(reopened.store);
+  assert.equal(reopened.store.getState().outbox[0].base_version,existing?1:0);
+  assert.equal(find(reopened,variant).version,saved.version);
+  assert.equal(reopened.store.getState().pending,2);
+  assert.deepEqual(raw(),before);
+  server.online=true;
+  await reopened.store.sync();await settled(reopened.store);
+  assert.equal(reopened.store.getState().pending,0);
+  await other.store.init();await settled(other.store);
+  const received=find(other,variant);
+  assert.equal(received.notes,'My setting');
+  assert.equal(received.movement_family,null);
+  assert.equal(received.disciplines.length,0);
+  assert.equal(other.store.getState().sessions[0].exercises[0].exercise_id,variant);
+  assert.equal(other.store.getState().exercises.length,356);
+  assert.equal(raw().length,before.length+(existing?0:1));
+  assert.deepEqual(raw().filter(r=>r.id!==variant),before.filter(r=>r.id!==variant));
 });

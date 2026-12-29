@@ -10,7 +10,31 @@
   const listeners = new Set();
   const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('workout-data') : null;
   function emit() { for (const cb of listeners) { try { cb(getState()); } catch(e) { console.error(e); } } }
-  function getState() { return clone({...state, deleted_library_ids:{template:state.templates.filter(x=>x.deleted).map(x=>x.id),weekly_plan:state.weekly_plans.filter(x=>x.deleted).map(x=>x.id)}, templates:state.templates.filter(x=>!x.deleted), weekly_plans:state.weekly_plans.filter(x=>!x.deleted), pending:state.outbox.length, online:reachable, syncing, error, saveError}); }
+  function libraryExercises(s) {
+    const identity=window.WorkoutExerciseIdentity;
+    if (!identity) return s.exercises;
+    const rows=identity.libraryRows(s.exercises);
+    // Older web services can supply the previous seed indefinitely. These
+    // unedited variants live in the cached bundle until explicitly saved.
+    // Native installs them transactionally in the profile instead.
+    if (!window.WorkoutNative) {
+      if (s.initialized) rows.push(...identity.missingAdditions(rows));
+      return rows;
+    }
+    // A first sync can bring in a user's pre-existing copy after the native
+    // install. Hide only untouched provisional duplicates, never delete an
+    // exercise or change the IDs used by workouts or templates.
+    const additions=new Set(identity.missingAdditions([]).map(e=>e.id));
+    const provisional=rows.filter(e=>e.version==null && additions.has(e.id) && identity.resolve(e));
+    if (!provisional.length) return rows;
+    const remaining=rows.filter(e=>!provisional.includes(e));
+    const available=new Set(identity.missingAdditions(remaining).map(e=>e.id));
+    const duplicate=provisional.filter(e=>!available.has(e.id));
+    if (!duplicate.length) return rows;
+    return rows.filter(e=>!duplicate.includes(e) ||
+      [s.sessions,s.templates,s.plans].some(list=>list.some(item=>item.exercises?.some(x=>x.exercise_id===e.id))));
+  }
+  function getState() { return clone({...state, exercises:libraryExercises(state), deleted_library_ids:{template:state.templates.filter(x=>x.deleted).map(x=>x.id),weekly_plan:state.weekly_plans.filter(x=>x.deleted).map(x=>x.id)}, templates:state.templates.filter(x=>!x.deleted), weekly_plans:state.weekly_plans.filter(x=>!x.deleted), pending:state.outbox.length, online:reachable, syncing, error, saveError}); }
   function transaction(change) {
     return new Promise((resolve,reject) => {
       const tx = db.transaction('state','readwrite'), store = tx.objectStore('state');
@@ -177,7 +201,13 @@
           for(const [kind,key] of Object.entries(lists)) {
             const protectedIds=new Set(s.outbox.filter(x=>x.kind===kind).map(x=>x.entity.id));
             const merged=new Map((remote[key]||[]).map(x=>[x.id,x]));
-            for(const row of s[key]) if(protectedIds.has(row.id)||(row.version||0)>(merged.get(row.id)?.version||0))merged.set(row.id,row);
+            const nativeSeeds=kind==='exercise' && window.WorkoutNative && window.WorkoutExerciseIdentity
+              ? new Set(window.WorkoutExerciseIdentity.missingAdditions([]).map(e=>e.id)) : null;
+            for(const row of s[key]) {
+              const synced=merged.get(row.id);
+              if(protectedIds.has(row.id)||(row.version||0)>(synced?.version||0)||
+                 (!synced && row.version==null && nativeSeeds?.has(row.id)))merged.set(row.id,row);
+            }
             s[key]=[...merged.values()];
           }
           s.history_imports=remote.history_imports||[];
@@ -213,7 +243,7 @@
   // a historical snapshot or the sync queue when choosing a display alias.
   function eligibleLabel(s, id, label) {
     const identity=window.WorkoutExerciseIdentity;
-    const exercise=s.exercises.find(e=>e.id===id);
+    const exercise=libraryExercises(s).find(e=>e.id===id);
     return !!exercise && identity?.has(id) && identity.displayLabels(exercise).includes(label);
   }
   async function preferredLabel(id) {
