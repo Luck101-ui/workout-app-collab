@@ -48,7 +48,7 @@ const {chromium}=require('playwright');
   for(const view of views){await p.locator('[data-training-trigger][tabindex="0"]').click();assert.equal(await p.locator('.training-view-option').count(),7);await p.locator('.training-view-option[data-view="'+view+'"]').click();assert.equal(await p.evaluate(()=>WorkoutPlanningUI.getView()),view);assert.equal(await p.locator('.planner-nav').count(),0);assert.deepEqual(await p.locator('.training-toolbar .header-actions button').evaluateAll(es=>es.map(e=>e.dataset.action)),['profile-open','settings']);}
   await p.locator('[data-training-trigger][tabindex="0"]').click();await p.locator('.training-view-option[data-view=dashboard]').click();
   await p.screenshot({path:path.join(out,'training-optional-dark.png')});
-  await p.locator('[data-training-trigger][tabindex="0"]').click();await p.screenshot({path:path.join(out,'training-views.png')});await close();
+  await p.locator('[data-training-trigger][tabindex="0"]').click();await p.screenshot({path:path.join(out,'training-views.png')});await p.keyboard.press('Escape');
   // Light/dark and enlarged text fit a narrow phone; controls retain touch targets.
   for(const scheme of ['light','dark']){
    await setPrefs({scheme,textSize:120});

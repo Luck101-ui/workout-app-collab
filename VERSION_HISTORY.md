@@ -570,3 +570,9 @@ Core, worker and manual use `20261229-widget-week-library-2`. The optional viewe
 Edit Exercise returns to the originating page with a choice to keep editing or discard changes. A read-only Aliases disclosure sits below Name. Body Region pairs with Movement and Track with Equipment. The fields stack when space is tight. The mapping row opens review and retains the draft. New Exercise shares the paired fields.
 
 Core, manual and worker use `20261229-exercise-editor-2`, optional viewer `20261219-shared-periods-viewer-1`. Web schema 8 and native schema 6 stay compatible. Web and UI checks, classification and discipline tests, Chrome library, editor, equipment and mapping tests passed. A disposable v361 upgrade retained an active session and synced a queued edit. Source checkpoint before web publication. See the owner operations guide for publication and backup evidence. Physical device acceptance pending.
+
+## v363 · 29 December 2026 · Training title dropdown
+
+Tapping the large or pinned Training title opens a compact dropdown beneath it. The current view has a checkmark. Tap a row to switch, drag a handle to reorder, or tap outside to dismiss. Escape restores focus to the title.
+
+Core, manual and worker use `20261229-training-dropdown-1`. Optional viewer `20261219-shared-periods-viewer-1`, web schema 8 and native schema 6 remain compatible. The web and UI gates, phone-width dropdown checks and widget drag suite passed. A disposable v362 upgrade retained an active workout and synced a queued edit. Four older browser suites reproduced their v362 failures in the weekly review shortcut, dashboard widget reordering, tab swiping and dashboard edit reset. This source checkpoint precedes publication. The owner operations guide records the deployed revision and backup verification. Physical iPhone acceptance is pending.

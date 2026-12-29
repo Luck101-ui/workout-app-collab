@@ -49,7 +49,7 @@ const {chromium}=require('playwright');
   await p.mouse.move(box.x+20,box.y+20);await p.mouse.down();await p.mouse.move(0,box.y+100,{steps:8});await p.mouse.up();assert.deepEqual(await order('workspace'),['templates','core-analytics','anatomy','dashboard']);
   // A concurrently changed setting rejects a stale drag instead of overwriting it.
   await h.focus();await p.keyboard.press('Space');await p.keyboard.press('End');await p.evaluate(()=>{const p=WorkoutPreferences.get();p.workspaceOrder.reverse();localStorage.setItem('workout.settings',JSON.stringify(p));});const concurrent=(await prefs()).workspaceOrder;await p.keyboard.press('Enter');assert.deepEqual((await prefs()).workspaceOrder,concurrent);
-  await close();await p.reload();await ready();await p.locator('.training-title-area [data-action=training-views]').click();assert.deepEqual(await order('workspace'),concurrent.filter(k=>['templates','core-analytics','anatomy','dashboard'].includes(k)));
+  await p.keyboard.press('Escape');await p.reload();await ready();await p.locator('.training-title-area [data-action=training-views]').click();assert.deepEqual(await order('workspace'),concurrent.filter(k=>['templates','core-analytics','anatomy','dashboard'].includes(k)));
   // Row body still chooses a view after dragging.
   await p.locator('.training-view-option[data-view=templates]').click();assert.equal(await p.evaluate(()=>WorkoutPlanningUI.getView()),'templates');
   await p.evaluate(()=>WorkoutPlanningUI.setView('dashboard'));

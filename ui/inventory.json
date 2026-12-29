@@ -14523,7 +14523,6 @@
       ],
       "owner": "ui.utility",
       "references": [
-        "static/app.js",
         "static/style.css"
       ]
     },
@@ -17462,6 +17461,16 @@
         "static/sharing.js"
       ]
     },
+    "training-dropdown": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "training-header": {
       "definitions": [
         "static/style.css"
@@ -20152,7 +20161,7 @@
       ]
     },
     "ui.page": {
-      "classCount": 82,
+      "classCount": 83,
       "classes": [
         "screen",
         "page-top",
@@ -20224,6 +20233,7 @@
       "tests": [
         "tests/test_resume_layout_browser.cjs",
         "tests/test_main_headers_browser.cjs",
+        "tests/test_training_dropdown_browser.cjs",
         "tests/test_page_slides_browser.cjs",
         "tests/test_message_navigation_browser.cjs",
         "tests/test_saved_layouts_browser.cjs",

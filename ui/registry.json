@@ -267,6 +267,7 @@
       "tests": [
         "tests/test_resume_layout_browser.cjs",
         "tests/test_main_headers_browser.cjs",
+        "tests/test_training_dropdown_browser.cjs",
         "tests/test_page_slides_browser.cjs",
         "tests/test_message_navigation_browser.cjs",
         "tests/test_saved_layouts_browser.cjs",
