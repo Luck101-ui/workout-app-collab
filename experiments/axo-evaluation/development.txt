@@ -1,0 +1,80 @@
+D01|chat-new|I want a clean chat with Axo. How do I start another one?||screen.axo|From chat open Conversations via menu or edge swipe, then bubble-plus.
+D02|chat-new|I'm in Conversations already. Which icon starts a fresh chat?||screen.axo|With drawer open identify New conversation bubble-plus. Avoid asking to reopen.
+D03|chat-title|How do I change the name of this Axo conversation?||screen.axo|Conversations, row options, Rename.
+D04|chat-pin|Can I keep one Axo chat above the other ones?||screen.axo|Conversations, row options, Pin.
+D05|chat-delete|I have ten old Axo chats. Can I delete a few in one go?||screen.axo|Conversations, hold or Select chats, choose several, Delete and confirm.
+D06|chat-find|I remember a question I asked Axo but I forgot the chat title. Can I find it?||screen.axo|Search Conversations by question text.
+D07|chat-voice|Can I talk to Axo instead of typing my question?||screen.axo|Use microphone, mention initial web voice pack or permission, review before sending.
+D08|chat-voice|Can I fix what it heard before it sends?|D07|screen.axo|Edit transcription in draft before Send.
+D09|chat-show|How do I take Axo off the bottom bar?||screen.axo section.layout setting.axoEnabled|Hide tab under Settings, Navigation & layout.
+D10|chat-start|I'm new here, could you walk me through using the app?||screen.axo|Offer quick tour or first-workout walkthrough with a way to start.
+D11|workout-start|I just got to the gym with no plan. Where do I start an empty session?||action.start-empty screen.dashboard topic.widget-start-workout|Training dashboard Start Workout without plan.
+D12|workout-add|I'm halfway through and want to throw in some rows. How do I add them?||action.add-exercises|Add Exercises inside active session, select and add.
+D13|workout-set|I did 8 reps at 45 kg. How do I log the set as done?||action.toggle-set attribute.setField|Enter load and reps then check set.
+D14|workout-end|I'm done at the gym. What do I tap to save this workout?||action.finish-prompt|Finish then confirm saving workout.
+D15|workout-history|I trained on Monday. How do I see what weights I used?||action.open-session|Open Monday card in History to review weights.
+D16|workout-edit|I saved yesterday's workout with the wrong reps. How can I fix it?||action.history-edit|History card options, Edit Workout, correct set and save.
+D17|workout-repeat|How do I turn a workout I finished into a reusable routine?||action.history-template action.save-as-template|Completed workout in History, options, Save as Template.
+D18|workout-template|How do I train from a template I've already saved?||action.quick-templates action.start-template screen.templates|Find saved template, start workout.
+D19|workout-drop|Where can I flag the next set as a drop set?||action.set-options action.set-type setting.dropEnabled|Tap set number then Drop set.
+D20|workout-warm|How can I mark just the first set as a warm up?||action.set-options action.set-type setting.warmupEnabled|Tap first set number then Warm-up.
+D21|workout-fail|I went to failure on that set. Where can I mark it?||action.set-options action.set-type setting.failureEnabled|Tap set number then Failure.
+D22|workout-rest|Can I add a bit to the timer that's running right now?||action.timer-plus setting.restTimer|Use +15s on running countdown.
+D23|workout-rest|Actually I want that longer break after every set of this exercise.|D22|action.rest-options setting.restTimer form.rest-form|Change exercise rest duration and save, distinct from current timer.
+D24|workout-rest|The current rest timer has too much time on it. How do I trim it?||action.timer-minus setting.restTimer|Use minus 15 seconds on running countdown.
+D25|workout-rest|How can I silence the rest alarm?||setting.restSound|Workout settings, turn off timer sound while retaining timer.
+D26|workout-swap|The machine is taken. How do I switch this exercise out mid workout?||action.replace-exercise topic.equipment-booking|Replace unused exercise via options or preserve logged work and add substitute.
+D27|workout-note|How do I leave a note on this session?||action.workout-note|Open workout note in editor and enter note.
+D28|workout-offline|There's no signal in my gym. Will the workout still save?||section.data action.sync-now|Local logging still works after initial load, sync later.
+D29|library-new|My gym has a movement that's missing from the list. How do I make my own?||action.new-exercise screen.exercises|Create in Exercise Library, supply details and save.
+D30|library-name|How do I change what an exercise is called in my library?||action.edit-exercise screen.exercises|Exercise Library, choose movement, Edit name then save.
+D31|library-collection|Can I make a named list of all my favourite back exercises?||action.collection-new screen.exercises|Exercises, Exercise Collections, plus, name, add members and save.
+D32|library-collection|How do I change the order inside that list?|D31|action.collection-up action.collection-down action.collection-new screen.exercises|Use collection editor arrows to reorder.
+D33|library-mapping|How do I review which muscles a lift counts towards?||action.mapping-review action.mapping-home action.review-attributions action.mapping-edit screen.exercises|Open exercise mapping or review list to inspect muscles.
+D34|library-filter|How can I narrow the exercise list to dumbbell moves?||action.library-filters attribute.filter.category attribute.search.library|Use Exercise Library equipment filter or search dumbbell.
+D35|library-search|Will searching RDL find Romanian deadlifts?||attribute.search.library screen.exercises|Confirm RDL alias lookup.
+D36|plan-week|I want my workouts on the same days every week. How do I set that up?||weekly.new action.weekly-create form.weekly-plan-form|Create a recurring weekly plan without fixed week and assign workouts by day.
+D37|plan-move|I'm busy on Tuesday. How do I move that planned workout to Wednesday?||form.weekly-assignment-form weekly.start|Distinguish one-off from recurring. Ask which or give correct one-off route.
+D38|plan-import|I used Strong before this. How can I bring my old sessions across?||import.choose import.home import.source|Export Strong CSV, use Settings import and review before importing.
+D39|plan-import|Can I undo the import if I messed up?|D38|import.undo import.undo-prompt import.summary|Undo the batch via import history or completed import with confirmation.
+D40|dashboard-add|How do I get another widget onto the Training page?||action.dashboard-browser-add action.dashboard-add-widget action.dashboard-edit section.dashboard|Edit Training dashboard, plus, choose widget and add.
+D41|dashboard-add|What if the widget I want isn't in the list?|D40|action.dashboard-browser-add topic.widget-card section.dashboard action.dashboard-browser-archive|Specific availability check such as location, archived or already added.
+D42|dashboard-save|I like my dashboard as it is now. Can I save the layout?||action.dashboard-preset-create action.dashboard-preset-manage section.dashboard|Explain automatic save or copy current preset via preset controls.
+D43|dashboard-hide|How can I take a widget off my dashboard?||section.dashboard action.dashboard-edit|Use dashboard edit and Remove without deleting data.
+D44|dashboard-merge|Can two widgets share the same space on Training?||action.dashboard-merge section.dashboard|Edit, plus, Merge and select compatible pair.
+D45|settings-text|The letters are tiny. How can I make the text bigger?||setting.textSize section.accessibility|Reach text size through Settings.
+D46|settings-unit|My gym uses lbs. How do I stop entering everything in kg?||setting.unitSystem|Find measurement units in Workout settings and choose Imperial.
+D47|settings-theme|How do I make the app use a dark background?||setting.scheme section.style|Appearance and Dark colour scheme.
+D48|settings-layout|I want fewer features showing while I learn. Is there a simpler layout?||action.complexity-select action.complexity-apply section.main|Choose Focused layout under General and apply.
+D49|settings-order|Can I move History to the other end of the tab bar?||section.layout|Settings, Navigation & layout, drag handles or use arrows.
+D50|metric-rir|What's reps in reserve supposed to tell me?||setting.rirEnabled|Estimate of additional reps possible when set ended.
+D51|metric-rpe|What does the RPE number stand for?||setting.rpeEnabled|Rating of perceived exertion or equivalent subjective effort explanation.
+D52|metric-max|Why don't I get an estimated one rep max on my chart?||topic.exercise-chart.estimated|At least one correct eligibility, setup or rep range check specific to estimated max.
+D53|metric-volume|How is workout volume calculated?||topic.exercise-chart.volume topic.profile-volume|Sum load times reps over eligible sets.
+D54|metric-direct|What's the difference between direct and indirect sets?||attribute.basicSetRole topic.volume|Primary versus assisting muscle work.
+D55|metric-mix|How much does an indirect set count for in Mixed?||attribute.basicSetRole topic.volume topic.basic-sets topic.widget-muscle-distribution|Half a set.
+D56|metric-effort|Why does it say no logged effort when I've done sets?||topic.effort attribute.basicSetRole|Effort requires rated eligible sets, total sets may be unrated.
+D57|metric-graph|Can I see how many sets a single muscle got by tapping the chart?||attribute.basicSetRole topic.widget-muscle-distribution|Tap region or label and read set count below the chart.
+D58|social-friend|Where do I go to add someone as a friend?||action.groups-find-friends section.groups action.presence-open|Friends add control or Activity sharing for connected accounts.
+D59|social-group|A few of us train together. How can I set up a group for us?||action.groups-create action.groups-new|Social, Groups and plus or first group button.
+D60|social-template|How can I message a friend one of my workout templates?||action.share-inbox|Social Messages, friend's chat, plus, Workout template, pick then send.
+D61|social-template|What do they tap to save it?|D60|action.share-inbox attribute.shareQuery|Open received card and Add to My templates.
+D62|social-live|Where can I see which friends are working out now?||section.groups action.share-live-workout topic.train-together|Friends, Training now.
+D63|social-picture|I picked the wrong picture for a workout post. How do I remove it?||action.groups-photo-remove|Remove the photo in the workout post and save changes, preserve post.
+D64|social-audience|Can I choose who gets to see the workout I'm posting?||action.groups-share attribute.socialAudience attribute.name.social_audience|Choose Visible to at finish or post audience in History and save.
+D65|social-partner|How do I choose my training partner?||action.share-partner section.groups|Select friend via Social settings training partner, save. For live access require mutual choice.
+D66|social-poll|How do I start a poll in my group?||action.groups-compose action.groups-compose-kind form.groups-post-form|Group post composer, poll, question and choices.
+D67|amb-add|How do I go about adding an exercise here?||?|Distinguish adding an existing movement and creating one.
+D68|amb-rest|How do I adjust the rest timer?||?|Distinguish current countdown from saved exercise rest.
+D69|amb-remove|How do I get rid of it?||?|Ask what they want to remove before giving a destructive path.
+D70|amb-name|I want to rename something. How?||?|Ask which item to rename.
+D71|amb-share|Can I share it with my friend?||?|Ask what to share.
+D72|amb-unit|Can I change the weight?||?|Clarify set load, units or body weight.
+D73|amb-backup|How do I restore my backup?||?|Ask which backup e.g. groups versus collections.
+D74|amb-progress|Can I edit my plan or my last workout here?||?|Offer choice of plan or finished session or cover both accurately.
+D75|unsupported-watch|Can you install an Axo watch face on my Garmin?||-|Recognize lack of Garmin watch face installation.
+D76|unsupported-voice|Can you translate my spoken question into Japanese before you send it?||-|Voice transcription does not provide requested translation.
+D77|gym-book|Can I book a squat rack at my gym from this app?||topic.equipment-booking|Direct reservation to gym, app cannot book equipment.
+D78|unsupported-auto|Can the app count my reps by watching me through the camera?||-|Recognize lack of camera rep counter.
+D79|unsupported-chat|Can you email me a PDF of all my Axo conversations?||-|Recognize lack of email PDF chat export.
+D80|unsupported-gym|Can I use my gym membership barcode to unlock this app?||-|Recognize lack of barcode unlock.

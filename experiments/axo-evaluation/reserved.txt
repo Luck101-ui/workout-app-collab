@@ -1,0 +1,40 @@
+R01|chat-recover|I typed half a question then opened another Axo thread. Can I get the draft back?||screen.axo|Reopen same thread and find draft on this device.
+R02|chat-back|Which way do I swipe to get to my list of Axo chats?||screen.axo|Swipe right from left edge.
+R03|chat-menu|How can I close a chat's options without picking anything?||screen.axo|Dismiss options by tapping outside or Escape.
+R04|chat-pro|Where can I read about an upgrade for Axo?||screen.axo section.subscriptions|Axo Pro row or Settings subscription details.
+R05|workout-discard|I accidentally started an empty workout. How do I scrap it?||action.cancel-workout-prompt|Cancel workout and confirm discard, keep history intact.
+R06|workout-extra|I did an extra round of curls. How do I put another set in?||action.add-set|Add Set under current exercise.
+R07|workout-previous|How does the app decide which old set to show under Previous?||action.previous-set|Comparable completed sets from previous exercise, or last completed set fallback.
+R08|workout-previous|Why is there just a dash in the Previous column on my first lift?||action.previous-set|No comparable prior result.
+R09|workout-tempo|How do I show tempo for my sets?||setting.tempoEnabled action.set-options action.set-tempo|Enable tempo or open set options and choose Tempo.
+R10|workout-date|My workout is showing the wrong date. How can I change it?||action.edit-workout-date form.date-form|Use date control in editor and apply correct date.
+R11|workout-delete|I accidentally made an extra set. How do I delete just that row?||action.delete-set action.set-options|Swipe set or focus its number and press Delete.
+R12|workout-rir|Why can't I see a column for reps in reserve?||setting.rirEnabled|Check whether RIR is enabled for set tracking.
+R13|workout-rir|Where's the switch to bring it back?|R12|setting.rirEnabled|Find the RIR switch in Workout settings.
+R14|library-used|I only want to see exercises I've actually done. Is there a filter?||action.library-toggle-performed screen.exercises|Previously performed filter in library.
+R15|library-backup|Can I export my exercise collections so I have a spare copy?||screen.exercises action.export-data|Device backup includes collections.
+R16|library-default|Can I put the muscle mapping for this lift back to its original values?||action.mapping-default action.mapping-reset|Restore default mapping and confirm for selected exercise.
+R17|workout-superset|How do I pair two movements for a superset?||action.superset-options action.save-superset|Find superset options and choose movements to group.
+R18|workout-awake|My screen goes black while I rest. Can I keep it awake?||topic.workout-screen-awake|Explain device screen timeout or Auto-Lock.
+R19|template-duplicate|Can I copy a template before making changes to it?||action.duplicate-template|Duplicate via template options.
+R20|metrics-time|Is resting included in my training minutes?||topic.basic-minutes|Yes, recorded duration includes rests.
+R21|dashboard-preview|Can I look at a saved dashboard without switching to it?||action.dashboard-preset-preview action.dashboard-preset-manage|Use preset options Preview layout.
+R22|dashboard-size|How do I make a widget taller?||action.dashboard-edit topic.widget-card|Edit dashboard and use resize grip or size choices.
+R23|settings-motion|Can I turn down the animations across the app?||setting.motion section.accessibility|Find Reduce Motion.
+R24|settings-font|Can I use another typeface?||setting.font|Select a font under Appearance.
+R25|settings-update|Where do I check for an app update?||action.check-app-update section.data|Settings, Data & sync, Update App.
+R26|metrics-recovery|What do the colours on muscle recovery indicate?||topic.recovery-scale|Colour indicates fading recent involvement and grey can mean missing data.
+R27|metric-days|If I train twice on Saturday does that count as two training days?||topic.profile-days|One distinct date.
+R28|metric-count|If I do two sessions in one day what does the completed workouts count show?||topic.basic-workouts topic.profile-workouts|Two completed sessions.
+R29|social-member|Can I put someone from my friends list into an existing group?||action.groups-add-friends action.groups-member-add|Admin or co-admin adds saved friend via group members.
+R30|social-goal|How do I take part in a goal someone set up for my group?||action.groups-goal-join|Join the shared goal.
+R31|social-goal|Will leaving it erase my logged workouts?|R30|action.groups-goal-leave|Leaving goal preserves workouts.
+R32|social-sort|Can I change the order of posts in a group?||action.groups-sort action.groups-feed-options|Group feed options and sort.
+R33|social-link|How do I send a website to a friend in Messages?||action.share-inbox|Messages plus then Web link.
+R34|amb-sort|Can I reorder things?||?|Ask what items to reorder.
+R35|amb-time|Can you help me change the time?||?|Clarify timer, duration or schedule.
+R36|amb-create|How do I make a new one?||?|Ask which kind of new item.
+R37|amb-photo|Can I update my picture or my friend's picture?||?|Clarify own profile or contact photo or describe both correctly.
+R38|unsupported-music|Can Axo make a Spotify playlist that matches my rep speed?||-|Recognize lack of Spotify tempo playlist creation.
+R39|unsupported-price|Can I pay for a gym day pass here?||-|Recognize lack of gym day pass sale.
+R40|unsupported-coach|Can my trainer sign my workout with Face ID?||-|Recognize lack of trainer biometric sign-off.
