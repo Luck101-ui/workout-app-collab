@@ -764,3 +764,7 @@ Web checks, UI audit and the five Social browser suites passed, including matchi
 Conversation options opens beside the chat’s ellipsis in a compact, single-surface menu. The drawer uses neutral selection and focus indicators and aligns New conversation at the right content edge. Rename and delete confirmations keep their labels and cancellation controls.
 
 Core, manual and worker use `20261229-conversation-menu-2`. Optional viewer `20261229-exercise-names-viewer-1`, schema 8, APIs and offline queues remain compatible. Three Axo browser suites covered touch and keyboard access, menu alignment at 320, 390 and 768 pixels, chat actions and offline reload. A disposable v388 upgrade preserved a chat, an active set and a pending edit through sync. This source checkpoint precedes web publication. The owner operations guide records deployment and backup verification.
+
+## v390 · 29 December 2026 · Axo Cancel controls
+
+Cancel uses the theme’s deep surface in conversation selection and in rename and deletion dialogs. Keyboard focus underlines the label. The delete confirmation keeps Cancel as its initial focus. Core, manual and worker use `20261229-axo-cancel-1`. The optional viewer remains `20261229-exercise-names-viewer-1`. Presentation only, compatible with schema 8, existing APIs and offline queues. Release checks cover the web suite, UI contracts, drawer chat and selection and a disposable v389 upgrade. This checkpoint precedes private web publication. See the owner operations guide for deployment and backup verification.

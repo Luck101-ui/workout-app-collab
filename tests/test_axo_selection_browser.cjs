@@ -77,6 +77,14 @@ const {chromium}=require('playwright');
     await button('delete-selected').click();
     await panel.getByRole('heading',{name:'Delete 2 conversations?'}).waitFor();
     assert(await button('cancel').evaluate(el=>el===document.activeElement && el.getBoundingClientRect().height>=44));
+    for(const kind of ['cancel','finish-selection']){
+      const style=await button(kind).evaluate(el=>{
+        const css=getComputedStyle(el);
+        return [css.borderTopWidth,css.outlineStyle,css.boxShadow,css.backgroundColor];
+      });
+      assert.deepEqual(style.slice(0,3),['0px','none','none']);
+      assert.notEqual(style[3],'rgba(0, 0, 0, 0)');
+    }
     await page.keyboard.press('Escape');
     assert.equal(await heading.innerText(),'2 selected');
     assert.equal((await stored()).threads.length,18);
