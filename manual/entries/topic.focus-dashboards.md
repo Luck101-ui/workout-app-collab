@@ -25,4 +25,6 @@ Bodyweight uses the same compact chart styling, with Log weight above the latest
 
 New Strength + Weight loss presets merge Lift progression and Bodyweight into one compact card in a 50–50 split. Existing layouts stay unchanged. Use Merge in the widget library to combine their charts, or Edit merge / Unmerge to adjust the pair. Each keeps its independent settings, scale, date range and units.
 
+During an active workout, Resume is the main action. A matching day shows Workout in progress when the dashboard already offers Resume. On Today or a dashboard with just Training week, resume from the matching day. When idle, a single open planned workout gets the highlighted Start button.
+
 On an empty Training week day, Start workout begins a blank session now. Add workout opens the template planner for that day. Starting a session leaves the weekly plan unchanged.

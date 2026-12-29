@@ -19780,7 +19780,7 @@
         "static/weekly-ui.js",
         "static/widget-editor.js"
       ],
-      "contract": "Preserve event namespaces, caller-owned state, accessible names and current markup. New callers use WorkoutUI and registered variants.",
+      "contract": "Preserve event namespaces, caller-owned state and accessible names. Use registered action variants and theme tokens. Give each screen or sheet at most one leading action.",
       "id": "ui.button",
       "name": "Action buttons",
       "sources": [
@@ -19789,6 +19789,8 @@
       ],
       "status": "enforced",
       "tests": [
+        "tests/test_appearance.cjs",
+        "tests/test_action_hierarchy_browser.cjs",
         "tests/test_ui_components.cjs",
         "tests/test_ui_components_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
@@ -20712,12 +20714,27 @@
     "--accent-fill": [
       "static/anatomy/viewer.css",
       "static/ask-axo.css",
-      "static/element-help.css",
       "static/groups.css",
-      "static/library-browser.css",
       "static/style.css"
     ],
     "--accent-ink": [
+      "static/style.css"
+    ],
+    "--action-primary-bg": [
+      "static/ask-axo.css",
+      "static/element-help.css",
+      "static/library-browser.css",
+      "static/planner.css",
+      "static/style.css"
+    ],
+    "--action-secondary-bg": [
+      "static/library-browser.css",
+      "static/planner.css",
+      "static/style.css"
+    ],
+    "--action-secondary-ink": [
+      "static/library-browser.css",
+      "static/planner.css",
       "static/style.css"
     ],
     "--anatomy-stage-height": [
@@ -20782,6 +20799,7 @@
       "static/ask-axo.css",
       "static/avatars.css",
       "static/effort.css",
+      "static/element-help.css",
       "static/flourish-studio.css",
       "static/friend-profile.css",
       "static/groups.css",
@@ -21051,9 +21069,7 @@
     "--on-accent": [
       "static/anatomy/viewer.css",
       "static/ask-axo.css",
-      "static/element-help.css",
       "static/groups.css",
-      "static/library-browser.css",
       "static/needs-widgets.css",
       "static/style.css"
     ],
@@ -21094,9 +21110,6 @@
     "--popup-shadow": [
       "static/library-browser.css",
       "static/style.css",
-      "static/themes.css"
-    ],
-    "--preview-accent": [
       "static/themes.css"
     ],
     "--preview-bg": [

@@ -58,8 +58,8 @@ a{color:var(--blue)}
 .sync-line{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:.8125rem;min-height:28px;text-align:left;padding:0;margin:-6px 0 10px;max-width:100%}
 .sync-line .icon{width:14px;height:14px}
 .sync-line.problem{color:#ffd28b}
-.primary{background:var(--blue);color:#fff;border-radius:var(--card-radius,8px);padding:11px 14px;font-weight:650;min-height:44px}
-.secondary{background:var(--blue-soft);color:var(--blue);border-radius:var(--card-radius,8px);padding:10px 14px;font-weight:600;min-height:44px}
+.primary{background:var(--action-primary-bg,var(--blue-soft));color:var(--text);border-radius:var(--card-radius,8px);padding:11px 14px;font-weight:650;min-height:44px}
+.secondary{background:var(--action-secondary-bg,var(--surface));color:var(--action-secondary-ink,var(--text));border-radius:var(--card-radius,8px);padding:10px 14px;font-weight:600;min-height:44px}
 .danger-soft{background:#43343a;color:var(--red);border-radius:var(--card-radius,8px);padding:10px 14px;font-weight:600;min-height:44px}
 .full{width:100%}
 .section-heading{display:flex;align-items:center;justify-content:space-between;margin:22px 0 8px}
@@ -361,7 +361,7 @@ body[data-resume-layout=bar] {--resume-offset:0px}
 .timer-button .icon{width:23px;height:23px}
 .workout-collapse{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;min-width:92px;min-height:48px;padding:0 8px;color:var(--muted);font-size:.9375rem;font-weight:600;font-variant-numeric:tabular-nums}
 .workout-collapse .handle{margin:0 auto;width:36px;height:4px}
-.finish-button{height:44px;min-width:78px;padding:0 15px;border-radius:var(--control-radius,9px);background:var(--green);color:#fff;font-size:1.0625rem;font-weight:650;flex:none}
+.finish-button{height:44px;min-width:78px;padding:0 15px;border-radius:var(--control-radius,9px);background:var(--action-primary-bg,var(--blue-soft));color:var(--text);font-size:1.0625rem;font-weight:650;flex:none}
 .editor-date .icon{width:17px;height:17px;stroke-width:1.7}
 .exercise-tools{display:flex;align-items:center;gap:0;flex:none}
 .exercise-tools .icon-button{width:44px;height:44px;min-width:44px;border:6px solid transparent;border-radius:var(--control-radius,14px);background:var(--blue-soft);background-clip:padding-box;padding:0}
@@ -582,7 +582,7 @@ body[data-resume-layout=bar] {--resume-offset:0px}
 .appearance-heading{margin:28px 16px 14px;color:var(--muted);font-size:1rem}
 .appearance-swatches{display:flex;gap:6px;margin-bottom:14px}
 .appearance-swatches span{height:42px;flex:1;border-radius:8px;border:1px solid var(--line)}
-body .primary,body .pl-button.primary{background:var(--accent-fill,var(--blue));color:var(--on-accent,#fff)}
+
 .exercise-row.selected .select-circle{background:var(--accent-fill,var(--blue));color:var(--on-accent,#fff)}
 html[data-color-scheme=light] .set-row.complete{background:#dcefe3}
 html[data-color-scheme=light] .history-summary-set .warmup{color:#825000}
@@ -1285,7 +1285,7 @@ body:has(.training-screen>.anatomy-workspace){overflow:hidden;overscroll-behavio
 /* A quiet header action, aligned with the title and sized like other controls. */
 .training-title-area.has-start-pill{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .has-start-pill .training-title{flex:0 1 auto}.has-start-pill .training-view-trigger span{white-space:nowrap}
-.training-start-pill{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:80px;min-height:44px;padding:10px 18px;border:1px solid color-mix(in srgb,var(--blue) 18%,transparent);border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:1rem;font-weight:600;line-height:1.2;letter-spacing:0;white-space:nowrap}
+.training-start-pill{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:80px;min-height:44px;padding:10px 18px;border:1px solid color-mix(in srgb,var(--blue) 18%,transparent);border-radius:999px;background:var(--action-primary-bg,var(--blue-soft));color:var(--text);font-size:1rem;font-weight:600;line-height:1.2;letter-spacing:0;white-space:nowrap}
 .training-start-pill:active{opacity:.75}
 .training-start-pill.is-new-widget{outline:2px solid var(--blue);outline-offset:4px}
 .dashboard-preview-start-pill{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;padding:16px;font-size:1.2rem}
@@ -1866,8 +1866,8 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
 .focus-widget .focus-planned-workout li:last-child{padding-bottom:0}
 .focus-widget .focus-planned-workout li strong{font-size:.96rem;font-weight:600}
 .focus-widget .focus-planned-workout li span{color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
-.focus-widget .focus-planned-workout footer .primary {
- width:100%;min-height:44px;background:var(--blue-soft);color:var(--blue);border:0;
+.focus-widget .focus-planned-workout footer button {
+ width:100%;min-height:44px;border:0;
 }
 .focus-day-preview > .muted {margin:4px 0}
 
@@ -1935,4 +1935,11 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
 @container (max-width:19em){
  .exercise-pair{grid-template-columns:1fr}
  .exercise-pair .exercise-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* An open, single scheduled start owns emphasis over the generic start shortcut.
+   When closing, the inline preview briefly remains mounted but is inert. */
+.training-screen:has([data-focus-widget="training-week"] .focus-day-preview:not([hidden],[inert]) [data-focus-action=start].primary) :is(.quick-workout-actions [data-action=quick-start],.training-start-pill[data-action=quick-start]),
+.training-screen:has(:is(.quick-workout-actions,.training-start-pill)) [data-focus-widget="training-week"] [data-action=start-empty] {
+ background:var(--action-secondary-bg,var(--surface));color:var(--action-secondary-ink,var(--text));
 }

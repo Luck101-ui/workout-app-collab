@@ -115,6 +115,8 @@
         "danger-soft"
       ],
       "tests": [
+        "tests/test_appearance.cjs",
+        "tests/test_action_hierarchy_browser.cjs",
         "tests/test_ui_components.cjs",
         "tests/test_ui_components_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
@@ -122,7 +124,7 @@
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs"
       ],
-      "contract": "Preserve event namespaces, caller-owned state, accessible names and current markup. New callers use WorkoutUI and registered variants."
+      "contract": "Preserve event namespaces, caller-owned state and accessible names. Use registered action variants and theme tokens. Give each screen or sheet at most one leading action."
     },
     {
       "id": "ui.sheet",

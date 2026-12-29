@@ -46,19 +46,19 @@ function exerciseRows(exercises){
   return `<li><strong>${esc(ex.name)}</strong>${details||'<span>No sets planned</span>'}</li>`;
  }).join('');
 }
-function plannedWorkout(entry,plan,today=false){
+function plannedWorkout(entry,plan,active,variant,hasResumeShortcut){
  const template=entry.template,exercises=template?.exercises||[],attrs=`data-plan="${esc(plan.id)}" data-slot="${esc(entry.id)}"`;
  const heading=`<h4>${esc(template?.name||'Workout unavailable')}</h4>`;
- let start=action('start','Start workout',attrs,'primary');
- if(today){
-  const active=data().sessions.find(s=>s.status==='active'),source=active?.plan_snapshot?.weekly_plan;
+ let start=action('start','Start workout',attrs,variant);
+ if(active){
+  const source=active.plan_snapshot?.weekly_plan;
   let origin;
   try{origin=JSON.parse(localStorage.getItem('workout.weekly-start'));}catch{}
-  if(active){
-   const matches=source?.id===plan.id&&source.weekday===entry.weekday&&
-    (origin?.session===active.id?origin.slot===entry.id:source.template_id===template?.id);
-   start=matches?window.WorkoutUI.button({action:'resume',variant:'primary',html:'Resume workout'}):'<p class="muted">Finish your active workout to start another.</p>';
-  }
+  const matches=source?.id===plan.id&&source.weekday===entry.weekday&&
+   (origin?.session===active.id?origin.slot===entry.id:source.template_id===template?.id);
+  if(!matches)start='<p class="muted">Finish your active workout to start another.</p>';
+  else if(hasResumeShortcut)start='<p class="muted">Workout in progress</p>';
+  else start=window.WorkoutUI.button({action:'resume',variant,html:'Resume workout'});
  }
  if(!exercises.length)return `<article class="focus-planned-workout">${heading}<p class="muted">${template?'No exercises yet.':'Workout details are unavailable.'}</p>${template?action('edit-workout','Edit workout',attrs):''}</article>`;
  return `<article class="focus-planned-workout">${heading}<ul>${exerciseRows(exercises)}</ul><footer>${start}</footer></article>`;
@@ -82,20 +82,24 @@ function trainingWeek(options={}){
   const count=entries.filter(e=>e.weekday===i).length;
   return action('day',`<span>${label}</span><span class="focus-day-indicator" aria-hidden="true">${count?'●':'–'}</span>`,`data-day="${i}" aria-pressed="${day===i}" aria-expanded="${expanded&&day===i}" aria-controls="${previewId}" data-focus="focus-day-${i}" aria-label="${label}: ${count} planned workout${count===1?'':'s'}"`,'focus-day');
  }).join('');
- const preview=!plan?action('templates','Choose a weekly plan'):expanded?dayWorkouts(entries,plan,day,today):'';
+ const preview=!plan?action('templates','Choose a weekly plan'):expanded?dayWorkouts(entries,plan,day,today,!!options.plan):'';
  return heading+`<div class="focus-week" role="group" aria-label="Training days">${strip}</div><section id="${previewId}" class="focus-day-preview" ${expanded?'':'hidden'} aria-label="${day===null?'Day':days[day]} workout preview">${preview}</section>`;
 }
 function libraryWeek(plan){
  return `<section class="focus-widget" data-widget-size="small" data-library-week="${esc(plan.id)}">${trainingWeek({plan,size:'small'})}</section>`;
 }
-function dayWorkouts(entries,plan,day,today=false){
- const workouts=entries.filter(entry=>entry.weekday===day).map(entry=>plannedWorkout(entry,plan,today));
+function dayWorkouts(entries,plan,day,today=false,library=false){
+ const scheduled=entries.filter(entry=>entry.weekday===day);
+ const active=(data().sessions||[]).find(session=>session.status==='active');
+ const variant=scheduled.length===1&&!library?'primary':'secondary';
+ const hasResumeShortcut=!today&&!library&&prefs().dashboard.modules?.some(id=>id==='start-workout'||id==='start-workout-pill');
+ const workouts=scheduled.map(entry=>plannedWorkout(entry,plan,active,variant,hasResumeShortcut));
  if(workouts.length)return workouts.join('');
  if(today){
   const next=Array.from({length:6},(_,i)=>(day+i+1)%7).find(d=>entries.some(e=>e.weekday===d));
   return '<p class="muted">No workout planned for this day.</p>'+(next===undefined?action('add-workout','Add workout',`data-plan="${esc(plan.id)}" data-day="${day}"`):action('day','Next workout · '+days[next],`data-day="${next}"`));
  }
- return `<p class="muted">No workout planned for this day.</p><div class="focus-day-actions">${window.WorkoutUI.button({action:'start-empty',variant:'primary',html:'Start workout'})}${action('add-workout','Add workout',`data-plan="${esc(plan.id)}" data-day="${day}"`)}</div>`;
+ return `<p class="muted">No workout planned for this day.</p><div class="focus-day-actions">${active?'':window.WorkoutUI.button({action:'start-empty',variant:library?'secondary':'primary',html:'Start workout'})}${action('add-workout','Add workout',`data-plan="${esc(plan.id)}" data-day="${day}"`)}</div>`;
 }
 // Keep the live day buttons in place while the card reveals the workout below them.
 function toggleInlineDay(widget,button,day,expanded){
