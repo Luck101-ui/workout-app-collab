@@ -3,7 +3,7 @@ id: "setting.rirEnabled"
 title: "RIR"
 category: "Workout logging"
 help: true
-location: "Workout editor"
+location: "{{path:rir-enabled}}"
 ---
 # RIR
 

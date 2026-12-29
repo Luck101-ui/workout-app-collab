@@ -1,6 +1,6 @@
 {
   "contract": 2,
-  "edition": 4,
+  "edition": 5,
   "featured": [
     "rir",
     "effort",
@@ -23,9 +23,7 @@
         "begin logging a workout",
         "getting started with workouts"
       ],
-      "where": "On Training, look for Start Workout on the dashboard or Start beside the Training title. In the Focused layout, open Today and tap Start workout under a planned day.",
-      "how": "In Training, tap Start Workout, then Add Exercises. Choose a lift, tap Add, enter your weight and reps in the set row, and tap its checkmark. When you are done, tap Finish and then Finish Workout.",
-      "missing": "If you see Resume Workout, a session is already in progress. Tap it to record your next set. In Today, a planned workout already contains its exercises.",
+      "missing": "If you see Resume Workout, a session is already in progress. Tap it to record your next set. In the Focused layout, open Today and tap Start workout under a planned day.",
       "related": [
         "add-movement",
         "finish-workout",
@@ -52,7 +50,8 @@
           "I only see resume when I want a new session"
         ]
       },
-      "shortAnswer": "Open Training and tap Start Workout. Tap Add Exercises, select a movement, then tap Add. Enter the first set’s results and tap its checkmark."
+      "shortAnswer": "Go to {{path:start-workout}}. Tap {{label:add-exercises}}, select a movement, then tap Add. Enter the first set’s results and tap its checkmark.",
+      "route": "start-workout"
     },
     {
       "id": "add-movement",
@@ -65,8 +64,6 @@
         "add a movement",
         "add an exercise to my workout"
       ],
-      "where": "Open the workout or template editor and choose Add exercises.",
-      "how": "Tap Add exercises, search for the movement, select it, then tap Add. You can select several before tapping Add.",
       "missing": "Clear the picker’s filters and check the spelling. If the movement is outside your library, create an exercise first.",
       "related": [
         "create-exercise",
@@ -87,7 +84,8 @@
         "missing": [
           "The lift I want isn't in the picker"
         ]
-      }
+      },
+      "route": "add-exercises"
     },
     {
       "id": "create-exercise",
@@ -159,8 +157,6 @@
         "end my workout",
         "save my workout"
       ],
-      "where": "Active workout → Finish.",
-      "how": "Open the active workout, check your completed sets, tap Finish and confirm. Open History to review the session.",
       "missing": "If the editor is closed, tap Resume workout above the tabs. Completed workouts appear in History.",
       "related": [
         "save-template",
@@ -180,7 +176,8 @@
         "missing": [
           "I closed the editor before I could finish"
         ]
-      }
+      },
+      "route": "complete"
     },
     {
       "id": "save-template",
@@ -194,8 +191,6 @@
         "reuse a workout",
         "turn a workout into a template"
       ],
-      "where": "History → completed workout → workout options.",
-      "how": "Open the completed workout in History. In its options choose Save as Template. Find the saved copy in My Templates.",
       "missing": "Enable Templates in Settings → Features and finish the workout first. For an imported workout, resolve unmatched exercises before saving the template.",
       "related": [
         "choose-template"
@@ -216,7 +211,7 @@
           "The option to save my imported routine is missing"
         ]
       },
-      "requires": "Finish the workout first. Imported exercises must be matched before saving the template."
+      "route": "save-template"
     },
     {
       "id": "choose-template",
@@ -266,8 +261,6 @@
         "add a dashboard widget",
         "widget library"
       ],
-      "where": "Training dashboard → sliders at the top left → plus.",
-      "how": "Tap the sliders to edit the dashboard. Tap the plus, choose a widget and add it. Tap Done when you finish arranging the dashboard.",
       "missing": "For a plugin widget, check Settings → Features → the plugin → Show in widget library. Already-added widgets offer Manage.",
       "related": [
         "navigation"
@@ -287,7 +280,8 @@
           "The add widget button disappeared"
         ]
       },
-      "shortAnswer": "A widget adds a chart or control to the current Training dashboard preset."
+      "shortAnswer": "A widget adds a chart or control to the current Training dashboard preset.",
+      "route": "add-widget"
     },
     {
       "id": "navigation",
@@ -305,8 +299,6 @@
         "bottom tabs",
         "starting tab"
       ],
-      "where": "Settings → Navigation & layout.",
-      "how": "Open Navigation & layout to choose the visible tabs. Drag a six-dot handle or use the arrows to put the tabs in order.",
       "missing": "Look in Navigation & layout for hidden tabs. Training views have their own list on the same settings page.",
       "related": [
         "add-widget",
@@ -326,7 +318,8 @@
         "missing": [
           "One of my tabs disappeared"
         ]
-      }
+      },
+      "route": "layout"
     },
     {
       "id": "appearance",
@@ -340,9 +333,7 @@
         "app theme",
         "change the appearance"
       ],
-      "where": "Settings → Appearance → Theme.",
-      "how": "Open Settings, choose Appearance, then choose a theme.",
-      "missing": "Look for Theme under Appearance. The Typewriter and Axo themes use their own accent.",
+      "missing": "Find {{path:themes}}. The Typewriter and Axo themes use their own accent.",
       "related": [
         "navigation"
       ],
@@ -360,7 +351,8 @@
         "missing": [
           "Why didn't my accent change?"
         ]
-      }
+      },
+      "route": "themes"
     },
     {
       "id": "update-app",
@@ -374,8 +366,6 @@
         "app update",
         "check for updates"
       ],
-      "where": "Settings → Data & sync → Update App in the web app.",
-      "how": "Open Data & sync in Settings and tap Update App. Keep the app connected while it downloads the release.",
       "missing": "If the download fails, reconnect to the private server and tap Update App again. Older releases may show it under About & support.",
       "related": [
         "navigation"
@@ -394,7 +384,8 @@
         "missing": [
           "My home screen app still looks like the old version"
         ]
-      }
+      },
+      "route": "update"
     },
     {
       "id": "rir",
@@ -409,9 +400,9 @@
         "r i r",
         "rir field"
       ],
-      "where": "Active workout → RIR beside Reps. For a timed set, look beside Seconds. Enable RIR under Settings → Workout settings.",
+      "where": "Active workout → RIR beside Reps. For a timed set, look beside Seconds. Enable {{label:rir-enabled}} in {{parent:rir-enabled}}.",
       "how": "Tap the RIR cell beside Reps. Pick a rating or use +½. A value of 2 means you estimate that two more reps were possible.",
-      "missing": "Enable RIR in Settings → Workout settings. In a rep-based workout, look beside Reps. A dash means no rating, a question mark means Unsure, and 0 is a recorded rating.",
+      "missing": "Enable {{label:rir-enabled}} in {{parent:rir-enabled}}. In a rep-based workout, look beside Reps. A dash means no rating, a question mark means Unsure, and 0 is a recorded rating.",
       "related": [
         "target-effort",
         "rpe",
@@ -445,9 +436,9 @@
         "perceived exertion",
         "r p e"
       ],
-      "where": "Workout settings → RPE. For a set, open the effort keypad and choose the RPE scale.",
+      "where": "{{path:rpe-enabled}}. For a set, open the effort keypad and choose the RPE scale.",
       "how": "Open effort for the set and select RPE. Rate the set from 1 to 10. A 10 is your highest perceived effort.",
-      "missing": "Enable RPE in Workout settings. When both scales are enabled, use the scale key on the effort keypad. Unsure and planned targets do not count as numeric logged ratings.",
+      "missing": "Enable {{label:rpe-enabled}} in {{parent:rpe-enabled}}. When both scales are enabled, use the scale key on the effort keypad. Unsure and planned targets do not count as numeric logged ratings.",
       "related": [
         "rir",
         "effort-profile"
@@ -667,8 +658,6 @@
         "working set",
         "w d f"
       ],
-      "where": "Active workout → exercise → set row",
-      "how": "Tap the set number and choose the type. W marks a warm-up, D a drop set, and F a failure set. Tap a selected type again to clear it.",
       "missing": "Enable the corresponding set option in Workout settings. Different summaries have different warm-up rules.",
       "related": [
         "basic-sets",
@@ -689,7 +678,8 @@
           "I want my numbered set back"
         ]
       },
-      "shortAnswer": "A normal numbered row is a working set. W marks a warm-up, D a drop set and F a failure set."
+      "shortAnswer": "A normal numbered row is a working set. W marks a warm-up, D a drop set and F a failure set.",
+      "route": "set-options"
     },
     {
       "id": "tempo",
@@ -702,9 +692,7 @@
         "eccentric",
         "concentric"
       ],
-      "where": "Active workout → exercise → set row",
-      "how": "Open the set number menu and choose Tempo. Read the four parts in order: lowering, pause, lifting, pause. For example, 3-1-X-0 uses a three-second lowering phase and an explosive lift.",
-      "missing": "Check Advanced set measures in Workout settings. An empty tempo means none was recorded.",
+      "missing": "Check {{path:advanced-enabled}}. An empty tempo means none was recorded.",
       "related": [],
       "contexts": [
         "attribute.name.tempo"
@@ -722,7 +710,8 @@
         "missing": [
           "I can't see tempo in the set row"
         ]
-      }
+      },
+      "route": "tempo"
     },
     {
       "id": "rom",
@@ -740,9 +729,7 @@
         "max force",
         "explosive"
       ],
-      "where": "Active workout → exercise → set row",
-      "how": "Open Execution in the set keypad, then ROM or Focus. Select the range used or the primary cue.",
-      "missing": "Check Advanced set measures in Workout settings. An empty execution field means the set has no saved annotation.",
+      "missing": "Check {{path:advanced-enabled}}. An empty execution field means the set has no saved annotation.",
       "related": [],
       "contexts": [
         "section.execution"
@@ -760,7 +747,8 @@
         "missing": [
           "I don't see execution on this set"
         ]
-      }
+      },
+      "route": "execution"
     },
     {
       "id": "rest",
@@ -781,7 +769,7 @@
       ],
       "where": "Open the exercise in a workout or template. Tap the time above + Add Set, or tap its three dots → Rest Timer.",
       "how": "Choose a preset such as 1:30, or enter whole seconds from 0 to 3,600. Tap Save Timer. Use Off for this exercise. While the timer runs, +15s and −15s adjust just that countdown.",
-      "missing": "Turn on Rest timer in Settings → Workout settings → Rest between sets. Each exercise has its own interval. Set it in the template to reuse it in future sessions started from that template.",
+      "missing": "Turn on {{path:timer-enabled}}. Each exercise has its own interval. Set it in the template to reuse it in future sessions started from that template.",
       "related": [
         "rest-audio"
       ],
@@ -847,8 +835,6 @@
         "epley",
         "estimated max"
       ],
-      "where": "Exercises → choose an exercise → Analytics",
-      "how": "Select the period and recorded setup, then tap a point to inspect its source sets.",
       "missing": "A weight-and-reps working set needs a positive load and 1–10 repetitions. Check the setup and date range. Higher-rep sets can appear in volume while giving no estimate.",
       "related": [
         "running-pr",
@@ -872,7 +858,8 @@
         "missing": [
           "I logged my sets but the max estimate is blank"
         ]
-      }
+      },
+      "route": "analytics"
     },
     {
       "id": "running-pr",
@@ -886,8 +873,6 @@
         "pr line",
         "personal record progression"
       ],
-      "where": "Exercises → choose an exercise → Analytics",
-      "how": "Select the period and recorded setup, then tap a point to inspect its source sets.",
       "missing": "Check the selected period and setup. The exercise charts need comparable completed working sets with positive weight and reps.",
       "related": [
         "estimated",
@@ -907,7 +892,8 @@
         "missing": [
           "Why didn't my record line go up today?"
         ]
-      }
+      },
+      "route": "analytics"
     },
     {
       "id": "heaviest",
@@ -919,8 +905,6 @@
         "maximum logged load",
         "heaviest weight"
       ],
-      "where": "Exercises → choose an exercise → Analytics",
-      "how": "Select the period and recorded setup, then tap a point to inspect its source sets.",
       "missing": "Check the selected period and setup. The exercise charts need comparable completed working sets with positive weight and reps.",
       "related": [
         "record-weight"
@@ -939,7 +923,8 @@
         "missing": [
           "Why is my heaviest set chart empty?"
         ]
-      }
+      },
+      "route": "analytics"
     },
     {
       "id": "workout-volume",
@@ -954,8 +939,6 @@
         "kg reps",
         "volume"
       ],
-      "where": "Exercises → choose an exercise → Analytics",
-      "how": "Select the period and recorded setup, then tap a point to inspect its source sets.",
       "missing": "Check the selected period and setup. The exercise charts need comparable completed working sets with positive weight and reps.",
       "related": [
         "record-volume",
@@ -977,7 +960,8 @@
         "missing": [
           "Why is a volume point missing?"
         ]
-      }
+      },
+      "route": "analytics"
     },
     {
       "id": "max-reps",
@@ -990,8 +974,6 @@
         "reps chart",
         "most reps in a workout"
       ],
-      "where": "Exercises → choose an exercise → Analytics",
-      "how": "Select the period and recorded setup, then tap a point to inspect its source sets.",
       "missing": "Check the selected period and setup. The exercise charts need comparable completed working sets with positive weight and reps.",
       "related": [
         "record-reps"
@@ -1012,7 +994,8 @@
         "missing": [
           "The max reps chart has no points"
         ]
-      }
+      },
+      "route": "analytics"
     },
     {
       "id": "record-weight",
@@ -1024,8 +1007,6 @@
         "best weight",
         "heaviest logged weight"
       ],
-      "where": "Exercises → choose an exercise → Records",
-      "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
       "contexts": [],
@@ -1042,7 +1023,8 @@
         "missing": [
           "Why didn't this weight count as a record?"
         ]
-      }
+      },
+      "route": "records"
     },
     {
       "id": "record-volume",
@@ -1055,8 +1037,6 @@
         "max volume",
         "volume"
       ],
-      "where": "Exercises → choose an exercise → Records",
-      "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
       "contexts": [],
@@ -1073,7 +1053,8 @@
         "missing": [
           "Why didn't that big session break my set volume record?"
         ]
-      }
+      },
+      "route": "records"
     },
     {
       "id": "record-reps",
@@ -1085,8 +1066,6 @@
         "rep record",
         "repetition record"
       ],
-      "where": "Exercises → choose an exercise → Records",
-      "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
       "contexts": [],
@@ -1103,7 +1082,8 @@
         "missing": [
           "Why didn't those repetitions set a record?"
         ]
-      }
+      },
+      "route": "records"
     },
     {
       "id": "assistance",
@@ -1115,8 +1095,6 @@
         "assisted bodyweight",
         "assistance"
       ],
-      "where": "Exercises → choose an exercise → Records",
-      "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
       "contexts": [],
@@ -1133,7 +1111,8 @@
         "missing": [
           "My assisted lift has no record"
         ]
-      }
+      },
+      "route": "records"
     },
     {
       "id": "added",
@@ -1145,8 +1124,6 @@
         "added weight",
         "weighted bodyweight"
       ],
-      "where": "Exercises → choose an exercise → Records",
-      "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
       "contexts": [],
@@ -1163,7 +1140,8 @@
         "missing": [
           "My bodyweight set has no added load record"
         ]
-      }
+      },
+      "route": "records"
     },
     {
       "id": "distance-record",
@@ -1174,8 +1152,6 @@
         "longest distance",
         "distance record"
       ],
-      "where": "Exercises → choose an exercise → Records",
-      "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
       "contexts": [],
@@ -1192,7 +1168,8 @@
         "missing": [
           "My longest run did not produce a distance record"
         ]
-      }
+      },
+      "route": "records"
     },
     {
       "id": "duration-record",
@@ -1203,8 +1180,6 @@
         "longest duration",
         "duration record"
       ],
-      "where": "Exercises → choose an exercise → Records",
-      "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
       "contexts": [],
@@ -1221,7 +1196,8 @@
         "missing": [
           "My timed exercise has no duration record"
         ]
-      }
+      },
+      "route": "records"
     },
     {
       "id": "predicted",
@@ -1237,8 +1213,6 @@
         "predicted",
         "best at n+ reps"
       ],
-      "where": "Exercises → choose an exercise → Records",
-      "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [
         "estimated",
@@ -1260,7 +1234,8 @@
           "Why is my predicted weight blank?"
         ]
       },
-      "shortAnswer": "Each row shows your heaviest eligible set at or above a rep target. Predicted loads reverse the estimate to suggest a weight at a chosen rep count."
+      "shortAnswer": "Each row shows your heaviest eligible set at or above a rep target. Predicted loads reverse the estimate to suggest a weight at a chosen rep count.",
+      "route": "records"
     },
     {
       "id": "record-book",
@@ -1556,8 +1531,6 @@
         "matched load increases",
         "previous week"
       ],
-      "where": "Training → Dashboard → Weekly review",
-      "how": "Open Weekly review below Dashboard. Open the two source workouts to inspect a matched change in load.",
       "missing": "A matched increase needs results in both full weeks with the same exercise, reps, confirmed setup, execution, tempo and effort. Unknown dates or units can exclude imported sets.",
       "related": [],
       "contexts": [],
@@ -1576,7 +1549,8 @@
           "Why is a lift missing from the weekly comparison?"
         ]
       },
-      "shortAnswer": "Weekly review compares the last complete Monday–Sunday week with the preceding week. The dates at the top tell you which workouts are included."
+      "shortAnswer": "Weekly review compares the last complete Monday–Sunday week with the preceding week. The dates at the top tell you which workouts are included.",
+      "route": "review"
     },
     {
       "id": "effort",
@@ -2462,9 +2436,7 @@
         "W beside a set",
         "W next to a set"
       ],
-      "where": "Active workout → exercise → set row",
-      "how": "Tap the set number and select Warm-up set. Tap the checked type again to clear it.",
-      "missing": "Enable the corresponding set option in Workout settings. Different summaries have different warm-up rules.",
+      "missing": "Check {{path:warmup-enabled}}. Different summaries have different warm-up rules.",
       "related": [
         "set-types",
         "basic-sets"
@@ -2483,7 +2455,8 @@
         "missing": [
           "My warmup isn't in the working set count"
         ]
-      }
+      },
+      "route": "warmup"
     },
     {
       "id": "drop",
@@ -2498,9 +2471,7 @@
         "D beside a set",
         "D next to a set"
       ],
-      "where": "Active workout → exercise → set row",
-      "how": "Tap the set number and select Drop set. Tap the checked type again to clear it.",
-      "missing": "Enable the corresponding set option in Workout settings. Different summaries have different warm-up rules.",
+      "missing": "Check {{path:drop-enabled}}. Different summaries have different warm-up rules.",
       "related": [
         "set-types",
         "basic-sets"
@@ -2519,7 +2490,8 @@
         "missing": [
           "How do I get rid of the D on this set?"
         ]
-      }
+      },
+      "route": "drop"
     },
     {
       "id": "failure",
@@ -2533,9 +2505,7 @@
         "F beside a set",
         "F next to a set"
       ],
-      "where": "Active workout → exercise → set row",
-      "how": "Tap the set number and select Failure set. Tap the checked type again to clear it.",
-      "missing": "Enable the corresponding set option in Workout settings. Different summaries have different warm-up rules.",
+      "missing": "Check {{path:failure-enabled}}. Different summaries have different warm-up rules.",
       "related": [
         "set-types",
         "basic-sets"
@@ -2554,7 +2524,8 @@
         "missing": [
           "How do I undo a failure set marker?"
         ]
-      }
+      },
+      "route": "failure"
     },
     {
       "id": "log-set",
@@ -2570,8 +2541,6 @@
         "check off my set"
       ],
       "shortAnswer": "Enter the results for the set and tap its checkmark.",
-      "where": "Open an active workout. The checkmark is on the set row.",
-      "how": "Enter the reps and any required weight, time or distance, then tap the checkmark. Tap it again to unmark the set.",
       "missing": "Check that the required fields contain valid values and that you are editing an active workout.",
       "related": [
         "add-set",
@@ -2593,7 +2562,6 @@
           "The checkmark won't let me complete this row"
         ]
       },
-      "requires": "Use an active workout with at least one exercise.",
       "followups": [
         {
           "id": "edit-history",
@@ -2607,7 +2575,8 @@
             "from yesterday"
           ]
         }
-      ]
+      ],
+      "route": "check-set"
     },
     {
       "id": "add-set",
@@ -2619,8 +2588,6 @@
         "another set row"
       ],
       "shortAnswer": "Add a row when you do another set of the same movement.",
-      "where": "Open the exercise card in the workout editor and look below its set rows.",
-      "how": "Choose Add set on the exercise card. Fill in the new row and mark it complete after the set.",
       "missing": "If you are viewing a completed workout in History, its summary is read-only. Open workout options to edit a correction.",
       "related": [
         "log-set",
@@ -2640,7 +2607,8 @@
         "missing": [
           "I can't add a set from the workout summary"
         ]
-      }
+      },
+      "route": "add-set"
     },
     {
       "id": "resume-session",
@@ -2697,10 +2665,8 @@
         "workout history",
         "previous workout details"
       ],
-      "shortAnswer": "Open History and tap a completed workout to see its exercises and recorded sets.",
-      "where": "History lists completed workouts by month. Tap the card for the date you want.",
-      "how": "Tap a workout card to read its recorded weights and reps. To compare one lift across several sessions, open the exercise and choose its History tab.",
-      "missing": "An unfinished workout is still in Resume workout. If History is hidden, check Settings → Navigation & layout.",
+      "shortAnswer": "Open {{path:workout}} to see its exercises and recorded sets.",
+      "missing": "An unfinished workout is still in Resume workout. If History is hidden, check {{path:layout}}.",
       "related": [
         "edit-history",
         "history-totals",
@@ -2724,7 +2690,8 @@
         "missing": [
           "I finished training but can't find the workout in my list"
         ]
-      }
+      },
+      "route": "workout"
     },
     {
       "id": "edit-history",
@@ -2740,9 +2707,7 @@
         "fix a completed workout",
         "correct my last workout"
       ],
-      "shortAnswer": "In History, tap the workout’s three dots and choose Edit Workout. Tap the incorrect weight or reps in its set row, enter the correction, check that the set is marked complete, then tap Save.",
-      "where": "Open History. Tap the three dots on the workout card, or open its summary and tap Workout actions. Choose Edit Workout.",
-      "how": "Open History → workout’s three dots → Edit Workout. Tap the incorrect set value, enter the correction, check the row is still marked complete, then tap Save.",
+      "shortAnswer": "Go to {{path:edit-workout}}. Correct the set, check that it is marked complete and tap Save.",
       "missing": "The workout summary is read-only. Open the three-dot menu for Edit Workout. If it says Review imported workout, it opens the import batch for review. For a session still in progress, use Resume workout.",
       "related": [
         "past-session",
@@ -2771,7 +2736,6 @@
           "I can see the old set but the number won’t let me edit it"
         ]
       },
-      "requires": "Choose a completed workout.",
       "signals": [
         [
           "correct",
@@ -2803,7 +2767,8 @@
           "already finished",
           "already saved"
         ]
-      ]
+      ],
+      "route": "edit-workout"
     },
     {
       "id": "text-size",
@@ -2816,9 +2781,7 @@
         "bigger font"
       ],
       "shortAnswer": "Text size adjusts lettering across the app.",
-      "where": "Open Settings and find Accessibility → Text size.",
-      "how": "Increase Text size and check a workout row to see how it fits.",
-      "missing": "Changing the font or theme alone does not set the text scale. Look for Text size under Accessibility.",
+      "missing": "Changing the font or theme alone does not set the text scale. Look under {{path:text-size}}.",
       "related": [
         "appearance",
         "navigation"
@@ -2837,7 +2800,8 @@
         "missing": [
           "I changed the font but the writing is still tiny"
         ]
-      }
+      },
+      "route": "text-size"
     },
     {
       "id": "measurement-units",
@@ -2860,9 +2824,7 @@
         "convert old weights",
         "change kg to lbs"
       ],
-      "shortAnswer": "Open Settings → Workout settings → Measurement units. Choose Imperial · lb / miles for pounds or Metric · kg / km for kilograms. Previously saved workouts display the equivalent weight and distance automatically.",
-      "where": "Tap the Settings cog, open Workout settings and find the Units selector under Measurement units.",
-      "how": "Select Imperial · lb / miles or Metric · kg / km. New entries use that system. History, plans and charts display the converted values, so there is no need to edit old sets.",
+      "shortAnswer": "Open {{path:units}}. Choose Imperial for pounds or Metric for kilograms. Previously saved workouts display the equivalent weight and distance automatically.",
       "missing": "Equipment markings keep the units recorded for the equipment. To check the conversion of a logged lift, open its set in History.",
       "related": [
         "load",
@@ -2886,7 +2848,8 @@
         "missing": [
           "Why is the plate label still in kilograms?"
         ]
-      }
+      },
+      "route": "units"
     },
     {
       "id": "sync-changes",
@@ -2898,9 +2861,7 @@
         "sync now",
         "sync workout"
       ],
-      "shortAnswer": "Your entries have saved on this device. To send them, reopen the web app when your private server is reachable, or use Settings → Data & sync → Sync Now.",
-      "where": "Open Settings → Data & sync and tap Sync Now. This sends the pending changes when your private server is reachable.",
-      "how": "Reconnect to the private server and open the web app. It retries pending changes. For an immediate retry, open Settings → Data & sync and tap Sync Now.",
+      "shortAnswer": "Your entries have saved on this device. To send them, reopen the web app when your private server is reachable, or use {{path:sync}}.",
       "missing": "Check your connection. In Workout Local, enabling the sync preference alone does not configure a server. Keep the device’s saved data while changes are pending.",
       "related": [
         "log-offline",
@@ -2922,7 +2883,7 @@
           "I switched on sync but my phone still says pending"
         ]
       },
-      "requires": "Sync needs a configured connection to the private server."
+      "route": "sync"
     },
     {
       "id": "dictate",
@@ -2935,8 +2896,6 @@
         "microphone permission"
       ],
       "shortAnswer": "Tap the microphone in Axo to prepare English dictation. Speech becomes an editable draft.",
-      "where": "The microphone is beside Send in the Axo message field.",
-      "how": "On the web, tap again to load the voice pack online. After Voice ready, tap to speak and again to stop. Review the draft before tapping Send.",
       "missing": "If permission is off, allow microphone access for the site. For a first download, reconnect and retry. You can still type.",
       "related": [
         "sync-changes",
@@ -2957,7 +2916,7 @@
           "Axo can't hear me when I press the mic"
         ]
       },
-      "requires": "Allow microphone access. On the web, complete the first voice download while online."
+      "route": "voice"
     },
     {
       "id": "correct-active-set",
@@ -3048,9 +3007,7 @@
         "workout timer ran overnight",
         "fix elapsed workout time"
       ],
-      "shortAnswer": "If the workout is still running, tap Resume workout → Finish, enter the actual Duration (minutes) and tap Finish Workout. For a finished session, use History → its three dots → Edit Duration.",
-      "where": "Find Duration (minutes) on the Finish Workout screen. For a saved workout, tap its three dots in History and choose Edit Duration.",
-      "how": "If the workout is still active, tap Finish and enter the correct Duration (minutes). For a saved workout, use History → its three dots → Edit Duration. Enter the actual minutes and save. To change the start time too, use Edit Workout → Edit beside the title → Edit Date & Duration.",
+      "shortAnswer": "If the workout is still running, tap Resume workout → Finish, enter the actual Duration (minutes) and tap Finish Workout. For a finished session, use {{path:duration}}.",
       "missing": "Use a positive duration that puts the finish at or before the present time. For an imported record, the History action opens the import batch for review.",
       "related": [
         "resume-session",
@@ -3096,7 +3053,8 @@
           "overnight",
           "running all night"
         ]
-      ]
+      ],
+      "route": "duration"
     },
     {
       "id": "swap-movement",
@@ -3269,9 +3227,7 @@
         "repeat on the same days",
         "schedule workouts every week"
       ],
-      "shortAnswer": "In Training → Templates, tap the plus beside Weekly plans → Create your own. Leave Week of blank, save the plan and use Add workout on each weekday you train. You can use those same assignments every week.",
-      "where": "Open Training → Templates and tap the plus beside Weekly plans → Create your own. Name it and tap Save plan. In the library, open its preview and tap Open weekly plan.",
-      "how": "In Training → Templates, tap the plus beside Weekly plans → Create your own. Leave Week of blank and save. In the plan, tap Add workout on each training day and choose a saved template or create a workout. Use the Training week menu to select the plan.",
+      "shortAnswer": "Go to {{path:new-plan}}. Leave Week of blank, save the plan and use Add workout on each weekday you train. You can use those same assignments every week.",
       "missing": "If Weekly plans is hidden, enable Templates Beta in Settings → Features and check Template page sections in Navigation & layout. If you entered Week of, Axo only suggests workouts for that dated week. Clear Week of in Edit details to repeat it.",
       "related": [
         "move-planned-day",
@@ -3311,7 +3267,8 @@
             "one time"
           ]
         }
-      ]
+      ],
+      "route": "new-plan"
     },
     {
       "id": "move-planned-day",
@@ -3328,8 +3285,6 @@
         "train a day later"
       ],
       "shortAnswer": "For a one-off change, open Training week on the day you actually train, tap the original scheduled weekday and tap Start workout. The session records the actual date and your regular schedule stays in place.",
-      "where": "Use Today or Training → Training week for a one-off. To change the repeating schedule itself, open Training → Templates → Weekly plans → View plan and find that workout’s Change button.",
-      "how": "For this week only, start the workout from its original weekday when you train. For a lasting change, open View plan, tap Change beside the workout, choose the new Day and tap Save assignment.",
       "missing": "A repeating plan has one saved assignment per slot. Change edits that assignment for future weeks too. There is no separate single-occurrence reschedule control in the weekly plan.",
       "related": [
         "weekly-schedule",
@@ -3352,7 +3307,8 @@
         "missing": [
           "I can change the weekly assignment but can’t see an option for one date"
         ]
-      }
+      },
+      "route": "my-plans"
     },
     {
       "id": "missed-planned-day",
@@ -3486,9 +3442,7 @@
         "no sound after a set",
         "timer noise"
       ],
-      "shortAnswer": "Open Settings → Workout settings → Rest between sets and turn off Rest timer sound. The countdown still runs and stays visible in the workout.",
-      "where": "Find the Rest timer sound switch directly below Rest timer in Settings → Workout settings → Rest between sets.",
-      "how": "In Settings → Workout settings → Rest between sets, leave Rest timer on and turn Rest timer sound off. The countdown will still appear.",
+      "shortAnswer": "Open {{path:sound}} and turn it off. The countdown stays visible in the workout.",
       "missing": "Rest timer sound is disabled when Rest timer itself is off. When you do want an audible alert, keep the app open and allow browser audio.",
       "related": [
         "rest",
@@ -3526,7 +3480,8 @@
           "mute",
           "sound"
         ]
-      ]
+      ],
+      "route": "sound"
     },
     {
       "id": "exercise-collection",
@@ -3686,7 +3641,7 @@
         "restore collections from backup"
       ],
       "shortAnswer": "Restore collections from backup copies personal lists from a Workout device backup. It skips matching collection IDs or names and keeps existing workouts and library exercises.",
-      "where": "Open Exercises → Exercise Collections. Restore collections from backup is below the built-in cards. Make the source file on the original device with Settings → Data & sync → Export Backup.",
+      "where": "Open Exercises → Exercise Collections. Restore collections from backup is below the built-in cards. Make the source file on the original device with {{path:backup}}.",
       "how": "Choose Restore collections from backup, select the device backup JSON and review the counts. Tap Restore collections to copy the new lists into this profile.",
       "missing": "If there are no new collections, the lists may already exist here. A collection carries exercise references only. Open its card → Edit to see archived or unavailable members.",
       "related": [
@@ -3853,9 +3808,7 @@
         "set data as CSV",
         "download a workout backup"
       ],
-      "shortAnswer": "Settings → Data & sync → Export Backup gives you a JSON copy of this device's workout data, including the sets in each session. There is no built-in monthly CSV or spreadsheet export.",
-      "where": "Settings → Data & sync → Backup & transfer → Export Backup. The web app downloads a JSON file. Workout Local opens the share sheet for its JSON backup. Apply date filters in your spreadsheet after export.",
-      "how": "The app has no date-filtered CSV export. Choose Settings → Data & sync → Export Backup. In a spreadsheet tool that reads JSON, expand sessions, then exercises, then sets for one row per set. Filter sessions by started_at for your dates and sets by completed for the sets you logged.",
+      "shortAnswer": "{{path:backup}} gives you a JSON copy of this device's workout data, including the sets in each session. There is no built-in monthly CSV or spreadsheet export.",
       "missing": "Export Backup always includes the full device data. Apply date filters after export. Download original CSV in a Strong import returns that source file only. Groups & goals use their own backup in Data & sync.",
       "related": [
         "transfer-device",
@@ -3877,7 +3830,8 @@
         "missing": [
           "I downloaded a JSON file and can't see an option for CSV or a date range"
         ]
-      }
+      },
+      "route": "backup"
     },
     {
       "id": "import-strong",
@@ -3898,9 +3852,7 @@
         "bring over my Strong data",
         "import workout log"
       ],
-      "shortAnswer": "You can bring Strong's CSV into completed History. Choose Settings → Data & sync → Import data → Strong → Choose Strong CSV. Review the proposed workouts and exercise matches before saving.",
-      "where": "Settings → Data & sync → Import data → Strong → Choose Strong CSV. To revisit a saved batch later, open Import history on the Import data screen.",
-      "how": "Export a CSV from Strong (under 5 MB). In Settings → Data & sync → Import data → Strong, choose the CSV. Review matches, units, dates and durations. Use Check import if needed, then tap Import once the counts look right.",
+      "shortAnswer": "You can bring Strong's CSV into completed History. Choose {{path:strong-file}}. Review the proposed workouts and exercise matches before saving.",
       "missing": "Strong needs its original CSV columns. You can inspect the file offline. To check or save it, connect to the private Workout server, finish syncing and resolve any conflict. An offline-only profile can keep a review draft.",
       "related": [
         "import-file-safety",
@@ -3935,7 +3887,8 @@
           "csv",
           "exported"
         ]
-      ]
+      ],
+      "route": "strong-file"
     },
     {
       "id": "import-file-safety",
@@ -3958,7 +3911,7 @@
         "import device backup"
       ],
       "shortAnswer": "What kind of file did you receive? A shared plan card saves a new copy. A Strong CSV adds reviewed workouts. Workout Local accepts a full backup only for a first transfer into an empty profile. A Groups & goals restore replaces that device's social data and goals.",
-      "where": "Use Social → Messages for a plan card. In Settings → Data & sync, Import data is for Strong CSV, Groups & goals backup is for social data, and Import device backup appears in Workout Local.",
+      "where": "Use Social → Messages for a plan card. In {{path:data}}, Import data is for Strong CSV, Groups & goals backup is for social data, and Import device backup appears in Workout Local.",
       "how": "Check the file type before confirming. Preview a shared plan in Messages and add a copy. For a Strong CSV, Check import previews the batch and Import adds it. A full JSON backup transfers into an empty Workout Local profile. Restoring a Groups & goals file replaces that device's groups, friends and goals.",
       "missing": "The web app has no general full-backup restore button. Workout Local requires an empty destination and a source backup with no pending edits or conflict. For exercise lists alone, use Exercise Collections → Restore collections from backup and review the add/skip counts.",
       "related": [
@@ -4045,8 +3998,6 @@
         "groups goals backup"
       ],
       "shortAnswer": "Groups & goals has a separate backup for local groups, friends, posts and goals. Restoring it replaces that device's social data and goals. Your workout history stays in place.",
-      "where": "Settings → Data & sync → Groups & goals backup. This screen has both Export Groups & goals backup and Restore Groups & goals backup.",
-      "how": "Tap Export Groups & goals backup to save a copy. To restore, choose the Groups & goals JSON file, review its counts and tap Replace Groups & goals if you intend to replace the local data.",
       "missing": "A regular workout backup cannot restore groups or goals. Use the separate Groups & goals file. After a restore, automatic workout sharing is off.",
       "related": [
         "export-history",
@@ -4066,7 +4017,8 @@
         "missing": [
           "After restoring my groups my workouts stopped posting automatically"
         ]
-      }
+      },
+      "route": "groups-settings"
     },
     {
       "id": "log-offline",
@@ -4086,8 +4038,8 @@
         "offline logging"
       ],
       "shortAnswer": "Yes. Once the web app has loaded and is ready offline on this device, you can record sets and finish a workout without a connection. Pending changes stay on this device until they sync.",
-      "where": "Use Training or Resume workout as usual. Settings → Data & sync shows whether changes are waiting to be sent.",
-      "how": "Open the web app online on this device before your first offline session. Log your sets normally. When your private server is reachable again, open the app to send pending changes. You can also tap Sync Now in Settings → Data & sync.",
+      "where": "Use Training or Resume workout as usual. {{path:data}} shows whether changes are waiting to be sent.",
+      "how": "Open the web app online on this device before your first offline session. Log your sets normally. When your private server is reachable again, open the app to send pending changes. You can also tap Sync Now in {{path:data}}.",
       "missing": "Check the same device, browser and profile where you trained. Keep its site data while changes are pending. Another device can show the workout after the first one syncs successfully.",
       "related": [
         "sync-changes",
@@ -4213,9 +4165,9 @@
           "my workouts"
         ]
       ],
-      "shortAnswer": "On the old device, sync pending changes and open Settings → Data & sync → Export Backup. On the private web app, use the same account on the other device for synced workouts. For a first transfer into an empty Workout Local profile, use Import device backup.",
-      "where": "Settings → Data & sync → Export Backup on the original device. In an empty Workout Local profile, Import device backup is in the same settings section.",
-      "how": "On the original device, finish syncing and resolve any conflict before exporting a JSON backup from Settings → Data & sync. For web access, sign into the same account on the new device. To move into an empty Workout Local profile, choose Import device backup, select the file and check the preview counts. Groups & goals have a separate backup.",
+      "shortAnswer": "On the old device, sync pending changes and open {{path:backup}}. On the private web app, use the same account on the other device for synced workouts. For a first transfer into an empty Workout Local profile, use Import device backup.",
+      "where": "{{path:backup}} on the original device. In an empty Workout Local profile, Import device backup is in the same settings section.",
+      "how": "On the original device, finish syncing and resolve any conflict before exporting a JSON backup from {{path:data}}. For web access, sign into the same account on the new device. To move into an empty Workout Local profile, choose Import device backup, select the file and check the preview counts. Groups & goals have a separate backup.",
       "missing": "A web browser has no general JSON restore button. Workout Local requires an empty destination and a backup with no pending edits or conflict. Keep the source device and backup until you have checked the new device.",
       "related": [
         "sync-changes",

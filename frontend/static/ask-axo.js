@@ -168,7 +168,7 @@
   }
   function render() {
     const text=conversation();
-    const left=control('history',host.icon('menu'),'','icon','aria-label="Conversations" aria-haspopup="dialog"');
+    const left=control('history',host.icon('menu'),'','icon',`aria-label="${host.esc(window.WorkoutManual.navigation.labels.conversations)}" aria-haspopup="dialog"`);
     return `<header class="page-top training-header" data-header-state="fixed">
       <div class="header-leading">${left}</div><h1 class="visually-hidden">Axo</h1>
       <div class="header-actions">${host.mainHeaderActions()}</div></header>

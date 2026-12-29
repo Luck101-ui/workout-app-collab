@@ -3,7 +3,7 @@ id: "setting.rpeEnabled"
 title: "RPE"
 category: "Workout logging"
 help: true
-location: "Workout editor"
+location: "{{path:rpe-enabled}}"
 ---
 # RPE
 

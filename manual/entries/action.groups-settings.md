@@ -3,7 +3,7 @@ id: "action.groups-settings"
 title: "Groups & goals backup"
 category: "Social"
 help: true
-location: "Social → Groups or Friends"
+location: "{{path:groups-settings}}"
 ---
 # Groups & goals backup
 

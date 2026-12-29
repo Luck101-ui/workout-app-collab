@@ -9,7 +9,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from build_manual import ROOT, read_entries
+from build_manual import MANUAL, ROOT, read_entries
+from manual.navigation import Navigation
 
 SNAPSHOT = ROOT / 'static/axo-bank.js'
 PREFIX = 'window.WorkoutAxoBank='
@@ -42,8 +43,9 @@ def check_index(bank):
 
 
 def compile_bank():
-    bank = json.loads((ROOT / 'manual/axo-catalogue.json').read_text())
-    entries = {e['id']: e for e in read_entries()}
+    nav = Navigation(MANUAL)
+    entries = {e['id']: e for e in read_entries(nav)}
+    bank = nav.bank
     for topic in bank['topics']:
         for key in [topic['entry'], *topic['contexts']]:
             if key not in entries:

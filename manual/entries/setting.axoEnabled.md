@@ -3,7 +3,7 @@ id: "setting.axoEnabled"
 title: "Show Axo"
 category: "Interface and navigation"
 help: true
-location: "Settings → Navigation & layout → Axo"
+location: "{{path:show-axo}}"
 ---
 # Show Axo
 

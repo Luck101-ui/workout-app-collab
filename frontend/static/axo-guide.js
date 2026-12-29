@@ -109,15 +109,7 @@
   // A named task selected while browsing is more specific than the opening category.
   const isTask=t=>/^(Add|Arrange|Back up|Change|Choose|Correct|Create|Dictate|Export|Find|Finish|Fix|Get|Import|Keep|Log|Look up|Make|Move|Open|Recover|Restore|Return|Reuse|Send|Set up|Silence|Skip|Start|Substitute|Update)\b/.test(t.title);
   const browseFacet=(t,branch)=>isTask(t)&&branch==='missing'?'how':branch;
-  const destinations={
-    'add-widget':['Open Training dashboard','dashboard'],
-    navigation:['Open Navigation & layout','layout'],
-    'text-size':['Open Accessibility','accessibility'],
-    'measurement-units':['Open Workout settings','tracking'],
-    'past-session':['Open History','history'],
-    'edit-history':['Open History','history'],
-    'appearance':['Open Visual style','style']
-  };
+  const {destinations,sections}=window.WorkoutManual.navigation;
   const missingLabels={
     'add-widget':'My widget isn’t listed',navigation:'One of my tabs is missing',
     'add-movement':'My movement isn’t in the picker','resume-session':'I don’t see Resume workout',
@@ -185,8 +177,7 @@
     'fixed-reps':'At a target of 8 reps, a heavier set of 5 does not replace the best 8-rep set.'
   };
   function instructionLines(t){
-    if(t.id==='add-widget')return ['Open Training. Tap the sliders to edit the dashboard.','Tap the plus, choose a widget and add it.','Tap Done.'];
-    if(t.id==='navigation')return ['Open Settings → Navigation & layout.','Drag a six-dot handle or use the arrows to put the tabs in order.'];
+    if(t.how.includes('\n'))return t.how.split('\n');
     // Keep conditions, cautions and explanations attached to the action they qualify.
     return t.how.split(/(?<=[.!?]) (?=(?:Tap|Open|Choose|Enter|Select|Use|Save|Review|Check|Drag|In the plan,)\b)/);
   }
@@ -221,7 +212,7 @@
       const body=node.heading?entry?.sections?.find(([heading])=>heading===node.heading)?.[1]:entry?.body;
       if(!body)return view({page:'referral',reason:'unknown'});
       if(!node.heading && entry.location)lines.push(entry.location);
-      lines.push(...body.split(/\n\s*\n/).slice(0,node.heading?3:1).map(p=>p.replaceAll('**','')));
+      lines.push(...body.split(/\n\s*\n/).slice(0,node.heading?undefined:1).map(p=>p.replaceAll('**','')));
       return {title:node.heading||entry.title,lines,options,entry:entry.id};
     }
     if(page==='clarify'){
@@ -257,21 +248,16 @@
       for(const t of bank.topics.filter(t=>t.group===group))options.push(button(t.title,read(t.id,browseFacet(t,branch))));
     }else if(page==='answer'&&topic(id)){
       const t=topic(id);
-      if(id==='weekly-schedule' && facet==='how')return view(manual(t.entry,'Set up a repeating weekly workout plan'));
-      if(id==='move-planned-day' && ['where','how'].includes(facet))
-        return view(manual(t.entry,'Move a planned workout'));
       title=t.title;
       let steps=false;
       if(facet==='how'){
-        if(['rest','text-size','exercise-name','past-session','distribution','dictate'].includes(id))lines.push(t.where);
-        if(id==='workout-audience')lines.push(t.where);
-        if(id==='measurement-units')lines.push(t.answer);
-        else lines.push(...instructionLines(t));
+        if(['rest','exercise-name','distribution','workout-audience'].includes(id))lines.push(t.where);
+        lines.push(...instructionLines(t));
         steps=lines.length>1;
       }else if(facet==='where'){
         lines.push(t.where);
       }else if(facet==='missing'){
-        lines.push(id==='add-widget'&&node.control==='plus'?'Open the Training dashboard and tap the sliders at the top left. The plus appears while you are editing the dashboard.':t.missing);
+        lines.push(id==='add-widget'&&node.control==='plus'?instructionLines(t)[0]+' The plus appears while you are editing the dashboard.':t.missing);
       }else{
         lines.push(t.answer);
         if(examples[id])lines.push('Example: '+examples[id]);
@@ -322,22 +308,22 @@
   const manual=(entry,heading)=>({page:'manual',entry,heading});
   function appTask(q,current){
     const how=id=>read(id,'how');
-    const chat=heading=>manual('screen.axo',heading);
+    const chat=key=>manual('screen.axo',sections[key]);
     const clarify=(question,...targets)=>({page:'clarify',question,targets});
     const previous=current?.id;
     if(/^(?:show me how|how do i do (?:it|that))$/.test(q)&&topic(current?.help))return how(current.help);
     if(/^(?:what (?:are|is)|explain|whats)? ?(?:a |the )?(?:sets?|reps?|repetitions?)(?: and (?:sets?|reps?|repetitions?))?$/.test(q))
       return manual('attribute.setField','Sets and reps');
     if(/\b(axo|chats?|conversations?)\b/.test(q) || current?.entry==='screen.axo' && /\b(it|one|them)\b/.test(q)){
-      if(/\b(bottom bar|hide|unhide|turn off|tabs?)\b/.test(q))return chat('Show or hide Axo');
+      if(/\b(bottom bar|hide|unhide|turn off|tabs?)\b/.test(q))return chat('show-axo');
       if(/\b(talk|speak|voice|microphone|dictat\w*)\b/.test(q))return read('dictate',intent(q)==='where'?'where':'how');
-      if(/\b(rename|change .*name|change .*title)\b/.test(q))return chat('Rename a conversation');
-      if(/\b(pin|unpin|above|at the top|pinned)\b/.test(q))return chat('Pin a conversation');
-      if(/\b(delete|remove|clear|erase)\b/.test(q))return chat('Delete conversations');
-      if(/\b(new|another|fresh|clean|start|open a chat|speech bubble)\b/.test(q))return chat('Start a new conversation');
-      if(/\b(find|search|locate|forgot|previous|old|reopen)\b/.test(q))return chat('Find a conversation');
+      if(/\b(rename|change .*name|change .*title)\b/.test(q))return chat('rename-save');
+      if(/\b(pin|unpin|above|at the top|pinned)\b/.test(q))return chat('pin');
+      if(/\b(delete|remove|clear|erase)\b/.test(q))return chat('delete-chats');
+      if(/\b(new|another|fresh|clean|start|open a chat|speech bubble)\b/.test(q))return chat('new-chat');
+      if(/\b(find|search|locate|forgot|previous|old|reopen)\b/.test(q))return chat('search-chat');
     }
-    if(previous==='dictate' && /\b(edit|change|fix|correct|heard|draft)\b/.test(q))return chat('Edit a dictated question');
+    if(previous==='dictate' && /\b(edit|change|fix|correct|heard|draft)\b/.test(q))return manual('screen.axo','Edit a dictated question');
     if(/\b(walk me through|show me around|quick tour|tour of)\b/.test(q))return {page:'start'};
     const workout=/\b(workouts?|sessions?|training)\b/.test(q);
     const schedule=/\b(day|week|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|planned|scheduled|schedule|later|earlier)\b/.test(q);
@@ -401,9 +387,9 @@
     if(/\b(message|send|share)\b/.test(q)&&/\b(templates?|routines?|splits?)\b/.test(q)&&/\b(friend|partner)\b/.test(q))return how('send-template');
     if(previous==='send-template' && /\b(they|friend|recipient)\b/.test(q))return how('receive-template');
     if(/\b(rename|change the name of) (?:it|something|this)\b/.test(q))
-      return clarify('What do you want to rename?',chat('Rename a conversation'),how('exercise-name'));
+      return clarify('What do you want to rename?',chat('rename-save'),how('exercise-name'));
     if(/\b(remove|delete|get rid of) (?:it|something|this)$/.test(q))
-      return clarify('What would you like to remove?',manual('section.dashboard','Remove a widget'),how('remove-workout-exercise'),chat('Delete conversations'));
+      return clarify('What would you like to remove?',manual('section.dashboard','Remove a widget'),how('remove-workout-exercise'),chat('delete-chats'));
     if(/\bshare (?:it|something|this)\b/.test(q))return clarify('What would you like to share?',how('send-template'),how('workout-audience'));
     if(/^(?:can i |how do i )?change (?:the |my )?weight$/.test(q))
       return clarify('Which weight do you mean?',how('load'),how('measurement-units'),how('bodyweight'));

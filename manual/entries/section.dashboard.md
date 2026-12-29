@@ -3,7 +3,7 @@ id: "section.dashboard"
 title: "Edit dashboard"
 category: "Dashboard"
 help: true
-location: "Dashboard"
+location: "{{path:dashboard-edit}}"
 ---
 # Edit dashboard
 
@@ -13,7 +13,7 @@ Add widgets from any source, including plugins that are off, then use arrows to 
 
 ## Remove a widget
 
-In Training, tap the sliders at the top left to edit the dashboard. Tap Remove on the widget, then Done. Removing a widget keeps its data.
+{{steps:dashboard-edit}} Tap Remove on the widget, then Done. Removing a widget keeps its data.
 
 ## Save a dashboard
 
@@ -23,7 +23,7 @@ Your changes save automatically on this device. To keep a separate copy, tap the
 Selected widgets remain visible and usable when their source plugins are off. Adding a widget does not enable its plugin or change its source-page layout. Removing a Dashboard widget keeps its source data and its placement on the source page.
 
 ## Presets
-Open Edit in the Training header. Tap the plus to open the widget library. Tap the selected preset name to switch saved dashboards or create, copy, rename or delete one. Choose Done to leave edit mode. The heading updates when the current preset changes or is renamed. The manager’s Strength, Hypertrophy, Fat loss, Health and Custom tabs group templates by primary focus; personal copies and general starters appear in Custom. Widget changes and chart settings save to the selected preset. The existing layout is retained as My dashboard. Presets stay on this device.
+Open {{path:dashboard-edit}}. Tap the plus to open the widget library. Tap the selected preset name to switch saved dashboards or create, copy, rename or delete one. Choose Done to leave edit mode. The heading updates when the current preset changes or is renamed. The manager’s Strength, Hypertrophy, Fat loss, Health and Custom tabs group templates by primary focus; personal copies and general starters appear in Custom. Widget changes and chart settings save to the selected preset. The existing layout is retained as My dashboard. Presets stay on this device.
 
 ## Starter dashboards
 Beginner keeps Start Workout, Workout days active, Workouts per week and seven-day Training totals together. Experienced Lifter includes Start Workout, Workouts per week and 30-day Muscle distribution. Core widgets offers Start Workout, Start pill and Choose a Template; Weekly review and Exercise history are no longer dashboard widgets.

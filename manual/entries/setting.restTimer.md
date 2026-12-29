@@ -3,7 +3,7 @@ id: "setting.restTimer"
 title: "Rest timer"
 category: "Workout logging"
 help: true
-location: "Workout editor"
+location: "{{path:timer-enabled}}"
 ---
 # Rest timer
 

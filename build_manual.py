@@ -1,11 +1,13 @@
 """Compile the editable manual. No dependencies; never fetches user or workout data."""
 import argparse, hashlib, json, re, shutil, runpy
 from pathlib import Path
+from manual.navigation import Navigation
 ROOT=Path(__file__).resolve().parent
 MANUAL=ROOT/'manual'
 STATIC=ROOT/'static'
 
-def read_entries():
+def read_entries(nav=None):
+    nav = nav or Navigation(MANUAL)
     entries=[]; seen=set()
     for path in sorted((MANUAL/'entries').glob('*.md')):
         raw=path.read_text()
@@ -22,12 +24,19 @@ def read_entries():
         if not isinstance(meta['help'],bool):raise ValueError(f'{path.name}: help must be true or false')
         body=re.sub(r'^# [^\n]+\n+', '',body.strip(),count=1).strip()
         if not body:raise ValueError(f'{path.name}: empty explanation')
+        if 'location' in meta: meta['location']=nav.expand(meta['location'])
         if re.search(r'<(?:script|iframe)|javascript:',body,re.I):raise ValueError(f'{path.name}: active content forbidden')
         parts=re.split(r'^## ([^\n]+)\n+',body,flags=re.M)
+        parts[0]=nav.expand(parts[0])
+        body=parts[0]
         if len(parts)>1:
             sections=[]
             if parts[0].strip():sections.append(['Overview',parts[0].strip()])
-            sections.extend([[parts[i].strip(),parts[i+1].strip()] for i in range(1,len(parts),2)])
+            for i in range(1,len(parts),2):
+                heading=parts[i].strip()
+                text=nav.section(meta,heading,parts[i+1].strip())
+                sections.append([heading,text])
+            if len({h for h,_ in sections})!=len(sections):raise ValueError(f'{path.name}: duplicate section heading')
             if any(not text for _,text in sections):raise ValueError(f'{path.name}: empty section')
             meta['sections']=sections
             body='\n\n'.join(text for _,text in sections)
@@ -42,13 +51,14 @@ def read_entries():
             if not target or target.get('aliasOf'):raise ValueError(f'Invalid or chained alias: {entry["id"]}')
             entry['body']=target['body']
             if 'sections' in target:entry['sections']=target['sections']
+    nav.finish()
     return entries
 
-def compile_data(entries):
+def compile_data(entries,nav):
     version=(MANUAL/'VERSION').read_text().strip()
-    payload={'version':version,'entries':entries}
+    payload={'version':version,'entries':entries,'navigation':nav.public()}
     # Ship the guide vocabulary with the standalone reader, including its offline copy.
-    topics=json.loads((MANUAL/'axo-catalogue.json').read_text())['topics']
+    topics=nav.bank['topics']
     payload['guideSearch']={
         topic['entry']:list(dict.fromkeys([topic['title'], *topic['terms'],
             *(phrase for examples in topic['examples'].values() for phrase in examples)]))
@@ -62,7 +72,8 @@ def main():
     parser.add_argument('--check',action='store_true')
     parser.add_argument('--website',type=Path,help='Website dist directory receiving the same reader/data assets')
     args=parser.parse_args()
-    entries=read_entries(); result=compile_data(entries);target=STATIC/'manual-data.js'
+    nav=Navigation(MANUAL)
+    entries=read_entries(nav); result=compile_data(entries,nav);target=STATIC/'manual-data.js'
     audit=runpy.run_path(str(MANUAL/'audit.py'))
     rows=audit['inventory'](STATIC)
     overrides=json.loads((MANUAL/'coverage-bindings.json').read_text())

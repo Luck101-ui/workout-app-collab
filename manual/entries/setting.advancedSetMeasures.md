@@ -3,7 +3,7 @@ id: "setting.advancedSetMeasures"
 title: "Advanced set measures"
 category: "Workout logging"
 help: true
-location: "Settings → Workout settings"
+location: "{{path:advanced-enabled}}"
 ---
 # Advanced set measures
 

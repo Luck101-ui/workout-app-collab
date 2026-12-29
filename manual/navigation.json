@@ -1,0 +1,436 @@
+{
+  "settings": {
+    "label": "Settings",
+    "selector": "#app [data-action=settings]",
+    "step": "Tap the {label} cog.",
+    "join": "next"
+  },
+  "tracking": {
+    "label": "Workout settings",
+    "selector": "#modal-root [data-section=tracking]",
+    "parent": "settings",
+    "shortcut": "tracking"
+  },
+  "accessibility": {
+    "label": "Accessibility",
+    "selector": "#modal-root [data-section=accessibility]",
+    "parent": "settings",
+    "shortcut": "accessibility"
+  },
+  "display": {
+    "label": "Appearance",
+    "selector": "#modal-root [data-section=display]",
+    "parent": "settings",
+    "join": "next"
+  },
+  "style": {
+    "label": "Visual style",
+    "selector": "#modal-root [data-section=style]",
+    "parent": "display",
+    "shortcut": "style"
+  },
+  "layout": {
+    "label": "Navigation & layout",
+    "selector": "#modal-root [data-section=layout]",
+    "parent": "settings",
+    "shortcut": "layout"
+  },
+  "data": {
+    "label": "Data & sync",
+    "selector": "#modal-root [data-section=data]",
+    "parent": "settings"
+  },
+  "import-export": {
+    "label": "Import data",
+    "selector": "#modal-root [data-section=import-export]",
+    "parent": "data",
+    "join": "next"
+  },
+  "units": {
+    "label": "Units",
+    "selector": "select[data-setting=unitSystem]",
+    "parent": "tracking",
+    "step": "Under Measurement units, open {label}."
+  },
+  "sound": {
+    "label": "Rest timer sound",
+    "selector": "[data-setting=restSound]",
+    "parent": "tracking",
+    "step": "Turn off {label}. The countdown will still appear.",
+    "requires": "Keep {{label:timer-enabled}} switched on in {{parent:timer-enabled}}."
+  },
+  "text-size": {
+    "label": "Text size",
+    "selector": "[data-setting=textSize]",
+    "parent": "accessibility",
+    "step": "Choose a percentage under {label}, then check how it fits on a workout row."
+  },
+  "themes": {
+    "label": "Themes",
+    "selector": "[data-setting=theme]",
+    "parent": "style",
+    "step": "Open {label} and choose a style."
+  },
+  "scheme": {
+    "label": "Base colour scheme",
+    "selector": "[data-setting=scheme]",
+    "parent": "style",
+    "step": "Under {label}, choose Dark, Light or Follow system."
+  },
+  "show-axo": {
+    "label": "Axo",
+    "selector": "[data-setting=axoEnabled]",
+    "parent": "layout",
+    "step": "Turn {label} on or off. Hiding the tab keeps your conversations."
+  },
+  "sync": {
+    "label": "Sync Now",
+    "selector": "[data-action=sync-now]",
+    "parent": "data",
+    "requires": "Reconnect to your private server. The web app retries automatically when connected."
+  },
+  "update": {
+    "label": "Update App",
+    "selector": "[data-action=check-app-update]",
+    "parent": "data",
+    "requires": "This control is available in the web app.",
+    "step": "To check for a new version, tap {label}."
+  },
+  "backup": {
+    "label": "Export Backup",
+    "selector": "[data-action=export-data]",
+    "parent": "data"
+  },
+  "groups-settings": {
+    "label": "Groups & goals backup",
+    "selector": "[data-action=groups-settings]",
+    "parent": "data"
+  },
+  "strong": {
+    "label": "Strong",
+    "selector": "[data-import-action=source][data-source=strong]",
+    "parent": "import-export",
+    "name": "Import from {label}",
+    "requires": "Export a CSV from Strong first. The file must be under 5 MB."
+  },
+  "strong-file": {
+    "label": "Choose Strong CSV",
+    "selector": "[data-import-action=choose]",
+    "parent": "strong",
+    "step": "Tap {label} and select the file."
+  },
+  "history": {
+    "label": "History",
+    "selector": ".bottom-nav [data-tab=history]",
+    "step": "Open {label}.",
+    "shortcut": "history"
+  },
+  "workout": {
+    "label": "completed workout",
+    "selector": ".history-menu-card [data-action=open-session]",
+    "parent": "history",
+    "step": "Tap the {label} for the date you want to see its exercises, weights and reps.",
+    "name": "View Sample workout"
+  },
+  "workout-options": {
+    "label": "workout options",
+    "selector": ".history-menu-card [data-action=history-options]",
+    "parent": "history",
+    "step": "Tap the three dots on a completed workout card to open {label}.",
+    "name": "Options for Sample workout"
+  },
+  "edit-workout": {
+    "label": "Edit Workout",
+    "selector": "[data-action=history-edit]",
+    "parent": "workout-options",
+    "requires": "Choose a completed workout. Imported workouts open in the import review instead."
+  },
+  "save-template": {
+    "label": "Save as Template",
+    "selector": "[data-action=history-template]",
+    "parent": "workout-options",
+    "requires": "Enable Templates and finish the workout first. Match any imported exercises before saving."
+  },
+  "duration": {
+    "label": "Edit Duration",
+    "selector": "[data-action=history-duration]",
+    "parent": "workout-options"
+  },
+  "exercises": {
+    "label": "Exercises",
+    "selector": ".bottom-nav [data-tab=exercises]",
+    "step": "Open {label}."
+  },
+  "exercise": {
+    "label": "choose an exercise",
+    "selector": "[data-action=exercise-detail][data-id=ex-goblet-squat]",
+    "parent": "exercises",
+    "step": "In the Exercise Library, {label}.",
+    "name": "Goblet Squat"
+  },
+  "records": {
+    "label": "Records",
+    "selector": "[data-action=detail-tab][data-tab=records]",
+    "parent": "exercise",
+    "step": "Tap {label} and choose the setups to compare. View Records History shows the completed set and date behind an improvement."
+  },
+  "analytics": {
+    "label": "Analytics",
+    "selector": "[data-action=detail-tab][data-tab=analytics]",
+    "parent": "exercise",
+    "step": "Tap {label}. Select a period and recorded setup, then tap a point to inspect the source sets."
+  },
+  "start": {
+    "label": "Training",
+    "selector": ".bottom-nav [data-tab=start]",
+    "step": "Open {label}.",
+    "join": "next"
+  },
+  "switch": {
+    "label": "Training view",
+    "selector": "[data-training-trigger=large]",
+    "parent": "start",
+    "step": "If needed, open the {label} menu by tapping the title.",
+    "name": "Training — switch {label}",
+    "join": "next"
+  },
+  "templates": {
+    "label": "Templates",
+    "selector": "[data-action=training-view][data-view=templates]",
+    "parent": "switch",
+    "requires": "For repeating plans, enable Templates and show Weekly plans on the Templates page."
+  },
+  "weekly": {
+    "label": "Add weekly plan",
+    "selector": "[data-action=weekly-add]",
+    "parent": "templates",
+    "step": "Tap the plus beside Weekly plans ({label}).",
+    "join": "next"
+  },
+  "new-plan": {
+    "label": "Create your own",
+    "selector": "[data-action=library-browser-create]",
+    "parent": "weekly"
+  },
+  "my-plans": {
+    "label": "My plans",
+    "selector": "[data-action=library-browser-tab][data-tab=created]",
+    "parent": "weekly"
+  },
+  "dashboard": {
+    "label": "Dashboard",
+    "selector": "[data-action=training-view][data-view=dashboard]",
+    "parent": "switch",
+    "step": "Choose {label}.",
+    "shortcut": "dashboard",
+    "join": "next"
+  },
+  "dashboard-edit": {
+    "label": "Customise dashboard",
+    "selector": "[data-action=dashboard-edit]",
+    "parent": "dashboard",
+    "step": "Tap the sliders to edit the dashboard ({label})."
+  },
+  "add-widget": {
+    "label": "Add widgets",
+    "selector": "[data-action=dashboard-add-widget]",
+    "parent": "dashboard-edit",
+    "step": "Tap the plus ({label}), choose a widget and add it."
+  },
+  "review": {
+    "label": "Weekly review",
+    "selector": "[data-action=weekly-review]",
+    "parent": "dashboard"
+  },
+  "axo": {
+    "label": "Axo",
+    "selector": ".bottom-nav [data-tab=axo]",
+    "step": "Open {label}.",
+    "join": "next"
+  },
+  "voice": {
+    "label": "Dictate a question",
+    "selector": "[data-kind=voice]",
+    "parent": "axo",
+    "step": "Tap the microphone beside Send ({label}).",
+    "requires": "Allow microphone access. On the web, the first voice download needs an internet connection."
+  },
+  "conversations": {
+    "label": "Conversations",
+    "selector": "[data-kind=history]",
+    "parent": "axo",
+    "step": "Tap the three lines at the top left or swipe right from the left edge to open {label}."
+  },
+  "new-chat": {
+    "label": "New conversation",
+    "selector": "[data-kind=new]",
+    "parent": "conversations",
+    "step": "Tap the speech bubble with a plus at the top right ({label}). Your previous chat stays in the list."
+  },
+  "search-chat": {
+    "label": "Search conversations",
+    "selector": ".ask-drawer input[type=search]",
+    "parent": "conversations",
+    "step": "In {label}, enter part of a title, question or draft. Tap a result. Conversations and drafts stay on this device for this profile."
+  },
+  "chat-menu": {
+    "label": "conversation options",
+    "selector": "[data-kind=manage]",
+    "parent": "conversations",
+    "step": "Tap the three dots beside the chat to open {label}.",
+    "name": "Options for Sample chat"
+  },
+  "rename": {
+    "label": "Rename",
+    "selector": "[data-kind=rename]",
+    "parent": "chat-menu",
+    "step": "Choose {label} and enter a name."
+  },
+  "rename-save": {
+    "label": "Save",
+    "selector": "[data-kind=apply]",
+    "parent": "rename"
+  },
+  "pin": {
+    "label": "Pin",
+    "selector": "[data-kind=pin]",
+    "parent": "chat-menu",
+    "step": "Choose {label} to keep it at the top. Choose Unpin to put it back."
+  },
+  "select-chats": {
+    "label": "Select chats",
+    "selector": "[data-kind=select]",
+    "parent": "chat-menu",
+    "step": "Choose {label}. Tap the chats to select or deselect them. Check the count, including selections hidden by search."
+  },
+  "delete-chats": {
+    "label": "Delete",
+    "selector": "[data-kind=delete-selected]",
+    "parent": "select-chats",
+    "step": "Tap {label} and confirm. Cancel leaves selection. Deleting chats keeps workouts and plans intact."
+  },
+  "rir-enabled": {
+    "label": "RIR",
+    "selector": "[data-setting=rirEnabled]",
+    "parent": "tracking"
+  },
+  "rpe-enabled": {
+    "label": "RPE",
+    "selector": "[data-setting=rpeEnabled]",
+    "parent": "tracking"
+  },
+  "warmup-enabled": {
+    "label": "Warm-up sets",
+    "selector": "[data-setting=warmupEnabled]",
+    "parent": "tracking"
+  },
+  "drop-enabled": {
+    "label": "Drop sets",
+    "selector": "[data-setting=dropEnabled]",
+    "parent": "tracking"
+  },
+  "failure-enabled": {
+    "label": "Failure sets",
+    "selector": "[data-setting=failureEnabled]",
+    "parent": "tracking"
+  },
+  "advanced-enabled": {
+    "label": "Advanced set measures",
+    "selector": "[data-setting=advancedSetMeasures]",
+    "parent": "tracking"
+  },
+  "timer-enabled": {
+    "label": "Rest timer",
+    "selector": "[data-setting=restTimer]",
+    "parent": "tracking"
+  },
+  "start-workout": {
+    "label": "Start Workout",
+    "selector": ".workout-dashboard [data-action=quick-start]",
+    "parent": "dashboard",
+    "step": "Tap {label}. A compact dashboard may show Start beside the title instead."
+  },
+  "active": {
+    "label": "Active workout",
+    "selector": ".editor[aria-label=\"Active workout\"]",
+    "step": "Open the {label} screen.",
+    "join": "next"
+  },
+  "add-exercises": {
+    "label": "Add Exercises",
+    "selector": ".editor [data-action=add-exercises]",
+    "parent": "active"
+  },
+  "finish": {
+    "label": "Finish",
+    "selector": ".editor [data-action=finish-prompt]",
+    "parent": "active",
+    "step": "Check your completed sets, then tap {label}."
+  },
+  "complete": {
+    "label": "Finish Workout",
+    "selector": "#finish-form button[type=submit]",
+    "parent": "finish",
+    "step": "Review the duration and tap {label}. Open History to review the session."
+  },
+  "add-set": {
+    "label": "+ Add Set",
+    "selector": ".editor [data-action=add-set]",
+    "parent": "active",
+    "step": "Below the exercise’s set rows, tap {label}.",
+    "name": "{label} (1:30)"
+  },
+  "check-set": {
+    "label": "checkmark",
+    "selector": ".editor [data-action=toggle-set]",
+    "parent": "active",
+    "step": "Enter the reps and any required weight, time or distance. Tap the {label} on the set row. Tap it again to unmark the set.",
+    "name": "Complete set 1",
+    "requires": "Start or resume a workout with at least one exercise."
+  },
+  "set-options": {
+    "label": "set number",
+    "selector": ".editor [data-action=set-options]",
+    "parent": "active",
+    "step": "Tap the {label} on the exercise card.",
+    "name": "Set 1, normal options"
+  },
+  "warmup": {
+    "label": "Warm-up",
+    "selector": "[data-action=set-type][data-type=warmup]",
+    "parent": "set-options",
+    "step": "Choose {label} (W). Tap it again to clear it.",
+    "name": "W {label}",
+    "requires": "Enable {{label:warmup-enabled}} in {{parent:warmup-enabled}}."
+  },
+  "drop": {
+    "label": "Drop set",
+    "selector": "[data-action=set-type][data-type=drop]",
+    "parent": "set-options",
+    "step": "Choose {label} (D). Tap it again to clear it.",
+    "name": "D {label}",
+    "requires": "Enable {{label:drop-enabled}} in {{parent:drop-enabled}}."
+  },
+  "failure": {
+    "label": "Failure",
+    "selector": "[data-action=set-type][data-type=failure]",
+    "parent": "set-options",
+    "step": "Choose {label} (F). Tap it again to clear it.",
+    "name": "F {label}",
+    "requires": "Enable {{label:failure-enabled}} in {{parent:failure-enabled}}."
+  },
+  "tempo": {
+    "label": "Tempo",
+    "selector": "[data-action=set-tempo]",
+    "parent": "set-options",
+    "name": "{label}: Not set, set 1",
+    "requires": "Enable {{label:advanced-enabled}} in {{parent:advanced-enabled}}."
+  },
+  "execution": {
+    "label": "Execution",
+    "selector": "[data-action=set-execution]",
+    "parent": "set-options",
+    "name": "{label}: Not set, set 1",
+    "requires": "Enable {{label:advanced-enabled}} in {{parent:advanced-enabled}}."
+  }
+}

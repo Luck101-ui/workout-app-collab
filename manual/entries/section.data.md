@@ -3,7 +3,7 @@ id: "section.data"
 title: "Data & sync"
 category: "Data and updates"
 help: true
-location: "Settings → Data & sync"
+location: "{{path:data}}"
 ---
 # Data & sync
 

@@ -13,6 +13,11 @@ class UIAudit(unittest.TestCase):
   for name in ('registry.json','classes.json','legacy-markup.json'):shutil.copyfile(APP/'ui'/name,self.root/'ui'/name)
   registry=json.loads((self.root/'ui/registry.json').read_text())
   for c in registry['components']:
+   for name in c['sources']:
+    if name.startswith('manual/'):
+     target=self.root/name
+     target.parent.mkdir(parents=True,exist_ok=True)
+     shutil.copyfile(APP/name,target)
    for name in c['tests']:
     target=self.root/name
     target.parent.mkdir(parents=True,exist_ok=True)

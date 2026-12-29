@@ -518,6 +518,8 @@
       "name": "Help and onboarding",
       "status": "catalogued",
       "sources": [
+        "manual/navigation.json",
+        "manual/navigation.py",
         "static/axo-guide.js",
         "static/axo-language.js",
         "static/ask-axo.js",
@@ -531,6 +533,8 @@
         "tests/test_initial_configuration_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
         "tests/test_axo_language.cjs",
+        "tests/test_navigation_routes_browser.cjs",
+        "manual/test_manual.py",
         "tests/test_axo_guide_retrieval_browser.cjs",
         "tests/test_axo_local_search_browser.cjs",
         "tests/test_ask_axo_browser.cjs",

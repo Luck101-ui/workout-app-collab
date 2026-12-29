@@ -5,16 +5,18 @@
   const motion=()=>!window.WorkoutMotion.reduced();
   function open({getThreads,current,title,control,icon,esc,select,save,remove}) {
     if(drawer || window.WorkoutMotion.tabBusy())return;
+    const labels=window.WorkoutManual.navigation.labels;
+    const text=key=>esc(labels[key]);
     const panel=drawer=document.createElement('dialog');
     panel.className='ask-drawer';
-    panel.setAttribute('aria-label','Conversations');
+    panel.setAttribute('aria-label',labels.conversations);
     const iconControl=(kind,symbol,label)=>control(kind,icon(symbol),'','icon',`aria-label="${label}"`);
     const selected=new Set();
     let selecting=false;
     panel.innerHTML=`<header>${iconControl('back','back','Back to Axo')}${control('finish-selection','Cancel')}
-      <h2 tabindex="-1" autofocus aria-live="polite">Conversations</h2>
-      ${iconControl('new','newMessage','New conversation')}${control('delete-selected','Delete','','danger')}</header>
-      <label>${icon('search')}<input type="search" placeholder="Search conversations" aria-label="Search conversations"></label>
+      <h2 tabindex="-1" autofocus aria-live="polite">${text('conversations')}</h2>
+      ${iconControl('new','newMessage',text('new-chat'))}${control('delete-selected',text('delete-chats'),'','danger')}</header>
+      <label>${icon('search')}<input type="search" placeholder="${text('search-chat')}" aria-label="${text('search-chat')}"></label>
       <div class="ask-list"></div>`;
     const input=panel.querySelector('input'), list=panel.querySelector('.ask-list');
     const heading=panel.querySelector('header h2');
@@ -25,7 +27,7 @@
         const normal=['back','new'].includes(button.dataset.kind);
         button.hidden=normal===selecting;
       }
-      heading.textContent=selecting?`${selected.size} selected`:'Conversations';
+      heading.textContent=selecting?`${selected.size} selected`:labels.conversations;
       deleteButton.disabled=!selected.size;
       const q=input.value.trim().toLowerCase();
       const filtered=getThreads().filter(t=>!q||[title(t),t.prompt,t.draft,...(t.past||[]).map(p=>p.question),...(t.guideLog||[]).map(p=>p.prompt)]
@@ -39,7 +41,7 @@
             control('manage',icon('more'),t.id,'icon',`aria-label="Options for ${name}"`);
         return `<div class="ask-line">${buttons}</div>`;
       }).join(''):'';
-      list.innerHTML=group('Pinned',filtered.filter(t=>t.pinned))+group('Conversations',filtered.filter(t=>!t.pinned))||
+      list.innerHTML=group('Pinned',filtered.filter(t=>t.pinned))+group(text('conversations'),filtered.filter(t=>!t.pinned))||
         `<p class="muted">${q?'No matching conversations':'No conversations yet'}</p>`;
     }
     function toggle(id){
@@ -77,11 +79,11 @@
       const ids=mode==='delete-selected'?[...selected]:[t.id];
       const rename=mode==='rename',deleting=mode==='delete'||mode==='delete-selected';
       const label=rename?'Rename conversation':deleting?(ids.length===1?'Delete conversation?':`Delete ${ids.length} conversations?`):'Conversation options';
-      const actions=rename?`<input aria-label="Conversation name" maxlength="100" value="${esc(title(t))}">${control('apply','Save','','primary')}`:
+      const actions=rename?`<input aria-label="Conversation name" maxlength="100" value="${esc(title(t))}">${control('apply',text('rename-save'),'','primary')}`:
         deleting?`<p>${ids.length===1?'This conversation':`These ${ids.length} conversations`} will be removed from this profile on this device.</p>${control('remove','Delete','','danger')}`:
         '<div class="action-list">'+[
-          ['select','check','Select chats'],['pin','pin',t.pinned?'Unpin':'Pin'],
-          ['rename','edit','Rename'],['delete','trash','Delete']
+          ['select','check',text('select-chats')],['pin','pin',t.pinned?'Unpin':text('pin')],
+          ['rename','edit',text('rename')],['delete','trash','Delete']
         ].map(([kind,symbol,text])=>control(kind,icon(symbol)+'<span>'+text+'</span>','','text')).join('')+'</div>';
       panel.insertAdjacentHTML('beforeend',window.WorkoutUI.sheet({variant:'quick',nativeDialog:true,
         className:'ask-menu',headingHidden:mode==='options',title:label,

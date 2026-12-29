@@ -3,7 +3,7 @@ id: "form.weekly-assignment-form"
 title: "Save weekly assignment"
 category: "Templates and plans"
 help: true
-location: "Templates and weekly plans"
+location: "{{path:my-plans}}"
 ---
 # Save weekly assignment
 
@@ -13,4 +13,8 @@ Tap Add to week to link the selected library template to the chosen weekday. To 
 
 For this week only, open Training week on the day you train. Tap the original weekday, then Start workout. The session uses the actual date and the repeating plan stays the same.
 
-To change the repeating plan, open Training → Templates, tap the plus beside Weekly plans, choose My plans, select the saved plan and tap Open weekly plan. Tap Change beside the workout, select the new Day and tap Save assignment.
+To change the repeating plan, follow these steps.
+
+{{steps:my-plans}} Select the saved plan and tap Open weekly plan.
+
+Tap Change beside the workout, select the new Day and tap Save assignment.

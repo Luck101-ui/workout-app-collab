@@ -3,7 +3,7 @@ id: "setting.scheme"
 title: "Colour scheme"
 category: "Appearance"
 help: true
-location: "Settings → Appearance"
+location: "{{path:scheme}}"
 ---
 # Colour scheme
 

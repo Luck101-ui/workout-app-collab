@@ -7,9 +7,10 @@ class ManualPipeline(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory(prefix='manual-pipeline-');self.root=Path(self.tmp.name)
         (self.root/'manual/entries').mkdir(parents=True);(self.root/'static').mkdir()
-        for name in ['build_manual.py','manual/audit.py','manual/VERSION','manual/coverage-bindings.json']:
+        for name in ['build_manual.py','manual/audit.py','manual/navigation.py','manual/VERSION','manual/coverage-bindings.json']:
             shutil.copyfile(APP/name,self.root/name)
         (self.root/'manual/coverage-bindings.json').write_text('{}\n')
+        (self.root/'manual/navigation.json').write_text('{}')
         guide={'topics':[{'entry':'action.example','title':'A guide topic','terms':['search alias'],
                           'examples':{'how':['How can I use the example?']}}]}
         (self.root/'manual/axo-catalogue.json').write_text(json.dumps(guide))
@@ -34,6 +35,60 @@ class ManualPipeline(unittest.TestCase):
         self.assertEqual(data['guideSearch']['action.example'],['A guide topic','search alias','How can I use the example?'])
         self.assertEqual((website/'manual-data.js').read_bytes(),(self.root/'static/manual-data.js').read_bytes())
         self.run_build('--check','--website',website)
+    def test_rename_and_move_update_reader_and_quick_help(self):
+        # Never edit or regenerate a shipped edition in a test.
+        folder=self.root/'manual'
+        nodes={'settings':{'label':'Settings','selector':'#cog'},
+               'target':{'label':'Units','parent':'settings','selector':'#units'}}
+        guide={'topics':[{'id':'units','entry':'action.example','route':'target','title':'Units',
+                          'terms':[],'examples':{},'missing':'Check {{path:target}}.'}]}
+        (folder/'axo-catalogue.json').write_text(json.dumps(guide))
+        self.entry.write_text(self.entry.read_text().replace('help: true','help: true\nlocation: "{{path:target}}"')+
+                              '\n## Find it\n\n{{steps:target}} Choose metric.\n')
+        def compile_both():
+            (folder/'navigation.json').write_text(json.dumps(nodes))
+            self.run_build()
+            code='from build_manual import *; n=Navigation(MANUAL); read_entries(n); print(json.dumps(n.bank))'
+            bank=json.loads(subprocess.check_output([sys.executable,'-B','-c',code],cwd=self.root))
+            data=self.data()
+            self.assertNotIn('#units',json.dumps(data)+json.dumps(bank))
+            topic=bank['topics'][0]
+            article=data['entries'][0]
+            self.assertEqual(topic['where'],article['location'])
+            self.assertEqual(topic['missing'],'Check '+article['location']+'.')
+            self.assertIn(topic['how'].replace('\n','\n\n'),article['body'])
+            return topic,data['navigation']
+        old,_=compile_both()
+        self.assertEqual(old['where'],'Settings → Units')
+        nodes['tracking']={'label':'Workout settings','selector':'#tracking','parent':'settings',
+                           'requires':'Enable tracking.','shortcut':'tracking'}
+        nodes['target'].update(parent='tracking',label='Display units')
+        new,nav=compile_both()
+        self.assertEqual(new['where'],'Settings → Workout settings → Display units')
+        self.assertEqual(new['how'],'Tap Settings.\nTap Workout settings.\nTap Display units. Choose metric.')
+        self.assertEqual(new['requires'],'Enable tracking.')
+        self.assertEqual(nav['destinations']['units'],['Open Workout settings','tracking'])
+        self.assertEqual(nav['labels']['target'],'Display units')
+
+    def test_invalid_navigation_fails_before_publication(self):
+        folder=self.root/'manual'
+        for raw,message in [
+          ('{"a":{},"a":{}}','Duplicate navigation key'),
+          ('{"a":{"label":"A","selector":"#a","parent":"absent"}}','Unknown parent'),
+          ('{"a":{"label":"A","selector":"#a","parent":"a"}}','Navigation cycle'),
+          ('{"a":{"label":"A","selector":"#a","shortcut":"delete"}}','Invalid navigation shortcut'),
+          ('{"a":{"label":"A","selector":"#a"}}','Unused navigation controls')]:
+            with self.subTest(message=message):
+                (folder/'navigation.json').write_text(raw)
+                self.assertIn(message,self.run_build(ok=False).stderr)
+        (folder/'axo-catalogue.json').write_text(json.dumps({'topics':[{'entry':'action.example','route':'a'}]}))
+        self.assertIn('Missing manual steps',self.run_build(ok=False).stderr)
+        self.entry.write_text(self.entry.read_text()+'\n## Help\n\n{{steps:bad}}\n')
+        self.assertIn('Unknown navigation route',self.run_build(ok=False).stderr)
+        self.entry.write_text(self.entry.read_text().replace('{{steps:bad}}','{{steps:a}}'))
+        (folder/'axo-catalogue.json').write_text(json.dumps({'topics':[{'entry':'action.example','route':'a','how':'Old copy'}]}))
+        self.assertIn('Duplicate route instructions',self.run_build(ok=False).stderr)
+
     def test_duplicate_ids_rejected(self):
         shutil.copyfile(self.entry,self.entry.with_name('duplicate.md'))
         self.assertIn('Duplicate manual ID',self.run_build(ok=False).stderr)
