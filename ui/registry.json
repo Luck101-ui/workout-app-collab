@@ -361,7 +361,7 @@
         "tests/test_mapping_workspace_browser.cjs",
         "tests/test_compact_menus_browser.cjs"
       ],
-      "contract": "Execution uses independent ROM and primary focus lists in the content pane. The mode rail stays anchored. Lists scroll within the pad and return after selection."
+      "contract": "Execution uses independent ROM and primary focus lists in the content pane. The mode rail stays anchored. Lists scroll within the pad and return after selection. Partner tables use a fixed footer and animate only changed field text and table size. Respect reduced motion."
     },
     {
       "id": "ui.analytics",
@@ -431,7 +431,7 @@
         "tests/test_together_demo_browser.cjs",
         "tests/test_friend_presence_browser.cjs"
       ],
-      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+      "contract": "Shared exercises use independent progress and timers. Only the owner can edit or leave their slot."
     },
     {
       "id": "ui.nutrition",

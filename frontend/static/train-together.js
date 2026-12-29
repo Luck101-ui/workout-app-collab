@@ -43,6 +43,7 @@ function demoWorkout(person){
     set.completed_at=new Date(demo.started+index*20000).toISOString();
    }
   });
+  row.rest_seconds=60;
   row.completed=row.sets.filter(s=>s.completed).length;
  }
  return rows;
@@ -92,6 +93,9 @@ function modal(m){
   const list=m.rows.map(r=>`<label data-together-choice><input type="checkbox" value="${esc(r.slot)}" checked><span>${esc(r.name)}<small>${r.sets.length} planned sets</small></span></label>`).join('');
   return api.sheet('Train with '+m.name,`<p class="sheet-note">${m.demo?'Jess accepts automatically in this demo.':'Your partner will receive an invitation.'} ${m.expected?'Join the selected exercises in your active workout.':'Join the selected exercises. You can also start with none selected.'} Each person logs their own sets.</p><h3>Shared exercises</h3>${list||'<p>Add exercises together once connected.</p>'}`,button('join','Join workout','','primary'));
  }
+ if(m.type==='share-together-exit')return api.sheet('Leave exercise?',
+  '<p>Stop sharing '+esc(m.name)+' with '+esc(m.partner)+'? Your sets stay in your workout. You can rejoin with +.</p>',
+  button('exit','Leave exercise','data-slot="'+esc(m.slot)+'"','primary'));
  if(m.type==='share-together-end')return api.sheet('Leave partner session?', '<p>Your workout and logged sets stay open.</p>',button('leave','Leave session','','primary'));
  return null;
 }
@@ -143,10 +147,21 @@ async function handle(op,d,m){
  if(op==='end'){api.openModal({type:'share-together-end',token:r.token});return true;}
  if(m?.token&&m.token!==r.token)throw Error('The partner session has changed.');
  if(op==='view'||op==='self'){
-  if(op==='self'||viewing.has(d.slot))viewing.delete(d.slot);
-  else viewing.add(d.slot);
-  api.render();
-  document.querySelector('[data-together-slot="'+CSS.escape(d.slot)+'"] [data-person="'+op+'"]')?.focus({preventScroll:true});
+  switchPerson(r,d.slot,op);
+  return true;
+ }
+ if(op==='exit'||op==='participate'&&r.away?.includes(d.slot)){
+  const ex=api.editorSession().exercises.find(e=>e.id===d.slot);
+  if(!ex||r.state!=='joined')throw Error('Reopen this exercise.');
+  if(op==='exit'&&ex.sets.some(set=>set.completed)&&m?.type!=='share-together-exit'){
+   api.openModal({type:'share-together-exit',token:r.token,slot:ex.id,name:ex.name,partner:r.name});
+   return true;
+  }
+  await api.flushEditor();
+  await command(r,op==='exit'?'leave-exercise':'rejoin-exercise',{slot:ex.id});
+  viewing.delete(ex.id);
+  if(m)api.closeModal(true);
+  update();
   return true;
  }
  if(op==='participate'){await participate(r,d.slot);return true;}
@@ -254,6 +269,12 @@ async function command(room,operation,fields){
  }else if(operation==='remove-plan'){
   next.plans=next.plans.filter(p=>p!==plan);
  }else if(operation==='join-plan')plan.mine=fields.slot;
+ else if(operation==='leave-exercise'||operation==='rejoin-exercise'){
+  const away=new Set(next.away);
+  if(operation==='leave-exercise')away.add(fields.slot);
+  else away.delete(fields.slot);
+  next.away=[...away];
+ }
  saveDemo(next);
  update();
  return liveRoom();
@@ -409,55 +430,243 @@ function syncDrafts(room,entity,container){
  }
  if(recover.length&&!keeping)keepDrafts(entity.id,recover).catch(error=>api.toast(error.message));
 }
-function rail(room,ex,joined,other,selected){
+function away(id){return !!liveRoom()?.away?.includes(id);}
+const timersEnabled=()=>window.WorkoutTracking.preferences().restTimer;
+function remaining(room,exercise,own){
+ if(!timersEnabled()||!exercise?.rest_seconds)return 0;
+ const timer=api.exerciseTimer();
+ if(own)return timer?.exId===exercise.id?Math.ceil((timer.until-Date.now())/1000):0;
+ if(room.demo){
+  const latest=Math.max(0,...room.exercises.flatMap(e=>e.sets.map(s=>Date.parse(s.completed_at)||0)));
+  return latest&&exercise.sets.some(s=>Date.parse(s.completed_at)===latest)?
+   Math.ceil((latest-Date.now())/1000)+exercise.rest_seconds:0;
+ }
+ const rest=room.peer_rest;
+ return rest?.enabled&&rest.slot===exercise.slot?Math.ceil(rest.until-source.live().now):0;
+}
+function profile(room,ex,person,own,pressed){
+ const name=own?selfName(room):room.name;
+ const work=person?.sets.filter(set=>set.type!=='warmup')||[];
+ const count=work.filter(set=>set.completed).length;
+ const summary=work.length?count+' of '+work.length+' working sets complete':person?.sets.length?'Warm-ups only':'No working sets';
+ const avatar=own?window.WorkoutAvatars.markup(window.WorkoutProfile.read()):source.avatar(source.contact(room.personId,room.name));
+ const progress=work.map(s=>s.completed?'<i data-done></i>':'<i></i>').join('');
+ const status=count&&count===work.length?'<span data-finished>'+api.icon('check')+'</span>':
+  remaining(room,person,own)>0?'<span data-countdown>'+api.icon('timer')+'<span></span></span>':'';
+ const attrs=`data-slot="${esc(ex.id)}" aria-label="${esc(name+', '+summary)}" data-person="${own?'self':'view'}" aria-pressed="${pressed}"`;
+ const content=`${avatar}<span data-person-name>${esc(name)}</span>${status}<span data-progress role="presentation" ${work.length>15?'data-dense':''}>${progress}</span>`;
+ return own?button('self',content,attrs,'text'):button('view',content,attrs,'text');
+}
+function rail(room,ex,joined,other,partner,selected){
  const attrs='data-slot="'+esc(ex.id)+'"';
- const personAttrs=(side,pressed)=>attrs+' data-person="'+side+'" aria-pressed="'+pressed+'"';
- const mine=joined?button('self',window.WorkoutAvatars.markup(window.WorkoutProfile.read())+
-  '<span>'+esc(selfName(room))+'</span>',personAttrs('self',!selected),'text'):'';
- const peer=other?button('view',source.avatar(source.contact(room.personId,room.name))+
-  '<span>'+esc(room.name)+'</span>',personAttrs('view',selected),'text'):'';
+ const mine=joined?profile(room,ex,ex,true,!selected)+button('exit',api.icon('close'),
+  attrs+' aria-label="Leave exercise '+esc(ex.name)+'"','text'):'';
+ const peer=other?profile(room,ex,partner,false,selected):'';
  const join=joined?'':button('participate',api.icon('plus'),attrs+' aria-label="Join '+esc(ex.name)+'"','text');
- return `<div data-together-people>${mine}${join}${peer}</div>`;
+ return `<div data-together-people ${joined?'data-joined':''}>${mine}${join}${peer}</div>`;
+}
+function partnerBody(room,partner,id){
+ const rest=timersEnabled()&&room.peer_rest?.enabled!==false&&partner?.rest_seconds?
+  '<span data-read-rest>'+api.icon('timer')+api.duration(partner.rest_seconds)+'</span>':'';
+ const lock='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+ return (partner?source.partnerTable(partner,true,!!draft(id)):'<p class="sheet-note">Partner sets unavailable</p>')+
+  `<div data-joint-footer>${rest}<span data-view-only>${lock}<span>${esc(room.name)}’s sets · View only</span></span></div>`;
+}
+function personalControls(card,ex,joined){
+ if(!card.querySelector('[data-joint-footer]')){
+  const add=card.querySelector('.add-set'),rest=card.querySelector('.rest-divider');
+  const footer=document.createElement('div');
+  footer.dataset.jointFooter='';
+  if(rest){
+   rest.insertAdjacentHTML('afterbegin',api.icon('timer'));
+   footer.append(rest);
+  }
+  add.textContent='+ Add Set';
+  footer.append(add);
+  card.append(footer);
+  let number=0;
+  card.querySelectorAll('.set-number').forEach((node,i)=>{
+   if(ex.sets[i]?.type!=='warmup')number++;
+   if(ex.sets[i]?.type==='normal')node.textContent=number;
+  });
+ }
+ card.querySelectorAll('.set-check').forEach(check=>check.disabled=!joined);
+}
+function details(room,id,entity){
+ const item=entryFor(id),ex=entity.exercises.find(e=>e.id===id)||draft(id);
+ if(!ex||room?.state!=='joined')return null;
+ const plan=room.plans?.find(p=>p.mine===id||p.id===item?.plan);
+ const slot=room.pairs[id]||plan?.other;
+ if(!plan&&!slot)return null;
+ const other=room.peer_away?.includes(slot)?null:slot;
+ const partner=other&&room.exercises.find(row=>row.slot===other&&row.exercise_id===ex.exercise_id);
+ return {ex,joined:!draft(id)&&!room.away?.includes(id),other,partner};
+}
+// A presence refresh can land between pointerdown and click. Preserve the actual
+// buttons (and keyboard focus) when only their contents or selection change.
+function updateRail(node,html){
+ if(node._last===html)return;
+ const template=document.createElement('template');
+ template.innerHTML=html;
+ const previous=node.firstElementChild,next=template.content.firstElementChild;
+ if(!previous||previous.hasAttribute('data-joined')!==next.hasAttribute('data-joined')){
+  node.replaceChildren(next);
+ }else{
+  for(const current of [...previous.children]){
+   const replacement=next.querySelector('[data-action="'+current.dataset.action+'"]');
+   if(!replacement){current.remove();continue;}
+   if(current.hasAttribute('data-person')){
+    current.removeAttribute('aria-description');
+    current.setAttribute('aria-label',replacement.getAttribute('aria-label'));
+    current.setAttribute('aria-pressed',replacement.getAttribute('aria-pressed'));
+    current.replaceChildren(...replacement.childNodes);
+   }
+   replacement.remove();
+  }
+  previous.append(...next.children);
+ }
+ node._last=html;
 }
 function updateCard(room,node,entity){
  const id=node.dataset.togetherSlot,card=node.closest('[data-exercise-card]');
- const item=entryFor(id);
- const ex=entity.exercises.find(e=>e.id===id)||draft(id);
- if(!ex)return;
- const plan=room?.plans?.find(p=>p.mine===id||p.id===item?.plan);
- const other=room?.pairs[id]||plan?.other;
- const partner=other&&room.exercises.find(row=>row.slot===other&&row.exercise_id===ex.exercise_id);
- const joined=!draft(id);
- const active=room?.state==='joined'&&(plan||other);
- const selected=!!(active&&other&&viewing.has(id));
+ const state=details(room,id,entity);
+ if(!state){
+  if(node.childElementCount){
+   const ex=entity.exercises.find(e=>e.id===id);
+   if(ex)card.outerHTML=api.renderExerciseCard(ex);
+   viewing.delete(id);
+  }
+  return;
+ }
+ const {ex,joined,other,partner}=state;
+ if(!other)viewing.delete(id);
+ const selected=viewing.has(id);
  if(!selected&&card.hasAttribute('data-viewing-partner')){
   const restored=document.createElement('template');
   restored.innerHTML=api.renderExerciseCard(ex);
   const slot=restored.content.querySelector('[data-together-slot]');
-  if(active)source.replace(slot,rail(room,ex,joined,other,false));
   card.replaceWith(restored.content);
+  updateCard(room,slot,entity);
   return;
  }
- source.replace(node,active?rail(room,ex,joined,other,selected):'');
- if(!selected)return;
+ updateRail(node,rail(room,ex,joined,other,partner,switches.get(id)?.peer??selected));
+ for(const clock of node.querySelectorAll('[data-countdown]')){
+  const own=clock.closest('[data-person]').dataset.person==='self';
+  const value=api.duration(remaining(room,own?ex:partner,own));
+  clock.closest('[data-person]').setAttribute('aria-description','Rest remaining '+value);
+  if(clock.lastElementChild.textContent!==value)clock.lastElementChild.textContent=value;
+ }
+ if(!selected){personalControls(card,ex,joined);return;}
  if(!card.hasAttribute('data-viewing-partner')){
   card.setAttribute('data-viewing-partner','');
   while(node.nextElementSibling)node.nextElementSibling.remove();
-  card.querySelector('.exercise-tools')?.remove();
   node.insertAdjacentHTML('afterend','<div data-partner-sets></div>');
  }
- const body=partner?source.partnerTable(partner)+'<div class="sheet-note">'+esc(room.name)+'’s sets · View only</div>':
-  '<p class="sheet-note">Partner sets unavailable</p>';
- source.replace(node.nextElementSibling,body);
+ source.replace(node.nextElementSibling,partnerBody(room,partner,id));
+}
+// Compare rendered fields by visual row, independent of each log's set IDs.
+function fields(root){
+ const result=new Map();
+ root.querySelectorAll('.set-row:not(.header)').forEach((row,i)=>{
+  const put=(key,node)=>{
+   if(node)result.set(i+':'+key,{node,value:node.tagName==='INPUT'?node.value:node.textContent});
+  };
+  put('label',row.querySelector('.set-number'));
+  put('previous',row.querySelector('.previous-set-value,.previous:not(button)'));
+  row.querySelectorAll('input[data-set-field],[data-partner-value]').forEach((el,j)=>put(j,el));
+  row.querySelectorAll('.set-effort>*').forEach(el=>put(el.classList.contains('effort-target')?'target':
+   el.classList.contains('effort-rating')?'logged':'empty',el));
+ });
+ return result;
+}
+function fadeChanges(current,other,out){
+ const animations=[];
+ for(const [key,{node,value}] of current){
+  if(!value||value===other.get(key)?.value)continue;
+  // Only the glyphs fade, leaving input fills, badges and row backgrounds in place.
+  const color=getComputedStyle(node).color;
+  const frames=[{color,webkitTextFillColor:color},{color:'transparent',webkitTextFillColor:'transparent'}];
+  animations.push(node.animate(out?frames:frames.reverse(),{id:'switch-field',
+   duration:out?85:145,easing:out?'ease-in':'ease-out',fill:out?'forwards':'none'}));
+ }
+ return animations;
+}
+const switches=new Map();
+function switchPerson(room,id,op){
+ const slot=()=>document.querySelector('[data-together-slot="'+CSS.escape(id)+'"]');
+ const node=slot(),entity=api.editorSession(),state=details(room,id,entity);
+ if(!node||!state)return;
+ const last=switches.get(id),card=node.closest('[data-exercise-card]');
+ const peer=op==='view'&&!(last?.peer??viewing.has(id));
+ if(last){
+  last.animations.forEach(a=>a.cancel());
+  switches.delete(id);
+ }
+ const focus=()=>slot()?.querySelector('[data-person="'+op+'"]')?.focus({preventScroll:true});
+ const block=value=>{
+  for(let el=node.nextElementSibling;el;el=el.nextElementSibling)el.inert=value;
+ };
+ block(false);
+ if(peer===viewing.has(id)){
+  updateCard(room,node,entity);focus();return;
+ }
+ const motion=document.documentElement.dataset.reducedMotion!=='true'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const task={peer,animations:[]};
+ switches.set(id,task);
+ const before=fields(card),table=card.querySelector('.set-table');
+ const height=table?.getBoundingClientRect().height||0;
+ const backgrounds=Array.from(card.querySelectorAll('.set-row:not(.header)'),row=>getComputedStyle(row).backgroundColor);
+ const commit=()=>{
+  if(switches.get(id)!==task)return;
+  task.animations.forEach(a=>a.cancel());
+  switches.delete(id);
+  block(false);
+  const live=liveRoom();
+  if(!slot()||room.token!==live?.token||api.editorSession()?.id!==room.session)return;
+  if(peer)viewing.add(id);else viewing.delete(id);
+  updateCard(live,slot(),api.editorSession());
+  if(document.activeElement===document.body||node.contains(document.activeElement))focus();
+  if(!motion)return;
+  const target=slot()?.closest('[data-exercise-card]'),next=target?.querySelector('.set-table');
+  if(!next)return;
+  const end=next.getBoundingClientRect().height;
+  task.animations=fadeChanges(fields(target),before,false);
+  next.querySelectorAll('.set-row:not(.header)').forEach((row,i)=>{
+   const color=getComputedStyle(row).backgroundColor;
+   if(backgrounds[i]&&backgrounds[i]!==color)task.animations.push(row.animate(
+    [{backgroundColor:backgrounds[i]},{backgroundColor:color}],{duration:145,id:'switch-completion'}));
+  });
+  if(Math.abs(height-end)>.5)task.animations.push(next.animate([{height:height+'px'},{height:end+'px'}],
+   {duration:185,easing:'cubic-bezier(.22,.7,.26,1)',id:'switch-height'}));
+  switches.set(id,task);
+  Promise.allSettled(task.animations.map(a=>a.finished)).then(()=>{if(switches.get(id)===task)switches.delete(id);});
+ };
+ if(!motion){commit();return;}
+ const preview=document.createElement('template');
+ preview.innerHTML=peer?partnerBody(room,state.partner,id):api.renderExerciseCard(state.ex);
+ if(!peer)personalControls(preview.content.querySelector('section'),state.ex,state.joined);
+ block(true);
+ updateCard(room,node,entity);
+ task.animations=fadeChanges(before,fields(preview.content),true);
+ Promise.allSettled(task.animations.map(a=>a.finished)).then(commit);
 }
 function jamContext(session,r){
  const room=r?.session===session?r:null;
  return window.WorkoutJam.context(session,room,!!room&&room.personId===demo?.peer);
 }
+let lastTimer='';
 function update(){
  const entity=api.editorSession(),node=document.querySelector('[data-together-header]');
  if(!entity||!node)return;
  const r=liveRoom(),room=r?.session===entity.id?r:null;
+ if(room?.state==='joined'&&!room.demo){
+  const timer=api.exerciseTimer();
+  const signature=[room.token,timersEnabled(),timer?.exId,timer?.until].join('/');
+  if(signature!==lastTimer){
+   lastTimer=signature;
+   queueMicrotask(()=>window.WorkoutFriendPresence.refresh(true));
+  }
+ }
  const container=document.querySelector('[data-together-drafts]');
  const input=document.querySelector('.active-workout .editor-name-input');
  if(input&&document.activeElement!==input&&input.value!==title(entity))input.value=title(entity);
@@ -480,5 +689,5 @@ function update(){
  }
  for(const el of document.querySelectorAll('.active-workout [data-together-slot]'))updateCard(room,el,entity);
 }
-window.WorkoutTogether={init,joinButton,menu,update,modal,handle,demoWorkout,draft,draftMenu,typedWeight,planning,addPlans,capture,nextLoad,title};
+window.WorkoutTogether={init,joinButton,menu,away,update,modal,handle,demoWorkout,draft,draftMenu,typedWeight,planning,addPlans,capture,nextLoad,title};
 })();

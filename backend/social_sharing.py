@@ -277,6 +277,7 @@ class Sharing:
                             for a,b in pairs.items()) and len(set(pairs.values())) == len(pairs),
                         'Choose matching exercises in the two workouts.', 400)
                 room = {'token':str(uuid.uuid4()),'guest':me,'sessions':{me:guest_session,peer:peer_session},
+                        'away':{me:set(),peer:set()},'rests':{},
                         'accepted':False,'pairs':pairs,'plans':{},'ready':{},'expires':now+300}
                 self.workouts_together[key] = room
         elif action:
@@ -288,6 +289,20 @@ class Sharing:
             elif op in ('add-plans', 'edit-plan', 'remove-plan', 'join-plan'):
                 require(room['accepted'], 'Accept the invitation first.')
                 self.change_plan(room, me, data)
+            elif op in ('leave-exercise', 'rejoin-exercise'):
+                require(room['accepted'], 'Accept the invitation first.')
+                slot = ident(data.get('slot'), 'exercise occurrence')
+                pairs = room['pairs']
+                require(slot in (pairs.keys() if me == room['guest'] else pairs.values()) or
+                        any(plan['members'].get(me) == slot for plan in room['plans'].values()),
+                        'This exercise is no longer shared.', 409)
+                # Keep the binding so returning uses the same personal exercise and sets.
+                if op == 'leave-exercise':
+                    room['away'][me].add(slot)
+                    if room['ready'].get(me) == slot:
+                        room['ready'].pop(me)
+                else:
+                    room['away'][me].discard(slot)
             elif op in ('ready','pair','unpair'):
                 require(room['accepted'], 'Accept the invitation first.')
                 mine = data.get('slot')
@@ -300,6 +315,8 @@ class Sharing:
                     room['ready'][me] = mine
                 elif op == 'unpair':
                     require(current is not None, 'This exercise is no longer paired.',409)
+                    room['away'][me].discard(mine)
+                    room['away'][peer].discard(current)
                     del pairs[mine if guest else current]
                     room['ready'].clear()
                 else:
@@ -310,12 +327,32 @@ class Sharing:
                             'Both workouts must include this exercise.',409)
                     a,b = (mine,other) if guest else (other,mine)
                     require(a not in pairs and b not in pairs.values(),'This exercise is already paired.',409)
+                    require(not any(p['members'].get(me) == mine or p['members'].get(peer) == other
+                                    for p in room['plans'].values()), 'Exercise already planned.', 409)
                     pairs[a] = b
             else:
                 require(False,'Unknown training action.',400)
         if not room:
             return None
         guest = me == room['guest']
+        # A pulse reports remaining time, independent of the phone's wall clock.
+        # Ignore stale or unrelated pulses without disrupting normal presence.
+        rest = data.get('exercise_rest')
+        if (room['accepted'] and data['action'] == 'pulse' and isinstance(rest, dict)
+                and data.get('session') == room['sessions'][me] and rest.get('token') == room['token']):
+            slot, seconds = rest.get('slot'), rest.get('seconds')
+            enabled = rest.get('enabled') is True
+            shared = room['pairs'].keys() if guest else room['pairs'].values()
+            current = {'enabled':enabled}
+            if (enabled and isinstance(slot, str) and type(seconds) is int and 0 < seconds <= 86400
+                    and (slot in shared or any(p['members'].get(me) == slot for p in room['plans'].values()))):
+                current.update(slot=slot, until=now + seconds)
+            room['rests'][me] = current
+        peer_rows = [ex for ex in peer_rows if ex['slot'] not in room['away'][peer]]
+        remote = room['rests'].get(peer, {}) if peer_rows else {}
+        if remote.get('until', 0) <= now or not any(
+                ex['slot'] == remote.get('slot') and ex['rest_seconds'] for ex in peer_rows):
+            remote = {'enabled':remote.get('enabled', True)}
         plans = []
         for plan in room['plans'].values():
             plans.append({key:plan[key] for key in ('id', 'exercise_id', 'sets', 'revision')})
@@ -324,7 +361,8 @@ class Sharing:
                 'state':'joined' if room['accepted'] else ('waiting' if guest else 'invited'),
                 'pairs':room['pairs'] if guest else {b:a for a,b in room['pairs'].items()},
                 'ready':room['ready'].get(me),'peer_ready':room['ready'].get(peer),
-                'exercises':peer_rows}
+                'away':sorted(room['away'][me]), 'peer_away':sorted(room['away'][peer]),
+                'peer_rest':remote, 'exercises':peer_rows}
 
     @staticmethod
     def workout_key(owner, session):
@@ -537,7 +575,11 @@ class Sharing:
                 if selected == key:
                     p['training_partner'] = True
                     if key == data.get('partner_view') and key in training_sessions:
-                        p['workout_progress'] = self.presence.workout_progress(*training_sessions[key], together=data.get('together_client') is True)
+                        room = self.workouts_together.get(tuple(sorted((me, key))))
+                        hidden = room['away'][key] if room and room['sessions'][key] == training_sessions[key][1] else set()
+                        detailed = data.get('together_client') is True
+                        p['workout_progress'] = self.presence.workout_progress(
+                            *training_sessions[key], together=detailed, hidden=hidden)
                     if key in training_sessions and snapshot['me']['enabled']:
                         p['together_workout'] = self.workout_key(key,training_sessions[key][1])
             p.update(mutual=key in mutual, muted=bool(rules.get(key,{}).get('muted')),

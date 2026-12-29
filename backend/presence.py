@@ -126,15 +126,17 @@ class Presence:
             return dict(c.execute("""SELECT id, CAST(strftime('%s',started_at) AS INTEGER)
                                      FROM sessions WHERE status='active'"""))
 
-    def workout_progress(self, person, session, together=False):
+    def workout_progress(self, person, session, together=False, hidden=()):
         db = self.accounts.database({'id': person['space'], 'generation': person['generation']})
         with db.connect() as c:
             c.execute('BEGIN')
-            exercises = c.execute("""SELECT e.id,e.exercise_id,e.name,e.measurement FROM session_exercises e
+            exercises = c.execute("""SELECT e.id,e.exercise_id,e.name,e.measurement,e.rest_seconds FROM session_exercises e
                 JOIN sessions s ON s.id=e.session_id WHERE s.id=? AND s.status='active'
                 ORDER BY e.position""", (session,))
             result = []
             for exercise in exercises:
+                if exercise['id'] in hidden:
+                    continue
                 sets = [dict(row) for row in c.execute("""SELECT type,weight,reps,duration,distance,
                     completed,completed_at,effort_scale,effort_value,target_effort_scale,target_effort_value FROM session_sets
                     WHERE session_id=? AND exercise_instance_id=? ORDER BY position""",
@@ -147,7 +149,9 @@ class Presence:
                         item.pop('target_effort_scale')
                         item.pop('target_effort_value')
                     item['previous'] = previous[min(i, len(previous)-1)] if previous else None
-                info = {'slot': exercise['id'], 'exercise_id': exercise['exercise_id']} if together else {}
+                info = {key: exercise[key] for key in ('exercise_id', 'rest_seconds')} if together else {}
+                if together:
+                    info['slot'] = exercise['id']
                 result.append({**info, 'name': exercise['name'], 'measurement': exercise['measurement'],
                                'sets': sets, 'planned': len(sets),
                                'completed': sum(item['completed'] for item in sets)})

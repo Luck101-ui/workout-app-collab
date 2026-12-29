@@ -410,7 +410,8 @@
         "static/set-keypad.css",
         "static/set-keypad.js",
         "static/style.css",
-        "static/themes.css"
+        "static/themes.css",
+        "static/train-together.js"
       ]
     },
     "advanced-active": {
@@ -3290,7 +3291,8 @@
         "static/setup-preview.js",
         "static/social-demo.js",
         "static/store.js",
-        "static/style.css"
+        "static/style.css",
+        "static/train-together.js"
       ]
     },
     "blue": {
@@ -3725,7 +3727,8 @@
         "static/setup-preview.js",
         "static/sharing.js",
         "static/style.css",
-        "static/time-periods.js"
+        "static/time-periods.js",
+        "static/train-together.js"
       ]
     },
     "completed": {
@@ -4771,7 +4774,8 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
-        "static/effort.css"
+        "static/effort.css",
+        "static/sharing.js"
       ]
     },
     "effort-rating": {
@@ -4781,7 +4785,9 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
-        "static/effort.css"
+        "static/effort.css",
+        "static/sharing.js",
+        "static/train-together.js"
       ]
     },
     "effort-tag": {
@@ -4791,7 +4797,8 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
-        "static/effort.css"
+        "static/effort.css",
+        "static/sharing.js"
       ]
     },
     "effort-target": {
@@ -4801,7 +4808,9 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
-        "static/effort.css"
+        "static/effort.css",
+        "static/sharing.js",
+        "static/train-together.js"
       ]
     },
     "elapsed": {
@@ -4964,6 +4973,7 @@
         "static/startup.js",
         "static/store.js",
         "static/style.css",
+        "static/train-together.js",
         "static/weekly-review.js",
         "static/widget-editor.js"
       ]
@@ -5648,13 +5658,14 @@
     },
     "exercise-tools": {
       "definitions": [
+        "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.card",
       "references": [
         "static/app.js",
-        "static/style.css",
-        "static/train-together.js"
+        "static/groups.css",
+        "static/style.css"
       ]
     },
     "exercises-toolbar": {
@@ -13693,7 +13704,8 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
-        "static/style.css"
+        "static/style.css",
+        "static/train-together.js"
       ]
     },
     "primary": {
@@ -14713,12 +14725,15 @@
     },
     "rest-divider": {
       "definitions": [
+        "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.logging",
       "references": [
         "static/app.js",
-        "static/style.css"
+        "static/groups.css",
+        "static/style.css",
+        "static/train-together.js"
       ]
     },
     "rest-link": {
@@ -15137,7 +15152,8 @@
         "static/groups.css",
         "static/motion.css",
         "static/sharing.js",
-        "static/style.css"
+        "static/style.css",
+        "static/train-together.js"
       ]
     },
     "set-count": {
@@ -15191,7 +15207,8 @@
         "static/app.js",
         "static/axo-bank.js",
         "static/effort.css",
-        "static/sharing.js"
+        "static/sharing.js",
+        "static/train-together.js"
       ]
     },
     "set-entry": {
@@ -15238,7 +15255,8 @@
         "static/motion.css",
         "static/set-keypad.js",
         "static/sharing.js",
-        "static/style.css"
+        "static/style.css",
+        "static/train-together.js"
       ]
     },
     "set-options-clean": {
@@ -15488,7 +15506,8 @@
         "static/set-keypad.js",
         "static/sharing.js",
         "static/style.css",
-        "static/themes.css"
+        "static/themes.css",
+        "static/train-together.js"
       ]
     },
     "set-setup-detail": {
@@ -15523,13 +15542,16 @@
     },
     "set-table": {
       "definitions": [
+        "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.logging",
       "references": [
         "static/app.js",
+        "static/groups.css",
         "static/sharing.js",
-        "static/style.css"
+        "static/style.css",
+        "static/train-together.js"
       ]
     },
     "set-type-choice": {
@@ -18012,7 +18034,8 @@
         "static/sharing.js",
         "static/social-demo.js",
         "static/style.css",
-        "static/tracking.js"
+        "static/tracking.js",
+        "static/train-together.js"
       ]
     },
     "week-plan-choice": {
@@ -20072,8 +20095,7 @@
         "static/style.css",
         "static/subscriptions.js",
         "static/sw.js",
-        "static/themes.css",
-        "static/train-together.js"
+        "static/themes.css"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified.",
       "id": "ui.card",
@@ -20374,7 +20396,7 @@
         "static/weekly-review.js",
         "static/weekly-ui.js"
       ],
-      "contract": "Execution uses independent ROM and primary focus lists in the content pane. The mode rail stays anchored. Lists scroll within the pad and return after selection.",
+      "contract": "Execution uses independent ROM and primary focus lists in the content pane. The mode rail stays anchored. Lists scroll within the pad and return after selection. Partner tables use a fixed footer and animate only changed field text and table size. Respect reduced motion.",
       "id": "ui.logging",
       "name": "Workout logging and keypad",
       "sources": [
@@ -20708,7 +20730,7 @@
         "static/themes.css",
         "static/widget-editor.js"
       ],
-      "contract": "Existing implementation is inventoried; migrate deliberately when modified.",
+      "contract": "Shared exercises use independent progress and timers. Only the owner can edit or leave their slot.",
       "id": "ui.social",
       "name": "Profile and social",
       "sources": [

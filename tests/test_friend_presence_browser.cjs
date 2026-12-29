@@ -218,12 +218,12 @@ const {chromium}=require('playwright');
   assert.equal(await viewer.locator('.set-row.complete .set-number').innerText(),'2');
   assert.equal(await viewer.locator('.set-row.complete .set-effort').innerText(),'1.5');
   assert(!((await viewer.innerText()).includes('PRIVATE')));
-  for(const [person,weight] of [[alex,100],[jess,80]]){
+  for(const [person,weight] of [[alex,8],[jess,6]]){
    await person.p.evaluate(async weight=>{
     const e=WorkoutStore.getState().exercises.find(x=>x.id==='ex-leg-press');
     const started='2026-01-01T10:00:00.000Z',ended='2026-01-01T10:30:00.000Z';
     const exercise={id:'prior-leg',exercise_id:e.id,name:e.name,category:e.category,body_part:e.body_part,measurement:e.measurement,notes:'',rest_seconds:90,
-     sets:[{id:'prior-row',type:'normal',weight,reps:9,completed:true,completed_at:ended}]};
+     sets:[{id:'prior-row',type:'normal',weight,reps:12,completed:true,completed_at:ended}]};
     await WorkoutStore.save('session',{id:'prior-workout',version:0,name:'Past session',notes:'',status:'completed',started_at:started,ended_at:ended,exercises:[exercise]});
     await WorkoutStore.sync();
    },weight);
@@ -281,8 +281,8 @@ const {chromium}=require('playwright');
   await press(alexPage).waitFor();
   await refresh(jessPage);
   await press(jessPage).waitFor();
-  assert.equal(await field(alexPage,'weight').inputValue(),'100');
-  assert.equal(await field(jessPage,'weight').inputValue(),'80');
+  assert.equal(await field(alexPage,'weight').inputValue(),'8');
+  assert.equal(await field(jessPage,'weight').inputValue(),'6');
   assert.equal(await press(jessPage).locator('[data-person]').count(),0);
   await field(alexPage,'weight').fill('105');
   await alex.c.setOffline(true);
@@ -297,7 +297,7 @@ const {chromium}=require('playwright');
   await alexPage.locator('#workout-set-keypad [data-key=next]').click();
   await press(alexPage).locator('[data-action=add-set]').click();
   await press(jessPage).locator('.set-entry').nth(1).waitFor();
-  assert.equal(await field(jessPage,'weight').inputValue(),'80');
+  assert.equal(await field(jessPage,'weight').inputValue(),'6');
   assert.equal(await field(jessPage,'reps').inputValue(),'10');
   await press(jessPage).locator('[data-effort-field=target_effort]').first().filter({hasText:/2/}).waitFor();
   await joinPress(jessPage);
@@ -310,22 +310,27 @@ const {chromium}=require('playwright');
   await peer.waitFor();
   assert.equal(await field(alexPage,'weight').inputValue(),'105');
   assert.equal(await field(alexPage,'reps').inputValue(),'10');
+  await peer.locator('[data-countdown]').waitFor();
+  const tableHeight=async p=>(await press(p).boundingBox()).height;
+  const originalHeight=await tableHeight(alexPage);
   await peer.click();
   await press(alexPage).locator('[data-partner-sets] .complete').waitFor();
-  assert.equal(await press(alexPage).locator('[data-partner-value]').first().innerText(),'80');
+  assert.equal(await press(alexPage).locator('[data-partner-value]').first().innerText(),'6');
   assert.equal(await press(alexPage).locator('input,[data-action=toggle-set]').count(),0);
+  assert.equal(await tableHeight(alexPage),originalHeight);
   await press(alexPage).scrollIntoViewIfNeeded();
   await alexPage.screenshot({path:out+'/joint-read-only.png'});
   await peer.click();
   assert.equal(await field(alexPage,'weight').inputValue(),'105');
   await joinPress(alexPage);
   await press(alexPage).locator('[data-person=self]').waitFor();
+  const joinedHeight=await tableHeight(alexPage);
   await press(alexPage).locator('[data-action=add-set]').click();
   await press(alexPage).locator('.set-entry').nth(2).waitFor();
   for(const [p,name] of [[alexPage,'Alex'],[jessPage,'Jess']]){
    const me=press(p).locator('[data-person=self]'),other=press(p).locator('[data-person=view]');
    await other.waitFor();
-   assert.equal(await me.innerText(),name);
+   assert.equal(await me.locator("[data-person-name]").innerText(),name);
    assert((await me.boundingBox()).x<(await other.boundingBox()).x);
    assert.equal(await press(p).locator('[data-action=share-together-participate]').count(),0);
   }
@@ -334,6 +339,56 @@ const {chromium}=require('playwright');
   assert.equal(await field(jessPage,'reps').inputValue(),'8');
   await press(jessPage).scrollIntoViewIfNeeded();
   await jessPage.screenshot({path:out+'/joint-both.png'});
+  // Compare real animations by visual field and row. Equal labels and second-row
+  // repetitions stay still, even as the third row collapses.
+  await alexPage.emulateMedia({reducedMotion:'no-preference'});
+  await alexPage.evaluate(()=>{
+   window.effects=[];
+   const animate=Element.prototype.animate;
+   Element.prototype.animate=function(frames,options){
+    if(options?.id?.startsWith('switch-')){
+     const row=this.closest('.set-row'),card=this.closest('[data-exercise-card]');
+     effects.push([options.id,row?[...card.querySelectorAll('.set-row:not(.header)')].indexOf(row):-1,
+      this.dataset.setField||this.className,options.duration]);
+    }
+    return animate.call(this,frames,options);
+   };
+  });
+  await peer.click();
+  await press(alexPage).locator('[data-view-only]').waitFor();
+  await alexPage.waitForFunction(()=>effects.some(x=>x[0]==='switch-height')&&!document.getAnimations().some(a=>a.id.startsWith('switch-')));
+  const effects=await alexPage.evaluate(()=>window.effects);
+  assert(effects.some(([id,i,key,d])=>id==='switch-field'&&i===0&&key==='weight'&&d===85));
+  assert(!effects.some(([id,i,key])=>id==='switch-field'&&i===0&&key.includes('set-number')));
+  assert(!effects.some(([id,i,key])=>id==='switch-field'&&i===1&&key==='reps'));
+  assert(effects.some(([id,,,d])=>id==='switch-field'&&d===145));
+  assert.equal(await tableHeight(alexPage),joinedHeight);
+  await press(alexPage).locator('[data-person=self]').click();
+  await field(alexPage,'reps').waitFor();
+  await alexPage.waitForFunction(()=>!document.getAnimations().some(a=>a.id.startsWith('switch-')));
+  assert((await tableHeight(alexPage))>joinedHeight);
+  await alexPage.emulateMedia({reducedMotion:'reduce'});
+  const exit=p=>press(p).locator('[data-action=share-together-exit]').click();
+  await exit(jessPage);
+  await jessPage.getByRole('button',{name:'Leave exercise',exact:true}).click();
+  await press(jessPage).locator('[data-action=share-together-participate]').waitFor();
+  await refresh(alexPage);
+  await peer.waitFor({state:'detached'});
+  assert.equal(await press(alexPage).locator('[data-person=self]').count(),1);
+  await exit(alexPage);
+  await press(alexPage).locator('[data-action=share-together-participate]').waitFor();
+  await refresh(jessPage);
+  await press(jessPage).locator('[data-person=view]').waitFor({state:'detached'});
+  assert.equal(await press(alexPage).locator('[data-person]').count(),0);
+  await joinPress(jessPage);
+  await press(jessPage).locator('.complete .set-check:enabled').waitFor();
+  await refresh(alexPage);
+  await peer.waitFor();
+  await joinPress(alexPage);
+  await press(alexPage).locator('[data-person=self]').waitFor();
+  assert.equal(await field(alexPage,'weight').inputValue(),'105');
+  assert.equal(await press(alexPage).locator('.set-entry').count(),3);
+  assert.equal(await field(jessPage,'reps').inputValue(),'8');
   // Repeating an exercise creates a distinct occurrence. Join it from both phones together.
   await jessPage.locator('[data-action=add-exercises]').click();
   await jessPage.locator('[data-search=picker]').fill('Leg Press');
@@ -350,6 +405,35 @@ const {chromium}=require('playwright');
    assert.notEqual(logged[0].id,logged[1].id);
    assert.equal(logged[1].sets.length,1);
   }
+  // W / 8 kg × 12 / 8 / 12 / 3 changes to W / 6 kg × 12 / 6 / 12 / 3.
+  const warm=p=>p.locator('[data-exercise-card]').filter({hasText:'Leg Press'}).nth(1);
+  for(const p of phones){
+   const row=warm(p);
+   await row.locator('.set-number').click();
+   await p.locator('[data-action=set-type][data-type=warmup]').click();
+   await row.locator('.set-number.warmup').waitFor();
+   await row.locator('[data-set-field=reps]').fill('12');
+   await row.locator('[data-effort-field=effort]').click();
+   await p.locator('#workout-set-keypad [data-key=rate-3]').click();
+   await p.locator('#workout-set-keypad [data-key=next]').click();
+   await row.locator('[data-action=toggle-set]').click();
+   await row.locator('.complete').waitFor();
+   assert.equal(await row.locator('[data-person=self] [data-progress] i,[data-person=self] [data-finished]').count(),0);
+   await p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);
+  }
+  await refresh(alexPage);
+  const warmCard=warm(alexPage);
+  await warmCard.locator('[data-person=view][aria-label*=Warm-ups]').waitFor();
+  await alexPage.emulateMedia({reducedMotion:'no-preference'});
+  await alexPage.evaluate(()=>window.effects=[]);
+  await warmCard.locator('[data-person=view]').click();
+  await warmCard.locator('[data-partner-sets] .complete').waitFor();
+  assert.equal(await warmCard.locator('[data-partner-value]').first().innerText(),'6');
+  assert.equal(await warmCard.locator('.effort-rating').innerText(),'3');
+  const fades=await alexPage.evaluate(()=>window.effects.filter(x=>x[0]==='switch-field'));
+  assert.deepEqual(fades.map(row=>row[3]),[85,85,145,145]);
+  assert.deepEqual(fades.slice(0,2).map(row=>row[2]),['previous-set-value','weight']);
+  await alexPage.emulateMedia({reducedMotion:'reduce'});
   await jess.p.locator('[data-action=share-together-end]').click();
   await jess.p.getByRole('button',{name:'Leave session'}).click();
   await jess.p.locator('[data-together-header-line]').waitFor({state:'detached'});

@@ -70,6 +70,29 @@ class Sharing(unittest.TestCase):
         self.assertEqual(joined[0]['other'],'jess-slot')
         self.assertEqual(command('owner','remove-plan',plan='a',revision=2,**owner)[0],409)
         self.assertEqual(command('owner','remove-plan',plan='b',revision=1,**owner)[0],200)
+        self.assertEqual(command('owner','leave-exercise',slot='guest-slot',**owner)[0],409)
+        self.assertEqual(command('owner','leave-exercise',slot='host-slot',peer=self.peer,token='old')[0],409)
+        def peer_view():
+            return self.presence('state','jess',together_client=True,partner_view=self.owner_id)[1]
+        def pulse(enabled):
+            rest = dict(slot='host-slot',seconds=60,token=token,enabled=enabled)
+            self.presence('pulse',device='host',session='s1',exercise_rest=rest,together_client=True)
+        pulse(True)
+        view = peer_view()
+        self.assertGreater(view['together']['peer_rest']['until'], view['server_now'])
+        self.assertEqual(view['together']['exercises'][0]['rest_seconds'],60)
+        for slot in ('host-slot','owner-slot','host-slot'):
+            self.assertEqual(command('owner','leave-exercise',slot=slot,**owner)[0],200)
+        view = peer_view()
+        self.assertEqual(view['together']['peer_away'],['host-slot','owner-slot'])
+        self.assertEqual(view['together']['exercises'],[])
+        self.assertEqual(view['friends'][0]['workout_progress'],[])
+        self.assertNotIn('until',view['together']['peer_rest'])
+        for slot in ('host-slot','owner-slot'):
+            self.assertEqual(command('owner','rejoin-exercise',slot=slot,**owner)[0],200)
+        self.assertEqual(peer_view()['together']['exercises'][0]['slot'],'host-slot')
+        pulse(False)
+        self.assertEqual(peer_view()['together']['peer_rest'],{'enabled':False})
         state = command('owner','ready',token=token,peer=self.peer,slot='host-slot')[1]['together']
         self.assertEqual(state['pairs'],{'host-slot':'guest-slot'})
         self.assertEqual(self.presence('state','jess',together_client=True)[1]['together']['peer_ready'],'host-slot')

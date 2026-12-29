@@ -48,6 +48,11 @@ function live(){
 }
 async function request(payload){
  const seq=++sequence;
+ if(payload.action==='pulse'&&snapshot?.together?.state==='joined'&&payload.session===snapshot.together.session){
+  const timer=api.exerciseTimer(),enabled=window.WorkoutTracking.preferences().restTimer;
+  payload.exercise_rest={token:snapshot.together.token,enabled,
+   slot:enabled?timer?.exId:null,seconds:enabled&&timer?Math.ceil((timer.until-Date.now())/1000):0};
+ }
  const r=await fetch('/api/accounts/presence',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify({...payload,messages:true,together_client:true,partner_view:payload.partner_view||(api.getModal()?.type==='share-live-workout'?api.getModal().id.replace(/^presence:/,''):undefined)}),cache:'no-store',signal:AbortSignal.timeout(10000)});
  const d=await r.json();if(!r.ok)throw Error(d.message||'Activity is unavailable. Try again online.');return {...d,seq};
 }

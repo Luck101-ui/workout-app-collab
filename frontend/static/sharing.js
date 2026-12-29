@@ -95,12 +95,14 @@ function partnerExercise(ex){
  if(!Array.isArray(ex.sets))return `<section class="exercise-card">${title}${summary}</section>`;
  return `<section class="exercise-card">${title}${partnerTable(ex)}${summary}</section>`;
 }
-function partnerTable(ex){
+function partnerTable(ex,joint=false,planning=false){
  const tracking=window.WorkoutTracking,measurement=ex.measurement;
  const fields=measurement==='duration'?['duration']:measurement==='reps'?['reps']:measurement==='distance_duration'?['distance','duration']:['weight','reps'];
- const rir=fields.includes('reps');
+ const rir=fields.includes('reps')&&(!joint||tracking.preferences().rirEnabled);
+ let number=0;
  const rows=ex.sets.map((set,i)=>{
-  const badge=({warmup:'W',drop:'D',failure:'F'})[set.type]||i+1;
+  if(set.type!=='warmup')number++;
+  const badge=({warmup:'W',drop:'D',failure:'F'})[set.type]||(joint?number:i+1);
   const values=fields.map(field=>{
    const value=set[field];
    const display=value==null?'—':['weight','distance'].includes(field)?tracking.format(value,field):value;
@@ -108,7 +110,17 @@ function partnerTable(ex){
   }).join('');
   const scale=set.effort_scale||set.target_effort_scale;
   const effort=scale?(set.effort_scale?(set.effort_value??'?'):'Target '+set.target_effort_value)+(scale==='rpe'?' RPE':''):'—';
-  return `<div class="set-row ${fields.length===1?'one-value':''} ${set.completed?'complete':''}"><span class="set-number ${esc(set.type)}">${badge}</span><span class="previous">${esc(api.formatSet(set.previous,measurement,false))}</span>${values}${rir?`<span class="set-effort readonly-effort"><span>${esc(effort)}</span></span>`:''}<span class="set-check" role="img" aria-label="${set.completed?'Complete':'Incomplete'}">${api.icon('check')}</span></div>`;
+  let effortValues=`<span>${esc(effort)}</span>`;
+  if(joint&&rir){
+   const logged=set.effort_scale;
+   const value=logged==='rpe'?'RPE '+(set.effort_value??'?'):set.effort_value??'?';
+   const target=set.target_effort_scale;
+   const enteringTarget=planning||tracking.preferences().effortEntry==='target';
+   effortValues=(enteringTarget?target:logged)?'':'<span class="effort-add">—</span>';
+   if(logged)effortValues+=`<span class="effort-tag effort-rating">${esc(value)}</span>`;
+   if(target)effortValues+=`<span class="effort-tag effort-target">Target ${esc(target.toUpperCase())} ${esc(set.target_effort_value)}</span>`;
+  }
+  return `<div class="set-row ${fields.length===1?'one-value':''} ${set.completed?'complete':''}"><span class="set-number ${esc(set.type)}">${badge}</span><span class="previous">${esc(api.formatSet(set.previous,measurement,false))}</span>${values}${rir?`<span class="set-effort readonly-effort">${effortValues}</span>`:''}<span class="set-check" role="img" aria-label="${set.completed?'Complete':'Incomplete'}">${api.icon('check')}</span></div>`;
  }).join('');
  return `<div class="set-table${rir?' with-rir-column':''}">${api.workoutSetHeader(measurement,rir)}${rows}</div>`;
 }

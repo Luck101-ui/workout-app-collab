@@ -32,6 +32,10 @@ Tap another person in Friends, Activity, a post, a reply or a member list to ope
 
 In a partner session, Add Exercises creates a shared plan. Both people can change the set count, reps and target RIR until the first person taps the centered plus. Each person sees their own previous performance and suggested weights. Tap the plus to join before checking off a set. Your profile appears on the left. Tap the other profile on the right to view their sets, even before joining. Select yourself or tap their name again to return. Leave keeps your own workout open, including joined exercises and personal weight edits.
 
+Each segment under a name represents one working set. Warm-ups stay in the table. A green check means all current working sets are complete. Add another set to reopen progress. With rest timers enabled, each profile can show its own countdown between sets.
+
+Tap × on your profile to leave just that exercise. Your partner stays in it. Your sets stay in your workout and the centered plus lets you rejoin. Use Leave at the top to end the partner session.
+
 On Today or Training, tap the Training week ellipsis to open the weekly plan library. Tap a saved plan to use it immediately, choose Automatic to follow the first pinned or available plan, or explore a new week. Tap a day in Training week to open its workout below the weekday buttons. Tap another day to switch, or tap the open day to collapse the card. The weekday cells stay in place as the chosen workout slides open. The card fits every workout on the selected day. Each exercise shows its planned sets and available targets. Start workout appears below each session’s exercise list.
 
 Training → Muscle Mapping has My exercises and Full library tabs. Filter by All, Custom or Default beside search. Tap Review to open the queue and Mapping rules. In a completed workout, W marks a warm-up, D a drop set and F a failure set.
