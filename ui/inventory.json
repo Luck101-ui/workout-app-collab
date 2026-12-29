@@ -210,16 +210,6 @@
         "static/groups.css"
       ]
     },
-    "activity-empty": {
-      "definitions": [
-        "static/groups.css"
-      ],
-      "owner": "ui.social",
-      "references": [
-        "static/groups-ui.js",
-        "static/groups.css"
-      ]
-    },
     "activity-exercise": {
       "definitions": [
         "static/groups.css"
@@ -16785,6 +16775,16 @@
       ]
     },
     "social-content-fade": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "social-empty-card": {
       "definitions": [
         "static/groups.css"
       ],

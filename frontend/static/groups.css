@@ -255,7 +255,7 @@
 .friend-activity-milestone{display:flex;align-items:center;gap:7px;font-size:.76rem;line-height:1.4;color:var(--blue);overflow-wrap:anywhere}
 .friend-activity-milestone .icon{width:17px;height:17px;flex-shrink:0}
 .friend-activity-open small{padding-top:3px;max-width:100%;font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.activity-empty{text-align:center;padding:12px 0}.activity-empty>.text-button{display:block;margin:8px auto}
+
 .friends-directory>.groups-heading{margin:0 0 10px}
 .friends-contact-count{font-size:.85rem;font-weight:400;color:var(--muted);margin-left:5px}
 .friends-contact-search{display:flex;align-items:center;gap:8px;min-height:46px;background:var(--surface);border-radius:var(--control-radius,10px);padding:0 12px;margin-bottom:14px;color:var(--muted)}
@@ -440,7 +440,7 @@
 .workout-post-audience .setting-toggle{min-height:48px;gap:12px}
 .workout-photo-editor{margin:16px 0}
 .workout-photo-editor .group-import{cursor:pointer}
-.activity-empty{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+
 @media(max-width:350px){.friend-activity-card>header{gap:4px}.friend-activity-card time{font-size:.65rem}.activity-feed .group-post-actions button{font-size:.7rem}.friend-activity-author strong{font-size:.8rem}}
 
 /* Outgoing Social content is a short-lived, noninteractive picture only. */
@@ -629,3 +629,12 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 [data-together-strip]>button+button{flex:none}
 [data-together-cue]{font-size:.82rem;color:var(--blue);margin:6px 0;font-weight:600}
 [data-together-slot]:not(:empty){margin-bottom:10px}
+
+.screen:has(.social-empty-card) > .social-header{margin-bottom:16px}
+.groups-page:has(.social-empty-card){max-width:640px}
+.social-empty-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 20px;border-radius:16px}
+.social-empty-card > span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--deep);color:var(--blue);margin-bottom:12px}
+.social-empty-card h2{margin:0;font-size:1.125rem}
+.social-empty-card p{max-width:32ch;margin:6px 0 16px;color:var(--muted);line-height:1.45}
+.social-empty-card button{min-height:44px;max-width:100%}
+.groups-page:has(.social-empty-card) .groups-private{margin:12px 0 18px;font-size:.78rem}

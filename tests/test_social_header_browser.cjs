@@ -31,7 +31,7 @@ const {chromium}=require('playwright');
    assert.deepEqual(await positions(),initial,'Section targets must not move when selected');
   }
   await choose('activity');
-  assert.equal(await p.locator('.activity-page [data-action=groups-feed-settings]').count(),0);assert.equal(await p.locator('.activity-page h2,.activity-page [data-action=groups-share-pick]').count(),0);
+  assert.equal(await p.locator('.activity-page [data-action=groups-feed-settings]').count(),0);assert.equal(await p.locator('.activity-page h2:not(.social-empty-card h2),.activity-page [data-action=groups-share-pick]').count(),0);
   await p.screenshot({path:out+'/activity-clean-header-390.png'});await choose('groups');
   await p.screenshot({path:out+'/title-tabs-groups-390.png'});
   for(const view of ['groups','friends']){

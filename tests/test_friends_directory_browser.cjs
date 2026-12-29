@@ -14,8 +14,21 @@ const {chromium}=require('playwright');
   await p.goto('http://127.0.0.1:18863');await p.waitForFunction(()=>WorkoutStore.getState().initialized&&WorkoutGroupsStore.get()&&navigator.serviceWorker.controller);
   const settle=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))),choose=async view=>{await p.locator(`.social-sections [data-view=${view}]`).click();await settle();},close=()=>p.locator('#modal-root [data-action=close-modal]').last().click();
   const records=()=>p.evaluate(()=>JSON.stringify(['sessions','templates','weekly_plans','exercises'].map(k=>WorkoutStore.getState()[k]))),baseline=await records();
-  await p.locator('[data-tab=groups]').click();assert.equal(await p.locator('.social-section[aria-current=page]').innerText(),'Activity');assert.match(await p.locator('.activity-empty').innerText(),/Your training, together/);
+  await p.locator('[data-tab=groups]').click();assert.equal(await p.locator('.social-section[aria-current=page]').innerText(),'Activity');assert.match(await p.locator('.activity-empty').innerText(),/No shared workouts yet/);
   assert.deepEqual(await p.locator('.social-section').allTextContents(),['Activity','Friends','Groups']);
+  const emptyCard=p.locator('.social-empty-card');
+  const activityBox=await emptyCard.boundingBox();
+  for(const view of ['friends','groups']){
+   await choose(view);
+   const box=await emptyCard.boundingBox();
+   assert.equal(box.x,activityBox.x);assert.equal(box.width,activityBox.width);assert.equal(box.y,activityBox.y);
+   assert.equal(await emptyCard.locator('.primary').count(),1);
+  }
+  await emptyCard.getByRole('button',{name:'Archived groups'}).click();
+  assert(await p.getByText('No archived groups',{exact:true}).isVisible());
+  await p.getByRole('button',{name:'Back to active groups'}).click();
+  await emptyCard.getByRole('button',{name:'Create a group'}).click();
+  assert(await p.locator('#groups-group-form').isVisible());await close();
   await choose('friends');assert.equal(await p.locator('.friends-activity,.friend-activity-card').count(),0);assert.equal(await p.locator('.friends-letter-index [data-letter]').count(),0);assert.match(await p.locator('.friends-directory').innerText(),/No friends yet/);
   await p.locator('.friends-directory [data-action=groups-find-friends]').click();await p.locator('[data-action=groups-demo-friends]').click();await p.waitForFunction(()=>document.querySelectorAll('.friends-contacts .friend-open').length===9);
   await choose('activity');await p.locator('.friend-activity-card').first().waitFor();
@@ -76,7 +89,7 @@ const {chromium}=require('playwright');
   await p.setViewportSize({width:390,height:844});await p.evaluate(()=>WorkoutAppearance.apply(WorkoutPreferences.get()));await choose('activity');await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized&&WorkoutGroupsStore.get());await p.locator('[data-tab=groups]').click();assert.equal(await p.locator('.social-section[aria-current=page]').innerText(),'Activity');assert.equal(await fresh.count(),20);await cards.first().locator('.friend-activity-open').click();assert(await p.locator('.history-summary-sheet').isVisible());await close();
   await choose('friends');await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await p.locator('[data-tab=groups]').click();assert.equal(await p.locator('.social-section[aria-current=page]').innerText(),'Friends');await choose('activity');
   await p.evaluate(async()=>{const s=WorkoutGroupsStore.get();await WorkoutGroupsStore.command('friend-remove',{id:s.members.find(m=>m.name==='Jess').userId});});assert(await p.locator('.friend-activity-author').filter({hasText:'Jess'}).count()>0);
-  await p.evaluate(async()=>{const b=WorkoutGroupsStore.backup();b.data.groups.forEach(g=>g.archived=true);await WorkoutGroupsStore.restore(b);});assert.match(await p.locator('.activity-empty').innerText(),/Your training, together/);
+  await p.evaluate(async()=>{const b=WorkoutGroupsStore.backup();b.data.groups.forEach(g=>g.archived=true);await WorkoutGroupsStore.restore(b);});assert.match(await p.locator('.activity-empty').innerText(),/No shared workouts yet/);
   assert.equal(await records(),baseline);assert.equal(writes,0);assert.deepEqual(errors,[]);
   fs.writeFileSync(out+'/verification.json',JSON.stringify({passed:true,layouts,paginationBeyond100:true,offline:true,workoutDetails:true,profileReturn:true,friendAndGroupFiltering:true,apiWrites:writes,pageErrors:errors},null,2));console.log('PASS Activity/Friends/Groups, completed workouts and PRs, chronological feed, pagination beyond 100, detail/profile return, contacts, Help, 24 layouts, offline and preserved data.');
  }finally{await browser?.close();server.kill('SIGKILL');fs.rmSync(tmp,{recursive:true,force:true})}

@@ -752,3 +752,9 @@ Core, manual and worker use `20261229-axo-guide-field-3`. The optional viewer us
 In a disposable mobile browser, the initial guide gave a usable answer directly or through a choice on 5 of 25 questions. All 25 received a direct answer on replay. A second set of 11 previously unseen questions yielded 9 usable answers on first use. After correcting those misses, 7 answered directly or offered an appropriate clarification and 4 needed one tap on the first suggestion. The field tests used authored sample questions. Physical iPhone verification is pending.
 
 This checkpoint precedes private web publication. The owner operations guide records the observed deployment and backup verification.
+
+## v388 · 29 December 2026 · Social empty states
+
+Empty Activity, Friends and Groups tabs share an aligned card with a section icon, explanation and primary action. Archived groups remain reachable. Directory searches, populated tabs and group feeds keep their established layouts. Core, manual and worker use `20261229-social-empty-1`. Optional viewer `20261229-exercise-names-viewer-1`, APIs, offline queues and schema 8 remain compatible.
+
+Web checks, UI audit and the five Social browser suites passed, including matching card positions, archive navigation, group creation, populated feeds, offline navigation and search. A disposable v387 upgrade preserved an active set and synced a queued edit. A separate Goal Manager check still expects three dashboard modules and sees two on both versions. This source checkpoint precedes private web publication. The owner operations guide records deployment and backup verification.
