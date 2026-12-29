@@ -2,6 +2,12 @@ import { encodeProvenance, decodeProvenance } from './provenance.mjs';
 /* Explicit relational mapping for the existing UI contract. No JSON-valued columns. */
 export const kinds = { exercise: 'exercises', gym: 'gyms', equipment: 'equipment', phase: 'phases', template: 'templates', plan: 'plans', session: 'sessions', weekly_plan: 'weekly_plans', bodyweight: 'bodyweights' };
 const fields = (input, names) => Object.fromEntries(names.split(' ').filter(Boolean).map(k => [k, input?.[k] ?? null]));
+// An explicit null suppresses the default. Omission permits a suggestion.
+const encodeMovement = e => ({movement_family:e.movement_family??null,movement_present:Number(e.movement_family!==undefined)});
+const decodeMovement = r => r.movement_present===0 && r.movement_family==null ? {} : {movement_family:r.movement_family??null};
+// The reviewed seed uses legacy:upper_back with a human-readable name.
+// Older local writes can also use the legacy.upper_back identifier.
+const basicKey = target => /^legacy[:.]([a-z_]+)$/.exec(target.target_id)?.[1] ?? target.name;
 const common = 'name notes version updated_at';
 const bool = value => value == null ? null : Number(!!value);
 const textValue = value => typeof value === 'number' ? { numeric_value: value, text_value: null } : { numeric_value: null, text_value: value ?? null };
@@ -43,7 +49,9 @@ export class Encoder {
     const id = this.id('muscle_maps', key);
     this.add('muscle_maps', { map_id: id, map_kind: 'basic' });
     for (const r of value) {
-      const existing = (this.rows.anatomical_targets || []).find(x => x.target_type === 'legacy' && x.name === r.muscle);
+      const candidates = (this.rows.anatomical_targets || []).filter(x => x.target_type === 'legacy' && basicKey(x) === r.muscle);
+      const existing = candidates.length < 2 ? candidates[0] : candidates.find(x =>
+        this.references.muscle_map_targets?.some(t => t.map_id===id && t.scope==='basic' && t.target_id===x.target_id)) || candidates[0];
       const target = this.target(existing?.target_id || 'legacy.' + r.muscle, r.muscle, 'legacy');
       this.ref('muscle_roles', 'role', r.role);
       this.add('muscle_map_targets', { map_id: id, scope: 'basic', target_id: target, role: r.role, stimulus: null });
@@ -104,7 +112,7 @@ export class Encoder {
       const xkey = key + ':' + x.id, xid = this.id('workout_exercises', xkey);
       for (const [table, field] of [['body_parts', 'body_part'], ['exercise_categories', 'category'], ['measurement_types', 'measurement']]) this.ref(table, field, x[field]);
       this.add('workout_exercises', { workout_exercise_id: xid, content_id: id, original_instance_id: x.id, exercise_id: x.exercise_id, position,
-        ...fields(x, 'notes rest_seconds superset_id movement_family'), recorded_name: x.name ?? null, recorded_body_part: x.body_part ?? null, recorded_category: x.category ?? null, recorded_measurement: x.measurement ?? null,
+        ...fields(x, 'notes rest_seconds superset_id'), ...encodeMovement(x), recorded_name: x.name ?? null, recorded_body_part: x.body_part ?? null, recorded_category: x.category ?? null, recorded_measurement: x.measurement ?? null,
         basic_map_id: this.basic(x.muscle_roles, xkey + ':basic'), advanced_map_id: this.mapping(x.muscle_attribution, xkey + ':advanced'), setup_id: this.setup(x.setup, xkey + ':setup') });
       this.provenance(x.import_source, xkey);
       for (const [position, s] of (x.sets || []).entries()) {
@@ -148,7 +156,7 @@ export class Encoder {
     if (!['exercise','equipment'].includes(kind)) row.user_id = this.userId;
     if (kind === 'exercise') {
       for (const [table, field] of [['body_parts','body_part'],['exercise_categories','category'],['measurement_types','measurement']]) this.ref(table, field, e[field]);
-      this.add('exercises', { ...row, exercise_id: storageId, ...fields(e, 'body_part category measurement movement_family muscle_parent_id'), disciplines_present: e.disciplines===undefined?0:e.disciplines===null?1:2, basic_map_id: this.basic(e.muscle_roles, key + ':basic'), advanced_map_id: this.mapping(e.muscle_attribution, key + ':advanced'), default_setup_id: this.setup(e.default_setup, key + ':default'), review_id: this.review(e.mapping_review, key + ':review') });
+      this.add('exercises', { ...row, exercise_id: storageId, ...fields(e, 'body_part category measurement muscle_parent_id'), ...encodeMovement(e), disciplines_present: e.disciplines===undefined?0:e.disciplines===null?1:2, basic_map_id: this.basic(e.muscle_roles, key + ':basic'), advanced_map_id: this.mapping(e.muscle_attribution, key + ':advanced'), default_setup_id: this.setup(e.default_setup, key + ':default'), review_id: this.review(e.mapping_review, key + ':review') });
       for(const [position,discipline]of(e.disciplines||[]).entries())this.add('exercise_disciplines',{exercise_id:storageId,position,discipline,role:e.discipline_roles?.[discipline]??null});
       for (const [i, m] of (e.setup_mappings || []).entries()) this.add('exercise_setup_mappings', { exercise_setup_mapping_id: this.id('exercise_setup_mappings', key + ':' + i), exercise_id: storageId, setup_id: this.setup(m.setup, key + ':setup:' + i), map_id: this.mapping(m.muscle_attribution, key + ':setup-map:' + i), review_id: this.review(m.mapping_review, key + ':setup-review:' + i) });
       for (const h of e.mapping_history || []) this.add('exercise_mapping_history', { event_id: versionId ? versionId + ':' + h.id : h.id, exercise_id: storageId, action: h.action, occurred_at: h.at ?? null, setup_id: this.setup(h.setup, key + ':history-setup:' + h.id), previous_map_id: this.mapping(h.before?.muscle_attribution, key + ':history-map:' + h.id), previous_review_id: this.review(h.before?.mapping_review, key + ':history-review:' + h.id), original_event_id: h.id });
@@ -188,6 +196,8 @@ export class Encoder {
   encode(state, revisions = []) {
     for (const [kind, list] of Object.entries(kinds)) for (const entity of state[list] || []) this.entity(kind, entity);
     for (const revision of revisions) { this.add('entity_versions', fields(revision, 'version_id user_id entity_kind entity_id created_at')); this.entity(revision.entity_kind, revision.entity, revision.version_id); }
+    for(const [exercise_id,label] of Object.entries(state.exercise_display_labels||[]))
+      this.add('exercise_display_labels',{user_id:this.userId,exercise_id,label});
     this.provenance(state.history_imports||[], 'history-imports');
     const n = state.nutrition || {}, j = state.journal || {};
     for (const e of n.entries || []) this.add('nutrition_entries', { entry_id: e.id, user_id: this.userId, ...fields(e, 'date name calories protein carbs fat source version created_at updated_at'), calories_estimated: Number(!!e.calories_estimated) });
@@ -205,7 +215,8 @@ export class Decoder {
   all(table, key, value) { return (this.rows[table] || []).filter(r => key === undefined || r[key] === value); }
   one(table, key, value) { return this.all(table, key, value)[0]; }
   targetName(id) { return this.one('anatomical_targets', 'target_id', id)?.name || id; }
-  basic(id) { return id == null ? null : this.all('muscle_map_targets', 'map_id', id).filter(r => r.scope === 'basic').map(r => ({ muscle: this.targetName(r.target_id), role: r.role })); }
+  basicMuscle(id) { const target=this.one('anatomical_targets','target_id',id); return target ? basicKey(target) : id; }
+  basic(id) { return id == null ? null : this.all('muscle_map_targets', 'map_id', id).filter(r => r.scope === 'basic').map(r => ({ muscle: this.basicMuscle(r.target_id), role: r.role })); }
   mapping(id) {
     const m = this.one('muscle_maps', 'map_id', id); if (!m) return null;
     const roles = scope => this.all('muscle_map_targets', 'map_id', id).filter(r => r.scope === scope).map(r => ({ target_id: r.target_id, role: r.role, volume: r.stimulus }));
@@ -242,7 +253,7 @@ export class Decoder {
   content(id) {
     return this.all('workout_exercises','content_id',id).sort((a,b)=>a.position-b.position).map(x => {
       const e = this.one('exercises','exercise_id',x.exercise_id) || {};
-      return { id:x.original_instance_id,exercise_id:x.exercise_id,...fields(x,'notes rest_seconds superset_id movement_family'),...this.provenance(this.naturalKey('workout_exercises',x.workout_exercise_id)),name:x.recorded_name??e.name,body_part:x.recorded_body_part??e.body_part,category:x.recorded_category??e.category,measurement:x.recorded_measurement??e.measurement,
+      return { id:x.original_instance_id,exercise_id:x.exercise_id,...fields(x,'notes rest_seconds superset_id'),...decodeMovement(x),...this.provenance(this.naturalKey('workout_exercises',x.workout_exercise_id)),name:x.recorded_name??e.name,body_part:x.recorded_body_part??e.body_part,category:x.recorded_category??e.category,measurement:x.recorded_measurement??e.measurement,
         muscle_roles:this.basic(x.basic_map_id),muscle_attribution:this.mapping(x.advanced_map_id),setup:this.setup(x.setup_id),
         sets:this.all('workout_sets','workout_exercise_id',x.workout_exercise_id).sort((a,b)=>a.position-b.position).map(s=>({id:s.original_set_id,...this.provenance(this.naturalKey('workout_sets',s.workout_set_id)),...fields(s,'type weight reps duration distance completed_at tempo'),completed:!!s.completed,
           effort:s.effort_scale||s.effort_status?{...(s.effort_scale?{scale:s.effort_scale,value:s.effort_value}:{}),...(s.effort_status?{status:s.effort_status}:{})}:null,
@@ -259,7 +270,7 @@ export class Decoder {
     if(kind==='phase')return {...this.phase(r.phase_id),...this.provenance(r.version_id?'revision:'+r.version_id:'phase:'+r.original_id)};
     const primary=kind+'_id',original=r.version_id?this.one('entity_versions','version_id',r.version_id)?.entity_id:r[primary];
     const e={id:original,...this.provenance(r.version_id?'revision:'+r.version_id:kind+':'+original),...fields(r,common),archived:!!r.archived};
-    if(kind==='exercise')Object.assign(e,fields(r,'body_part category measurement movement_family muscle_parent_id'),{muscle_roles:this.basic(r.basic_map_id),muscle_attribution:this.mapping(r.advanced_map_id),default_setup:this.setup(r.default_setup_id),mapping_review:this.review(r.review_id),
+    if(kind==='exercise')Object.assign(e,fields(r,'body_part category measurement muscle_parent_id'),decodeMovement(r),{muscle_roles:this.basic(r.basic_map_id),muscle_attribution:this.mapping(r.advanced_map_id),default_setup:this.setup(r.default_setup_id),mapping_review:this.review(r.review_id),
       setup_mappings:this.all('exercise_setup_mappings','exercise_id',r.exercise_id).map(m=>({setup:this.setup(m.setup_id),muscle_attribution:this.mapping(m.map_id),mapping_review:this.review(m.review_id)})),
       mapping_history:this.all('exercise_mapping_history','exercise_id',r.exercise_id).map(h=>({id:h.original_event_id||h.event_id,action:h.action,at:h.occurred_at,setup:this.setup(h.setup_id),before:{muscle_attribution:this.mapping(h.previous_map_id),mapping_review:this.review(h.previous_review_id)}}))});
     if(kind==='exercise'&&r.disciplines_present){const ds=this.all('exercise_disciplines','exercise_id',r.exercise_id).sort((a,b)=>a.position-b.position);e.disciplines=r.disciplines_present===1?null:ds.map(d=>d.discipline);e.discipline_roles=r.disciplines_present===1?null:Object.fromEntries(ds.filter(d=>d.role!==null).map(d=>[d.discipline,d.role]));}
@@ -284,6 +295,8 @@ export class Decoder {
       if(r.version_id){const metadata=this.one('entity_versions','version_id',r.version_id);if(metadata?.user_id===userId)revisions.push({...metadata,entity:this.entity(kind,r)});}
       else if(kind==='exercise'||r.user_id===userId||(kind==='equipment'&&this.one('gyms','gym_id',r.gym_id)?.user_id===userId))state[table].push(this.entity(kind,r));
     }
+    const labels=this.all('exercise_display_labels','user_id',userId);
+    if(labels.length)state.exercise_display_labels=Object.fromEntries(labels.map(r=>[r.exercise_id,r.label]));
     state.history_imports=decodeProvenance(this.rows.import_provenance||[],'history-imports')||[];
     state.nutrition.entries=this.all('nutrition_entries','user_id',userId).map(r=>({id:r.entry_id,...fields(r,'date name calories protein carbs fat source version created_at updated_at'),calories_estimated:!!r.calories_estimated}));
     state.nutrition.targets=Object.fromEntries(this.all('nutrition_targets','user_id',userId).map(r=>[r.nutrient,r.amount]));

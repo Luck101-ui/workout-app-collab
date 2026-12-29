@@ -38,5 +38,6 @@ await writeFile(join(dist,'native/app.js'),app);
 await writeFile(join(dist,'native/updates.js'),'window.WorkoutUpdates=window.WorkoutNativeUpdates;\n');
 await writeFile(join(dist,'native/migrations.json'),JSON.stringify(await readMigrations()));
 await cp('database/seeds/catalogue.sql',join(dist,'native/catalogue.sql'));
+await cp('database/seeds/exercise_identity.json',join(dist,'native/exercise_identity.json'));
 await build({entryPoints:['native/runtime.mjs'],bundle:true,format:'iife',platform:'browser',target:'safari16',outfile:join(dist,'native/runtime.js'),sourcemap:false});
 console.log('Packaged local interface:',version);

@@ -87,7 +87,9 @@ const bridge=`(()=>{
   await page.evaluate(async()=>{window.__failSave=true;try{await WorkoutStore.save('gym',{id:'qa-failed',name:'Must not save',notes:'',archived:false});}catch{}});
   await page.waitForFunction(()=>document.querySelector('[data-sync-line]')?.textContent.includes('Not saved'));
   assert.match(await page.locator('[data-sync-line]:visible').innerText(),/Not saved.*Device storage is full/);
-  assert.equal(await page.locator('[data-sync-settings-error]:visible').innerText(),'Device storage is full');
+  // The local save error uses the live status line. The separate alert is for server warnings.
+  assert.match(await page.locator('[data-sync-settings-status]:visible').innerText(),/Not saved.*Device storage is full/);
+  assert.equal(await page.locator('[data-sync-settings-error]:visible').count(),0);
   assert.deepEqual(await persisted(),before,'Failed save must preserve the existing records and queue');
   await page.evaluate(async()=>{window.__failSave=false;await WorkoutStore.save('gym',{id:'qa-recovered',name:'Recovered save',notes:'',archived:false});});
   await page.waitForFunction(()=>!WorkoutStore.getState().saveError);

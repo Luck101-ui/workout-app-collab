@@ -6,6 +6,7 @@
 2. In browser development the Python loopback server in `backend/server.py` exposes state, mutation, export and account routes. Web migrations and validation run in `backend/database.py`. Use one isolated database per test. The optional time projection requires an explicitly selected, already migrated external target. Leave it off. Tests use only a minimal SQL fixture.
 3. For mobile, `native/prepare.mjs` packages the selected web release, substitutes the native store and updater, and bundles the bridge. `native/runtime.mjs` opens profile-specific SQLite via Capacitor. A fresh personal profile works locally. A server connection requires separate configuration, credentials and opt-in. No production sync is provisioned here.
 4. Server conflicts and queued changes must remain recoverable. Tests cover retries and conflicts. Demo profiles have isolated storage. Never connect them to live accounts.
+5. The [reference catalogue](../database/README.md#supplied-exercise-identity) is bundled for the browser and installed separately into native SQLite. The exercise ID remains the variant and history key. Display choices are local profile settings.
 
 ## Directory contract
 

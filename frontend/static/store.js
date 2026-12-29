@@ -209,6 +209,33 @@
     });
     error=''; await sync();
   }
+  // Keep the user's label in the current profile. Never rewrite an exercise,
+  // a historical snapshot or the sync queue when choosing a display alias.
+  function eligibleLabel(s, id, label) {
+    const identity=window.WorkoutExerciseIdentity;
+    const exercise=s.exercises.find(e=>e.id===id);
+    return !!exercise && identity?.has(id) && identity.displayLabels(exercise).includes(label);
+  }
+  async function preferredLabel(id) {
+    const label=state.exercise_display_labels?.[id];
+    return typeof label==='string' && eligibleLabel(state,id,label) ? label : null;
+  }
+  async function setPreferredLabel(id,label) {
+    if(!db) throw new Error('Device storage is not ready.');
+    if(!window.WorkoutExerciseIdentity?.has(id)) throw new Error('Unknown catalogue exercise.');
+    return transaction(s=>{
+      if(label===null) {
+        if(s.exercise_display_labels) {
+          delete s.exercise_display_labels[id];
+          if(!Object.keys(s.exercise_display_labels).length) delete s.exercise_display_labels;
+        }
+      } else {
+        if(!eligibleLabel(s,id,label)) throw new Error('Choose a display alias for this exercise.');
+        s.exercise_display_labels={...s.exercise_display_labels,[id]:label};
+      }
+      return label;
+    });
+  }
   // Nutrition is device-local: transactions and exports include it, sync/outbox do not.
   function nutritionChange(change) {
     if(!db)return Promise.reject(new Error('Device storage is not ready.'));
@@ -231,5 +258,5 @@
     return data;
   }
   async function flushLocal(){await lock(async()=>{});if(saveError)throw Error(saveError);}
-  window.WorkoutStore={init,getState,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
+  window.WorkoutStore={init,getState,preferredLabel,setPreferredLabel,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
 })();

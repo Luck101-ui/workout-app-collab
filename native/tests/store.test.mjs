@@ -5,10 +5,20 @@ import { readFile } from 'node:fs/promises';
 import { NodeDriver } from '../database/node-driver.mjs';
 import { Repository,migrate } from '../database/repository.mjs';
 import { readMigrations } from '../database/files.mjs';
+import { installExerciseIdentity } from '../database/exercise-identity.mjs';
+import { prepareBackupImport } from '../import-backup.mjs';
+import { emptyState } from '../database/codec.mjs';
+import Identity from '../../frontend/static/exercise-identity.js';
 
-async function phone(network){
-  const driver=new NodeDriver();await migrate(driver,await readMigrations());const repo=new Repository(driver);await repo.init();
-  const window={addEventListener(){},WorkoutNative:{open:async()=>repo,load:async()=>structuredClone(repo.state),transaction:change=>repo.transact(change),syncEnabled:()=>!!network?.enabled}};
+async function phone(network,edition,backup){
+  const driver=new NodeDriver();await migrate(driver,await readMigrations());
+  if(edition){
+    await driver.execute(await readFile(new URL('../dist/native/catalogue.sql',import.meta.url),'utf8'));
+    await installExerciseIdentity(driver,edition);
+  }
+  const repo=new Repository(driver);await repo.init();
+  if(backup)await repo.importState(prepareBackupImport(repo.state,backup));
+  const window={WorkoutExerciseIdentity:edition&&Identity.create(edition),addEventListener(){},WorkoutNative:{exportData:async data=>data,open:async()=>repo,load:async()=>structuredClone(repo.state),transaction:change=>repo.transact(change),syncEnabled:()=>!!network?.enabled}};
   const context={window,document:{addEventListener(){},visibilityState:'visible'},navigator:{storage:{persist:async()=>true}},crypto,console,AbortController,fetch:(...args)=>network.fetch(...args),setInterval(){},setTimeout,clearTimeout,structuredClone};
   vm.runInNewContext(await readFile(new URL('../dist/native/store.js',import.meta.url),'utf8'),context);
   await window.WorkoutStore.init();return{driver,repo,store:window.WorkoutStore};
@@ -25,4 +35,39 @@ test('concurrent server edit requires an explicit choice and retains recovery',a
   let conflict=true;const server={id:'g',name:'Remote edit',notes:'',archived:false,version:2,updated_at:'2026-12-21T02:00:00Z'};
   const network={enabled:false,async fetch(url,options){if(url==='/api/state')return{ok:true,json:async()=>({gyms:[server]})};if(conflict)return{ok:false,status:409,json:async()=>({message:'Changed remotely',current:server})};return{ok:true,json:async()=>({entity:JSON.parse(options.body).entity})};}};
   const{driver,store,repo}=await phone(network);await store.save('gym',{id:'g',name:'Phone edit',notes:'',archived:false});network.enabled=true;await store.sync();assert.equal(repo.state.conflict.current.name,'Remote edit');assert.equal(repo.state.gyms[0].name,'Phone edit');await repo.load();assert.equal(repo.state.conflict.current.version,2);conflict=false;await store.resolveConflict('server');await repo.load();assert.equal(repo.state.gyms[0].name,'Remote edit');assert.equal(repo.state.recovery[0].local.name,'Phone edit');assert.equal(repo.state.outbox.length,0);driver.close();
+});
+
+test('packaged native store validates offline display choices and backups without queueing edits',async t=>{
+  const data=JSON.parse(await readFile(new URL('../dist/native/exercise_identity.json',import.meta.url),'utf8'));
+  assert.deepEqual(data,Identity.catalogue);
+  const id='ex-romanian-deadlift',label='Test barbell preference';
+  const edition={...data,version:data.version+1,aliases:[{exercise_id:id,label,key:Identity.key(label),locale:'en',scope:'display',source:''}]};
+  const {driver,store,repo}=await phone(null,edition);
+  t.after(()=>driver.close());
+  const original=repo.state.exercises.find(e=>e.id===id);
+  await assert.rejects(store.setPreferredLabel(id+'-dumbbell',label),/display alias/);
+  await store.setPreferredLabel(id,label);
+  assert.equal(await store.preferredLabel(id),label);
+  assert.equal((await repo.load()).exercise_display_labels[id],label);
+  assert.equal(store.getState().pending,0);
+  assert.deepEqual(repo.state.exercises.find(e=>e.id===id),original);
+  const backup=store.exportData();
+  assert.equal(prepareBackupImport(emptyState(),backup).exercise_display_labels[id],label);
+  // In a later edition this phrase belongs to a different ID. Preserve the
+  // transferred choice for recovery without showing it for either exercise.
+  const changed={...edition,version:edition.version+1,aliases:[{...edition.aliases[0],exercise_id:id+'-dumbbell'}]};
+  const transferred=await phone(null,changed,backup);
+  t.after(()=>transferred.driver.close());
+  assert.equal(await transferred.store.preferredLabel(id),null);
+  assert.equal(await transferred.store.preferredLabel(id+'-dumbbell'),null);
+  await assert.rejects(transferred.store.setPreferredLabel(id,label),/display alias/);
+  assert.deepEqual(structuredClone(transferred.store.exportData().exercise_display_labels),{[id]:label});
+  await transferred.store.setPreferredLabel(id+'-dumbbell',label);
+  assert.equal(await transferred.store.preferredLabel(id+'-dumbbell'),label);
+  assert.equal(await transferred.store.preferredLabel(id),null);
+  assert.equal(transferred.store.getState().pending,0);
+  await store.setPreferredLabel(id,null);
+  assert.equal(await store.preferredLabel(id),null);
+  assert.equal((await repo.load()).exercise_display_labels,undefined);
+  assert.equal(store.getState().pending,0);
 });

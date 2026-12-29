@@ -1,5 +1,5 @@
 /* Generated offline editorial proposals. Loading never accepts a mapping. */
-(function(root,factory){const api=factory();if(typeof module==='object')module.exports=api;else root.WorkoutGroupProposals=api;})(typeof window!=='undefined'?window:globalThis,function(){
+(function(root,factory){const api=factory(typeof module==='object'?require('./exercise-identity.js'):root?.WorkoutExerciseIdentity);if(typeof module==='object')module.exports=api;else root.WorkoutGroupProposals=api;})(typeof window!=='undefined'?window:globalThis,function(identity){
 'use strict';
 const DATA=__DATA__;
 const {catalogue,proposals,portionCatalogue,previousProposals,currentProposals,emphasisProposals}=DATA,options=catalogue.groups.map(g=>({entity_id:g.id,label:g.label}));
@@ -9,7 +9,9 @@ const parentOptions=Object.entries(currentProposals.exercises).filter(([,e])=>e.
 function parent(e){const id=e?.muscle_parent_id,entry=currentProposals.exercises[id];return id&&id!==e.id&&!currentProposals.exercises[e.id]&&entry?.roles?.length?{id,name:entry.name}:null;}
 function proposal(e){
  const from=parent(e),id=from?.id||e?.id,entry=currentProposals.exercises[id];
- if(!entry||!from&&e.name?.trim()!==entry.name)return null;
+ if(!Object.hasOwn(currentProposals.exercises,id))return null;
+ // Imported children use their guidance parent. Non-supplied editorial records still require the original name.
+ if(!from&&!(identity?.has(id)?identity.matches(e,entry.name):e.name?.trim()===entry.name))return null;
  const p=evidence({id,version:currentProposals.version});
  return from?{...p,inherited_from:from}:p;
 }

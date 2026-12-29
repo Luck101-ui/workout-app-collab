@@ -15,7 +15,7 @@ function matches(e,id){
  const d=get(id);if(!d||e.archived||e.deleted)return false;
  if(d.discipline)return D.matches(e,d.discipline);
  // Explicit starter lists, not equipment/name guesses or saved discipline overrides.
- return d.ids.includes(e.id)&&D.catalogue.exercises[e.id]?.name===e.name;
+ return d.ids.includes(e.exercise_id||e.id)&&!!D.defaults(e);
 }
 function rows(exercises,id,query='',role=''){
  const d=get(id);return exercises.filter(e=>matches(e,id)&&D.matchesQuery(e,query)&&(!role||d.discipline&&D.matches(e,d.discipline,role))).sort((a,b)=>a.name.localeCompare(b.name));

@@ -27,7 +27,11 @@ const {chromium}=require('playwright');
   });await p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);
   const records=()=>p.evaluate(()=>JSON.stringify({exercises:WorkoutStore.getState().exercises,sessions:WorkoutStore.getState().sessions,templates:WorkoutStore.getState().templates})),baseline=await records();
   p.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/')&&!['GET','HEAD'].includes(r.method()))writes.push(r.method())});
-  const settle=async()=>{await p.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{}))));await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))};
+  const settle=async()=>{
+   await p.waitForFunction(()=>!document.documentElement.dataset.pageSlide&&!WorkoutMotion.tabBusy());
+   await p.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{}))));
+   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  };
   const scroll=async y=>{await p.evaluate(y=>scrollTo(0,y),y);await settle()};
   const trigger=()=>p.locator('[data-exercises-trigger][tabindex="0"]');
   async function view(id){await trigger().click();await p.locator('[data-action="exercises-view"][data-view="'+id+'"]').click();await settle();assert(await trigger().evaluate(e=>e===document.activeElement))}
@@ -38,7 +42,18 @@ const {chromium}=require('playwright');
   assert.equal(await p.getByRole('button',{name:'Exercises — switch Exercises view',exact:true}).count(),1);
   await trigger().focus();await scroll(320);assert.equal(await trigger().getAttribute('data-exercises-trigger'),'compact');assert(await trigger().evaluate(e=>e===document.activeElement));
   await trigger().click();await p.keyboard.press('Escape');await p.locator('#modal-root .sheet').waitFor({state:'detached'});assert(await trigger().evaluate(e=>e===document.activeElement));await scroll(0);assert(await trigger().evaluate(e=>e===document.activeElement));
-  await p.locator('[data-search="library"]').fill('press');await p.locator('[data-action="library-filters"]').click();await p.getByLabel('Filter by body region').selectOption('Chest');await p.getByRole('button',{name:'Done',exact:true}).click();const libraryRows=await p.locator('[data-search-results="library"]').innerText();
+  const libraryFilters=p.locator('#app [data-action="library-filters"]'),libraryRegion=p.getByRole('group',{name:'Quick exercise filters'}).getByLabel('Filter by body region');
+  await p.locator('[data-search="library"]').fill('press');
+  await libraryFilters.click();assert.equal(await libraryFilters.getAttribute('aria-expanded'),'true');
+  await libraryRegion.selectOption('Chest');
+  await libraryFilters.click();assert.equal(await libraryFilters.getAttribute('aria-expanded'),'false');
+  const libraryRows=await p.locator('[data-search-results="library"]').innerText();
+  const checkLibrary=async()=>{
+   assert.equal(await p.locator('[data-search="library"]').inputValue(),'press');
+   assert(await libraryRegion.isVisible());assert.equal(await libraryRegion.inputValue(),'Chest');
+   assert.equal(await libraryFilters.getAttribute('aria-label'),'Filter exercises, 1 active');
+   assert.equal(await p.locator('[data-search-results="library"]').innerText(),libraryRows);
+  };
   await view('collections');assert.equal(await p.locator('.exercise-collection-card').count(),7);assert.equal(await p.locator('.bottom-nav [aria-current="page"]').getAttribute('data-tab'),'exercises');
   await p.screenshot({path:path.join(out,'collections-dark.png')});
   for(const id of ['calisthenics','plyometrics','hiit','powerlifting','olympic_weightlifting','bodybuilding','cardio']){
@@ -56,7 +71,7 @@ const {chromium}=require('playwright');
    const row=p.locator('[data-search-results="collection"] [data-action="exercise-detail"]').first(),name=await row.locator('strong').innerText();await row.click();assert(await p.getByRole('dialog',{name,exact:true}).isVisible());await p.keyboard.press('Escape');await p.locator('#modal-root .sheet').waitFor({state:'detached'});assert(await row.evaluate(e=>e===document.activeElement));
    await p.getByRole('button',{name:'Back to Exercise Collections'}).click();await settle();assert.equal(await p.evaluate(()=>document.activeElement.dataset.id),id);
   }
-  await view('library');assert.equal(await p.locator('[data-search="library"]').inputValue(),'press');assert(await p.getByRole('button',{name:'Remove body region filter: Chest',exact:true}).isVisible());assert.equal(await p.locator('[data-search-results="library"]').innerText(),libraryRows);
+  await view('library');await checkLibrary();
   await view('collections');await open('calisthenics');
   const filter=name=>p.locator('[data-context="collection"][data-filter="'+name+'"]'),advanced=()=>p.locator('[data-context="collection"][data-action="toggle-advanced-search"]'),expectRows=async ids=>assert.deepEqual(await rowIds(),ids.map(id=>'qa-'+id));
   await p.getByLabel('Search this collection').fill('QA');await filter('body').focus();await filter('body').selectOption('Arms');await expectRows(['alpha','triceps','zeta']);assert(await filter('body').evaluate(e=>e===document.activeElement));
@@ -75,10 +90,12 @@ const {chromium}=require('playwright');
   await filter('category').selectOption('');await filter('movement').selectOption('');await filter('body').selectOption('Back');assert.notEqual(await filter('group').inputValue(),'muscle-group.biceps');assert.equal(await filter('muscle').inputValue(),'');await expectRows(['back']);
   await p.getByRole('button',{name:'Clear collection filters'}).click();assert.equal(await filter('body').inputValue(),'');assert.equal(await filter('activity').inputValue(),'');assert.equal(await filter('category').inputValue(),'');assert.equal(await filter('muscle').inputValue(),'');assert.equal(await advanced().getAttribute('aria-expanded'),'true');assert.equal(await p.getByLabel('Search this collection').inputValue(),'');assert(!(await rowIds()).includes('qa-outside'));
   await filter('body').selectOption('Arms');await p.getByRole('button',{name:'Back to Exercise Collections'}).click();await open('olympic_weightlifting');assert.equal(await filter('body').inputValue(),'');assert.equal(await advanced().getAttribute('aria-expanded'),'false');await p.getByLabel('Exercise role').selectOption('competition');await filter('body').selectOption('Arms');await expectRows([]);await p.getByRole('button',{name:'Clear collection filters'}).click();assert.equal(await p.getByLabel('Exercise role').inputValue(),'');
-  await view('library');assert.equal(await p.locator('[data-search="library"]').inputValue(),'press');assert(await p.getByRole('button',{name:'Remove body region filter: Chest',exact:true}).isVisible());assert.equal(await p.locator('[data-search-results="library"]').innerText(),libraryRows);
+  await view('library');await checkLibrary();
   await view('collections');await open('calisthenics');await p.getByLabel('Search this collection').fill('QA Custom');assert.deepEqual(await rowIds(),['qa-custom-skill']);await p.getByLabel('Search this collection').fill('');
   await p.locator('.collection-direction summary').click();assert(await p.getByRole('heading',{name:'Skill paths Preview'}).isVisible());await p.screenshot({path:path.join(out,'calisthenics-preview.png')});
   await scroll(450);assert.equal((await geometry()).compact,1);assert.equal((await geometry()).large,0);await trigger().click();assert.equal(await p.locator('[data-action="exercises-view"][aria-current="page"]').getAttribute('data-view'),'collections');await p.keyboard.press('Escape');await p.locator('#modal-root .sheet').waitFor({state:'detached'});
+  // Navigation above covers animated page slides. Measure the responsive grid with motion reduced.
+  await p.emulateMedia({reducedMotion:'reduce'});
   for(const theme of ['graphite','typewriter'])for(const scheme of ['dark','light'])for(const width of [320,390,430,960]){
    await p.setViewportSize({width,height:844});await p.evaluate(({theme,scheme})=>{const settings={...WorkoutPreferences.get(),theme,scheme,textSize:120};localStorage.setItem('workout.settings',JSON.stringify(settings));WorkoutAppearance.apply(settings)},{theme,scheme});await p.evaluate(()=>document.fonts.ready);
    await scroll(450);assert(!(await geometry()).overflow&&!(await geometry()).overlap,JSON.stringify({theme,scheme,width}));
@@ -86,7 +103,7 @@ const {chromium}=require('playwright');
    if(theme==='graphite'&&scheme==='light'&&width===390)await p.screenshot({path:path.join(out,'collections-light.png')});
    await open('olympic_weightlifting');await scroll(450);assert(!(await geometry()).overlap&&!(await geometry()).overflow);
   }
-  await p.setViewportSize({width:390,height:844});await p.evaluate(()=>{const settings={...WorkoutPreferences.get(),theme:'graphite',scheme:'dark',textSize:100};localStorage.setItem('workout.settings',JSON.stringify(settings));WorkoutAppearance.apply(settings)});await p.emulateMedia({reducedMotion:'reduce'});await view('collections');await open('calisthenics');await scroll(450);assert.equal((await geometry()).compact,1);await scroll(0);assert.equal((await geometry()).large,1);
+  await p.setViewportSize({width:390,height:844});await p.evaluate(()=>{const settings={...WorkoutPreferences.get(),theme:'graphite',scheme:'dark',textSize:100};localStorage.setItem('workout.settings',JSON.stringify(settings));WorkoutAppearance.apply(settings)});await view('collections');await open('calisthenics');await scroll(450);assert.equal((await geometry()).compact,1);await scroll(0);assert.equal((await geometry()).large,1);
   await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await p.locator('.bottom-nav [data-tab="exercises"]').click();await settle();await view('collections');await open('calisthenics');assert((await rowIds()).includes('qa-custom-skill'));await p.getByLabel('Search this collection').fill('Pull Up');assert((await rowIds()).includes('ex-pull-up'));
   await p.getByLabel('Search this collection').fill('QA');await filter('body').selectOption('Arms');await advanced().click();await filter('group').selectOption('muscle-group.biceps');await filter('muscle').selectOption('muscle.biceps_brachii');await expectRows(['alpha','zeta']);await filter('activity').selectOption('recent');await expectRows(['alpha']);
   assert.equal(await records(),baseline);assert.deepEqual(writes,[]);assert.deepEqual(errors,[]);

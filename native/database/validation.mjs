@@ -2,6 +2,10 @@ import { kinds } from './codec.mjs';
 const fail=message=>{throw Error(message);};
 const range=(n,min,max,label,integer=false)=>{if(n==null)return;if(typeof n!=='number'||!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))fail('Invalid '+label);};
 export function validateState(state){
+  const labels=state.exercise_display_labels;
+  if(labels!==undefined&&(!labels||typeof labels!=='object'||Array.isArray(labels)||
+    Object.entries(labels).some(([id,label])=>!id.trim()||typeof label!=='string'||!label.trim()||label!==label.trim())))
+    fail('Invalid exercise display labels');
   for(const[kind,list]of Object.entries(kinds)){
     const ids=new Set();for(const e of state[list]||[]){
       if(typeof e.id!=='string'||!e.id||ids.has(e.id))fail('Invalid or duplicate '+kind+' identifier');ids.add(e.id);

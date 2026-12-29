@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261229-group-feed-bands-1';
+const APP_RELEASE='20261229-exercise-identity-3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1801,7 +1801,8 @@ function exerciseAbout(m,e){
  const variants=library?exercises().filter(v=>v.id!==m.id&&!v.archived&&(v.muscle_parent_id===m.id||e.muscle_parent_id&&(v.id===e.muscle_parent_id||v.muscle_parent_id===e.muscle_parent_id))):[];
  const proposal=library&&mapping.proposal(e);
  const guidance=proposal?.assumptions?`<details class="detail-extra"><summary>Execution assumed for this mapping</summary><p>${esc(proposal.assumptions)}</p></details>`:'';
- const bench=m.id==='ex-bench-press-dumbbell'&&e.name==='Bench Press (Dumbbell)';
+ const benchName='Bench Press (Dumbbell)';
+ const bench=m.id==='ex-bench-press-dumbbell'&&(window.WorkoutExerciseIdentity?.matches(e,benchName)??e.name===benchName);
  const parent=mapping.parent(e);
  const origin=!confirmed&&parent?`<p class="small muted">Guidance from ${esc(parent.name)}</p>`:'';
 

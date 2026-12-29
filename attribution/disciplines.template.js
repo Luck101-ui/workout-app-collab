@@ -1,12 +1,12 @@
 /* Generated catalogue; edit attribution/disciplines.json and this template. */
-(function(root,factory){const api=factory();if(typeof module==='object')module.exports=api;if(root)root.WorkoutDisciplines=api;})(typeof window!=='undefined'?window:null,()=>{
+(function(root,factory){const api=factory(typeof module==='object'?require('./exercise-identity.js'):root?.WorkoutExerciseIdentity);if(typeof module==='object')module.exports=api;if(root)root.WorkoutDisciplines=api;})(typeof window!=='undefined'?window:null,identity=>{
 'use strict';
 const catalogue=__DATA__,definitions=catalogue.definitions,byId=new Map(definitions.map(d=>[d.id,d]));
 const clone=v=>structuredClone(v),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normalize=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 function defaults(e){
  const id=e?.exercise_id||e?.id,item=Object.hasOwn(catalogue.exercises,id)?catalogue.exercises[id]:null;
- if(item&&item.name===e.name)return clone(item);
+ if(item)return (identity?.matches(e,item.name)??item.name===e.name)?clone(item):null;
  const source=e?.import_source;
  if(source?.status==='create')return clone(catalogue.import_variants.find(x=>x.name===e.name&&x.source_names.some(n=>normalize(n)===normalize(source.source_name)))||null);
  return null;

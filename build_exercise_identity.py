@@ -1,0 +1,114 @@
+"""Validate the shared reference catalogue and bundle it for offline lookups."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import unicodedata
+
+ROOT = Path(__file__).resolve().parent
+SEEDS = ROOT / 'database' / 'seeds'
+REFERENCE = SEEDS / 'exercise_identity.json'
+VERSIONS = SEEDS / 'exercise_identity_versions.json'
+
+
+def lookup_key(label):
+    # Mirror WorkoutExerciseIdentity.key. Word order distinguishes directions.
+    text = unicodedata.normalize('NFKD', label).lower()
+    text = ''.join(c for c in text if not unicodedata.category(c).startswith('M'))
+    return ' '.join(''.join(c if c.isalnum() else ' ' for c in text).split())
+
+
+def text(value):
+    return (isinstance(value, str) and 0 < len(value) <= 200
+            and value == value.strip() and value.isprintable())
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def validate(data, seeds):
+    require(set(data) == {'schema', 'version', 'families', 'equipment', 'exercises', 'aliases'}
+            and type(data['schema']) is int and data['schema'] == 1
+            and type(data['version']) is int and 0 < data['version'] < 2**53,
+            'Invalid exercise identity format or version')
+    for key in ('families', 'equipment', 'exercises', 'aliases'):
+        require(isinstance(data[key], list), 'Expected list for ' + key)
+    for field, key in [('family_id', 'families'), ('equipment_id', 'equipment')]:
+        ids = set()
+        for row in data[key]:
+            require(set(row) == {'id', 'label'} and text(row['label']) and text(row['id'])
+                    and re.fullmatch('[a-z][a-z0-9_]*', row['id']) and row['id'] not in ids,
+                    'Invalid or duplicate ' + key + ' entry')
+            ids.add(row['id'])
+        for row in data['exercises']:
+            require(row.get(field) in ids, 'Unknown ' + field + ' for ' + str(row.get('id')))
+
+    supplied = {e['id']: e for e in seeds}
+    require(len(supplied) == len(seeds) == len(data['exercises']) > 0, 'Seed coverage mismatch')
+    seen = set()
+    # Display choices are unique across variants. Historical and broad terms
+    # may point to multiple IDs. They cannot replace the ID for verification.
+    displayed = {}
+    for row in data['exercises']:
+        ident = row['id']
+        require(set(row) == {'id', 'family_id', 'name', 'equipment_id', 'category', 'measurement'}
+                and ident not in seen and ident in supplied and text(row['name'])
+                and all(row[k] == supplied[ident][k] for k in ('name', 'category', 'measurement')),
+                'Duplicate or incompatible supplied exercise ' + ident)
+        seen.add(ident)
+        key = lookup_key(row['name'])
+        require(key and key not in displayed, 'Duplicate canonical label ' + row['name'])
+        displayed[key] = ident
+
+    unique = set()
+    for alias in data['aliases']:
+        require(set(alias) == {'exercise_id', 'label', 'key', 'locale', 'scope', 'source'},
+                'Unknown alias fields')
+        ident, label, scope = alias['exercise_id'], alias['label'], alias['scope']
+        require(ident in supplied and text(label) and text(alias['locale'])
+                and scope in ('display', 'search', 'historical', 'import')
+                and (text(alias['source']) or (scope != 'import' and alias['source'] == '')),
+                'Invalid alias identity, label, scope or provenance')
+        key = lookup_key(label)
+        require(key and alias['key'] == key, 'Invalid alias lookup key for ' + label)
+        pk = (ident, scope, alias['locale'], alias['source'], label)
+        require(pk not in unique, 'Duplicate alias ' + label)
+        unique.add(pk)
+        if scope == 'display':
+            require(displayed.setdefault(key, ident) == ident, 'Ambiguous display alias ' + label)
+
+
+def digest(data):
+    stable = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    return hashlib.sha256(stable.encode()).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    data = json.loads(REFERENCE.read_text())
+    validate(data, json.loads((SEEDS / 'seed_exercises.json').read_text()))
+    versions = json.loads(VERSIONS.read_text())
+    require(list(versions) == [str(i) for i in range(1, len(versions) + 1)]
+            and data['version'] == len(versions) and versions[str(data['version'])] == digest(data),
+            'Catalogue changed. Increment version and append its digest before packaging.')
+    packed = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+    template = (ROOT / 'database' / 'exercise-identity.template.js').read_text()
+    require(template.count('__CATALOGUE__') == 1, 'Missing catalogue placeholder')
+    bundle = template.replace('__CATALOGUE__', packed)
+    target = ROOT / 'static' / 'exercise-identity.js'
+    if args.check:
+        require(target.read_text() == bundle, 'Rebuild exercise identity bundle')
+    else:
+        target.write_text(bundle)
+    print(f"Exercise catalogue {data['version']} · {len(data['exercises'])} exercises, "
+          f"{len(data['families'])} families, {len(data['equipment'])} equipment entries, "
+          f"{len(data['aliases'])} aliases")
+
+
+if __name__ == '__main__':
+    main()

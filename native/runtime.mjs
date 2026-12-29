@@ -7,6 +7,7 @@ import { Network } from '@capacitor/network';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { prepareBackupImport } from './import-backup.mjs';
+import { installExerciseIdentity } from './database/exercise-identity.mjs';
 import { Repository, migrate } from './database/repository.mjs';
 import { runSmokeTest } from './smoke.mjs';
 
@@ -33,6 +34,9 @@ async function open(){
     stage='migrations';await migrate(driver,migrations);
     const hasExercises=(await driver.query('SELECT count(*) AS count FROM exercises'))[0].count;
     if(!hasExercises){const seed=await(await originalFetch('/native/catalogue.sql')).text();await driver.execute(seed);}
+    // Each profile needs the packaged edition, including existing nonempty libraries.
+    stage='exercise identities';
+    await installExerciseIdentity(driver,await(await originalFetch('/native/exercise_identity.json')).json());
     stage='repository';repository=new Repository(driver);await repository.init();
     const settings=Object.fromEntries((await driver.query('SELECT * FROM native_settings')).map(r=>[r.setting,r.value]));
     serverURL=settings.sync_url||'';syncSpace=settings.sync_space||'owner';generation=settings.sync_generation||'1';

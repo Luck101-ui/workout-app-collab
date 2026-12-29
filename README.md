@@ -26,6 +26,8 @@ In the web app, open Settings → Data & sync → Update App to retry a failed u
 
 ## Development workflow
 
+The [exercise identity catalogue](database/README.md#supplied-exercise-identity) links supplied exercises to families and equipment offline. Edition 1 preserves existing exercise names. The alias list is empty until reviewed names are added.
+
 Use `npm run build:web` for a browser preview and `npm run test:web` for focused checks. The [release policy](SOURCE_CONTROL.md) makes the web app the default destination during owner-authorized tasks. Updating Workout Local requires a separate request. A browser update does not sync workouts with the iPhone database.
 
 In active workouts, tap the RIR cell beside Reps to open the RiR keypad. Choose a preset, tap +½, or enter a custom value. Enable RIR in Settings → Workout settings.

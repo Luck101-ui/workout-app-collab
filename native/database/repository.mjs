@@ -1,11 +1,12 @@
 import { validateState, assertPreserved } from './validation.mjs';
+import { validateLabelChanges } from './exercise-identity.mjs';
 import { Encoder, Decoder, kinds, emptyState } from './codec.mjs';
 
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 const clone = x => JSON.parse(JSON.stringify(x));
 const uuid = () => crypto.randomUUID();
 const now = () => new Date().toISOString();
-const domainTables = ['body_parts','exercise_categories','measurement_types','anatomical_targets','muscle_roles','stimulus_types','entity_versions','muscle_maps','muscle_map_targets','muscle_map_emphasis','emphasis_comparisons','emphasis_evidence','muscle_map_resolution_adjustments','muscle_map_assumptions','mapping_reviews','gyms','equipment','equipment_adjustments','equipment_setups','setup_adjustments','exercises','exercise_setup_mappings','exercise_mapping_history','phases','phase_muscle_rules','workout_contents','templates','plans','sessions','weekly_plans','weekly_plan_slots','session_plan_history','workout_exercises','workout_sets','bodyweights','nutrition_entries','nutrition_targets','nutrition_provider_totals','journal_checkins','body_measurements','exercise_disciplines','adaptive_configs','adaptive_sources','adaptive_weekdays','adaptive_history','adaptive_reasons','adaptive_history_sessions','import_provenance','native_identifiers','sync_operations','sync_conflicts','recovery_records'];
+const domainTables = ['body_parts','exercise_categories','measurement_types','anatomical_targets','muscle_roles','stimulus_types','entity_versions','muscle_maps','muscle_map_targets','muscle_map_emphasis','emphasis_comparisons','emphasis_evidence','muscle_map_resolution_adjustments','muscle_map_assumptions','mapping_reviews','gyms','equipment','equipment_adjustments','equipment_setups','setup_adjustments','exercises','exercise_setup_mappings','exercise_mapping_history','phases','phase_muscle_rules','workout_contents','templates','plans','sessions','weekly_plans','weekly_plan_slots','session_plan_history','workout_exercises','workout_sets','bodyweights','nutrition_entries','nutrition_targets','nutrition_provider_totals','journal_checkins','body_measurements','exercise_disciplines','exercise_display_labels','adaptive_configs','adaptive_sources','adaptive_weekdays','adaptive_history','adaptive_reasons','adaptive_history_sessions','import_provenance','native_identifiers','sync_operations','sync_conflicts','recovery_records'];
 
 export function insert(table, row) {
   const columns=Object.keys(row);
@@ -69,6 +70,7 @@ export class Repository {
   }
   async persist(next,{operation='save',auditFields=true}={}){
     validateState(next);
+    if(operation!=='import')await validateLabelChanges(this.driver,this.state,next);
     const revisions=clone(this.revisions),revisionMap=new Map(revisions.map(r=>[r.version_id,r]));
     const addRevision=(kind,entity,id=uuid())=>{if(!entity)return null;if(!revisionMap.has(id)){const r={version_id:id,user_id:this.userId,entity_kind:kind,entity_id:entity.id,created_at:now(),entity:clone(entity)};revisions.push(r);revisionMap.set(id,r);}return id;};
     const operations=(next.outbox||[]).map((o,position)=>({op_id:o.op_id,user_id:this.userId,device_id:this.deviceId,entity_kind:o.kind,entity_id:o.entity.id,base_version:o.base_version,version_id:addRevision(o.kind,o.entity,o.op_id),queued_at:revisionMap.get(o.op_id).created_at,position,attempts:0,last_error:null}));
@@ -79,7 +81,7 @@ export class Repository {
     const encoded=encoder.encode(next,revisions);encoded.sync_operations=operations;encoded.sync_conflicts=conflicts;encoded.recovery_records=recovery;
     const decoded=new Decoder(encoded).decode(this.userId);
     for(const list of Object.values(kinds))assertPreserved(next[list],decoded.state[list],list);
-    for(const feature of ['nutrition','journal','history_imports'])assertPreserved(next[feature],decoded.state[feature],feature);
+    for(const feature of ['nutrition','journal','history_imports','exercise_display_labels'])assertPreserved(next[feature],decoded.state[feature],feature);
     revisions.forEach(r=>assertPreserved(r.entity,decoded.revisions.find(v=>v.version_id===r.version_id)?.entity,'queued-revision/'+r.version_id));
     const statements=[];
     // Stable relational identifiers allow small transactional changes instead of
@@ -120,7 +122,7 @@ export class Repository {
         if(auditFields){const a=flattened(old),b=flattened(updated);for(const path of new Set([...Object.keys(a),...Object.keys(b)])){if(a[path]===b[path])continue;statements.push(insert('audit_field_changes',{event_id:eventId,field_path:path,...auditScalar('old',a[path]),...auditScalar('new',b[path])}));}}
       }
     }
-    for(const feature of ['nutrition','journal'])if(JSON.stringify(this.state[feature])!==JSON.stringify(next[feature]))statements.push(insert('audit_events',{event_id:uuid(),actor_id:this.actorId,device_id:this.deviceId,occurred_at:now(),entity_kind:feature,entity_id:this.userId,operation,version_id:null,app_version:this.appVersion,schema_version:SCHEMA_VERSION,outcome:'committed'}));
+    for(const feature of ['nutrition','journal','exercise_display_labels'])if(JSON.stringify(this.state[feature])!==JSON.stringify(next[feature]))statements.push(insert('audit_events',{event_id:uuid(),actor_id:this.actorId,device_id:this.deviceId,occurred_at:now(),entity_kind:feature,entity_id:this.userId,operation,version_id:null,app_version:this.appVersion,schema_version:SCHEMA_VERSION,outcome:'committed'}));
     await this.driver.execute('BEGIN IMMEDIATE; PRAGMA defer_foreign_keys=ON;');
     try{await this.driver.batch(statements);const bad=await this.driver.query('PRAGMA foreign_key_check');if(bad.length)throw Error('Save rejected: relational references are invalid ('+JSON.stringify(bad.slice(0,2))+').');await this.driver.execute('COMMIT;');}
     catch(e){await this.driver.execute('ROLLBACK;');throw e;}

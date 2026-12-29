@@ -648,3 +648,11 @@ Core, worker and manual use `20261229-exercise-initials-1`. Optional viewer `202
 Group posts use the full feed width, History surface and widget spacing. Group workouts show the shared stats, exercise initials and optional photo pager. Tap the exercise overview or title for the shared sets. Polls, conversations, milestones, reactions and group replies retain their group context.
 
 Core, worker and manual `20261229-group-feed-bands-1`. Optional viewer `20261219-shared-periods-viewer-1`. Web schema 8 and native schema 6 are compatible. Disposable browser checks covered group overview, photo navigation, comments, layout and offline Activity. A v374 upgrade retained the active workout and synced a queued edit. Source checkpoint precedes private web publication. See the owner operations guide for the observed deployment and backup checks. Physical iPhone acceptance is pending.
+
+## v376 · 29 December 2026 · Offline exercise identity
+
+Exercise catalogue edition 1 links 348 supplied IDs to 124 families and 33 equipment entries. The app recognises verified historical names while guarding against repurposed records. Local display preferences stay separate from exercise names, personal edits and snapshots. Existing exercise names, Strong rules and collections are unchanged. No alias content ships yet.
+
+Native SQLite schema 7 installs reference data on new and existing profiles. It preserves explicit movement clears and restores omitted defaults for verified pristine records. A clean round trip returned 326 suggested movements and 531 basic muscle roles, preserving ten native advanced mappings. Ambiguous v6 nulls stay explicit.
+
+Web and UI checks, all 28 native tests and seven browser suites passed, including a disposable v375 upgrade with an active workout and queued edit replay. The full migration gate passed with 57 registered JavaScript failures and one optional Python skip. Core, manual and worker use `20261229-exercise-identity-3`. Optional viewer `20261219-shared-periods-viewer-1`, web schema 8 and the sync API are unchanged. This source checkpoint precedes publication. See the owner operations guide for web verification and the static backup. Native changes are source only. No phone installation or Apple upload.
