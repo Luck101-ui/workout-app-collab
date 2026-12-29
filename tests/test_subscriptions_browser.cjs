@@ -120,8 +120,12 @@ const {chromium} = require('playwright');
     assert.equal(await page.evaluate(() => window.testBilling.opened),1);
     assert.equal(await input.inputValue(),'Keep my draft');
     await tab('groups');
-    await offer('social');
+    await page.locator('.activity-page').waitFor();
+    assert.equal(await page.locator('.activity-page .subscription-card').count(),0);
+    await openSettings();
     await buy('social');
+    await planCard('social').getByText('Active',{exact:true}).waitFor();
+    await closeSettings();
     await page.locator('#app [data-paid-feature=social]').waitFor();
     await page.evaluate(async () => {
       window.testBilling.receipts.stats.periodEnd='2020-04-01T00:00:00Z';

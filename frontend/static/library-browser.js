@@ -17,9 +17,9 @@ function canAddTraining(m){
  const p=api.prefs();
  return p.templates||(m.kind==='weekly'&&window.WorkoutSetupApplication.focused(p));
 }
-function open(kind='template',tab=null,returnTo=null,restoreSelector=''){
+function open(kind='template',tab=null,returnTo=null,restoreSelector='',weekPreset=null){
  if(kind==='basic'&&tab!=='archive'){window.WorkoutDashboardBrowser.openAnalytics('basic',returnTo,restoreSelector);return;}
- api.openModal({type:'library-browser',kind:labels[kind]?kind:'template',tab:normalizeTab(kind,tab),query:'',sort:'default',filter:'all',scroll:0,returnTo,restoreSelector});
+ api.openModal({type:'library-browser',kind:labels[kind]?kind:'template',tab:normalizeTab(kind,tab),query:'',sort:'default',filter:'all',scroll:0,returnTo,restoreSelector,weekPreset});
 }
 function normalizeTab(kind,tab){
  if(kind==='basic')return ['added','archive'].includes(tab)?tab:'browse';
@@ -52,7 +52,7 @@ function attachmentItems(kind){
 function rows(m,savedOnly=false){
  const L=library(),data=dataset(),p=api.prefs();
  if(m.kind==='basic')return window.WorkoutDashboard.widgets('basic').map(w=>({...w,id:w.id,description:w.description,archived:!!p.analyticsArchive[w.id],status:p.analyticsArchive[w.id]?'Archived':p.analyticsWidgets.basic.includes(w.id)?'Added':'Included',added:p.analyticsWidgets.basic.includes(w.id),origin:'tool',meta:'Included · Basic Analytics',order:p.analyticsWidgets.basic.indexOf(w.id)}));
- const saved=(data[m.kind==='weekly'?'weekly_plans':'templates']||[]).filter(x=>!x.adaptive).map(x=>{const source=presetSource(x,m.kind);return {...x,origin:'saved',created:!source,focus:source?.pack?.goal||x.folder||'',status:x.archived?'Archived':source?'Saved from library':x.id.startsWith('shared-')?(x.notes?.startsWith('Shared by ')?x.notes.split('\n')[0]:'From a friend'):'Created by you',added:true,meta:m.kind==='weekly'?`${x.slots.length} sessions / week`:`${x.exercises.length} exercises${x.folder?' · '+x.folder:''}`};});
+ const saved=(data[m.kind==='weekly'?'weekly_plans':'templates']||[]).filter(x=>!x.deleted&&(!x.adaptive||m.weekPreset)).map(x=>{const source=presetSource(x,m.kind);return {...x,origin:'saved',created:!source,focus:source?.pack?.goal||x.folder||'',status:x.archived?'Archived':source?'Saved from library':x.id.startsWith('shared-')?(x.notes?.startsWith('Shared by ')?x.notes.split('\n')[0]:'From a friend'):'Created by you',added:true,meta:m.kind==='weekly'?`${x.slots.length} sessions / week`:`${x.exercises.length} exercises${x.folder?' · '+x.folder:''}`};});
  if(savedOnly)return saved;
  if(m.tab==='created')return saved;
  if(m.tab==='archive'||m.tab==='added')return saved;
@@ -97,7 +97,30 @@ function preview(m,x){
  return `<span class="library-template-summary"><strong>${total}</strong><span>${total===1?'exercise':'exercises'}</span>${x.focus?`<span class="library-template-focus">${esc(x.focus)}</span>`:''}</span><span class="library-template-exercises"><span class="library-preview-title">Exercises</span><span class="library-mini-exercises">${lines||'<span class="library-preview-caption">Add exercises in the editor</span>'}</span>${total>3?`<span class="library-preview-caption">+${total-3} more</span>`:''}</span>`;
 }
 function canReorder(m){return m.kind==='basic'&&m.tab==='added'&&m.sort==='default'&&api.prefs().coreAnalytics&&!m.saving;}
+function weekChoice(m,id,name,detail,op='choose-week'){
+ const current=api.prefs().dashboard.widgetSettings['training-week']?.planId||'';
+ const selectable=op==='choose-week',selected=selectable&&id===current;
+ const disabled=m.saving||(!selectable&&!canAddTraining(m));
+ const label=`<span><strong>${esc(name)}</strong><small>${esc(detail)}</small></span>`;
+ const mark=selected?api.icon('check'):selectable?'':api.icon('plus');
+ return button(op,label+mark,`data-id="${esc(id)}" ${selectable?'aria-pressed="'+selected+'"':''} ${disabled?'disabled':''}`,'week-plan-choice');
+}
+function chooseWeek(m,id){
+ const dashboard=api.prefs().dashboard;
+ if(id&&!(dataset().weekly_plans||[]).some(plan=>plan.id===id&&!plan.archived&&!plan.deleted)){
+  m.error='This plan is no longer available.';api.renderModal();return;
+ }
+ const settings={...dashboard.widgetSettings['training-week'],planId:id};
+ if(window.WorkoutPreferences.saveDashboardWidgetSettings('training-week',settings,m.weekPreset)){
+  api.render();api.closeModal();
+ }
+}
 function card(m,x){
+ if(m.weekPreset){
+  const saved=x.origin==='saved'?x:x.added;
+  if(saved)return weekChoice(m,saved.id,saved.name,saved.slots.length+(saved.slots.length===1?' session · ':' sessions · ')+(saved.week_start?'Week of '+saved.week_start:'Repeating week'));
+  return weekChoice(m,x.id,x.name,x.meta+' · Add and use',library().isReady(x.pack.id)?'add':'download');
+ }
  const id=`data-id="${esc(x.id)}"`,disabled=m.saving?'disabled':'',enabled=m.kind==='basic'?api.prefs().coreAnalytics:canAddTraining(m);
  let action='detail',label='Open',extra='';
  if(x.origin==='tool'){action=x.archived?'restore':x.added?'detail':'add';label=x.archived?'Restore':x.added?'Manage':'Add to page';}
@@ -117,7 +140,7 @@ function toolbar(m){
  const goals=m.kind==='basic'?[]:[...new Set(library().packs.map(p=>p.goal))];
  const days=m.kind==='weekly'?[...new Set(library().packs.map(p=>p.days.length))].sort():[];
  const filters=m.kind==='basic'?[['all','All tools'],['available','Not added'],['added','Added']]:[['all','All items'],['included','Included'],['downloaded','Downloaded'],['not-downloaded','Not downloaded'],['added','Added'],...goals.map(g=>['goal:'+g,g]),...days.map(n=>['days:'+n,n+' sessions/week'])];
- return `<div class="library-browser-toolbar"><label class="settings-search">${api.icon('search')}<input type="search" ${field('query')} aria-label="Search ${m.kind==='basic'?'analytics tools':m.kind==='weekly'?'weekly plans':'templates'}" placeholder="Search…" autocomplete="off" value="${esc(m.query)}"></label><label class="library-browser-sort">${api.icon('sort')}<select ${field('sort')} aria-label="Sort library">${[['default',m.kind==='basic'&&m.tab==='added'?'Page order':'Default order'],['name','Name A–Z'],['name-desc','Name Z–A']].map(([v,t])=>`<option value="${v}" ${m.sort===v?'selected':''}>${t}</option>`).join('')}</select></label></div><div class="library-browser-filters">${m.kind!=='basic'?`<label><span>Library</span><select ${field('kind')} aria-label="Library type"><option value="template" ${m.kind==='template'?'selected':''}>Templates</option><option value="weekly" ${m.kind==='weekly'?'selected':''}>Weekly plans</option></select></label>`:''}${m.tab!=='browse'?'':`<label><span>Show</span><select ${field('filter')} aria-label="Library status">${filters.map(([v,t])=>`<option value="${esc(v)}" ${m.filter===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`}</div>`;
+ return `<div class="library-browser-toolbar"><label class="settings-search">${api.icon('search')}<input type="search" ${field('query')} aria-label="Search ${m.kind==='basic'?'analytics tools':m.kind==='weekly'?'weekly plans':'templates'}" placeholder="Search…" autocomplete="off" value="${esc(m.query)}"></label><label class="library-browser-sort">${api.icon('sort')}<select ${field('sort')} aria-label="Sort library">${[['default',m.kind==='basic'&&m.tab==='added'?'Page order':'Default order'],['name','Name A–Z'],['name-desc','Name Z–A']].map(([v,t])=>`<option value="${v}" ${m.sort===v?'selected':''}>${t}</option>`).join('')}</select></label></div><div class="library-browser-filters">${m.kind!=='basic'&&!m.weekPreset?`<label><span>Library</span><select ${field('kind')} aria-label="Library type"><option value="template" ${m.kind==='template'?'selected':''}>Templates</option><option value="weekly" ${m.kind==='weekly'?'selected':''}>Weekly plans</option></select></label>`:''}${m.tab!=='browse'?'':`<label><span>Show</span><select ${field('filter')} aria-label="Library status">${filters.map(([v,t])=>`<option value="${esc(v)}" ${m.filter===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`}</div>`;
 }
 function detail(m){
  const x=rows({...m,tab:'browse'},m.detail.origin==='saved').find(x=>x.id===m.detail.id);if(!x)return `<p role="status">This item is no longer available.</p>`;
@@ -135,6 +158,12 @@ function markup(m){
  const enabled=m.kind==='basic'?api.prefs().coreAnalytics:canAddTraining(m);
  const back=m.detail?button('back','‹ Back to library','data-library-browser-back','text-button'):'';
  const notice=m.error?`<p class="notice" role="alert">${esc(m.error)}</p>`:m.notice?`<p class="library-browser-notice" role="status">${esc(m.notice)}</p>`:'';
+ if(m.weekPreset){
+  if(m.weekPreset!==api.prefs().dashboard.activePresetId)return api.sheet('Weekly plan library','<p>This dashboard preset has changed. Reopen the library to choose a plan.</p>');
+  const enable=m.tab==='browse'&&!enabled?button('enable','Enable Templates to add plans','','text-button'):'';
+  const automatic=m.tab==='created'?weekChoice(m,'','Automatic','Use the first pinned or available plan'):'';
+  return api.sheet('Weekly plan library',`<section class="library-browser">${tabs(m)}${toolbar(m)}${enable}${notice}${automatic}<div class="library-browser-list">${list(m)}</div></section>`,'',true);
+ }
  const body=m.detail?`${back}${notice}${detail(m)}`:`${tabs(m)}${toolbar(m)}${!enabled?`<p class="notice">${m.kind==='basic'?'Basic Analytics is off. Dashboard widgets and Archive remain available. Enable Basic Analytics to change its page.':'Templates is off. You can browse here and enable it to add content.'}</p>${button('enable','Open plugin settings','','text-button')}`:''}${m.kind!=='basic'?`<div class="library-browser-create">${m.kind==='template'&&enabled&&api.prefs().adaptiveTemplates?'<button type="button" class="secondary" data-action="adaptive-home">Adaptive Templates</button>':''}${m.tab!=='archive'?button('tab','Archive','data-tab="archive"','text-button')+button('create',api.icon('plus')+' Create your own',`${!enabled?'disabled':''} ${hint('Create your own',m.kind==='weekly'?'Create an empty weekly plan and assign your own templates.':'Create a reusable workout from your own exercises and sets.')}`,'secondary'):button('bulk','Select items',`${!enabled?'disabled':''} `+hint('Select items','Select saved templates or weekly plans to archive, restore or delete.'),'text-button')}</div>`:''}${notice}<p class="library-browser-count" role="status" aria-live="polite">${visibleRows(m).length} ${m.kind==='basic'?'tools':'items'}${m.kind==='basic'&&m.tab==='added'&&m.sort!=='default'?' · Choose Page order to rearrange':''}</p><div class="library-browser-list" ${canReorder(m)?'data-reorder-list="analytics-basic"':''}>${list(m)}</div>`;
  if(m.detail && m.kind!=='basic'){
   const record=rows(m,true).find(x=>x.id===m.detail.id);
@@ -163,6 +192,8 @@ async function handleAction(action,el){
  if(m.saving)return true;
  remember(m);m.error='';m.notice='';
  const x=d.id?rows(m,m.detail?.origin==='saved').find(x=>x.id===d.id):null;
+ if(m.weekPreset&&m.weekPreset!==api.prefs().dashboard.activePresetId){api.renderModal();return true;}
+ if(op==='choose-week'&&m.weekPreset){chooseWeek(m,d.id);return true;}
  if(op==='tab'&&d.tab==='shared'){await window.WorkoutSharing.handle('share-inbox',{kind:m.kind});return true;}
  if(op==='tab'){m.tab=normalizeTab(m.kind,d.tab);m.menu=null;m.query='';m.filter='all';m.sort='default';m.detail=null;m.scroll=0;m.focusId='';api.renderModal();return true;}
  if(op==='back'&&m.receiptCopy){api.closeModal();return true;}
@@ -213,7 +244,10 @@ async function handleAction(action,el){
   try{if(!canAddTraining(m))return true;
    if(op==='download')await library().download(x.pack.id);
    if(api.getModal()!==m||!canAddTraining(m))return true;
-   await api.addPreset(m.kind,x.id);m.notice=m.kind==='weekly'?'Weekly plan added.':'Template added to My templates.';}
+   if(m.weekPreset&&m.weekPreset!==api.prefs().dashboard.activePresetId)return true;
+   await api.addPreset(m.kind,x.id);
+   if(m.weekPreset&&api.getModal()===m){chooseWeek(m,library().recordId(x.pack));return true;}
+   m.notice=m.kind==='weekly'?'Weekly plan added.':'Template added to My templates.';}
 
   catch(error){m.error=error.message||'This action could not finish. Try again.';}
   finally{m.saving=false;refresh(m,true);}

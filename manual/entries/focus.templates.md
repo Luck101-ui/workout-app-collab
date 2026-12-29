@@ -7,4 +7,4 @@ help: true
 ---
 # Open weekly plans
 
-Open Templates to create or edit a weekly plan, then select it in Training week. Weekly workouts use their saved plan copies, independently of library templates.
+Open the weekly plan library from Training week. Search My plans or use Explore to add a week to your library and display it in the widget. Weekly workouts use their saved plan copies, independently of library templates.

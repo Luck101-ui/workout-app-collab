@@ -16579,6 +16579,7 @@
         "static/groups.css",
         "static/import-ui.js",
         "static/library-browser.css",
+        "static/library-browser.js",
         "static/mapping-ui.js",
         "static/motion.js",
         "static/needs-widgets.css",
@@ -17756,6 +17757,16 @@
         "static/social-demo.js",
         "static/style.css",
         "static/tracking.js"
+      ]
+    },
+    "week-plan-choice": {
+      "definitions": [
+        "static/library-browser.css"
+      ],
+      "owner": "ui.library",
+      "references": [
+        "static/library-browser.css",
+        "static/library-browser.js"
       ]
     },
     "weekday": {
@@ -19966,7 +19977,7 @@
       "tests": []
     },
     "ui.library": {
-      "classCount": 79,
+      "classCount": 80,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",
@@ -20009,7 +20020,9 @@
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_history_import_browser.cjs",
         "tests/test_friend_presence_browser.cjs",
-        "tests/test_library_mine_browser.cjs"
+        "tests/test_library_mine_browser.cjs",
+        "tests/test_training_week_inline_browser.cjs",
+        "tests/test_initial_configuration_browser.cjs"
       ]
     },
     "ui.logging": {
@@ -20407,6 +20420,7 @@
         "tests/test_groups_browser.cjs",
         "tests/test_friends_directory_browser.cjs",
         "tests/test_activity_feed_browser.cjs",
+        "tests/test_subscriptions_browser.cjs",
         "tests/test_message_navigation_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_together_demo_browser.cjs",
@@ -20644,8 +20658,8 @@
       ]
     }
   },
-  "legacyExceptions": 147,
-  "legacyMarkupCount": 162,
+  "legacyExceptions": 146,
+  "legacyMarkupCount": 161,
   "schemaVersion": 1,
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {

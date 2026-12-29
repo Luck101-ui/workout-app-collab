@@ -392,6 +392,7 @@
         "tests/test_groups_browser.cjs",
         "tests/test_friends_directory_browser.cjs",
         "tests/test_activity_feed_browser.cjs",
+        "tests/test_subscriptions_browser.cjs",
         "tests/test_message_navigation_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_together_demo_browser.cjs",
@@ -454,7 +455,9 @@
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_history_import_browser.cjs",
         "tests/test_friend_presence_browser.cjs",
-        "tests/test_library_mine_browser.cjs"
+        "tests/test_library_mine_browser.cjs",
+        "tests/test_training_week_inline_browser.cjs",
+        "tests/test_initial_configuration_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

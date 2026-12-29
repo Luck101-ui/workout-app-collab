@@ -11,7 +11,7 @@ const action=(name,label,attrs='',style='secondary')=>window.WorkoutUI.button({n
 const option=(value,label,current)=>`<option value="${esc(value)}" ${String(value)===String(current)?'selected':''}>${esc(label)}</option>`;
 const select=(key,label,values,current)=>`<label>${label}<select data-focus-setting="${key}" data-help-id="attribute.focusSetting.${key}">${values.map(([value,text])=>option(value,text,current)).join('')}</select></label>`;
 function saveSettings(id,patch,preset){const saved=window.WorkoutPreferences.saveDashboardWidgetSettings(id,{...settings(id),...patch},preset);host.render();if(['focus-widget-settings','dashboard-widget-detail'].includes(host.getModal()?.type))host.renderModal();return saved;}
-function title(name,options=false,settingsName=name,selectable=false){return `<header class="focus-heading ${options?'has-options':''}"><h2>${selectable?action('choose-lift',`<span>${esc(name)}</span>${liftChevron()}`,`aria-label="${esc(name)} — choose exercise" aria-haspopup="dialog"`,'focus-lift-title'):esc(name)}</h2>${options?action('settings','<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',`aria-label="${esc(settingsName)} settings" aria-haspopup="dialog"`,'icon-button focus-options'):''}</header>`;}
+function title(name,options=false,optionsLabel=name+' settings',selectable=false){return `<header class="focus-heading ${options?'has-options':''}"><h2>${selectable?action('choose-lift',`<span>${esc(name)}</span>${liftChevron()}`,`aria-label="${esc(name)} — choose exercise" aria-haspopup="dialog"`,'focus-lift-title'):esc(name)}</h2>${options?action('settings','<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',`aria-label="${esc(optionsLabel)}" aria-haspopup="dialog"`,'icon-button focus-options'):''}</header>`;}
 function plans(){return (data().weekly_plans||[]).filter(p=>!p.archived&&!p.deleted).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||a.name.localeCompare(b.name));}
 function selectedPlan(opts){const available=plans();return opts.planId?available.find(p=>p.id===opts.planId):available[0];}
 function selectedDay(opts){return opts.day===null?null:Number.isInteger(opts.day)&&opts.day>=0&&opts.day<7?opts.day:(new Date().getDay()+6)%7;}
@@ -71,10 +71,11 @@ function trainingWeek(options={}){
  const openingDay=activeWeek&&activeWeek.id===plan?.id?activeWeek.weekday:selectedDay({});
  const day=today?(todaySelection?.plan===plan?.id&&todaySelection?.date===date?todaySelection.day:openingDay):options.plan?(libraryDays.has(plan.id)?libraryDays.get(plan.id):[...plan.slots].sort((a,b)=>a.weekday-b.weekday)[0]?.weekday??selectedDay({})):selectedDay(opts);
  const previewId=options.plan?'week-preview-'+esc(plan.id):'focus-training-day-preview';
- const heading=options.plan?'':title('Training week',true);
+ const heading=options.plan?'':title('Training week',true,'Choose weekly plan');
  if(!plan&&!today){
-  if(compact)return heading+action(prefs().templates?'templates':'settings',prefs().templates?'Choose or create a weekly plan':'Choose a weekly plan');
-  return heading+`<div class="empty compact"><h3>${opts.planId?'Choose an available weekly plan':'Your training week starts here'}</h3><p>${opts.planId?'The selected plan is no longer available. Open the … settings to choose another.':'Create a weekly plan in Templates, then choose it in the … settings to preview each day.'}</p>${prefs().templates?action('templates','Open Templates'):''}</div>`;
+  const choose=action('templates','Choose a weekly plan');
+  if(compact)return heading+choose;
+  return heading+`<div class="empty compact"><h3>${opts.planId?'Choose an available weekly plan':'Your training week starts here'}</h3>${choose}</div>`;
  }
  const entries=plan?window.WorkoutPlanner.weeklyEntries(data(),plan):[],expanded=day!==null&&(today||options.plan||!compact||opts.expanded===true);
  const strip=days.map((label,i)=>{
@@ -148,13 +149,9 @@ function liftSelection(){
 }
 function liftProgression(options={}){
  const {opts,exercise,metric}=liftSelection(),parts=exercise?.name.match(/^(.*?)\s+\(([^()]*)\)$/),name=parts?.[1]||exercise?.name;
- return title(name||'Choose exercise',true,'Lift progression',true)+(exercise?window.WorkoutExerciseAnalytics.render(data().sessions,exercise,{...opts,metric,hideFilters:true,compact:true,...options,active:true,inspect:true}):'<div class="empty compact"><p>Tap the title or open the … settings to choose a lift. This chart uses your existing exercise history.</p></div>');
+ return title(name||'Choose exercise',true,'Lift progression settings',true)+(exercise?window.WorkoutExerciseAnalytics.render(data().sessions,exercise,{...opts,metric,hideFilters:true,compact:true,...options,active:true,inspect:true}):'<div class="empty compact"><p>Tap the title or open the … settings to choose a lift. This chart uses your existing exercise history.</p></div>');
 }
 function widgetSettings(id){
- if(id==='training-week'){
-  const opts=settings(id),plan=selectedPlan(opts);
-  return `<div class="focus-controls">${select('planId','Weekly plan',[['','Use first pinned or available plan'],...plans().map(p=>[p.id,p.name])],opts.planId||'')}</div>${plan?`<p class="small muted">${esc(plan.name)} · ${plan.week_start?'Week of '+esc(plan.week_start):'Repeating week'}</p>`:'<p class="small muted">Choose an available weekly plan to preview its days.</p>'}`;
- }
  if(id==='bodyweight-trend'){
   const opts=M().weightSettings(settings(id));
   return `<div class="focus-controls"><label>Period${window.WorkoutTimePeriods.select(opts.range,'data-focus-setting="range" data-help-id="attribute.focusSetting.range"')}</label>${select('interval','Log every',intervals,opts.interval)}${select('smooth','Trend',[['off','Recorded weights'],['on','7-day average of logged weights']],settings(id).smooth||'off')}<label>Log at (device time)<input type="time" data-focus-setting="logTime" data-help-id="attribute.focusSetting.logTime" value="${opts.logTime}" required></label></div><p class="small muted">The next weigh-in is this interval after your latest logged date, at the time you choose. You can log earlier or later.</p>`;
@@ -191,9 +188,9 @@ function modal(m){
  const needs=window.WorkoutNeedsWidgets?.modal(m);if(needs!=null)return needs;
  const nutrition=window.WorkoutNutritionUI.modal(m);if(nutrition!==null)return nutrition;
  if(m.type==='focus-widget-settings'){
-  if(!['training-week','lift-progression','bodyweight-trend'].includes(m.widgetId))return null;
-  const title=({'training-week':'Training week','lift-progression':'Lift progression','bodyweight-trend':'Bodyweight'})[m.widgetId]+' settings',current=m.presetId===prefs().dashboard.activePresetId;
-  return host.sheet(title,current?`<div class="focus-widget-settings" data-focus-widget="${m.widgetId}" data-preset-id="${esc(m.presetId)}">${widgetSettings(m.widgetId)}${['lift-progression','bodyweight-trend'].includes(m.widgetId)?`<button type="button" class="secondary full" data-action="dashboard-merge" data-merge-operation="expand" data-merge-widget="${m.widgetId}">View details and entries</button>`:''}</div>`:'<p>This dashboard preset has changed. Close this sheet and open the widget settings again.</p>',action('settings-done','Done','','primary'));
+  if(!['lift-progression','bodyweight-trend'].includes(m.widgetId))return null;
+  const title=({'lift-progression':'Lift progression','bodyweight-trend':'Bodyweight'})[m.widgetId]+' settings',current=m.presetId===prefs().dashboard.activePresetId;
+  return host.sheet(title,current?`<div class="focus-widget-settings" data-focus-widget="${m.widgetId}" data-preset-id="${esc(m.presetId)}">${widgetSettings(m.widgetId)}${window.WorkoutUI.button({action:'dashboard-merge',variant:'secondary',modifiers:['full'],html:'View details and entries',attributes:`data-merge-operation="expand" data-merge-widget="${m.widgetId}"`})}</div>`:'<p>This dashboard preset has changed. Close this sheet and open the widget settings again.</p>',action('settings-done','Done','','primary'));
  }
  if(m.type==='focus-weight')return host.sheet(m.record?'Edit bodyweight':'Log bodyweight',`<form id="focus-weight-form"><label>Date<input type="date" name="bodyweight_date" max="${M().today()}" value="${esc(m.date)}" required ${m.record?'readonly':''}></label><label>Bodyweight (${T().unit('weight')})<input type="number" name="bodyweight_value" inputmode="decimal" min="0.01" step="any" value="${esc(m.value)}" required></label><p class="small muted">One entry per date. Saving replaces an existing entry for the selected day.</p>${m.error?`<p role="alert">${esc(m.error)}</p>`:''}</form>`,`${m.record?action('remove-weight',m.confirmRemove?'Confirm remove':'Remove entry',m.saving?'disabled':'','text-button'):''}<button type="submit" form="focus-weight-form" class="primary" ${m.saving?'disabled':''}>${m.saving?'Saving…':'Save weight'}</button>`);
  return null;
@@ -209,7 +206,11 @@ async function submitWeight(form){
 async function click(el){
  const name=el.dataset.focusAction,widget=el.closest('[data-focus-widget]'),preset=widget?.dataset.presetId,id=widget?.dataset.focusWidget;
  if(widget&&preset!==prefs().dashboard.activePresetId)return;
- if(name==='settings'&&['training-week','lift-progression','bodyweight-trend'].includes(id)){host.openModal({type:'focus-widget-settings',widgetId:id,presetId:preset,returnTo:host.getModal()?.type==='dashboard-widget-detail'?host.getModal():null,restoreSelector:`[data-focus-widget="${id}"] [data-focus-action="settings"]`});}
+ if(id==='training-week'&&['settings','templates'].includes(name)){
+  const trigger='[data-focus-widget="training-week"] [data-focus-action="settings"]';
+  window.WorkoutLibraryBrowser.open('weekly',plans().length?'created':'browse',host.getModal(),trigger,preset);
+ }
+ else if(name==='settings'&&['lift-progression','bodyweight-trend'].includes(id)){host.openModal({type:'focus-widget-settings',widgetId:id,presetId:preset,returnTo:host.getModal()?.type==='dashboard-widget-detail'?host.getModal():null,restoreSelector:`[data-focus-widget="${id}"] [data-focus-action="settings"]`});}
  else if(name==='choose-lift'&&id==='lift-progression')openLiftPicker(preset);
  else if(name==='settings-done')host.closeModal();
  else if(name==='day'){
@@ -235,8 +236,6 @@ async function click(el){
  }
  else if(name==='add-workout')await window.WorkoutWeeklyUI.addWorkout(el.dataset.plan,Number(el.dataset.day));
  else if(name==='edit-workout')await window.WorkoutWeeklyUI.editWorkout(el.dataset.plan,el.dataset.slot);
- else if(name==='templates'&&widget?.closest('.workout-dashboard[aria-label="Today"]'))window.WorkoutLibraryBrowser.open('weekly','browse');
- else if(name==='templates')await window.WorkoutPlanningUI.setView('templates');
  else if(name==='start'){const plan=plans().find(p=>p.id===el.dataset.plan);if(plan){el.disabled=true;try{await host.startWeekly(plan,el.dataset.slot);}finally{el.disabled=false;}}}
  else if(name==='log-weight')showWeight(el.dataset.id);
  else if(name==='remove-weight'){

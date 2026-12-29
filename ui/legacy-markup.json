@@ -776,13 +776,6 @@
     "path": "static/focus-widgets.js",
     "reason": "Existing button in static/focus-widgets.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/focus-widgets.js:button:ebd43c000ce86152e7ee": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"secondary full\" data-action=\"dashboard-merge\" data-merge-operation=\"expand\" data-merge-widget=\"${m.widgetId}\">",
-    "path": "static/focus-widgets.js",
-    "reason": "Existing button in static/focus-widgets.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/friend-presence.js:button:e8d8e1d0894702a88c63": {
     "count": 1,
     "kind": "button",

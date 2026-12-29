@@ -558,3 +558,9 @@ Validation covers the web and UI checks, tapping both bottom layouts and the day
 The logged RIR keypad places Unsure to the left of Clear in content-sized buttons. Target RIR keeps Clear alone. Tempo and Execution remain available from the number keypad and set options. Core, manual and worker use 20261229-rir-actions-1. Optional viewer 20261219-shared-periods-viewer-1 and help edition 1 continue.
 
 Validation covers the shared web and UI checks, phone and landscape keypad geometry, logged and target effort, advanced controls, and a synthetic offline upgrade from v359. Web schema 8, native schema 6 and saved ratings remain compatible. The operations guide records publication and backup verification. Physical iPhone acceptance is pending.
+
+## v361 · 29 December 2026 · Weekly plan library on Training week
+
+On Today and Training, the widget’s ellipsis opens the weekly plan library as a bottom sheet. Choosing a saved plan updates the widget for the active preset and returns to the dashboard. Automatic follows the first pinned or available plan. Explore adds and selects a catalogue week. Social Activity omits the Social Pro offer. Subscription settings and active Social features retain their existing access.
+
+Core, worker and manual use `20261229-widget-week-library-2`. The optional viewer uses `20261219-shared-periods-viewer-1`. Web schema 8, native schema 6 and existing widget preferences remain compatible. The web and UI gates and disposable Chrome suites covered Today, preset switching, offline plan selection, the library, subscriptions and the Activity feed. A v360 upgrade retained an active workout and synced its queued edit. This source checkpoint precedes publication. The owner operations guide records the deployed revision and backup verification.
