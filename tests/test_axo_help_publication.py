@@ -14,7 +14,7 @@ class HelpPublicationTests(unittest.TestCase):
         bank, data = compile_bank()
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            folder = root / 'axo-help/v1'
+            folder = root / 'axo-help/v2'
             publish(root, bank, data)
             publish(root, bank, data)
             first = (folder / 'latest.json').read_bytes()

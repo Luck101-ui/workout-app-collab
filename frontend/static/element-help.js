@@ -225,10 +225,13 @@ function refresh(){
 }
 function schedule(){if(!scheduled){scheduled=true;queueMicrotask(refresh);}}
 function toggle(force){if(dialog?.open)closeExplanation();active=typeof force==='boolean'?force:!active;refresh();if(!active)focusHelpControl();}
-let guideChat=null,guideStart=null;
+let guideChat=null,guideStart=null,guideRequest=0;
 function showMetricGuide(node,prompt,action){
  const guide=window.WorkoutAxoGuide;
+ guideRequest++;
  const content=dialog.querySelector('.element-help-copy');
+ const submit=content.querySelector('[data-guide-submit]');
+ if(submit)submit.textContent='Ask';
  guide.record(guideChat,node,prompt,action);
  let log=content.querySelector('[data-guide-log]');
  if(log)guide.append(log,guideChat);
@@ -242,12 +245,20 @@ function showMetricGuide(node,prompt,action){
  }
  guide.play(log);
 }
-function submitGuide(){
+async function submitGuide(){
  const field=dialog.querySelector('[data-guide-query]');
  const prompt=field?.value.trim();
  if(!prompt)return;
  const guide=window.WorkoutAxoGuide;
- const node=guide.resolve(prompt,guideChat.guideTrail.at(-1)?.node,true)||guide.root();
+ const request=++guideRequest;
+ let node=guide.resolve(prompt,guideChat.guideTrail.at(-1)?.node,true)||guide.root();
+ if(node.page==='search' && !node.ids.length && prompt.split(/\s+/).length>=3){
+   const button=dialog.querySelector('[data-guide-submit]');
+   button.textContent='Searching…';
+   try{node=await guide.semantic(prompt)||node;}catch{/* Browsing remains available offline before model setup. */}
+   if(button.isConnected && request===guideRequest)button.textContent='Ask';
+   if(request!==guideRequest||!dialog.open||!field.isConnected||field.value.trim()!==prompt)return;
+ }
  field.value='';
  showMetricGuide(node,prompt);
 }

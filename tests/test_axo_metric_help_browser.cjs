@@ -11,7 +11,7 @@ const {chromium}=require('playwright');
 (async()=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'metric-help-'));
   execFileSync('python3',['-B','build_axo_help.py','--publish',dir]);
-  const folder=path.join(dir,'axo-help/v1');
+  const folder=path.join(dir,'axo-help/v2');
   const published=JSON.parse(fs.readFileSync(path.join(folder,'latest.json')));
   const initial=JSON.parse(fs.readFileSync(path.join(folder,'edition-'+published.edition+'.json')));
   const updated=initial.edition+1;
@@ -29,8 +29,8 @@ const {chromium}=require('playwright');
     });
     const errors=[];
     p.on('pageerror',e=>errors.push(e.message));
-    let bank=structuredClone(initial), badDigest=false, offeredContract=1;
-    await ctx.route('**/axo-help/v1/**',async route=>{
+    let bank=structuredClone(initial), badDigest=false, offeredContract=2;
+    await ctx.route('**/axo-help/v2/**',async route=>{
       const bytes=JSON.stringify(bank);
       const meta={contract:offeredContract,edition:bank.edition,sha256:badDigest?'0'.repeat(64):crypto.createHash('sha256').update(bytes).digest('hex')};
       await route.fulfill({contentType:'application/json',body:route.request().url().endsWith('latest.json')?JSON.stringify(meta):bytes});
@@ -149,13 +149,13 @@ const {chromium}=require('playwright');
     await ask('What does RIR mean?');assert.match(await answer(),/revised synthetic/);
     for(const problem of ['digest','contract','broken link','older']){
       const good=structuredClone(bank);
-      bank.edition=problem==='older'?initial.edition:updated+1;badDigest=problem==='digest';offeredContract=problem==='contract'?2:1;
+      bank.edition=problem==='older'?initial.edition:updated+1;badDigest=problem==='digest';offeredContract=problem==='contract'?3:2;
       if(problem==='broken link')bank.featured.push('broken-link');
       await p.evaluate(()=>WorkoutAxoGuide.refresh());
       assert.equal(await p.evaluate(()=>WorkoutAxoGuide.edition()),updated,problem);
-      bank=good;badDigest=false;offeredContract=1;
+      bank=good;badDigest=false;offeredContract=2;
     }
-    await ctx.unroute('**/axo-help/v1/**');
+    await ctx.unroute('**/axo-help/v2/**');
     await ctx.setOffline(true);await p.reload();await ready();await tab('axo');
     await ask('How do I update my app?');assert.match(await answer(),/tap Update App/);
     await ask('What does RIR mean?');assert.match(await answer(),/revised synthetic/);

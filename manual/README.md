@@ -64,7 +64,7 @@ If the generator fails, fix the named source entry or add a justified binding, t
 
 Edit the stable topic in `manual/axo-catalogue.json`. Each topic links to a canonical manual entry for its definition and supplies its location, how-to, missing-data guidance, search terms, related topics and contextual control IDs. The first manual paragraph supplies the definition unless the topic requests additional paragraphs. Reuse an existing topic ID when adding a search phrase. List intentionally shared search terms in `ambiguous` so the guide can ask the user to choose. Tours link to topic IDs. For an app task, use phrases people would type, the exact screen and button labels, short instructions, and a specific reason the option might be missing. Check each task through typing, browsing, a follow-up, a similar but distinct question, and offline reload. Pack any new feature-dependent answers with the release that provides the feature.
 
-Increment the integer help edition for a content change. Contract 1 describes controls and calculations available to clients with this first guide. Changes requiring a new app feature or an incompatible data format need a new client contract and its own channel. Preserve the earlier channel for installed clients. Correct a published edition by releasing a higher edition.
+Increment the integer help edition for a content change. Contract 2 adds answer-specific question examples and an edition-matched search index. Contract 1 remains available to earlier clients. Changes requiring a new app feature or an incompatible data format need a new client contract and its own channel. Preserve the earlier channel for installed clients. Correct a published edition by releasing a higher edition.
 
 Run these commands from the reviewed source. Choose a disposable static directory to rehearse publication. On the Mac mini use the existing service's static directory from the owner operations guide and a clean, pinned checkout.
 
@@ -73,9 +73,17 @@ python3 -B build_axo_help.py --check
 python3 -B build_axo_help.py --publish "$STATIC_ROOT"
 ```
 
-The publisher compiles the answers directly from Markdown and validates the entire catalogue, including manual entries, aliases, related topics, featured questions and tours. It serializes publications, retains each edition, and atomically switches `axo-help/v1/latest.json` after writing the complete edition. The manifest carries the edition number, compatible contract and content digest. Repeating the same publication is safe. A changed payload cannot reuse a published edition number. The client checks the manifest on entry, verifies a newer complete edition, and keeps its last usable copy when a download fails. Only the two static file requests reach the host. Typed questions stay in the guide on the device.
+The publisher compiles the answers directly from Markdown and validates the entire catalogue, including manual entries, aliases, related topics, featured questions and tours. It serializes publications, retains each edition, and atomically switches `axo-help/v2/latest.json` after writing the complete edition. The manifest carries the edition number, compatible contract and content digest. Repeating the same publication is safe. A changed payload cannot reuse a published edition number. The client checks the manifest on entry, verifies a newer complete edition, and keeps its last usable copy when a download fails. Semantic search also loads a matching index and the optional local encoder. Typed questions stay in the guide on the device.
 
 For a new app release, `python3 -B build_axo_help.py --snapshot` regenerates its offline fallback before running the shell build. Routine help publications do not require this step. Validate the hosted manifest and edition against the clean build on localhost and the private HTTPS origin.
+
+### Authoring a guide entry
+
+Use a stable ID for one user goal. Link the source Markdown entry and write the four answers: a short meaning (the opening manual paragraph or an authored shortAnswer), where to find it, how to use it, and what to check when it fails. Add requires for a real prerequisite. Document differences between web and native in the affected answer. Technical detail belongs in the linked manual. Add distinct examples for meaning, where, how and missing. Include spoken phrasing, screen labels and the words someone uses before learning the feature name. Related entries link to further reading. Clarifications name two easily confused goals and the question that separates them. Tours reference the same stable IDs.
+
+For a new edition, increment the edition in the catalogue, run `python3 -B build_axo_help.py --snapshot`, then `node scripts/build_axo_search.cjs` and `python3 -B build_axo_help.py --check`. Commit the new edition directory. Keep prior index directories and the v1 help channel available to older shells. The build verifies route ordering, corpus fingerprint and vector digest. On-device search loads the index by guide edition and verifies the fingerprint and digest before use. A newer native package includes the guide, encoder and matching index for offline use.
+
+Keep independently phrased acceptance questions out of the catalogue. Check correct answers, choices for ambiguity, and explicit misses with `node tests/test_axo_guide_retrieval_browser.cjs`. Review both incorrect direct answers and unexpected clarifications when widening a topic.
 
 ### Metric coverage and calculation owners
 

@@ -684,6 +684,7 @@
         const result=await guide.semantic(text);
         if(turn!==searchTurn||thread!==current||!area?.isConnected)return;
         if(result)node=result;
+        else if(!intent.topic && questionLike)node={page:'search',ids:[]};
       } catch {
         if(turn!==searchTurn||thread!==current||!area?.isConnected)return;
         host.toast('Local guide search is unavailable. You can still browse guide topics.');

@@ -120,6 +120,7 @@
         "tests/test_ui_components.cjs",
         "tests/test_ui_components_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
+        "tests/test_axo_guide_retrieval_browser.cjs",
         "tests/test_axo_voice_browser.cjs",
         "tests/test_ui_app_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",

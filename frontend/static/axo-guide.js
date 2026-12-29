@@ -8,14 +8,26 @@
   const nonempty = value => typeof value==='string' && !!value.trim() && value.length<=8000;
   function validate(bank) {
     const fail = message => { throw Error('Invalid Axo help: '+message); };
-    if(bank?.contract!==1 || !Number.isSafeInteger(bank.edition) || bank.edition<1 ||
+    if(bank?.contract!==2 || !Number.isSafeInteger(bank.edition) || bank.edition<1 ||
         !list(bank.topics) || !bank.topics.length || !list(bank.featured,8) || !list(bank.tours,40)) fail('edition');
+    if(!/^[a-f0-9]{64}$/.test(bank.searchFingerprint)||!list(bank.startQuestions,50)||!bank.startQuestions.every(nonempty)||!list(bank.clarifications,50))fail('guide routes');
+    const examples=new Set();
     const ids=new Set(), contexts=new Set(), questions=new Set(), terms=new Map(), tours=new Set();
     if(!bank.ambiguous || typeof bank.ambiguous!=='object')fail('ambiguity rules');
     for(const t of bank.topics){
       if(!t || !['id','title','group','entry','where','how','missing','answer'].every(k=>nonempty(t[k])) ||
          !/^[a-z][a-z0-9-]*$/.test(t.id) || ids.has(t.id) || questions.has(normalize(t.question||t.title)) ||
          ![t.terms,t.contexts,t.related].every(a=>list(a,80)&&a.every(nonempty)) || !t.terms.length) fail('topic '+t?.id);
+      for(const facet of Object.keys(facets)){
+        const values=t.examples?.[facet];
+        if(!list(values,40)||!values.length||!values.every(nonempty))fail('examples '+t.id);
+        for(const value of values){
+          const phrase=normalize(value);
+          if(examples.has(phrase))fail('duplicate example '+phrase);
+          examples.add(phrase);
+        }
+      }
+      if(t.requires!==undefined&&!nonempty(t.requires))fail('prerequisite '+t.id);
       ids.add(t.id); questions.add(normalize(t.question||t.title));
       for(const phrase of new Set(t.terms.map(normalize))){
         if(!terms.has(phrase))terms.set(phrase,[]);
@@ -34,11 +46,15 @@
       if(!nonempty(tour?.id)||tours.has(tour.id)||!nonempty(tour.title)||!list(tour.steps,30)||!tour.steps.length) fail('walkthrough');
       tours.add(tour.id);links.push(...tour.steps);
     }
+    for(const pair of bank.clarifications){
+      if(!list(pair.ids,2)||pair.ids.length!==2||new Set(pair.ids).size!==2||!nonempty(pair.prompt))fail('clarification');
+      links.push(...pair.ids);
+    }
     if(!links.every(id=>ids.has(id))) fail('broken topic link');
     return bank;
   }
   if(typeof module!=='undefined'){module.exports={validate};return;}
-  const cacheKey='workout.axoHelp.v1', channel='/axo-help/v1/';
+  const cacheKey='workout.axoHelp.v2', channel='/axo-help/v2/';
   let bank=validate(window.WorkoutAxoBank), pending;
   function adopt(candidate){
     validate(candidate);
@@ -50,7 +66,7 @@
     const response=await fetch(channel+'latest.json',options);
     if(!response.ok)return;
     const meta=await response.json();
-    if(meta.contract!==1 || !Number.isSafeInteger(meta.edition) || meta.edition<=bank.edition || !/^[0-9a-f]{64}$/.test(meta.sha256))return;
+    if(meta.contract!==2 || !Number.isSafeInteger(meta.edition) || meta.edition<=bank.edition || !/^[0-9a-f]{64}$/.test(meta.sha256))return;
     const payload=await fetch(channel+'edition-'+meta.edition+'.json',options);
     if(!payload.ok)return;
     const bytes=await payload.arrayBuffer();
@@ -82,6 +98,11 @@
     const {page,branch,group,id,facet}=node;
     const options=[], lines=[];
     let title='What would you like help with?';
+    if(page==='start'){
+      title='Would you like to start a workout or take a quick tour?';
+      options.push(button('Start a workout',read('start-workout','how')),button('Take a quick tour',{page:'tour',tour:'first-workout',step:0}));
+      return {title,lines,options};
+    }
     if(page==='home'){
       for(const [key,label] of Object.entries(branches)) options.push(button(label,{page:'branch',branch:key}));
       return {title,lines,options};
@@ -103,21 +124,29 @@
       const t=topic(id);
       title=t.title;
       lines.push(({meaning:t.answer,where:t.where,how:t.how,missing:t.missing})[facet]||t.answer);
+      if(facet==='how' && t.requires)lines.unshift(t.requires);
       for(const [key,label] of Object.entries(facets))if(key!==facet)options.push(button(label,read(id,key)));
       for(const link of t.related) options.push(button(topic(link).title,read(link)));
       return {title,lines,options,entry:t.entry};
     }else if(page==='search'){
       title=node.ids?.length?'Which one do you mean?':'I couldn’t match that question.';
       if(!node.ids?.length)lines.push('Try the name of a screen or button, or search the app manual.');
-      for(const key of node.ids||[]){const t=topic(key);if(t)options.push(button(t.title,read(key,facet)));}
+      if(node.ids?.length===2){
+        const pair=bank.clarifications.find(item=>item.ids.every(id=>node.ids.includes(id)));
+        if(pair)title=pair.prompt;
+      }
+      for(const key of node.ids||[]){const t=topic(key);if(t)options.push(button(t.title,read(key,node.answers?.[key]||facet)));}
     }else return view(root());
     return {title,lines,options};
   }
   function intent(q){
-    if(/\b(missing|blank|empty|hidden|zero|unavailable|cant|cannot|doesnt|isnt|not showing|no data)\b/.test(q))return 'missing';
+    if(q.includes('empty') && !q.includes('empty workout'))return 'missing';
+    if(/\b(missing|blank|hidden|zero|unavailable|cant|cannot|doesnt|isnt|not showing|no data|wont|disappeared|not appearing|no longer|nothing shows|no points|stopped working)\b/.test(q))return 'missing';
+    if(/^where do i enter it$/.test(q))return 'how';
+    if(/^(where|which screen)\b/.test(q))return 'where';
     if(/\b(enter|log|turn on|enable)\b/.test(q))return 'how';
     if(/\b(where|find|located|location)\b/.test(q))return 'where';
-    if(/\b(how (do|can|to)|can i|enter|log|use|turn on|enable|record it|show me how)\b/.test(q))return 'how';
+    if(/\b(how (do|can|to)|i want to|can i|enter|log|use|turn on|enable|record it|show me how)\b/.test(q))return 'how';
     return 'meaning';
   }
   function resolve(text,current,inside=false){
@@ -125,6 +154,12 @@
     if(!q)return null;
     if(['help me use the app','axo help','app help','all help topics'].includes(q))return root();
     for(const [branch,label] of Object.entries(branches))if(normalize(label)===q)return {page:'branch',branch};
+    if(bank.startQuestions.some(s=>normalize(s)===q))return {page:'start'};
+    for(const t of bank.topics){
+      for(const [facet,questions] of Object.entries(t.examples)){
+        if(questions.some(example=>normalize(example)===q))return read(t.id,facet);
+      }
+    }
     const phrase=' '+q+' ';
     let best=0, ids=[];
     for(const t of bank.topics){
@@ -150,7 +185,8 @@
   }
   async function semantic(text){
     clearTimeout(idleTimer);
-    const active=worker ||= new Worker('/axo-search/minilm-v1/search.js',{type:'module'});
+    const active=worker ||= new Worker('/axo-search/engine-v1/search.js',{type:'module'});
+    const edition=bank.edition, fingerprint=bank.searchFingerprint;
     const request=crypto.randomUUID();
     try {
       const matches=await new Promise((resolve,reject)=>{
@@ -167,13 +203,15 @@
         const timer=setTimeout(error,90000);
         active.addEventListener('message',message);
         active.addEventListener('error',error);
-        active.postMessage({request,question:text});
+        active.postMessage({request,question:text,edition,fingerprint});
       });
-      const ranked=matches.filter(([id])=>topic(id));
-      if(!ranked.length||ranked[0][1]<0.54)return null;
-      const facet=intent(normalize(text));
-      const ids=ranked.filter(([,score])=>score>=0.54 && ranked[0][1]-score<0.075).map(([id])=>id);
-      return ids.length===1?read(ids[0],facet):{page:'search',ids,facet};
+      if(bank.edition!==edition)return null;
+      const ranked=matches.filter(hit=>topic(hit.id)&&Object.hasOwn(facets,hit.facet));
+      if(!ranked.length||ranked[0].score<0.54)return null;
+      const hint=intent(normalize(text));
+      const choices=ranked.filter(hit=>hit.score>=0.54 && ranked[0].score-hit.score<0.075).slice(0,2);
+      const answers=Object.fromEntries(choices.map(hit=>[hit.id,hint==='meaning'?hit.facet:hint]));
+      return choices.length===1?read(choices[0].id,answers[choices[0].id]):{page:'search',ids:choices.map(hit=>hit.id),answers};
     } catch(error){
       releaseWorker();
       throw error;
@@ -216,7 +254,7 @@
     let actions='';
     if(page){
       actions=choices(page.options);
-      if(page.options.length===0)actions+='<a href="'+esc(manualURL)+'" target="_blank" rel="noopener">Search the app manual</a>';
+      if(page.options.length===0)actions+='<a href="'+esc(manualURL+'#search='+encodeURIComponent(turn.prompt))+'" target="_blank" rel="noopener">Search the app manual</a>';
       if(page.entry && window.WorkoutManual?.entries.some(e=>e.id===page.entry))
         actions+='<a href="'+esc(manualURL)+'#'+encodeURIComponent(page.entry)+'" target="_blank" rel="noopener">Read the manual entry</a>';
       if(back)actions+='<nav aria-label="Help navigation">'+control('Back','back')+control('All help topics','home')+'</nav>';

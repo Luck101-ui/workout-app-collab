@@ -1,6 +1,6 @@
 {
-  "contract": 1,
-  "edition": 2,
+  "contract": 2,
+  "edition": 3,
   "featured": [
     "rir",
     "effort",
@@ -26,7 +26,24 @@
         "add-movement",
         "finish-workout"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What is an empty session?"
+        ],
+        "where": [
+          "Where do I begin recording my lifts?"
+        ],
+        "how": [
+          "I want to record my lifts at the gym",
+          "Begin tracking my training session",
+          "Begin tracking a new gym session",
+          "Start recording lifts for this training session"
+        ],
+        "missing": [
+          "I only see resume when I want a new session"
+        ]
+      }
     },
     {
       "id": "add-movement",
@@ -46,7 +63,22 @@
         "create-exercise",
         "reps"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Does adding a movement put it in this session?"
+        ],
+        "where": [
+          "Where is the exercise picker for my session?"
+        ],
+        "how": [
+          "Put another lift into today's session",
+          "Include a lift in the workout I am doing"
+        ],
+        "missing": [
+          "The lift I want isn't in the picker"
+        ]
+      }
     },
     {
       "id": "create-exercise",
@@ -66,7 +98,21 @@
       "related": [
         "add-movement"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What is a custom movement?"
+        ],
+        "where": [
+          "Where is the option for a new library movement?"
+        ],
+        "how": [
+          "My gym has a machine your library doesn't have"
+        ],
+        "missing": [
+          "I searched but there's no create option"
+        ]
+      }
     },
     {
       "id": "finish-workout",
@@ -87,7 +133,21 @@
         "save-template",
         "history-totals"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What happens when I finish logging?"
+        ],
+        "where": [
+          "Where's the button to end this session?"
+        ],
+        "how": [
+          "I'm done lifting how do I close the session?"
+        ],
+        "missing": [
+          "I closed the editor before I could finish"
+        ]
+      }
     },
     {
       "id": "save-template",
@@ -107,7 +167,23 @@
       "related": [
         "choose-template"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What happens to the original if I make a template?"
+        ],
+        "where": [
+          "Where can I turn a completed session into a template?"
+        ],
+        "how": [
+          "Keep this session to repeat it next week",
+          "Reuse the same workout another day"
+        ],
+        "missing": [
+          "The option to save my imported routine is missing"
+        ]
+      },
+      "requires": "Finish the workout first. Imported exercises must be matched before saving the template."
     },
     {
       "id": "choose-template",
@@ -129,7 +205,22 @@
         "save-template",
         "start-workout"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What happens to the saved routine when I start it?"
+        ],
+        "where": [
+          "Where are my saved routines?"
+        ],
+        "how": [
+          "Start training from a routine I already saved"
+        ],
+        "missing": [
+          "I made a template but can't find it in the chooser"
+        ]
+      },
+      "requires": "You need a saved template to start from."
     },
     {
       "id": "add-widget",
@@ -148,7 +239,22 @@
       "related": [
         "navigation"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What can I put on my dashboard?"
+        ],
+        "where": [
+          "Where is the dashboard editor?"
+        ],
+        "how": [
+          "Put another chart on my training dashboard"
+        ],
+        "missing": [
+          "The add widget button disappeared"
+        ]
+      },
+      "shortAnswer": "A widget adds a chart or control to the current Training dashboard preset."
     },
     {
       "id": "navigation",
@@ -173,7 +279,21 @@
         "add-widget",
         "appearance"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What controls the tabs along the bottom?"
+        ],
+        "where": [
+          "Where can I arrange the tabs?"
+        ],
+        "how": [
+          "Change the order of my bottom tabs"
+        ],
+        "missing": [
+          "One of my tabs disappeared"
+        ]
+      }
     },
     {
       "id": "appearance",
@@ -193,7 +313,21 @@
       "related": [
         "navigation"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What changes when I pick a theme?"
+        ],
+        "where": [
+          "Where are the app colours?"
+        ],
+        "how": [
+          "I want the screen to use a different theme"
+        ],
+        "missing": [
+          "Why didn't my accent change?"
+        ]
+      }
     },
     {
       "id": "update-app",
@@ -213,7 +347,21 @@
       "related": [
         "navigation"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does a web app update do?"
+        ],
+        "where": [
+          "Where is the update button?"
+        ],
+        "how": [
+          "Get the latest version on my home screen"
+        ],
+        "missing": [
+          "My home screen app still looks like the old version"
+        ]
+      }
     },
     {
       "id": "rir",
@@ -237,7 +385,21 @@
         "effort"
       ],
       "contexts": [],
-      "question": "What does RIR mean?"
+      "question": "What does RIR mean?",
+      "examples": {
+        "meaning": [
+          "How many more reps could I have done?"
+        ],
+        "where": [
+          "Where can I enter reps left in the tank?"
+        ],
+        "how": [
+          "Record that I had two reps left"
+        ],
+        "missing": [
+          "There is no box for reps in reserve"
+        ]
+      }
     },
     {
       "id": "rpe",
@@ -257,7 +419,21 @@
         "rir",
         "effort-profile"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does a ten on the effort scale mean?"
+        ],
+        "where": [
+          "Where is the exertion rating?"
+        ],
+        "how": [
+          "Log how hard the set felt out of ten"
+        ],
+        "missing": [
+          "My effort box shows reps left instead of exertion"
+        ]
+      }
     },
     {
       "id": "target-effort",
@@ -279,7 +455,22 @@
         "rir",
         "rpe"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Is my planned effort the same as the effort I logged?"
+        ],
+        "where": [
+          "Where do I see the planned effort?"
+        ],
+        "how": [
+          "Compare my target exertion with the actual set"
+        ],
+        "missing": [
+          "Why is the actual effort empty?"
+        ]
+      },
+      "shortAnswer": "Logged effort records how hard the set felt. Target effort is the RPE or RIR you planned for it."
     },
     {
       "id": "reps",
@@ -298,7 +489,21 @@
         "set-types",
         "max-reps"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What counts as one repetition?"
+        ],
+        "where": [
+          "Where do I enter my repetition count?"
+        ],
+        "how": [
+          "Log eight repetitions"
+        ],
+        "missing": [
+          "My set has a time field instead of reps"
+        ]
+      }
     },
     {
       "id": "load",
@@ -320,7 +525,21 @@
         "added",
         "assistance"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does the weight on a set represent?"
+        ],
+        "where": [
+          "Where does the weight I used go?"
+        ],
+        "how": [
+          "Enter the load I lifted"
+        ],
+        "missing": [
+          "There's no weight box for this movement"
+        ]
+      }
     },
     {
       "id": "seconds",
@@ -341,7 +560,21 @@
         "time",
         "duration-record"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does set duration measure?"
+        ],
+        "where": [
+          "Where do I put seconds held?"
+        ],
+        "how": [
+          "Record how long I held a plank"
+        ],
+        "missing": [
+          "My exercise only lets me enter reps"
+        ]
+      }
     },
     {
       "id": "distance",
@@ -361,7 +594,21 @@
         "conditioning",
         "distance-record"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does the distance field track?"
+        ],
+        "where": [
+          "Where can I enter how far I ran?"
+        ],
+        "how": [
+          "Log the length of my run"
+        ],
+        "missing": [
+          "This movement has no distance field"
+        ]
+      }
     },
     {
       "id": "set-types",
@@ -380,7 +627,22 @@
         "basic-sets",
         "profile-sets"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What do the letters beside sets mean?"
+        ],
+        "where": [
+          "Where do I change the kind of set?"
+        ],
+        "how": [
+          "Change the type on this row"
+        ],
+        "missing": [
+          "I want my numbered set back"
+        ]
+      },
+      "shortAnswer": "A normal numbered row is a working set. W marks a warm-up, D a drop set and F a failure set."
     },
     {
       "id": "tempo",
@@ -399,7 +661,21 @@
       "related": [],
       "contexts": [
         "attribute.name.tempo"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What do the tempo digits stand for?"
+        ],
+        "where": [
+          "Where can I find the rep timing controls?"
+        ],
+        "how": [
+          "Log a slow lowering phase"
+        ],
+        "missing": [
+          "I can't see tempo in the set row"
+        ]
+      }
     },
     {
       "id": "rom",
@@ -423,7 +699,21 @@
       "related": [],
       "contexts": [
         "section.execution"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What is range of motion here?"
+        ],
+        "where": [
+          "Where do I record a partial rep?"
+        ],
+        "how": [
+          "Mark the set as partial range"
+        ],
+        "missing": [
+          "I don't see execution on this set"
+        ]
+      }
     },
     {
       "id": "rest",
@@ -442,7 +732,21 @@
       "related": [],
       "contexts": [
         "action.rest-options"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What starts the rest countdown?"
+        ],
+        "where": [
+          "Where is the break timer?"
+        ],
+        "how": [
+          "Set a rest between my sets"
+        ],
+        "missing": [
+          "My countdown doesn't start when I finish a set"
+        ]
+      }
     },
     {
       "id": "estimated",
@@ -473,7 +777,21 @@
         "topic.inline-estimated-1rm",
         "topic.estimated-strength"
       ],
-      "question": "How is estimated 1RM calculated?"
+      "question": "How is estimated 1RM calculated?",
+      "examples": {
+        "meaning": [
+          "What does the estimated strength number represent?"
+        ],
+        "where": [
+          "Where can I see my estimated max?"
+        ],
+        "how": [
+          "Read the estimate from my reps and weight"
+        ],
+        "missing": [
+          "I logged my sets but the max estimate is blank"
+        ]
+      }
     },
     {
       "id": "running-pr",
@@ -494,7 +812,21 @@
         "estimated",
         "record-book"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What is the running best line?"
+        ],
+        "where": [
+          "Where is the record progression chart?"
+        ],
+        "how": [
+          "Read changes in my personal best over time"
+        ],
+        "missing": [
+          "Why didn't my record line go up today?"
+        ]
+      }
     },
     {
       "id": "heaviest",
@@ -512,7 +844,21 @@
       "related": [
         "record-weight"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does the highest weight point mean?"
+        ],
+        "where": [
+          "Where can I find my heaviest set by workout?"
+        ],
+        "how": [
+          "Inspect the top weight behind a point"
+        ],
+        "missing": [
+          "Why is my heaviest set chart empty?"
+        ]
+      }
     },
     {
       "id": "workout-volume",
@@ -536,7 +882,21 @@
       ],
       "contexts": [
         "topic.load-volume-chart"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What does session load volume measure?"
+        ],
+        "where": [
+          "Where can I see volume by workout?"
+        ],
+        "how": [
+          "Read the amount lifted for a session"
+        ],
+        "missing": [
+          "Why is a volume point missing?"
+        ]
+      }
     },
     {
       "id": "max-reps",
@@ -557,7 +917,21 @@
       ],
       "contexts": [
         "topic.reps-chart"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What does the highest rep count show?"
+        ],
+        "where": [
+          "Where are my highest reps by workout?"
+        ],
+        "how": [
+          "Compare my largest set by reps"
+        ],
+        "missing": [
+          "The max reps chart has no points"
+        ]
+      }
     },
     {
       "id": "record-weight",
@@ -573,7 +947,21 @@
       "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Which set counts as my weight record?"
+        ],
+        "where": [
+          "Where is my heaviest weight record?"
+        ],
+        "how": [
+          "Find the set that broke my weight record"
+        ],
+        "missing": [
+          "Why didn't this weight count as a record?"
+        ]
+      }
     },
     {
       "id": "record-volume",
@@ -590,7 +978,21 @@
       "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What is a single set volume record?"
+        ],
+        "where": [
+          "Where is my best set by volume?"
+        ],
+        "how": [
+          "Look up the winning weight times reps set"
+        ],
+        "missing": [
+          "Why didn't that big session break my set volume record?"
+        ]
+      }
     },
     {
       "id": "record-reps",
@@ -606,7 +1008,21 @@
       "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What counts as my repetition record?"
+        ],
+        "where": [
+          "Where is my best set by reps?"
+        ],
+        "how": [
+          "Find the most reps I did in one set"
+        ],
+        "missing": [
+          "Why didn't those repetitions set a record?"
+        ]
+      }
     },
     {
       "id": "assistance",
@@ -622,7 +1038,21 @@
       "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Why is less assistance a record?"
+        ],
+        "where": [
+          "Where is my assisted exercise best?"
+        ],
+        "how": [
+          "Compare my lowest assistance on pullups"
+        ],
+        "missing": [
+          "My assisted lift has no record"
+        ]
+      }
     },
     {
       "id": "added",
@@ -638,7 +1068,21 @@
       "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does added weight mean on a bodyweight lift?"
+        ],
+        "where": [
+          "Where is my best added load?"
+        ],
+        "how": [
+          "Look up my weighted pullup best"
+        ],
+        "missing": [
+          "My bodyweight set has no added load record"
+        ]
+      }
     },
     {
       "id": "distance-record",
@@ -653,7 +1097,21 @@
       "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What counts as a distance best?"
+        ],
+        "where": [
+          "Where is my longest distance record?"
+        ],
+        "how": [
+          "Find my furthest logged distance"
+        ],
+        "missing": [
+          "My longest run did not produce a distance record"
+        ]
+      }
     },
     {
       "id": "duration-record",
@@ -668,7 +1126,21 @@
       "how": "Open the exercise’s records and choose the setups to compare. View Records History shows the completed set and date behind an improvement.",
       "missing": "Finish a comparable non-warm-up set of the matching tracking type. Check the setup selection and any unconfirmed imported units.",
       "related": [],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What counts as a duration best?"
+        ],
+        "where": [
+          "Where is my longest duration record?"
+        ],
+        "how": [
+          "Find the longest time I held a set"
+        ],
+        "missing": [
+          "My timed exercise has no duration record"
+        ]
+      }
     },
     {
       "id": "predicted",
@@ -692,7 +1164,22 @@
         "record-weight"
       ],
       "contexts": [],
-      "paragraphs": 2
+      "paragraphs": 2,
+      "examples": {
+        "meaning": [
+          "What does best at a rep target mean?"
+        ],
+        "where": [
+          "Where are predicted weights for rep targets?"
+        ],
+        "how": [
+          "Read my best at five or more reps"
+        ],
+        "missing": [
+          "Why is my predicted weight blank?"
+        ]
+      },
+      "shortAnswer": "Each row shows your heaviest eligible set at or above a rep target. Predicted loads reverse the estimate to suggest a weight at a chosen rep count."
     },
     {
       "id": "record-book",
@@ -714,7 +1201,22 @@
         "record-weight",
         "predicted"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does the record book include?"
+        ],
+        "where": [
+          "Where are my personal bests?"
+        ],
+        "how": [
+          "Look up my exercise records"
+        ],
+        "missing": [
+          "I haven't got any personal bests showing"
+        ]
+      },
+      "shortAnswer": "The Record book shows up to three chosen exercise records with the result and date."
     },
     {
       "id": "basic-sets",
@@ -734,7 +1236,21 @@
         "profile-sets",
         "muscle-volume"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Which sets count toward basic analytics?"
+        ],
+        "where": [
+          "Where is the eligible set count?"
+        ],
+        "how": [
+          "Check which sets made it into this total"
+        ],
+        "missing": [
+          "Why were some sets left out of analytics?"
+        ]
+      }
     },
     {
       "id": "workouts",
@@ -756,7 +1272,21 @@
       "contexts": [
         "topic.profile-workouts",
         "topic.training-totals"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What is a completed workout count?"
+        ],
+        "where": [
+          "Where can I see how many sessions I finished?"
+        ],
+        "how": [
+          "Count finished training sessions"
+        ],
+        "missing": [
+          "Why didn't my active session count?"
+        ]
+      }
     },
     {
       "id": "time",
@@ -780,7 +1310,21 @@
       "contexts": [
         "topic.profile-minutes",
         "action.history-duration"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What do recorded workout minutes include?"
+        ],
+        "where": [
+          "Where are the hours I spent training?"
+        ],
+        "how": [
+          "Review my recorded training time"
+        ],
+        "missing": [
+          "Why are minutes missing for an imported session?"
+        ]
+      }
     },
     {
       "id": "weekly",
@@ -799,7 +1343,21 @@
         "days",
         "workouts"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does workouts per week mean?"
+        ],
+        "where": [
+          "Where is my weekly session frequency?"
+        ],
+        "how": [
+          "Read how often I trained each week"
+        ],
+        "missing": [
+          "Why is my weekly frequency lower than expected?"
+        ]
+      }
     },
     {
       "id": "days",
@@ -823,7 +1381,21 @@
       "contexts": [
         "topic.activity-calendar",
         "topic.widget-monthly-workouts"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "How are training days counted?"
+        ],
+        "where": [
+          "Where is the number of days I trained?"
+        ],
+        "how": [
+          "Count the separate dates I trained on"
+        ],
+        "missing": [
+          "Two sessions only counted as one day"
+        ]
+      }
     },
     {
       "id": "profile-sets",
@@ -841,7 +1413,21 @@
       "related": [
         "basic-sets"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What counts as a profile working set?"
+        ],
+        "where": [
+          "Where are working sets on my profile?"
+        ],
+        "how": [
+          "Read the profile set total"
+        ],
+        "missing": [
+          "Why are my warmups missing from the profile total?"
+        ]
+      }
     },
     {
       "id": "profile-volume",
@@ -860,7 +1446,22 @@
         "workout-volume",
         "muscle-volume"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does load volume on my profile mean?"
+        ],
+        "where": [
+          "Where is my total lifted volume on my profile?"
+        ],
+        "how": [
+          "Review my profile volume"
+        ],
+        "missing": [
+          "Why does my profile volume look low?"
+        ]
+      },
+      "shortAnswer": "Profile load volume adds weight × reps for eligible completed weighted sets in the selected period."
     },
     {
       "id": "review",
@@ -879,7 +1480,22 @@
       "missing": "A matched increase needs results in both full weeks with the same exercise, reps, confirmed setup, execution, tempo and effort. Unknown dates or units can exclude imported sets.",
       "related": [],
       "contexts": [],
-      "paragraphs": 2
+      "paragraphs": 2,
+      "examples": {
+        "meaning": [
+          "What dates does the weekly review cover?"
+        ],
+        "where": [
+          "Where is last week's review?"
+        ],
+        "how": [
+          "Compare my last two full training weeks"
+        ],
+        "missing": [
+          "Why is a lift missing from the weekly comparison?"
+        ]
+      },
+      "shortAnswer": "Weekly review compares the last complete Monday–Sunday week with the preceding week. The dates at the top tell you which workouts are included."
     },
     {
       "id": "effort",
@@ -906,7 +1522,22 @@
         "effort-profile"
       ],
       "contexts": [],
-      "question": "What does the orange line mean?"
+      "question": "What does the orange line mean?",
+      "examples": {
+        "meaning": [
+          "What does the orange line mean?"
+        ],
+        "where": [
+          "Where is the effort line on the chart?"
+        ],
+        "how": [
+          "Read the effort line next to my working sets"
+        ],
+        "missing": [
+          "Why does my orange effort line have gaps?"
+        ]
+      },
+      "shortAnswer": "The orange line averages rated eligible sets on a 0–10 scale using RPE or 10 − RIR. Unrated and unsure sets do not contribute."
     },
     {
       "id": "effort-profile",
@@ -926,7 +1557,22 @@
       "related": [
         "effort"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What is a rated set?"
+        ],
+        "where": [
+          "Where is my effort coverage?"
+        ],
+        "how": [
+          "Review how often I recorded effort"
+        ],
+        "missing": [
+          "Why are unrated sets missing from effort totals?"
+        ]
+      },
+      "shortAnswer": "Effort coverage tells you how many completed working sets have a rating. RPE and RIR are shown separately."
     },
     {
       "id": "muscle-volume",
@@ -952,7 +1598,22 @@
       ],
       "contexts": [
         "topic.widget-muscle-volume-bars"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What is an indirect set equivalent?"
+        ],
+        "where": [
+          "Where do I see direct and indirect muscle work?"
+        ],
+        "how": [
+          "Compare direct and assisting sets"
+        ],
+        "missing": [
+          "Why does muscle work show half a set?"
+        ]
+      },
+      "shortAnswer": "A direct set contributes 1 set equivalent; an indirect set contributes 0.5. A set counts once per region or group."
     },
     {
       "id": "distribution",
@@ -977,7 +1638,22 @@
       ],
       "contexts": [
         "attribute.basicMappingSource"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What does muscle distribution tell me?"
+        ],
+        "where": [
+          "Where can I see which muscles did the work?"
+        ],
+        "how": [
+          "Review the muscle breakdown"
+        ],
+        "missing": [
+          "Why does my muscle chart leave out an exercise?"
+        ]
+      },
+      "shortAnswer": "Muscle distribution groups recorded training by region, group or target. Blue shows set equivalents: 1 for direct work and 0.5 for indirect work."
     },
     {
       "id": "visual-sets",
@@ -997,7 +1673,21 @@
         "muscle-volume",
         "recovery"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does the shade on the muscle model mean?"
+        ],
+        "where": [
+          "Where is the three dimensional muscle scale?"
+        ],
+        "how": [
+          "Read estimated work on the body model"
+        ],
+        "missing": [
+          "Why is part of my muscle model unshaded?"
+        ]
+      }
     },
     {
       "id": "recovery",
@@ -1021,7 +1711,22 @@
       ],
       "contexts": [
         "setting.anatomyRecoveryHours"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What does the recovery window mean?"
+        ],
+        "where": [
+          "Where is recent work for a muscle?"
+        ],
+        "how": [
+          "Read the recent muscle work window"
+        ],
+        "missing": [
+          "Why does an old session no longer show as recent?"
+        ]
+      },
+      "shortAnswer": "Red shows recent logged involvement fading over the selected recovery window. It is a summary of training history."
     },
     {
       "id": "planned-volume",
@@ -1041,7 +1746,21 @@
         "attribute.plRuleField.volume_min",
         "attribute.plRuleField.volume_max",
         "plan.muscle-rules"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What is a weekly direct set target?"
+        ],
+        "where": [
+          "Where are my planned direct sets?"
+        ],
+        "how": [
+          "Read planned volume for the week"
+        ],
+        "missing": [
+          "Why are there no planned direct sets?"
+        ]
+      }
     },
     {
       "id": "planned-frequency",
@@ -1059,7 +1778,21 @@
       "related": [],
       "contexts": [
         "attribute.plRuleField.frequency"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What is direct training frequency?"
+        ],
+        "where": [
+          "Where are my planned muscle training days?"
+        ],
+        "how": [
+          "Check how many days target a muscle"
+        ],
+        "missing": [
+          "Why does my planned frequency show zero?"
+        ]
+      }
     },
     {
       "id": "spacing",
@@ -1077,7 +1810,21 @@
       "related": [],
       "contexts": [
         "attribute.plRuleField.spacing_hours"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What is the shortest gap between muscle sessions?"
+        ],
+        "where": [
+          "Where can I see time between direct exposures?"
+        ],
+        "how": [
+          "Check spacing for a muscle this week"
+        ],
+        "missing": [
+          "Why is there no shortest interval?"
+        ]
+      }
     },
     {
       "id": "effort-range",
@@ -1096,7 +1843,21 @@
       "contexts": [
         "attribute.plRuleField.effort_min",
         "attribute.plRuleField.effort_max"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What does the phase effort range mean?"
+        ],
+        "where": [
+          "Where is the planned effort range?"
+        ],
+        "how": [
+          "Read effort against my training phase"
+        ],
+        "missing": [
+          "My effort is flagged outside the range"
+        ]
+      }
     },
     {
       "id": "fixed-reps",
@@ -1112,7 +1873,21 @@
       "how": "Choose exercise, setup, exact reps or load, and optional logged effort filter. Inspect a point for its matching sets.",
       "missing": "Different setups, measurement types, or an exact-value mismatch can leave the series empty. Two matching workouts are needed to show a trend.",
       "related": [],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does load at the same reps compare?"
+        ],
+        "where": [
+          "Where is my fixed reps chart?"
+        ],
+        "how": [
+          "Compare weights lifted for the same rep count"
+        ],
+        "missing": [
+          "Why are sets missing from fixed reps?"
+        ]
+      }
     },
     {
       "id": "fixed-load",
@@ -1128,7 +1903,21 @@
       "how": "Choose exercise, setup, exact reps or load, and optional logged effort filter. Inspect a point for its matching sets.",
       "missing": "Different setups, measurement types, or an exact-value mismatch can leave the series empty. Two matching workouts are needed to show a trend.",
       "related": [],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What do reps at the same weight compare?"
+        ],
+        "where": [
+          "Where is my fixed load chart?"
+        ],
+        "how": [
+          "Compare reps at the same weight"
+        ],
+        "missing": [
+          "Why does a heavier set not appear at fixed load?"
+        ]
+      }
     },
     {
       "id": "bodyweight",
@@ -1148,7 +1937,21 @@
       "related": [],
       "contexts": [
         "attribute.name.bodyweight_value"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What does the bodyweight trend show?"
+        ],
+        "where": [
+          "Where is my body weight trend?"
+        ],
+        "how": [
+          "Review my scale weight over time"
+        ],
+        "missing": [
+          "My body weight graph has gaps"
+        ]
+      }
     },
     {
       "id": "circumference",
@@ -1169,7 +1972,22 @@
       "how": "In Body measurements, choose the site, log a value in your displayed units, then compare the latest measurement with the first for that site.",
       "missing": "Check that the widget is on the current dashboard preset and that the selected period contains an entry.",
       "related": [],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does a circumference trend track?"
+        ],
+        "where": [
+          "Where do I see my waist measurements?"
+        ],
+        "how": [
+          "Review changes in a tape measurement"
+        ],
+        "missing": [
+          "My circumference chart is blank"
+        ]
+      },
+      "shortAnswer": "Circumference tracks tape measurements such as waist, thigh or upper arm over time."
     },
     {
       "id": "conditioning",
@@ -1190,7 +2008,22 @@
         "distance",
         "seconds"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What is counted as conditioning work?"
+        ],
+        "where": [
+          "Where is my cardio distance and time?"
+        ],
+        "how": [
+          "Review conditioning minutes"
+        ],
+        "missing": [
+          "Why are my conditioning totals incomplete?"
+        ]
+      },
+      "shortAnswer": "Conditioning summarizes completed timed sets over four calendar weeks. The default view uses exercises classified as cardio."
     },
     {
       "id": "macros",
@@ -1211,7 +2044,22 @@
       "related": [
         "energy"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What are protein carbs and fat in the food log?"
+        ],
+        "where": [
+          "Where is my macro breakdown?"
+        ],
+        "how": [
+          "Read my food macros"
+        ],
+        "missing": [
+          "Why are some macros blank?"
+        ]
+      },
+      "shortAnswer": "The Macros widget shows logged food energy alongside protein, carbohydrate and fat."
     },
     {
       "id": "energy",
@@ -1233,7 +2081,21 @@
       ],
       "contexts": [
         "attribute.name.calories"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What's the difference between kcal and kilojoules?"
+        ],
+        "where": [
+          "Where can I see food energy?"
+        ],
+        "how": [
+          "Read my food energy total"
+        ],
+        "missing": [
+          "Why is the food energy total empty?"
+        ]
+      }
     },
     {
       "id": "checkin",
@@ -1252,7 +2114,21 @@
       "related": [],
       "contexts": [
         "topic.widget-training-checkin"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What are training check-in ratings?"
+        ],
+        "where": [
+          "Where is my sleep and soreness history?"
+        ],
+        "how": [
+          "Read my check-in scores"
+        ],
+        "missing": [
+          "Why is a day missing from check-ins?"
+        ]
+      }
     },
     {
       "id": "strength-change",
@@ -1272,7 +2148,21 @@
         "estimated",
         "comparable"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does a change in estimated max compare?"
+        ],
+        "where": [
+          "Where is the change in strength estimate?"
+        ],
+        "how": [
+          "Compare two estimated max values"
+        ],
+        "missing": [
+          "Why is there no change in estimated strength?"
+        ]
+      }
     },
     {
       "id": "comparable",
@@ -1290,7 +2180,21 @@
         "heaviest",
         "strength-change"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What makes a workout comparable?"
+        ],
+        "where": [
+          "Where can I see the comparable session count?"
+        ],
+        "how": [
+          "Check which sessions qualify for comparison"
+        ],
+        "missing": [
+          "Why do comparable workouts outnumber max estimates?"
+        ]
+      }
     },
     {
       "id": "mapped",
@@ -1312,7 +2216,21 @@
       ],
       "contexts": [
         "action.mapping-review-volume"
-      ]
+      ],
+      "examples": {
+        "meaning": [
+          "What does reviewed muscle volume mean?"
+        ],
+        "where": [
+          "Where are the sets with reviewed muscle mappings?"
+        ],
+        "how": [
+          "Check mapped muscle work"
+        ],
+        "missing": [
+          "Why are some sets classified as unmapped?"
+        ]
+      }
     },
     {
       "id": "broad-roles",
@@ -1331,7 +2249,21 @@
         "mapped",
         "planned-volume"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What is an assisting muscle set?"
+        ],
+        "where": [
+          "Where is weekly work by muscle role?"
+        ],
+        "how": [
+          "Compare main and assisting muscle sets"
+        ],
+        "missing": [
+          "Why does the role total look different?"
+        ]
+      }
     },
     {
       "id": "goal-progress",
@@ -1350,7 +2282,21 @@
         "record-weight",
         "workouts"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does my goal percentage represent?"
+        ],
+        "where": [
+          "Where is my goal progress?"
+        ],
+        "how": [
+          "Review how far I am from my target"
+        ],
+        "missing": [
+          "Why does my goal show no progress?"
+        ]
+      }
     },
     {
       "id": "history-totals",
@@ -1372,7 +2318,21 @@
         "profile-volume",
         "basic-sets"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What are the totals at the top of a workout?"
+        ],
+        "where": [
+          "Where is the volume summary for a finished session?"
+        ],
+        "how": [
+          "Read the working set total in History"
+        ],
+        "missing": [
+          "Why is the exercise row count different from working sets?"
+        ]
+      }
     },
     {
       "id": "social-record",
@@ -1391,7 +2351,21 @@
         "record-weight",
         "running-pr"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What counts as a shared workout record?"
+        ],
+        "where": [
+          "Where are records in a social post?"
+        ],
+        "how": [
+          "Read the trophy count on a workout post"
+        ],
+        "missing": [
+          "Why are no records shown on a shared workout?"
+        ]
+      }
     },
     {
       "id": "warmup",
@@ -1414,7 +2388,21 @@
         "set-types",
         "basic-sets"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does W on my set mean?"
+        ],
+        "where": [
+          "Where is the warmup option?"
+        ],
+        "how": [
+          "Tag this as a warmup set"
+        ],
+        "missing": [
+          "My warmup isn't in the working set count"
+        ]
+      }
     },
     {
       "id": "drop",
@@ -1436,7 +2424,21 @@
         "set-types",
         "basic-sets"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does D beside a set mean?"
+        ],
+        "where": [
+          "Where is the drop set option?"
+        ],
+        "how": [
+          "Mark a set as a drop set"
+        ],
+        "missing": [
+          "How do I get rid of the D on this set?"
+        ]
+      }
     },
     {
       "id": "failure",
@@ -1457,7 +2459,342 @@
         "set-types",
         "basic-sets"
       ],
-      "contexts": []
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does F on a set mean?"
+        ],
+        "where": [
+          "Where is the failure set option?"
+        ],
+        "how": [
+          "Tag my set as taken to failure"
+        ],
+        "missing": [
+          "How do I undo a failure set marker?"
+        ]
+      }
+    },
+    {
+      "id": "log-set",
+      "title": "Log a completed set",
+      "group": "Logging a set",
+      "entry": "action.toggle-set",
+      "terms": [
+        "complete a set",
+        "mark a set done",
+        "log a set",
+        "check off a set",
+        "tick off a set",
+        "check off my set"
+      ],
+      "shortAnswer": "Enter the results for the set and tap its checkmark.",
+      "where": "Open an active workout. The checkmark is on the set row.",
+      "how": "Enter the reps and any required weight, time or distance, then tap the checkmark. Tap it again to unmark the set.",
+      "missing": "Check that the required fields contain valid values and that you are editing an active workout.",
+      "related": [
+        "add-set",
+        "reps",
+        "load"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does the tick on a set do?"
+        ],
+        "where": [
+          "Where's the checkmark for the set?"
+        ],
+        "how": [
+          "Tick off the reps I just finished"
+        ],
+        "missing": [
+          "The checkmark won't let me complete this row"
+        ]
+      },
+      "requires": "Use an active workout with at least one exercise."
+    },
+    {
+      "id": "add-set",
+      "title": "Add another set",
+      "group": "Logging a set",
+      "entry": "action.add-set",
+      "terms": [
+        "add a set",
+        "another set row"
+      ],
+      "shortAnswer": "Add a row when you do another set of the same movement.",
+      "where": "Open the exercise card in the workout editor and look below its set rows.",
+      "how": "Choose Add set on the exercise card. Fill in the new row and mark it complete after the set.",
+      "missing": "If you are viewing a completed workout in History, its summary is read-only. Open workout options to edit a correction.",
+      "related": [
+        "log-set",
+        "edit-history"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What is a set row?"
+        ],
+        "where": [
+          "Where's the plus for one more set?"
+        ],
+        "how": [
+          "Give me another row for the same lift"
+        ],
+        "missing": [
+          "I can't add a set from the workout summary"
+        ]
+      }
+    },
+    {
+      "id": "resume-session",
+      "title": "Return to an active workout",
+      "group": "Workouts and exercises",
+      "entry": "action.resume",
+      "terms": [
+        "resume my session",
+        "return to workout"
+      ],
+      "shortAnswer": "Resume returns to the workout already in progress.",
+      "where": "Look above the bottom tabs for Resume workout, or open Training.",
+      "how": "Tap the floating shortcut or slim Resume workout bar to reopen the editor.",
+      "missing": "The shortcut appears only while a workout is active and the editor is closed. Check History if you already finished.",
+      "related": [
+        "past-session",
+        "start-workout"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Is the timer running while I'm browsing?"
+        ],
+        "where": [
+          "Where did my active session go?"
+        ],
+        "how": [
+          "Get back into the workout I left open"
+        ],
+        "missing": [
+          "The resume shortcut isn't on screen"
+        ]
+      }
+    },
+    {
+      "id": "past-session",
+      "title": "Find a previous workout",
+      "group": "Workouts and exercises",
+      "entry": "action.open-session",
+      "terms": [
+        "past workout",
+        "workout history",
+        "previous workout details"
+      ],
+      "shortAnswer": "Open History and tap a completed workout to see its exercises and recorded sets.",
+      "where": "History lists completed workouts by month. Tap the card for the date you want.",
+      "how": "Open the workout card and read the recorded weights and reps underneath the exercise.",
+      "missing": "An unfinished workout is still in Resume workout. If History is hidden, check Settings → Navigation & layout.",
+      "related": [
+        "edit-history",
+        "history-totals",
+        "resume-session"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What's in an old session card?"
+        ],
+        "where": [
+          "Where can I see what I lifted last time?",
+          "Where do I look to see the sets from my last session?",
+          "Where is the list of workouts I did earlier this week?",
+          "Show me the reps and weights from my previous workout"
+        ],
+        "how": [
+          "Look up my weights and reps from yesterday"
+        ],
+        "missing": [
+          "I finished training but can't find the workout in my list"
+        ]
+      }
+    },
+    {
+      "id": "edit-history",
+      "title": "Correct a finished workout",
+      "group": "Workouts and exercises",
+      "entry": "action.history-edit",
+      "terms": [
+        "edit a finished workout",
+        "correct a workout"
+      ],
+      "shortAnswer": "Use the completed workout’s options to correct its saved details.",
+      "where": "Open History and find the workout’s options menu.",
+      "how": "Choose the option to edit the workout, correct the entry, and save the changes.",
+      "missing": "Tapping the card opens a read-only summary. Open its workout actions to edit instead.",
+      "related": [
+        "past-session",
+        "log-set"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Can a saved session be corrected?"
+        ],
+        "where": [
+          "Where do I fix an old workout?"
+        ],
+        "how": [
+          "I entered the wrong reps in yesterday's session"
+        ],
+        "missing": [
+          "My old workout opens but I can't type in it"
+        ]
+      },
+      "requires": "Choose a completed workout."
+    },
+    {
+      "id": "text-size",
+      "title": "Make text easier to read",
+      "group": "App settings",
+      "entry": "setting.textSize",
+      "terms": [
+        "text size",
+        "larger text",
+        "bigger font"
+      ],
+      "shortAnswer": "Text size adjusts lettering across the app.",
+      "where": "Open Settings and find Accessibility → Text size.",
+      "how": "Increase Text size and check a workout row to see how it fits.",
+      "missing": "Changing the font or theme alone does not set the text scale. Look for Text size under Accessibility.",
+      "related": [
+        "appearance",
+        "navigation"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does text scale change?"
+        ],
+        "where": [
+          "Where do I adjust the size of the letters?"
+        ],
+        "how": [
+          "Make the words bigger so I can read them"
+        ],
+        "missing": [
+          "I changed the font but the writing is still tiny"
+        ]
+      }
+    },
+    {
+      "id": "measurement-units",
+      "title": "Change pounds or kilograms",
+      "group": "App settings",
+      "entry": "setting.unitSystem",
+      "terms": [
+        "change units",
+        "measurement units",
+        "switch to pounds",
+        "kilograms to pounds",
+        "pounds to kilograms",
+        "kg to lb",
+        "lb to kg",
+        "metric to imperial",
+        "imperial to metric"
+      ],
+      "shortAnswer": "Choose metric or imperial for workout entry, history and charts.",
+      "where": "Open Settings → Workout settings → Measurement units.",
+      "how": "Select Imperial for pounds and miles, or Metric for kilograms and kilometres.",
+      "missing": "If an equipment marking still looks different, check its recorded unit. Equipment markings retain their own units.",
+      "related": [
+        "load",
+        "distance"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What units are used for weight and distance?"
+        ],
+        "where": [
+          "Where is the pounds setting?"
+        ],
+        "how": [
+          "I lift in pounds instead of kilos"
+        ],
+        "missing": [
+          "Why is the plate label still in kilograms?"
+        ]
+      }
+    },
+    {
+      "id": "sync-changes",
+      "title": "Understand pending sync changes",
+      "group": "Data and devices",
+      "entry": "action.sync-now",
+      "terms": [
+        "pending changes",
+        "sync now",
+        "sync workout"
+      ],
+      "shortAnswer": "Pending entries are saved on this device until sync with the configured server succeeds.",
+      "where": "Look in Settings → Data & sync.",
+      "how": "Reconnect to the private server, open Data & sync, and use Sync Now when available.",
+      "missing": "Check your connection. In Workout Local, enabling the sync preference alone does not configure a server. Keep the device’s saved data while changes are pending.",
+      "related": [
+        "update-app",
+        "past-session"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What does waiting to sync mean?"
+        ],
+        "where": [
+          "Where is the manual sync control?"
+        ],
+        "how": [
+          "Send my queued changes when I reconnect"
+        ],
+        "missing": [
+          "I switched on sync but my phone still says pending"
+        ]
+      },
+      "requires": "Sync needs a configured connection to the private server."
+    },
+    {
+      "id": "dictate",
+      "title": "Dictate a question to Axo",
+      "group": "Data and devices",
+      "entry": "screen.axo",
+      "terms": [
+        "voice dictation",
+        "dictate a question",
+        "microphone permission"
+      ],
+      "shortAnswer": "Tap the microphone in Axo to prepare English dictation. Speech becomes an editable draft.",
+      "where": "The microphone is beside Send in the Axo message field.",
+      "how": "On the web, tap again to load the voice pack online. After Voice ready, tap to speak and again to stop. Review the draft before tapping Send.",
+      "missing": "If permission is off, allow microphone access for the site. For a first download, reconnect and retry. You can still type.",
+      "related": [
+        "sync-changes",
+        "update-app"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Does voice input send my message automatically?"
+        ],
+        "where": [
+          "Where is the mic for asking Axo?"
+        ],
+        "how": [
+          "Speak my question instead of typing"
+        ],
+        "missing": [
+          "Axo can't hear me when I press the mic"
+        ]
+      },
+      "requires": "Allow microphone access. On the web, complete the first voice download while online."
     }
   ],
   "tours": [
@@ -1467,8 +2804,10 @@
       "steps": [
         "start-workout",
         "add-movement",
-        "reps",
-        "finish-workout"
+        "log-set",
+        "finish-workout",
+        "past-session",
+        "save-template"
       ]
     },
     {
@@ -1521,5 +2860,46 @@
       "add-movement",
       "create-exercise"
     ]
-  }
+  },
+  "startQuestions": [
+    "where can i start",
+    "where do i start",
+    "where should i start",
+    "where can i begin",
+    "where do i begin",
+    "how do i get started",
+    "im new here",
+    "how do i start",
+    "getting started"
+  ],
+  "clarifications": [
+    {
+      "ids": [
+        "add-movement",
+        "create-exercise"
+      ],
+      "prompt": "Which one do you mean: add a movement to this session, or create an exercise for your library?"
+    },
+    {
+      "ids": [
+        "save-template",
+        "choose-template"
+      ],
+      "prompt": "Are you saving this workout to repeat later, or starting from one you already saved?"
+    },
+    {
+      "ids": [
+        "past-session",
+        "edit-history"
+      ],
+      "prompt": "Do you want to read the saved workout or correct a result?"
+    },
+    {
+      "ids": [
+        "add-set",
+        "log-set"
+      ],
+      "prompt": "Do you need another row, or do you want to mark this set complete?"
+    }
+  ]
 }

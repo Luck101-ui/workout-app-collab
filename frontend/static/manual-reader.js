@@ -34,6 +34,11 @@ function renderEntry(moveFocus=false){
  if(id==='entry'){if(moveFocus)article.focus();return;}
  selected=id;
  const entry=byId.get(id);article.replaceChildren();
+ if(location.hash.startsWith('#search=')){
+   search.value=id.slice(7);
+   id='';
+   renderIndex();
+ }
  if(!id){article.append(make('h2','Choose a function'),make('p','Browse the index or search for a name or action. Each explanation has its own link, so you can bookmark it for later.'));document.title='Workout manual';}
  else if(!entry){article.append(make('h2','Function not found'),make('p','This link does not match an entry in this manual version. Search the index to find the current instructions.'));document.title='Function not found — Workout manual';}
  else{

@@ -413,6 +413,7 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
+        "static/axo-bank.js",
         "static/planner-ui.js",
         "static/set-keypad.css",
         "static/set-keypad.js",
@@ -4500,6 +4501,7 @@
       "references": [
         "static/axo-bank.js",
         "static/axo-guide.js",
+        "static/axo-search/engine-v1/search.js",
         "static/manual.css",
         "static/manual.html"
       ]
@@ -5029,6 +5031,7 @@
         "static/app.js",
         "static/axo-dictation.js",
         "static/axo-guide.js",
+        "static/axo-search/engine-v1/search.js",
         "static/axo-search/minilm-v1/search.js",
         "static/axo-voice/whisper-v1/transcribe.js",
         "static/contact-photos.js",
@@ -8762,6 +8765,7 @@
         "static/app.js",
         "static/ask-axo.js",
         "static/axo-replies.js",
+        "static/axo-search/engine-v1/search.js",
         "static/axo-search/minilm-v1/search.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.js",
@@ -14648,6 +14652,7 @@
         "static/app.js",
         "static/ask-axo.js",
         "static/axo-bank.js",
+        "static/axo-search/engine-v1/search.js",
         "static/axo-search/minilm-v1/search.js",
         "static/classification.js",
         "static/contact-photos.js",
@@ -14724,6 +14729,7 @@
         "static/app.js",
         "static/ask-axo.css",
         "static/ask-axo.js",
+        "static/axo-bank.js",
         "static/axo-dictation.js",
         "static/axo-guide.js",
         "static/chat-viewport.js",
@@ -17451,6 +17457,7 @@
       ],
       "owner": "ui.utility",
       "references": [
+        "static/axo-bank.js",
         "static/style.css"
       ]
     },
@@ -17491,6 +17498,7 @@
       ],
       "owner": "ui.utility",
       "references": [
+        "static/axo-bank.js",
         "static/dashboard.js",
         "static/group-proposals.js",
         "static/profile-ui.js",
@@ -19844,6 +19852,7 @@
         "tests/test_ui_components.cjs",
         "tests/test_ui_components_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
+        "tests/test_axo_guide_retrieval_browser.cjs",
         "tests/test_axo_voice_browser.cjs",
         "tests/test_ui_app_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
@@ -20250,6 +20259,7 @@
         "static/app.js",
         "static/ask-axo.css",
         "static/ask-axo.js",
+        "static/axo-bank.js",
         "static/axo-dictation.js",
         "static/axo-drawer.js",
         "static/axo-guide.js",
@@ -20600,6 +20610,7 @@
         "static/axo-guide.js",
         "static/axo-language.js",
         "static/axo-replies.js",
+        "static/axo-search/engine-v1/search.js",
         "static/axo-search/minilm-v1/search.js",
         "static/axo-voice/whisper-v1/transcribe.js",
         "static/chat-viewport.js",
