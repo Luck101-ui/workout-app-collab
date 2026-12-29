@@ -1,12 +1,220 @@
 {
   "contract": 1,
-  "edition": 1,
+  "edition": 2,
   "featured": [
     "rir",
     "effort",
     "estimated"
   ],
   "topics": [
+    {
+      "id": "start-workout",
+      "title": "Start a workout",
+      "group": "Workouts and exercises",
+      "entry": "action.start-empty",
+      "terms": [
+        "start a workout",
+        "start my workout",
+        "start an empty workout",
+        "log a workout",
+        "start a session"
+      ],
+      "where": "Training → Start Workout.",
+      "how": "Open Training and tap Start Workout. Use Add exercises to choose the movements you want to log.",
+      "missing": "If a session is already running, use Resume workout above the tabs to return to it.",
+      "related": [
+        "add-movement",
+        "finish-workout"
+      ],
+      "contexts": []
+    },
+    {
+      "id": "add-movement",
+      "title": "Add an exercise to a workout",
+      "group": "Workouts and exercises",
+      "entry": "action.add-exercises",
+      "terms": [
+        "add an exercise",
+        "add exercises",
+        "add a movement",
+        "add an exercise to my workout"
+      ],
+      "where": "Open the workout or template editor and choose Add exercises.",
+      "how": "Tap Add exercises, search for the movement, select it, then tap Add. You can select several before tapping Add.",
+      "missing": "Clear the picker’s filters and check the spelling. If the movement is outside your library, create an exercise first.",
+      "related": [
+        "create-exercise",
+        "reps"
+      ],
+      "contexts": []
+    },
+    {
+      "id": "create-exercise",
+      "title": "Create a custom exercise",
+      "group": "Workouts and exercises",
+      "entry": "action.new-exercise",
+      "terms": [
+        "create an exercise",
+        "add an exercise",
+        "custom exercise",
+        "create a movement",
+        "make my own exercise"
+      ],
+      "where": "Exercises → Exercise Library → Search.",
+      "how": "Search the library for the name. If nothing matches, tap Create exercise, fill in its details, then save.",
+      "missing": "The search shortcut appears when the library has no matches. Open Exercise Library from the Exercises title menu and search for the new name.",
+      "related": [
+        "add-movement"
+      ],
+      "contexts": []
+    },
+    {
+      "id": "finish-workout",
+      "title": "Finish a workout",
+      "group": "Workouts and exercises",
+      "entry": "action.finish-prompt",
+      "terms": [
+        "finish a workout",
+        "finish my workout",
+        "end a workout",
+        "end my workout",
+        "save my workout"
+      ],
+      "where": "Active workout → Finish.",
+      "how": "Open the active workout, check your completed sets, tap Finish and confirm. Open History to review the session.",
+      "missing": "If the editor is closed, tap Resume workout above the tabs. Completed workouts appear in History.",
+      "related": [
+        "save-template",
+        "history-totals"
+      ],
+      "contexts": []
+    },
+    {
+      "id": "save-template",
+      "title": "Reuse a completed workout",
+      "group": "Workouts and exercises",
+      "entry": "action.history-template",
+      "terms": [
+        "save a workout as a template",
+        "save as a template",
+        "save a template",
+        "reuse a workout",
+        "turn a workout into a template"
+      ],
+      "where": "History → completed workout → workout options.",
+      "how": "Open the completed workout in History. In its options choose Save as Template. Find the saved copy in My Templates.",
+      "missing": "Enable Templates in Settings → Features and finish the workout first. For an imported workout, resolve unmatched exercises before saving the template.",
+      "related": [
+        "choose-template"
+      ],
+      "contexts": []
+    },
+    {
+      "id": "choose-template",
+      "title": "Start from a template",
+      "group": "Workouts and exercises",
+      "entry": "action.quick-templates",
+      "terms": [
+        "choose a template",
+        "start from a template",
+        "start a workout from a template",
+        "use a template",
+        "find my templates",
+        "my templates"
+      ],
+      "where": "Training → Choose a Template → My Templates.",
+      "how": "Open Choose a Template, preview a saved template, then tap its Start Workout button.",
+      "missing": "Expand My Templates and any folders. If the list is empty, create a template or save one from a completed workout.",
+      "related": [
+        "save-template",
+        "start-workout"
+      ],
+      "contexts": []
+    },
+    {
+      "id": "add-widget",
+      "title": "Add a dashboard widget",
+      "group": "Making the app yours",
+      "entry": "action.dashboard-browser-add",
+      "terms": [
+        "add a widget",
+        "add widgets",
+        "add a dashboard widget",
+        "widget library"
+      ],
+      "where": "Training dashboard → sliders at the top left → plus.",
+      "how": "Tap the sliders to edit the dashboard. Tap the plus, choose a widget and add it. Tap Done when you finish arranging the dashboard.",
+      "missing": "For a plugin widget, check Settings → Features → the plugin → Show in widget library. Already-added widgets offer Manage.",
+      "related": [
+        "navigation"
+      ],
+      "contexts": []
+    },
+    {
+      "id": "navigation",
+      "title": "Arrange the tabs",
+      "group": "Making the app yours",
+      "entry": "section.layout",
+      "terms": [
+        "reorder my tabs",
+        "reorder tabs",
+        "change the tab order",
+        "move the tabs",
+        "hidden tab",
+        "show a tab",
+        "hide a tab",
+        "bottom tabs",
+        "starting tab"
+      ],
+      "where": "Settings → Navigation & layout.",
+      "how": "Open Navigation & layout to choose the visible tabs. Drag a six-dot handle or use the arrows to put the tabs in order.",
+      "missing": "Look in Navigation & layout for hidden tabs. Training views have their own list on the same settings page.",
+      "related": [
+        "add-widget",
+        "appearance"
+      ],
+      "contexts": []
+    },
+    {
+      "id": "appearance",
+      "title": "Change the theme",
+      "group": "Making the app yours",
+      "entry": "setting.theme",
+      "terms": [
+        "change my theme",
+        "change the theme",
+        "change themes",
+        "app theme",
+        "change the appearance"
+      ],
+      "where": "Settings → Appearance → Theme.",
+      "how": "Open Settings, choose Appearance, then choose a theme.",
+      "missing": "Look for Theme under Appearance. The Typewriter and Axo themes use their own accent.",
+      "related": [
+        "navigation"
+      ],
+      "contexts": []
+    },
+    {
+      "id": "update-app",
+      "title": "Update the web app",
+      "group": "Making the app yours",
+      "entry": "action.check-app-update",
+      "terms": [
+        "update the app",
+        "update my app",
+        "update app",
+        "app update",
+        "check for updates"
+      ],
+      "where": "Settings → Data & sync → Update App in the web app.",
+      "how": "Open Data & sync in Settings and tap Update App. Keep the app connected while it downloads the release.",
+      "missing": "If the download fails, reconnect to the private server and tap Update App again. Older releases may show it under About & support.",
+      "related": [
+        "navigation"
+      ],
+      "contexts": []
+    },
     {
       "id": "rir",
       "title": "Reps in reserve (RIR)",
@@ -1254,6 +1462,16 @@
   ],
   "tours": [
     {
+      "id": "first-workout",
+      "title": "Log your first workout",
+      "steps": [
+        "start-workout",
+        "add-movement",
+        "reps",
+        "finish-workout"
+      ]
+    },
+    {
       "title": "Read a logged set",
       "steps": [
         "load",
@@ -1298,6 +1516,10 @@
     "working sets": [
       "basic-sets",
       "profile-sets"
+    ],
+    "add an exercise": [
+      "add-movement",
+      "create-exercise"
     ]
   }
 }

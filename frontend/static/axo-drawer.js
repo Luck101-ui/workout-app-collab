@@ -77,11 +77,14 @@
       const ids=mode==='delete-selected'?[...selected]:[t.id];
       const rename=mode==='rename',deleting=mode==='delete'||mode==='delete-selected';
       const label=rename?'Rename conversation':deleting?(ids.length===1?'Delete conversation?':`Delete ${ids.length} conversations?`):'Conversation options';
-      const actions=rename?`<input aria-label="Conversation name" maxlength="100" value="${esc(title(t))}">${control('apply','Save')}`:
+      const actions=rename?`<input aria-label="Conversation name" maxlength="100" value="${esc(title(t))}">${control('apply','Save','','primary')}`:
         deleting?`<p>${ids.length===1?'This conversation':`These ${ids.length} conversations`} will be removed from this profile on this device.</p>${control('remove','Delete','','danger')}`:
-        control('select','Select chats')+control('pin',t.pinned?'Unpin':'Pin')+control('rename','Rename')+control('delete','Delete','','danger');
+        '<div class="action-list">'+[
+          ['select','check','Select chats'],['pin','pin',t.pinned?'Unpin':'Pin'],
+          ['rename','edit','Rename'],['delete','trash','Delete']
+        ].map(([kind,symbol,text])=>control(kind,icon(symbol)+'<span>'+text+'</span>','','text')).join('')+'</div>';
       panel.insertAdjacentHTML('beforeend',window.WorkoutUI.sheet({variant:'quick',nativeDialog:true,
-        className:'ask-menu',title:label,body:actions+control('cancel','Cancel')}));
+        className:'ask-menu',title:label,body:actions+control('cancel','Cancel','','secondary')}));
       const menu=panel.querySelector('dialog');
       const name=menu.querySelector('input');
       function done(){

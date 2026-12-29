@@ -630,3 +630,9 @@ Core, manual and worker use `20261229-darker-activity-1`. Optional viewer `20261
 Full-width Activity posts use the shared History card surface and rounded corners. Dashboard widget spacing separates posts. The stats row uses neutral icons with no divider below it. Tap the exercise overview to open workout details. Longer lists retain the extra exercise count. Attached photos remain on the second page.
 
 Core, worker and manual use `20261229-activity-surface-1`. Optional viewer `20261219-shared-periods-viewer-1`, web schema 8 and native schema 6 stay compatible. The web and UI gates and disposable Activity suite passed, including eight light/dark layouts, shared surface and spacing comparisons, overview navigation, actual touch swipes and offline use. A v371 upgrade retained an active workout and synced a queued edit. This checkpoint precedes publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v373 · 29 December 2026 · Axo conversations and app-task guidance
+
+Conversation options use grouped icon rows and themed confirmation controls. The active-workout welcome shows Help me use the app. The help menu opens with four choices. Help edition 2 adds ten app tasks and a first-workout walkthrough. Typed questions and taps use the same offline answers, locations, follow-ups and manual entries.
+
+Core, worker and manual use `20261229-axo-app-help-3`. Viewer `20261219-shared-periods-viewer-1`, web schema 8, native schema 6, chat storage and help contract 1 remain compatible. Web, UI and Axo browser checks covered selection, confirmation, drafts, topic ambiguity, follow-ups, scrolling and offline answers. A disposable v372 upgrade retained the active workout, saved chat and queued edit through sync. This source checkpoint precedes web publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.

@@ -234,7 +234,7 @@ function showMetricGuide(node,prompt,action){
  if(log)guide.append(log,guideChat);
  else{
    content.innerHTML=guide.transcript(guideChat)+
-     '<label>Ask Axo about a metric<input data-guide-query maxlength="600" enterkeyhint="send"></label>'+
+     '<label>Ask Axo a question<input data-guide-query maxlength="600" enterkeyhint="send"></label>'+
      window.WorkoutUI.button({action:'ask-axo',html:'Ask',variant:'secondary',attributes:'data-guide-submit'});
    log=content.querySelector('[data-guide-log]');
    log.setAttribute('aria-live','polite');

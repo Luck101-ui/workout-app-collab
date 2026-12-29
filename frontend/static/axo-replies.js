@@ -44,6 +44,9 @@
     controls.forEach(el=>el.hidden=true);
     segments.forEach(s=>s.node.data='');
     blocks.forEach(el=>el.hidden=true);
+    // Collapsing the previous choices and the full reply can clamp scrollTop.
+    // Measure that layout before detecting a reader scrolling back.
+    lastTop=scroll.scrollTop;
     let index=0,offset=0,frame=0,total=0;
     const started=performance.now();
     const length=segments.reduce((n,s)=>n+s.text.length,0);

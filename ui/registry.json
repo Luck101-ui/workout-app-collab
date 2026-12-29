@@ -168,6 +168,7 @@
         "tests/test_sheet_navigation_browser.cjs",
         "tests/test_message_navigation_browser.cjs",
         "tests/test_compact_menus_browser.cjs",
+        "tests/test_axo_selection_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs",
         "tests/test_settings_fullscreen_browser.cjs",

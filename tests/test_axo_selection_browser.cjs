@@ -63,7 +63,7 @@ const {chromium}=require('playwright');
     assert.equal(await heading.innerText(),'2 selected');
     await button('delete-selected').click();
     await panel.getByRole('heading',{name:'Delete 2 conversations?'}).waitFor();
-    assert(await button('cancel').evaluate(el=>el===document.activeElement));
+    assert(await button('cancel').evaluate(el=>el===document.activeElement && el.getBoundingClientRect().height>=44));
     await page.keyboard.press('Escape');
     assert.equal(await heading.innerText(),'2 selected');
     assert.equal((await stored()).threads.length,18);
@@ -89,7 +89,10 @@ const {chromium}=require('playwright');
     const choose=async id=>{
       await button('manage',id).focus();
       await page.keyboard.press('Enter');
-      await button('select').click();
+      const row=button('select');
+      assert(await row.evaluate(el=>el.closest('.action-list') && el.querySelector('svg') &&
+        el.getBoundingClientRect().height>=44 && parseFloat(getComputedStyle(el).outlineOffset)<0));
+      await row.click();
     };
     await choose('chat-2');
     await button('toggle','chat-2').press('Space');

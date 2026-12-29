@@ -378,20 +378,19 @@
       choices(list+(host.prefs().exercisesEnabled ? option('exercises','Open exercise library','','search') : ''));
   }
 
-  function suggestions(){
+  function suggestions(all){
     const items=[];
     const active=host.active();
-    if(active)items.push(['exercise','Explain a movement'],['today','Resume my workout']);
-    else {
+    if(active && all)items.push(['exercise','Explain a movement'],['today','Resume my workout']);
+    if(!active){
       if(plans().length)items.push(['today','What should I do today?']);
       if(latest())items.push(['recap','Review my last workout']);
       items.push(['routine','Choose a routine for me'],['exercise','Explain an exercise']);
     }
-    items.push(['sets','What are sets and reps?']);
     return items;
   }
   function questionList(all=false) {
-    const items=suggestions();
+    const items=suggestions(all);
     if(all){
       for(const topic of ['routine','today','exercise','sets','recap','pro']){
         if(!items.some(([key])=>key===topic)&&(topic!=='recap'||latest()))items.push([topic,titles[topic]]);

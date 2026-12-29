@@ -68,7 +68,8 @@ const {chromium}=require('playwright');
     });
     assert.deepEqual(promptType[0],promptType[1]);
     await p.waitForFunction(()=>!document.querySelector('[data-guide-actions]').getAnimations({subtree:true}).length);
-    assert.equal(await p.locator('[data-guide-actions]').getByRole('button').count(),7);
+    assert.equal(await p.locator('[data-guide-actions]').getByRole('button').count(),4);
+    assert.equal(await p.getByText('Common questions',{exact:true}).count(),0);
     for(const colorScheme of ['light','dark']){
       await p.emulateMedia({colorScheme});
       assert(await p.locator('[data-guide-actions] button').first().evaluate(el=>{
@@ -100,8 +101,16 @@ const {chromium}=require('playwright');
     assert.match(await answer(),/1–10/);
     await button('All help topics');await button('What does something mean?');await button('Personal records');await button('Best at N+ reps and predicted weight');
     assert.match(await answer(),/Predicted loads reverse/);
-    await ask('What is volume?');assert.match(await answer(),/Which metric/);await button('Single-set volume record');assert.match(await answer(),/one eligible working set/);
+    await ask('What is volume?');assert.match(await answer(),/Which one/);await button('Single-set volume record');assert.match(await answer(),/one eligible working set/);
     await ask('What does the orange line mean?');await ask('Which sets count?');assert.match(await answer(),/10 − RIR/);
+    await ask('How do I add an exercise?');
+    assert.match(await answer(),/Which one/);
+    await button('Create a custom exercise');
+    assert.match(await answer(),/tap Create exercise/);
+    await ask('Where do I find it?');assert.match(await answer(),/Exercise Library → Search/);
+    assert.match(await p.getByRole('link',{name:'Read the manual entry'}).getAttribute('href'),/#action.new-exercise$/);
+    await ask('How do I add a widget?');assert.match(await answer(),/sliders to edit/);
+    await ask('How do I delete this account?');assert.match(await answer(),/couldn’t match/);
     await ask('unknown aardvark');assert.match(await answer(),/Search the app manual/);
     await ask('What should I do today?');assert.equal(await p.locator('[data-axo-guide]:visible').count(),0);
 
@@ -148,6 +157,7 @@ const {chromium}=require('playwright');
     }
     await ctx.unroute('**/axo-help/v1/**');
     await ctx.setOffline(true);await p.reload();await ready();await tab('axo');
+    await ask('How do I update my app?');assert.match(await answer(),/tap Update App/);
     await ask('What does RIR mean?');assert.match(await answer(),/revised synthetic/);
     await ask('Where do I enter it?');assert.match(await answer(),/cell beside Reps/);
     // Watch actual frames with normal motion. New messages must append below
@@ -155,16 +165,17 @@ const {chromium}=require('playwright');
     await p.setViewportSize({width:320,height:580});
     await button('All help topics');
     await p.emulateMedia({reducedMotion:'no-preference'});
-    const prior=p.locator('.ask-thread [data-axo-guide]');
-    const priorNode=await prior.elementHandle();
-    await button('What does RIR mean?');
+    await button('What does something mean?');
+    await button('Logging a set');
+    const topicList=await p.locator('.ask-thread [data-axo-guide]').elementHandle();
+    await button('Reps in reserve (RIR)');
     const live=p.locator('.ask-thread [data-axo-guide]');
     const body=live.locator('p:not([data-guide-prompt])').first();
     await p.waitForFunction(()=>document.querySelector('.ask-thread [data-axo-guide] p:not([data-guide-prompt])')?.textContent.length>40);
     const partial=await body.textContent(), y=await p.evaluate(()=>scrollY);
     assert(longAnswer.startsWith(partial) && partial.length<longAnswer.length);
-    assert(await priorNode.evaluate(el=>el.isConnected && el.hasAttribute('data-guide-history')));
-    assert.match(await live.evaluate(el=>el.previousElementSibling.textContent),/What does RIR mean/);
+    assert(await topicList.evaluate(el=>el.isConnected && el.hasAttribute('data-guide-history')));
+    assert.match(await live.evaluate(el=>el.previousElementSibling.textContent),/Reps in reserve/);
     await p.waitForFunction(start=>scrollY>start+20,y,{timeout:4000});
     await p.evaluate(()=>window.scrollTo(0,0));
     await p.waitForFunction(()=>!document.querySelector('.ask-thread [aria-busy=true]'));

@@ -84,7 +84,7 @@
     let title='What would you like help with?';
     if(page==='home'){
       for(const [key,label] of Object.entries(branches)) options.push(button(label,{page:'branch',branch:key}));
-      return {title,lines,options,common:bank.featured.map(id=>button(topic(id).question||topic(id).title,read(id)))};
+      return {title,lines,options};
     }
     if(page==='branch' && Object.hasOwn(branches,branch)){
       title={tour:'Which walkthrough would you like?',how:'Which part of the app are you using?',meaning:'Where did you see the term?',missing:'Where were you looking?'}[branch];
@@ -97,7 +97,7 @@
       else options.push(button('Finish walkthrough',root()));
       options.push(button('More about '+current.title,read(current.id)));
     }else if(page==='group'){
-      title=branch==='how'?'What would you like to use?':branch==='missing'?'Which value is missing?':'Which metric would you like explained?';
+      title=branch==='how'?'What would you like to use?':branch==='missing'?'What are you trying to find?':'What would you like explained?';
       for(const t of bank.topics.filter(t=>t.group===group))options.push(button(t.title,read(t.id,branch)));
     }else if(page==='answer'&&topic(id)){
       const t=topic(id);
@@ -105,9 +105,10 @@
       lines.push(({meaning:t.answer,where:t.where,how:t.how,missing:t.missing})[facet]||t.answer);
       for(const [key,label] of Object.entries(facets))if(key!==facet)options.push(button(label,read(id,key)));
       for(const link of t.related) options.push(button(topic(link).title,read(link)));
+      return {title,lines,options,entry:t.entry};
     }else if(page==='search'){
-      title=node.ids?.length?'Which metric do you mean?':'I couldn’t find that metric.';
-      if(!node.ids?.length)lines.push('Try its label, or search the app manual.');
+      title=node.ids?.length?'Which one do you mean?':'I couldn’t match that question.';
+      if(!node.ids?.length)lines.push('Try the name of a screen or button, or search the app manual.');
       for(const key of node.ids||[]){const t=topic(key);if(t)options.push(button(t.title,read(key,facet)));}
     }else return view(root());
     return {title,lines,options};
@@ -116,7 +117,7 @@
     if(/\b(missing|blank|empty|hidden|zero|unavailable|cant|cannot|doesnt|isnt|not showing|no data)\b/.test(q))return 'missing';
     if(/\b(enter|log|turn on|enable)\b/.test(q))return 'how';
     if(/\b(where|find|located|location)\b/.test(q))return 'where';
-    if(/\b(how (do|can|to)|enter|log|use|turn on|enable|record it|show me how)\b/.test(q))return 'how';
+    if(/\b(how (do|can|to)|can i|enter|log|use|turn on|enable|record it|show me how)\b/.test(q))return 'how';
     return 'meaning';
   }
   function resolve(text,current,inside=false){
@@ -136,8 +137,8 @@
     }
     const facet=intent(q);
     if(!best && inside && current?.id && topic(current.id) &&
-       /\b(it|this|that|they)\b|^(which sets (count|are included)|what counts|how calculated|why|where|how so|how is it calculated|why missing)$/.test(q))return read(current.id,facet);
-    if(!inside && best<1000 && !/\b(what|whats|why|where|mean|explain|enter|log|how|show|missing|which)\b/.test(q))return null;
+       /^(?:(?:where|how|why|what|can|do|does|is)\b.*\b(?:it|this|that|they)(?: (?:mean|work|count|go|missing|hidden|calculated|available|again|here|there|show up))?|which sets (?:count|are included)|what counts|how calculated|why|where|how so|why missing)$/.test(q))return read(current.id,facet);
+    if(!inside && best<1000 && !/\b(what|whats|why|where|mean|explain|enter|log|how|show|missing|which|can i|cant|cannot)\b/.test(q))return null;
     if(!best && !inside)return null;
     return ids.length===1?read(ids[0],facet):{page:'search',ids,facet};
   }
@@ -146,7 +147,7 @@
   function choice(node,value){
     if(value==='home')return button('All help topics',root());
     const page=view(node);
-    return [...page.options,...(page.common||[])].find(item=>JSON.stringify(item.node)===value);
+    return page.options.find(item=>JSON.stringify(item.node)===value);
   }
   const reply=(node,prompt)=>{
     const {title,lines}=view(node);
@@ -176,8 +177,9 @@
     let actions='';
     if(page){
       actions=choices(page.options);
-      if(page.common)actions+='<h4>Common questions</h4>'+choices(page.common);
-      if(page.options.length===0 && !page.common)actions+='<a href="'+esc(manualURL)+'" target="_blank" rel="noopener">Search the app manual</a>';
+      if(page.options.length===0)actions+='<a href="'+esc(manualURL)+'" target="_blank" rel="noopener">Search the app manual</a>';
+      if(page.entry && window.WorkoutManual?.entries.some(e=>e.id===page.entry))
+        actions+='<a href="'+esc(manualURL)+'#'+encodeURIComponent(page.entry)+'" target="_blank" rel="noopener">Read the manual entry</a>';
       if(back)actions+='<nav aria-label="Help navigation">'+control('Back','back')+control('All help topics','home')+'</nav>';
     }
     return '<div class="ask-answer"><span>'+esc(turn.prompt)+'</span></div>'+
@@ -205,7 +207,7 @@
     const active=log.querySelector('[data-axo-guide]');
     const actions=active.querySelector('[data-guide-actions]');
     if(!document.activeElement?.matches('textarea,input')){active.tabIndex=-1;active.focus({preventScroll:true});}
-    window.WorkoutAxoReplies.write(log,[...active.querySelectorAll(':scope > p')],[actions],actions.querySelectorAll('button, h4, a'));
+    window.WorkoutAxoReplies.write(log,[...active.querySelectorAll(':scope > p')],[actions],actions.querySelectorAll('button, a'));
   }
   window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,fromEntry,refresh,root,edition:()=>bank.edition};
 })();
