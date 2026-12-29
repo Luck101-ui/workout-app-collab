@@ -1,7 +1,7 @@
 """Package optional anatomy assets separately from the core app shell."""
 from pathlib import Path
 import json,hashlib,argparse,subprocess
-p=Path(__file__).parent;src=p/'static/anatomy';version='20261219-shared-periods-viewer-1';dest=src/'releases'/version
+p=Path(__file__).parent;src=p/'static/anatomy';version='20261229-exercise-names-viewer-1';dest=src/'releases'/version
 subprocess.run(['node',str(p/'build_anatomy_model.mjs'),'--check'],check=True)
 # Publish the same accounting source with the independently cached viewer.
 shared=p/'static/muscle-accounting.js';copy=src/'muscle-accounting.js'

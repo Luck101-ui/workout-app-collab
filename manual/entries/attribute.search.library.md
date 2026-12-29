@@ -7,6 +7,6 @@ location: "Templates and weekly plans"
 ---
 # Search exercises
 
-Type an exercise name, body region, equipment type or supported muscle/movement term. Search combines with the selected filters. Clear it to show all exercises matching those filters.
+Type a name, alias, earlier title, body region, equipment type or supported muscle or movement term. Try RDL for Romanian deadlifts or DB RDL for the dumbbell variation. Search combines with the selected filters. Clear it to show all exercises matching those filters.
 
 Tap the search field to use your device keyboard. Dismissing the keyboard keeps your search and results.

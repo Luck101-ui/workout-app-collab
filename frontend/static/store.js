@@ -91,8 +91,8 @@
     sync();
     return getState();
   }
-  async function save(kind, input) {
-    return (await saveBatch([{kind,entity:input}]))[0];
+  async function save(kind, input, options={}) {
+    return (await saveBatch([{kind,entity:input,preferredLabel:options.preferredLabel}]))[0];
   }
   async function saveBatch(changes) {
     if(!db) throw new Error('Device storage is not ready.');
@@ -102,7 +102,8 @@
       if(!lists[change?.kind]||!change.entity?.id)throw new Error('Invalid workout record.');
       const key=change.kind+':'+change.entity.id;
       if(seen.has(key))throw new Error('A batch cannot save the same record twice.');
-      seen.add(key);return {kind:change.kind,entity:clone(change.entity)};
+      seen.add(key);
+      return {kind:change.kind,entity:clone(change.entity),preferredLabel:change.preferredLabel};
     });
     let result;
     try {
@@ -114,7 +115,7 @@
   }
   function applyEntries(s,entries) {
     window.WorkoutPlanner?.detachWeeklyTemplates(s);
-    return entries.map(({kind,entity})=>{
+    return entries.map(({kind,entity,preferredLabel})=>{
       if(kind==='weekly_plan')window.WorkoutPlanner?.detachWeeklyTemplates({...s,weekly_plans:[entity]});
       const list=s[lists[kind]], index=list.findIndex(x=>x.id===entity.id), current=list[index];
       const base=current?.version||0;
@@ -131,6 +132,9 @@
       if (Number.isInteger(entity.version) && entity.version !== base) throw new Error('This record changed in another tab or device. Reopen it before editing.');
       entity.version=base+1; entity.updated_at=new Date().toISOString();
       if(index<0)list.push(entity); else list[index]=entity;
+      // Commit a simultaneous preference and record edit together. Only the
+      // actual record belongs in the sync operation and its historical snapshot.
+      if(kind==='exercise' && preferredLabel!==undefined) changeLabel(s,entity.id,preferredLabel);
       s.outbox.push({setup_format:1,mapping_format:2,op_id:crypto.randomUUID(),kind,base_version:base,entity:clone(entity)});
       return clone(entity);
     });
@@ -250,21 +254,29 @@
     const label=state.exercise_display_labels?.[id];
     return typeof label==='string' && eligibleLabel(state,id,label) ? label : null;
   }
+  // Rendering a list must not clone the full state or read a different profile.
+  function exerciseName(exercise) {
+    const id=exercise?.exercise_id||exercise?.id;
+    const label=state.exercise_display_labels?.[id];
+    return typeof label==='string' && window.WorkoutExerciseIdentity?.displayLabels(exercise).includes(label)
+      ? label : exercise?.name || '';
+  }
+  function changeLabel(s,id,label) {
+    if(!window.WorkoutExerciseIdentity?.has(id)) throw new Error('Unknown catalogue exercise.');
+    if(label===null) {
+      if(s.exercise_display_labels) {
+        delete s.exercise_display_labels[id];
+        if(!Object.keys(s.exercise_display_labels).length) delete s.exercise_display_labels;
+      }
+    } else {
+      if(!eligibleLabel(s,id,label)) throw new Error('Choose a display alias for this exercise.');
+      s.exercise_display_labels={...s.exercise_display_labels,[id]:label};
+    }
+    return label;
+  }
   async function setPreferredLabel(id,label) {
     if(!db) throw new Error('Device storage is not ready.');
-    if(!window.WorkoutExerciseIdentity?.has(id)) throw new Error('Unknown catalogue exercise.');
-    return transaction(s=>{
-      if(label===null) {
-        if(s.exercise_display_labels) {
-          delete s.exercise_display_labels[id];
-          if(!Object.keys(s.exercise_display_labels).length) delete s.exercise_display_labels;
-        }
-      } else {
-        if(!eligibleLabel(s,id,label)) throw new Error('Choose a display alias for this exercise.');
-        s.exercise_display_labels={...s.exercise_display_labels,[id]:label};
-      }
-      return label;
-    });
+    return transaction(s=>changeLabel(s,id,label));
   }
   // Nutrition is device-local: transactions and exports include it, sync/outbox do not.
   function nutritionChange(change) {
@@ -288,5 +300,5 @@
     return data;
   }
   async function flushLocal(){await lock(async()=>{});if(saveError)throw Error(saveError);}
-  window.WorkoutStore={init,getState,preferredLabel,setPreferredLabel,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
+  window.WorkoutStore={init,getState,exerciseName,preferredLabel,setPreferredLabel,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
 })();

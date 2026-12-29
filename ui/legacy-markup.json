@@ -496,24 +496,10 @@
     "path": "static/app.js",
     "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/app.js:button:8013552dd795a7407563": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button class=\"exercise-row ${selected?'picked':''}\" data-action=\"${picker?'pick-exercise':'exercise-detail'}\" data-id=\"${esc(e.id)}\" ${picker?`aria-pressed=\"${selected}\"`:\"\"}>",
-    "path": "static/app.js",
-    "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/app.js:button:b9284ab5a2c751bedff6": {
     "count": 2,
     "kind": "button",
     "markup": "<button type=\"submit\" class=\"primary full\">",
-    "path": "static/app.js",
-    "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/app.js:button:cded40774e0d6ff651ed": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button class=\"exercise-title grow\" data-action=\"exercise-detail\" data-id=\"${esc(ex.exercise_id)}\">",
     "path": "static/app.js",
     "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
@@ -801,13 +787,6 @@
     "count": 1,
     "kind": "button",
     "markup": "<button type=\"button\" class=\"settings-link import-source-link\" data-import-action=\"source\" data-source=\"${esc(source.id)}\" aria-label=\"Import from ${esc(source.name)}\">",
-    "path": "static/import-ui.js",
-    "reason": "Existing button in static/import-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/import-ui.js:button:ca73907c070a8cd3fc9d": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button class=\"import-item\" data-import-action=\"exercise\" data-name=\"${esc(e.name)}\">",
     "path": "static/import-ui.js",
     "reason": "Existing button in static/import-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },

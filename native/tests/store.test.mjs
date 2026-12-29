@@ -112,3 +112,27 @@ test('an offline variant survives sync with an older library, and its first edit
   assert.equal(repo.state.outbox.length,0);
   assert.ok((await repo.integrity()).ok);
 });
+
+test('saving a note and a display name is one offline transaction with only the exercise queued',async t=>{
+  const {driver,store,repo}=await phone(null,Identity.catalogue);
+  t.after(()=>driver.close());
+  const id='ex-romanian-deadlift-dumbbell';
+  const original=structuredClone(store.getState().exercises.find(e=>e.id===id));
+  const edit={...original,notes:'Control the descent'};
+  await assert.rejects(store.save('exercise',edit,{preferredLabel:'BB RDL'}),/display alias/);
+  await repo.load();
+  assert.equal(repo.state.outbox.length,0);
+  assert.deepEqual(repo.state.exercises.find(e=>e.id===id),original);
+  assert.equal(await store.preferredLabel(id),null);
+  const saved=await store.save('exercise',edit,{preferredLabel:'DB RDL'});
+  await repo.load();
+  assert.equal(store.exerciseName(saved),'DB RDL');
+  assert.equal(repo.state.exercise_display_labels[id],'DB RDL');
+  assert.equal(repo.state.outbox.length,1);
+  assert.equal(repo.state.outbox[0].entity.name,original.name);
+  assert.equal(repo.state.outbox[0].entity.notes,edit.notes);
+  assert.doesNotMatch(JSON.stringify(repo.state.outbox),/DB RDL|preferredLabel/);
+  await store.setPreferredLabel(id,null);
+  assert.equal(store.exerciseName(saved),original.name);
+  assert.equal(store.getState().pending,1);
+});

@@ -7,7 +7,7 @@ location: "Exercises → Exercise Collections"
 ---
 # Search this collection
 
-Search the included exercises by name, body region, equipment or discipline. Search stays within the selected collection and works offline after the library has been saved on this device.
+Search the included exercises by name, alias, earlier title, body region, equipment or discipline. Try RDL for Romanian deadlifts. Search stays within the selected collection and works offline after the library has been saved on this device.
 
 Choose a body region below the search bar, then open Advanced search for equipment, movement, muscle group, specific muscle and alphabetical sorting. Filters combine with the collection’s membership and any exercise-role choice. Results never extend outside this collection. Previously performed and Recently completed use your existing completed-workout history.
 

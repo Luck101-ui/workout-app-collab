@@ -3360,6 +3360,7 @@
         "static/app.js",
         "static/ask-axo.js",
         "static/axo-dictation.js",
+        "static/axo-language.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/search-keyboard.js",
@@ -3637,6 +3638,7 @@
         "static/axo-language.js",
         "static/axo-replies.js",
         "static/effort.css",
+        "static/exercise-identity.js",
         "static/group-proposals.js",
         "static/groups.css",
         "static/groups.js",
@@ -5808,6 +5810,7 @@
         "static/dashboard.js",
         "static/element-help.js",
         "static/exercise-analytics.js",
+        "static/exercise-identity.js",
         "static/focus-widgets.js",
         "static/library-browser.css",
         "static/library-browser.js",
@@ -6743,6 +6746,7 @@
         "static/setup.js",
         "static/sharing.js",
         "static/social-demo.js",
+        "static/store.js",
         "static/style.css",
         "static/themes.css",
         "static/tracking.js",
@@ -11814,6 +11818,7 @@
         "static/axo-bank.js",
         "static/axo-language.js",
         "static/axo-replies.js",
+        "static/exercise-identity.js",
         "static/group-proposals.js",
         "static/set-keypad.js",
         "static/style.css",
@@ -16576,6 +16581,7 @@
         "static/anatomy/time-periods.js",
         "static/app.js",
         "static/ask-axo.js",
+        "static/axo-language.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/exercise-analytics.js",
@@ -17669,6 +17675,7 @@
       ],
       "owner": "ui.utility",
       "references": [
+        "static/axo-language.js",
         "static/style.css"
       ]
     },
@@ -17728,6 +17735,7 @@
         "static/library-browser.css",
         "static/manual-reader.js",
         "static/mapping-ui.js",
+        "static/mapping.js",
         "static/motion.css",
         "static/motion.js",
         "static/needs-widgets.css",
@@ -19421,6 +19429,7 @@
         "static/app.js",
         "static/axo-replies.js",
         "static/dashboard-browser.js",
+        "static/exercise-identity.js",
         "static/groups-ui.js",
         "static/index.html",
         "static/manual-reader.js",
@@ -19731,7 +19740,8 @@
       "tests": [
         "tests/test_anatomy_browser.cjs",
         "tests/test_mapping_workspace_browser.cjs",
-        "tests/test_guidance_browser.cjs"
+        "tests/test_guidance_browser.cjs",
+        "tests/test_fixed_viewer_browser.cjs"
       ]
     },
     "ui.appearance": {
@@ -20037,7 +20047,8 @@
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs",
         "tests/test_disciplines.cjs",
-        "tests/test_disciplines_browser.cjs"
+        "tests/test_disciplines_browser.cjs",
+        "tests/test_exercise_alias_editor_browser.cjs"
       ]
     },
     "ui.help": {
@@ -20126,7 +20137,11 @@
         "static/import-ui.js",
         "static/library-browser.css",
         "static/sharing.js",
-        "static/dashboard-presets.js"
+        "static/dashboard-presets.js",
+        "static/exercise-identity.js",
+        "static/exercise-collections.js",
+        "static/import-model.js",
+        "static/axo-language.js"
       ],
       "status": "catalogued",
       "tests": [
@@ -20139,7 +20154,15 @@
         "tests/test_friend_presence_browser.cjs",
         "tests/test_library_mine_browser.cjs",
         "tests/test_training_week_inline_browser.cjs",
-        "tests/test_initial_configuration_browser.cjs"
+        "tests/test_initial_configuration_browser.cjs",
+        "tests/test_exercise_identity.cjs",
+        "tests/test_exercise_alias_editor_browser.cjs",
+        "tests/test_alias_picker_labels_browser.cjs",
+        "tests/test_mapping_aliases.cjs",
+        "tests/test_axo_aliases.cjs",
+        "tests/test_import_aliases.cjs",
+        "tests/test_import_aliases_browser.cjs",
+        "tests/test_shared_picker_sheets_browser.cjs"
       ]
     },
     "ui.logging": {
@@ -20789,8 +20812,8 @@
       ]
     }
   },
-  "legacyExceptions": 145,
-  "legacyMarkupCount": 160,
+  "legacyExceptions": 142,
+  "legacyMarkupCount": 157,
   "schemaVersion": 1,
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {

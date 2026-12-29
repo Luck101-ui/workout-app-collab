@@ -151,3 +151,63 @@ test('reviewed terms resolve to the right variants without becoming identity or 
     if (a.scope!=='historical') assert.equal(identity.resolve({...e,name:a.label}),null);
   }
 });
+
+const ranked=query=>seed.map(e=>({e,rank:identity.searchRank(e,query)}))
+  .filter(x=>Number.isFinite(x.rank)).sort((a,b)=>a.rank-b.rank || a.e.name.localeCompare(b.e.name)).map(x=>x.e);
+
+test('all names and public aliases are discoverable without granting defaults to unverified identities',()=>{
+  const rank=identity.searchRank;
+  for(const e of seed){
+    assert.equal(identity.displayName(e),e.name);
+    assert.equal(rank(e,e.name),0,e.name);
+    assert.equal(rank(e,'   '),0);
+    for(const scope of ['search','display','historical']){
+      for(const a of identity.aliases(e.id,scope)){
+        assert.ok(Number.isFinite(rank(e,a.label)),a.label);
+        if(scope==='display')assert.equal(rank(e,a.label,'',a.label),0,a.label);
+        if(scope==='historical')assert.equal(rank({...e,name:a.label},e.name),0,e.name);
+      }
+    }
+  }
+  assert.equal(ranked('Box Jump Hieght').length,0);
+  assert.equal(labels.searchRank(bar,'Source spelling'),Infinity);
+  assert.equal(labels.searchRank(bar,'souleve'),Infinity);
+  assert.equal(rank(bar,'DB RDL','','DB RDL'),Infinity);
+  assert.equal(rank(db,'Shared term','','Shared term'),Infinity);
+  for(const e of [{...db,id:'custom'},{...db,name:'Personal hinge'},{...db,category:'Barbell'},{...db,measurement:'duration'}]){
+    assert.equal(rank(e,'DB RDL','','DB RDL'),Infinity);
+  }
+  assert.ok(Number.isFinite(rank({...db,name:'My personal hinge'},'personal hinge')));
+});
+
+test('short exercise and equipment codes use whole words and keep ambiguous results',()=>{
+  for(const [abbr,implement] of [['BB','barbell'],['DB','dumbbell'],['KB','kettlebell']]){
+    const expected=catalogue.exercises.filter(x=>x.equipment_id===implement).map(x=>x.id).sort();
+    assert.deepEqual(ranked(abbr).map(x=>x.id).sort(),expected);
+  }
+  for(const q of ['RDL','PU','SU','SLDL','RFESS','C&J']){
+    assert.deepEqual(ranked(q).map(e=>e.id).sort(),identity.candidates(q).map(e=>e.id).sort(),q);
+  }
+  assert.equal(identity.searchKey('What about D.B. R.D.L.?'),'what about db rdl');
+  assert.deepEqual(identity.candidates('D.B. R.D.L.'),[]);
+  for(const q of ['db rdl','RDL DB','D.B. R.D.L.','RDL Dumbbell','db–rdl']){
+    const [first,...others]=ranked(q);
+    assert.equal(first.id,db.id,q);
+    assert.ok(others.every(e=>e.name.includes('Dumbbell')));
+  }
+  assert.equal(ranked('BB bench')[0].name,'Bench Press (Barbell)');
+  assert.equal(ranked('DB bench')[0].name,'Bench Press (Dumbbell)');
+  assert.equal(ranked('ohp db')[0].name,'Shoulder Press (Dumbbell)');
+  assert.equal(ranked('ÉZ-Bar Curl')[0].name,'EZ Bar Curl');
+  assert.equal(ranked('DB overhead press')[0].name,'Shoulder Press (Dumbbell)');
+  assert.ok(ranked('overhead press dumbbell').every(e=>!e.name.includes('Tricep')));
+  assert.ok(Number.isFinite(identity.searchRank(db,'rdl powerlifting hip','Powerlifting · Hip hinge')));
+  assert.ok(Number.isFinite(identity.searchRank(bar,'romanian dead')));
+});
+
+test('search keeps high-to-low and low-to-high exercise directions separate',()=>{
+  for(const [q,name] of [['high to low fly','High to Low Cable Fly'],['low-high fly','Low to High Cable Fly'],
+    ['fly high cable low','High to Low Cable Fly'],['low to high cable crossover','Low to High Cable Fly']]){
+    assert.deepEqual(ranked(q).map(e=>e.name),[name]);
+  }
+});

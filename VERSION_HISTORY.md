@@ -706,3 +706,11 @@ Axo recognises short getting-started questions and common spoken variations, inc
 Core, manual and worker use `20261229-axo-getting-started-1`. The optional viewer uses `20261219-shared-periods-viewer-1`. Guide edition 3, the index, web schema 8 and native schema 7 remain compatible. The web gate, UI checks, 19 guide questions, saved-plan conversation with a cold model offline, workout tour, contextual help, local semantic search and main Axo workout flow passed. A disposable v382 upgrade preserved a conversation, an active workout and a queued edit through replay. Two additional browser checks reproduced their v382 timeouts on the Training screen-help launcher and the Goblet Squat autocomplete suggestion.
 
 This checkpoint precedes private web deployment. See the owner operations guide for the verified backup and publication. Physical iPhone acceptance is pending.
+
+## v384 · 29 December 2026 · Exercise alias search and personal names
+
+Search recognises current and earlier exercise names, public aliases and abbreviations across the library, exercise pickers, collections, mapping and Axo. An approved choice under Name stays on this device for the active profile. The default title, exercise ID and saved history remain intact. Strong review offers eligible destinations and keeps ambiguous matches open for a decision. Choosing a suggestion leaves comparisons off.
+
+Core, manual and worker use `20261229-exercise-lookup-5`. The optional viewer uses `20261229-exercise-names-viewer-1`. No schema or API change. Web schema 8, native schema 7 and exercise catalogue edition 3 remain compatible. The web and UI checks, 18 disposable browser suites and 34 native tests passed. A v383 upgrade preserved an active workout and replayed a queued edit. A rehearsal with the older service found all eight RDL variants and offered only the six synced destinations. The full suite met the existing baseline with 55 known JavaScript failures and one Python skip.
+
+This checkpoint precedes private web publication. The owner operations guide records publication and backup verification. No physical installation or Apple upload.

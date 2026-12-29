@@ -30,7 +30,11 @@ function summary(e){const r=forBrowsing(resolve(e));return r.disciplines.map(id=
 function roleLabel(e,id){return catalogue.role_labels[resolve(e).discipline_roles[id]]||'';}
 function matches(e,id='',role=''){if(!id)return !role;const r=forBrowsing(resolve(e));if(id==='unclassified')return !r.disciplines.length;return r.disciplines.includes(id)&&(!role||r.discipline_roles[id]===role);}
 function searchText(e){const r=forBrowsing(resolve(e));return r.disciplines.map(id=>[byId.get(id).label,...byId.get(id).aliases,catalogue.role_labels[r.discipline_roles[id]]||''].join(' ')).join(' ');}
-function matchesQuery(e,query='',extra=''){const text=normalize([e.name,e.body_part,e.category,extra,searchText(e)].join(' '));return normalize(query).split(' ').filter(Boolean).every(term=>text.includes(term));}
+function searchRank(e,query='',extra=''){
+ if(!query.trim())return 0;
+ return identity.searchRank(e,query,[extra,searchText(e)].join(' '),identity.displayName(e));
+}
+function matchesQuery(e,query='',extra=''){return Number.isFinite(searchRank(e,query,extra));}
 function filter(context,id=''){return `<select class="discipline-filter" aria-label="Filter by training discipline" data-filter="discipline" data-context="${esc(context)}"><option value="">All training disciplines</option><option value="unclassified" ${id==='unclassified'?'selected':''}>Not assigned</option>${browseDefinitions.map(d=>`<option value="${d.id}" ${id===d.id?'selected':''}>${esc(d.label)}</option>`).join('')}</select>`;}
 function roleFilter(context,id='',role=''){const d=byId.get(id);return !d?.roles.length?'':`<select aria-label="Filter by discipline role" data-filter="disciplineRole" data-context="${esc(context)}"><option value="">Any ${esc(d.label)} role</option>${d.roles.map(r=>`<option value="${r}" ${role===r?'selected':''}>${esc(catalogue.role_labels[r])}</option>`).join('')}</select>`;}
 function form(e){
@@ -59,5 +63,5 @@ function read(data,previous){
 }
 function exportExercise(e){const r=resolve(e);return {...clone(e),disciplines:r.disciplines,discipline_roles:r.discipline_roles};}
 if(typeof document!=='undefined')document.addEventListener('change',event=>{const input=event.target;if(input.name==='discipline_mode'||input.name==='disciplines')refreshForm(input.closest('form'),input.name==='discipline_mode');});
-return {catalogue,definitions,browseDefinitions,defaults,resolve,selection,summary,roleLabel,matches,searchText,matchesQuery,filter,roleFilter,form,read,refreshForm,exportExercise};
+return {catalogue,definitions,browseDefinitions,defaults,resolve,selection,summary,roleLabel,matches,searchText,searchRank,matchesQuery,filter,roleFilter,form,read,refreshForm,exportExercise};
 });

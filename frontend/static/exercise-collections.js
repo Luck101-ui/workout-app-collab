@@ -17,7 +17,10 @@ function matches(e,id){
  return d.ids.includes(e.exercise_id||e.id)&&!!D.defaults(e);
 }
 function rows(exercises,id,query='',role=''){
- const d=get(id);return exercises.filter(e=>matches(e,id)&&D.matchesQuery(e,query)&&(!role||d.discipline&&D.matches(e,d.discipline,role))).sort((a,b)=>a.name.localeCompare(b.name));
+ const d=get(id);
+ return exercises.filter(e=>matches(e,id)&&(!role||d.discipline&&D.matches(e,d.discipline,role)))
+   .map(e=>({e,rank:D.searchRank(e,query)})).filter(r=>Number.isFinite(r.rank))
+   .sort((a,b)=>a.rank-b.rank||a.e.name.localeCompare(b.e.name)).map(r=>r.e);
 }
 return Object.freeze({definitions,get,matches,rows});
 });

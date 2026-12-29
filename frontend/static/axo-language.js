@@ -1,6 +1,7 @@
 /* Pure local interpretation. The result describes a question, never a write. */
 (() => {
   'use strict';
+  const identity=typeof module==='object'?require('./exercise-identity.js'):window.WorkoutExerciseIdentity;
   const clean = value => String(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/['’]/g,'').replace(/[^a-z0-9+]+/g,' ').trim()
     .replace(/\bwork out\b/g,'workout').replace(/\bdb\b/g,'dumbbell').replace(/\bbb\b/g,'barbell')
@@ -24,18 +25,25 @@
       (a[i]===b[i+1] && a[i+1]===b[i] && a.slice(i+2)===b.slice(i+2));
   }
   function matches(input,exercises,partial=false) {
-    const query=clean(input).replace(/^(?:can you |please )?(?:explain |how (?:do i |to |can i )|show me |tell me about |what is |whats |what are )?/,'')
+    const query=clean(identity.searchKey(input)).replace(/^what s /,'whats ').replace(/^(?:can you |please )?(?:explain |how (?:do i |to |can i )|show me |tell me about |what is |whats |what are )?/,'')
       .replace(/^(?:perform |do |the |a |an )+/,'').replace(/ (?:exercise|technique|form)$/,'');
     if(query.length<2)return [];
     const words=query.split(' ');
+    const exactIds=new Set(identity.candidates(query).map(e=>e.id));
     return exercises.flatMap(e=>{
       if(e.archived || e.deleted)return [];
-      const name=clean(e.name),tokens=name.split(' ');
-      if(name===query)return [{e,score:0}];
-      if(!words.every(w=>tokens.some(t=>near(w,t)||(partial&&t.startsWith(w)))))return [];
-      const score=(words.every(w=>tokens.includes(w))?1:5)+Math.max(0,tokens.length-words.length);
-      return [{e,score}];
-    }).sort((a,b)=>a.score-b.score||a.e.name.localeCompare(b.e.name));
+      const name=clean(identity.key(e.name));
+      const exact=name===query || (exactIds.has(e.id) && !!identity.resolve(e));
+      const score=identity.searchRank(e,query,'',identity.displayName(e));
+      if(exact)return [{e,score,exact:true,shared:exactIds.size>1}];
+      // A short chat reply such as "no" must not select a movement by substring.
+      if((!partial && query.length<4)||/^(yes|no|yep|yeah|nope)$/.test(query))return [];
+      if(Number.isFinite(score))return [{e,score}];
+      // Keep the original one-edit spelling fallback for exercise names only.
+      const tokens=name.split(' ');
+      if(!words.every(w=>tokens.some(t=>near(w,t))) || words.every(w=>tokens.includes(w)))return [];
+      return [{e,score:10+Math.max(0,tokens.length-words.length)}];
+    }).sort((a,b)=>Number(!!b.exact)-Number(!!a.exact)||a.score-b.score||a.e.name.localeCompare(b.e.name));
   }
   function interpret(text,context={},exercises=[]) {
     context=context||{};
@@ -67,13 +75,17 @@
     const goal=has('strength','stronger','strong')?'strength':has('muscle','muscles','hypertrophy','mass')?'hypertrophy':
       has('fitness','health','healthy','fitter')?'health':has('habit','consistent','consistency','beginner')?'consistency':undefined;
     if((goal||days)&&!/\b(dont|not|cant|never|avoid|instead of)\b/.test(q))return {topic:'routine',goal,days};
-    if(has('routine','program','programme','plan','workout')||/get started|new to lifting/.test(q))return {topic:'routine'};
+    if(has('routine','program','programme','workout')||words.some(w=>w!=='plank'&&near(w,'plan'))||/get started|new to lifting/.test(q))return {topic:'routine'};
     if (/\b(sets?|reps?|repetitions?)\b/.test(q))return {topic:'sets'};
     if (/^(explain (an |another )?exercise|exercises?|another exercise)$/.test(q))return {topic:'exercise'};
-    const found=matches(q,exercises);
+    const found=matches(text,exercises);
     if(found.length){
-      if(found.length===1||found[0].score===0)return {topic:'exercise',exerciseId:found[0].e.id};
-      return {topic:'exercise',candidates:found.slice(0,6).map(m=>m.e.id)};
+      // A typed name may be a shared alias, even when it is also a personal title.
+      // Never truncate exact alternatives or pick one because another was archived.
+      const exact=found.filter(m=>m.exact);
+      const choices=exact.length?exact:found.slice(0,6);
+      if(choices.length===1&&!choices[0].shared)return {topic:'exercise',exerciseId:choices[0].e.id};
+      return {topic:'exercise',candidates:choices.map(m=>m.e.id)};
     }
     return {};
   }
@@ -83,7 +95,7 @@
     const q=clean(text);
     if(!q)return [];
     const options=[...extra,...prompts].filter(s=>clean(s).includes(q)&&clean(s)!==q);
-    if(q.length>=2)options.push(...matches(q,exercises,true).slice(0,3).map(m=>m.e.name));
+    if(q.length>=2)options.push(...matches(text,exercises,true).slice(0,3).map(m=>identity.displayName(m.e)));
     return [...new Set(options)].slice(0,3);
   }
   const api={interpret,complete,terms};

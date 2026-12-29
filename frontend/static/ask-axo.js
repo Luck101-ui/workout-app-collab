@@ -21,6 +21,7 @@
   const planner = window.WorkoutPlanner;
   const library = window.WorkoutSplitLibrary;
   const language=window.WorkoutAxoLanguage;
+  const {displayName}=window.WorkoutExerciseIdentity;
   const guide=window.WorkoutAxoGuide;
   let host, current, history = [], more = false, blankDraft='', draftTimer;
   let lastSaved, searchTurn=0;
@@ -91,7 +92,7 @@
   function title(t) {
     if(t.name)return t.name;
     if(t.topic==='draft')return 'Draft · '+t.draft;
-    if(t.topic==='exercise')return host.data().exercises.find(e=>e.id===t.exerciseId)?.name||t.prompt||titles.exercise;
+    if(t.topic==='exercise')return displayName(host.data().exercises.find(e=>e.id===t.exerciseId))||t.prompt||titles.exercise;
     if(t.topic==='routine'&&t.goal)return [t.days && t.days+(t.days==='1'?' day':' days'),goals[t.goal]].filter(Boolean).join(' · ');
     if(t.topic==='today')return t.workout||'Today’s workout';
     if(t.topic==='recap')return 'Recap · '+(host.data().sessions.find(s=>s.id===t.sessionId)?.name||'Last workout');
@@ -210,7 +211,7 @@
     const rows = exercises.map((e,index) => {
       const target = targetLabel(e);
       const label = current.detail || useDetail ? target : e.sets.length === 1 ? '1 set' : e.sets.length+' sets';
-      const content = `<span>${host.esc(e.name)}</span><span>${host.esc(label)}</span>`;
+      const content = `<span>${host.esc(displayName(e))}</span><span>${host.esc(label)}</span>`;
       const available = host.data().exercises.some(item => item.id === e.exercise_id && !item.archived);
       if (!available) return `<li><div class="ask-move">${content}</div></li>`;
       const expanded = current.exerciseId === e.exercise_id && (current.row == null || current.row === index);
@@ -360,20 +361,21 @@
     const description = window.WorkoutExerciseDetails.description(exercise);
     const detail = window.WorkoutUI.button({action:'exercise-detail',variant:'text',
       html: 'Exercise details '+host.icon('chevron'), attributes: `data-id="${host.esc(id)}"`});
-    const lead = target === undefined ? user(exercise.name) : target ? `<strong>${host.esc(target)}</strong>` : '';
+    const lead = target === undefined ? user(displayName(exercise)) : target ? `<strong>${host.esc(target)}</strong>` : '';
     return lead + `<p>${host.esc(description)}</p>${detail}`;
   }
 
   function exercisePicker() {
     const prompt = user(current.prompt||titles.exercise);
     if (current.exerciseId) return current.prompt
-      ? prompt + `<p><strong>${host.esc(host.data().exercises.find(e=>e.id===current.exerciseId)?.name||titles.exercise)}</strong></p>`+explanation(current.exerciseId,'')
+      ? prompt + `<p><strong>${host.esc(displayName(host.data().exercises.find(e=>e.id===current.exerciseId))||titles.exercise)}</strong></p>`+explanation(current.exerciseId,'')
       : prompt + explanation(current.exerciseId);
     const ids = current.candidates || host.active()?.exercises.map(e=>e.exercise_id) ||
       window.WorkoutPresetCatalogue.starter.days.flatMap(d=>d.exercises.map(e=>e.key));
-    const items = host.data().exercises.filter(e=>!e.archived && ids.includes(e.id));
+    const available = new Map(host.data().exercises.filter(e=>!e.archived && !e.deleted).map(e=>[e.id,e]));
+    const items = [...new Set(ids)].map(id=>available.get(id)).filter(Boolean);
     if (!items.length && !host.prefs().exercisesEnabled) return prompt + '<p>Open Exercises in Navigation & layout to look up a movement, or choose an exercise from a suggested workout.</p>';
-    const list = items.map(e=>option('explain',e.name,e.id,'dumbbell')).join('');
+    const list = items.map(e=>option('explain',displayName(e),e.id,'dumbbell')).join('');
     return prompt + '<p>Which exercise would you like to learn about?</p>' +
       choices(list+(host.prefs().exercisesEnabled ? option('exercises','Open exercise library','','search') : ''));
   }
@@ -673,7 +675,7 @@
     const questionLike=/^(?:how|where|why|can|could|is there|i want|i need)\b/i.test(text)||text.includes('?');
     const guideMiss=!node || (node.page==='search' && !node.ids.length);
     const knownPrompt=Object.values(titles).some(title=>title.toLowerCase().replace(/[?!]$/,'')===text.toLowerCase().replace(/[?!]$/,''));
-    const inGuide=inside && guideMiss;
+    const inGuide=inside && guideMiss && intent.topic!=='exercise';
     const generalQuestion=!intent.kind && (questionLike||!current||['clarify','draft'].includes(current.topic)) &&
       (!intent.topic || (questionLike && ['routine','today'].includes(intent.topic) && !intent.goal && !intent.days));
     if(!knownPrompt && guideMiss && (inGuide||generalQuestion) && text.trim().split(/\s+/).length>=3){

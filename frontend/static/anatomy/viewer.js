@@ -231,7 +231,8 @@ export async function mount(root,{getData,subscribe,exerciseId=null,initialMode=
      closeMenu();rangePicker.close();inspector.open(selected.id,canvas.tabIndex===0?canvas:menu.querySelector('summary'),{x,y});}
    });
   },{capture:true,signal:abort.signal});
-  function populateExercises(){const button=$('[data-anatomy-exercise]'),list=(getData?.().exercises||[]).filter(e=>!e.archived).sort((a,b)=>a.name.localeCompare(b.name)),exercise=list.find(e=>e.id===state.exercise);button.innerHTML=`<span>${esc(exercise?.name||'Choose an exercise')}</span><span aria-hidden="true">⌄</span>`;return list;}
+  const exerciseTitle=exercise=>window.WorkoutExerciseIdentity?.displayName(exercise)||exercise?.name;
+  function populateExercises(){const button=$('[data-anatomy-exercise]'),list=(getData?.().exercises||[]).filter(e=>!e.archived).sort((a,b)=>a.name.localeCompare(b.name)),exercise=list.find(e=>e.id===state.exercise);button.innerHTML=`<span>${esc(exerciseTitle(exercise)||'Choose an exercise')}</span><span aria-hidden="true">⌄</span>`;return list;}
   const surfaceOnly=()=>state.mode==='explore'&&state.region===SUPERFICIAL_REGION;
   function applyAutoReveal(){
    const enabled=preferences().anatomyAutoReveal===true,active=enabled&&state.mode==='explore'&&!!state.target;
@@ -259,7 +260,7 @@ export async function mount(root,{getData,subscribe,exerciseId=null,initialMode=
     detail=t?`<p>${esc(t.kind)} · source: ${esc(t.sources.join(', '))}</p><p>Matching left and right structures are highlighted together. Separately modelled heads remain selectable. Some source structures contain several muscles in one mesh and cannot be separated here.</p><p>Browse regions and familiar search terms are for finding anatomy only. Your exercise-attribution catalogue and training credits are unchanged.</p>`:'';
     legend='Red: selected anatomical structure · grey: other structures. No training attribution is changed.';
    }else if(isExercise){
-    const ex=list.find(e=>e.id===state.exercise),info=exerciseHighlights(ex,targets);highlight=info.targets;status=!ex?'Choose an exercise to see its saved mapping.':info.status==='unmapped'?'This exercise has no saved muscle attribution.':info.status==='none'?'This exercise is explicitly saved with no attribution.':`${ex.name} · saved exercise default`;
+    const ex=list.find(e=>e.id===state.exercise),info=exerciseHighlights(ex,targets);highlight=info.targets;status=!ex?'Choose an exercise to see its saved mapping.':info.status==='unmapped'?'This exercise has no saved muscle attribution.':info.status==='none'?'This exercise is explicitly saved with no attribution.':`${exerciseTitle(ex)} · saved exercise default`;
     legend=info.status==='groups'?'Group-level mapping · grey anatomy means individual contributions are unspecified.':'Red: main mover · amber: assisting · blue: stabilizer · grey: unassigned or unspecified. Actual execution may need a setup-specific override.';
     const groupDetails=info.groups?.length?'<p>Unspecified group contributions are listed without individual-muscle shading.</p><ul>'+info.groups.map(r=>`<li>${esc(window.WorkoutTaxonomy.groupFor(r.target_id)?.label||r.target_id)} — ${esc(window.WorkoutMapping.volumes[r.volume])} · portion unspecified</li>`).join('')+'</ul>':'';
     const specificDetails=Object.keys(highlight).length?'<ul>'+Object.entries(highlight).map(([id,r])=>`<li>${esc(byId.get(id).label)} — ${esc(r.role)}${byId.get(id).coverage==='partial'?' (partial model coverage)':byId.get(id).coverage==='unavailable'?' (not represented in this model)':''}</li>`).join('')+'</ul>':'';

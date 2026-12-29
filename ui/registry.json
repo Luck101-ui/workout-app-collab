@@ -208,7 +208,8 @@
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs",
         "tests/test_disciplines.cjs",
-        "tests/test_disciplines_browser.cjs"
+        "tests/test_disciplines_browser.cjs",
+        "tests/test_exercise_alias_editor_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
@@ -379,7 +380,8 @@
       "tests": [
         "tests/test_anatomy_browser.cjs",
         "tests/test_mapping_workspace_browser.cjs",
-        "tests/test_guidance_browser.cjs"
+        "tests/test_guidance_browser.cjs",
+        "tests/test_fixed_viewer_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
@@ -464,7 +466,11 @@
         "static/import-ui.js",
         "static/library-browser.css",
         "static/sharing.js",
-        "static/dashboard-presets.js"
+        "static/dashboard-presets.js",
+        "static/exercise-identity.js",
+        "static/exercise-collections.js",
+        "static/import-model.js",
+        "static/axo-language.js"
       ],
       "classes": [],
       "tests": [
@@ -477,7 +483,15 @@
         "tests/test_friend_presence_browser.cjs",
         "tests/test_library_mine_browser.cjs",
         "tests/test_training_week_inline_browser.cjs",
-        "tests/test_initial_configuration_browser.cjs"
+        "tests/test_initial_configuration_browser.cjs",
+        "tests/test_exercise_identity.cjs",
+        "tests/test_exercise_alias_editor_browser.cjs",
+        "tests/test_alias_picker_labels_browser.cjs",
+        "tests/test_mapping_aliases.cjs",
+        "tests/test_axo_aliases.cjs",
+        "tests/test_import_aliases.cjs",
+        "tests/test_import_aliases_browser.cjs",
+        "tests/test_shared_picker_sheets_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

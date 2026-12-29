@@ -1,0 +1,86 @@
+/* Strong review on a synthetic DB. No import is committed. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {spawn}=require('node:child_process'),{once}=require('node:events'),{chromium}=require('playwright');
+(async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'import-aliases-'));
+ const server=spawn('python3',['-B','server.py','--port','0','--db',path.join(dir,'test.db')],{cwd:path.resolve(__dirname,'..')});
+ let browser;
+ try{
+  server.stderr.resume();
+  const [data]=await Promise.race([once(server.stdout,'data'),once(server,'exit').then(()=>{throw Error('Test server failed')})]);
+  const origin=String(data).match(/http:\/\/127\.0\.0\.1:\d+/)[0];
+  browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+  const context=await browser.newContext({viewport:{width:320,height:844},reducedMotion:'reduce'});
+  const p=await context.newPage(),errors=[],requests=[];
+  p.setDefaultTimeout(15000);
+  p.on('pageerror',e=>errors.push(e.message));
+  p.on('request',r=>{if(r.url()===origin+'/api/history-import')requests.push(r.postDataJSON());});
+  await p.goto(origin);
+  await p.waitForFunction(()=>WorkoutStore.getState().initialized&&navigator.serviceWorker.controller);
+  const act=a=>p.locator('[data-import-action="'+a+'"]'),field=f=>p.locator('[data-import-field="'+f+'"]');
+  const ready=()=>p.waitForFunction(()=>!document.querySelector('.history-import-ui [role=status]'));
+  const search=q=>p.locator('[data-import-search]').fill(q);
+  const source=name=>p.locator('[data-import-action=exercise][data-name="'+name+'"]');
+  const db='ex-romanian-deadlift-dumbbell';
+  await p.evaluate(id=>WorkoutStore.setPreferredLabel(id,'DB RDL'),db);
+  await context.setOffline(true);
+  await p.locator('[data-action=settings]').click();
+  await p.locator('[data-section=data]').click();
+  await p.locator('[data-section=import-export]').click();
+  await act('source').click();
+  const names=['RDL','DB RDL','Pull Up','Clean & Jerk','Odd source text'];
+  const csv='Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Reps,Distance,Seconds\n'+
+    names.map((n,i)=>'2026-11-20 10:00:00,Review,1h,'+n+','+(i+1)+',40,8,,').join('\n');
+  await p.locator('[data-import-file]').setInputFiles({name:'aliases.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+  await act('exercises').click();
+  assert.equal(await act('exercise').count(),5);
+  await search('Odd source');assert.equal(await act('exercise').count(),1);
+  await search('Romanian deadlift');assert.equal(await act('exercise').count(),2);
+  await source('RDL').click();
+  assert.equal(await field('decision-action').inputValue(),'defer');
+  assert.equal(await act('alias-target').count(),8);
+  await p.getByText('8 possible matches',{exact:true}).click();
+  assert.ok(await act('alias-target').first().isVisible());
+  assert.equal(await p.locator('.import-notice').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+  await act('exercises').click();
+  await source('Clean & Jerk').click();
+  assert.equal(await act('alias-target').count(),1);
+  assert.equal(await act('alias-target').innerText(),'Clean and Jerk (Barbell)');
+  await act('exercises').click();
+  await source('DB RDL').click();
+  assert.equal(await act('alias-target').count(),1);
+  assert.match(await act('alias-target').innerText(),/DB RDL.*Romanian Deadlift \(Dumbbell\)/);
+  await act('alias-target').click();
+  assert.equal(await field('decision-action').inputValue(),'map');
+  assert.equal(await field('comparison').isChecked(),false);
+  assert.equal(await field('weight_mode').inputValue(),'unknown');
+  await act('exercises').click();
+  assert.equal(await source('DB RDL').count(),0);
+  await p.locator('[data-import-pending]').uncheck();
+  await search('Dumbbell RDL');
+  assert.equal(await source('DB RDL').count(),1);
+  await act('back').click();
+  assert.equal(requests.length,0);
+  await context.setOffline(false);
+  await act('check').click();await ready();
+  assert.ok(requests.length>0&&requests.every(r=>r.action==='preview'));
+  const last=requests.at(-1);
+  assert.equal(last.text,csv);
+  const d=last.decisions['DB RDL'];
+  assert.equal(d.target_id,db);
+  assert.equal(d.match_origin,'manual');
+  assert.equal(d.comparison,false);
+  assert.equal(d.weight_mode,'unknown');
+  await act('exercises').click();
+  await source('Pull Up').click();
+  assert.equal(await field('decision-action').inputValue(),'defer');
+  assert.equal(await act('alias-target').count(),3);
+  assert.equal(await p.evaluate(()=>WorkoutStore.getState().sessions.length),0);
+  assert.deepEqual(errors,[]);
+  console.log('PASS offline source and destination search, candidate choice, protected ambiguity, original CSV and preview only');
+ }finally{
+  await browser?.close();
+  if(server.exitCode===null&&server.signalCode===null){const stopped=once(server,'exit');server.kill();await stopped;}
+  fs.rmSync(dir,{recursive:true,force:true});
+ }
+})().catch(e=>{console.error(e);process.exitCode=1});

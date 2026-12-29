@@ -15,8 +15,17 @@ function chart(series,unit,offset=0){
  return `<p class="small muted analytics-chart-unit">${esc(unit)}</p><svg class="analytics-chart" viewBox="0 0 360 185" role="group" aria-label="${esc(unit)} over time"><path d="M45 25V145H335" class="analytics-axis"/><text x="3" y="32">${esc(number(max))}</text><text x="16" y="148">0</text><polyline points="${series.map(p=>`${x(p)},${y(p)}`).join(' ')}"/><text x="45" y="177">${esc(series[0].date)}</text><text x="335" y="177" text-anchor="end">${esc(series.at(-1).date)}</text>${series.map((p,i)=>`<g role="button" tabindex="0" data-analytics-point="${i+offset}" aria-label="${esc(p.date+': '+number(p.value)+' '+unit+'. View sets')}"><circle class="analytics-hit" cx="${x(p)}" cy="${y(p)}" r="15"/><circle cx="${x(p)}" cy="${y(p)}" r="5"/></g>`).join('')}</svg>`;
 }
 function evidence(point){return `<details class="analytics-evidence"><summary>${esc(point.date)} · ${esc(point.label||number(point.value))} · View sets</summary>${point.rows.length?point.rows.map(r=>`<div class="analytics-source"><button class="text-button" data-action="open-session" data-id="${esc(r.sessionId)}">${esc(r.sessionName)}</button><p>${esc(r.name)} · Set ${r.index}${r.role?' · '+esc(r.role):''}<br>${r.set.weight!=null?esc(T.format(r.set.weight,'weight'))+' '+T.unit('weight')+' × ':''}${esc(r.set.reps??'—')} reps · ${r.effort?esc(r.effort.scale.toUpperCase()+' '+r.effort.value):'Effort unknown'}</p></div>`).join(''):'<p>No attributed sets recorded this week.</p>'}</details>`;}
+// Keep the original selection order and historical evidence. Only the chooser
+// reflects the name from the current library.
+function exerciseOptions(data,rows){
+ const byId=new Map((data.exercises||[]).map(e=>[e.id,e]));
+ const recorded=new Map(rows.map(r=>[r.exerciseId,r.name]));
+ return [...recorded].sort((a,b)=>a[1].localeCompare(b[1])).map(([id,name])=>[
+  id,window.WorkoutExerciseIdentity?.displayName(byId.get(id))||name
+ ]);
+}
 function renderCharts(data,only=null){
- const rows=P.eligible(A.records(data.sessions)),exercises=[...new Map(rows.map(r=>[r.exerciseId,r.name])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));ensure('chartExercise',exercises.map(e=>e[0]));points=[];
+ const rows=P.eligible(A.records(data.sessions)),exercises=exerciseOptions(data,rows);ensure('chartExercise',exercises.map(e=>e[0]));points=[];
  if(!exercises.length)return '<p class="empty compact">No completed weight-and-reps working sets yet. Log a workout to see exercise charts.</p>';
  const selected=rows.filter(r=>r.exerciseId===view.chartExercise),setups=[...new Map(selected.map(r=>[r.setup,r.set.setup?`${r.set.setup.equipment_name||'Equipment'} · ${(r.set.setup.adjustments||[]).map(a=>a.label+' '+(a.value??'unknown')).join(' · ')}${window.WorkoutSetupContext.label(r.set.setup)?' · '+window.WorkoutSetupContext.label(r.set.setup):''}${r.set.setup.confirmed?'':' (unconfirmed)'}`:'Setup not recorded'])).entries()];ensure('chartSetup',setups.map(s=>s[0]));
  const series=P.charts(rows,{exerciseId:view.chartExercise,setup:view.chartSetup});
@@ -35,7 +44,7 @@ function render(data,forcedMode=null){
   const muscles=window.WorkoutPlanner.muscles;const bins=V.weekly(rows,view.muscle);points=bins.map(b=>({...b,time:Date.parse(b.date+'T12:00:00Z'),value:b.direct,label:`${b.direct} direct / ${b.assisting} assisting`}));
   body=select('muscle','Muscle',muscles.map(m=>[m.id,m.name]))+`<h2>Weekly working sets</h2><p class="small muted">${A.settings.weeks} weeks · Monday–Sunday · Perth time. Blue line: direct sets. Current week is incomplete; zero means no recorded attribution.</p>`+chart(points,'direct sets')+`<p class="small muted">Assisting sets are listed separately below. ${bins.reduce((n,b)=>n+b.unmapped,0)} working sets have no saved muscle attribution in this window. Current library mappings do not rewrite history.</p>`;
  }else{
-  const eligible=P.eligible(rows),exercises=[...new Map(eligible.map(r=>[r.exerciseId,r.name])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));ensure('exercise',exercises.map(e=>e[0]));
+  const eligible=P.eligible(rows),exercises=exerciseOptions(data,eligible);ensure('exercise',exercises.map(e=>e[0]));
   if(!exercises.length){points=[];body='<div class="empty compact"><h2>No comparable sets yet</h2><p>Finish a weight-and-reps workout to start. This alpha compares external loads; bodyweight, assisted and timed exercises are not included in these two graphs.</p></div>';}
   else{const exerciseRows=eligible.filter(r=>r.exerciseId===view.exercise),setups=[...new Map(exerciseRows.map(r=>[r.setup,r.set.setup?`${r.set.setup.equipment_name} · ${(r.set.setup.adjustments||[]).map(a=>a.label+' '+(a.value??'unknown')).join(' · ')}${window.WorkoutSetupContext.label(r.set.setup)?' · '+window.WorkoutSetupContext.label(r.set.setup):''}${r.set.setup.confirmed?'':' (unconfirmed)'}`:'Setup not recorded'])).entries()];ensure('setup',setups.map(s=>s[0]));const setupRows=exerciseRows.filter(r=>r.setup===view.setup),values=[...new Set(setupRows.map(r=>view.mode==='strength'?r.set.reps:r.set.weight))].sort((a,b)=>a-b);ensure('value',values);
   const efforts=[['all','All efforts (not matched)'],['unknown','Unknown / unsure only'],...[...new Set(setupRows.filter(r=>r.effort).map(r=>`${r.effort.scale}:${r.effort.value}`))].sort().map(e=>[e,e.replace(':',' ').toUpperCase()])];ensure('effort',efforts.map(e=>e[0]));

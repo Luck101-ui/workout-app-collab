@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 let host,ready=false;
+const exerciseName=e=>window.WorkoutExerciseIdentity?.displayName(e)||e?.name||'';
 const M=()=>window.WorkoutFocusModel,T=()=>window.WorkoutTracking;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const intervals=[[1,'Day'],[3,'3 days'],[7,'Week'],[14,'2 weeks'],[30,'30 days']];
@@ -43,7 +44,7 @@ function exerciseRows(exercises){
    const label=count+(warmup?' warm-up set':' set')+(count===1?'':'s');
    return '<span>'+esc(targets?label+' · '+targets:label)+'</span>';
   }).join('');
-  return `<li><strong>${esc(ex.name)}</strong>${details||'<span>No sets planned</span>'}</li>`;
+  return `<li><strong>${esc(exerciseName(ex))}</strong>${details||'<span>No sets planned</span>'}</li>`;
  }).join('');
 }
 function plannedWorkout(entry,plan,active,hasResumeShortcut){
@@ -151,7 +152,8 @@ function liftSelection(){
  return {opts,exercises,exercise:exercises.find(e=>e.id===opts.exerciseId),metric:metrics.some(([id])=>id===opts.metric)?opts.metric:'estimated'};
 }
 function liftProgression(options={}){
- const {opts,exercise,metric}=liftSelection(),parts=exercise?.name.match(/^(.*?)\s+\(([^()]*)\)$/),name=parts?.[1]||exercise?.name;
+ const {opts,exercise,metric}=liftSelection(),label=exerciseName(exercise);
+ const name=label===exercise?.name?label.replace(/\s+\([^()]*\)$/,''):label;
  return title(name||'Choose exercise',true,'Lift progression settings',true)+(exercise?window.WorkoutExerciseAnalytics.render(data().sessions,exercise,{...opts,metric,hideFilters:true,compact:true,...options,active:true,inspect:true}):'<div class="empty compact"><p>Tap the title or open the … settings to choose a lift. This chart uses your existing exercise history.</p></div>');
 }
 function widgetSettings(id){
@@ -160,7 +162,7 @@ function widgetSettings(id){
   return `<div class="focus-controls"><label>Period${window.WorkoutTimePeriods.select(opts.range,'data-focus-setting="range" data-help-id="attribute.focusSetting.range"')}</label>${select('interval','Log every',intervals,opts.interval)}${select('smooth','Trend',[['off','Recorded weights'],['on','7-day average of logged weights']],settings(id).smooth||'off')}<label>Log at (device time)<input type="time" data-focus-setting="logTime" data-help-id="attribute.focusSetting.logTime" value="${opts.logTime}" required></label></div><p class="small muted">The next weigh-in is this interval after your latest logged date, at the time you choose. You can log earlier or later.</p>`;
  }
  const {opts,exercises,exercise,metric}=liftSelection();
- return `<div class="focus-controls"><div class="focus-lift-field"><span class="focus-field-label">Lift</span>${action('choose-lift',`<span>${esc(exercise?.name||'Choose an exercise')}${exercise?.archived?' · archived':''}</span>${liftChevron()}`,'aria-label="Choose lift" aria-haspopup="dialog"','focus-lift-select')}</div>${select('metric','Measure',metrics,metric)}</div>${exercise?window.WorkoutExerciseAnalytics.filters(data().sessions,exercise,{...opts,active:true}):''}`;
+ return `<div class="focus-controls"><div class="focus-lift-field"><span class="focus-field-label">Lift</span>${action('choose-lift',`<span>${esc(exerciseName(exercise)||'Choose an exercise')}${exercise?.archived?' · archived':''}</span>${liftChevron()}`,'aria-label="Choose lift" aria-haspopup="dialog"','focus-lift-select')}</div>${select('metric','Measure',metrics,metric)}</div>${exercise?window.WorkoutExerciseAnalytics.filters(data().sessions,exercise,{...opts,active:true}):''}`;
 }
 function weightChart(rows,options={}){
  if(!rows.length)return '<div class="empty compact"><p>No entries in this period. Log a weight or choose another period in ….</p></div>';
