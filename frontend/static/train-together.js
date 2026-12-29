@@ -87,6 +87,7 @@ function menu(ex){
  return paired||match(r,ex)?button(paired?'unpair':'pair',paired?'Do separately':'Do together','data-slot="'+esc(ex.id)+'"','text'):'';
 }
 function modal(m){
+ if(m.type==='share-together-jam')return window.WorkoutJam.sheet(m);
  if(m.type==='share-together-choose'){
   const list=m.rows.map(r=>`<label data-together-choice><input type="checkbox" value="${esc(r.slot)}" checked><span>${esc(r.name)}<small>${r.sets.length} planned sets</small></span></label>`).join('');
   return api.sheet('Train with '+m.name,`<p class="sheet-note">${m.demo?'Jess accepts automatically in this demo.':'Your partner will receive an invitation.'} ${m.expected?'Join the selected exercises in your active workout.':'Join the selected exercises. You can also start with none selected.'} Each person logs their own sets.</p><h3>Shared exercises</h3>${list||'<p>Add exercises together once connected.</p>'}`,button('join','Join workout','','primary'));
@@ -96,6 +97,11 @@ function modal(m){
 }
 async function handle(op,d,m){
  const r=liveRoom();
+ if(op.startsWith('jam-')){
+  const session=api.editorSession()?.id;
+  if(!session||api.activeSession()!==session)throw Error('Open the active workout first.');
+  return window.WorkoutJam.handle(op.slice(4),api,()=>jamContext(session,liveRoom()),m);
+ }
  if(op==='open'){
   if(r?.personId===d.id){api.resumePartner();return true;}
   if(!isJess(source.training().find(p=>p.id===d.id)))await source.call({action:'state',partner_view:d.id.replace(/^presence:/,'')});
@@ -126,7 +132,8 @@ async function handle(op,d,m){
     const saved=store.getState();
     if(saved.pending||saved.conflict)throw Error('Your workout is saved on this device. Sync it, then reopen Join.');
     await source.call({action:'pulse',device:source.device,session:result.session});
-    await source.call({action:'together',operation:'invite',plans_client:true,peer:p.id.slice(9),workout:m.workout,...result});
+    const response=await source.call({action:'together',operation:'invite',plans_client:true,peer:p.id.slice(9),workout:m.workout,...result});
+    if(response.together)window.WorkoutJam.rememberGuest(response.together.token);
    }
    update();
   }finally{joining=false;}
@@ -443,6 +450,10 @@ function updateCard(room,node,entity){
   '<p class="sheet-note">Partner sets unavailable</p>';
  source.replace(node.nextElementSibling,body);
 }
+function jamContext(session,r){
+ const room=r?.session===session?r:null;
+ return window.WorkoutJam.context(session,room,!!room&&room.personId===demo?.peer);
+}
 function update(){
  const entity=api.editorSession(),node=document.querySelector('[data-together-header]');
  if(!entity||!node)return;
@@ -451,6 +462,7 @@ function update(){
  const input=document.querySelector('.active-workout .editor-name-input');
  if(input&&document.activeElement!==input&&input.value!==title(entity))input.value=title(entity);
  source.replace(node,header(room));
+ source.replace(document.querySelector('[data-workout-jam]'),window.WorkoutJam.row(jamContext(entity.id,room)));
  if(room?.state==='joined'&&container)syncDrafts(room,entity,container);
  else if(!room&&cache?.session===entity.id){
   if(source.live()||cache.demo){

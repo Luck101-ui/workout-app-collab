@@ -340,6 +340,7 @@
       "status": "catalogued",
       "sources": [
         "static/app.js",
+        "static/workout-jam.js",
         "static/train-together.js",
         "static/set-keypad.js",
         "static/set-keypad.css",
@@ -411,6 +412,7 @@
         "static/friend-profile.js",
         "static/friend-presence.js",
         "static/social-demo.js",
+        "static/workout-jam.js",
         "static/train-together.js",
         "static/activity-feed.js"
       ],

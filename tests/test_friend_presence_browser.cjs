@@ -228,6 +228,12 @@ const {chromium}=require('playwright');
     await WorkoutStore.sync();
    },weight);
   }
+  // The starter can attach an invite before the other phone joins.
+  const jam='https://spotify.link/fixtureJam';
+  await alex.p.getByRole('button',{name:'Add Spotify Jam'}).click();
+  await alex.p.getByLabel('Jam invite link').fill(jam);
+  await alex.p.getByRole('button',{name:'Save link',exact:true}).click();
+  await alex.p.getByRole('button',{name:'Jam link added'}).waitFor();
   // Join the real partner's workout. Each editor still owns its own set log.
   await jess.p.evaluate(async()=>{
    const started=new Date().toISOString(),e=WorkoutStore.getState().exercises.find(x=>x.id==='ex-tricep-pushdown');
@@ -241,6 +247,12 @@ const {chromium}=require('playwright');
   await alex.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
   await alex.p.getByRole('button',{name:'Accept',exact:true}).click();
   await jess.p.locator('[data-together-header]').getByText('Training with Alex').waitFor();
+  await jess.p.getByRole('button',{name:'Join Spotify Jam'}).click();
+  assert.equal(await jess.p.getByLabel('Jam invite link').inputValue(),'');
+  await jess.p.getByLabel('Jam invite link').fill(jam);
+  await jess.p.getByRole('button',{name:'Save link',exact:true}).click();
+  await jess.p.getByRole('link',{name:'Join Spotify Jam'}).waitFor();
+  await alex.p.getByRole('button',{name:'Jam link added'}).waitFor();
   const alexProfile=jess.p.locator('[data-together-slot] [data-person=view]').first();
   await alexProfile.click();
   await jess.p.locator('[data-partner-sets] .complete').getByText('1.5').waitFor();

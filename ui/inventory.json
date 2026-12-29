@@ -87,7 +87,8 @@
         "static/train-together.js",
         "static/ui-overlays.js",
         "static/widget-editor.js",
-        "static/widget-inspector.js"
+        "static/widget-inspector.js",
+        "static/workout-jam.js"
       ]
     },
     "active-bar": {
@@ -5155,7 +5156,8 @@
         "static/train-together.js",
         "static/updates.js",
         "static/weekly-ui.js",
-        "static/widget-editor.js"
+        "static/widget-editor.js",
+        "static/workout-jam.js"
       ]
     },
     "exchart-dot": {
@@ -5893,7 +5895,8 @@
         "static/tracking.js",
         "static/weekly-ui.js",
         "static/widget-editor.js",
-        "static/widget-inspector.js"
+        "static/widget-inspector.js",
+        "static/workout-jam.js"
       ]
     },
     "filters": {
@@ -7961,7 +7964,8 @@
         "static/train-together.js",
         "static/ui-components.js",
         "static/weekly-ui.js",
-        "static/widget-editor.js"
+        "static/widget-editor.js",
+        "static/workout-jam.js"
       ]
     },
     "has-active": {
@@ -11292,7 +11296,8 @@
         "static/updates.js",
         "static/weekly-review.js",
         "static/weekly-ui.js",
-        "static/widget-editor.js"
+        "static/widget-editor.js",
+        "static/workout-jam.js"
       ]
     },
     "onboarding-account": {
@@ -13753,7 +13758,8 @@
         "static/themes.css",
         "static/train-together.js",
         "static/typewriter-fonts.css",
-        "static/weekly-ui.js"
+        "static/weekly-ui.js",
+        "static/workout-jam.js"
       ]
     },
     "problem": {
@@ -14818,7 +14824,8 @@
         "static/themes.css",
         "static/train-together.js",
         "static/weekly-review.js",
-        "static/weekly-ui.js"
+        "static/weekly-ui.js",
+        "static/workout-jam.js"
       ]
     },
     "save-state": {
@@ -16510,7 +16517,8 @@
         "static/train-together.js",
         "static/ui-components.js",
         "static/weekly-ui.js",
-        "static/widget-editor.js"
+        "static/widget-editor.js",
+        "static/workout-jam.js"
       ]
     },
     "sheet-content": {
@@ -16688,7 +16696,8 @@
         "static/style.css",
         "static/train-together.js",
         "static/weekly-review.js",
-        "static/widget-editor.js"
+        "static/widget-editor.js",
+        "static/workout-jam.js"
       ]
     },
     "short": {
@@ -19986,7 +19995,8 @@
         "static/typewriter-fonts.css",
         "static/weekly-review.js",
         "static/weekly-ui.js",
-        "static/widget-editor.js"
+        "static/widget-editor.js",
+        "static/workout-jam.js"
       ],
       "contract": "Preserve event namespaces, caller-owned state, accessible names and current markup. New callers use WorkoutUI and registered variants.",
       "id": "ui.button",
@@ -20160,7 +20170,8 @@
         "static/tracking.js",
         "static/weekly-ui.js",
         "static/widget-editor.js",
-        "static/widget-inspector.js"
+        "static/widget-inspector.js",
+        "static/workout-jam.js"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified.",
       "id": "ui.field",
@@ -20368,6 +20379,7 @@
       "name": "Workout logging and keypad",
       "sources": [
         "static/app.js",
+        "static/workout-jam.js",
         "static/train-together.js",
         "static/set-keypad.js",
         "static/set-keypad.css",
@@ -20628,7 +20640,8 @@
         "static/ui-overlays.js",
         "static/weekly-review.js",
         "static/weekly-ui.js",
-        "static/widget-editor.js"
+        "static/widget-editor.js",
+        "static/workout-jam.js"
       ],
       "contract": "Shared app, planner and anchored quick sheets. Borderless surfaces, one light modal scrim, caller-owned dismissal/drafts and visible keyboard focus; see ui/README.md.",
       "id": "ui.sheet",
@@ -20708,6 +20721,7 @@
         "static/friend-profile.js",
         "static/friend-presence.js",
         "static/social-demo.js",
+        "static/workout-jam.js",
         "static/train-together.js",
         "static/activity-feed.js"
       ],
@@ -20883,7 +20897,8 @@
         "static/weekly-ui.js",
         "static/widget-editor.js",
         "static/widget-inspector.css",
-        "static/widget-inspector.js"
+        "static/widget-inspector.js",
+        "static/workout-jam.js"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified.",
       "id": "ui.utility",

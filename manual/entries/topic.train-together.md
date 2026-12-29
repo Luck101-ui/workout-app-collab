@@ -14,3 +14,5 @@ Use Add Exercises to plan another exercise. Both people see the planned sets, re
 Your profile appears on the left when you join. Tap your partner on the right to view their sets, even before you join. Tap their name again or select yourself to return. Only you can edit your rows.
 
 Leave keeps your active workout, joined exercises and personal draft weights. Untouched plans drop out. In the demo, Jess accepts automatically and logs fictional sets on a timer.
+
+Use the Spotify Jam row in your active workout to add or open a music invite.

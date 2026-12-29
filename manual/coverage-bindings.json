@@ -318,5 +318,30 @@
     "entry": "topic.train-together",
     "disposition": "shared",
     "reason": "Part of the Train together invitation and shared exercise workflow."
+  },
+  "action.share-together-jam-edit": {
+    "entry": "topic.spotify-jam",
+    "disposition": "shared",
+    "reason": "Part of the active workout Jam invite sheet."
+  },
+  "action.share-together-jam-remove": {
+    "entry": "topic.spotify-jam",
+    "disposition": "shared",
+    "reason": "Part of the active workout Jam invite sheet."
+  },
+  "action.share-together-jam-save": {
+    "entry": "topic.spotify-jam",
+    "disposition": "shared",
+    "reason": "Part of the active workout Jam invite sheet."
+  },
+  "action.share-together-jam-share": {
+    "entry": "topic.spotify-jam",
+    "disposition": "shared",
+    "reason": "Part of the active workout Jam invite sheet."
+  },
+  "attribute.jamInput": {
+    "entry": "topic.spotify-jam",
+    "disposition": "shared",
+    "reason": "Part of the active workout Jam invite sheet."
   }
 }

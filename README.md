@@ -48,6 +48,8 @@ In Muscle Mapping, open an exercise to check its movement assumptions and source
 
 Use `npm run build:web` for a browser preview and `npm run test:web` for focused checks. The [release policy](SOURCE_CONTROL.md) makes the web app the default destination during owner-authorized tasks. Updating Workout Local requires a separate request. A browser update does not sync workouts with the iPhone database.
 
+In an active workout, tap Add Spotify Jam to save a Spotify invite on this device. Tap Jam link added to share, copy, replace or remove it. After joining a partner’s workout, use Join Spotify Jam to paste the invite they sent, then tap the link to open Spotify. The invite stays in the current tab for this workout. Your partner can also open the shared invite directly.
+
 In active workouts, tap the RIR cell beside Reps to open the RiR keypad. Choose a preset, tap +½, or enter a custom value. Enable RIR in Settings → Workout settings.
 
 In the set pad, Execution opens ROM and Focus for the current set. Choose a row to edit it. The right-hand controls stay in place while either list is open.
