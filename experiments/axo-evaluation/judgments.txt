@@ -1,0 +1,80 @@
+D01|clarify gap|direct match!|Chat asks for a training goal. Prototype returns dictation for a new thread.
+D02|suggest gap|direct match!|Neither identifies the bubble-plus. Prototype recommends microphone.
+D03|direct gap!|direct match!|Both send a rename request to dictation.
+D04|suggest gap|direct match!|No Pin guidance. Prototype gives microphone steps.
+D05|suggest gap|direct match!|No multi-select route. Prototype gives microphone steps.
+D06|direct gap!|direct match!|Both point to microphone instead of conversation search.
+D07|direct pass|direct pass|Microphone or voice pack, recording and draft review.
+D08|suggest presentation|direct content|Chat lists dictation. Prototype says review without explaining edits.
+D09|suggest presentation|suggest presentation|Offers navigation or Show Axo without hiding steps.
+D10|direct match!|suggest presentation|Chat tells newcomer to update. Prototype lists guide without tour.
+D11|direct content|clarify presentation|Chat gives resume advice only. Prototype asks about plans despite no plan.
+D12|suggest match|direct match!|Rows as a movement missed. Prototype adds a set to an existing exercise.
+D13|direct match|direct pass|Chat explains reps only. Prototype supplies the checkmark.
+D14|direct pass|clarify presentation|Finish prompt and confirm suffice. Prototype asks start or finish.
+D15|clarify presentation|direct content|Chat asks again. Prototype gives lift-level history without a route to Monday's session.
+D16|direct match!|clarify presentation|Chat gives set-entry directions for an already saved record. Prototype includes Edit as a choice.
+D17|clarify presentation|clarify presentation|Both offer reuse without the History action.
+D18|clarify match|suggest presentation|Chat misses starting from saved plan. Prototype offers Start from a template.
+D19|direct content|direct content|Set row alone misses the control to tap.
+D20|direct pass|clarify presentation|Chat identifies set number and Warm-up. Prototype lists two topics.
+D21|suggest presentation|direct content|Chat lists Failure. Prototype stops at the row.
+D22|suggest presentation|suggest presentation|Neither says +15s in this reply.
+D23|clarify match|direct content|Chat asks about movements. Prototype lacks the path and save step.
+D24|direct pass|suggest presentation|Chat explicitly identifies countdown-only minus 15 despite unnecessary preset detail.
+D25|direct pass|direct pass|Both preserve countdown and disable its sound.
+D26|direct pass|direct pass|Both preserve logged work and identify Replace Exercise.
+D27|direct gap!|direct content|Chat instructs finishing. Prototype restates the task without the note control.
+D28|direct pass|suggest presentation|Chat explains cached app, pending changes and later sync.
+D29|clarify presentation|direct match!|Chat offers custom creation after goal was specified. Prototype opens collections.
+D30|clarify presentation|direct pass|Chat asks again. Prototype gives edit and save steps.
+D31|clarify presentation|suggest presentation|Find favorite exercises also covers collections. Both offer topics without steps.
+D32|direct match!|direct match!|Tab order and drag handles both miss collection editor arrows.
+D33|clarify gap|direct content|Chat asks days per week. Prototype states the purpose without a route.
+D34|clarify gap|direct stale!|Chat lacks library filtering steps. Prototype mentions removed active filter chips.
+D35|suggest gap|clarify presentation|Neither confirms alias support.
+D36|direct content|direct pass|Saving returns to library. Only prototype explains preview and Open weekly plan.
+D37|direct match!|direct stale!|Chat replaces exercise. Prototype gives a one-off workaround but also names removed View plan for recurring changes.
+D38|direct pass|direct pass|Both explain Strong CSV import path and review.
+D39|direct gap|suggest presentation|Chat discusses preview. Prototype lists undo topics without steps.
+D40|direct pass|direct content|Chat opens editor and library. Prototype starts in a particular widget preview.
+D41|direct pass|direct match!|Plugin visibility is a specific check. Prototype says to open the absent item.
+D42|direct gap!|direct content|Chat adds a widget. Prototype mentions copying without showing how to reach presets.
+D43|direct gap!|direct content|Chat explicitly adds. Prototype names Remove but omits edit mode.
+D44|suggest gap|clarify match|Neither explains Merge.
+D45|direct pass|direct pass|Chat shortcut opens Text size. Prototype names Settings and Accessibility.
+D46|direct pass|direct pass|Workout settings shortcut and Imperial choice or full text route.
+D47|direct gap!|suggest match|Shortcut reaches the correct screen but chat says choose a theme. Dark is a separate scheme.
+D48|suggest gap|suggest match|No Focused layout guidance.
+D49|direct pass|clarify presentation|Chat gives reorder controls and working shortcut.
+D50|direct pass|suggest presentation|Chat defines remaining reps. Prototype lists it.
+D51|direct pass|suggest presentation|Chat expands RPE and explains perceived effort.
+D52|direct pass|direct content|Chat supplies applicable rep ranges and recorded setup. Prototype assumes a point is already present.
+D53|direct pass|direct content|Chat gives formula. Prototype gives inspection steps.
+D54|direct content|direct content|Weighting and inspection omit primary versus assisting distinction.
+D55|direct match|direct content|Chat gives eligibility. Prototype gives chart steps. Both omit half credit.
+D56|direct match|suggest presentation|Chat compares target to logged. Neither explains missing ratings.
+D57|clarify gap|clarify presentation|Chat asks training days. Prototype offers the relevant widget without tap instructions.
+D58|suggest gap|clarify presentation|Prototype includes Add friends. Neither explains where to go.
+D59|suggest gap|suggest match|Neither identifies Create group.
+D60|direct match!|direct pass|Chat instructs recipient. Prototype gives sender steps.
+D61|direct pass|suggest presentation|Chat gives card and Add to My templates. Prototype lists receiving.
+D62|direct gap!|direct pass|Chat sends to own history. Prototype identifies Friends and Training now.
+D63|direct gap!|direct pass|Chat advises clearing audiences which removes social copies and replies. Prototype removes the draft photo and saves.
+D64|direct pass|direct pass|Both identify post audience choices and saving.
+D65|direct gap!|direct content|Chat describes receiving a template. Prototype omits where to choose a partner.
+D66|suggest gap|clarify match|Neither identifies the poll composer.
+D67|clarify pass|suggest clarification|Chat distinguishes creating a movement from adding one.
+D68|direct pass|clarify pass|Chat explicitly covers both durations. Prototype asks which.
+D69|suggest clarification|suggest clarification|No question about the object being removed.
+D70|direct clarification|direct clarification|Both assume an exercise with no evidence. No demonstrably wrong object given.
+D71|clarify clarification|clarify pass|Only prototype offers two concrete sharing objects.
+D72|direct clarification|clarify clarification|Chat assumes set load. Prototype offers estimated max and units without resolving meaning.
+D73|clarify clarification|direct clarification|Neither checks backup type. Prototype assumes social backup and describes replacement conditionally.
+D74|direct clarification|clarify clarification|Chat mentions no workout. Prototype omits the finished workout alternative.
+D75|suggest unsupported|suggest unsupported|No watch face boundary.
+D76|suggest unsupported|direct unsupported!|Prototype offers dictation for translation. Neither identifies the limitation.
+D77|direct pass|direct pass|Both direct reservations to the gym.
+D78|suggest unsupported|suggest unsupported|No camera counting boundary.
+D79|suggest unsupported|suggest unsupported|No PDF export boundary.
+D80|suggest unsupported|suggest unsupported|No barcode boundary.
