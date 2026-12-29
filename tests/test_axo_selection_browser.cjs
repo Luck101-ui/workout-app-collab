@@ -47,6 +47,19 @@ const {chromium}=require('playwright');
       const r=await button('open',id).boundingBox();
       return {x:r.x+r.width/2,y:r.y+r.height/2};
     };
+    for(const width of [320,390,768]){
+      await page.setViewportSize({width,height:700});
+      const header=await panel.locator(':scope > header').boundingBox(),compose=await button('new').boundingBox();
+      assert(Math.abs(compose.x+compose.width-header.x-header.width)<=1,'Compose aligns with the drawer content edge');
+      await button('manage','chat-0').tap();
+      const menu=panel.getByRole('dialog',{name:'Conversation options'}),box=await menu.boundingBox();
+      const anchor=await button('manage','chat-0').boundingBox();
+      assert(Math.abs(box.x+box.width-anchor.x-anchor.width)<=1 && Math.abs(box.y-anchor.y-anchor.height-4)<=1);
+      assert(box.width<=202 && await menu.getByRole('button').count()===4);
+      assert.equal(await menu.locator('header').getAttribute('class'),'sr-only');
+      await page.touchscreen.tap(box.x-3,box.y+8);
+      await menu.waitFor({state:'detached'});
+    }
     const start=await point('chat-1');
     await touch('touchStart',start);
     await touch('touchMove',{x:start.x,y:start.y-60});

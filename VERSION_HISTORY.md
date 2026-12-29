@@ -758,3 +758,9 @@ This checkpoint precedes private web publication. The owner operations guide rec
 Empty Activity, Friends and Groups tabs share an aligned card with a section icon, explanation and primary action. Archived groups remain reachable. Directory searches, populated tabs and group feeds keep their established layouts. Core, manual and worker use `20261229-social-empty-1`. Optional viewer `20261229-exercise-names-viewer-1`, APIs, offline queues and schema 8 remain compatible.
 
 Web checks, UI audit and the five Social browser suites passed, including matching card positions, archive navigation, group creation, populated feeds, offline navigation and search. A disposable v387 upgrade preserved an active set and synced a queued edit. A separate Goal Manager check still expects three dashboard modules and sees two on both versions. This source checkpoint precedes private web publication. The owner operations guide records deployment and backup verification.
+
+## v389 · 29 December 2026 · Axo conversation options
+
+Conversation options opens beside the chat’s ellipsis in a compact, single-surface menu. The drawer uses neutral selection and focus indicators and aligns New conversation at the right content edge. Rename and delete confirmations keep their labels and cancellation controls.
+
+Core, manual and worker use `20261229-conversation-menu-2`. Optional viewer `20261229-exercise-names-viewer-1`, schema 8, APIs and offline queues remain compatible. Three Axo browser suites covered touch and keyboard access, menu alignment at 320, 390 and 768 pixels, chat actions and offline reload. A disposable v388 upgrade preserved a chat, an active set and a pending edit through sync. This source checkpoint precedes web publication. The owner operations guide records deployment and backup verification.

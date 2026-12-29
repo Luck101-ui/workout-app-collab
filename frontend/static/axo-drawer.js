@@ -84,10 +84,26 @@
           ['rename','edit','Rename'],['delete','trash','Delete']
         ].map(([kind,symbol,text])=>control(kind,icon(symbol)+'<span>'+text+'</span>','','text')).join('')+'</div>';
       panel.insertAdjacentHTML('beforeend',window.WorkoutUI.sheet({variant:'quick',nativeDialog:true,
-        className:'ask-menu',title:label,body:actions+control('cancel','Cancel','','secondary')}));
+        className:'ask-menu',headingHidden:mode==='options',title:label,
+        body:mode==='options'?actions:actions+control('cancel','Cancel','','secondary')}));
       const menu=panel.querySelector('dialog');
       const name=menu.querySelector('input');
+      const anchor=mode==='options'&&list.querySelector(`[data-kind=manage][data-value="${CSS.escape(t.id)}"]`);
+      function position(){
+        const rect=anchor.getBoundingClientRect(),viewport=window.visualViewport;
+        const top=(viewport?.offsetTop||0)+12,bottom=top+(viewport?.height||innerHeight)-24;
+        const left=(viewport?.offsetLeft||0)+12,right=left+(viewport?.width||innerWidth)-24;
+        menu.style.maxHeight=Math.max(44,bottom-top)+'px';
+        const y=rect.bottom+4+menu.offsetHeight<=bottom?rect.bottom+4:rect.top-4-menu.offsetHeight;
+        menu.style.top=Math.max(top,Math.min(y,bottom-menu.offsetHeight))+'px';
+        menu.style.left=Math.max(left,Math.min(rect.right-menu.offsetWidth,right-menu.offsetWidth))+'px';
+      }
       function done(){
+        if(anchor){
+          window.removeEventListener('resize',position);
+          window.visualViewport?.removeEventListener('resize',position);
+          window.visualViewport?.removeEventListener('scroll',position);
+        }
         menu.close();menu.remove();
       }
       menu.oncancel=e=>{e.preventDefault();done();};
@@ -116,7 +132,14 @@
         draw();
         (list.querySelector('button')||input).focus({preventScroll:true});
       };
+      if(anchor)menu.dataset.options='';
       menu.showModal();
+      if(anchor){
+        position();
+        window.addEventListener('resize',position);
+        window.visualViewport?.addEventListener('resize',position);
+        window.visualViewport?.addEventListener('scroll',position);
+      }
       if(deleting)menu.querySelector('[data-kind=cancel]').focus();
       if(name){
         name.select();
