@@ -632,7 +632,7 @@
   function previousTurns(){
     if(current.topic==='draft')return [];
     if(current.topic==='guide')return guide.turns(current)
-      .map(turn=>({question:turn.prompt,answer:[turn.title,...turn.lines].join(' ')}));
+      .map(turn=>({question:turn.prompt,answer:[turn.title,turn.prerequisite,...turn.lines].filter(Boolean).join(' ')}));
     window.WorkoutAxoReplies.finish(live()?.querySelector('.ask-thread'));
     const turns=[];
     const nodes=live()?.querySelectorAll('.ask-turn > :is(p,.ask-answer,.ask-summary,.ask-card),.ask-review summary');
@@ -735,6 +735,7 @@
     redraw(action==='start'?'guideNew':'guideNext');
   }
   async function handle({kind,value,id,row}) {
+    if(kind==='guide-open')return host.openGuideDestination(value);
     if(kind==='voice')return window.WorkoutAxoDictation.tap();
     window.WorkoutAxoDictation.cancel();
     searchTurn++;

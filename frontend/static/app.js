@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261229-axo-cancel-1';
+const APP_RELEASE='20261229-actionable-help-3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -573,6 +573,12 @@ document.addEventListener('toggle',event=>{if(event.target.isConnected&&event.ta
 const all = kind => (state.store?.[kind] || []).filter(e=>kind!=='templates'||!e.adaptive);
 const active = () => all('sessions').find(s => s.status === 'active');
 window.WorkoutAskAxo.init({
+ openGuideDestination:async value=>{
+   if(value==='dashboard')return openGoalDashboard();
+   if(value==='history'&&prefs().historyEnabled)return switchTab('history');
+   if(['layout','tracking','style','accessibility'].includes(value))
+     openModal({type:'settings',section:value,restoreSelector:'[data-kind=guide-open]'});
+ },
  data:()=>state.store, active, readLocal, prefs, icon, esc, addPreset, render, toast, mainHeaderActions, switchTab,
  confirmSave:fn=>confirmAction('Save weekly plan?','Add this plan and its workouts to Training?',async()=>{closeModal(true);await fn();},'Save plan'), startWeekly:beginWeeklyWorkout, resume:()=>openEditor('session',active()),
  library:()=>window.WorkoutLibraryBrowser.open('weekly','browse')

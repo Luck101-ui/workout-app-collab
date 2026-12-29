@@ -347,3 +347,8 @@ html[data-appearance-theme=typewriter] .ask-footer > [data-plan=axo] strong {col
 .ask-drawer :is([data-kind=finish-selection],[data-kind=cancel]):focus-visible{
   outline:none;text-decoration:underline;text-underline-offset:.2em;
 }
+
+[data-guide-log] ol{margin:.45rem 0;padding-inline-start:1.65em;line-height:1.5}
+[data-guide-log] li+li{margin-top:.35em}
+[data-guide-actions]>.primary{margin-bottom:.45rem;min-height:44px}
+[data-guide-actions] nav button.secondary{background:transparent;color:var(--muted);padding-inline:6px}
