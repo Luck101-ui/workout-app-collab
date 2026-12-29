@@ -5,7 +5,7 @@ const guestKey='workout.spotifyJam.guestRoom';
 const inviteKey=c=>c.guest?'workout.spotifyJam.guestInvite':'workout.spotifyJam.hostInvite';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(action,html,variant='text',attributes='')=>window.WorkoutUI.button({
- action:'share-together-jam-'+action,html,variant,attributes:'data-help-id="topic.spotify-jam" '+attributes
+ action:'share-together-jam-'+action,html,variant,attributes
 });
 function inviteUrl(text){
  try{
@@ -52,7 +52,7 @@ function sheet(m){
  const url=saved(m),title=m.guest?'Join Spotify Jam':url?'Spotify Jam':'Add Spotify Jam';
  const prompt=url?'This invite is saved on this device.':m.guest?'Paste the invite your partner shared with you.':'Start a Jam in Spotify, then copy its invite link.';
  const body='<p class="sheet-note">'+prompt+'</p>'+(!m.guest&&!url?'<div data-jam-open>'+link('https://open.spotify.com/','Open Spotify')+'</div>':'')+
-  '<label class="field">Jam invite link<input data-help-id="topic.spotify-jam" data-jam-input type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2048" placeholder="Paste Spotify link" value="'+esc(url)+'"></label>'+
+  '<label class="field">Jam invite link<input data-jam-input type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2048" placeholder="Paste Spotify link" value="'+esc(url)+'"></label>'+
   '<p class="sheet-note" data-jam-error role="status"></p>';
  const actions=button('save',saveLabel(url),'primary','data-jam-submit');
  const manage=url?'<div class="row">'+(!m.guest?button('share',navigator.share?'Share invite':'Copy invite'):'')+button('remove','Remove link')+'</div>':'';

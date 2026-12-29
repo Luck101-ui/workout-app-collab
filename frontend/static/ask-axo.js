@@ -2,6 +2,7 @@
    actual saved workout again at display time and before every action. */
 (() => {
   'use strict';
+  const axoFace=`<svg class="icon axo-help-icon" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><g fill="#aa87ad" stroke="none"><path d="M7 11C4.6 10.8 3.5 9.2 2.9 8.1C2.2 6.7 .8 7.5 1.3 9.1C2.1 11.9 4.2 13.6 6.7 14ZM6.5 16C4.6 16.4 3.3 16 2 15.2C.6 14.3 .1 15.8 1.2 17C2.6 18.5 4.5 19.2 6.5 18.9ZM7 21C4.8 22.2 3.5 22.5 2 22.2C.5 21.9 .5 23.5 2 24.1C4.2 25 6.3 24 8 23Z"/><g transform="translate(36 0) scale(-1 1)"><path d="M7 11C4.6 10.8 3.5 9.2 2.9 8.1C2.2 6.7 .8 7.5 1.3 9.1C2.1 11.9 4.2 13.6 6.7 14ZM6.5 16C4.6 16.4 3.3 16 2 15.2C.6 14.3 .1 15.8 1.2 17C2.6 18.5 4.5 19.2 6.5 18.9ZM7 21C4.8 22.2 3.5 22.5 2 22.2C.5 21.9 .5 23.5 2 24.1C4.2 25 6.3 24 8 23Z"/></g></g><ellipse class="axo-face-fill" cx="18" cy="18" rx="12.4" ry="11.6" fill="#ddcce2" stroke="none"/><g fill="#332d36" stroke="none"><circle cx="13.6" cy="19" r="1.05"/><circle cx="22.4" cy="19" r="1.05"/><rect x="16.4" y="24" width="3.2" height="1.25" rx=".625"/></g><g class="axo-help-question" transform="translate(-1.15 6.8)"><circle cx="30.2" cy="6.2" r="5.6" fill="#79567f"/><path fill="#fff" d="M27.6 4.2c.2-1.5 1.2-2.3 2.7-2.3 1.6 0 2.7.9 2.7 2.3 0 1.1-.6 1.7-1.3 2.2-.6.4-.9.7-.9 1.4h-1.5c0-1.2.4-1.7 1.1-2.2.6-.4 1-.7 1-1.3 0-.5-.4-.9-1.1-.9-.6 0-1 .4-1.1 1Z"/><circle cx="30.05" cy="9.6" r=".85" fill="#fff"/></g></svg>`;
   const key = 'workout.askAxo.v1';
   const titles = {
     guide: 'Help me use the app',
@@ -413,7 +414,7 @@
       <ul class="ask-summary">${rows.map(([name,count])=>`<li>${host.esc(name)} · ${count} ${count===1?'set':'sets'}</li>`).join('')}</ul>`;
   }
   function conversation(replies) {
-    if(!current||current.topic==='draft')return `<div class="ask-welcome">${window.WorkoutElementHelp.axoFace}<h2>Axo Quick Help</h2><p>Rule-based answers to training questions and using the app.</p>${more?'':questionList()}</div>`;
+    if(!current||current.topic==='draft')return `<div class="ask-welcome">${axoFace}<h2>Axo Quick Help</h2><p>Rule-based answers to training questions and using the app.</p>${more?'':questionList()}</div>`;
     const past=(current.past||[]).map(item=>user(item.question)+(item.answer?`<p>${host.esc(item.answer)}</p>`:'')).join('');
     let body='';
     if(current.topic==='guide')body=guide.transcript(current);

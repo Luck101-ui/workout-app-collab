@@ -1,6 +1,6 @@
 /* Renderer routing and cooperative, optional preparation. No hidden render loop. */
 (()=>{
-const BASE='/anatomy/releases/20261229-exercise-names-viewer-1/';const viewers=new Map();let lastInfo=null,resourcesPromise,resources,started=false,timer=0,idle=0,warm=null,failed=false,lastInput=performance.now(),phase='off';
+const BASE='/anatomy/releases/20261230-retire-context-viewer-1/';const viewers=new Map();let lastInfo=null,resourcesPromise,resources,started=false,timer=0,idle=0,warm=null,failed=false,lastInput=performance.now(),phase='off';
 const PREVIEW=new URL('anatomy-preview.webp',document.currentScript.src).href;
 function loadingBar({dashboard=false,initialMode=null,exerciseId=null}={}){
  if(!dashboard)return '';

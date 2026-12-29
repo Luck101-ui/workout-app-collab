@@ -96,12 +96,12 @@ export async function mount(root,{getData,subscribe,exerciseId=null,initialMode=
    const muscle=$('[data-recovery-muscle]'),label=muscle.parentElement;label.firstChild.replaceWith(Object.assign(document.createElement('span'),{className:'sr-only',textContent:'Muscle group'}));muscle.setAttribute('aria-label','Recent work muscle group');recentBar.append(label);
    recentBar.insertAdjacentHTML('beforeend','<output class="anatomy-work-age"><small>Last logged work</small><span data-work-age>No mapped work</span></output>');
    const groupSteps=document.createElement('div');groupSteps.className='anatomy-recent-steps';groupSteps.setAttribute('role','group');groupSteps.setAttribute('aria-label','Step through muscle groups');
-   groupSteps.innerHTML='<button type="button" data-recovery-step="-1" data-help-id="attribute.recoveryMuscle" aria-label="Previous muscle group" title="Previous muscle group">‹</button><button type="button" data-recovery-step="1" data-help-id="attribute.recoveryMuscle" aria-label="Next muscle group" title="Next muscle group">›</button>';
+   groupSteps.innerHTML='<button type="button" data-recovery-step="-1" aria-label="Previous muscle group" title="Previous muscle group">‹</button><button type="button" data-recovery-step="1" aria-label="Next muscle group" title="Next muscle group">›</button>';
    recentBar.append(groupSteps);
    groupSteps.addEventListener('click',event=>{const button=event.target.closest('[data-recovery-step]');if(!button||button.disabled||!muscle.options.length)return;muscle.selectedIndex=(muscle.selectedIndex+Number(button.dataset.recoveryStep)+muscle.options.length)%muscle.options.length;update();},{signal:abort.signal});
    root.append(volumeBar,recentBar);
   }
-  const inspectButton=document.createElement('button');inspectButton.type='button';inspectButton.className='secondary full';inspectButton.dataset.inspectionOpen='';inspectButton.dataset.helpId='attribute.inspectionOpen';inspectButton.textContent='Inspect muscle group';inspectButton.hidden=!pickGroups.length;inspectButton.setAttribute('aria-haspopup','dialog');display.prepend(inspectButton);
+  const inspectButton=document.createElement('button');inspectButton.type='button';inspectButton.className='secondary full';inspectButton.dataset.inspectionOpen='';inspectButton.textContent='Inspect muscle group';inspectButton.hidden=!pickGroups.length;inspectButton.setAttribute('aria-haspopup','dialog');display.prepend(inspectButton);
   inspectButton.addEventListener('click',()=>{closeMenu();inspector?.open(selectedGroup?.id||pickGroups[0]?.id,menu.querySelector('summary'))},{signal:abort.signal});
   canvas.setAttribute('aria-description','Tap a muscle group for details. Taps also work when Interactive is Off. The Viewer options menu offers the same group details.');
   const rangePicker=createRangePicker(stage,{container:volumeBar||stage,compact:dashboard,signal:abort.signal,getPhases:()=>getData?.().phases||[],onOpen:()=>closeMenu(),onChange:value=>{state.period=value.key;state.rangeOptions=value;update();}});
@@ -310,8 +310,6 @@ export async function mount(root,{getData,subscribe,exerciseId=null,initialMode=
      const groupRows=Object.entries(result.volumeGroups);if(groupRows.length)detail+='<h4>Whole-group estimates · area split unspecified</h4><ul>'+groupRows.map(([id,r])=>`<li data-volume-group="${esc(id)}" data-total="${r.total}">${esc(window.WorkoutTaxonomy.groupFor(id)?.label||id)}: ${r.direct} direct · ${r.indirect} indirect · ${r.total} estimated sets</li>`).join('')+'</ul>';
      detail+='<p>A set contributes once per target/model area; overlapping collections and their members are deduplicated on each surface. Counts across different muscles must not be summed into a workout total. Zero/grey does not establish recovery or absence of training.</p>';
     }
-    $('[data-anatomy-estimates]').dataset.helpContext=JSON.stringify([coverage,historyNote]);
-    $('[data-anatomy-role]').dataset.helpContext=JSON.stringify([rangeNote,legend].filter(Boolean));
     detail=`<p>${coverage}</p>${Object.keys(result.excluded||{}).length?'<p>Excluded: '+Object.entries(result.excluded).map(([reason,n])=>n+' · '+esc(reason)).join('; ')+'.</p>':''}<p>${historyNote}</p><p>${result.fallbackSets} sets use current-library estimates because their historical mapping is missing; ${result.proposedSets} use library/proposed estimates; ${result.groupSets} have group-level attribution. Group-only volume does not assign numbers to individual muscles. Current-library estimates may change when mappings are edited.</p>`+detail;
    }
    // Dashboard history modes use compact bars; full viewers retain their scales and notes.
@@ -321,8 +319,7 @@ export async function mount(root,{getData,subscribe,exerciseId=null,initialMode=
    context.hidden=state.mode==='explore'&&!!state.target;viewOptions.hidden=!isExercise;cameraBar.hidden=metric;
    viewOptions.querySelector('span').textContent=$('[data-view-heading]').textContent;viewOptions.setAttribute('aria-label',$('[data-view-heading]').textContent+' options');
    $('[data-anatomy-legend]').hidden=metric||state.mode==='explore';$('[data-anatomy-status]').hidden=metric||state.mode==='explore'&&!!state.target;$('[data-anatomy-legend]').textContent=legend;$('[data-anatomy-status]').textContent=status;
-   const help=[['Current view',status],['Date range',rangeNote],['How to read it',legend],['How history is mapped',historyNote],['More detail','Settings → Core plugins → Muscle Visualizer contains the Viewer guide, Current view data and recovery-window settings.']].filter(([,text])=>text);
-   root.anatomyInfo={heading:$('[data-view-heading]').textContent,context:esc(status),legend:esc(legend),range:esc(rangeNote),detail,help};
+   root.anatomyInfo={heading:$('[data-view-heading]').textContent,context:esc(status),legend:esc(legend),range:esc(rangeNote),detail};
    for(const mesh of group.children){
     const matches=(metric?[surfaceHighlight[mesh.userData.name]]:state.mode==='explore'?[highlight[mesh.userData.name]]:mesh.userData.targets.map(id=>highlight[id])).filter(Boolean),h=matches.sort((a,b)=>b.intensity-a.intensity||(a.role==='direct'?-1:1))[0],m=mesh.material;
     mesh.visible=state.mode==='explore'&&state.isolate?!!h:!!state.layers[mesh.userData.layer];

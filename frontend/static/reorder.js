@@ -10,7 +10,7 @@ function arrange(full,visible,ordered){
  if(new Set(full).size!==full.length||new Set(visible).size!==visible.length||visible.length!==ordered.length||new Set(ordered).size!==ordered.length||visible.some(id=>!full.includes(id)||!ordered.includes(id)))throw Error('The list changed. Try again.');
  let i=0;const selected=new Set(visible);return full.map(id=>selected.has(id)?ordered[i++]:id);
 }
-function handle(label){return `<button type="button" class="reorder-handle" data-reorder-handle data-help-id="attribute.reorderHandle" aria-label="Reorder ${esc(label)}" title="Drag to reorder. Or press Space, then arrow keys; Enter to save, Escape to cancel." aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h.01M17 5h.01M7 12h.01M17 12h.01M7 19h.01M17 19h.01"/></svg></button>`;}
+function handle(label){return `<button type="button" class="reorder-handle" data-reorder-handle aria-label="Reorder ${esc(label)}" title="Drag to reorder. Or press Space, then arrow keys; Enter to save, Escape to cancel." aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h.01M17 5h.01M7 12h.01M17 12h.01M7 19h.01M17 19h.01"/></svg></button>`;}
 function announce(message){
  if(!live){live=document.createElement('div');live.className='visually-hidden';live.setAttribute('role','status');live.setAttribute('aria-live','polite');live.setAttribute('aria-atomic','true');document.body.append(live);}
  live.textContent=message;

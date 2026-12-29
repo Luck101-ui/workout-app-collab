@@ -30,12 +30,11 @@ const {chromium}=require('playwright');
   assert.equal(await p.locator('[data-dashboard-module=start-workout] .secondary').count(),0);
   assert.equal(await p.locator('[data-dashboard-module=recent-history] [data-action=weekly-review]').count(),1);
   await p.screenshot({path:path.join(out,'training-default-dark.png')});
-  // Menus restore keyboard focus; Profile, Settings and Help remain reachable.
+  // Menus restore keyboard focus; Profile and Settings remain reachable.
   await account().click();await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('#modal-root .sheet'));assert.equal(await p.evaluate(()=>document.activeElement.dataset.action),'settings');
   await p.locator('.training-toolbar [data-action=profile-open]').click();assert.equal(await p.locator('#modal-root .sheet').count(),0);await p.locator('[data-action=profile-back]').click();
   await account().click();assert(await p.getByRole('dialog',{name:'Settings',exact:true}).isVisible());await p.locator('[data-action=settings-close]').click();
   await account().click();assert(await p.locator('#settings-core-plugins').isVisible());await p.locator('[data-action=settings-close]').click();
-  await account().click();await p.locator('[data-action=settings-screen-help]').click();assert(await p.locator('[data-help-done]').isVisible());await p.locator('[data-action=quick-start]').click();assert(await p.locator('#element-help-dialog').isVisible());await p.locator('[data-help-close]').first().click();await p.locator('[data-help-done]').click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.action),'settings');
   // Edit mode retains the exact existing presets; layout controls disappear on Done/reload.
   const presets=JSON.stringify((await prefs()).dashboard);
   await p.getByRole('button',{name:'Customise dashboard',exact:true}).click();assert.equal(await p.locator('[data-dashboard-preset]').count(),0);assert(await p.locator('.dashboard-preset-title').isVisible());assert(await p.getByRole('button',{name:'Manage dashboard presets',exact:true}).isVisible());assert(await p.getByRole('button',{name:'Add widgets',exact:true}).isVisible());
@@ -67,6 +66,6 @@ const {chromium}=require('playwright');
   await setPrefs({coreDashboard:false});assert.equal(await p.evaluate(()=>WorkoutPlanningUI.getView()),'home');assert(await p.getByRole('button',{name:'Start Workout',exact:true}).isVisible());
   readonly=false;await p.getByRole('button',{name:'Start Workout',exact:true}).click();await p.locator('[data-action=minimize-editor]').click();await p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing&&navigator.serviceWorker.controller);
   await context.setOffline(true);await p.reload();await ready();assert(await p.getByRole('button',{name:'Resume Workout',exact:true}).isVisible());await account().click();await p.keyboard.press('Escape');await p.getByRole('button',{name:'Resume Workout',exact:true}).click();assert(await p.locator('.editor-toolbar').isVisible());
-  assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,evidence:out,checks:'consistent toolbar and title; zero/single/seven views; profile/settings/help; focus; presets and widget library; weekly review; 320–960px/light/dark/120%; safe areas; unchanged records and zero writes during navigation; offline start/resume'}));
+  assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,evidence:out,checks:'consistent toolbar and title; zero/single/seven views; profile/settings; focus; presets and widget library; weekly review; 320–960px/light/dark/120%; safe areas; unchanged records and zero writes during navigation; offline start/resume'}));
  }finally{await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

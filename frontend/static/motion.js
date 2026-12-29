@@ -161,7 +161,7 @@ function slideMessage(panel,snapshot,direction=0){
  Object.assign(frame.style,{top:box.top+'px',left:box.left+'px',width:width+'px',height:box.height+'px',borderRadius:getComputedStyle(panel).borderRadius});
  for(const node of copy.querySelectorAll('dialog'))node.remove();
  // Keep the help marker so the shared header observer does not add a second icon.
- for(const node of copy.querySelectorAll('[data-action]:not([data-action=screen-help])'))node.removeAttribute('data-action');
+ for(const node of copy.querySelectorAll('[data-action]'))node.removeAttribute('data-action');
  for(const node of copy.querySelectorAll('[id],[data-focus],[autofocus]')){
   for(const name of ['id','data-focus','autofocus'])node.removeAttribute(name);
  }

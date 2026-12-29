@@ -4,7 +4,6 @@
 let api;
 const D=()=>window.WorkoutDashboard;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const help=(title,copy)=>`data-help-topic="${esc(title)}" data-help-copy="${esc(copy)}"`;
 const button=(action,label,attrs='',cls='library-card-action')=>window.WorkoutUI.button({action:'dashboard-browser-'+action,html:label,className:cls,attributes:attrs});
 const isBrowser=m=>m?.type==='dashboard-widgets';
 const displayName=w=>w.libraryName||w.name;
@@ -291,7 +290,7 @@ function libraryOptions(m){
   feedback:m.notice?`<span>${esc(m.notice)}</span>${m.undo?button('undo','Undo','','text-button'):''}`:'',
   empty:items.length?'No widgets match your search or filters.':'No widgets available yet.',
   card:w=>{const added=ids.includes(w.id),archived=!!p.analyticsArchive[w.id],attrs=`data-widget="${w.id}" id="${analytics?'analytics':'dashboard'}-add-${w.id}"`,name=displayName(w);
-   return {added,help:w.description+` Preview uses sample data. Add places this widget on ${title}. Manage opens its editor.`,
+   return {added,
     action:archived?button('archive','Open archive',attrs):added?button('manage','Manage',`${attrs} aria-label="Manage ${esc(name)}"`):!enabled?button('settings','Enable',`data-feature="${feature}" aria-label="Enable ${title} to add ${esc(name)}"`):button('add',api.icon('plus')+' Add Widget',`${attrs} aria-label="Add ${esc(name)}"`)};}
  };
 }

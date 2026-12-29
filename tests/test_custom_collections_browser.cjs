@@ -143,12 +143,12 @@ const {chromium}=require('playwright');
   assert.equal(await p.locator('[data-search-results=collection] .letter-heading').count(),0);
   await action('collection-edit').click();
   const header=p.locator('#modal-root .sheet-heading');
-  await header.locator('[data-action=screen-help]').waitFor();
+  await header.locator('[data-action=collection-delete]').waitFor();
   const boxes=await header.locator('h2,button').evaluateAll(els=>els.map(el=>{
    const {left,right}=el.getBoundingClientRect();
    return {key:el.dataset.action||el.textContent,left,right};
   }));
-  assert.deepEqual(boxes.map(b=>b.key),['collection-back','Edit Collection','screen-help','collection-delete']);
+  assert.deepEqual(boxes.map(b=>b.key),['collection-back','Edit Collection','collection-delete']);
   assert.ok(boxes.every((b,i)=>b.left>=0&&b.right<=p.viewportSize().width&&(!i||boxes[i-1].right<=b.left)),JSON.stringify(boxes));
   await p.screenshot({path:join(dir,'edit.png')});
   await name.fill('Unsaved');

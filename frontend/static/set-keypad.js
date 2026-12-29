@@ -12,7 +12,7 @@ const ranges={full:'Full ROM',mixed:'Mixed ROM',lengthened_partial:'Lengthened p
 const phases=['Lower','Pause','Lift','Pause'];
 const phaseLabels=['lowering time','bottom pause','lifting time','top pause'];
 const key=(name,html,label,className='')=>window.WorkoutUI.button({action:name,namespace:'key',html,className,
- attributes:'data-help-id="topic.set-keypad"'+(label?' aria-label="'+label+'"':'')});
+ attributes:(label?' aria-label="'+label+'"':'')});
 const numberKeys=[1,2,3,4,5,6,7,8,9,'.',0,'erase'].map(k=>key(k,k==='erase'?icon(k):k,k==='erase'?'Backspace':k==='.'?'Decimal point':'')).join('');
 const hideKey=key('hide',icon('hide'),'Hide keyboard','set-pad-hide');
 const fmt=value=>String(Number(value.toFixed(6)));

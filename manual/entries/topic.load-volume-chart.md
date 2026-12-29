@@ -7,4 +7,4 @@ location: "Basic Analytics and Advanced Analytics"
 ---
 # Load volume chart
 
-Shows logged weight × repetitions, totalled for each workout and the selected exercise and setup. Tap a point outside Help to inspect its source sets. This compares recorded lifted load; it does not measure muscle growth.
+Shows logged weight × repetitions, totalled for each workout and the selected exercise and setup. Tap a point to inspect its source sets. This compares recorded lifted load; it does not measure muscle growth.

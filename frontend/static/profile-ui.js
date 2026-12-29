@@ -30,7 +30,7 @@ function statsMarkup(shared){
 function toolbar(){
  const editing=window.WorkoutProfileWidgets.isEditing();
  const edit=editing?button('profile-edit','Done','text-button profile-edit-done'):iconButton('profile-edit','edit','Edit profile');
- return `<nav class="profile-back-row" aria-label="Profile navigation">${iconButton('profile-back','back','Back')}<div class="header-actions">${iconButton('screen-help','bulb','Explain this screen','aria-haspopup="dialog"')}${edit}${editing?iconButton('profile-widget-add','plus','Add widgets','aria-haspopup="dialog"'):iconButton('settings','settings','Settings')}</div></nav>`;
+ return `<nav class="profile-back-row" aria-label="Profile navigation">${iconButton('profile-back','back','Back')}<div class="header-actions">${edit}${editing?iconButton('profile-widget-add','plus','Add widgets','aria-haspopup="dialog"'):iconButton('settings','settings','Settings')}</div></nav>`;
 }
 function identityMarkup(){
  const editing=window.WorkoutProfileWidgets.isEditing(),p=editing?(draft||P.read()):P.read();

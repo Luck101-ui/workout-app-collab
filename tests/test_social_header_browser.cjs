@@ -48,8 +48,7 @@ const {chromium}=require('playwright');
   await p.keyboard.press('Space');await frames();assert.equal(await p.locator('.social-section[aria-current=page]').getAttribute('data-view'),'activity');
   await choose('friends');await p.locator('.friends-directory [data-action=groups-find-friends]').tap();assert(await p.getByRole('dialog').isVisible());await p.getByRole('button',{name:'Close sheet',exact:true}).tap();
   await choose('groups');await p.locator('.groups-index [data-action=groups-create]').tap();assert(await p.locator('#groups-group-form').isVisible());await p.getByRole('button',{name:'Close sheet',exact:true}).tap();
-  // Help explains the chosen tab without navigating away.
-  await p.evaluate(()=>WorkoutElementHelp.toggle(true));await p.locator('.social-section[data-view=friends]').tap();await p.locator('#element-help-dialog').waitFor();assert.equal(await p.locator('.social-section[aria-current=page]').getAttribute('data-view'),'groups');await p.locator('[data-help-close]').first().tap();await p.locator('[data-help-done]').tap();
+
   // Observe real frames: direction, skip distance, refresh continuity and retargeting.
   await p.emulateMedia({reducedMotion:'no-preference'});
   const sampleMotion=async(view,interrupt=false)=>p.evaluate(async({view,interrupt})=>{
@@ -105,7 +104,7 @@ const {chromium}=require('playwright');
   await p.locator('.group-list-open').first().tap();assert.equal(await p.locator('.social-sections').count(),0);await p.locator('[data-action=groups-back]').tap();assert.equal(await p.locator('.social-section[aria-current=page]').innerText(),'Groups');
   await p.locator('[data-tab=exercises]').tap();await p.locator('.page-title').waitFor();await frames();await scroll(350);await p.waitForFunction(()=>document.querySelector('.page-top').dataset.headerState==='pinned',null,{timeout:2500}).catch(async()=>console.log(await p.evaluate(()=>[scrollY,document.body.scrollHeight,document.body.innerText.slice(0,200)])));assert.equal(await p.locator('.page-top').getAttribute('data-header-state'),'pinned');assert.equal(await p.locator('.page-title').innerText(),'Exercises');assert.equal(await p.locator('.social-sections').count(),0);
   assert.equal(await records(),baseline);assert.equal(writes,0);assert.deepEqual(errors,[]);
-  fs.writeFileSync(out+'/verification.json',JSON.stringify({passed:true,layouts,singleNavigationRow:true,fixedTargetPositions:true,keyboard:true,sticky:true,help:true,offline:true,safeArea:true,unchangedRecords:true,writes,errors},null,2));
-  console.log(`PASS title tabs: directional underline, rapid retargeting, refresh continuity, Reduce Motion, fixed positions, one row, keyboard/focus, sticky navigation, Help, ${layouts} layouts, enlarged text fit, safe area, offline, group return, other headers and unchanged data.`);
+  fs.writeFileSync(out+'/verification.json',JSON.stringify({passed:true,layouts,singleNavigationRow:true,fixedTargetPositions:true,keyboard:true,sticky:true,offline:true,safeArea:true,unchangedRecords:true,writes,errors},null,2));
+  console.log(`PASS title tabs: directional underline, rapid retargeting, refresh continuity, Reduce Motion, fixed positions, one row, keyboard/focus, sticky navigation, ${layouts} layouts, enlarged text fit, safe area, offline, group return, other headers and unchanged data.`);
  }finally{await browser?.close();server.kill('SIGKILL');fs.rmSync(tmp,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});

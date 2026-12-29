@@ -7,7 +7,7 @@ location: "Settings → General"
 ---
 # General
 
-Choose the complexity preset and Help button visibility. Use Navigation & layout for the starting tab. Returning to an app that is already open keeps the current screen.
+Choose the complexity preset. Use Navigation & layout for the starting tab. Returning to an app that is already open keeps the current screen.
 
 ## App detail
 Focused opens Today with the Training week dashboard widget. Today shows the Settings gear. Social shows Inbox, Profile and Settings. Complete adds planning, effort ratings, drop sets and failure sets. Full control includes programming, muscle tools, tempo and execution. Guidance controls the starting checklist or guide link on the Complete and Full control dashboards. Choose a level to preview changes, then Apply or Cancel. Individual controls remain adjustable in Workout settings and Features. Profiles keep their dashboard layouts and workout history.

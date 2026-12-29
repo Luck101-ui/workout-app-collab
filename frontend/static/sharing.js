@@ -5,10 +5,7 @@
 let api,connection;
 const init=(host,source)=>{api=host;connection=source;window.WorkoutTogether.init(host,{live,call,device:source.device,selectedPartner,training,replace,partnerTable,avatar,contact});};
 const live=()=>connection?.live(),esc=x=>api.esc(String(x)),b=(...args)=>api.button(...args);
-const action=(key,label,attrs='',cls='text-button')=>{
- const topic=['checkin','stop','start','map','view','pin'].includes(key)?'checkin':'inbox';
- return b('share-'+key,label,cls,attrs+' data-help-id="action.share-'+topic+'"');
-};
+const action=(key,label,attrs='',cls='text-button')=>b('share-'+key,label,cls,attrs);
 const attr=id=>`data-id="${esc(id)}"`;
 const peerId=id=>id?.startsWith('presence:')?id.slice(9):'';
 const friend=(id,s=live())=>s?.friends.find(p=>p.id===id);

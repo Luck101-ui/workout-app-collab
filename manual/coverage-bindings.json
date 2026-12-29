@@ -348,5 +348,15 @@
     "entry": "topic.spotify-jam",
     "disposition": "shared",
     "reason": "Part of the active workout Jam invite sheet."
+  },
+  "attribute.id.alpha-code": {
+    "entry": "alpha.login",
+    "disposition": "shared",
+    "reason": "Access-code input on the login form."
+  },
+  "attribute.id.app-icon-setup-link": {
+    "entry": "action.app-icon-copy",
+    "disposition": "shared",
+    "reason": "Read-only setup address used by Copy setup link."
   }
 }

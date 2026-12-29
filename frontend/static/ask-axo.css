@@ -36,6 +36,7 @@
   padding: 16px 0;
 }
 .ask-welcome .axo-help-icon {
+  stroke:none;
   width: 56px;
   height: 56px;
   display: block;
@@ -239,14 +240,12 @@ html[data-increase-contrast=true] .ask-drawer{background:var(--deep)}
 .ask-drawer > header > :is([data-kind=back],[data-kind=finish-selection]){grid-column:1;grid-row:1;justify-self:start}
 .ask-drawer > header h2{grid-column:2;grid-row:1;text-align:center}
 .ask-drawer > header > :is([data-kind=new],[data-kind=delete-selected]){grid-column:3;grid-row:1;justify-self:end}
-.ask-drawer > header > .element-help-header-actions{grid-column:3;grid-row:1;justify-self:end}
-.ask-drawer:not([data-selecting]) > header > .element-help-header-actions{margin-inline-end:44px}
 .ask-menu[data-options] > header.sr-only{display:none}
 .ask-drawer:focus{outline:none}
 .ask-drawer button:focus-visible{outline:2px solid var(--muted);outline-offset:-3px}
 .ask-drawer{-webkit-tap-highlight-color:transparent}
 .ask-drawer [data-kind=finish-selection]{padding-inline:12px}
-.ask-drawer > header [hidden],.ask-drawer[data-selecting] > header [data-action=screen-help]{display:none}
+.ask-drawer > header [hidden]{display:none}
 .ask-drawer > header [data-kind=delete-selected]{min-height:44px;padding-inline:12px}
 .ask-line:has([aria-pressed=true]){background:var(--surface)}
 .ask-line [data-kind=toggle] > span {
@@ -322,7 +321,6 @@ html[data-appearance-theme=typewriter] .ask-footer > [data-plan=axo] strong {col
 [data-guide-choices] {display:grid;gap:.4rem}
 [data-guide-choices] button {text-align:start;white-space:normal;min-height:44px}
 [data-axo-guide] nav {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-[data-guide-query] {display:block;width:100%;margin:.4rem 0;font-size:1rem}
 
 [data-guide-log] {display:grid;gap:14px;overflow-anchor:none}
 [data-guide-log] [data-guide-history] {margin:0;text-align:start}

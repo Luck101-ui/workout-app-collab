@@ -7,9 +7,7 @@ const defaults=Object.freeze({flourishLevel:'none'});
 // High is independent: it never inherits Minimal. Components own neutral fallbacks.
 const registry=Object.freeze({
  defaultAvatar:Object.freeze({none:null,minimal:'axolotl',high:'axolotl'}),
- placedIllustrations:Object.freeze({none:null,minimal:null,high:'placed'}),
- screenHelp:Object.freeze({none:null,minimal:'axo-face',high:null}),
- helpDialog:Object.freeze({none:null,minimal:'axo-guide',high:null})
+ placedIllustrations:Object.freeze({none:null,minimal:null,high:'placed'})
 });
 const normalize=value=>levels.includes(value)?value:defaults.flourishLevel;
 const activeTheme=()=>root.document?.documentElement?.dataset.appearanceTheme;

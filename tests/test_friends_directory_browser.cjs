@@ -70,7 +70,6 @@ const {chromium}=require('playwright');
   await choose('groups');await p.locator('.group-list-open').first().click();await p.locator('.group-forum').waitFor();await p.screenshot({path:out+'/group-feed.png'});assert.equal(await p.locator('.social-sections').count(),0);await p.locator('[data-action=groups-back]').click();await choose('activity');
   // A single title-navigation row replaces the former dropdown and duplicated controls.
   assert.equal(await p.locator('#social-view-menu,[data-social-trigger]').count(),0);assert.equal(await p.locator('.social-sections').count(),1);
-  await p.locator('.social-header [data-action=settings]').click();await p.locator('[data-action=settings-screen-help]').click();await p.locator('.social-section[data-view=friends]').click();await p.locator('#element-help-dialog').waitFor();assert.equal(await p.locator('.social-section[aria-current=page]').innerText(),'Activity');await p.locator('[data-help-close]').first().click();await p.locator('[data-help-done]').click();
   let layouts=0;
   for(const scheme of ['light','dark'])for(const width of [320,390,430,960]){
    await p.setViewportSize({width,height:844});await p.evaluate(v=>{const prefs={...WorkoutPreferences.get(),...v,textSize:120};localStorage.setItem('workout.settings',JSON.stringify(prefs));WorkoutAppearance.apply(prefs);},{scheme});
@@ -91,6 +90,6 @@ const {chromium}=require('playwright');
   await p.evaluate(async()=>{const s=WorkoutGroupsStore.get();await WorkoutGroupsStore.command('friend-remove',{id:s.members.find(m=>m.name==='Jess').userId});});assert(await p.locator('.friend-activity-author').filter({hasText:'Jess'}).count()>0);
   await p.evaluate(async()=>{const b=WorkoutGroupsStore.backup();b.data.groups.forEach(g=>g.archived=true);await WorkoutGroupsStore.restore(b);});assert.match(await p.locator('.activity-empty').innerText(),/No shared workouts yet/);
   assert.equal(await records(),baseline);assert.equal(writes,0);assert.deepEqual(errors,[]);
-  fs.writeFileSync(out+'/verification.json',JSON.stringify({passed:true,layouts,paginationBeyond100:true,offline:true,workoutDetails:true,profileReturn:true,friendAndGroupFiltering:true,apiWrites:writes,pageErrors:errors},null,2));console.log('PASS Activity/Friends/Groups, completed workouts and PRs, chronological feed, pagination beyond 100, detail/profile return, contacts, Help, 24 layouts, offline and preserved data.');
+  fs.writeFileSync(out+'/verification.json',JSON.stringify({passed:true,layouts,paginationBeyond100:true,offline:true,workoutDetails:true,profileReturn:true,friendAndGroupFiltering:true,apiWrites:writes,pageErrors:errors},null,2));console.log('PASS Activity/Friends/Groups, completed workouts and PRs, chronological feed, pagination beyond 100, detail/profile return, contacts, 24 layouts, offline and preserved data.');
  }finally{await browser?.close();server.kill('SIGKILL');fs.rmSync(tmp,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});

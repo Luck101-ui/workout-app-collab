@@ -317,7 +317,7 @@
         "Label"
       ],
       "busy": false,
-      "expected": "<button type=\"button\" class=\"secondary\" data-needs-action=\"example\" data-help-id=\"needs.example\" >Label</button>"
+      "expected": "<button type=\"button\" class=\"secondary\" data-needs-action=\"example\" >Label</button>"
     },
     {
       "path": "static/record-book-ui.js",
@@ -329,7 +329,7 @@
         "custom"
       ],
       "busy": false,
-      "expected": "<button type=\"button\" class=\"custom\" data-needs-action=\"example\" data-help-id=\"needs.example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+      "expected": "<button type=\"button\" class=\"custom\" data-needs-action=\"example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
     },
     {
       "path": "static/record-book-ui.js",
@@ -339,7 +339,7 @@
         "Label"
       ],
       "busy": true,
-      "expected": "<button type=\"button\" class=\"secondary\" data-needs-action=\"example\" data-help-id=\"needs.example\" >Label</button>"
+      "expected": "<button type=\"button\" class=\"secondary\" data-needs-action=\"example\" >Label</button>"
     },
     {
       "path": "static/record-book-ui.js",
@@ -351,7 +351,7 @@
         "custom"
       ],
       "busy": true,
-      "expected": "<button type=\"button\" class=\"custom\" data-needs-action=\"example\" data-help-id=\"needs.example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+      "expected": "<button type=\"button\" class=\"custom\" data-needs-action=\"example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
     },
     {
       "path": "static/nutrition-ui.js",
@@ -361,7 +361,7 @@
         "Label"
       ],
       "busy": false,
-      "expected": "<button type=\"button\" class=\"secondary\" data-action=\"nutrition-example\" data-help-id=\"action.nutrition-example\" >Label</button>"
+      "expected": "<button type=\"button\" class=\"secondary\" data-action=\"nutrition-example\" >Label</button>"
     },
     {
       "path": "static/nutrition-ui.js",
@@ -373,7 +373,7 @@
         "custom"
       ],
       "busy": false,
-      "expected": "<button type=\"button\" class=\"custom\" data-action=\"nutrition-example\" data-help-id=\"action.nutrition-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"nutrition-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
     },
     {
       "path": "static/nutrition-ui.js",
@@ -383,7 +383,7 @@
         "Label"
       ],
       "busy": true,
-      "expected": "<button type=\"button\" class=\"secondary\" data-action=\"nutrition-example\" data-help-id=\"action.nutrition-example\" >Label</button>"
+      "expected": "<button type=\"button\" class=\"secondary\" data-action=\"nutrition-example\" >Label</button>"
     },
     {
       "path": "static/nutrition-ui.js",
@@ -395,7 +395,7 @@
         "custom"
       ],
       "busy": true,
-      "expected": "<button type=\"button\" class=\"custom\" data-action=\"nutrition-example\" data-help-id=\"action.nutrition-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
+      "expected": "<button type=\"button\" class=\"custom\" data-action=\"nutrition-example\" disabled aria-label=\"Example\"><strong>Label</strong></button>"
     },
     {
       "path": "static/import-ui.js",

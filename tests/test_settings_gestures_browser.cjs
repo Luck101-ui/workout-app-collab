@@ -25,8 +25,6 @@ const {chromium}=require('playwright');
   const original=await sheet().boundingBox();await begin(await point(header()));await move(0,60);assert(Math.abs((await sheet().boundingBox()).y-original.y-60)<2);await p.screenshot({path:out+'/settings-dragging.png'});await move(0,20);await end();assert(Math.abs((await sheet().boundingBox()).y-original.y)<2);assert.equal(await sheet().evaluate(e=>e.style.transform),'');
   await drag(header(),0,150,{cancel:true});assert(await sheet().isVisible());assert.equal(await sheet().evaluate(e=>e.style.transform),'');
   await drag(header(),100,15);assert(await sheet().isVisible());
-  // Header controls retain tap semantics and never become drag handles.
-  await drag(sheet().locator('[data-action=screen-help]'),0,150);assert(await sheet().isVisible());assert.equal(await sheet().evaluate(e=>e.style.transform),'');
   const search=p.getByRole('searchbox',{name:'Search settings'});await search.fill('appearance');await drag(header(),0,20);assert.equal(await search.inputValue(),'appearance');assert(await p.locator('[data-section=display]').isVisible());
   await search.fill('');await search.blur();
   // List scrolling remains native, including pulling downward while scrolled.
@@ -38,10 +36,10 @@ const {chromium}=require('playwright');
   await open();await p.keyboard.press('Escape');await gone();
   // Back navigates within Settings; drag dismisses the same destination as Close.
   await open();await p.locator('[data-section=display]').click();assert.equal(await sheet().getAttribute('aria-label'),'Appearance');await p.getByRole('button',{name:'Back to Settings',exact:true}).click();assert.equal(await sheet().getAttribute('aria-label'),'Settings');
-  await p.locator('[data-section=privacy]').click();await p.locator('[data-action=privacy-data]').click();assert.equal(await sheet().getAttribute('aria-label'),'App & data');
+  await search.fill('privacy');await p.locator('[data-section=privacy]').click();await p.locator('[data-action=privacy-data]').click();assert.equal(await sheet().getAttribute('aria-label'),'Data & sync');
   await begin(await point(header()));await move(0,55);assert.equal(await p.locator('.gesture-background').count(),1);assert(await p.locator('.gesture-background').evaluate(e=>e.inert));await move(0,150);await end();assert.equal(await sheet().getAttribute('aria-label'),'Privacy');assert(await p.locator('[data-action=privacy-data]').evaluate(e=>e===document.activeElement));await drag(header(),0,150);await gone();
   // Configuration persists; setting controls remain usable after a cancelled pull.
-  await open();await p.locator('[data-section=defaults]').click();await drag(header(),0,22);await p.locator('[data-setting=startTab]').selectOption('history');const configured=await snapshot();await drag(handle(),0,150);await gone();assert.equal(await snapshot(),configured);
+  await open();await p.locator('[data-section=layout]').click();await drag(header(),0,22);await p.locator('[data-setting=startTab]').selectOption('history');const configured=await snapshot();await drag(handle(),0,150);await gone();assert.equal(await snapshot(),configured);
   // All supported widths, both schemes, larger text and iPhone safe areas.
   let layouts=0;
   for(const scheme of ['light','dark'])for(const width of [320,390,430,960]){

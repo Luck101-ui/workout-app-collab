@@ -58,7 +58,6 @@
 .onboarding-sample-card button{font-size:.85rem;min-height:44px;white-space:normal}
 .onboarding-week{display:flex;justify-content:space-around;gap:8px;color:var(--blue);font-size:.75rem;margin-top:20px}
 .onboarding-callout{display:flex;gap:12px;padding:18px;background:var(--blue-soft);border-radius:var(--card-radius,16px);margin:22px 0 0}
-.onboarding-callout>.icon{color:var(--blue)}
 .onboarding-callout strong{font-size:.9rem}
 .onboarding-callout p{font-size:.85rem;line-height:1.6;margin:8px 0 0}
 .onboarding-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;align-items:center;gap:10px;text-align:center;color:var(--muted);font-size:.8rem;margin-top:22px}

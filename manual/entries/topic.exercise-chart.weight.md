@@ -9,4 +9,4 @@ location: "Basic Analytics and Advanced Analytics"
 
 Shows the highest logged weight in an eligible working set for each workout, using the selected exercise and recorded setup. Repetition counts and effort can differ between points.
 
-Choose a period and setup, then tap a point outside Help to inspect the workout’s source sets. Expand the chart for more space.
+Choose a period and setup, then tap a point to inspect the workout’s source sets. Expand the chart for more space.

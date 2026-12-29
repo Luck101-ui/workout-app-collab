@@ -290,11 +290,6 @@ body[data-resume-layout=bar] {--resume-offset:0px}
 .header-leading{display:flex;align-items:center;justify-self:start;width:88px;gap:0}
 .header-leading>.text-button,.header-leading>.icon-button{width:44px;min-width:44px;flex:0 0 44px;padding-inline:0}
 .header-leading>.text-button{text-align:left}
-.screen-help>section{padding:12px 0;border-bottom:1px solid var(--line)}
-.screen-help>section:first-child{padding-top:2px}
-.screen-help>section:last-child{border-bottom:0}
-.screen-help h3{font-size:1rem;line-height:1.4;margin:0 0 5px}
-.screen-help p{color:var(--muted);font-size:.9375rem;line-height:1.5;margin:0}
 .header-actions{display:flex;align-items:center;justify-self:end;gap:0}
 /* The same nodes move into .tab-toolbar during swipes. Keep their shape
    and tap targets independent of the current tab and the animation host. */
@@ -899,8 +894,11 @@ body:has(.training-screen>.anatomy-workspace){overflow:hidden;overscroll-behavio
 
 /* Settings categories own distinct controls; privacy shares the existing guide content. */
 .settings-purpose{margin-top:0}
+.profile-back-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.settings-feature-version{font-size:.8rem;color:var(--muted);margin:0 0 12px}
 .settings-privacy-copy{font-size:.9rem;line-height:1.6}
-.settings-privacy-copy h3{font-size:.95rem;margin:20px 0 8px}
+.settings-privacy-copy details{border-bottom:1px solid var(--line);padding:12px 2px}
+.settings-privacy-copy summary{font-weight:500;cursor:pointer;min-height:32px;line-height:1.5}
 .settings-privacy-copy p{margin:0 0 16px}
 .profile-privacy-link{min-height:44px;margin:0 0 8px}
 
@@ -939,9 +937,6 @@ body:has(.training-screen>.anatomy-workspace){overflow:hidden;overscroll-behavio
 .import-source-info small{font-size:.75rem;line-height:1.5;color:var(--muted)}
 .settings-link.import-source-link{grid-template-columns:minmax(0,1fr) 16px;gap:16px;min-height:64px}
 
-/* Read-only chart detail is tucked into help; selecting a point reveals its sources. */
-.exercise-specific-card .exchart-method,.exercise-specific-card .exchart-values{display:none}
-.element-help-active .exercise-specific-card .exchart-method,.element-help-active .exercise-specific-card .exchart-values,.exercise-specific-card .exchart-values[data-exchart-revealed][open]{display:block}
 
 .dashboard-heading-actions{display:flex;gap:4px;flex:none}.dashboard-heading-actions [aria-pressed=true]{background:var(--blue-soft);border-radius:var(--control-radius,12px)}
 .dashboard-inline-controls{display:flex;align-items:center;gap:4px;padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid var(--line)}.dashboard-inline-controls>span{flex:1;color:var(--muted);font-size:.75rem}.dashboard-inline-controls .icon-button{flex:none;width:44px;min-height:44px}.dashboard-inline-controls [data-operation=remove]{color:var(--red)}
@@ -1563,7 +1558,7 @@ body.workout-sheet-open{overflow:hidden}
 @media(max-width:360px){.exercise-picker-sheet .library-group{padding-inline:10px}.exercise-picker-sheet .last-value{display:none}}
 
 /* Equal action rails keep all grabber-sheet titles on the sheet centre. */
-.sheet-drag-region>.sheet-heading{display:grid;grid-template-columns:var(--sheet-side-width,44px) minmax(0,1fr) var(--sheet-side-width,44px);align-items:center;gap:8px;min-height:49px;margin:0 0 10px}
+.sheet-drag-region>.sheet-heading{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);align-items:center;gap:8px;min-height:49px;margin:0 0 10px}
 .sheet-heading>.sheet-heading-side{display:flex;align-items:center;gap:2px;width:max-content;min-width:44px;justify-self:start}
 .sheet-heading>.sheet-heading-side:last-child{justify-self:end}
 .sheet-heading>.sheet-heading-side>*{flex:none}

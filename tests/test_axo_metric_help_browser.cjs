@@ -1,4 +1,4 @@
-/* Exercise the installed shell, conversation router, contextual overlay and independent update. */
+/* Exercise the installed shell, conversation router, independent update and offline guide. */
 const assert=require('node:assert/strict');
 const {execFileSync,spawn}=require('node:child_process');
 const {once}=require('node:events');
@@ -42,12 +42,11 @@ const {chromium}=require('playwright');
     const ask=async text=>{const input=p.getByRole('textbox',{name:'Ask Axo',exact:true});await input.fill(text);await input.press('Enter');};
     await p.goto(url);await ready();await tab('axo');
     const broken=await p.evaluate(()=>{
-      const {view,fromEntry,resolve}=WorkoutAxoGuide;
+      const {view,resolve}=WorkoutAxoGuide;
       return WorkoutAxoBank.topics.filter(t=>{
-        const node=fromEntry(t.entry);
         const found=resolve(t.title,null,true);
-        return node?.id!==t.id || found?.id!==t.id ||
-          ['meaning','how','where','missing'].some(facet=>!view({...node,facet}).lines[0]);
+        return found?.id!==t.id ||
+          ['meaning','how','where','missing'].some(facet=>!view({...found,facet}).lines[0]);
       }).map(t=>t.id);
     });
     assert.deepEqual(broken,[]);
@@ -126,38 +125,7 @@ const {chromium}=require('playwright');
     await ask('unknown aardvark');assert.match(await answer(),/Search the app manual/);
     await ask('What should I do today?');assert.equal(await p.locator('[data-axo-guide]:visible').count(),0);
 
-    // Test the actual context help entry point on a live analytics screen.
-    await tab('start');await p.evaluate(()=>WorkoutPlanningUI.setView('core-analytics'));
-    await p.getByRole('button',{name:'Settings',exact:true}).click();
-    await p.locator('[data-action=settings-screen-help]').click();
-    const target=p.locator('.basic-volume-key[data-help-target],.core-metrics>article[data-help-target],.basic-radar[data-help-target]').first();
-    await target.click();
-    const dialog=p.locator('#element-help-dialog[open]');
-    await dialog.getByRole('button',{name:'Ask Axo about this'}).click();
-    assert(await dialog.locator('[data-axo-guide]').isVisible());
-    await dialog.locator('[data-guide-query]').fill('unknown aardvark');await dialog.locator('[data-guide-query]').press('Enter');
-    await dialog.getByText('These guide topics may help',{exact:true}).waitFor();
-    await dialog.locator('[data-axo-guide] [data-guide-choices] button').first().click();
-    await dialog.getByRole('link',{name:'Read the manual entry'}).waitFor();
-    await dialog.locator('[data-guide-query]').fill('What is RIR?');await dialog.locator('[data-guide-query]').press('Enter');
-    assert.match(await answer(),/reps in reserve/i);
-    await p.emulateMedia({reducedMotion:'no-preference'});
-    const contextualReply=await dialog.locator('[data-axo-guide]').elementHandle();
-    await dialog.getByRole('button',{name:'Where do I find it?',exact:true}).click();
-    await p.waitForFunction(()=>document.querySelector('#element-help-dialog [data-axo-guide] p:not([data-guide-prompt])')?.textContent.length>2);
-    const contextBody=dialog.locator('[data-axo-guide] p:not([data-guide-prompt])').first();
-    const firstWords=await contextBody.textContent();
-    await p.waitForFunction(()=>!document.querySelector('#element-help-dialog [aria-busy=true]'));
-    const fullReply=await contextBody.textContent();
-    assert(fullReply.startsWith(firstWords)&&fullReply.length>firstWords.length);
-    assert(await contextualReply.evaluate(el=>el.isConnected&&el.hasAttribute('data-guide-history')));
-    assert.match(fullReply,/beside Reps/);
-    const contextActions=dialog.locator('[data-guide-actions]');
-    await p.waitForFunction(()=>document.querySelector('#element-help-dialog [data-guide-actions]').getAnimations({subtree:true}).length>0);
-    await p.emulateMedia({reducedMotion:'reduce'});
-    await p.waitForFunction(()=>!document.querySelector('#element-help-dialog [data-guide-actions]').getAnimations({subtree:true}).length);
-    assert(await contextActions.getByRole('button',{name:'All help topics'}).isVisible());
-    await p.keyboard.press('Escape');await p.locator('[data-help-done]').click();
+    await tab('start');
 
     const longAnswer='A revised synthetic RIR explanation. '+('A logged rating describes that set. '.repeat(54)).trim();
     bank.edition=updated;bank.topics.find(t=>t.id==='rir').answer=longAnswer;
@@ -205,6 +173,6 @@ const {chromium}=require('playwright');
     assert(await p.locator('.ask-thread [data-guide-history]').count()>2);
     assert(await p.locator('.ask-thread [data-guide-actions]').evaluate(el=>!el.hidden && !el.getAnimations({subtree:true}).length));
     assert.deepEqual(errors,[]);
-    console.log('PASS four branches, ambiguity, context, topic switching, follow-ups, newer edition, failed updates and offline reload');
+    console.log('PASS four branches, ambiguity, topic switching, follow-ups, newer edition, failed updates and offline reload');
   }finally{await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

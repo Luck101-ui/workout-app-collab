@@ -183,13 +183,12 @@ html[data-color-scheme] .profile-widget,html[data-color-scheme] .profile-merge-p
 html[data-theme-collection=new][data-color-scheme] :is(.profile-widget,.profile-merge-part){border-radius:var(--theme-card-radius)}
 
 /* Shared popup surfaces: quiet depth, one scrim, no decorative outlines. */
-html[data-color-scheme] :is(.sheet,.planner-modal,dialog,.alpha-dialog,#basic-chart-dialog,#element-help-dialog,.anatomy-range-popover){border:0}
-html[data-color-scheme] :is(.quick-card,.alpha-dialog,#basic-chart-dialog,#element-help-dialog:not(.axo-dialogue)){background:var(--raised);box-shadow:var(--popup-shadow)}
+html[data-color-scheme] :is(.sheet,.planner-modal,dialog,.alpha-dialog,#basic-chart-dialog,.anatomy-range-popover){border:0}
+html[data-color-scheme] :is(.quick-card,.alpha-dialog,#basic-chart-dialog){background:var(--raised);box-shadow:var(--popup-shadow)}
 html[data-color-scheme][data-appearance-theme] .quick-card{border-radius:var(--dialog-radius,22px)}
-html[data-color-scheme] #element-help-dialog .element-help-surface{border:0}
-html[data-color-scheme] :is(.sheet-footer,.pl-modal-footer,#element-help-dialog header,#element-help-dialog footer){border:0}
-html[data-color-scheme] :is(dialog,#basic-chart-dialog,#element-help-dialog,.alpha-dialog)::backdrop{background:var(--modal-scrim);backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-color-scheme] :is(.sheet-footer,.pl-modal-footer){border:0}
+html[data-color-scheme] :is(dialog,#basic-chart-dialog,.alpha-dialog)::backdrop{background:var(--modal-scrim);backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-color-scheme] :is(.modal-backdrop,.planner-modal-overlay)[data-modal-covered],
 html[data-color-scheme] .gesture-background :is(.modal-backdrop,.planner-modal-overlay){background:transparent}
-html[data-color-scheme] :is(dialog,#basic-chart-dialog,#element-help-dialog,.alpha-dialog)[data-modal-covered]::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-color-scheme] :is(dialog,#basic-chart-dialog,.alpha-dialog)[data-modal-covered]::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-color-scheme=light] .equipment-results,html[data-color-scheme=light] .equipment-group{background:var(--deep)}

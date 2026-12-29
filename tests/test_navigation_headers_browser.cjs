@@ -24,7 +24,7 @@ const assert=require('node:assert/strict'),{spawn}=require('node:child_process')
   const checkGroup=async()=>{
    await p.locator('.group-masthead').waitFor();
    assert.equal(await p.locator('.page-top,.page-title,[data-action="groups-new"]').count(),0);
-   assert.deepEqual(await p.locator('.group-navigation button').evaluateAll(es=>es.map(e=>e.dataset.action)),['groups-back','screen-help','profile-open','settings','groups-edit']);
+   assert.deepEqual(await p.locator('.group-navigation button').evaluateAll(es=>es.map(e=>e.dataset.action)),['groups-back','profile-open','settings','groups-edit']);
    const box=await p.locator('.group-masthead').boundingBox(),banner=await p.locator('.group-masthead>.group-banner').boundingBox(),nav=await p.locator('.group-navigation').boundingBox();
    assert.equal(box.height,60);assert.equal(banner.height,60);assert(Math.abs(box.x+box.width/2-(await p.evaluate(()=>innerWidth))/2)<1);assert(nav.y>=box.y&&nav.y+nav.height<=box.y+box.height);
    assert(await p.locator('.group-navigation').evaluate(e=>[...e.querySelectorAll('button')].every(b=>{const r=b.getBoundingClientRect();return r.width>=44&&r.height>=44;})));

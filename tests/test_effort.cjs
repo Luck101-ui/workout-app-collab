@@ -12,7 +12,7 @@ function harness(initial={exercises:[],templates:[],sessions:[]}){
  const storage=new Map();
  const context={console,structuredClone,crypto:webcrypto,Date,Intl,Set,Map,Number,String,Object,Array,Promise,Math,JSON,document,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},navigator:{},setTimeout:()=>0,clearTimeout(){},setInterval(){},FormData:class{constructor(f){this.values=f.values;}get(k){return this.values[k]??null;}},window:{addEventListener(){},scrollTo(){}}};
  context.window.WorkoutImportUI={banner:()=>'',markup:()=>null,handleAction(){}};
- context.window.WorkoutElementHelp={init(){},decorate(){},compact:html=>html,buttonMarkup(){return ''}};context.window.WorkoutLibraryBrowser={init(){},afterRender(){},handleAction(){},markup(){return null;}};context.window.WorkoutOnboarding={init(){},handleAction(){},markup(){return null;}};
+ context.window.WorkoutLibraryBrowser={init(){},afterRender(){},handleAction(){},markup(){return null;}};context.window.WorkoutOnboarding={init(){},handleAction(){},markup(){return null;}};
  for(const name of ['WorkoutProfileWidgets','WorkoutDashboardMerge','WorkoutDashboardPresets','WorkoutDashboardBrowser','WorkoutAccounts','WorkoutFlourishes','WorkoutFlourishStudio'])
   context.window[name]={init(){},layoutControls(){},syncCharts(){},sync(){},normalize:v=>v,subscribe(){},afterRender(){},handleAction(){},markup(){return null;}};
  context.window.WorkoutReorder={register(){},handle:()=>""};context.window.WorkoutGestures={capture(el){return el===nodes.get('#modal-root')?{content:node()}:null;},restore(){},reset(){},configure(){},show(){}};

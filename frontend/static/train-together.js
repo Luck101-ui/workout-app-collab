@@ -5,7 +5,7 @@ let api,source,demo,joining=false;
 const key='workout.together.demo';
 const esc=value=>api.esc(String(value??''));
 const button=(op,label,attrs='',variant='secondary')=>window.WorkoutUI.button({
- action:'share-together-'+op,html:label,variant,attributes:'data-help-id="topic.train-together" '+attrs
+ action:'share-together-'+op,html:label,variant,attributes:attrs
 });
 function init(host,context){
  api=host;source=context;

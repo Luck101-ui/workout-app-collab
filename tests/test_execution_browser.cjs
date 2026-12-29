@@ -14,17 +14,7 @@ try{
  await p.locator('[data-action=set-options]').first().click();let order=await p.locator('.set-detail-options button').evaluateAll(nodes=>nodes.map(e=>e.dataset.action));assert.deepEqual(order,['set-effort','set-tempo','set-execution']);await p.screenshot({path:out+'/set-options.png'});
  await click('set-tempo');await p.locator('[name=tempo]').fill('3-1-X-0');await p.locator('#tempo-form [type=submit]').click();await open();
  await p.locator('[name=execution_range]').selectOption('lengthened_partial');await p.locator('[name=execution_pattern]').selectOption('pulses');await p.locator('[name=execution_control]').selectOption('strict');await p.locator('[name=execution_note]').fill('Pectorals; lower half <cue>');
- // The normal sheet stays compact; help retains explanations and never changes draft/stored values.
- assert.equal(await p.locator('#execution-form .sheet-note').count(),0);assert(!/Lengthened and shortened refer|Pulses are repeated|A cue to minimise|Use Tempo for/.test(await p.locator('#execution-form').innerText()));
- const draftValues=()=>p.locator('#execution-form').evaluate(f=>Object.fromEntries(new FormData(f))),beforeHelp=await draftValues(),storedBefore=await current();
- const help=p.locator('#element-help-dialog'),closeHelp=()=>p.locator('[data-help-close]').first().click();
- await p.locator('#modal-root [data-action=screen-help]').click();await p.locator('[data-help-overview]').click();
- for(const copy of ['Lengthened and shortened refer','Pulses are repeated','minimise added body swing','Record rep timing and pauses in Tempo','Clear resets this draft'])assert((await help.innerText()).includes(copy));await closeHelp();
- for(const [selector,pattern] of [['[name=execution_range]',/target muscle.*Mixed ROM/s],['[name=execution_pattern]',/Pulses for repeated.*partial range/s],['[name=execution_control]',/Strict control.*Max force.*Explosive/s],['[name=execution_note]',/triceps, lower half.*Use Tempo/s],['[data-action=execution-clear]',/closing without saving keeps the stored cues/],['[form=execution-form][type=submit]',/Tempo and RIR stay separate/]]){
-  await p.locator(selector).click();assert(await help.isVisible());assert.match(await help.innerText(),pattern);await closeHelp();
- }
- await p.locator('[name=execution_range]').focus();await p.keyboard.press('Enter');assert(await help.isVisible());await p.keyboard.press('Escape');assert(!await help.isVisible());
- assert.deepEqual(await draftValues(),beforeHelp);assert.deepEqual(await current(),storedBefore);await p.locator('[data-help-done]').click();assert.equal(await p.locator('#execution-form .sheet-note').count(),0);
+ assert.equal(await p.locator('#execution-form .sheet-note').count(),0);
  // Draft cancellation never edits the stored set.
  await close();assert.equal((await current()).execution_focus,null);await click('set-execution');assert.equal(await p.locator('[name=execution_range]').inputValue(),'');
  await p.locator('[name=execution_range]').selectOption('lengthened_partial');await p.locator('[name=execution_pattern]').selectOption('pulses');await p.locator('[name=execution_control]').selectOption('strict');await p.locator('[name=execution_note]').fill('Pectorals; lower half <cue>');
@@ -45,6 +35,6 @@ try{
  await p.waitForFunction(()=>WorkoutStore.getState().sessions.some(s=>s.status==='completed'));await sync();
  const finished=await p.evaluate(()=>WorkoutStore.getState().sessions.find(s=>s.status==='completed'));assert.equal(finished.exercises[0].sets[0].execution_focus.range,'shortened_partial');await click('show-history');await p.locator('[data-action=open-session]').first().click();assert.match(await p.locator('.sheet-content').innerText(),/Shortened partials/);
  const exported=await (await context.request.get('http://127.0.0.1:18881/api/export')).json();assert.equal(exported.sessions[0].exercises[0].sets[0].execution_focus.range,'shortened_partial');assert.deepEqual(errors,[]);
- fs.writeFileSync(out+'/verification.json',JSON.stringify({passed:true,themeWidthCases:12,offlineWrite:true,reload:true,freshClient:true,history:true,export:true,errors},null,2));console.log('PASS compact execution sheet; field/screen help with preserved draft and keyboard interception; execution ordering, draft/save/clear, independent tempo/RIR, copied sets, 12 theme-width cases, offline write/reload/sync, fresh client, hidden data, history and export.');
+ fs.writeFileSync(out+'/verification.json',JSON.stringify({passed:true,themeWidthCases:12,offlineWrite:true,reload:true,freshClient:true,history:true,export:true,errors},null,2));console.log('PASS compact execution form; execution ordering, draft/save/clear, independent tempo/RIR, copied sets, 12 theme-width cases, offline write/reload/sync, fresh client, hidden data, history and export.');
 } catch(e){console.error('Server tail:',stderr.slice(-900));throw e;}finally{await browser?.close();server.kill();fs.rmSync(tmp,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});

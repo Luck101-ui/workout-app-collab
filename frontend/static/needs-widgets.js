@@ -3,7 +3,7 @@
 const exerciseName=e=>window.WorkoutExerciseIdentity?.displayName(e)||e?.name||'';
 const N=()=>window.WorkoutNeeds,P=()=>window.WorkoutPlanner,T=()=>window.WorkoutTracking,D=()=>host.data(),prefs=()=>host.prefs(),opts=id=>prefs().dashboard.widgetSettings[id]||{};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:1}),button=(action,label,attrs='',cls='secondary')=>`<button type="button" class="${cls}" data-needs-action="${action}" data-help-id="needs.${action}" ${attrs}>${label}</button>`;
+const fmt=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:1}),button=(action,label,attrs='',cls='secondary')=>window.WorkoutUI.button({action,html:label,className:cls,attributes:attrs,namespace:'needs-action'});
 const note=text=>`<p class="small muted needs-note">${esc(text)}</p>`,empty=text=>`<p class="needs-empty">${esc(text)}</p>`;
 const appButton=(action,label,attrs='')=>`<button type="button" class="secondary" data-action="${action}" ${attrs}>${esc(label)}</button>`;
 const progress=(value,max,label)=>`<progress value="${Math.max(0,Math.min(value,max))}" max="${Math.max(1,max)}" aria-label="${esc(label)}"></progress>`;

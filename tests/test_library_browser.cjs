@@ -41,10 +41,6 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{spawn}=require
  if((await analyticsIds()).includes(widget))await removeWidget();
  await click('analytics-widgets');await chooseWeekly();
  assert(await page.locator('.widget-gallery-slide[aria-hidden=false] .analytics-widgets[inert]').isVisible());
- await page.evaluate(()=>WorkoutElementHelp.toggle());
- await page.locator('#analytics-add-weekly-workouts').click();
- assert(await page.locator('#element-help-dialog').isVisible());assert(!(await analyticsIds()).includes(widget));
- await page.keyboard.press('Escape');await page.evaluate(()=>WorkoutElementHelp.toggle());
  await page.locator('#analytics-add-weekly-workouts').click();
  await page.waitForSelector('[data-analytics-widget-id=weekly-workouts]');
  await page.locator('[data-action=analytics-widget-move][data-widget=weekly-workouts][data-direction="1"]').click();
@@ -67,5 +63,5 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{spawn}=require
  await switchView('templates');await click('template-add');await view('created');
  assert.equal(await page.locator('.library-browser-card').count(),3);
  assert.equal(JSON.stringify((await snap()).sessions),initial);assert.deepEqual(errors,[]);
- console.log('PASS template and weekly libraries, preview return, download and add, archive and restore, plan-owned sessions, offline persistence, analytics placement and settings, help and order.');
+ console.log('PASS template and weekly libraries, preview return, download and add, archive and restore, plan-owned sessions, offline persistence, analytics placement and settings, order.');
  }catch(e){console.error('PAGE ERRORS',errors);if(page)console.error('SYNC',await page.evaluate(()=>{const s=WorkoutStore.getState();return {pending:s.pending,syncing:s.syncing,error:s.error,conflict:s.conflict};}));if(page){await page.screenshot({path:'/tmp/library-browser-failure.png'}).catch(()=>{});fs.writeFileSync('/tmp/library-browser-failure.txt',await page.locator('body').innerText());}throw e;}finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});

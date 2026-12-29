@@ -26,5 +26,5 @@ test('every flourish is gated by theme, including explicit level requests; saved
  }
  theme='axo';level='high';assert.equal(F.getLevel(),'high');assert.equal(F.variant('placedIllustrations'),'placed');
  theme='graphite';assert.equal(F.getLevel(),'none');assert.equal(level,'high');theme='axo';assert.equal(F.getLevel(),'high');
- level='minimal';assert.equal(F.variant('screenHelp'),'axo-face');theme='typewriter';assert.equal(F.variant('screenHelp'),null);
+ level='minimal';assert.equal(F.variant('defaultAvatar'),'axolotl');theme='typewriter';assert.equal(F.variant('defaultAvatar'),null);
 });

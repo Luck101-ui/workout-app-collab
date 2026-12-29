@@ -3,7 +3,7 @@
 const exerciseName=e=>window.WorkoutExerciseIdentity?.displayName(e)||e?.name||'';
 const B=()=>window.WorkoutRecordBook,D=()=>host.data(),prefs=()=>host.prefs(),saved=()=>prefs().dashboard.widgetSettings['exercise-watchlist']||{};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const button=(action,label,attrs='',cls='secondary')=>window.WorkoutUI.button({action,html:label,className:cls,attributes:`data-help-id="needs.${action}" ${attrs}`,namespace:'needs-action'});
+const button=(action,label,attrs='',cls='secondary')=>window.WorkoutUI.button({action,html:label,className:cls,attributes:attrs,namespace:'needs-action'});
 const date=(day,compact=false)=>new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short',...(compact&&day.slice(0,4)===new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Australia/Perth'}).format(new Date())?{}:{year:'numeric'}),timeZone:'Australia/Perth'}).format(new Date(day+'T12:00:00+08:00'));
 const time=value=>{const n=Math.floor(value);return n>=3600?`${Math.floor(n/3600)}:${String(Math.floor(n/60)%60).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`:`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;};
 function resultParts(row,measurement){

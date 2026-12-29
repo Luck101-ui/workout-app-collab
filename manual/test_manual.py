@@ -26,12 +26,11 @@ class ManualPipeline(unittest.TestCase):
     def data(self):
         text=(self.root/'static/manual-data.js').read_text()
         return json.loads(text.split('window.WorkoutManual=',1)[1].rstrip(';\n'))
-    def test_edit_propagates_to_help_and_website(self):
+    def test_edit_propagates_to_reader_and_website(self):
         website=self.root/'web';self.run_build('--website',website)
         self.entry.write_text(self.entry.read_text().replace('Original explanation.','Changed what and how.'))
         self.run_build('--website',website);data=self.data()
-        self.assertEqual(data['actions']['example'][1],'Changed what and how.')
-        self.assertEqual(data['byId']['action.example']['body'],'Changed what and how.')
+        self.assertEqual(data['entries'][0]['body'],'Changed what and how.')
         self.assertEqual(data['guideSearch']['action.example'],['A guide topic','search alias','How can I use the example?'])
         self.assertEqual((website/'manual-data.js').read_bytes(),(self.root/'static/manual-data.js').read_bytes())
         self.run_build('--check','--website',website)
@@ -56,8 +55,9 @@ class ManualPipeline(unittest.TestCase):
         alias=self.entry.with_name('action.alias.md')
         alias.write_text('---\nid: "action.alias"\ntitle: "Alias"\ncategory: "Workouts"\nhelp: true\naliasOf: "action.example"\nlisted: false\n---\n# Alias\n\nEdit the canonical example.\n')
         self.run_build();data=self.data()
-        self.assertEqual(data['byId']['action.alias']['body'],data['byId']['action.example']['body'])
-        self.assertEqual(data['byId']['action.alias']['sections'],[['What it does','One function.'],['How to use it','Select it.']])
+        by_id={entry['id']:entry for entry in data['entries']}
+        self.assertEqual(by_id['action.alias']['body'],by_id['action.example']['body'])
+        self.assertEqual(by_id['action.alias']['sections'],[['What it does','One function.'],['How to use it','Select it.']])
     def test_generated_bundle_excludes_review_internal_files(self):
         (self.root/'manual/private-test-note.txt').write_text('SECRET_NOT_FOR_PUBLICATION')
         self.run_build();self.assertNotIn('SECRET_NOT_FOR_PUBLICATION',(self.root/'static/manual-data.js').read_text())

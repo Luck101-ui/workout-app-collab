@@ -518,7 +518,6 @@
       "name": "Help and onboarding",
       "status": "catalogued",
       "sources": [
-        "static/element-help.js",
         "static/axo-guide.js",
         "static/axo-replies.js",
         "static/onboarding.js",
@@ -528,9 +527,9 @@
       "classes": [],
       "tests": [
         "tests/test_initial_configuration_browser.cjs",
-        "tests/test_element_help_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
-        "tests/test_ask_axo_browser.cjs"
+        "tests/test_ask_axo_browser.cjs",
+        "tests/test_context_help_retired_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
@@ -598,8 +597,8 @@
     "static/library-browser.js": "const button=(action,label,attrs='',cls='secondary')=>window.WorkoutUI.button({action:'library-browser-'+action,html:label,className:cls,attributes:attrs});",
     "static/dashboard-browser.js": "const button=(action,label,attrs='',cls='library-card-action')=>window.WorkoutUI.button({action:'dashboard-browser-'+action,html:label,className:cls,attributes:attrs});",
     "static/dashboard-presets.js": "const button=(action,label,extra='',cls='secondary')=>window.WorkoutUI.button({action:'dashboard-preset-'+action,html:label,className:cls,attributes:extra});",
-    "static/record-book-ui.js": "const button=(action,label,attrs='',cls='secondary')=>window.WorkoutUI.button({action,html:label,className:cls,attributes:`data-help-id=\"needs.${action}\" ${attrs}`,namespace:'needs-action'});",
-    "static/nutrition-ui.js": "const button=(name,label,attrs='',style='secondary')=>window.WorkoutUI.button({action:'nutrition-'+name,html:label,className:style,attributes:`data-help-id=\"action.nutrition-${name}\" ${attrs}`});",
+    "static/record-book-ui.js": "const button=(action,label,attrs='',cls='secondary')=>window.WorkoutUI.button({action,html:label,className:cls,attributes:attrs,namespace:'needs-action'});",
+    "static/nutrition-ui.js": "const button=(name,label,attrs='',style='secondary')=>window.WorkoutUI.button({action:'nutrition-'+name,html:label,className:style,attributes:attrs});",
     "static/import-ui.js": "const btn=(action,text,cls='secondary',extra='')=>window.WorkoutUI.button({action,html:text,className:cls,attributes:`${extra} ${busy?'disabled':''}`,namespace:'import-action'});",
     "static/setup-preview.js": "const b=(action,text,cls='primary',attrs='')=>window.WorkoutUI.button({action:'onboarding-v2-'+action,html:text,className:cls,attributes:attrs});"
   },

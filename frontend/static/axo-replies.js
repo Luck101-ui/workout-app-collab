@@ -8,9 +8,7 @@
     finish(surface);
     if(!blocks.length)return;
     const dialog=surface.closest('dialog');
-    const scroll=dialog
-      ? (dialog.classList.contains('axo-dialogue')?dialog.querySelector('.element-help-copy'):dialog)
-      : document.scrollingElement;
+    const scroll=dialog||document.scrollingElement;
     const footer=surface.closest('.ask-screen')?.querySelector('.ask-footer');
     let follow=true,lastTop=scroll.scrollTop;
     function reveal(block){

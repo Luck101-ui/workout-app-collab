@@ -1,4 +1,4 @@
-/* A content-only contract. The same routes serve typing, browsing and screen Help. */
+/* A content-only contract. The same routes serve typing, browsing guide topics. */
 (() => {
   'use strict';
   const branches = {tour:'Show me around', how:'How do I do something?', meaning:'What does something mean?', missing:'I can’t find something'};
@@ -104,7 +104,6 @@
   const topic=id=>bank.topics.find(t=>t.id===id);
   const read=(id,facet='meaning')=>({page:'answer',id,facet});
   const root=()=>({page:'home'});
-  const fromEntry=entry=>{const t=bank.topics.find(t=>t.entry===entry||t.contexts.includes(entry));return t&&read(t.id);};
   const button=(label,node)=>({label,node});
   // A named task selected while browsing is more specific than the opening category.
   const isTask=t=>/^(Add|Arrange|Back up|Change|Choose|Correct|Create|Dictate|Export|Find|Finish|Fix|Get|Import|Keep|Log|Look up|Make|Move|Open|Recover|Restore|Return|Reuse|Send|Set up|Silence|Skip|Start|Substitute|Update)\b/.test(t.title);
@@ -510,5 +509,5 @@
     if(!document.activeElement?.matches('textarea,input')){active.tabIndex=-1;active.focus({preventScroll:true});}
     window.WorkoutAxoReplies.write(log,[...active.querySelectorAll(':scope > p,:scope > ol')],[actions],actions.querySelectorAll('button, a'));
   }
-  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,semantic,suggestions,suggestedTurn,currentNode,fromEntry,refresh,root,edition:()=>bank.edition};
+  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,semantic,suggestions,suggestedTurn,currentNode,refresh,root,edition:()=>bank.edition};
 })();

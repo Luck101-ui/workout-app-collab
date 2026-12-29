@@ -1,11 +1,4 @@
 {
-  "static/accounts.js:button:01f1b21cea6303c09735": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button class=\"primary\" data-help-id=\"alpha.login\">",
-    "path": "static/accounts.js",
-    "reason": "Existing button in static/accounts.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/accounts.js:button:0aaf8d61b81b260f0ec2": {
     "count": 1,
     "kind": "button",
@@ -20,12 +13,12 @@
     "path": "static/accounts.js",
     "reason": "Existing button in static/accounts.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/accounts.js:button:2f05bb9b36d70a9588bc": {
-    "count": 1,
+  "static/accounts.js:button:1dfcf8b0d0549d20fd1c": {
+    "count": 2,
     "kind": "button",
-    "markup": "<button class=\"primary\" data-help-id=\"alpha.form-create\">",
+    "markup": "<button class=\"primary\">",
     "path": "static/accounts.js",
-    "reason": "Existing button in static/accounts.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
+    "reason": "This login or account-creation button submits its enclosing form through the native submit event."
   },
   "static/accounts.js:button:858244a4e1d7f7982c4e": {
     "count": 1,
@@ -335,13 +328,6 @@
     "path": "static/anatomy/viewer.js",
     "reason": "Existing button in static/anatomy/viewer.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/anatomy/viewer.js:button:4e90c0ba008b89bc4e1b": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" data-recovery-step=\"1\" data-help-id=\"attribute.recoveryMuscle\" aria-label=\"Next muscle group\" title=\"Next muscle group\">",
-    "path": "static/anatomy/viewer.js",
-    "reason": "Existing button in static/anatomy/viewer.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/anatomy/viewer.js:button:50e3a1cc93b1bdd5f71f": {
     "count": 1,
     "kind": "button",
@@ -370,6 +356,13 @@
     "path": "static/anatomy/viewer.js",
     "reason": "Existing button in static/anatomy/viewer.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
+  "static/anatomy/viewer.js:button:86ecee553780b8e9545c": {
+    "count": 1,
+    "kind": "button",
+    "markup": "<button type=\"button\" data-recovery-step=\"-1\" aria-label=\"Previous muscle group\" title=\"Previous muscle group\">",
+    "path": "static/anatomy/viewer.js",
+    "reason": "The optional standalone viewer dispatches data-recovery-step with no dependency on the app shell."
+  },
   "static/anatomy/viewer.js:button:ad8f8c050b8b6f831cbb": {
     "count": 1,
     "kind": "button",
@@ -377,12 +370,12 @@
     "path": "static/anatomy/viewer.js",
     "reason": "Existing button in static/anatomy/viewer.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/anatomy/viewer.js:button:bc92a679b96b73e2bcf7": {
+  "static/anatomy/viewer.js:button:be31812e86ee83ea374a": {
     "count": 1,
     "kind": "button",
-    "markup": "<button type=\"button\" data-recovery-step=\"-1\" data-help-id=\"attribute.recoveryMuscle\" aria-label=\"Previous muscle group\" title=\"Previous muscle group\">",
+    "markup": "<button type=\"button\" data-recovery-step=\"1\" aria-label=\"Next muscle group\" title=\"Next muscle group\">",
     "path": "static/anatomy/viewer.js",
-    "reason": "Existing button in static/anatomy/viewer.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
+    "reason": "The optional standalone viewer dispatches data-recovery-step with no dependency on the app shell."
   },
   "static/anatomy/viewer.js:button:cd0378b868637e14f1ba": {
     "count": 1,
@@ -416,13 +409,6 @@
     "count": 1,
     "kind": "button",
     "markup": "<button type=\"button\" class=\"text-button\" data-action=\"settings-data\">",
-    "path": "static/app-icons.js",
-    "reason": "Existing button in static/app-icons.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/app-icons.js:button:7711bf41a153f0fd0c60": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"app-icon-card\" data-action=\"app-icon-select\" data-key=\"${item.id}\" aria-pressed=\"${item.id===selected}\" aria-label=\"${item.name}\" data-help-id=\"action.app-icon-select\">",
     "path": "static/app-icons.js",
     "reason": "Existing button in static/app-icons.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
@@ -482,24 +468,10 @@
     "path": "static/app.js",
     "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/app.js:button:64880dd1fd0a5c7f987e": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"text-button\" data-action=\"execution-clear\">",
-    "path": "static/app.js",
-    "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/app.js:button:b9284ab5a2c751bedff6": {
     "count": 2,
     "kind": "button",
     "markup": "<button type=\"submit\" class=\"primary full\">",
-    "path": "static/app.js",
-    "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/app.js:button:d5bea4f072f7ed29abdb": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"submit\" form=\"execution-form\" class=\"primary\" data-help-topic=\"Save focus\" data-help-copy=\"Save these execution cues for this set. Tempo and RIR stay separate. Closing without saving discards changes in this sheet.\">",
     "path": "static/app.js",
     "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
@@ -516,6 +488,13 @@
     "markup": "<button class=\"template-open\" data-action=\"template-preview\" data-id=\"${esc(t.id)}\">",
     "path": "static/app.js",
     "reason": "Existing button in static/app.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
+  },
+  "static/app.js:button:ea1f1857010fb0cdc62e": {
+    "count": 1,
+    "kind": "button",
+    "markup": "<button type=\"submit\" form=\"execution-form\" class=\"primary\">",
+    "path": "static/app.js",
+    "reason": "The footer submits execution-form by ID. The shared action button uses type=button."
   },
   "static/dashboard-browser.js:button:1984007fd302259659d4": {
     "count": 1,
@@ -601,40 +580,12 @@
     "path": "static/dashboard-presets.js",
     "reason": "Existing button in static/dashboard-presets.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/element-help.js:button:2154b94ff299849059da": {
+  "static/exercise-analytics.js:button:19fb20c47933f03b8d35": {
     "count": 1,
     "kind": "button",
-    "markup": "<button type=\"button\" class=\"secondary\" data-help-close>",
-    "path": "static/element-help.js",
-    "reason": "Existing button in static/element-help.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/element-help.js:button:4bdcdf6bb2ddbb8c2ecc": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"icon-button\" data-action=\"screen-help\" aria-label=\"Explain this screen\" title=\"Explain this screen\" aria-pressed=\"false\">",
-    "path": "static/element-help.js",
-    "reason": "Existing button in static/element-help.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/element-help.js:button:5181a467a85cc7a54f92": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" data-help-done aria-label=\"Done — enable controls\" title=\"Exit help and enable controls\">",
-    "path": "static/element-help.js",
-    "reason": "Existing button in static/element-help.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/element-help.js:button:8e01b75145fda06c0b6d": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" data-help-overview>",
-    "path": "static/element-help.js",
-    "reason": "Existing button in static/element-help.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/element-help.js:button:ae75d7caca86d3ec346f": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"icon-button\" data-help-close aria-label=\"Close explanation\">",
-    "path": "static/element-help.js",
-    "reason": "Existing button in static/element-help.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
+    "markup": "<button type=\"button\" class=\"icon-button\" data-widget-inspector-close aria-label=\"Close point details\">",
+    "path": "static/exercise-analytics.js",
+    "reason": "The point inspector delegates dismissal through its data-widget-inspector-close attribute outside the app action dispatcher."
   },
   "static/exercise-analytics.js:button:37fdca20799d038919e3": {
     "count": 1,
@@ -647,13 +598,6 @@
     "count": 1,
     "kind": "button",
     "markup": "<button class=\"icon-button exchart-expand\" data-action=\"detail-chart-expand\" data-chart=\"${expanded?'':key}\" aria-label=\"${expanded?'Show all charts':'Expand '+title}\">",
-    "path": "static/exercise-analytics.js",
-    "reason": "Existing button in static/exercise-analytics.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/exercise-analytics.js:button:dcbaecd235ec7007a360": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"icon-button\" data-widget-inspector-close aria-label=\"Close point details\" data-help-id=\"topic.widget-point-details\">",
     "path": "static/exercise-analytics.js",
     "reason": "Existing button in static/exercise-analytics.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
@@ -818,13 +762,6 @@
     "path": "static/needs-widgets.js",
     "reason": "Existing button in static/needs-widgets.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/needs-widgets.js:button:85e48286663b189b9885": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"${cls}\" data-needs-action=\"${action}\" data-help-id=\"needs.${action}\" ${attrs}>",
-    "path": "static/needs-widgets.js",
-    "reason": "Existing button in static/needs-widgets.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/needs-widgets.js:button:aa1b7690ed73bc876919": {
     "count": 1,
     "kind": "button",
@@ -881,12 +818,12 @@
     "path": "static/profile-ui.js",
     "reason": "Existing button in static/profile-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/reorder.js:button:21ed90c1354dbd8b1ea1": {
+  "static/reorder.js:button:580db49c030577d28c4f": {
     "count": 1,
     "kind": "button",
-    "markup": "<button type=\"button\" class=\"reorder-handle\" data-reorder-handle data-help-id=\"attribute.reorderHandle\" aria-label=\"Reorder ${esc(label)}\" title=\"Drag to reorder. Or press Space, then arrow keys; Enter to save, Escape to cancel.\" aria-pressed=\"false\">",
+    "markup": "<button type=\"button\" class=\"reorder-handle\" data-reorder-handle aria-label=\"Reorder ${esc(label)}\" title=\"Drag to reorder. Or press Space, then arrow keys; Enter to save, Escape to cancel.\" aria-pressed=\"false\">",
     "path": "static/reorder.js",
-    "reason": "Existing button in static/reorder.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
+    "reason": "The drag handle owns pointer capture and keyboard ordering through data-reorder-handle, independently of button actions."
   },
   "static/setup-preview.js:button:e3efa8942ceb8a28240d": {
     "count": 1,
