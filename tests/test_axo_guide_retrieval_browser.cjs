@@ -3,6 +3,9 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
 const {spawn}=require('node:child_process'),{once}=require('node:events'),{chromium}=require('playwright');
 const cases=[
  ['Where can I start?','start'],
+ ['I don’t know where to begin with this app.','start'],
+ ['What should I do first?','start'],
+ ['Where do I start a workout?','start-workout','where'],
  ['How can I begin tracking the lifts in this session?','start-workout','how'],
  ['How do I include another lift while I am training?','add-movement','how'],
  ['How do I check off a set I just did?','log-set','how'],
@@ -41,11 +44,34 @@ const cases=[
    if(actual!==id||(facet&&result?.facet!==facet))failures.push({q,id,facet,result});
   }
   assert.deepEqual(failures,[]);
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await page.locator('[data-tab=axo]').first().click();
-  const input=page.getByRole('textbox',{name:'Ask Axo',exact:true});
-  await input.fill('Where can I start?');await input.press('Enter');
-  const card=page.locator('[data-axo-guide]');
+  const chat=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  const screen=await chat.newPage();
+  screen.setDefaultTimeout(6000);
+  const modelRequests=[];
+  chat.on('request',request=>{
+    if(request.url().includes('/axo-search/'))modelRequests.push(request.url());
+  });
+  await screen.goto(url);
+  await screen.waitForFunction(()=>window.WorkoutStore?.getState().initialized && navigator.serviceWorker.controller);
+  await screen.evaluate(async()=>{
+    const starter=WorkoutPresetCatalogue.starter.id;
+    await WorkoutStore.saveBatch(WorkoutSplitLibrary.prepare(starter,WorkoutStore.getState()));
+    await WorkoutStore.sync();
+  });
+  await screen.locator('.bottom-nav [data-tab=axo]').click();
+  const input=screen.getByRole('textbox',{name:'Ask Axo',exact:true});
+  const send=async text=>{await input.fill(text);await input.press('Enter');};
+  await send('What should I do today?');
+  await screen.locator('.ask-card h2').waitFor();
+  await chat.setOffline(true);
+  const card=screen.locator('[data-axo-guide]');
+  for(const prompt of ['Where do I start','Where to begin','Not sure where to start','How should I get started here?']){
+    await send(prompt);
+    await screen.locator('.ask-answer').getByText(prompt,{exact:true}).last().waitFor();
+    assert.equal(await card.locator('[data-guide-prompt]').textContent(),'Would you like to start a workout or take a quick tour?',prompt);
+    await card.getByRole('button',{name:'Start a workout',exact:true}).waitFor();
+  }
+  assert.deepEqual(modelRequests,[]);
   await card.getByRole('button',{name:'Take a quick tour',exact:true}).click();
   for(const title of ['Add an exercise to a workout','Log a completed set','Finish a workout','Find a previous workout','Reuse a completed workout']){
     await card.getByRole('button',{name:'Next · '+title,exact:true}).click();

@@ -149,12 +149,20 @@
     if(/\b(how (do|can|to)|i want to|can i|enter|log|use|turn on|enable|record it|show me how)\b/.test(q))return 'how';
     return 'meaning';
   }
+  function gettingStarted(q){
+    // Keep named destinations and workouts available to their own guide entries.
+    const question=q.replace(/^(?:(?:im |i am )?(?:not sure|unsure)|i (?:dont know|have no idea)) /,'')
+      .replace(/ (?:here|(?:in|with) (?:this|the) app|with axo)$/,'');
+    if(bank.startQuestions.some(example=>normalize(example)===question))return true;
+    return /^(?:where|how) (?:to|(?:should|can|do) (?:i|we)) (?:start|begin|get started)$/.test(question)
+      || /^(?:what (?:should|do|can) i do first|whats (?:my |the )?first step)$/.test(question);
+  }
   function resolve(text,current,inside=false){
     const q=normalize(text);
     if(!q)return null;
     if(['help me use the app','axo help','app help','all help topics'].includes(q))return root();
     for(const [branch,label] of Object.entries(branches))if(normalize(label)===q)return {page:'branch',branch};
-    if(bank.startQuestions.some(s=>normalize(s)===q))return {page:'start'};
+    if(gettingStarted(q))return {page:'start'};
     for(const t of bank.topics){
       for(const [facet,questions] of Object.entries(t.examples)){
         if(questions.some(example=>normalize(example)===q))return read(t.id,facet);

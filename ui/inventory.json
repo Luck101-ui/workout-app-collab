@@ -11710,6 +11710,7 @@
         "static/app.js",
         "static/ask-axo.js",
         "static/axo-bank.js",
+        "static/axo-guide.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/dashboard-merge.js",

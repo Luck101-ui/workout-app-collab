@@ -698,3 +698,11 @@ Exercise identity edition 3 covers 356 exercises with 552 eligible display names
 Core, manual and worker use `20261229-exercise-aliases-1`. Optional viewer `20261219-shared-periods-viewer-1`. Web schema 8 and native schema 7 are unchanged. Web and UI checks, nine disposable browser suites and 33 native tests passed. Tests covered a v381 upgrade with queued edits and an active session, offline label persistence, a resumed Strong draft and an interrupted edition 2 SQLite upgrade with rollback, retry and complete package comparison. The broader suite met its baseline with 55 known JavaScript failures and one Python skip.
 
 Source checkpoint precedes private web publication. The owner operations guide records observed publication and backup verification. No device installation or Apple upload.
+
+## v383 · 29 December 2026 · Getting started from the Axo conversation
+
+Axo recognises short getting-started questions and common spoken variations, including “Where to begin” after a weekly-plan reply. General questions immediately offer workout instructions or the first-workout tour. Requests that name a workout or another feature keep their specific guide routes.
+
+Core, manual and worker use `20261229-axo-getting-started-1`. The optional viewer uses `20261219-shared-periods-viewer-1`. Guide edition 3, the index, web schema 8 and native schema 7 remain compatible. The web gate, UI checks, 19 guide questions, saved-plan conversation with a cold model offline, workout tour, contextual help, local semantic search and main Axo workout flow passed. A disposable v382 upgrade preserved a conversation, an active workout and a queued edit through replay. Two additional browser checks reproduced their v382 timeouts on the Training screen-help launcher and the Goblet Squat autocomplete suggestion.
+
+This checkpoint precedes private web deployment. See the owner operations guide for the verified backup and publication. Physical iPhone acceptance is pending.
