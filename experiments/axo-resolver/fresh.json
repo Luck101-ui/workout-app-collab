@@ -1,0 +1,66 @@
+[
+  {
+    "query": "How do I go back to the dashboard preset I was using a minute ago?",
+    "target": "action.dashboard-preset-undo"
+  },
+  {
+    "query": "I gave my dashboard layout a silly name. Where can I fix the name?",
+    "target": "action.dashboard-preset-rename"
+  },
+  {
+    "query": "My template folder needs a new name.",
+    "target": "action.rename-folder"
+  },
+  {
+    "query": "Can I keep my regular routine at the top of the templates list?",
+    "target": "action.pin-template"
+  },
+  {
+    "query": "How can I move curls ahead of squats in this session?",
+    "target": "action.reorder-exercises"
+  },
+  {
+    "query": "How do I send the rest of this collection filter back to the default?",
+    "target": "action.collection-clear"
+  },
+  {
+    "query": "I filtered the exercise library and want to see all the movements again.",
+    "target": "action.library-clear-filters"
+  },
+  {
+    "query": "Where can I make a new folder for my routine templates?",
+    "target": "action.new-folder"
+  },
+  {
+    "query": "I have the wrong local profile open. How do I swap to mine?",
+    "target": "action.native-profile-switch"
+  },
+  {
+    "query": "Where do I look over what I did last week?",
+    "target": "action.weekly-review"
+  },
+  {
+    "query": "Where do I save a picture for one of my contacts?",
+    "target": "action.groups-person-photo-save"
+  },
+  {
+    "query": "How do I take my groups and goals with me as a backup?",
+    "target": "action.groups-backup"
+  },
+  {
+    "query": "I want to record the length of a plank instead of counting reps.",
+    "target": "attribute.setField.duration"
+  },
+  {
+    "query": "Where do I type a smaller list of names to find my training buddy?",
+    "target": "attribute.friendsSearch"
+  },
+  {
+    "query": "How do I remove a template folder but keep the workouts in it?",
+    "target": "action.ungroup-folder"
+  },
+  {
+    "query": "Where do I pick the backup file for my saved exercise lists?",
+    "target": "attribute.id.collection-file"
+  }
+]
