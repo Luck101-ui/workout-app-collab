@@ -642,3 +642,9 @@ Core, worker and manual use `20261229-axo-app-help-3`. Viewer `20261219-shared-p
 Workout posts show the exercise name’s first one or two initials in a contrasting 36-pixel circle to the left of the set count and name. Equipment labels in parentheses are omitted. The badge is decorative for screen readers.
 
 Core, worker and manual use `20261229-exercise-initials-1`. Optional viewer `20261219-shared-periods-viewer-1`, help edition 2, web schema 8 and native schema 6 remain compatible. Web and UI gates, Activity and Friends directory browser tests passed, including badge placement, shape, shared workout navigation and offline use. A disposable upgrade from v373 retained an active session and synced a queued edit. This checkpoint precedes publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v375 · 29 December 2026 · Group feed posts
+
+Group posts use the full feed width, History surface and widget spacing. Group workouts show the shared stats, exercise initials and optional photo pager. Tap the exercise overview or title for the shared sets. Polls, conversations, milestones, reactions and group replies retain their group context.
+
+Core, worker and manual `20261229-group-feed-bands-1`. Optional viewer `20261219-shared-periods-viewer-1`. Web schema 8 and native schema 6 are compatible. Disposable browser checks covered group overview, photo navigation, comments, layout and offline Activity. A v374 upgrade retained the active workout and synced a queued edit. Source checkpoint precedes private web publication. See the owner operations guide for the observed deployment and backup checks. Physical iPhone acceptance is pending.

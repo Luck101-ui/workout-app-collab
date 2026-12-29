@@ -550,9 +550,10 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 .message-compose .primary:disabled{color:var(--muted);background:var(--deep);opacity:1}
 .message-sheet .sheet-footer{padding-top:8px;margin-top:4px}
 
-.activity-page{max-width:none}
-.activity-page>.activity-feed{gap:var(--dashboard-widget-gap);margin-inline:calc(-1 * var(--screen-gutter))}
-.activity-feed>.activity-workout{container-type:inline-size;padding:16px var(--screen-gutter)}
+.activity-page,.group-forum{max-width:none}
+.activity-page>.activity-feed,.group-forum>.group-feed{gap:var(--dashboard-widget-gap);margin-inline:calc(-1 * var(--screen-gutter))}
+.activity-feed>.activity-workout,.group-feed>.group-post{padding:16px var(--screen-gutter)}
+.activity-workout{container-type:inline-size}
 .activity-workout>.activity-media{margin-inline:calc(-1 * var(--screen-gutter));border:0;border-radius:0;background:transparent}
 .activity-workout .activity-media .friend-activity-open{padding-inline:var(--screen-gutter);border-radius:0;border-top:0}
 .activity-workout .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

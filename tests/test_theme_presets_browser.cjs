@@ -42,8 +42,8 @@ const {spawn}=require('node:child_process'),fs=require('node:fs'),assert=require
  for(const theme of ['graphite','midnight','performance','typewriter','axo']){
   await open();await p.locator('#appearance-theme').selectOption(theme);await close();
   assert.equal(await p.locator('.group-feed>.group-post').count(),25);
-  assert(await p.locator('.group-feed>.group-post').evaluateAll(es=>es.every(e=>{const s=getComputedStyle(e);return s.borderTopWidth==='1px'&&parseFloat(s.borderRadius)===(parseFloat(s.getPropertyValue('--card-radius'))||14)&&s.backgroundColor!=='rgba(0, 0, 0, 0)'})),theme+' preserves current Social cards');
-  assert((await p.locator('.group-post-workout').count())>0);assert.equal(await p.locator('.group-post-workout .group-workout-stats').count(),await p.locator('.group-post-workout').count());await fit();
+  assert(await p.locator('.group-feed>.group-post').evaluateAll(es=>es.every(e=>{const s=getComputedStyle(e);return s.borderTopWidth==='0px'&&parseFloat(s.borderRadius)===parseFloat(s.getPropertyValue(document.documentElement.dataset.themeCollection==='new'?'--theme-card-radius':'--card-radius'))&&s.backgroundColor!=='rgba(0, 0, 0, 0)'})),theme+' preserves current Social cards');
+  assert((await p.locator('.group-post-workout').count())>0);assert.equal(await p.locator('.group-post-workout .activity-stats').count(),await p.locator('.group-post-workout').count());await fit();
  }
  await p.screenshot({path:'/tmp/theme-standard-groups.png',fullPage:true});
  await open();await p.locator('#appearance-theme').selectOption('typewriter');assert(await p.locator('#appearance-scheme').isDisabled());await close();await p.waitForFunction(()=>navigator.serviceWorker.controller);await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);

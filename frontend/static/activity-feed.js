@@ -38,19 +38,10 @@ function scan(){
  for(const card of root.querySelectorAll('[data-activity-key]')){const k=card.dataset.activityKey;if(seen.has(k)||timers.has(k)||!visible(card))continue;const id=setTimeout(()=>{timers.delete(k);if(visible(card))mark(k);},350);timers.set(k,{id,card});}
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(scan);}
-function bind(){
- observer?.disconnect();moreObserver?.disconnect();for(const t of timers.values())clearTimeout(t.id);timers.clear();
- const root=document.querySelector('#app>.screen .activity-page');if(!root)return;
- if(jump){window.scrollTo({top:0,behavior:'instant'});jump=false;anchor=null;}
- else if(anchor){const card=[...root.querySelectorAll('[data-activity-key]')].find(e=>e.dataset.activityKey===anchor.key);if(card)window.scrollTo({top:scrollY+card.getBoundingClientRect().top-anchor.top,behavior:'instant'});anchor=null;}
- root.querySelectorAll('.activity-description').forEach(details=>{
-  const id=details.closest('[data-activity]').dataset.activity;
-  details.open=expandedDescriptions.has(id);
-  details.ontoggle=()=>{if(details.open)expandedDescriptions.add(id);else expandedDescriptions.delete(id);};
- });
+function bindWorkoutPages(root){
  root.querySelectorAll('.activity-pages').forEach(pages=>{
   const buttons=pages.nextElementSibling.querySelectorAll('button');
-  const key=pages.closest('[data-activity-key]').dataset.activityKey;
+  const key=pages.closest('article').dataset.activityKey||'group:'+pages.closest('[data-post]').dataset.post;
   const select=page=>buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===page)));
   if(photoPages.has(key)){pages.scrollLeft=pages.clientWidth;select(1);}
   pages.onscroll=()=>{
@@ -58,6 +49,19 @@ function bind(){
    if(page)photoPages.add(key);else photoPages.delete(key);
    select(page);
   };
+ });
+}
+function bind(){
+ observer?.disconnect();moreObserver?.disconnect();for(const t of timers.values())clearTimeout(t.id);timers.clear();
+ const feed=document.querySelector('#app>.screen .activity-page, #app>.screen .group-feed');
+ if(feed)bindWorkoutPages(feed);
+ const root=document.querySelector('#app>.screen .activity-page');if(!root)return;
+ if(jump){window.scrollTo({top:0,behavior:'instant'});jump=false;anchor=null;}
+ else if(anchor){const card=[...root.querySelectorAll('[data-activity-key]')].find(e=>e.dataset.activityKey===anchor.key);if(card)window.scrollTo({top:scrollY+card.getBoundingClientRect().top-anchor.top,behavior:'instant'});anchor=null;}
+ root.querySelectorAll('.activity-description').forEach(details=>{
+  const id=details.closest('[data-activity]').dataset.activity;
+  details.open=expandedDescriptions.has(id);
+  details.ontoggle=()=>{if(details.open)expandedDescriptions.add(id);else expandedDescriptions.delete(id);};
  });
  status();
  if(typeof IntersectionObserver==='function'){

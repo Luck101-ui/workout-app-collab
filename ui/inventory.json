@@ -7226,6 +7226,7 @@
       ],
       "owner": "ui.social",
       "references": [
+        "static/activity-feed.js",
         "static/groups-ui.js",
         "static/groups.css"
       ]
