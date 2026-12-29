@@ -1,0 +1,2 @@
+English Whisper Tiny by OpenAI. Original code and weights are under MIT (Whisper-LICENSE.txt).
+Browser conversion: Xenova/whisper-tiny.en at 79fb389fc764e7c395bd330e9531d9d32ada7049, distributed under Apache License 2.0. License and shared inference runtime notices are in /axo-search/minilm-v1/vendor/.

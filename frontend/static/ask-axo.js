@@ -440,14 +440,16 @@
     if(current?.topic==='exercise'&&current.exerciseId)options.push(control('another','Another exercise'));
     if(current&&current.topic!=='draft'&&!['sets','pro','guide'].includes(current.topic)&&!current.sets&&options.length<2)options.push(control('sets','What’s a set?'));
     const toggle=control('more',host.icon(more?'close':'plus'),'','icon',`aria-label="More questions" aria-expanded="${more}"`);
+    const microphone=control('voice','<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg>','','icon','aria-label="Dictate a question" title="Dictate a question" aria-pressed="false"');
     const send=control('send',host.icon('up'),'','icon',`aria-label="Send message" ${draft().trim()?'':'disabled'}`);
     return `<div class="ask-footer">
       ${more?questionList(true):''}
       <div class="ask-replies" ${more||draft()?'hidden':''}>${options.join('')}</div>
       <div class="ask-completions" aria-live="polite">${draft()&&!more?completions(draft()):''}</div>
       ${!current||current.topic==='draft'?window.WorkoutSubscriptions.feature('axo'):''}
+      <small role="status" data-voice-status></small>
       <small role="status" data-guide-status></small>
-      <div class="ask-composer">${toggle}<textarea rows="1" maxlength="600" enterkeyhint="send" aria-label="Ask Axo" data-focus="axo-input" placeholder="Ask Axo Quick Help…">${host.esc(draft())}</textarea>${send}</div>
+      <div class="ask-composer">${toggle}<textarea rows="1" maxlength="600" enterkeyhint="send" aria-label="Ask Axo" data-focus="axo-input" placeholder="Ask Axo Quick Help…">${host.esc(draft())}</textarea>${microphone}${send}</div>
     </div>`;
   }
   function render() {
@@ -467,6 +469,7 @@
   }
   let resumeObserver;
   function mounted(){
+    window.WorkoutAxoDictation.mounted();
     resumeObserver?.disconnect();
     resumeObserver=null;
     const screen=live();
@@ -725,6 +728,8 @@
     redraw(action==='start'?'guideNew':'guideNext');
   }
   async function handle({kind,value,id,row}) {
+    if(kind==='voice')return window.WorkoutAxoDictation.tap();
+    window.WorkoutAxoDictation.cancel();
     searchTurn++;
     const status=live()?.querySelector('[data-guide-status]');
     if(status)status.textContent='';

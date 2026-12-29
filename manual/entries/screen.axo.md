@@ -9,6 +9,10 @@ location: "Axo"
 
 Axo Quick Help answers on your device. Look for the small sparkle beside Axo Pro. Tap anywhere on the row above the chat field to explore Axo Pro and keep your draft. Open “Which Pro plan fits me?” and choose a goal to see the matching plan and its current status. You can also ask that question in Quick Help or find it under +.
 
+## Dictate a question
+
+Tap the microphone in Axo. In the web app, tap again to load the optional English voice pack while online. When Voice ready appears, tap the microphone, allow access, and speak. Tap again to stop, or wait for the 30-second limit. Whisper transcribes on your device. Check the words in the draft and tap Send when ready. The cached pack can also work offline. Future Workout Local packages include the voice files.
+
 ## Choose a routine
 
 Type a question in Ask Axo or tap a suggestion. Tap the conversation background or swipe down to dismiss your device keyboard. Use + for more options. Try “I want to get stronger”, “three days a week”, “Explain goblet squat” or “What is RIR?”. The local guide recognises common questions and exercise names. Select a match if several movements share a name. Axo can use a goal from setup. Tap the summary bubble to review your answers. The pencil beside each answer lets you change it. Review the equipment, days and suggested workout. Both beginner plans use three days. For other schedules you can preview one workout. Everyday functional strength is included offline. Push / Pull / Legs needs a one-time download.

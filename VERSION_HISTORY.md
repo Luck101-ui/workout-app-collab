@@ -678,3 +678,9 @@ All 356 built-in exercises have descriptions and 355 have a suggested movement. 
 Core, worker and manual use `20261229-exercise-guidance-2`. Optional viewer `20261219-shared-periods-viewer-1`. Web schema 8 and native schema 7 are unchanged. The private service requires the additive 3.1.0 reference validator and four new movement keys before web publication. Its existing seeding, import and time integration stay in place.
 
 The web and UI gates, nine browser suites, 32 native storage tests and a disposable service rehearsal passed, including offline review, reconnect, evidence lookup and upgrade from v378. The full gate met its existing baseline with 55 known JavaScript failures and one Python skip. Source checkpoint precedes publication. See the owner operations guide for the verified release and backups. No device installation or Apple upload.
+
+## v380 · 29 December 2026 · Local English voice dictation in Axo
+
+Axo's microphone loads Whisper Tiny English on demand and transcribes up to 30 seconds into the editable draft. The web app caches its own encoder, decoder and shared local runtime. The prepared native assets include the same pack and the platform permission declarations are in source. The existing service needs the same-origin microphone policy before publishing the web component.
+
+Core, manual and worker use `20261229-axo-dictation-1`. Optional viewer `20261219-shared-periods-viewer-1`, web schema 8 and native schema 7 remain compatible. The web and UI gates, 32 native tests, prepared native asset comparison, synthetic microphone recognition online and offline, permission denial, semantic guide routing and v379 upgrade with queued edit replay passed. This source checkpoint precedes private web deployment. See owner operations for the observed release and service backups. Physical iPhone microphone acceptance and native device installation are pending.

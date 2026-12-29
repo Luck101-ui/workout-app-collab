@@ -133,7 +133,7 @@ class Handler(BaseHTTPRequestHandler):
                 policy = policy.replace("script-src 'self' 'wasm-unsafe-eval'", "script-src 'self' 'wasm-unsafe-eval' 'sha256-" + digest + "'")
         self.send_header("Content-Security-Policy", policy)
         self.send_header("Cross-Origin-Resource-Policy", "same-origin")
-        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(self), geolocation=()")
         for key, value in (extra or {}).items():
             self.send_header(key, value)
         self.end_headers()

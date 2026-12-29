@@ -1,0 +1,65 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'), os=require('node:os'), path=require('node:path');
+const {spawn,execFileSync}=require('node:child_process');
+const {once}=require('node:events');
+const {chromium}=require('playwright');
+(async()=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'axo-voice-'));
+  const wav=path.join(dir,'speech.wav');
+  execFileSync('say',['-o',wav,'--file-format=WAVE','--data-format=LEI16@16000','How do I start a workout?']);
+  const server=spawn('python3',['-B','server.py','--port','0','--db',path.join(dir,'qa.db')]);
+  let browser;
+  try {
+    const [line]=await once(server.stdout,'data');
+    const origin=String(line).match(/http:\/\/127\.0\.0\.1:\d+/)[0];
+    browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--use-fake-device-for-media-stream','--use-file-for-fake-audio-capture='+wav]});
+    const context=await browser.newContext({permissions:['microphone'],reducedMotion:'reduce',viewport:{width:390,height:844}});
+    const page=await context.newPage(), requests=[],errors=[];
+    context.on('request',r=>requests.push({url:r.url(),method:r.method()}));
+    page.on('pageerror',e=>errors.push(e.message));
+    const response=await page.goto(origin);
+    assert(response.headers()['permissions-policy'].includes('microphone=(self)'));
+    const open=async()=>{
+      await page.waitForFunction(()=>window.WorkoutStore?.getState().initialized && navigator.serviceWorker.controller);
+      await page.locator('[data-tab=axo]').first().click();
+    };
+    await open();
+    const mic=page.locator('[data-kind=voice]'),status=page.locator('[data-voice-status]'),draft=page.locator('.ask-composer textarea');
+    const setup=async()=>{
+      await mic.click();
+      assert.match(await status.innerText(),/41 MB/);
+      await mic.click();
+      await status.getByText(/Voice ready/).waitFor({timeout:120000});
+    };
+    assert(!requests.some(r=>r.url.includes('/axo-voice/')));
+    await setup();
+    await draft.fill('Question:');
+    await mic.click();
+    await page.getByRole('button',{name:'Stop dictation',exact:true}).waitFor();
+    await page.waitForTimeout(3900);
+    await mic.click();
+    await page.waitForFunction(()=>document.querySelector('[data-voice-status]').textContent.includes('Review your words'),null,{timeout:120000});
+    const transcript=await draft.inputValue();
+    assert.match(transcript,/^Question: .*work\s?out/i);
+    console.log('Synthetic microphone:',transcript);
+    await context.setOffline(true);
+    await page.reload();
+    await open();
+    await setup();
+    await mic.click();
+    await page.getByRole('button',{name:'Stop dictation',exact:true}).waitFor();
+    await page.waitForTimeout(3500);
+    await mic.click();
+    await status.getByText(/Review your words/).waitFor({timeout:120000});
+    const offlineDraft=await draft.inputValue();
+    assert(offlineDraft.startsWith(transcript) && offlineDraft.length>transcript.length);
+    await page.evaluate(()=>navigator.mediaDevices.getUserMedia=async()=>{throw new DOMException('Denied','NotAllowedError')});
+    await mic.click();
+    await status.getByText(/permission is off/).waitFor();
+    assert.equal(await draft.inputValue(),offlineDraft);
+    assert(!requests.some(r=>!r.url.startsWith(origin+'/')&&r.url.startsWith('http')));
+    assert(!requests.some(r=>r.method==='POST' && !r.url.startsWith(origin+'/api/')));
+    assert.deepEqual(errors,[]);
+    console.log('PASS optional pack, actual on-device speech recognition, editable draft, offline model reload, denied mic and local-only requests.');
+  } finally {await browser?.close();server.kill();}
+})().catch(e=>{console.error(e);process.exitCode=1});

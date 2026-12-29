@@ -2,6 +2,10 @@
 
 From the repository root use npm ci, npm run build, npx cap sync ios and npm run test:native. Use Xcode 27 with the iOS platform and open ios/App/App.xcodeproj, scheme App. Android is a scaffold. The native app does not need a server to record workouts.
 
+## Local voice dictation
+
+Native preparation copies the Whisper English pack in `frontend/static/axo-voice/whisper-v1/` and its shared inference runtime in `frontend/static/axo-search/minilm-v1/vendor/` into the installer assets. The first mic tap prepares the local model. Recording requires the system microphone permission. For device acceptance, launch offline after installation, dictate a short question, review the draft, deny microphone permission and verify typing remains available. Android remains a scaffold.
+
 ## Offline exercise catalogue
 
 The [reviewed SQL seed](../database/seeds/catalogue.sql) supplies 356 exercises to a fresh profile. The [catalogue edition](../database/README.md#supplied-exercise-identity) is separate from the native schema version. Edition 2 uses schema 7. When an existing profile first receives this edition, the app installs the supplied references and any missing members of the [eight additions](../database/seeds/exercise_additions.json) in a single transaction. A matching ID or normalised title, including an archived one, blocks that addition. A first transfer from an older backup applies the same rule.
