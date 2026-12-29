@@ -93,6 +93,20 @@ const cases=[
   await send('Will they show up when I’m back on wifi?');
   await sync.click();
   assert.equal(await card.locator('[data-guide-prompt]').textContent(),'Understand pending sync changes');
+  // Corrections, recipients and restrictions must make sense in the actual offline chat.
+  for(const [question,title,detail] of [
+    ['I need to fix the reps in set two.', 'Correct a set during a workout', /check/i],
+    ['Sorry, the one from yesterday.', 'Correct a finished workout', /Save/],
+    ['How can I send a split to my training partner?', 'Send a reusable routine to a friend', /Messages/],
+    ['How do they accept it?', 'Open and save a routine from a friend', /Add to My/],
+    ['I forgot to press finish before bed.', 'Fix an overlong workout', /Duration/],
+    ['I train with no reception. Can I log sets?', 'Log a workout offline', /private server|pending changes/i],
+    ['Where is the importer for the Strong app?', 'Import workout history from Strong', /Choose Strong CSV/]
+  ]){
+    await send(question);
+    await card.locator('[data-guide-prompt]').filter({hasText:title}).waitFor();
+    assert.match(await card.innerText(),detail,question);
+  }
   // Old chats store either an empty guide result or an unresolved non-guide turn.
   for(const old of ['guide','today']){
     await screen.evaluate(old=>{

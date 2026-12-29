@@ -10,6 +10,9 @@ class ManualPipeline(unittest.TestCase):
         for name in ['build_manual.py','manual/audit.py','manual/VERSION','manual/coverage-bindings.json']:
             shutil.copyfile(APP/name,self.root/name)
         (self.root/'manual/coverage-bindings.json').write_text('{}\n')
+        guide={'topics':[{'entry':'action.example','title':'A guide topic','terms':['search alias'],
+                          'examples':{'how':['How can I use the example?']}}]}
+        (self.root/'manual/axo-catalogue.json').write_text(json.dumps(guide))
         for name in ['manual.html','manual-reader.js','manual.css']:
             shutil.copyfile(APP/'static'/name,self.root/'static'/name)
         self.entry=self.root/'manual/entries/action.example.md'
@@ -29,6 +32,7 @@ class ManualPipeline(unittest.TestCase):
         self.run_build('--website',website);data=self.data()
         self.assertEqual(data['actions']['example'][1],'Changed what and how.')
         self.assertEqual(data['byId']['action.example']['body'],'Changed what and how.')
+        self.assertEqual(data['guideSearch']['action.example'],['A guide topic','search alias','How can I use the example?'])
         self.assertEqual((website/'manual-data.js').read_bytes(),(self.root/'static/manual-data.js').read_bytes())
         self.run_build('--check','--website',website)
     def test_duplicate_ids_rejected(self):

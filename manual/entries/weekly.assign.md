@@ -7,4 +7,4 @@ location: "Templates and weekly plans"
 ---
 # Assign template to day
 
-Create a new workout inside this weekly plan, or copy an existing library template into the chosen day. Each slot keeps its own prescription.
+Choose a weekday, then select an existing library template to link to that day. Choose Create new workout to build a workout that belongs to this plan. You can assign more than one workout to a day.

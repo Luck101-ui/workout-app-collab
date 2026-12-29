@@ -676,7 +676,11 @@
     const guideMiss=!node || (node.page==='search' && !node.ids.length);
     const knownPrompt=Object.values(titles).some(title=>title.toLowerCase().replace(/[?!]$/,'')===text.toLowerCase().replace(/[?!]$/,''));
     const setMention=intent.topic==='sets' && !/^(?:(?:what (?:are|is)|explain) (?:an? |the )?)?(?:sets?|reps?|repetitions?)(?: and (?:sets?|reps?))?[?.!]*$/i.test(text);
-    const needsSuggestions=(!intent.kind&&!intent.topic)||setMention;
+    // A mention of a workout, day or strength app can occur in a help request.
+    // Keep explicit coaching choices and exercise lookups on their usual paths.
+    const appTask=/\b(import(?:er|ing)?|export(?:ing)?|spreadsheet|backup|offline|wi[ -]?fi|no (?:signal|reception)|share|send|friend|schedule|repeat each week|reschedule|calendar|overnight|forgot to|wrong|typo|swap|screen|phone|beep)\b/i.test(text);
+    const guideTask=appTask && !intent.kind && ['routine','today','recap','sets'].includes(intent.topic);
+    const needsSuggestions=(!intent.kind&&!intent.topic)||setMention||guideTask;
     const generalQuestion=needsSuggestions || (questionLike && ['routine','today'].includes(intent.topic) && !intent.goal && !intent.days);
     const tryGuide=inside && !intent.kind && intent.topic!=='exercise' || generalQuestion;
     if(!knownPrompt && guideMiss && tryGuide && text.trim().split(/\s+/).length>=3){
@@ -684,7 +688,7 @@
       const status=live()?.querySelector('[data-guide-status]');
       if(status)status.textContent='Searching the guide on this device…';
       try {
-        node=await guide.semantic(text,activeNode,setMention);
+        node=await guide.semantic(text,activeNode,setMention && !guideTask);
       } catch {
         node=null;
       } finally {

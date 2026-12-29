@@ -3359,6 +3359,7 @@
       "references": [
         "static/app.js",
         "static/ask-axo.js",
+        "static/axo-bank.js",
         "static/axo-dictation.js",
         "static/axo-language.js",
         "static/groups-ui.js",
@@ -4564,6 +4565,7 @@
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/axo-search/engine-v1/search.js",
+        "static/manual-reader.js",
         "static/manual.css",
         "static/manual.html"
       ]
@@ -5485,6 +5487,7 @@
       "owner": "ui.library",
       "references": [
         "static/app.js",
+        "static/axo-bank.js",
         "static/style.css"
       ]
     },
@@ -9960,6 +9963,7 @@
         "static/anatomy/resources.js",
         "static/anatomy/viewer.css",
         "static/app.js",
+        "static/axo-bank.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/group-proposals.js",
@@ -11227,6 +11231,7 @@
         "static/index.html",
         "static/library-browser.css",
         "static/library-browser.js",
+        "static/manual-reader.js",
         "static/manual.html",
         "static/mapping-ui.js",
         "static/motion.js",
@@ -11989,6 +11994,7 @@
       "owner": "ui.utility",
       "references": [
         "static/app.js",
+        "static/axo-bank.js",
         "static/reorder.js",
         "static/style.css"
       ]
@@ -12030,6 +12036,7 @@
       "owner": "ui.card",
       "references": [
         "static/app.js",
+        "static/axo-bank.js",
         "static/dashboard-browser.js",
         "static/dashboard.js",
         "static/motion.js",
@@ -13609,6 +13616,7 @@
       "owner": "ui.logging",
       "references": [
         "static/app.js",
+        "static/axo-bank.js",
         "static/style.css"
       ]
     },
@@ -14750,6 +14758,7 @@
         "static/groups-ui.js",
         "static/groups.css",
         "static/import-model.js",
+        "static/manual-reader.js",
         "static/mapping-ui.js",
         "static/mapping.js",
         "static/motion.js",
@@ -16656,6 +16665,7 @@
         "static/anatomy/time-periods.js",
         "static/app.js",
         "static/ask-axo.js",
+        "static/axo-guide.js",
         "static/axo-language.js",
         "static/classification.js",
         "static/dashboard-browser.js",
@@ -16692,6 +16702,7 @@
       "references": [
         "static/adaptive.js",
         "static/app.js",
+        "static/axo-bank.js",
         "static/chat-viewport.js",
         "static/element-help.js",
         "static/import-model.js",
@@ -16995,7 +17006,6 @@
       "owner": "ui.utility",
       "references": [
         "static/ask-axo.js",
-        "static/axo-bank.js",
         "static/classification.js",
         "static/exercise-details.js",
         "static/group-proposals.js",
@@ -17963,9 +17973,11 @@
         "static/analytics/basic-ui.js",
         "static/app.js",
         "static/ask-axo.js",
+        "static/axo-bank.js",
         "static/focus-widgets.js",
         "static/friend-profile.js",
         "static/library-browser.js",
+        "static/manual-reader.js",
         "static/needs-model.js",
         "static/planner-ui.js",
         "static/planner.js",
@@ -20187,6 +20199,7 @@
       "consumers": [
         "static/analytics/basic-ui.js",
         "static/app.js",
+        "static/axo-bank.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/element-help.js",

@@ -48,6 +48,13 @@ def read_entries():
 def compile_data(entries):
     version=(MANUAL/'VERSION').read_text().strip()
     payload={'version':version,'entries':entries,'byId':{e['id']:e for e in entries}}
+    # Ship the guide vocabulary with the standalone reader, including its offline copy.
+    topics=json.loads((MANUAL/'axo-catalogue.json').read_text())['topics']
+    payload['guideSearch']={
+        topic['entry']:list(dict.fromkeys([topic['title'], *topic['terms'],
+            *(phrase for examples in topic['examples'].values() for phrase in examples)]))
+        for topic in topics
+    }
     for name in FAMILIES.values():payload[name]={}
     for entry in entries:
         family,key=entry['id'].split('.',1)

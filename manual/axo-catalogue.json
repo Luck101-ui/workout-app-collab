@@ -1,6 +1,6 @@
 {
   "contract": 2,
-  "edition": 3,
+  "edition": 4,
   "featured": [
     "rir",
     "effort",
@@ -17,14 +17,19 @@
         "start my workout",
         "start an empty workout",
         "log a workout",
-        "start a session"
+        "start a session",
+        "my first workout",
+        "first gym session",
+        "begin logging a workout",
+        "getting started with workouts"
       ],
-      "where": "Training → Start Workout.",
-      "how": "Open Training and tap Start Workout. Use Add exercises to choose the movements you want to log.",
-      "missing": "If a session is already running, use Resume workout above the tabs to return to it.",
+      "where": "On Training, look for Start Workout on the dashboard or Start beside the Training title. In the Focused layout, open Today and tap Start workout under a planned day.",
+      "how": "In Training, tap Start Workout, then Add Exercises. Choose a lift, tap Add, enter your weight and reps in the set row, and tap its checkmark. When you are done, tap Finish and then Finish Workout.",
+      "missing": "If you see Resume Workout, a session is already in progress. Tap it to record your next set. In Today, a planned workout already contains its exercises.",
       "related": [
         "add-movement",
-        "finish-workout"
+        "finish-workout",
+        "log-set"
       ],
       "contexts": [],
       "examples": {
@@ -32,18 +37,22 @@
           "What is an empty session?"
         ],
         "where": [
-          "Where do I begin recording my lifts?"
+          "Where do I begin recording my lifts?",
+          "Where should a new user go to start training?"
         ],
         "how": [
           "I want to record my lifts at the gym",
           "Begin tracking my training session",
           "Begin tracking a new gym session",
-          "Start recording lifts for this training session"
+          "Start recording lifts for this training session",
+          "I have just installed this. How do I record my first lift?",
+          "Walk me through starting and logging my very first session"
         ],
         "missing": [
           "I only see resume when I want a new session"
         ]
-      }
+      },
+      "shortAnswer": "Open Training and tap Start Workout. Tap Add Exercises, select a movement, then tap Add. Enter the first set’s results and tap its checkmark."
     },
     {
       "id": "add-movement",
@@ -90,13 +99,19 @@
         "add an exercise",
         "custom exercise",
         "create a movement",
-        "make my own exercise"
+        "make my own exercise",
+        "add my own exercise",
+        "new library exercise",
+        "make a custom lift",
+        "unlisted movement"
       ],
       "where": "Exercises → Exercise Library → Search.",
-      "how": "Search the library for the name. If nothing matches, tap Create exercise, fill in its details, then save.",
-      "missing": "The search shortcut appears when the library has no matches. Open Exercise Library from the Exercises title menu and search for the new name.",
+      "how": "In Exercises → Exercise Library, search for the movement. When there are no matches, tap Create exercise. Enter its name, check Body Region and Movement, choose how to Track it and its Equipment, then tap Save Exercise.",
+      "missing": "In the Exercise Library, search for the new movement by name. When nothing matches, tap Create exercise. You can also open Add exercises in the workout editor and use New Exercise. Give it a name, check Track and Equipment, then tap Save Exercise.",
       "related": [
-        "add-movement"
+        "add-movement",
+        "exercise-name",
+        "exercise-collection"
       ],
       "contexts": [],
       "examples": {
@@ -107,12 +122,30 @@
           "Where is the option for a new library movement?"
         ],
         "how": [
-          "My gym has a machine your library doesn't have"
+          "My gym has a machine your library doesn't have",
+          "Add my own version of a band exercise to the library"
         ],
         "missing": [
-          "I searched but there's no create option"
+          "I searched but there's no create option",
+          "The movement I do at home isn't listed anywhere"
         ]
-      }
+      },
+      "shortAnswer": "Search Exercise Library for the movement. If the results are empty, tap Create exercise. Give it a name, check Body Region, Movement, Track and Equipment, then tap Save Exercise.",
+      "signals": [
+        [
+          "not listed",
+          "not in",
+          "isnt in",
+          "cant find"
+        ],
+        [
+          "add my own",
+          "add a custom",
+          "make my own",
+          "new exercise",
+          "create my own"
+        ]
+      ]
     },
     {
       "id": "finish-workout",
@@ -539,7 +572,21 @@
         "missing": [
           "There's no weight box for this movement"
         ]
-      }
+      },
+      "followups": [
+        {
+          "id": "edit-history",
+          "facet": "how",
+          "cues": [
+            "already finished",
+            "finished yesterday",
+            "already saved",
+            "in history",
+            "one from yesterday",
+            "from yesterday"
+          ]
+        }
+      ]
     },
     {
       "id": "seconds",
@@ -724,29 +771,63 @@
         "rest timer",
         "rest duration",
         "rest interval",
-        "rest time"
+        "rest time",
+        "change rest between sets",
+        "rest period",
+        "set a 90 second rest",
+        "length of break between sets",
+        "rest timer length",
+        "default rest time"
       ],
-      "where": "Active workout → exercise → set row",
-      "how": "Set the rest duration for the exercise. Completing a set can start the countdown.",
-      "missing": "Enable Rest timer in Workout settings. Elapsed workout time includes rests; the timer is a countdown.",
-      "related": [],
+      "where": "Open the exercise in a workout or template. Tap the time above + Add Set, or tap its three dots → Rest Timer.",
+      "how": "Choose a preset such as 1:30, or enter whole seconds from 0 to 3,600. Tap Save Timer. Use Off for this exercise. While the timer runs, +15s and −15s adjust just that countdown.",
+      "missing": "Turn on Rest timer in Settings → Workout settings → Rest between sets. Each exercise has its own interval. Set it in the template to reuse it in future sessions started from that template.",
+      "related": [
+        "rest-audio"
+      ],
       "contexts": [
         "action.rest-options"
       ],
       "examples": {
         "meaning": [
-          "What starts the rest countdown?"
+          "What starts the rest countdown?",
+          "Does changing the timer on this lift affect other lifts?"
         ],
         "where": [
-          "Where is the break timer?"
+          "Where is the break timer?",
+          "Where can I choose a two-minute break after a set?"
         ],
         "how": [
-          "Set a rest between my sets"
+          "Set a rest between my sets",
+          "I want ninety seconds between my bench sets",
+          "Change the break to 45 seconds on this exercise",
+          "Give squats a longer timer than curls"
         ],
         "missing": [
           "My countdown doesn't start when I finish a set"
         ]
-      }
+      },
+      "shortAnswer": "In the workout, tap the time just above + Add Set for that exercise. Choose a preset or type a duration in seconds, then tap Save Timer. The next checked set starts that countdown.",
+      "signals": [
+        [
+          "rest",
+          "resting",
+          "break"
+        ],
+        [
+          "between sets",
+          "between my sets",
+          "after each set"
+        ],
+        [
+          "long",
+          "longer",
+          "length",
+          "seconds",
+          "duration",
+          "shorter"
+        ]
+      ]
     },
     {
       "id": "estimated",
@@ -2512,7 +2593,21 @@
           "The checkmark won't let me complete this row"
         ]
       },
-      "requires": "Use an active workout with at least one exercise."
+      "requires": "Use an active workout with at least one exercise.",
+      "followups": [
+        {
+          "id": "edit-history",
+          "facet": "how",
+          "cues": [
+            "already finished",
+            "finished yesterday",
+            "already saved",
+            "in history",
+            "one from yesterday",
+            "from yesterday"
+          ]
+        }
+      ]
     },
     {
       "id": "add-set",
@@ -2554,29 +2649,41 @@
       "entry": "action.resume",
       "terms": [
         "resume my session",
-        "return to workout"
+        "return to workout",
+        "reopen my unfinished workout",
+        "workout app closed",
+        "pause a workout",
+        "continue a workout after closing",
+        "recover active workout",
+        "minimize my workout"
       ],
-      "shortAnswer": "Resume returns to the workout already in progress.",
-      "where": "Look above the bottom tabs for Resume workout, or open Training.",
-      "how": "Tap the floating shortcut or slim Resume workout bar to reopen the editor.",
-      "missing": "The shortcut appears only while a workout is active and the editor is closed. Check History if you already finished.",
+      "shortAnswer": "Reopen the app on the same device and profile, then tap Resume workout above the bottom tabs. Your saved sets and the original start time belong to that active session.",
+      "where": "Look above the tabs for the floating Resume pill or the slim bar. The Training dashboard starter also shows Resume Workout.",
+      "how": "Reopen the app on the same device and profile. Tap Resume workout above the tabs or in Training. Your saved sets and start time are there. The clock keeps running while you are away, so adjust the duration at Finish if needed.",
+      "missing": "The shortcut appears while the editor is closed and this profile has an active session. Check History if you finished it. A confirmed Cancel Workout removes the session from the active view.",
       "related": [
         "past-session",
-        "start-workout"
+        "start-workout",
+        "correct-duration"
       ],
       "contexts": [],
       "examples": {
         "meaning": [
-          "Is the timer running while I'm browsing?"
+          "Is the timer running while I'm browsing?",
+          "Does the workout clock stop when I leave the editor?"
         ],
         "where": [
           "Where did my active session go?"
         ],
         "how": [
-          "Get back into the workout I left open"
+          "Get back into the workout I left open",
+          "My phone restarted during a set. Can I carry on with that session?",
+          "I closed the app before I was done lifting",
+          "How do I step away from logging and come back later?"
         ],
         "missing": [
-          "The resume shortcut isn't on screen"
+          "The resume shortcut isn't on screen",
+          "My workout disappeared when I left the app"
         ]
       }
     },
@@ -2592,12 +2699,13 @@
       ],
       "shortAnswer": "Open History and tap a completed workout to see its exercises and recorded sets.",
       "where": "History lists completed workouts by month. Tap the card for the date you want.",
-      "how": "Open the workout card and read the recorded weights and reps underneath the exercise.",
+      "how": "Tap a workout card to read its recorded weights and reps. To compare one lift across several sessions, open the exercise and choose its History tab.",
       "missing": "An unfinished workout is still in Resume workout. If History is hidden, check Settings → Navigation & layout.",
       "related": [
         "edit-history",
         "history-totals",
-        "resume-session"
+        "resume-session",
+        "previous-lift"
       ],
       "contexts": [],
       "examples": {
@@ -2625,15 +2733,22 @@
       "entry": "action.history-edit",
       "terms": [
         "edit a finished workout",
-        "correct a workout"
+        "correct a workout",
+        "edit yesterday’s workout",
+        "correct a set in history",
+        "change a weight after finishing",
+        "fix a completed workout",
+        "correct my last workout"
       ],
-      "shortAnswer": "Use the completed workout’s options to correct its saved details.",
-      "where": "Open History and find the workout’s options menu.",
-      "how": "Choose the option to edit the workout, correct the entry, and save the changes.",
-      "missing": "Tapping the card opens a read-only summary. Open its workout actions to edit instead.",
+      "shortAnswer": "In History, tap the workout’s three dots and choose Edit Workout. Tap the incorrect weight or reps in its set row, enter the correction, check that the set is marked complete, then tap Save.",
+      "where": "Open History. Tap the three dots on the workout card, or open its summary and tap Workout actions. Choose Edit Workout.",
+      "how": "Open History → workout’s three dots → Edit Workout. Tap the incorrect set value, enter the correction, check the row is still marked complete, then tap Save.",
+      "missing": "The workout summary is read-only. Open the three-dot menu for Edit Workout. If it says Review imported workout, it opens the import batch for review. For a session still in progress, use Resume workout.",
       "related": [
         "past-session",
-        "log-set"
+        "log-set",
+        "correct-active-set",
+        "correct-duration"
       ],
       "contexts": [],
       "examples": {
@@ -2644,13 +2759,51 @@
           "Where do I fix an old workout?"
         ],
         "how": [
-          "I entered the wrong reps in yesterday's session"
+          "I entered the wrong reps in yesterday's session",
+          "I already saved the session and a set has the wrong load",
+          "I finished that workout yesterday and the reps need changing",
+          "The session I want to fix is already in History",
+          "Last week's log says 40 but it should be 45. Can I change the old number?",
+          "A lift in Tuesday's completed session has an incorrect entry"
         ],
         "missing": [
-          "My old workout opens but I can't type in it"
+          "My old workout opens but I can't type in it",
+          "I can see the old set but the number won’t let me edit it"
         ]
       },
-      "requires": "Choose a completed workout."
+      "requires": "Choose a completed workout.",
+      "signals": [
+        [
+          "correct",
+          "fix",
+          "mistake",
+          "typo",
+          "mistyped",
+          "wrong"
+        ],
+        [
+          "entry",
+          "sets",
+          "set",
+          "weight",
+          "reps",
+          "load"
+        ],
+        [
+          "yesterday",
+          "last week",
+          "last monday",
+          "last tuesday",
+          "last wednesday",
+          "last thursday",
+          "last friday",
+          "last saturday",
+          "last sunday",
+          "in history",
+          "already finished",
+          "already saved"
+        ]
+      ]
     },
     {
       "id": "text-size",
@@ -2700,12 +2853,17 @@
         "kg to lb",
         "lb to kg",
         "metric to imperial",
-        "imperial to metric"
+        "imperial to metric",
+        "use pounds",
+        "switch from kilos",
+        "change my weight units",
+        "convert old weights",
+        "change kg to lbs"
       ],
-      "shortAnswer": "Choose metric or imperial for workout entry, history and charts.",
-      "where": "Open Settings → Workout settings → Measurement units.",
-      "how": "Select Imperial for pounds and miles, or Metric for kilograms and kilometres.",
-      "missing": "If an equipment marking still looks different, check its recorded unit. Equipment markings retain their own units.",
+      "shortAnswer": "Open Settings → Workout settings → Measurement units. Choose Imperial · lb / miles for pounds or Metric · kg / km for kilograms. Previously saved workouts display the equivalent weight and distance automatically.",
+      "where": "Tap the Settings cog, open Workout settings and find the Units selector under Measurement units.",
+      "how": "Select Imperial · lb / miles or Metric · kg / km. New entries use that system. History, plans and charts display the converted values, so there is no need to edit old sets.",
+      "missing": "Equipment markings keep the units recorded for the equipment. To check the conversion of a logged lift, open its set in History.",
       "related": [
         "load",
         "distance"
@@ -2713,13 +2871,17 @@
       "contexts": [],
       "examples": {
         "meaning": [
-          "What units are used for weight and distance?"
+          "What units are used for weight and distance?",
+          "Will changing to imperial alter the weights I logged before?",
+          "What happens to all my past lifts when I switch units?"
         ],
         "where": [
-          "Where is the pounds setting?"
+          "Where is the pounds setting?",
+          "Which menu switches my lifts from kilos to pounds?"
         ],
         "how": [
-          "I lift in pounds instead of kilos"
+          "I lift in pounds instead of kilos",
+          "My gym uses lbs and the workout fields show kg"
         ],
         "missing": [
           "Why is the plate label still in kilograms?"
@@ -2736,11 +2898,12 @@
         "sync now",
         "sync workout"
       ],
-      "shortAnswer": "Pending entries are saved on this device until sync with the configured server succeeds.",
-      "where": "Look in Settings → Data & sync.",
-      "how": "Reconnect to the private server, open Data & sync, and use Sync Now when available.",
+      "shortAnswer": "Your entries have saved on this device. To send them, reopen the web app when your private server is reachable, or use Settings → Data & sync → Sync Now.",
+      "where": "Open Settings → Data & sync and tap Sync Now. This sends the pending changes when your private server is reachable.",
+      "how": "Reconnect to the private server and open the web app. It retries pending changes. For an immediate retry, open Settings → Data & sync and tap Sync Now.",
       "missing": "Check your connection. In Workout Local, enabling the sync preference alone does not configure a server. Keep the device’s saved data while changes are pending.",
       "related": [
+        "log-offline",
         "update-app",
         "past-session"
       ],
@@ -2795,6 +2958,1285 @@
         ]
       },
       "requires": "Allow microphone access. On the web, complete the first voice download while online."
+    },
+    {
+      "id": "correct-active-set",
+      "title": "Correct a set during a workout",
+      "group": "Logging a set",
+      "entry": "attribute.setField",
+      "terms": [
+        "correct a logged set",
+        "wrong weight on a set",
+        "edit a set",
+        "fix my last set",
+        "correct a rep count",
+        "change a checked set",
+        "fix a set before finishing"
+      ],
+      "shortAnswer": "Tap the incorrect weight or reps in the set row, even if the set is checked. Enter the right value and make sure the checkmark is still on.",
+      "where": "Open Resume workout if needed. Find the exercise and the set number in the active workout, then tap the result cell next to Previous.",
+      "how": "Tap the incorrect weight or reps in the current workout, enter the right number on the keypad, and make sure the set is checked. The change saves as you go.",
+      "missing": "Previous opens a read-only result from a past workout. Tap the weight or reps cell in the current row. For an already finished session, use History → workout’s three dots → Edit Workout.",
+      "related": [
+        "edit-history",
+        "log-set",
+        "previous-lift"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Can I change a checked set while I am still training?"
+        ],
+        "where": [
+          "Which box lets me correct an entry in my current set?"
+        ],
+        "how": [
+          "I typed 60 instead of 50 for the set I just did",
+          "My latest set has the wrong reps and the workout is still running",
+          "I made a typo in the weight I just logged"
+        ],
+        "missing": [
+          "I tapped Previous and cannot change the pounds I entered"
+        ]
+      },
+      "followups": [
+        {
+          "id": "edit-history",
+          "facet": "how",
+          "cues": [
+            "already finished",
+            "finished yesterday",
+            "already saved",
+            "in history",
+            "one from yesterday",
+            "from yesterday"
+          ]
+        }
+      ],
+      "signals": [
+        [
+          "wrong",
+          "typo",
+          "mistyped",
+          "correct",
+          "fix"
+        ],
+        [
+          "weight",
+          "load",
+          "reps",
+          "rep count"
+        ],
+        [
+          "set",
+          "sets",
+          "row"
+        ]
+      ]
+    },
+    {
+      "id": "correct-duration",
+      "title": "Fix an overlong workout",
+      "group": "Workouts and exercises",
+      "entry": "action.edit-workout-duration",
+      "terms": [
+        "forgot to finish",
+        "left my workout running",
+        "edit workout duration",
+        "wrong workout length",
+        "correct finish time",
+        "workout timer ran overnight",
+        "fix elapsed workout time"
+      ],
+      "shortAnswer": "If the workout is still running, tap Resume workout → Finish, enter the actual Duration (minutes) and tap Finish Workout. For a finished session, use History → its three dots → Edit Duration.",
+      "where": "Find Duration (minutes) on the Finish Workout screen. For a saved workout, tap its three dots in History and choose Edit Duration.",
+      "how": "If the workout is still active, tap Finish and enter the correct Duration (minutes). For a saved workout, use History → its three dots → Edit Duration. Enter the actual minutes and save. To change the start time too, use Edit Workout → Edit beside the title → Edit Date & Duration.",
+      "missing": "Use a positive duration that puts the finish at or before the present time. For an imported record, the History action opens the import batch for review.",
+      "related": [
+        "resume-session",
+        "edit-history",
+        "time"
+      ],
+      "contexts": [
+        "form.duration-form",
+        "attribute.name.duration_minutes"
+      ],
+      "examples": {
+        "meaning": [
+          "Does correcting the duration move the start or the finish?"
+        ],
+        "where": [
+          "Where do I shorten a finished workout?"
+        ],
+        "how": [
+          "I left the workout timer going until morning",
+          "My session lasted forty minutes but history shows hours",
+          "I went home with the clock still ticking",
+          "My session clock was still going when I got home. I want to record the time I actually trained."
+        ],
+        "missing": [
+          "Why will it not accept the number of minutes I entered?"
+        ]
+      },
+      "signals": [
+        [
+          "forgot",
+          "forget",
+          "left",
+          "didnt",
+          "never",
+          "running"
+        ],
+        [
+          "hit finish",
+          "press finish",
+          "tap finish",
+          "end my session",
+          "stop the clock",
+          "overnight",
+          "running all night"
+        ]
+      ]
+    },
+    {
+      "id": "swap-movement",
+      "title": "Substitute an exercise mid-workout",
+      "group": "Workouts and exercises",
+      "entry": "action.replace-exercise",
+      "terms": [
+        "swap an exercise",
+        "substitute a movement",
+        "rack is busy",
+        "machine is taken",
+        "replace an exercise in a workout",
+        "alternative exercise during workout",
+        "switch lifts mid session"
+      ],
+      "shortAnswer": "Already logged sets for the original lift? Keep that exercise in the workout. Tap Add Exercises and add the substitute as a separate exercise so both lifts keep their own results.",
+      "where": "Add Exercises is at the bottom of the active workout. For an exercise you have yet to log, its three-dot menu also offers Replace Exercise.",
+      "how": "If you have logged any sets on the original exercise, leave them checked, add the substitute and enter its sets there. To swap an unused exercise in place, choose its three dots → Replace Exercise, select the replacement and tap Add.",
+      "missing": "Replace Exercise removes the old exercise and its set rows from this workout. If you want its completed sets in History, use Add Exercises and leave the unused rows unchecked.",
+      "related": [
+        "add-movement",
+        "remove-workout-exercise",
+        "log-set",
+        "equipment-booking"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Will replacing a movement keep the sets I already checked?"
+        ],
+        "where": [
+          "Where is the substitute option on an exercise?"
+        ],
+        "how": [
+          "All the benches are busy and I need to switch lifts",
+          "Can I do a different exercise halfway through and keep my first sets?",
+          "The machine is occupied. How do I log the alternative?",
+          "Someone's using the platform. Can I finish on a different lift and keep my first two sets?",
+          "I've logged one round already but the machine is out of order. I want to do something else."
+        ],
+        "missing": [
+          "My old sets disappeared when I used Replace Exercise"
+        ]
+      },
+      "signals": [
+        [
+          "swap",
+          "substitute",
+          "replace",
+          "switch",
+          "busy",
+          "occupied",
+          "taken",
+          "out of order",
+          "in use"
+        ],
+        [
+          "move",
+          "movement",
+          "exercise",
+          "lift",
+          "bench",
+          "rack",
+          "station",
+          "machine"
+        ],
+        [
+          "gym",
+          "rack",
+          "machine",
+          "equipment",
+          "busy",
+          "taken",
+          "logged",
+          "mid workout"
+        ]
+      ]
+    },
+    {
+      "id": "remove-workout-exercise",
+      "title": "Recover an exercise removed from a workout",
+      "group": "Workouts and exercises",
+      "entry": "action.remove-exercise-prompt",
+      "terms": [
+        "undo a removed exercise",
+        "accidentally deleted an exercise",
+        "get a removed movement back",
+        "restore an exercise in my session",
+        "undo remove exercise"
+      ],
+      "shortAnswer": "If you confirmed Remove Exercise in a workout or template, the app removes that exercise and its set rows. Use Add Exercises to add the movement again and re-enter the removed results. Other workouts and the library entry are still available.",
+      "where": "Look in the workout or template you were editing. Add Exercises is below its exercise list. If the removal confirmation is still open, dismiss it to keep the exercise.",
+      "how": "If the confirmation is still open, dismiss it to keep the exercise. After confirming removal from a workout, use Add Exercises to add it again and re-enter its sets. If you removed it from a personal collection, open that collection → Edit and add the library exercise again.",
+      "missing": "There is no Undo button for a confirmed workout removal. If you removed a movement from a personal collection instead, open that collection → Edit and use the plus beside Exercises to add it back.",
+      "related": [
+        "add-movement",
+        "past-session",
+        "swap-movement"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "If I remove a lift here, is it gone from my other sessions?"
+        ],
+        "where": [
+          "Where can I bring back a lift I removed from the session?"
+        ],
+        "how": [
+          "I just removed the wrong movement from my workout",
+          "Can I undo removing a lift and its sets?"
+        ],
+        "missing": [
+          "The exercise is still in the library but my sets vanished"
+        ]
+      }
+    },
+    {
+      "id": "previous-lift",
+      "title": "Look up earlier weights for an exercise",
+      "group": "Workouts and exercises",
+      "entry": "action.previous-set",
+      "terms": [
+        "what weight did I use last time",
+        "last squat weight",
+        "previous exercise weights",
+        "last time I benched",
+        "weight from last session",
+        "past sets for a lift",
+        "my progress on an exercise"
+      ],
+      "shortAnswer": "In a workout, look under Previous beside the set to see what you did last time. For a lift’s longer history, tap its name → History to see the checked sets grouped by workout.",
+      "where": "In the editor, Previous is between the set number and the current result. You can also open Exercises → select the lift → History, or tap its name in your workout.",
+      "how": "Tap a Previous value to read the prior weight and reps in full. Open the lift’s History tab to compare earlier workouts. In layouts with Analytics, its Analytics tab charts progress over a selected period.",
+      "missing": "A dash means no matching completed set is available. Use the same exercise variation. When there are fewer previous sets than current rows, the app shows the last available set again.",
+      "related": [
+        "past-session",
+        "heaviest",
+        "running-pr"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Are the grey weights beside my set from last time?"
+        ],
+        "where": [
+          "What did I squat the last time I trained it?",
+          "How heavy was my last bench press?",
+          "Where are all the weights I have used for this lift?"
+        ],
+        "how": [
+          "Compare my deadlift weights from past sessions",
+          "Check the previous weight before entering my next set"
+        ],
+        "missing": [
+          "Why is Previous a dash beside this lift?"
+        ]
+      }
+    },
+    {
+      "id": "weekly-schedule",
+      "title": "Set up a repeating weekly workout plan",
+      "group": "Templates and plans",
+      "entry": "weekly.new",
+      "terms": [
+        "repeat a weekly schedule",
+        "recurring training days",
+        "plan workouts each week",
+        "make a weekly schedule",
+        "set training weekdays",
+        "repeat on the same days",
+        "schedule workouts every week"
+      ],
+      "shortAnswer": "In Training → Templates, tap the plus beside Weekly plans → Create your own. Leave Week of blank, save the plan and use Add workout on each weekday you train. You can use those same assignments every week.",
+      "where": "Open Training → Templates and tap the plus beside Weekly plans → Create your own. Name it and tap Save plan. In the library, open its preview and tap Open weekly plan.",
+      "how": "In Training → Templates, tap the plus beside Weekly plans → Create your own. Leave Week of blank and save. In the plan, tap Add workout on each training day and choose a saved template or create a workout. Use the Training week menu to select the plan.",
+      "missing": "If Weekly plans is hidden, enable Templates Beta in Settings → Features and check Template page sections in Navigation & layout. If you entered Week of, Axo only suggests workouts for that dated week. Clear Week of in Edit details to repeat it.",
+      "related": [
+        "move-planned-day",
+        "missed-planned-day",
+        "choose-template"
+      ],
+      "contexts": [
+        "weekly.assign",
+        "form.weekly-plan-form"
+      ],
+      "examples": {
+        "meaning": [
+          "Is a weekly plan reusable from one week to the next?"
+        ],
+        "where": [
+          "Where do I choose which days I train every week?"
+        ],
+        "how": [
+          "Set up recurring gym sessions for two weekdays",
+          "I lift every Wednesday and Saturday. How do I schedule that?",
+          "I want my split to repeat on the same days each week"
+        ],
+        "missing": [
+          "Axo says my plan has no more upcoming sessions after one week"
+        ]
+      },
+      "followups": [
+        {
+          "id": "move-planned-day",
+          "facet": "how",
+          "cues": [
+            "just this week",
+            "this week only",
+            "only this week",
+            "one week only",
+            "only once",
+            "one time"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "move-planned-day",
+      "title": "Move a planned workout to another day",
+      "group": "Templates and plans",
+      "entry": "form.weekly-assignment-form",
+      "terms": [
+        "reschedule a workout",
+        "move a workout day",
+        "change the day of a workout",
+        "switch training days",
+        "move one workout this week",
+        "reschedule a single occurrence",
+        "train a day later"
+      ],
+      "shortAnswer": "For a one-off change, open Training week on the day you actually train, tap the original scheduled weekday and tap Start workout. The session records the actual date and your regular schedule stays in place.",
+      "where": "Use Today or Training → Training week for a one-off. To change the repeating schedule itself, open Training → Templates → Weekly plans → View plan and find that workout’s Change button.",
+      "how": "For this week only, start the workout from its original weekday when you train. For a lasting change, open View plan, tap Change beside the workout, choose the new Day and tap Save assignment.",
+      "missing": "A repeating plan has one saved assignment per slot. Change edits that assignment for future weeks too. There is no separate single-occurrence reschedule control in the weekly plan.",
+      "related": [
+        "weekly-schedule",
+        "missed-planned-day",
+        "start-workout"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Will changing the weekday affect the other weeks too?"
+        ],
+        "where": [
+          "Where is the control to move my planned session?"
+        ],
+        "how": [
+          "I can only do my usual Wednesday workout on Saturday this week",
+          "Move this one session a day earlier but keep my weekly routine",
+          "How do I switch my usual leg day to another weekday permanently?"
+        ],
+        "missing": [
+          "I can change the weekly assignment but can’t see an option for one date"
+        ]
+      }
+    },
+    {
+      "id": "missed-planned-day",
+      "title": "Skip or make up a planned workout",
+      "group": "Templates and plans",
+      "entry": "weekly.start",
+      "terms": [
+        "skip a scheduled workout",
+        "missed a planned session",
+        "what if I miss a training day",
+        "make up a skipped workout",
+        "skipped my workout day",
+        "missed leg day"
+      ],
+      "shortAnswer": "A missed weekly-plan workout stays assigned to its weekday. It doesn’t create a History entry or shift the rest of your week. You can skip it or start it on a later day.",
+      "where": "Open Today or Training → Training week. Tap the weekday that held the missed session to see its workout and Start workout.",
+      "how": "To make it up, tap its original weekday and start the workout when you train. Finish it normally to record the actual date. To skip it, leave it alone. Axo’s next-workout suggestion looks ahead to the next scheduled session.",
+      "missing": "A missed weekly-plan workout stays assigned to its weekday. It doesn’t create a History entry or shift the rest of your week. You can skip it or start it on a later day. To make it up, open Training week and start the workout from its original weekday.",
+      "related": [
+        "move-planned-day",
+        "weekly-schedule",
+        "past-session"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Does the program push my other days back when I miss one?",
+          "Will an untrained day count in my workout history?"
+        ],
+        "where": [
+          "Where can I find the session I missed earlier this week?"
+        ],
+        "how": [
+          "I skipped my planned upper body session. Can I make it up?",
+          "What do I need to do if I miss a day of my schedule?"
+        ],
+        "missing": [
+          "The workout I skipped did not appear on the following day"
+        ]
+      }
+    },
+    {
+      "id": "first-weekday",
+      "title": "First day of the workout week",
+      "group": "Templates and plans",
+      "entry": "attribute.name.week_start",
+      "terms": [
+        "start week on Sunday",
+        "first day of week",
+        "Sunday first calendar",
+        "change week start day",
+        "reorder calendar weekdays",
+        "calendar week starts on Monday"
+      ],
+      "shortAnswer": "The training week and workout calendars run Monday through Sunday. Workout has no setting to put Sunday in the first column. You can still schedule a Sunday workout.",
+      "where": "In Training week, Sunday is the last weekday button. In a weekly plan, use Add workout beside Sunday to give it a session.",
+      "how": "The calendar starts on Monday. There is no Sunday-first setting. You can schedule a Sunday workout in a saved plan by tapping Add workout beside Sun.",
+      "missing": "Week of in Edit details identifies a particular Monday–Sunday week. Choosing a date there does not rearrange the weekday columns.",
+      "related": [
+        "weekly-schedule",
+        "move-planned-day"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "What is the first weekday used in my workout calendar?"
+        ],
+        "where": [
+          "Where is the option to make Sunday the start of the week?"
+        ],
+        "how": [
+          "I want my training calendar to begin on Sunday",
+          "Change the order of the days on my calendar"
+        ],
+        "missing": [
+          "I picked a Sunday for Week of and it still begins on Monday"
+        ]
+      }
+    },
+    {
+      "id": "screen-awake",
+      "title": "Keep the phone screen awake while logging",
+      "group": "App settings",
+      "entry": "topic.workout-screen-awake",
+      "terms": [
+        "keep screen on",
+        "prevent phone from locking",
+        "screen goes dark",
+        "stop screen dimming",
+        "keep phone awake",
+        "screen timeout during workout",
+        "auto-lock while training"
+      ],
+      "shortAnswer": "Workout has no keep-screen-awake switch. To keep the display on longer, increase the screen timeout or Auto-Lock delay in your phone’s system settings.",
+      "where": "Look in the phone’s own display settings for Screen timeout or Auto-Lock. Available choices depend on the device.",
+      "how": "Workout has no keep-awake switch. Open your phone’s display settings and choose a longer screen timeout or Auto-Lock delay. If it locks, unlock it and tap Resume workout to carry on.",
+      "missing": "Searching Workout settings won’t reveal a screen-timeout control. The phone manages display sleep. The active session keeps its saved sets and its elapsed clock continues through the lock.",
+      "related": [
+        "resume-session",
+        "correct-duration"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Does Workout override my phone’s screen lock?"
+        ],
+        "where": [
+          "Where can I find a setting to keep the display lit?"
+        ],
+        "how": [
+          "Stop the screen sleeping between exercises",
+          "I have to keep unlocking my phone to enter a set",
+          "Keep the display from dimming while I lift"
+        ],
+        "missing": [
+          "There is no keep-awake option in Workout settings"
+        ]
+      }
+    },
+    {
+      "id": "rest-audio",
+      "title": "Silence the rest timer",
+      "group": "App settings",
+      "entry": "setting.restSound",
+      "terms": [
+        "mute rest timer",
+        "rest timer sound",
+        "disable timer beep",
+        "silent rest countdown",
+        "turn off rest alert",
+        "no sound after a set",
+        "timer noise"
+      ],
+      "shortAnswer": "Open Settings → Workout settings → Rest between sets and turn off Rest timer sound. The countdown still runs and stays visible in the workout.",
+      "where": "Find the Rest timer sound switch directly below Rest timer in Settings → Workout settings → Rest between sets.",
+      "how": "In Settings → Workout settings → Rest between sets, leave Rest timer on and turn Rest timer sound off. The countdown will still appear.",
+      "missing": "Rest timer sound is disabled when Rest timer itself is off. When you do want an audible alert, keep the app open and allow browser audio.",
+      "related": [
+        "rest",
+        "log-set"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Can I use the countdown silently?"
+        ],
+        "where": [
+          "Where is the switch for the beep at the end of rest?"
+        ],
+        "how": [
+          "Mute the sound after each set but keep timing my break",
+          "I need a silent rest alert at my gym"
+        ],
+        "missing": [
+          "The sound switch for my rest periods is greyed out"
+        ]
+      },
+      "signals": [
+        [
+          "rest",
+          "timer",
+          "countdown"
+        ],
+        [
+          "beep",
+          "beeping",
+          "noise",
+          "noisy",
+          "silent",
+          "silence",
+          "mute",
+          "sound"
+        ]
+      ]
+    },
+    {
+      "id": "exercise-collection",
+      "title": "Make a personal exercise collection",
+      "group": "Workouts and exercises",
+      "entry": "action.collection-new",
+      "contexts": [
+        "action.collection-add",
+        "action.collection-edit",
+        "action.collection-save"
+      ],
+      "terms": [
+        "exercise collection",
+        "exercise folder",
+        "folder of exercises",
+        "exercises in a folder",
+        "group my exercises",
+        "organise my exercises",
+        "organize my exercises",
+        "list of movements",
+        "save collection"
+      ],
+      "shortAnswer": "A personal collection is a named list of library exercises. A movement can appear in several lists, so you can group exercises by gym, equipment or any name you choose.",
+      "where": "In Exercises, tap the title arrow, choose Exercise Collections, then tap the plus at the top left. Saved lists appear under My collections.",
+      "how": "Open Exercises → Exercise Collections using the title arrow. Tap the top-left plus, name the list, then tap the plus beside Exercises. Select movements, tap Use exercises, arrange them with the arrows and tap Save Collection.",
+      "missing": "If the plus is missing, open Exercise Collections from the Exercises title. To change a personal list, open its card and tap Edit. Personal collections are saved to the current profile on this device.",
+      "related": [
+        "exercise-favorites",
+        "create-exercise",
+        "collection-restore"
+      ],
+      "examples": {
+        "meaning": [
+          "Can the same lift belong to two of my collections?"
+        ],
+        "where": [
+          "Where is the button for a new exercise folder?"
+        ],
+        "how": [
+          "Keep a list for the equipment I have at home",
+          "Organize the movements I use on trips into one collection",
+          "Can I keep separate exercise lists for the two gyms I visit?"
+        ],
+        "missing": [
+          "I opened a built-in collection but I can't add my own movements to it"
+        ]
+      }
+    },
+    {
+      "id": "exercise-favorites",
+      "title": "Find favorite exercises",
+      "group": "Workouts and exercises",
+      "entry": "screen.exercises",
+      "contexts": [],
+      "terms": [
+        "favorite exercises",
+        "favourite exercises",
+        "starred exercises",
+        "starred movements",
+        "exercises I starred",
+        "star a lift",
+        "bookmark a movement",
+        "favorite lifts",
+        "favourites list",
+        "favorites list"
+      ],
+      "shortAnswer": "Individual exercises have no star or Favorites screen. To keep your go-to lifts together, make a personal Exercise Collection and name it Favorites.",
+      "where": "Exercises has no starred-exercise view. Tap the Exercises title → Exercise Collections → My collections to open any list you saved. For lifts you logged, choose Exercise Library → Previously performed.",
+      "how": "In Exercises, tap the title → Exercise Collections → plus. Name the collection Favorites, choose movements with the plus beside Exercises, tap Use exercises, then Save Collection.",
+      "missing": "There is no separate list of starred exercises. Look in My collections on the profile and device where you saved the list. Previously performed shows exercises with completed sets in finished sessions.",
+      "related": [
+        "exercise-collection",
+        "collection-restore"
+      ],
+      "examples": {
+        "meaning": [
+          "Can I bookmark an individual exercise?"
+        ],
+        "where": [
+          "Show me my favourite movements",
+          "Is there a saved list of lifts I marked with a star?"
+        ],
+        "how": [
+          "Put my go-to lifts in a favorites list"
+        ],
+        "missing": [
+          "I can't see a star on the exercise detail page"
+        ]
+      }
+    },
+    {
+      "id": "exercise-name",
+      "title": "Change an exercise name",
+      "group": "Workouts and exercises",
+      "entry": "action.edit-exercise",
+      "contexts": [],
+      "terms": [
+        "rename an exercise",
+        "change an exercise name",
+        "exercise nickname",
+        "exercise alias",
+        "machine name",
+        "rename a lift",
+        "display name for a lift",
+        "alternative exercise name",
+        "different name for the same exercise"
+      ],
+      "shortAnswer": "Open the exercise in Exercise Library and tap Edit. Choosing a name from the arrow in Name changes the display label on this device for this profile. Typing an unlisted name changes the library exercise itself.",
+      "where": "Exercises → Exercise Library → choose the movement → Edit → Name. An arrow inside Name appears when the library has approved alternatives.",
+      "how": "Open the exercise and tap Edit. Tap the arrow inside Name and choose an alternative, or choose Default to restore its library label. To rename the exercise itself, type your own name. Tap Save Exercise.",
+      "missing": "Some exercises have no alternate labels. You can still type a new Name and tap Save Exercise to rename the library entry. An approved display label applies only on the device and profile where you selected it.",
+      "related": [
+        "create-exercise",
+        "exercise-collection"
+      ],
+      "examples": {
+        "meaning": [
+          "Is a local exercise alias different from editing the library name?"
+        ],
+        "where": [
+          "Where does the library keep the other names for a lift?"
+        ],
+        "how": [
+          "I call this lift something else and want to rename it",
+          "Use my gym's nickname for an existing machine"
+        ],
+        "missing": [
+          "There is no arrow for other names beside my exercise"
+        ]
+      },
+      "signals": [
+        [
+          "nickname",
+          "rename",
+          "different name"
+        ],
+        [
+          "exercise",
+          "lift",
+          "machine",
+          "just for me"
+        ]
+      ]
+    },
+    {
+      "id": "collection-restore",
+      "title": "Restore exercise collections",
+      "group": "Data and devices",
+      "entry": "action.collection-restore",
+      "contexts": [
+        "attribute.id.collection-file"
+      ],
+      "terms": [
+        "restore exercise collections",
+        "transfer my exercise collections",
+        "copy my exercise folders",
+        "restore collections from backup"
+      ],
+      "shortAnswer": "Restore collections from backup copies personal lists from a Workout device backup. It skips matching collection IDs or names and keeps existing workouts and library exercises.",
+      "where": "Open Exercises → Exercise Collections. Restore collections from backup is below the built-in cards. Make the source file on the original device with Settings → Data & sync → Export Backup.",
+      "how": "Choose Restore collections from backup, select the device backup JSON and review the counts. Tap Restore collections to copy the new lists into this profile.",
+      "missing": "If there are no new collections, the lists may already exist here. A collection carries exercise references only. Open its card → Edit to see archived or unavailable members.",
+      "related": [
+        "exercise-collection",
+        "export-history",
+        "import-file-safety"
+      ],
+      "examples": {
+        "meaning": [
+          "Does restoring my collections copy the actual exercises too?"
+        ],
+        "where": [
+          "Where can I load a backup of my exercise lists?"
+        ],
+        "how": [
+          "Copy my exercise folders to a second device"
+        ],
+        "missing": [
+          "My collections backup skipped a list that was already here"
+        ]
+      }
+    },
+    {
+      "id": "send-template",
+      "title": "Send a reusable routine to a friend",
+      "group": "Sharing with friends",
+      "entry": "action.share-inbox",
+      "contexts": [
+        "attribute.attachmentSearch"
+      ],
+      "terms": [
+        "send to friend",
+        "share a template",
+        "send a routine",
+        "send my routine",
+        "send a plan",
+        "give a friend my routine",
+        "share my split",
+        "share my training plan",
+        "share a reusable workout"
+      ],
+      "shortAnswer": "Send a workout template or weekly plan through Social → Messages. Your friend can save a separate copy. If the routine is in History, open its workout options and choose Save as Template first.",
+      "where": "Social → Messages → your friend's conversation → plus beside the message field → Workout template or Weekly plan. Saved items in the Training library also offer Send to friend.",
+      "how": "For a finished session, first choose History → workout options → Save as Template. In Social → Messages, open your friend's chat, tap plus → Workout template or Weekly plan, pick the item, review it and tap Send to your friend.",
+      "missing": "Use personal accounts on the private web app, exchange activity codes both ways and enable Send and receive plans and replies in Settings → Social Beta → Plan & gym sharing. Sending needs a connection and catalogue exercises. Demo chats are local previews.",
+      "requires": "For delivery, both friends need connected personal accounts on the private web app with plan sharing enabled.",
+      "related": [
+        "receive-template",
+        "save-template",
+        "workout-audience"
+      ],
+      "examples": {
+        "meaning": [
+          "Can my training partner keep a copy of a routine I send?"
+        ],
+        "where": [
+          "Where can I attach a weekly plan to a message?"
+        ],
+        "how": [
+          "Give my gym buddy a copy of my push day routine",
+          "Let someone train from the same template as me"
+        ],
+        "missing": [
+          "My friend isn't available in Send to friend",
+          "Why can't I send a template containing my custom movement?"
+        ]
+      },
+      "followups": [
+        {
+          "id": "receive-template",
+          "facet": "how",
+          "cues": [
+            "open it",
+            "get it",
+            "accept it",
+            "receive it",
+            "save it",
+            "their end",
+            "their phone"
+          ]
+        }
+      ],
+      "signals": [
+        [
+          "send",
+          "give",
+          "share"
+        ],
+        [
+          "friend",
+          "partner",
+          "buddy"
+        ],
+        [
+          "routine",
+          "leg day",
+          "split",
+          "template",
+          "program",
+          "plan",
+          "programme"
+        ]
+      ]
+    },
+    {
+      "id": "receive-template",
+      "title": "Open and save a routine from a friend",
+      "group": "Sharing with friends",
+      "entry": "attribute.shareQuery",
+      "contexts": [],
+      "terms": [
+        "received routine",
+        "received template",
+        "open a shared plan",
+        "plan my friend sent",
+        "save a friend's template",
+        "receive a workout template",
+        "open the routine I sent",
+        "accept a shared routine",
+        "add to my templates",
+        "add to my plans"
+      ],
+      "shortAnswer": "The recipient opens the plan card in Social → Messages, previews it and taps Add to My templates or Add to My plans. This saves an independent copy in Training.",
+      "where": "Open the sender's conversation in Social → Messages. Received cards also appear in Training → plus beside My Templates or Weekly plans → Shared.",
+      "how": "On the private web app, the recipient opens your conversation in Social → Messages and taps the routine card. They review the exercises, then tap Add to My templates or Add to My plans to keep a copy.",
+      "missing": "Both personal accounts must be online to exchange a plan, linked through activity codes both ways and set to allow plans and replies. Demo conversations clear on reload. In the Shared list, clear the search or check Show dismissed items.",
+      "related": [
+        "send-template",
+        "choose-template",
+        "import-file-safety"
+      ],
+      "examples": {
+        "meaning": [
+          "If I edit the routine someone shared with me, does their original change?"
+        ],
+        "where": [
+          "Where can I find the training plan my partner sent me?"
+        ],
+        "how": [
+          "How does the recipient accept my routine?",
+          "Save an incoming routine to my Training library"
+        ],
+        "missing": [
+          "I dismissed a friend's plan and can't find the card anymore"
+        ]
+      }
+    },
+    {
+      "id": "export-history",
+      "title": "Get set history into a spreadsheet",
+      "group": "Data and devices",
+      "entry": "action.export-data",
+      "contexts": [],
+      "terms": [
+        "spreadsheet",
+        "export backup",
+        "export workout history",
+        "export my workouts",
+        "export my sets",
+        "export data",
+        "export to Excel",
+        "download my history",
+        "export to CSV",
+        "set data as CSV",
+        "download a workout backup"
+      ],
+      "shortAnswer": "Settings → Data & sync → Export Backup gives you a JSON copy of this device's workout data, including the sets in each session. There is no built-in monthly CSV or spreadsheet export.",
+      "where": "Settings → Data & sync → Backup & transfer → Export Backup. The web app downloads a JSON file. Workout Local opens the share sheet for its JSON backup. Apply date filters in your spreadsheet after export.",
+      "how": "The app has no date-filtered CSV export. Choose Settings → Data & sync → Export Backup. In a spreadsheet tool that reads JSON, expand sessions, then exercises, then sets for one row per set. Filter sessions by started_at for your dates and sets by completed for the sets you logged.",
+      "missing": "Export Backup always includes the full device data. Apply date filters after export. Download original CSV in a Strong import returns that source file only. Groups & goals use their own backup in Data & sync.",
+      "related": [
+        "transfer-device",
+        "import-file-safety",
+        "groups-backup"
+      ],
+      "examples": {
+        "meaning": [
+          "What format does my workout backup use?"
+        ],
+        "where": [
+          "Where do I download all my lifting data?",
+          "Is there an Excel export button?"
+        ],
+        "how": [
+          "Get individual sets into a table for last quarter",
+          "Export the log so I can make my own charts in a spreadsheet"
+        ],
+        "missing": [
+          "I downloaded a JSON file and can't see an option for CSV or a date range"
+        ]
+      }
+    },
+    {
+      "id": "import-strong",
+      "title": "Import workout history from Strong",
+      "group": "Data and devices",
+      "entry": "import.choose",
+      "contexts": [
+        "import.check",
+        "import.save"
+      ],
+      "terms": [
+        "from Strong",
+        "Strong CSV",
+        "Strong export",
+        "import old workout history",
+        "import my Strong history",
+        "migrate from Strong",
+        "bring over my Strong data",
+        "import workout log"
+      ],
+      "shortAnswer": "You can bring Strong's CSV into completed History. Choose Settings → Data & sync → Import data → Strong → Choose Strong CSV. Review the proposed workouts and exercise matches before saving.",
+      "where": "Settings → Data & sync → Import data → Strong → Choose Strong CSV. To revisit a saved batch later, open Import history on the Import data screen.",
+      "how": "Export a CSV from Strong (under 5 MB). In Settings → Data & sync → Import data → Strong, choose the CSV. Review matches, units, dates and durations. Use Check import if needed, then tap Import once the counts look right.",
+      "missing": "Strong needs its original CSV columns. You can inspect the file offline. To check or save it, connect to the private Workout server, finish syncing and resolve any conflict. An offline-only profile can keep a review draft.",
+      "related": [
+        "import-file-safety",
+        "export-history",
+        "sync-changes"
+      ],
+      "examples": {
+        "meaning": [
+          "Which format from the Strong app works for a history transfer?"
+        ],
+        "where": [
+          "Where do I open the Strong CSV picker?"
+        ],
+        "how": [
+          "Move my old Strong sessions into my history",
+          "Migrate training records exported by Strong"
+        ],
+        "missing": [
+          "The Strong review opens but doesn't let me save while I'm offline"
+        ]
+      },
+      "signals": [
+        [
+          "strong"
+        ],
+        [
+          "import",
+          "importer",
+          "bring",
+          "transfer",
+          "migrate",
+          "csv",
+          "exported"
+        ]
+      ]
+    },
+    {
+      "id": "import-file-safety",
+      "title": "Check what an import will change",
+      "group": "Data and devices",
+      "entry": "import.home",
+      "contexts": [
+        "section.import-export"
+      ],
+      "terms": [
+        "overwrite my data",
+        "will it overwrite",
+        "overwrite my workouts",
+        "import someone else's file",
+        "file from a friend",
+        "merge a backup",
+        "replace my data",
+        "safe to import",
+        "file type for import",
+        "import device backup"
+      ],
+      "shortAnswer": "What kind of file did you receive? A shared plan card saves a new copy. A Strong CSV adds reviewed workouts. Workout Local accepts a full backup only for a first transfer into an empty profile. A Groups & goals restore replaces that device's social data and goals.",
+      "where": "Use Social → Messages for a plan card. In Settings → Data & sync, Import data is for Strong CSV, Groups & goals backup is for social data, and Import device backup appears in Workout Local.",
+      "how": "Check the file type before confirming. Preview a shared plan in Messages and add a copy. For a Strong CSV, Check import previews the batch and Import adds it. A full JSON backup transfers into an empty Workout Local profile. Restoring a Groups & goals file replaces that device's groups, friends and goals.",
+      "missing": "The web app has no general full-backup restore button. Workout Local requires an empty destination and a source backup with no pending edits or conflict. For exercise lists alone, use Exercise Collections → Restore collections from backup and review the add/skip counts.",
+      "related": [
+        "receive-template",
+        "import-strong",
+        "collection-restore",
+        "groups-backup"
+      ],
+      "examples": {
+        "meaning": [
+          "Will loading another person's backup replace my records?",
+          "Does importing a file merge it with what I have?"
+        ],
+        "where": [
+          "Which import screen takes a file someone gave me?"
+        ],
+        "how": [
+          "Check whether a shared routine or backup will modify my existing data"
+        ],
+        "missing": [
+          "I chose a device backup but this profile already contains workouts"
+        ]
+      }
+    },
+    {
+      "id": "workout-audience",
+      "title": "Choose who sees a workout post",
+      "group": "Sharing with friends",
+      "entry": "action.groups-share",
+      "contexts": [
+        "form.groups-share-form",
+        "attribute.socialAudience",
+        "attribute.name.social_audience"
+      ],
+      "terms": [
+        "workout post",
+        "workout audience",
+        "only me",
+        "keep a session private",
+        "hide a workout from friends",
+        "remove a shared post",
+        "who can see my session",
+        "post a completed session"
+      ],
+      "shortAnswer": "At Finish Workout, Only me keeps the workout private. For a finished session, History → workout options → Workout post & audience lets you change the audience in this device's Social preview.",
+      "where": "At Finish Workout, use Visible to. Afterward, open History → workout options → Workout post & audience.",
+      "how": "For a completed session, choose its Friends or group audiences in Workout post & audience, then tap Save post & audience. To take it private, clear every audience and save. This removes those copies and replies and keeps the workout in History.",
+      "missing": "Activity posts are a device-local preview. A post here will not reach someone else's account. To give a friend a reusable routine, send a template in Messages on the private web app.",
+      "related": [
+        "send-template",
+        "social-record",
+        "groups-backup"
+      ],
+      "examples": {
+        "meaning": [
+          "Who can see the session in my Activity feed?"
+        ],
+        "where": [
+          "Where do I edit the audience for a finished session?"
+        ],
+        "how": [
+          "Take a session off the social feed but keep it in my history"
+        ],
+        "missing": [
+          "My workout appears in Activity on my device but my friend can't see it"
+        ]
+      }
+    },
+    {
+      "id": "groups-backup",
+      "title": "Back up or restore Groups & goals",
+      "group": "Data and devices",
+      "entry": "action.groups-backup",
+      "contexts": [
+        "action.groups-restore-confirm",
+        "attribute.groupsRestore"
+      ],
+      "terms": [
+        "groups and goals backup",
+        "restore groups",
+        "back up my friends list",
+        "export my groups",
+        "restore my social data",
+        "groups goals backup"
+      ],
+      "shortAnswer": "Groups & goals has a separate backup for local groups, friends, posts and goals. Restoring it replaces that device's social data and goals. Your workout history stays in place.",
+      "where": "Settings → Data & sync → Groups & goals backup. This screen has both Export Groups & goals backup and Restore Groups & goals backup.",
+      "how": "Tap Export Groups & goals backup to save a copy. To restore, choose the Groups & goals JSON file, review its counts and tap Replace Groups & goals if you intend to replace the local data.",
+      "missing": "A regular workout backup cannot restore groups or goals. Use the separate Groups & goals file. After a restore, automatic workout sharing is off.",
+      "related": [
+        "export-history",
+        "import-file-safety",
+        "workout-audience"
+      ],
+      "examples": {
+        "meaning": [
+          "Does my main workout backup include everything in Social?"
+        ],
+        "where": [
+          "Where can I back up my local friends list?"
+        ],
+        "how": [
+          "Move my groups and goals to another device"
+        ],
+        "missing": [
+          "After restoring my groups my workouts stopped posting automatically"
+        ]
+      }
+    },
+    {
+      "id": "log-offline",
+      "title": "Log a workout offline",
+      "group": "Data and devices",
+      "entry": "section.data",
+      "contexts": [],
+      "terms": [
+        "offline workout",
+        "train offline",
+        "work offline",
+        "no signal",
+        "no reception",
+        "no wifi",
+        "without internet",
+        "airplane mode",
+        "offline logging"
+      ],
+      "shortAnswer": "Yes. Once the web app has loaded and is ready offline on this device, you can record sets and finish a workout without a connection. Pending changes stay on this device until they sync.",
+      "where": "Use Training or Resume workout as usual. Settings → Data & sync shows whether changes are waiting to be sent.",
+      "how": "Open the web app online on this device before your first offline session. Log your sets normally. When your private server is reachable again, open the app to send pending changes. You can also tap Sync Now in Settings → Data & sync.",
+      "missing": "Check the same device, browser and profile where you trained. Keep its site data while changes are pending. Another device can show the workout after the first one syncs successfully.",
+      "related": [
+        "sync-changes",
+        "resume-session",
+        "past-session"
+      ],
+      "examples": {
+        "meaning": [
+          "Does logging need an internet connection at the gym?",
+          "My training room has no cell service; will it keep today's workout?",
+          "Can I finish a session in airplane mode?",
+          "I log weights underground on the train. What happens to those entries when I reconnect?"
+        ],
+        "where": [
+          "Where do I check unsent workouts?"
+        ],
+        "how": [
+          "Record a session while my phone is disconnected"
+        ],
+        "missing": [
+          "I trained offline yesterday but the other device still has no session"
+        ]
+      },
+      "signals": [
+        [
+          "no signal",
+          "no reception",
+          "no service",
+          "no wifi",
+          "offline",
+          "without internet",
+          "airplane mode"
+        ],
+        [
+          "workout",
+          "session",
+          "sets",
+          "log",
+          "training"
+        ]
+      ]
+    },
+    {
+      "id": "equipment-booking",
+      "title": "Can I reserve gym equipment?",
+      "group": "Workouts and exercises",
+      "entry": "topic.equipment-booking",
+      "contexts": [],
+      "terms": [
+        "book gym equipment",
+        "reserve a machine",
+        "reserve a rack",
+        "equipment booking",
+        "machine availability",
+        "reserve gym equipment",
+        "book a bench"
+      ],
+      "signals": [
+        [
+          "reserve",
+          "book",
+          "booking",
+          "reservation",
+          "availability"
+        ],
+        [
+          "machine",
+          "rack",
+          "bench",
+          "gym equipment",
+          "station",
+          "platform"
+        ]
+      ],
+      "shortAnswer": "Workout has no equipment booking or live availability feature. To reserve a machine, use your gym’s booking service or ask its staff.",
+      "where": "Equipment reservations are handled by the gym. Workout’s Equipment page stores machine setup details. Share gym in Social shows your venue to the friends you select.",
+      "how": "To reserve a station, use your gym’s booking service or ask its staff. If a machine is occupied while you train, keep the sets you logged and use Add Exercises to record a substitute.",
+      "missing": "Workout has no station availability list or reservation control. Ask the gym which machines can be reserved.",
+      "related": [
+        "swap-movement"
+      ],
+      "examples": {
+        "meaning": [
+          "Does Workout show which stations are free right now?"
+        ],
+        "where": [
+          "Where can I see bookings for lifting platforms?"
+        ],
+        "how": [
+          "Book a slot on the cable machine",
+          "Can I save a bench for later tonight?"
+        ],
+        "missing": [
+          "I can't find equipment reservations on the gym page"
+        ]
+      }
+    },
+    {
+      "id": "transfer-device",
+      "title": "Move workout records to another device",
+      "entry": "topic.transfer-device",
+      "group": "Data and devices",
+      "contexts": [],
+      "terms": [
+        "move my workouts to a new phone",
+        "transfer workout records",
+        "change devices",
+        "move workout history to another device",
+        "transfer from web to Workout Local"
+      ],
+      "signals": [
+        [
+          "another device",
+          "new phone",
+          "new device",
+          "another phone"
+        ],
+        [
+          "records",
+          "history",
+          "all my workouts",
+          "workout data",
+          "my workouts"
+        ]
+      ],
+      "shortAnswer": "On the old device, sync pending changes and open Settings → Data & sync → Export Backup. On the private web app, use the same account on the other device for synced workouts. For a first transfer into an empty Workout Local profile, use Import device backup.",
+      "where": "Settings → Data & sync → Export Backup on the original device. In an empty Workout Local profile, Import device backup is in the same settings section.",
+      "how": "On the original device, finish syncing and resolve any conflict before exporting a JSON backup from Settings → Data & sync. For web access, sign into the same account on the new device. To move into an empty Workout Local profile, choose Import device backup, select the file and check the preview counts. Groups & goals have a separate backup.",
+      "missing": "A web browser has no general JSON restore button. Workout Local requires an empty destination and a backup with no pending edits or conflict. Keep the source device and backup until you have checked the new device.",
+      "related": [
+        "sync-changes",
+        "import-file-safety",
+        "collection-restore",
+        "groups-backup"
+      ],
+      "examples": {
+        "meaning": [
+          "Will the workouts on my old handset come with me when I switch phones?"
+        ],
+        "where": [
+          "Where is the first-time transfer into Workout Local?"
+        ],
+        "how": [
+          "Copy the workout records from this phone to my replacement handset"
+        ],
+        "missing": [
+          "The local app won't take my old phone's backup"
+        ]
+      }
     }
   ],
   "tours": [
@@ -2900,6 +4342,13 @@
         "log-set"
       ],
       "prompt": "Do you need another row, or do you want to mark this set complete?"
+    },
+    {
+      "ids": [
+        "correct-active-set",
+        "edit-history"
+      ],
+      "prompt": "Is the workout still open, or is it already in History?"
     }
   ]
 }

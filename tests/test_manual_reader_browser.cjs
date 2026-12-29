@@ -15,8 +15,63 @@ const assert=require('node:assert/strict'),{spawn}=require('node:child_process')
   await item.click();await page.waitForFunction(t=>document.querySelector('#entry h2').textContent===t,title);assert.equal(await page.locator('#entry h2').textContent(),title);assert.equal(await page.locator('#entry').evaluate(e=>document.activeElement===e),true);
   await page.reload();assert.equal(await page.locator('#entry h2').textContent(),title);
   assert.equal(await page.locator('#manual-index [aria-current=page]').count(),1);
+  const search=page.locator('#manual-search'),results=page.locator('#manual-index a');
+  for(const file of ['ui-contracts.js','ui-components.js','axo-bank.js','axo-guide.js']){
+    await page.addScriptTag({url:'/'+file});
+  }
+  const manualLink=(question,ids)=>page.evaluate(({question,ids})=>{
+    const guide=window.WorkoutAxoGuide,state={};
+    guide.record(state,{page:'suggestions',ids},question,'start');
+    const holder=document.createElement('div');
+    holder.innerHTML=guide.transcript(state);
+    return holder.querySelector('[data-guide-actions] a').href;
+  },{question,ids});
+  for(const [question,ids,expected] of [
+    ['I entered numbers below ground. How can I keep them?', ['log-offline','sync-changes'], ['section.data','action.sync-now']],
+    ['Last Tuesday my squat was 85, not 80. Where do I amend it?', ['edit-history','previous-lift'], ['action.history-edit','action.previous-set']]
+  ]){
+    await page.goto(await manualLink(question,ids));
+    await page.waitForFunction(q=>document.getElementById('manual-search').value===q,question);
+    assert.deepEqual(await results.evaluateAll(nodes=>nodes.slice(0,2).map(node=>node.dataset.entryId)),expected);
+  }
+  const punctuation='zxqj+vnm &entry=kfzz?';
+  const hinted=await manualLink(punctuation,['log-offline','unknown-topic','log-offline']);
+  await page.goto(hinted+'&entry=unknown.article');
+  await page.waitForFunction(q=>document.getElementById('manual-search').value===q,punctuation);
+  assert.equal(await results.first().getAttribute('data-entry-id'),'section.data');
+  assert.equal(await page.locator('#manual-index [data-entry-id="unknown.article"]').count(),0);
+  await page.locator('#manual-category').selectOption({label:'Exercises'});
+  assert.equal(await results.count(),0);
+  await page.locator('#manual-category').selectOption('');
+  assert.equal(await results.count(),1);
+  await search.fill('no-match-zzzzzz');assert.equal(await results.count(),0);
+  await search.fill(punctuation);assert.equal(await results.count(),0);
+  for(const [query,entry] of [['setting.restTimer','setting.restTimer'],['Export Backup','action.export-data']]){
+    await page.goto(await manualLink(query,['log-offline']));
+    await page.waitForFunction(q=>document.getElementById('manual-search').value===q,query);
+    assert.equal(await results.first().getAttribute('data-entry-id'),entry);
+  }
+  for(const [question,entry] of [
+    ['How can I import my Strong CSV file?', 'import.choose'],
+    ['Where can I change how long the timer runs for rest?', 'setting.restTimer'],
+    ['A spreadsheet for my exercises, please?', 'action.export-data'],
+    ['Export Backup', 'action.export-data'],
+    ['setting.restTimer', 'setting.restTimer']
+  ]){
+    await page.goto('http://127.0.0.1:18842/manual.html#search='+encodeURIComponent(question));
+    await page.waitForFunction(q=>document.getElementById('manual-search').value===q,question);
+    assert.equal(await results.first().getAttribute('data-entry-id'),entry,question);
+  }
+  await search.fill('Can I buy a train ticket to Paris here?');assert.equal(await results.count(),0);
+  await search.fill('How do I open it?');assert.equal(await results.count(),0);
+  await search.fill('Export Backup');
+  await page.locator('#manual-category').selectOption({label:'Exercises'});
+  assert.equal(await page.locator('#manual-index [data-entry-id="action.export-data"]').count(),0);
+  await page.locator('#manual-category').selectOption('');
+  assert.equal(await results.first().getAttribute('data-entry-id'),'action.export-data');
   await page.locator('#manual-search').fill('no-match-zzzzzz');assert.equal(await page.locator('#manual-index a').count(),0);assert.match(await page.locator('#manual-count').textContent(),/^0 functions$/);
   await page.locator('#manual-search').fill('');
+  assert.equal(await results.count(),number);
   const categories=await page.locator('#manual-category option').allTextContents();assert(categories.length>1);
   await page.locator('#manual-category').selectOption({label:categories[1]});assert.equal(await page.locator('#manual-index section').count(),1);
   await page.goto('http://127.0.0.1:18842/manual.html#missing-function');assert.equal(await page.locator('#entry h2').textContent(),'Function not found');

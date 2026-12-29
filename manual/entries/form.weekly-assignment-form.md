@@ -7,4 +7,4 @@ location: "Templates and weekly plans"
 ---
 # Save weekly assignment
 
-Save an independent workout copy in the chosen weekly-plan day or slot. Changes to the library template do not change this copy. Changing just the day keeps the existing plan workout.
+Tap Add to week to link the selected library template to the chosen weekday. To move an existing assignment, use Change, choose the new Day and tap Save assignment. A change to a repeating plan applies each week. For a one-off, start the workout from its usual weekday on the day you train.

@@ -42,6 +42,18 @@
       if(matches.length>1 && JSON.stringify(matches)!==JSON.stringify(bank.ambiguous[phrase]))fail('overlapping phrase '+phrase);
     }
     const links=[...bank.featured,...bank.topics.flatMap(t=>t.related)];
+    for(const t of bank.topics){
+      if(t.signals!==undefined && (!list(t.signals,6) || t.signals.length<2 ||
+          !t.signals.every(group=>list(group,30)&&group.length&&group.every(cue=>nonempty(cue)&&normalize(cue)))))
+        fail('topic signals '+t.id);
+      if(t.followups===undefined)continue;
+      if(!list(t.followups,12))fail('follow-ups '+t.id);
+      for(const rule of t.followups){
+        if(!rule || !Object.hasOwn(facets,rule.facet) || !list(rule.cues,20) || !rule.cues.length ||
+            !rule.cues.every(cue=>nonempty(cue)&&normalize(cue)))fail('follow-up '+t.id);
+        links.push(rule.id);
+      }
+    }
     for(const tour of bank.tours){
       if(!nonempty(tour?.id)||tours.has(tour.id)||!nonempty(tour.title)||!list(tour.steps,30)||!tour.steps.length) fail('walkthrough');
       tours.add(tour.id);links.push(...tour.steps);
@@ -172,6 +184,17 @@
       }
     }
     const phrase=' '+q+' ';
+    const hasCue=cue=>phrase.includes(' '+normalize(cue)+' ');
+    // A short follow-up can change the subject within a task, e.g. sender to recipient.
+    const previous=current?.id?[current.id]:current?.ids||[];
+    const followups=previous.flatMap(id=>topic(id)?.followups||[])
+      .filter(rule=>rule.cues.some(hasCue));
+    if(followups.length===1)return read(followups[0].id,followups[0].facet);
+    // Require evidence for each part of the task before overriding a broad field name.
+    const tasks=bank.topics.filter(t=>t.signals?.every(group=>group.some(hasCue)));
+    const facet=intent(q);
+    if(tasks.length===1)return read(tasks[0].id,facet);
+    if(tasks.length>1)return {page:'search',ids:tasks.map(t=>t.id),facet};
     let best=0, ids=[];
     for(const t of bank.topics){
       const score=Math.max(0,...[t.question||t.title,t.title,...t.terms].map(s=>{
@@ -181,7 +204,6 @@
       if(score>best){best=score;ids=[t.id];}
       else if(score && score===best)ids.push(t.id);
     }
-    const facet=intent(q);
     if(!best && inside && current?.id && topic(current.id) &&
        /^(?:(?:where|how|why|what|can|do|does|is)\b.*\b(?:it|this|that|they)(?: (?:mean|work|count|go|missing|hidden|calculated|available|again|here|there|show up))?|which sets (?:count|are included)|what counts|how calculated|why|where|how so|why missing)$/.test(q))return read(current.id,facet);
     if(!inside && best<1000 && !/\b(what|whats|why|where|mean|explain|enter|log|how|show|missing|which|can i|cant|cannot)\b/.test(q))return null;
@@ -326,7 +348,12 @@
     let actions='';
     if(page){
       actions=choices(page.options);
-      if(page.manualSearch||page.options.length===0)actions+='<a href="'+esc(manualURL+'#search='+encodeURIComponent(turn.prompt))+'" target="_blank" rel="noopener">Search the app manual</a>';
+      if(page.manualSearch||page.options.length===0){
+        const suggestions=page.options.map(option=>topic(option.node.id)?.entry);
+        const entries=[...new Set(suggestions)].filter(id=>id&&window.WorkoutManual?.entries.some(entry=>entry.id===id&&entry.listed!==false)).slice(0,3);
+        const link=manualURL+'#search='+encodeURIComponent(turn.prompt)+entries.map(id=>'&entry='+encodeURIComponent(id)).join('');
+        actions+='<a href="'+esc(link)+'" target="_blank" rel="noopener">Search the app manual</a>';
+      }
       if(page.entry && window.WorkoutManual?.entries.some(e=>e.id===page.entry))
         actions+='<a href="'+esc(manualURL)+'#'+encodeURIComponent(page.entry)+'" target="_blank" rel="noopener">Read the manual entry</a>';
       if(back)actions+='<nav aria-label="Help navigation">'+control('Back','back')+control('All help topics','home')+'</nav>';

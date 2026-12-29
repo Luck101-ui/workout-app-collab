@@ -7,4 +7,4 @@ location: "Templates and weekly plans"
 ---
 # Choose assigned template
 
-Copy this template into the selected weekly-plan slot. The plan keeps its own exercises, sets and targets even if the library copy is edited, archived or deleted.
+Choose the library template to link to this weekday, then tap Add to week or Save assignment. Editing the linked template updates its scheduled days. Archiving the template makes those workouts unavailable until you restore it. Deleting the template removes its assignments after confirmation.

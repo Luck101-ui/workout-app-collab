@@ -742,3 +742,13 @@ Core, manual and worker use `20261229-axo-related-topics-4`. Guide edition 3, th
 This source checkpoint precedes private web publication. The owner operations guide records the observed deployment and verified backup. Physical iPhone acceptance is pending.
 
 **Phase 8 follow-up · 29 December 2026.** Verified v386 on the private web app after its separate Axo publication. The eight backed-up files matched v385 and both origins served all 187 expected cached assets. The direct upgrade from v385, 18 exercise-related browser suites, web gate, 40 native tests and recovery rehearsal passed again. The validation checkpoint leaves v386, its app assets and all installed profiles unchanged.
+
+## v387 · 29 December 2026 · Axo guide coverage and follow-up questions
+
+Axo guide contract 2 edition 4 has 105 written topics and 1,183 locally indexed phrases. The additions cover workout corrections, weekly schedules, exercise collections, sharing, import, transfer and offline use. Topic cues distinguish specific tasks from similarly named metrics. Follow-ups can move from an active workout to History, or from a template sender to its recipient. Manual search ranks terms from the same guide and can carry relevant article IDs from the chat into its initial search.
+
+Core, manual and worker use `20261229-axo-guide-field-3`. The optional viewer uses `20261229-exercise-names-viewer-1`. The existing MiniLM pack, earlier bank editions, API, offline queue and web/native schema 8 remain compatible. The web and UI gates, targeted Axo and manual checks, and a v386 upgrade preserving an active set, saved chat and queued edit passed. Two older optional appearance checks time out looking for the header Help control on both v386 and this checkpoint.
+
+In a disposable mobile browser, the initial guide gave a usable answer directly or through a choice on 5 of 25 questions. All 25 received a direct answer on replay. A second set of 11 previously unseen questions yielded 9 usable answers on first use. After correcting those misses, 7 answered directly or offered an appropriate clarification and 4 needed one tap on the first suggestion. The field tests used authored sample questions. Physical iPhone verification is pending.
+
+This checkpoint precedes private web publication. The owner operations guide records the observed deployment and backup verification.
