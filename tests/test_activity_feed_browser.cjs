@@ -41,6 +41,9 @@ for(const width of [320,390,430]){
 }
 await p.setViewportSize({width:390,height:844});
 await p.evaluate(backup=>WorkoutGroupsStore.restore(backup),withPhoto);await go('activity');
+const marker=card().locator('.activity-exercise-tile').first();
+assert.equal(await marker.innerText(),'BP');
+assert(await marker.evaluate(el=>{const box=el.getBoundingClientRect(),style=getComputedStyle(el);return box.width===36&&box.height===36&&style.borderRadius==='50%'&&box.right<=el.nextElementSibling.getBoundingClientRect().left&&style.backgroundColor!==getComputedStyle(el.closest('article')).backgroundColor;}));
 const caption=card().locator('.activity-description');assert.equal(await caption.getAttribute('open'),null);await caption.locator('summary').click();assert(await caption.locator('.activity-less').isVisible());assert.match(await caption.innerText(),/A patient return/);await caption.locator('summary').click();
 const gallery=card().locator('.activity-pages');await gallery.scrollIntoViewIfNeeded();const bounds=await gallery.boundingBox();assert.equal(bounds.height,(await gallery.locator(".friend-activity-open").boundingBox()).height);assert.equal(bounds.x,0);assert.equal(bounds.width,390);assert(await gallery.locator(':scope > div').first().locator('.friend-activity-open').count());assert.equal(await gallery.evaluate(e=>e.scrollLeft),0);const cdp=await context.newCDPSession(p);
 const point=(fraction)=>({x:bounds.x+bounds.width*fraction,y:bounds.y+bounds.height/2});

@@ -636,3 +636,9 @@ Core, worker and manual use `20261229-activity-surface-1`. Optional viewer `2026
 Conversation options use grouped icon rows and themed confirmation controls. The active-workout welcome shows Help me use the app. The help menu opens with four choices. Help edition 2 adds ten app tasks and a first-workout walkthrough. Typed questions and taps use the same offline answers, locations, follow-ups and manual entries.
 
 Core, worker and manual use `20261229-axo-app-help-3`. Viewer `20261219-shared-periods-viewer-1`, web schema 8, native schema 6, chat storage and help contract 1 remain compatible. Web, UI and Axo browser checks covered selection, confirmation, drafts, topic ambiguity, follow-ups, scrolling and offline answers. A disposable v372 upgrade retained the active workout, saved chat and queued edit through sync. This source checkpoint precedes web publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v374 · 29 December 2026 · Exercise initials in Activity
+
+Workout posts show the exercise name’s first one or two initials in a contrasting 36-pixel circle to the left of the set count and name. Equipment labels in parentheses are omitted. The badge is decorative for screen readers.
+
+Core, worker and manual use `20261229-exercise-initials-1`. Optional viewer `20261219-shared-periods-viewer-1`, help edition 2, web schema 8 and native schema 6 remain compatible. Web and UI gates, Activity and Friends directory browser tests passed, including badge placement, shape, shared workout navigation and offline use. A disposable upgrade from v373 retained an active session and synced a queued edit. This checkpoint precedes publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.

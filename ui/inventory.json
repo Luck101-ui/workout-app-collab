@@ -19381,6 +19381,7 @@
         "static/app.js",
         "static/axo-replies.js",
         "static/dashboard-browser.js",
+        "static/groups-ui.js",
         "static/index.html",
         "static/manual-reader.js",
         "static/set-keypad.css",

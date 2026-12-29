@@ -580,7 +580,7 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 .activity-workout .friend-activity-exercises{display:grid;gap:8px;width:100%;color:var(--text);font-size:.91rem;line-height:1.35}
 .activity-exercise{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:10px;min-height:40px}
 .activity-exercise small{color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}
-.activity-exercise-tile{width:36px;height:36px;border-radius:50%;background:var(--deep)}
+.activity-exercise-tile{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--text) 14%,transparent);color:var(--text);font-size:.8rem;font-weight:650;line-height:1}
 .activity-record{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;color:var(--blue)}
 .activity-record .icon{width:15px;height:15px}
 .activity-detail-link{color:var(--muted);font-size:.8rem}

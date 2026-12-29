@@ -28,7 +28,7 @@ const {chromium}=require('playwright');
   assert.equal(await markers.count(),await cards.locator('.activity-exercise').count());
   assert(await markers.evaluateAll(nodes=>nodes.length>0&&nodes.every(node=>{
    const box=node.getBoundingClientRect();
-   return !node.hasChildNodes()&&node.getAttribute('aria-hidden')==='true'&&box.width===36&&box.height===36&&getComputedStyle(node).borderRadius==='50%';
+   return node.textContent.trim().length>0&&node.getAttribute('aria-hidden')==='true'&&box.width===36&&box.height===36&&getComputedStyle(node).borderRadius==='50%';
   })));
   const timestamps=await cards.locator('time').evaluateAll(es=>es.map(e=>Date.parse(e.dateTime)));assert(timestamps.every((t,i)=>!i||timestamps[i-1]>=t));
   const noPR=await p.evaluate(()=>{const s=WorkoutGroupsStore.get();return s.posts.find(p=>p.kind==='workout'&&!p.snapshot.records.length)?.id;});assert(noPR);assert.equal(await p.locator(`[data-activity="${noPR}"] .activity-record`).count(),0);assert.equal(await p.locator('.activity-record').count(),0);assert((await cards.locator('.activity-stats div:nth-child(3) dd').allTextContents()).some(text=>Number(text)>0));
