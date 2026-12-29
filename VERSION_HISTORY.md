@@ -670,3 +670,11 @@ Web and UI checks, nine Chrome suites, 31 native tests and the full regression g
 Axo can match paraphrased questions to the written guide using a lazily loaded MiniLM encoder and a local index of 416 phrases across 71 topics. The model, browser runtime and index ship under /axo-search/minilm-v1/. A service worker caches the files on demand independently of the core shell. The guide uses its existing answers, links and topic choices. Exact matches and quick-help prompts keep their existing routes.
 
 Core, worker and manual use `20261229-axo-local-search-3`. Optional viewer `20261219-shared-periods-viewer-1`. Web schema 8, native schema 7 and existing data contracts are compatible. Disposable Chrome checks exercised first search, local-only requests, a cold offline reload, an unsupported question, established guide paths and a v377 upgrade with a queued edit. Source checkpoint precedes private web publication. See the owner operations guide for observed backup and deployment verification. Physical iPhone acceptance is pending.
+
+## v379 · 29 December 2026 · Exercise guidance and setup checks
+
+All 356 built-in exercises have descriptions and 355 have a suggested movement. Guidance 3.1.0 adds 14 editable proposals across six Olympic lifts and eight equipment variants. The review shows setup checks for 53 earlier cautions and distinguishes the evidence for each saved layer. Four entries remain open. Earlier proposals, saved reviews, explicit clears, queued edits and exercise IDs are preserved.
+
+Core, worker and manual use `20261229-exercise-guidance-2`. Optional viewer `20261219-shared-periods-viewer-1`. Web schema 8 and native schema 7 are unchanged. The private service requires the additive 3.1.0 reference validator and four new movement keys before web publication. Its existing seeding, import and time integration stay in place.
+
+The web and UI gates, nine browser suites, 32 native storage tests and a disposable service rehearsal passed, including offline review, reconnect, evidence lookup and upgrade from v378. The full gate met its existing baseline with 55 known JavaScript failures and one Python skip. Source checkpoint precedes publication. See the owner operations guide for the verified release and backups. No device installation or Apple upload.

@@ -1,0 +1,1088 @@
+{
+  "sources": {
+    "variant_trap": {
+      "label": "Muscle & Strength · Trap bar Romanian deadlift",
+      "url": "https://www.muscleandstrength.com/content/trap-bar-romanian-deadlift",
+      "kind": "Exercise demonstration",
+      "summary": "Shows a standing hinge inside a trap bar with the handles beside the body."
+    },
+    "variant_cable": {
+      "label": "MuscleWiki · Cable bar Romanian deadlift",
+      "url": "https://musclewiki.com/exercise/cable-bar-romanian-deadlift",
+      "kind": "Exercise demonstration",
+      "summary": "Shows the cable bar in front of the legs and the hips moving back and forward."
+    },
+    "variant_hinge": {
+      "label": "2022 · Romanian deadlift variations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8835508/",
+      "kind": "Acute EMG",
+      "summary": "A barbell study recorded activity in gluteal muscles, hamstrings and spinal extensors. The trap bar and cable versions were outside its scope."
+    },
+    "variant_split": {
+      "label": "Muscle & Strength · Barbell Bulgarian split squat",
+      "url": "https://www.muscleandstrength.com/exercises/one-leg-barbell-squat.html",
+      "kind": "Exercise demonstration",
+      "summary": "Shows the bar on the upper back and the rear foot supported on a bench."
+    },
+    "variant_split_mechanics": {
+      "label": "2021 · Bulgarian split squat and back squat",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34055144/",
+      "kind": "Joint mechanics",
+      "summary": "The researchers measured hip, knee and ankle loading. The hip made a large contribution under the tested conditions."
+    },
+    "variant_step": {
+      "label": "Muscle & Strength · Barbell lunge",
+      "url": "https://www.muscleandstrength.com/exercises/barbell-lunge.html",
+      "kind": "Exercise demonstration",
+      "summary": "Shows a forward step and a return to the starting position with the bar across the upper back."
+    },
+    "variant_step_mechanics": {
+      "label": "2012 · Loading the forward lunge",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22889652/",
+      "kind": "Joint mechanics",
+      "summary": "The study examined work at the hip, knee and ankle of the stepping leg across four loading conditions. Joint work alone cannot quantify individual muscle growth."
+    },
+    "variant_curl": {
+      "label": "Muscle & Strength · Barbell preacher curl",
+      "url": "https://www.muscleandstrength.com/node/3558",
+      "kind": "Exercise demonstration",
+      "summary": "Shows a palms-up grip and upper arms resting on a pad during the curl."
+    },
+    "variant_preacher": {
+      "label": "2020 · Barbell and cable preacher curls",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32823490/",
+      "kind": "Training study",
+      "summary": "The study compared resistance profiles during preacher curls and tracked elbow strength and biceps brachii thickness over ten weeks."
+    },
+    "variant_extension": {
+      "label": "Muscle & Strength · Lying barbell triceps extension",
+      "url": "https://www.muscleandstrength.com/node/4066",
+      "kind": "Exercise demonstration",
+      "summary": "Shows a lying elbow extension with an overhand barbell grip."
+    },
+    "variant_triceps": {
+      "label": "Lying and overhead dumbbell elbow extensions",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28677940/",
+      "kind": "Acute EMG",
+      "summary": "Researchers recorded long and lateral triceps head activity in two dumbbell exercises. Transfer to a straight bar is an inference."
+    },
+    "variant_row": {
+      "label": "Muscle & Strength · One-arm dumbbell row",
+      "url": "https://www.muscleandstrength.com/exercises/one-arm-dumbbell-row.html",
+      "kind": "Exercise demonstration",
+      "summary": "Shows the elbow travelling back and the shoulder blade moving toward the spine during the pull."
+    },
+    "variant_press": {
+      "label": "Hevy · Cable shoulder press",
+      "url": "https://www.hevyapp.com/cable-shoulder-workouts/",
+      "kind": "Exercise demonstration",
+      "summary": "The cable press example uses one arm. The position of the pulley and the direction of the press can vary."
+    },
+    "variant_scapula": {
+      "label": "Scapular movement during arm elevation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15935534/",
+      "kind": "Joint motion and EMG",
+      "summary": "Active arm elevation involved the serratus anterior and upper and lower trapezius in rotating the shoulder blade upward. The study examined arm motion without a cable press."
+    }
+  },
+  "exercises": {
+    "ex-romanian-deadlift-trap-bar": {
+      "label": "Romanian Deadlift (Trap Bar)",
+      "roles": [
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle.gluteus_maximus",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle.adductor_magnus",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "collection.wrist_flexors",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "collection.wrist_extensors",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.hamstrings": "The hamstrings that cross the hip help control the descent and extend the hip on the return.",
+        "muscle.gluteus_maximus": "Gluteus maximus extends the hip to raise the loaded handles as the body returns upright.",
+        "muscle.adductor_magnus": "The posterior part of adductor magnus assists hip extension from a flexed position.",
+        "muscle-group.lower_back": "The spinal extensors resist trunk flexion while the hands carry the bar beside the legs.",
+        "muscle-group.abdominals": "The abdominal wall braces the trunk during the hinge.",
+        "muscle-group.obliques": "The obliques help steady the rib cage relative to the pelvis.",
+        "collection.wrist_flexors": "The wrist flexors help hold the wrists steady on the side handles.",
+        "collection.wrist_extensors": "Wrist extensors help keep the hand aligned with the forearm during the grip."
+      },
+      "basis": "The trap bar surrounds the lifter. Hip extension raises the load from a hinge with little change in knee angle.",
+      "assumptions": "Each repetition starts upright, with the hands beside the legs and the hips moving back.",
+      "limits": "The barbell research supports the muscle selection by analogy. Handle height and reach can change the range and back demand.",
+      "sources": [
+        "variant_trap",
+        "lower",
+        "variant_hinge",
+        "back",
+        "trunk",
+        "upper"
+      ],
+      "attention": "",
+      "name": "Romanian Deadlift (Trap Bar)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "The starting lift from the floor is separate from the repeated hinges. A floor reset with more knee bend would call for a deadlift review.",
+      "assessments": {
+        "muscle-group.hamstrings": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "lower",
+            "variant_hinge"
+          ],
+          "basis": "A small change in knee angle keeps the movement focused on the hip. The grouped entry makes no separate claim for the short head of biceps femoris."
+        },
+        "muscle.gluteus_maximus": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "lower",
+            "variant_hinge"
+          ],
+          "basis": "Hip extension supplies the lifting action in the assumed hinge."
+        },
+        "muscle.adductor_magnus": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower"
+          ],
+          "basis": "The depth of hip flexion can change its share of the effort."
+        },
+        "muscle-group.lower_back": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "variant_hinge"
+          ],
+          "basis": "The sustained hold earns indirect credit. Bar position and torso angle affect the demand."
+        },
+        "muscle-group.abdominals": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "trunk"
+          ],
+          "basis": "The torso holds its shape without a separate trunk curl."
+        },
+        "muscle-group.obliques": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "trunk"
+          ],
+          "basis": "Resisting sway or rotation counts as support here."
+        },
+        "collection.wrist_flexors": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper"
+          ],
+          "basis": "Grip support alone receives no wrist curl credit."
+        },
+        "collection.wrist_extensors": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper"
+          ],
+          "basis": "The wrist holds a steady angle throughout the repetition."
+        }
+      }
+    },
+    "ex-romanian-deadlift-cable": {
+      "label": "Romanian Deadlift (Cable)",
+      "roles": [
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle.gluteus_maximus",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle.adductor_magnus",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "collection.wrist_flexors",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "collection.wrist_extensors",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.hamstrings": "The hamstrings that cross the hip help control the descent and extend the hip on the return.",
+        "muscle.gluteus_maximus": "Gluteus maximus extends the hip against the pull of the cable.",
+        "muscle.adductor_magnus": "The posterior part of adductor magnus assists hip extension from a flexed position.",
+        "muscle-group.lower_back": "The spinal extensors help hold the inclined trunk against the forward pull.",
+        "muscle-group.abdominals": "The abdominal wall braces the trunk during the hinge.",
+        "muscle-group.obliques": "The obliques help steady the rib cage relative to the pelvis.",
+        "collection.wrist_flexors": "The wrist flexors help maintain hand position on the attachment.",
+        "collection.wrist_extensors": "Wrist extensors help keep the hand aligned with the forearm during the grip."
+      },
+      "basis": "The low cable pulls the hands forward as the hips travel back. The hip extensors control the hinge and return the body upright.",
+      "assumptions": "The lifter faces a low pulley with the attachment in front of the legs and the knees slightly bent.",
+      "limits": "The muscle roles follow joint actions and barbell findings. Stack weight alone cannot establish hip torque or back effort.",
+      "sources": [
+        "variant_cable",
+        "lower",
+        "variant_hinge",
+        "back",
+        "trunk",
+        "upper"
+      ],
+      "attention": "",
+      "name": "Romanian Deadlift (Cable)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "Pulley height and distance change the direction of resistance. A rope running between the legs describes a cable pull through.",
+      "assessments": {
+        "muscle-group.hamstrings": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "lower",
+            "variant_hinge"
+          ],
+          "basis": "A small change in knee angle keeps the movement focused on the hip. The grouped entry makes no separate claim for the short head of biceps femoris."
+        },
+        "muscle.gluteus_maximus": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "lower",
+            "variant_hinge"
+          ],
+          "basis": "Hip extension supplies the lifting action in the assumed hinge."
+        },
+        "muscle.adductor_magnus": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower"
+          ],
+          "basis": "The depth of hip flexion can change its share of the effort."
+        },
+        "muscle-group.lower_back": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "variant_hinge"
+          ],
+          "basis": "The sustained bracing demand earns indirect credit. Its size depends on pulley position and distance."
+        },
+        "muscle-group.abdominals": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "trunk"
+          ],
+          "basis": "The torso holds its shape without a separate trunk curl."
+        },
+        "muscle-group.obliques": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "trunk"
+          ],
+          "basis": "Resisting sway or rotation counts as support here."
+        },
+        "collection.wrist_flexors": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper"
+          ],
+          "basis": "Grip support alone receives no wrist curl credit."
+        },
+        "collection.wrist_extensors": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper"
+          ],
+          "basis": "The wrist holds a steady angle throughout the repetition."
+        }
+      }
+    },
+    "ex-bulgarian-split-squat-barbell": {
+      "label": "Bulgarian Split Squat (Barbell)",
+      "roles": [
+        {
+          "target_id": "collection.vasti",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle.gluteus_maximus",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle.rectus_femoris",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.adductor_magnus",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle.gluteus_medius",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.calves",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "collection.vasti": "The vasti control the front knee as it bends and straighten it on the ascent.",
+        "muscle.gluteus_maximus": "Gluteus maximus extends the front hip as the lifter rises under the bar.",
+        "muscle.rectus_femoris": "Rectus femoris can help straighten the knee while the hip also extends.",
+        "muscle.adductor_magnus": "The posterior part of adductor magnus assists hip extension from a flexed position.",
+        "muscle.gluteus_medius": "Gluteus medius helps keep the pelvis level over the front leg.",
+        "muscle-group.calves": "The calves help manage the ankle as the shin moves over the foot.",
+        "muscle-group.abdominals": "The abdominal wall braces the trunk under the bar.",
+        "muscle-group.obliques": "The obliques help steady the rib cage relative to the pelvis."
+      },
+      "basis": "The forward leg bends and straightens at the knee and hip under a barbell. The elevated rear foot provides support.",
+      "assumptions": "The bar rests across the upper back. The front foot stays planted and bears most of the work.",
+      "limits": "Joint measurements from one tested stance cannot tell how much each leg contributed in a particular set.",
+      "sources": [
+        "variant_split",
+        "lower",
+        "variant_split_mechanics",
+        "trunk"
+      ],
+      "attention": "",
+      "name": "Bulgarian Split Squat (Barbell)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "A longer stance or a change in torso inclination can shift the effort between the hip and knee. No extra set is assigned to the supporting leg.",
+      "assessments": {
+        "collection.vasti": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "lower",
+            "variant_split_mechanics"
+          ],
+          "basis": "Repeated loaded knee extension supports direct credit. The exact demand varies with depth and stance."
+        },
+        "muscle.gluteus_maximus": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "lower",
+            "variant_split_mechanics"
+          ],
+          "basis": "The loaded hip extends through the return. Joint moments support this interpretation without quantifying a muscle share."
+        },
+        "muscle.rectus_femoris": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower"
+          ],
+          "basis": "Its actions span two moving joints. The mapping leaves its individual set credit open."
+        },
+        "muscle.adductor_magnus": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower"
+          ],
+          "basis": "The depth of hip flexion can change its share of the effort."
+        },
+        "muscle.gluteus_medius": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "lower"
+          ],
+          "basis": "Pelvic control counts as support. The amount of weight on the other foot can vary."
+        },
+        "muscle-group.calves": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "variant_split_mechanics"
+          ],
+          "basis": "Ankle demand depends on stance and depth. No separate calf raise is assumed."
+        },
+        "muscle-group.abdominals": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "trunk"
+          ],
+          "basis": "The torso holds its shape without a separate trunk curl."
+        },
+        "muscle-group.obliques": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "trunk"
+          ],
+          "basis": "Resisting sway or rotation counts as support here."
+        }
+      }
+    },
+    "ex-lunge-barbell": {
+      "label": "Lunge (Barbell)",
+      "roles": [
+        {
+          "target_id": "collection.vasti",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle.gluteus_maximus",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle.rectus_femoris",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.adductor_magnus",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle.gluteus_medius",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.calves",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "collection.vasti": "The vasti control knee flexion on landing and extend the front knee to help push back.",
+        "muscle.gluteus_maximus": "Gluteus maximus extends the lead hip to help drive the return from the forward step.",
+        "muscle.rectus_femoris": "Rectus femoris can help straighten the knee while the hip also extends.",
+        "muscle.adductor_magnus": "The posterior part of adductor magnus assists hip extension from a flexed position.",
+        "muscle.gluteus_medius": "Gluteus medius helps control pelvic tilt as weight shifts onto the stepping leg.",
+        "muscle-group.calves": "The calves help manage the ankle as the shin moves over the foot.",
+        "muscle-group.abdominals": "The abdominal wall braces the trunk under the bar.",
+        "muscle-group.obliques": "The obliques help steady the rib cage relative to the pelvis."
+      },
+      "basis": "The stepping leg slows the forward descent and helps return the lifter to standing through hip and knee extension.",
+      "assumptions": "The bar rests across the upper back. Each forward step ends with a push back to the starting stance.",
+      "limits": "Step length, depth and push from the rear foot affect how the load is shared. Crediting the lead leg is an accounting choice.",
+      "sources": [
+        "variant_step",
+        "lower",
+        "variant_step_mechanics",
+        "trunk"
+      ],
+      "attention": "",
+      "name": "Lunge (Barbell)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "This entry describes a repeated step out and back. Walking and reverse lunges have separate records.",
+      "assessments": {
+        "collection.vasti": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "lower",
+            "variant_step_mechanics"
+          ],
+          "basis": "Repeated loaded knee extension supports direct credit. The exact demand varies with depth and stance."
+        },
+        "muscle.gluteus_maximus": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "lower",
+            "variant_step_mechanics"
+          ],
+          "basis": "The loaded hip extends through the return. Joint moments support this interpretation without quantifying a muscle share."
+        },
+        "muscle.rectus_femoris": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower"
+          ],
+          "basis": "Its actions span two moving joints. The mapping leaves its individual set credit open."
+        },
+        "muscle.adductor_magnus": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower"
+          ],
+          "basis": "The depth of hip flexion can change its share of the effort."
+        },
+        "muscle.gluteus_medius": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "lower"
+          ],
+          "basis": "Pelvic control counts as support. The amount of weight on the other foot can vary."
+        },
+        "muscle-group.calves": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "variant_step_mechanics"
+          ],
+          "basis": "Ankle demand depends on stance and depth. No separate calf raise is assumed."
+        },
+        "muscle-group.abdominals": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "trunk"
+          ],
+          "basis": "The torso holds its shape without a separate trunk curl."
+        },
+        "muscle-group.obliques": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "trunk"
+          ],
+          "basis": "Resisting sway or rotation counts as support here."
+        }
+      }
+    },
+    "ex-preacher-curl-barbell": {
+      "label": "Preacher Curl (Barbell)",
+      "roles": [
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle.brachioradialis",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "collection.wrist_extensors",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.biceps": "The biceps brachii and brachialis flex the elbow against the weight of the bar.",
+        "muscle.brachioradialis": "Brachioradialis helps flex the elbow as the load rises.",
+        "collection.wrist_extensors": "Wrist extensors help keep the hand aligned with the forearm during the grip."
+      },
+      "basis": "The elbow flexors raise the straight bar while the pad supports the upper arms.",
+      "assumptions": "Both palms face up, the upper arms stay on the pad and the wrists hold steady.",
+      "limits": "The training study examined a particular barbell setup. The proposal keeps the elbow flexors grouped and does not estimate growth by biceps head.",
+      "sources": [
+        "variant_curl",
+        "upper",
+        "variant_preacher",
+        "elbow"
+      ],
+      "attention": "",
+      "name": "Preacher Curl (Barbell)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "The angle of the forearm relative to gravity changes the effort through the curl. Pad angle and range affect where the exercise feels hardest.",
+      "assessments": {
+        "muscle-group.biceps": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper",
+            "variant_preacher"
+          ],
+          "basis": "Both belong to the Biceps group. The preacher study also measured biceps brachii thickness following barbell training."
+        },
+        "muscle.brachioradialis": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "elbow"
+          ],
+          "basis": "Grip and elbow angle can change its contribution. Indirect credit is a conservative estimate."
+        },
+        "collection.wrist_extensors": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper"
+          ],
+          "basis": "The wrist holds a steady angle throughout the repetition."
+        }
+      }
+    },
+    "ex-skull-crusher-barbell": {
+      "label": "Skull Crusher (Barbell)",
+      "roles": [
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "direct",
+          "volume": "direct"
+        }
+      ],
+      "justifications": {
+        "muscle-group.triceps": "The triceps control elbow flexion on the way down and extend the elbows to raise the bar."
+      },
+      "basis": "The triceps straighten the elbows to lift a straight bar while the upper arms stay relatively still.",
+      "assumptions": "The lifter lies on a bench. The bar lowers toward the head as the elbows bend.",
+      "limits": "The linked experiment used dumbbells. The straight bar proposal relies on elbow mechanics and keeps the triceps heads together.",
+      "sources": [
+        "variant_extension",
+        "upper",
+        "variant_triceps"
+      ],
+      "attention": "",
+      "name": "Skull Crusher (Barbell)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "A large change in upper arm position adds shoulder motion. A press back over the chest would change the movement being reviewed.",
+      "assessments": {
+        "muscle-group.triceps": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper",
+            "variant_triceps"
+          ],
+          "basis": "Resisted elbow extension is the main action. The relative contribution of each triceps head is uncertain."
+        }
+      }
+    },
+    "ex-single-arm-row-dumbbell": {
+      "label": "Single Arm Row (Dumbbell)",
+      "roles": [
+        {
+          "target_id": "muscle-group.lats",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "region.trapezius.middle",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "collection.rhomboids",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "region.deltoid.posterior",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.biceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle.brachioradialis",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.rotator_cuff",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "collection.wrist_extensors",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "muscle-group.lats": "The lats pull the upper arm back toward the side of the trunk.",
+        "region.trapezius.middle": "The middle trapezius draws the shoulder blade toward the spine.",
+        "collection.rhomboids": "The rhomboids help draw the shoulder blade back on the working side.",
+        "region.deltoid.posterior": "The rear deltoid helps the upper arm travel back.",
+        "muscle-group.biceps": "Biceps brachii and brachialis bend the elbow as the dumbbell rises.",
+        "muscle.brachioradialis": "Brachioradialis helps flex the elbow as the load rises.",
+        "muscle-group.rotator_cuff": "The rotator cuff helps steady the shoulder while the upper arm moves.",
+        "muscle-group.lower_back": "The spinal extensors help maintain the inclined torso.",
+        "muscle-group.obliques": "The obliques help limit torso rotation during the one-sided pull.",
+        "collection.wrist_extensors": "Wrist extensors help keep the hand aligned with the forearm during the grip."
+      },
+      "basis": "The moving arm draws a dumbbell toward the torso through shoulder extension, shoulder blade retraction and elbow flexion.",
+      "assumptions": "The torso stays inclined and steady. The elbow travels close to the side and the shoulder blade moves back during the pull.",
+      "limits": "The cited row study used a different setup. The single-arm version adds a variable demand for trunk control.",
+      "sources": [
+        "variant_row",
+        "upper",
+        "pull",
+        "back",
+        "elbow",
+        "trunk"
+      ],
+      "attention": "Check the upper back credit if the shoulder blade stays fixed or the elbow travels wide.",
+      "name": "Single Arm Row (Dumbbell)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "A hand or knee on a bench can reduce the effort needed to hold the torso. The working side receives the pulling roles.",
+      "assessments": {
+        "muscle-group.lats": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper",
+            "pull",
+            "variant_row"
+          ],
+          "basis": "Loaded shoulder extension supports direct credit with this elbow path."
+        },
+        "region.trapezius.middle": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "back",
+            "upper",
+            "pull"
+          ],
+          "basis": "Direct credit assumes the shoulder blade moves through the loaded pull."
+        },
+        "collection.rhomboids": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "upper",
+            "pull"
+          ],
+          "basis": "The proposal groups both rhomboids for resisted retraction. The path of the shoulder blade matters."
+        },
+        "region.deltoid.posterior": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "variant_row"
+          ],
+          "basis": "A tucked elbow supports an assisting role. A wider path could increase the demand."
+        },
+        "muscle-group.biceps": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper",
+            "pull"
+          ],
+          "basis": "The elbow flexors assist the shoulder and upper back in the pull."
+        },
+        "muscle.brachioradialis": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "elbow"
+          ],
+          "basis": "Grip and elbow angle can change its contribution. Indirect credit is a conservative estimate."
+        },
+        "muscle-group.rotator_cuff": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper"
+          ],
+          "basis": "Maintaining shoulder position counts as support."
+        },
+        "muscle-group.lower_back": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back"
+          ],
+          "basis": "Support from a bench can reduce the load on the trunk."
+        },
+        "muscle-group.obliques": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "trunk"
+          ],
+          "basis": "The degree of bracing varies with stance and external support."
+        },
+        "collection.wrist_extensors": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper"
+          ],
+          "basis": "The wrist holds a steady angle throughout the repetition."
+        }
+      }
+    },
+    "ex-overhead-press-cable": {
+      "label": "Overhead Press (Cable)",
+      "roles": [
+        {
+          "target_id": "region.deltoid.anterior",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "region.deltoid.lateral",
+          "role": "direct",
+          "volume": "direct"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "region.trapezius.upper",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "region.trapezius.lower",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle.supraspinatus",
+          "role": "assisting",
+          "volume": "indirect"
+        },
+        {
+          "target_id": "muscle.infraspinatus",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.teres_minor",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.subscapularis",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "region.deltoid.anterior": "The front deltoid raises the upper arm forward against cable resistance.",
+        "region.deltoid.lateral": "The side deltoid raises the upper arm out from the torso.",
+        "muscle-group.triceps": "The triceps straighten the elbows to finish the press.",
+        "muscle-group.serratus": "Serratus anterior helps turn the shoulder blade upward as the hand rises.",
+        "region.trapezius.upper": "The upper trapezius contributes to lifting the shoulder girdle as the arm rises.",
+        "region.trapezius.lower": "The lower trapezius assists upward rotation of the shoulder blade during the press.",
+        "muscle.supraspinatus": "Supraspinatus assists the deltoid in lifting the upper arm away from the body.",
+        "muscle.infraspinatus": "Infraspinatus helps control upper arm rotation as the handle rises.",
+        "muscle.teres_minor": "Teres minor assists rotational control of the upper arm.",
+        "muscle.subscapularis": "Subscapularis helps steady the front of the shoulder during elevation."
+      },
+      "basis": "The deltoids raise the upper arm while the triceps straighten the elbow and the shoulder blade rotates upward.",
+      "assumptions": "Resistance comes from below. The press travels overhead with the elbows out and slightly forward. There is no leg drive.",
+      "limits": "The shoulder research informs the joint actions. Individual cable angles and arm paths can change the relative demand on the deltoid regions.",
+      "sources": [
+        "variant_press",
+        "upper",
+        "shoulder",
+        "variant_scapula",
+        "back"
+      ],
+      "attention": "Review the side deltoid role if the upper arms stay directly in front throughout the press.",
+      "name": "Overhead Press (Cable)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "A single handle and a two-handed bar can both follow this path. The proposal leaves trunk and leg credit open because stance and support vary.",
+      "assessments": {
+        "region.deltoid.anterior": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper",
+            "shoulder",
+            "variant_press"
+          ],
+          "basis": "Shoulder elevation with the elbow slightly forward supports direct credit."
+        },
+        "region.deltoid.lateral": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "shoulder",
+            "variant_press"
+          ],
+          "basis": "Direct credit assumes a substantial outward component to the press."
+        },
+        "muscle-group.triceps": {
+          "anatomy": "high",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper",
+            "variant_press"
+          ],
+          "basis": "Elbow extension assists the main shoulder action."
+        },
+        "muscle-group.serratus": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "variant_scapula"
+          ],
+          "basis": "Active arm elevation supports an assisting role. The study did not measure cable set credit."
+        },
+        "region.trapezius.upper": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "variant_scapula"
+          ],
+          "basis": "Its contribution to upward rotation is shared with other muscles."
+        },
+        "region.trapezius.lower": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "variant_scapula"
+          ],
+          "basis": "Arm elevation studies support participation. The individual effort depends on shoulder motion."
+        },
+        "muscle.supraspinatus": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper"
+          ],
+          "basis": "The size of this contribution depends on arm path and range."
+        },
+        "muscle.infraspinatus": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper"
+          ],
+          "basis": "The assumed press has no separate resisted outward rotation."
+        },
+        "muscle.teres_minor": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper"
+          ],
+          "basis": "Rotational control is recorded without extra set credit."
+        },
+        "muscle.subscapularis": {
+          "anatomy": "moderate",
+          "accounting": "moderate",
+          "evidence_ids": [
+            "upper"
+          ],
+          "basis": "The assumed press has no separate resisted inward rotation."
+        }
+      }
+    }
+  }
+}

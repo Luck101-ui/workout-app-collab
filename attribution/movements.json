@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "families": [
     {
       "id": "press",
@@ -141,6 +141,22 @@
     {
       "id": "shoulder_extension",
       "label": "Pullover / straight-arm pulldown"
+    },
+    {
+      "id": "jump",
+      "label": "Jump"
+    },
+    {
+      "id": "hip_external_rotation",
+      "label": "Hip external rotation"
+    },
+    {
+      "id": "hip_extension",
+      "label": "Hip extension"
+    },
+    {
+      "id": "ankle_dorsiflexion",
+      "label": "Ankle dorsiflexion"
     }
   ]
 }

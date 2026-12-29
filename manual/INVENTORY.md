@@ -251,37 +251,37 @@ This source review inventories static control identities, including reusable hel
 | `action.library-select-all` | covered | [action.library-select-all](entries/action.library-select-all.md) | `static/app.js:1536`, `static/app.js:2062` |
 | `action.library-toggle-performed` | covered | [action.library-toggle-performed](entries/action.library-toggle-performed.md) | `static/app.js:1107`, `static/app.js:2122` |
 | `action.manual-timer` | covered | [action.manual-timer](entries/action.manual-timer.md) | `static/app.js:1630`, `static/app.js:2171` |
-| `action.mapping-accept` | covered | [action.mapping-accept](entries/action.mapping-accept.md) | `static/mapping-ui.js:301`, `static/mapping-ui.js:409` |
-| `action.mapping-all` | covered | [action.mapping-all](entries/action.mapping-all.md) | `static/mapping-ui.js:142`, `static/mapping-ui.js:372` |
-| `action.mapping-default` | covered | [action.mapping-default](entries/action.mapping-default.md) | `static/mapping-ui.js:271`, `static/mapping-ui.js:299`, `static/mapping-ui.js:402` |
-| `action.mapping-defer` | covered | [action.mapping-defer](entries/action.mapping-defer.md) | `static/mapping-ui.js:301`, `static/mapping-ui.js:409` |
-| `action.mapping-edit` | covered | [action.mapping-edit](entries/action.mapping-edit.md) | `static/mapping-ui.js:299`, `static/mapping-ui.js:408` |
-| `action.mapping-forward` | covered | [action.mapping-forward](entries/action.mapping-forward.md) | `static/mapping-ui.js:208`, `static/mapping-ui.js:379` |
-| `action.mapping-home` | covered | [action.mapping-home](entries/action.mapping-home.md) | `static/mapping-ui.js:360` |
-| `action.mapping-layer` | covered | [action.mapping-layer](entries/action.mapping-layer.md) | `static/mapping-ui.js:257`, `static/mapping-ui.js:287`, `static/mapping-ui.js:299`, `static/mapping-ui.js:397` |
-| `action.mapping-library` | covered | [action.mapping-library](entries/action.mapping-library.md) | `static/mapping-ui.js:112`, `static/mapping-ui.js:363`, `static/mapping-ui.js:368`, `static/mapping-ui.js:65` |
-| `action.mapping-next` | covered | [action.mapping-next](entries/action.mapping-next.md) | `static/mapping-ui.js:146`, `static/mapping-ui.js:374`, `static/mapping-ui.js:375` |
-| `action.mapping-open` | covered | [action.mapping-open](entries/action.mapping-open.md) | `static/app.js:1920`, `static/mapping-ui.js:374`, `static/mapping-ui.js:86` |
-| `action.mapping-period` | covered | [action.mapping-period](entries/action.mapping-period.md) | `static/mapping-ui.js:311`, `static/mapping-ui.js:412` |
-| `action.mapping-portions` | covered | [action.mapping-portions](entries/action.mapping-portions.md) | `static/mapping-ui.js:222`, `static/mapping-ui.js:398` |
-| `action.mapping-preview-update` | covered | [action.mapping-preview-update](entries/action.mapping-preview-update.md) | `static/mapping-ui.js:299`, `static/mapping-ui.js:400` |
-| `action.mapping-previous` | covered | [action.mapping-previous](entries/action.mapping-previous.md) | `static/mapping-ui.js:208`, `static/mapping-ui.js:379` |
-| `action.mapping-remove` | covered | [action.mapping-remove](entries/action.mapping-remove.md) | `static/mapping-ui.js:261`, `static/mapping-ui.js:391` |
-| `action.mapping-reset` | covered | [action.mapping-reset](entries/action.mapping-reset.md) | `static/mapping-ui.js:310`, `static/mapping-ui.js:380` |
-| `action.mapping-reset-cancel` | self-evident | [action.mapping-reset-cancel](entries/action.mapping-reset-cancel.md) | `static/mapping-ui.js:209`, `static/mapping-ui.js:381` |
-| `action.mapping-reset-confirm` | covered | [action.mapping-reset-confirm](entries/action.mapping-reset-confirm.md) | `static/mapping-ui.js:209`, `static/mapping-ui.js:382` |
-| `action.mapping-restore` | covered | [action.mapping-restore](entries/action.mapping-restore.md) | `static/mapping-ui.js:299`, `static/mapping-ui.js:414` |
-| `action.mapping-review` | covered | [action.mapping-review](entries/action.mapping-review.md) | `static/app.js:893`, `static/mapping-ui.js:127`, `static/mapping-ui.js:362` |
-| `action.mapping-review-volume` | covered | [action.mapping-review-volume](entries/action.mapping-review-volume.md) | `static/mapping-ui.js:311`, `static/mapping-ui.js:413` |
-| `action.mapping-row` | covered | [action.mapping-row](entries/action.mapping-row.md) | `static/mapping-ui.js:256`, `static/mapping-ui.js:270`, `static/mapping-ui.js:299`, `static/mapping-ui.js:384` |
-| `action.mapping-rules` | covered | [action.mapping-rules](entries/action.mapping-rules.md) | `static/mapping-ui.js:148`, `static/mapping-ui.js:411` |
-| `action.mapping-session` | covered | [action.mapping-session](entries/action.mapping-session.md) | `static/mapping-ui.js:317`, `static/mapping-ui.js:371` |
-| `action.mapping-tab` | covered | [action.mapping-tab](entries/action.mapping-tab.md) | `static/mapping-ui.js:138`, `static/mapping-ui.js:373` |
-| `action.mapping-undo` | covered | [action.mapping-undo](entries/action.mapping-undo.md) | `static/mapping-ui.js:149`, `static/mapping-ui.js:301`, `static/mapping-ui.js:410` |
-| `action.mapping-unspecified` | covered | [action.mapping-unspecified](entries/action.mapping-unspecified.md) | `static/mapping-ui.js:222`, `static/mapping-ui.js:399` |
-| `action.mapping-use-update` | covered | [action.mapping-use-update](entries/action.mapping-use-update.md) | `static/mapping-ui.js:294`, `static/mapping-ui.js:401` |
-| `action.mapping-why` | covered | [action.mapping-why](entries/action.mapping-why.md) | `static/mapping-ui.js:254`, `static/mapping-ui.js:383` |
-| `action.mapping-workout` | covered | [action.mapping-workout](entries/action.mapping-workout.md) | `static/mapping-ui.js:315`, `static/mapping-ui.js:361` |
+| `action.mapping-accept` | covered | [action.mapping-accept](entries/action.mapping-accept.md) | `static/mapping-ui.js:301`, `static/mapping-ui.js:411` |
+| `action.mapping-all` | covered | [action.mapping-all](entries/action.mapping-all.md) | `static/mapping-ui.js:142`, `static/mapping-ui.js:374` |
+| `action.mapping-default` | covered | [action.mapping-default](entries/action.mapping-default.md) | `static/mapping-ui.js:271`, `static/mapping-ui.js:299`, `static/mapping-ui.js:404` |
+| `action.mapping-defer` | covered | [action.mapping-defer](entries/action.mapping-defer.md) | `static/mapping-ui.js:301`, `static/mapping-ui.js:411` |
+| `action.mapping-edit` | covered | [action.mapping-edit](entries/action.mapping-edit.md) | `static/mapping-ui.js:299`, `static/mapping-ui.js:410` |
+| `action.mapping-forward` | covered | [action.mapping-forward](entries/action.mapping-forward.md) | `static/mapping-ui.js:208`, `static/mapping-ui.js:381` |
+| `action.mapping-home` | covered | [action.mapping-home](entries/action.mapping-home.md) | `static/mapping-ui.js:362` |
+| `action.mapping-layer` | covered | [action.mapping-layer](entries/action.mapping-layer.md) | `static/mapping-ui.js:257`, `static/mapping-ui.js:287`, `static/mapping-ui.js:299`, `static/mapping-ui.js:399` |
+| `action.mapping-library` | covered | [action.mapping-library](entries/action.mapping-library.md) | `static/mapping-ui.js:112`, `static/mapping-ui.js:365`, `static/mapping-ui.js:370`, `static/mapping-ui.js:65` |
+| `action.mapping-next` | covered | [action.mapping-next](entries/action.mapping-next.md) | `static/mapping-ui.js:146`, `static/mapping-ui.js:376`, `static/mapping-ui.js:377` |
+| `action.mapping-open` | covered | [action.mapping-open](entries/action.mapping-open.md) | `static/app.js:1920`, `static/mapping-ui.js:376`, `static/mapping-ui.js:86` |
+| `action.mapping-period` | covered | [action.mapping-period](entries/action.mapping-period.md) | `static/mapping-ui.js:311`, `static/mapping-ui.js:414` |
+| `action.mapping-portions` | covered | [action.mapping-portions](entries/action.mapping-portions.md) | `static/mapping-ui.js:222`, `static/mapping-ui.js:400` |
+| `action.mapping-preview-update` | covered | [action.mapping-preview-update](entries/action.mapping-preview-update.md) | `static/mapping-ui.js:299`, `static/mapping-ui.js:402` |
+| `action.mapping-previous` | covered | [action.mapping-previous](entries/action.mapping-previous.md) | `static/mapping-ui.js:208`, `static/mapping-ui.js:381` |
+| `action.mapping-remove` | covered | [action.mapping-remove](entries/action.mapping-remove.md) | `static/mapping-ui.js:261`, `static/mapping-ui.js:393` |
+| `action.mapping-reset` | covered | [action.mapping-reset](entries/action.mapping-reset.md) | `static/mapping-ui.js:310`, `static/mapping-ui.js:382` |
+| `action.mapping-reset-cancel` | self-evident | [action.mapping-reset-cancel](entries/action.mapping-reset-cancel.md) | `static/mapping-ui.js:209`, `static/mapping-ui.js:383` |
+| `action.mapping-reset-confirm` | covered | [action.mapping-reset-confirm](entries/action.mapping-reset-confirm.md) | `static/mapping-ui.js:209`, `static/mapping-ui.js:384` |
+| `action.mapping-restore` | covered | [action.mapping-restore](entries/action.mapping-restore.md) | `static/mapping-ui.js:299`, `static/mapping-ui.js:416` |
+| `action.mapping-review` | covered | [action.mapping-review](entries/action.mapping-review.md) | `static/app.js:893`, `static/mapping-ui.js:127`, `static/mapping-ui.js:364` |
+| `action.mapping-review-volume` | covered | [action.mapping-review-volume](entries/action.mapping-review-volume.md) | `static/mapping-ui.js:311`, `static/mapping-ui.js:415` |
+| `action.mapping-row` | covered | [action.mapping-row](entries/action.mapping-row.md) | `static/mapping-ui.js:256`, `static/mapping-ui.js:270`, `static/mapping-ui.js:299`, `static/mapping-ui.js:386` |
+| `action.mapping-rules` | covered | [action.mapping-rules](entries/action.mapping-rules.md) | `static/mapping-ui.js:148`, `static/mapping-ui.js:413` |
+| `action.mapping-session` | covered | [action.mapping-session](entries/action.mapping-session.md) | `static/mapping-ui.js:317`, `static/mapping-ui.js:373` |
+| `action.mapping-tab` | covered | [action.mapping-tab](entries/action.mapping-tab.md) | `static/mapping-ui.js:138`, `static/mapping-ui.js:375` |
+| `action.mapping-undo` | covered | [action.mapping-undo](entries/action.mapping-undo.md) | `static/mapping-ui.js:149`, `static/mapping-ui.js:301`, `static/mapping-ui.js:412` |
+| `action.mapping-unspecified` | covered | [action.mapping-unspecified](entries/action.mapping-unspecified.md) | `static/mapping-ui.js:222`, `static/mapping-ui.js:401` |
+| `action.mapping-use-update` | covered | [action.mapping-use-update](entries/action.mapping-use-update.md) | `static/mapping-ui.js:294`, `static/mapping-ui.js:403` |
+| `action.mapping-why` | covered | [action.mapping-why](entries/action.mapping-why.md) | `static/mapping-ui.js:254`, `static/mapping-ui.js:385` |
+| `action.mapping-workout` | covered | [action.mapping-workout](entries/action.mapping-workout.md) | `static/mapping-ui.js:315`, `static/mapping-ui.js:363` |
 | `action.minimize-editor` | covered | [action.minimize-editor](entries/action.minimize-editor.md) | `static/app.js:1318`, `static/app.js:1863`, `static/app.js:2090` |
 | `action.move-exercise-down` | self-evident | [action.move-exercise-down](entries/action.move-exercise-down.md) | `static/app.js:2149` |
 | `action.move-exercise-up` | self-evident | [action.move-exercise-up](entries/action.move-exercise-up.md) | `static/app.js:2148` |
@@ -388,7 +388,7 @@ This source review inventories static control identities, including reusable hel
 | `action.rest-options` | covered | [action.rest-options](entries/action.rest-options.md) | `static/app.js:1337`, `static/app.js:2144` |
 | `action.rest-preset` | covered | [action.rest-preset](entries/action.rest-preset.md) | `static/app.js:1629`, `static/app.js:2145` |
 | `action.resume` | self-evident | [action.resume](entries/action.resume.md) | `static/app.js:1623`, `static/app.js:2088`, `static/app.js:797` |
-| `action.review-attributions` | covered | [action.review-attributions](entries/action.review-attributions.md) | `static/anatomy/viewer.js:62`, `static/app.js:1602`, `static/app.js:2128`, `static/mapping-ui.js:360` |
+| `action.review-attributions` | covered | [action.review-attributions](entries/action.review-attributions.md) | `static/anatomy/viewer.js:62`, `static/app.js:1602`, `static/app.js:2128`, `static/mapping-ui.js:362` |
 | `action.save-as-template` | covered | [action.save-as-template](entries/action.save-as-template.md) | `static/app.js:2109` |
 | `action.save-editor` | covered | [action.save-editor](entries/action.save-editor.md) | `static/app.js:1318`, `static/app.js:1863`, `static/app.js:2091` |
 | `action.save-superset` | covered | [action.save-superset](entries/action.save-superset.md) | `static/app.js:1631`, `static/app.js:2147` |

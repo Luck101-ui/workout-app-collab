@@ -8,7 +8,13 @@ test('disciplines overlap independently of equipment, movement and muscle guidan
 });
 test('competition movements and assistance have distinct, editable classifications',()=>{
  assert(D.matches(exercise('ex-snatch'),'olympic_weightlifting','competition'));assert(D.matches(exercise('ex-clean-and-jerk'),'olympic_weightlifting','competition'));assert(D.matches(exercise('ex-clean'),'olympic_weightlifting','assistance'));assert(!D.matches(exercise('ex-front-squat'),'olympic_weightlifting','competition'));
- assert.equal(M.proposal(exercise('ex-snatch')),null);assert.equal(M.proposal(exercise('ex-clean-and-jerk')),null);
+ for(const id of ['ex-snatch','ex-clean-and-jerk']){
+   const lift=exercise(id), independent={...lift,disciplines:[],discipline_roles:{}};
+   assert(D.matches(independent,'unclassified'));
+   assert.equal(M.proposal(lift).reference.id,id);
+   assert.deepEqual(M.proposal(independent),M.proposal(lift));
+   assert.ok(M.proposal(lift).roles.every(role=>role.volume==='none'));
+ }
 });
 test('explicit unassigned, override and return to defaults remain distinct',()=>{
  const bench=exercise('ex-bench-press-barbell');assert(D.matches({...bench,disciplines:[]},'unclassified'));assert(!D.matches({...bench,disciplines:[]},'powerlifting'));

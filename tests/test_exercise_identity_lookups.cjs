@@ -120,7 +120,7 @@ test('all prior titles retain their review links and the current guidance parent
   }
  }
  const originalRows=seed.filter(e=>!identity.missingAdditions([]).some(a=>a.id===e.id));
- assert.equal(originalRows.filter(e=>C.movement(e).id).length,326);
- assert.equal(originalRows.filter(e=>G.proposal(e)?.roles?.length).length,338);
+ assert.equal(originalRows.filter(e=>C.movement(e).id).length,347);
+ assert.equal(originalRows.filter(e=>G.proposal(e)?.roles?.length).length,344);
  assert.equal(originalRows.filter(e=>C.proposal(e)).length,104);
 });

@@ -376,7 +376,8 @@
       "classes": [],
       "tests": [
         "tests/test_anatomy_browser.cjs",
-        "tests/test_mapping_workspace_browser.cjs"
+        "tests/test_mapping_workspace_browser.cjs",
+        "tests/test_guidance_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },

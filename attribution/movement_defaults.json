@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "basis": "Editable movement suggestions keyed by supplied ID and verified current or historical name. No muscle attribution inferred.",
   "exercises": {
     "ex-ab-wheel": {
@@ -1337,6 +1337,90 @@
     "ex-overhead-press-cable": {
       "name": "Overhead Press (Cable)",
       "family": "press"
+    },
+    "ex-back-extension": {
+      "name": "Back Extension",
+      "family": "hip_hinge"
+    },
+    "ex-box-jump": {
+      "name": "Box Jump",
+      "family": "jump"
+    },
+    "ex-burpee": {
+      "name": "Burpee",
+      "family": "combined"
+    },
+    "ex-cable-lift": {
+      "name": "Cable Lift",
+      "family": "trunk_rotation"
+    },
+    "ex-clamshell-resistance-band": {
+      "name": "Clamshell (Resistance Band)",
+      "family": "hip_external_rotation"
+    },
+    "ex-face-pull": {
+      "name": "Face Pull (Cable)",
+      "family": "row"
+    },
+    "ex-face-pull-resistance-band": {
+      "name": "Face Pull (Resistance Band)",
+      "family": "row"
+    },
+    "ex-flutter-kick": {
+      "name": "Flutter Kick",
+      "family": "hip_flexion"
+    },
+    "ex-glute-kickback-cable": {
+      "name": "Glute Kickback (Cable)",
+      "family": "hip_extension"
+    },
+    "ex-glute-kickback-machine": {
+      "name": "Glute Kickback (Machine)",
+      "family": "hip_extension"
+    },
+    "ex-hanging-windshield-wiper": {
+      "name": "Hanging Windshield Wiper",
+      "family": "trunk_rotation"
+    },
+    "ex-heel-touch": {
+      "name": "Heel Touch",
+      "family": "trunk_lateral_flexion"
+    },
+    "ex-jm-press": {
+      "name": "JM Press (Barbell)",
+      "family": "combined"
+    },
+    "ex-kettlebell-swing": {
+      "name": "Kettlebell Swing",
+      "family": "hip_hinge"
+    },
+    "ex-l-sit": {
+      "name": "L Sit",
+      "family": "trunk_hold"
+    },
+    "ex-lateral-band-walk": {
+      "name": "Lateral Band Walk",
+      "family": "hip_abduction"
+    },
+    "ex-mountain-climber": {
+      "name": "Mountain Climber",
+      "family": "combined"
+    },
+    "ex-single-arm-kettlebell-swing": {
+      "name": "Single Arm Kettlebell Swing",
+      "family": "hip_hinge"
+    },
+    "ex-thruster-dumbbell": {
+      "name": "Thruster (Dumbbell)",
+      "family": "combined"
+    },
+    "ex-tibialis-raise": {
+      "name": "Tibialis Raise",
+      "family": "ankle_dorsiflexion"
+    },
+    "ex-v-up": {
+      "name": "V Up",
+      "family": "combined"
     }
   }
 }

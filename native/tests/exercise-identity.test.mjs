@@ -51,7 +51,7 @@ function parity(state){
     assert.deepEqual(Planner.rolesInfo(e),Planner.rolesInfo(source),e.id);
     if(source.muscle_roles)entries+=Planner.rolesInfo(e).roles.length;
   }
-  assert.equal(suggestions,334);
+  assert.equal(suggestions,355);
   assert.equal(entries,531);
   assert.equal(state.exercises.filter(e=>e.muscle_attribution).length,10);
 }
@@ -268,4 +268,32 @@ test('a legacy backup on a fresh profile restores missing additions without rena
   assert.equal(get(restored,'ex-lunge-barbell').version,null);
   assert.equal(restored.outbox.length,0);
   assert.ok((await repo.integrity()).ok);
+});
+
+test('supplemental evidence, proposed anatomy and explicit movement keys round-trip independently',async t=>{
+  const Mapping=(await import('../../frontend/static/mapping.js')).default;
+  const repo=await open(t);
+  const ids=['ex-clean','ex-romanian-deadlift-cable','ex-preacher-curl-barbell'];
+  const motions=['ex-box-jump','ex-clamshell-resistance-band','ex-glute-kickback-cable','ex-tibialis-raise'];
+  await repo.transact(s=>{
+    for(const id of ids){
+      const e=get(s,id);
+      Object.assign(e,Mapping.change(e,null,Mapping.draft(e),id==='ex-clean'));
+    }
+    for(const id of motions){
+      const e=get(s,id);
+      e.movement_family=Classification.movement(e).id;
+    }
+  });
+  const state=await new Repository(repo.driver).init();
+  for(const id of ids){
+    const e=get(state,id);
+    const a=id==='ex-clean'?e.mapping_review.draft:e.muscle_attribution;
+    assert.equal(a.group_status,id==='ex-clean'?'proposed':'reviewed');
+    assert.equal(a.anatomy.status,'proposed');
+    assert.deepEqual(a.basis_proposal,{id,version:'3.1.0'});
+    assert.deepEqual(a.anatomy.basis_proposal,a.basis_proposal);
+    assert.equal(Mapping.evidence(a,e).name,e.name);
+  }
+  assert.deepEqual(motions.map(id=>get(state,id).movement_family),['jump','hip_external_rotation','hip_extension','ankle_dorsiflexion']);
 });

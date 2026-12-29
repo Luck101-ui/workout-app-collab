@@ -1,0 +1,1032 @@
+{
+  "sources": {
+    "olympic_iwf": {
+      "label": "IWF · Competition lifts",
+      "url": "https://iwf.sport/weightlifting_/the-two-lifts/",
+      "kind": "Competition rules",
+      "summary": "The snatch finishes overhead in one movement. The clean and jerk has a shoulder reception and a separate drive to overhead."
+    },
+    "olympic_phases": {
+      "label": "NSCA · Weightlifting for sports performance",
+      "url": "https://www.nsca.com/globalassets/about/position-statements/weighlifting-for-sports-performance.pdf",
+      "kind": "Position statement",
+      "summary": "The phase descriptions on page 1172 cover the pull, catch and recovery, including the dip and drive in a split jerk."
+    },
+    "olympic_comparison": {
+      "label": "Clean and snatch in elite lifters",
+      "url": "https://doi.org/10.1016/j.jbiomech.2025.113106",
+      "kind": "Kinematics, force and surface EMG",
+      "summary": "Ten athletes lifted at 80% of competition maximum. Bar path and lower limb muscle activity differed by lift and phase."
+    },
+    "olympic_clean_pull": {
+      "label": "Pulling effort in clean variations",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29517412/",
+      "kind": "Joint work",
+      "summary": "In eight trained lifters, effort and intended catch height affected knee extensor work during the second pull."
+    },
+    "olympic_clean_catch": {
+      "label": "Receiving a clean or power clean",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23442272/",
+      "kind": "Joint mechanics",
+      "summary": "The full clean involved greater knee flexion and lower limb work during reception than the power clean in this comparison."
+    },
+    "olympic_power_clean": {
+      "label": "Muscle activity under different power clean loads",
+      "url": "https://www.research.ed.ac.uk/en/publications/muscle-activation-under-different-loading-conditions-during-the-p/",
+      "kind": "Surface EMG",
+      "summary": "Eight experienced lifters performed power cleans at three loads. Recorded calf, thigh and back muscle activity varied with load."
+    },
+    "olympic_shrug": {
+      "label": "Upper trapezius activity during power cleans",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31453932/",
+      "kind": "Kinematics and surface EMG",
+      "summary": "Scapular control in the early pull and shoulder elevation in the second pull differed across loads in trained lifters."
+    },
+    "olympic_snatch_pull": {
+      "label": "Lower limb coordination in the snatch",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31221023/",
+      "kind": "Kinematics",
+      "summary": "Twenty elite lifters performed snatches under three loads. Knee and hip extension occurred at different points in the second pull."
+    },
+    "olympic_power_snatch": {
+      "label": "Joint torques during power snatches",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28933236/",
+      "kind": "Joint kinetics",
+      "summary": "In ten experienced lifters at 60% of maximum, hip torque was associated with whole body power. The study assessed joint actions."
+    },
+    "olympic_jerk": {
+      "label": "Lower limb joint moments in the jerk",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22362089/",
+      "kind": "Joint kinetics",
+      "summary": "The jerk showed a knee dominant pattern of peak joint moments. Hip contribution depends on the technique and phase."
+    },
+    "olympic_trunk": {
+      "label": "Trunk activity in the clean and jerk",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26618060/",
+      "kind": "Surface EMG",
+      "summary": "A comparison of implements at the same load included the barbell clean and jerk and measured lumbar, oblique and shoulder activity."
+    }
+  },
+  "exercises": {
+    "ex-clean": {
+      "label": "Clean (Barbell)",
+      "roles": [
+        {
+          "target_id": "collection.vasti",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.gluteus_maximus",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.gastrocnemius",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "region.trapezius.upper",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "collection.vasti": "The vasti extend the knees in the pull, control knee bend on reception and straighten the legs during recovery.",
+        "muscle.gluteus_maximus": "Gluteus maximus extends the hips in the pull and helps the lifter stand from the front squat.",
+        "muscle.gastrocnemius": "The calf assists the final push through the ankle as the lifter accelerates the bar.",
+        "muscle-group.hamstrings": "The hamstrings can assist hip extension during the pull, with their contribution changing as the knees straighten.",
+        "region.trapezius.upper": "The upper traps help control the shoulder blades early in the pull and elevate them as the bar accelerates.",
+        "muscle-group.lower_back": "The back extensors help control trunk flexion as the bar rises and settles on the shoulders.",
+        "muscle-group.abdominals": "Abdominal bracing helps keep the trunk steady as the bar rises and settles on the shoulders."
+      },
+      "basis": "The pull accelerates the bar. A deep front rack catch then requires the legs to absorb the load and stand up.",
+      "assumptions": "Barbell from the floor, caught in a front squat and recovered to standing. The rep ends at the shoulders.",
+      "limits": "This proposal records involvement only for technical lifting. Joint work and muscle activity vary with effort and catch depth. Review set credit if the squat recovery is a limiting strength effort.",
+      "sources": [
+        "olympic_phases",
+        "olympic_iwf",
+        "lower",
+        "olympic_clean_pull",
+        "olympic_clean_catch",
+        "olympic_comparison",
+        "back",
+        "olympic_shrug",
+        "trunk"
+      ],
+      "attention": "",
+      "name": "Clean (Barbell)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "A deeper catch adds a longer squat recovery. Use Power Clean for a high catch.",
+      "assessments": {
+        "collection.vasti": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_clean_pull",
+            "olympic_clean_catch"
+          ],
+          "basis": "Knee extension supports a role for the vasti. Work per rep varies with the pull and catch."
+        },
+        "muscle.gluteus_maximus": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_comparison",
+            "olympic_phases"
+          ],
+          "basis": "Hip motion and measured gluteal activity support participation. The relative effort of pull and recovery varies."
+        },
+        "muscle.gastrocnemius": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_comparison",
+            "olympic_phases"
+          ],
+          "basis": "Ankle action supports participation. Soleus is outside this catalogue, so the calf contribution cannot be fully represented."
+        },
+        "muscle-group.hamstrings": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_comparison"
+          ],
+          "basis": "The comparison measured biceps femoris activity. Other hamstring contributions remain uncertain."
+        },
+        "region.trapezius.upper": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_shrug"
+          ],
+          "basis": "This assignment extends observations from power cleans to the shared pulling action."
+        },
+        "muscle-group.lower_back": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases"
+          ],
+          "basis": "The load creates a demand for trunk support. The effort depends on posture and bar position."
+        },
+        "muscle-group.abdominals": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "trunk",
+            "olympic_phases"
+          ],
+          "basis": "This is a postural inference. The lift description gives no measure of abdominal effort."
+        }
+      }
+    },
+    "ex-power-clean": {
+      "label": "Power Clean (Barbell)",
+      "roles": [
+        {
+          "target_id": "collection.vasti",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.gluteus_maximus",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.gastrocnemius",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "region.trapezius.upper",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "collection.vasti": "The vasti extend the knees to drive the bar upward and control the shorter bend on reception.",
+        "muscle.gluteus_maximus": "Gluteus maximus extends the hips as the lifter drives the bar high enough for a partial squat catch.",
+        "muscle.gastrocnemius": "The calf assists the final push through the ankle as the lifter accelerates the bar.",
+        "region.trapezius.upper": "The upper traps help control the shoulder blades early in the pull and elevate them as the bar accelerates.",
+        "muscle-group.lower_back": "The back extensors help control trunk flexion during the pull and high catch.",
+        "muscle-group.abdominals": "Abdominal bracing helps keep the trunk steady during the pull and high catch."
+      },
+      "basis": "Receiving the bar high shortens the squat recovery. A forceful pull can still demand substantial knee and hip extension.",
+      "assumptions": "Barbell from the floor, caught at the shoulders in a partial squat above parallel.",
+      "limits": "Involvement only suits the assumed power practice. A high catch alone cannot establish how challenging the pull was or how many muscle building sets to count.",
+      "sources": [
+        "olympic_phases",
+        "olympic_iwf",
+        "lower",
+        "olympic_clean_pull",
+        "olympic_clean_catch",
+        "olympic_power_clean",
+        "back",
+        "olympic_shrug",
+        "trunk"
+      ],
+      "attention": "",
+      "name": "Power Clean (Barbell)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "Review the height of the catch. A full front squat recovery belongs with the Clean entry.",
+      "assessments": {
+        "collection.vasti": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_clean_pull",
+            "olympic_clean_catch",
+            "olympic_power_clean"
+          ],
+          "basis": "Knee extension supports a role for the vasti. Work per rep varies with the pull and catch."
+        },
+        "muscle.gluteus_maximus": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_phases",
+            "olympic_clean_pull"
+          ],
+          "basis": "The extended hip drives the pull. Joint work cannot separate the contribution of individual hip extensors."
+        },
+        "muscle.gastrocnemius": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_power_clean",
+            "olympic_phases"
+          ],
+          "basis": "Ankle action supports participation. Soleus is outside this catalogue, so the calf contribution cannot be fully represented."
+        },
+        "region.trapezius.upper": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_shrug"
+          ],
+          "basis": "Power clean recordings show that upper trapezius activity changes with phase and load."
+        },
+        "muscle-group.lower_back": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_power_clean"
+          ],
+          "basis": "The load creates a demand for trunk support. The effort depends on posture and bar position."
+        },
+        "muscle-group.abdominals": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "trunk",
+            "olympic_phases"
+          ],
+          "basis": "This is a postural inference. The lift description gives no measure of abdominal effort."
+        }
+      }
+    },
+    "ex-snatch": {
+      "label": "Snatch (Barbell)",
+      "roles": [
+        {
+          "target_id": "collection.vasti",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.gluteus_maximus",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.gastrocnemius",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "region.trapezius.upper",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "collection.vasti": "The vasti extend the knees during the pull and the rise from the overhead squat.",
+        "muscle.gluteus_maximus": "Gluteus maximus extends the hips during the second pull and again as the lifter stands from the catch.",
+        "muscle.gastrocnemius": "The calf assists the final push through the ankle as the lifter accelerates the bar.",
+        "muscle-group.hamstrings": "The hamstrings can assist hip extension as the bar passes the thighs.",
+        "muscle-group.deltoids": "The deltoids help maintain arm position through the deep overhead catch and rise.",
+        "muscle-group.triceps": "The triceps help hold the elbows extended as the lifter receives and steadies the bar overhead.",
+        "muscle-group.serratus": "Serratus anterior helps maintain the upward rotation of the shoulder blade while the arm supports the bar.",
+        "region.trapezius.upper": "The upper traps assist shoulder blade elevation and upward rotation as the bar moves to overhead.",
+        "muscle-group.lower_back": "The back extensors help control trunk flexion during the pull and overhead squat recovery.",
+        "muscle-group.abdominals": "Abdominal bracing helps keep the trunk steady during the pull and overhead squat recovery."
+      },
+      "basis": "The legs accelerate the bar high enough for a turnover. The shoulders then steady the bar overhead while the lifter stands from a deep squat.",
+      "assumptions": "One continuous lift from the floor with a wide grip and a deep overhead squat catch.",
+      "limits": "Technical practice receives involvement only. How hard the pull, overhead support and squat recovery feel can differ within the same rep.",
+      "sources": [
+        "olympic_phases",
+        "olympic_iwf",
+        "lower",
+        "olympic_snatch_pull",
+        "olympic_comparison",
+        "upper",
+        "back",
+        "trunk"
+      ],
+      "attention": "",
+      "name": "Snatch (Barbell)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "The arms secure the overhead position through the recovery. Review Power Snatch for a higher catch.",
+      "assessments": {
+        "collection.vasti": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_snatch_pull",
+            "olympic_phases"
+          ],
+          "basis": "Knee extension supports a role for the vasti. Work per rep varies with the pull and catch."
+        },
+        "muscle.gluteus_maximus": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_snatch_pull",
+            "olympic_comparison"
+          ],
+          "basis": "Snatch kinematics support hip extension. Individual muscle work varies with technique."
+        },
+        "muscle.gastrocnemius": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_comparison",
+            "olympic_phases"
+          ],
+          "basis": "Ankle action supports participation. Soleus is outside this catalogue, so the calf contribution cannot be fully represented."
+        },
+        "muscle-group.hamstrings": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_snatch_pull",
+            "olympic_comparison"
+          ],
+          "basis": "Hip and knee motion affect the length of the hamstrings. Biceps femoris activity provides only a partial picture."
+        },
+        "muscle-group.deltoids": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "olympic_phases"
+          ],
+          "basis": "The overhead position supports a shoulder role. Grip and bar path affect the distribution among deltoid regions."
+        },
+        "muscle-group.triceps": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "olympic_iwf"
+          ],
+          "basis": "Elbow extension is part of overhead fixation. The lockout alone gives little information about pressing effort."
+        },
+        "muscle-group.serratus": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases"
+          ],
+          "basis": "The proposed role follows scapular anatomy. The joint position cannot identify individual muscle forces."
+        },
+        "region.trapezius.upper": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases"
+          ],
+          "basis": "The shoulder blades must accommodate the overhead position. No separate shrug set is assumed."
+        },
+        "muscle-group.lower_back": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases"
+          ],
+          "basis": "The load creates a demand for trunk support. The effort depends on posture and bar position."
+        },
+        "muscle-group.abdominals": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "trunk",
+            "olympic_phases"
+          ],
+          "basis": "This is a postural inference. The lift description gives no measure of abdominal effort."
+        }
+      }
+    },
+    "ex-power-snatch": {
+      "label": "Power Snatch (Barbell)",
+      "roles": [
+        {
+          "target_id": "collection.vasti",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.gluteus_maximus",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.gastrocnemius",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "region.trapezius.upper",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "collection.vasti": "The vasti help straighten the knees to accelerate the bar and control the partial squat catch.",
+        "muscle.gluteus_maximus": "Gluteus maximus contributes to the rapid hip extension that drives the bar toward the high catch.",
+        "muscle.gastrocnemius": "The calf assists the final push through the ankle as the lifter accelerates the bar.",
+        "muscle-group.deltoids": "The deltoids help maintain arm position in the high overhead catch.",
+        "muscle-group.triceps": "The triceps help hold the elbows extended as the lifter receives and steadies the bar overhead.",
+        "muscle-group.serratus": "Serratus anterior helps maintain the upward rotation of the shoulder blade while the arm supports the bar.",
+        "region.trapezius.upper": "The upper traps assist shoulder blade elevation and upward rotation as the bar moves to overhead.",
+        "muscle-group.lower_back": "The back extensors help control trunk flexion as the bar moves from the floor into the high catch.",
+        "muscle-group.abdominals": "Abdominal bracing helps keep the trunk steady as the bar moves from the floor into the high catch."
+      },
+      "basis": "The bar must reach a high overhead catch. Hip and knee extension drive the pull, followed by a short braking phase under the bar.",
+      "assumptions": "Wide grip barbell lift from the floor with the bar received overhead above parallel.",
+      "limits": "The proposal assumes power practice and records involvement only. The cited torque study used a submaximal load. Individual muscle effort can change at heavier loads.",
+      "sources": [
+        "olympic_phases",
+        "olympic_iwf",
+        "lower",
+        "olympic_power_snatch",
+        "upper",
+        "back",
+        "trunk"
+      ],
+      "attention": "",
+      "name": "Power Snatch (Barbell)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "A shorter recovery still requires overhead control. Review the full Snatch entry if the lift finishes with a deep squat.",
+      "assessments": {
+        "collection.vasti": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_power_snatch",
+            "olympic_phases"
+          ],
+          "basis": "Knee extension supports a role for the vasti. Work per rep varies with the pull and catch."
+        },
+        "muscle.gluteus_maximus": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_power_snatch"
+          ],
+          "basis": "The observed link between hip torque and power supports the hip action. Several muscles can generate that torque."
+        },
+        "muscle.gastrocnemius": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_power_snatch",
+            "olympic_phases"
+          ],
+          "basis": "Ankle action supports participation. Soleus is outside this catalogue, so the calf contribution cannot be fully represented."
+        },
+        "muscle-group.deltoids": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "olympic_phases"
+          ],
+          "basis": "The overhead position supports a shoulder role. Grip and bar path affect the distribution among deltoid regions."
+        },
+        "muscle-group.triceps": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "olympic_iwf"
+          ],
+          "basis": "Elbow extension is part of overhead fixation. The lockout alone gives little information about pressing effort."
+        },
+        "muscle-group.serratus": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases"
+          ],
+          "basis": "The proposed role follows scapular anatomy. The joint position cannot identify individual muscle forces."
+        },
+        "region.trapezius.upper": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases"
+          ],
+          "basis": "The shoulder blades must accommodate the overhead position. No separate shrug set is assumed."
+        },
+        "muscle-group.lower_back": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases"
+          ],
+          "basis": "The load creates a demand for trunk support. The effort depends on posture and bar position."
+        },
+        "muscle-group.abdominals": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "trunk",
+            "olympic_phases"
+          ],
+          "basis": "This is a postural inference. The lift description gives no measure of abdominal effort."
+        }
+      }
+    },
+    "ex-jerk": {
+      "label": "Jerk (Barbell)",
+      "roles": [
+        {
+          "target_id": "collection.vasti",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.gluteus_maximus",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.gastrocnemius",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "region.trapezius.upper",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "collection.vasti": "The vasti control the dip, extend the knees in the drive and help steady the split catch.",
+        "muscle.gluteus_maximus": "Gluteus maximus can assist hip extension during the drive and the return from the split.",
+        "muscle.gastrocnemius": "The calf contributes as the ankles extend near the end of the drive.",
+        "muscle-group.deltoids": "The deltoids help maintain arm position as the lifter stabilizes the split and brings the feet together.",
+        "muscle-group.triceps": "The triceps extend the elbows as the lifter moves under the bar and help secure the lockout.",
+        "muscle-group.serratus": "Serratus anterior helps maintain the upward rotation of the shoulder blade while the arm supports the bar.",
+        "region.trapezius.upper": "The upper traps help rotate the shoulder blades upward as the bar moves from the shoulders to overhead.",
+        "muscle-group.lower_back": "The back extensors help control trunk flexion through the dip, drive and overhead catch.",
+        "muscle-group.abdominals": "Abdominal bracing helps keep the trunk steady through the dip, drive and overhead catch."
+      },
+      "basis": "The leg drive launches the bar from the shoulders. The lifter then moves underneath it, extends the elbows and recovers with the bar overhead.",
+      "assumptions": "Front rack start with a dip, upward drive and split catch. The clean is excluded.",
+      "limits": "This technical lift defaults to involvement only. Load, dip depth and foot placement affect the work of each leg. No separate pressing set is assumed.",
+      "sources": [
+        "olympic_phases",
+        "olympic_iwf",
+        "lower",
+        "olympic_jerk",
+        "upper",
+        "back",
+        "trunk"
+      ],
+      "attention": "",
+      "name": "Jerk (Barbell)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "The dip and drive supply much of the initial acceleration. Review the receiving position if you use a power jerk or squat jerk.",
+      "assessments": {
+        "collection.vasti": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_phases",
+            "olympic_jerk"
+          ],
+          "basis": "Jerk kinetics show a substantial knee extension demand. Peak joint moments do not quantify a training dose."
+        },
+        "muscle.gluteus_maximus": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_phases",
+            "olympic_jerk"
+          ],
+          "basis": "The drive can be strongly knee dominant. The extent of hip motion varies across lifters."
+        },
+        "muscle.gastrocnemius": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_phases",
+            "olympic_jerk"
+          ],
+          "basis": "The catalogue lacks soleus. The named muscle represents only part of the ankle action."
+        },
+        "muscle-group.deltoids": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "olympic_phases"
+          ],
+          "basis": "The overhead position supports a shoulder role. Grip and bar path affect the distribution among deltoid regions."
+        },
+        "muscle-group.triceps": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "olympic_iwf"
+          ],
+          "basis": "Elbow extension is part of overhead fixation. The lockout alone gives little information about pressing effort."
+        },
+        "muscle-group.serratus": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases"
+          ],
+          "basis": "The proposed role follows scapular anatomy. The joint position cannot identify individual muscle forces."
+        },
+        "region.trapezius.upper": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases"
+          ],
+          "basis": "The shoulder blades must accommodate the overhead position. No separate shrug set is assumed."
+        },
+        "muscle-group.lower_back": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases"
+          ],
+          "basis": "The load creates a demand for trunk support. The effort depends on posture and bar position."
+        },
+        "muscle-group.abdominals": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "trunk",
+            "olympic_phases"
+          ],
+          "basis": "This is a postural inference. The lift description gives no measure of abdominal effort."
+        }
+      }
+    },
+    "ex-clean-and-jerk": {
+      "label": "Clean and Jerk (Barbell)",
+      "roles": [
+        {
+          "target_id": "collection.vasti",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.gluteus_maximus",
+          "role": "direct",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle.gastrocnemius",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.hamstrings",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.deltoids",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.triceps",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.serratus",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "region.trapezius.upper",
+          "role": "assisting",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.lower_back",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.abdominals",
+          "role": "stabilizing",
+          "volume": "none"
+        },
+        {
+          "target_id": "muscle-group.obliques",
+          "role": "stabilizing",
+          "volume": "none"
+        }
+      ],
+      "justifications": {
+        "collection.vasti": "The vasti extend the knees during the clean pull, the rise from the front squat and the jerk drive.",
+        "muscle.gluteus_maximus": "Gluteus maximus extends the hips during the clean pull and the rise from the squat. Its contribution to the jerk can be smaller.",
+        "muscle.gastrocnemius": "The calf assists the final push through the ankle as the lifter accelerates the bar.",
+        "muscle-group.hamstrings": "The hamstrings can help extend the hips during the clean pull.",
+        "muscle-group.deltoids": "The deltoids help maintain arm position as the jerk reaches its overhead catch.",
+        "muscle-group.triceps": "The triceps extend the elbows as the lifter moves under the bar and help secure the lockout.",
+        "muscle-group.serratus": "Serratus anterior helps maintain the upward rotation of the shoulder blade while the arm supports the bar.",
+        "region.trapezius.upper": "The upper traps help rotate the shoulder blades upward as the bar moves from the shoulders to overhead.",
+        "muscle-group.lower_back": "The back extensors help control trunk flexion during the clean catch and the change to the jerk.",
+        "muscle-group.abdominals": "Abdominal bracing helps keep the trunk steady during the clean catch and the change to the jerk.",
+        "muscle-group.obliques": "The obliques help resist twisting and side bending during the change of direction and split recovery."
+      },
+      "basis": "The clean ends at the shoulders. After standing, the lifter uses a second leg drive and catches the bar overhead in the jerk.",
+      "assumptions": "A full clean from the floor followed by a split jerk. One logged rep contains both lifts.",
+      "limits": "Involvement only is the starting point for skill and power sets. A combined entry cannot identify the harder phase. Review credit once for the logged set to avoid counting the two phases twice.",
+      "sources": [
+        "olympic_phases",
+        "olympic_iwf",
+        "lower",
+        "olympic_clean_catch",
+        "olympic_jerk",
+        "olympic_comparison",
+        "upper",
+        "back",
+        "trunk",
+        "olympic_trunk"
+      ],
+      "attention": "",
+      "name": "Clean and Jerk (Barbell)",
+      "reviewed_on": "2026-12-29",
+      "exercise_note": "Review the whole sequence once. The clean recovery and jerk drive both load the legs, and the overhead support occurs in the jerk.",
+      "assessments": {
+        "collection.vasti": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_clean_catch",
+            "olympic_jerk",
+            "olympic_phases"
+          ],
+          "basis": "Knee extension supports a role for the vasti. Work per rep varies with the pull and catch."
+        },
+        "muscle.gluteus_maximus": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_comparison",
+            "olympic_jerk"
+          ],
+          "basis": "The clean provides the clearest hip extension demand. The jerk can rely more on knee extension."
+        },
+        "muscle.gastrocnemius": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_comparison",
+            "olympic_phases"
+          ],
+          "basis": "Ankle action supports participation. Soleus is outside this catalogue, so the calf contribution cannot be fully represented."
+        },
+        "muscle-group.hamstrings": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "lower",
+            "olympic_comparison"
+          ],
+          "basis": "The clean phase supports this assignment. Hamstring activity during the jerk may differ."
+        },
+        "muscle-group.deltoids": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "olympic_phases"
+          ],
+          "basis": "The overhead position supports a shoulder role. Grip and bar path affect the distribution among deltoid regions."
+        },
+        "muscle-group.triceps": {
+          "anatomy": "high",
+          "accounting": "low",
+          "evidence_ids": [
+            "upper",
+            "olympic_iwf"
+          ],
+          "basis": "Elbow extension is part of overhead fixation. The lockout alone gives little information about pressing effort."
+        },
+        "muscle-group.serratus": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases"
+          ],
+          "basis": "The proposed role follows scapular anatomy. The joint position cannot identify individual muscle forces."
+        },
+        "region.trapezius.upper": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases"
+          ],
+          "basis": "The shoulder blades must accommodate the overhead position. No separate shrug set is assumed."
+        },
+        "muscle-group.lower_back": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "back",
+            "olympic_phases",
+            "olympic_trunk"
+          ],
+          "basis": "The load creates a demand for trunk support. The effort depends on posture and bar position."
+        },
+        "muscle-group.abdominals": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "trunk",
+            "olympic_phases"
+          ],
+          "basis": "This is a postural inference. The lift description gives no measure of abdominal effort."
+        },
+        "muscle-group.obliques": {
+          "anatomy": "moderate",
+          "accounting": "low",
+          "evidence_ids": [
+            "trunk",
+            "olympic_phases",
+            "olympic_trunk"
+          ],
+          "basis": "External oblique activity has been recorded during the combined lift. Each side may work differently in a split."
+        }
+      }
+    }
+  }
+}

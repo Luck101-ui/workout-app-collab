@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261229-axo-local-search-3';
+const APP_RELEASE='20261229-exercise-guidance-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1744,7 +1744,7 @@ async function undoAttributions(m){
  finally{m.saving=false;if(state.modal===m)renderModal();}
 }
 function muscleParentForm(e){
- const G=window.WorkoutGroupProposals;if(G.currentProposals.exercises[e.id])return '';
+ const G=window.WorkoutGroupProposals;if(G.currentProposals.exercises[e.id]||G.supplement.exercises[e.id]&&!Object.hasOwn(e,'muscle_parent_id'))return '';
  return `<div class="exercise-choice-field"><span>Muscle guidance from</span>${button('choose-parent-exercise',`<span>${esc(G.parentOptions.find(p=>p.id===e.muscle_parent_id)?.name||'No parent exercise')}</span><span aria-hidden="true">⌄</span>`,'focus-lift-select','aria-label="Choose parent exercise" aria-haspopup="dialog"')}<input type="hidden" name="muscle_parent_id" value="${esc(e.muscle_parent_id||'')}"></div><p class="sheet-note">Use a similar exercise’s muscle contributions as an estimate. Your own reviewed mapping takes priority. Names, equipment, loads and records stay separate.</p>`;
 }
 function exerciseForm(m){
@@ -2129,7 +2129,7 @@ async function doAction(action,el,beforeDismiss){
  case 'attribution-edit':m.selected.delete(d.id);openModal({type:'exercise-form',entity:clone(entityById('exercise',d.id)),returnTo:m});break;
  case 'apply-attributions':await exclusive(()=>applyAttributions(m));break;
  case 'undo-attributions':await exclusive(()=>undoAttributions(m));break;
- case 'choose-parent-exercise':{if(m?.type!=='exercise-form')break;const form=$('#exercise-form'),data=new FormData(form),e=m.draft||m.entity;m.draft={...e,...Object.fromEntries(data),...C().read(data,e),...window.WorkoutDisciplines.read(data,e)};openExercisePicker({singleSelect:true,pickerIds:window.WorkoutGroupProposals.parentOptions.map(p=>p.id),selected:m.draft.muscle_parent_id?[m.draft.muscle_parent_id]:[],emptyChoice:'No parent exercise',returnTo:m,restoreSelector:'[data-action="choose-parent-exercise"]',onSelect:exercise=>{m.draft.muscle_parent_id=exercise?.id||'';openModal(m);}});break;}
+ case 'choose-parent-exercise':{if(m?.type!=='exercise-form')break;const form=$('#exercise-form'),data=new FormData(form),e=m.draft||m.entity;m.draft={...e,...Object.fromEntries(data),...C().read(data,e),...window.WorkoutDisciplines.read(data,e)};openExercisePicker({singleSelect:true,pickerIds:window.WorkoutGroupProposals.eligibleParents(e).map(p=>p.id),selected:m.draft.muscle_parent_id?[m.draft.muscle_parent_id]:[],emptyChoice:'No parent exercise',returnTo:m,restoreSelector:'[data-action="choose-parent-exercise"]',onSelect:exercise=>{m.draft.muscle_parent_id=exercise?.id||'';openModal(m);}});break;}
  case 'new-exercise':openModal({type:'exercise-form',initialName:el.closest('[data-search-results="library"] .empty')?state.query.trim().slice(0,160):'',returnTo:m?.type==='picker'?m:null});break;
  case 'edit-exercise':openModal({type:'exercise-form',entity:clone(entityById('exercise',d.id)),returnTo:m});break;
  case 'exercise-detail':openModal({type:'detail',id:d.id,tab:'about',restoreSelector:state.tab==='exercises'?`[data-action="exercise-detail"][data-id="${CSS.escape(d.id)}"]`:undefined});break;

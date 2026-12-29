@@ -14,7 +14,7 @@ Append new native migrations and register them in native/database/files.mjs. Tes
 
 [exercise_identity.json](seeds/exercise_identity.json) links each supplied ID to a family and equipment detail. Edition 2 has 356 exercises in 124 families with 33 equipment entries. All 348 earlier IDs keep their tracking, equipment, body region and existing muscle data. The 66 equipment qualifiers have historical labels from edition 1. Family membership is independent of movement, guidance inheritance, progression and discipline. Smith machine stays under Machine, EZ bar under Barbell and trap bar under Other.
 
-[The eight additions](seeds/exercise_additions.json) are Romanian Deadlift (Trap Bar) and (Cable), Bulgarian Split Squat (Barbell), Lunge (Barbell), Preacher Curl (Barbell), Skull Crusher (Barbell), Single Arm Row (Dumbbell) and Overhead Press (Cable). Each has a movement suggestion and description. The eight additions have no automatic muscle assignments. Historical evidence retains the title used when the evidence was issued. The parent picker displays the current verified title.
+[The eight additions](seeds/exercise_additions.json) are Romanian Deadlift (Trap Bar) and (Cable), Bulgarian Split Squat (Barbell), Lunge (Barbell), Preacher Curl (Barbell), Skull Crusher (Barbell), Single Arm Row (Dumbbell) and Overhead Press (Cable). Each has a movement suggestion and description. The eight additions have reviewable muscle proposals in edition 3.1.0. No assignments are automatically accepted. Historical evidence retains the title used when the evidence was issued. The parent picker displays the current verified title.
 
 ### Existing profiles and clients
 

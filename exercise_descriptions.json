@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "basis": "Brief movement descriptions for browsing; not technique prescriptions or muscle-attribution rules.",
   "exercises": {
     "ex-ab-wheel": {
@@ -32,7 +32,7 @@
     },
     "ex-back-extension": {
       "name": "Back Extension",
-      "text": "An exercise that raises the torso from a lowered position on a back-extension support. The movement can come mainly from the hips, the spine, or a combination, depending on execution."
+      "text": "The torso rises from a lowered position on a back-extension support. The suggested hip hinge assumes movement at the hips. Trunk extension describes a version driven by the spine."
     },
     "ex-band-pull-apart": {
       "name": "Band Pull Apart",
@@ -108,15 +108,15 @@
     },
     "ex-bulgarian-split-squat": {
       "name": "Bulgarian Split Squat (Dumbbell)",
-      "text": "A lower-body exercise performed with the feet in a split stance. The hips and knees bend to lower the body and straighten to raise it."
+      "text": "A split squat with the rear foot elevated and one or two dumbbells providing resistance."
     },
     "ex-bulgarian-split-squat-bodyweight": {
       "name": "Bulgarian Split Squat (Bodyweight)",
-      "text": "A lower-body exercise performed with the feet in a split stance. The hips and knees bend to lower the body and straighten to raise it."
+      "text": "A split squat with the rear foot elevated. The front leg lowers and raises the body without an added load."
     },
     "ex-bulgarian-split-squat-smith-machine": {
       "name": "Bulgarian Split Squat (Smith Machine)",
-      "text": "A lower-body exercise performed with the feet in a split stance. The hips and knees bend to lower the body and straighten to raise it."
+      "text": "A split squat with the rear foot elevated and the bar guided by the machine’s rails."
     },
     "ex-burpee": {
       "name": "Burpee",
@@ -132,7 +132,7 @@
     },
     "ex-cable-lift": {
       "name": "Cable Lift",
-      "text": "An exercise that draws a cable handle diagonally upward across the body."
+      "text": "The hands draw a low cable diagonally up and across the body. The rotating version turns the torso with the pull. In a resisted hold, the torso stays facing forward."
     },
     "ex-cable-pull-through": {
       "name": "Cable Pull Through",
@@ -336,11 +336,11 @@
     },
     "ex-face-pull": {
       "name": "Face Pull (Cable)",
-      "text": "A cable pulling exercise that brings a handle toward the face with the elbows moving outward."
+      "text": "The elbows travel outward and back as the cable handle moves toward the face. Some variations finish with the upper arms rotating outward."
     },
     "ex-face-pull-resistance-band": {
       "name": "Face Pull (Resistance Band)",
-      "text": "A band pulling exercise that brings the hands toward the face with the elbows moving outward."
+      "text": "The elbows travel outward and back as the band stretches toward the face. Some variations finish with the upper arms rotating outward."
     },
     "ex-floor-press-barbell": {
       "name": "Floor Press (Barbell)",
@@ -424,7 +424,7 @@
     },
     "ex-handstand-push-up": {
       "name": "Handstand Push Up",
-      "text": "A bodyweight pressing exercise that lowers and raises the body by bending and straightening the elbows while supported on the hands."
+      "text": "From an inverted position with the hands supporting the body, the elbows bend to lower the head toward the floor and straighten to press the body back up."
     },
     "ex-hanging-knee-raise": {
       "name": "Hanging Knee Raise",
@@ -456,11 +456,11 @@
     },
     "ex-high-row-machine": {
       "name": "High Row (Machine)",
-      "text": "A pulling movement that brings resistance toward the torso as the elbows move backward."
+      "text": "The handles travel from a high starting position toward the torso. The path of the elbows depends on grip and machine geometry."
     },
     "ex-high-to-low-cable-fly": {
       "name": "High to Low Cable Fly",
-      "text": "An exercise that brings the arms together in front of the chest in an arc, with the elbows kept slightly bent."
+      "text": "The hands sweep down and inward from high pulleys, meeting in front of the lower torso with the elbows slightly bent."
     },
     "ex-hip-abduction-cable": {
       "name": "Hip Abduction (Cable)",
@@ -552,7 +552,7 @@
     },
     "ex-jump-squat": {
       "name": "Jump Squat",
-      "text": "A lower-body movement in which the hips and knees bend and straighten against resistance."
+      "text": "A squat that leads into a jump. The legs drive the body upward and bend again on landing."
     },
     "ex-kettlebell-swing": {
       "name": "Kettlebell Swing",
@@ -628,7 +628,7 @@
     },
     "ex-low-to-high-cable-fly": {
       "name": "Low to High Cable Fly",
-      "text": "An exercise that brings the arms together in front of the chest in an arc, with the elbows kept slightly bent."
+      "text": "The hands sweep up and inward from low pulleys, meeting in front of the upper chest with the elbows slightly bent."
     },
     "ex-lunge-dumbbell": {
       "name": "Lunge (Dumbbell)",
@@ -708,7 +708,7 @@
     },
     "ex-pike-push-up": {
       "name": "Pike Push Up",
-      "text": "A bodyweight pressing exercise that lowers and raises the body by bending and straightening the elbows while supported on the hands."
+      "text": "With the hands and feet supported and the hips raised in an inverted V, the upper body lowers toward the hands and presses back up."
     },
     "ex-pistol-squat": {
       "name": "Pistol Squat",
@@ -852,19 +852,19 @@
     },
     "ex-romanian-deadlift": {
       "name": "Romanian Deadlift (Barbell)",
-      "text": "A movement centered on bending at the hips and then extending them to return upright."
+      "text": "From standing, the hips move back as the barbell lowers close to the legs. The knees keep a slight bend as the lifter hinges and returns to standing."
     },
     "ex-romanian-deadlift-dumbbell": {
       "name": "Romanian Deadlift (Dumbbell)",
-      "text": "A movement centered on bending at the hips and then extending them to return upright."
+      "text": "From standing, the hips move back as the dumbbells lower close to the legs. The knees keep a slight bend as the lifter hinges and returns to standing."
     },
     "ex-romanian-deadlift-kettlebell": {
       "name": "Romanian Deadlift (Kettlebell)",
-      "text": "A movement centered on bending at the hips and then extending them to return upright."
+      "text": "From standing with a slight bend in the knees, the hips move back to lower the kettlebell, then forward to return to standing."
     },
     "ex-romanian-deadlift-smith-machine": {
       "name": "Romanian Deadlift (Smith Machine)",
-      "text": "A movement centered on bending at the hips and then extending them to return upright."
+      "text": "From standing with the knees slightly bent, the hips move back as the bar lowers along the machine’s rails, then move forward as the bar rises."
     },
     "ex-rope-hammer-curl": {
       "name": "Rope Hammer Curl (Cable)",
@@ -880,7 +880,7 @@
     },
     "ex-row-dumbbell": {
       "name": "Row (Dumbbell)",
-      "text": "A pulling movement that brings resistance toward the torso as the elbows move backward."
+      "text": "A pulling movement that brings a dumbbell toward the torso as the elbow moves back. Arm count and torso support depend on the setup."
     },
     "ex-row-smith-machine": {
       "name": "Row (Smith Machine)",
@@ -1108,11 +1108,11 @@
     },
     "ex-single-leg-romanian-deadlift-dumbbell": {
       "name": "Single Leg Romanian Deadlift (Dumbbell)",
-      "text": "A movement centered on bending at the hips and then extending them to return upright."
+      "text": "The lifter holds one or two dumbbells and hinges at the hip of the supporting leg. The free leg reaches back, then returns as the lifter stands."
     },
     "ex-single-leg-romanian-deadlift-kettlebell": {
       "name": "Single Leg Romanian Deadlift (Kettlebell)",
-      "text": "A movement centered on bending at the hips and then extending them to return upright."
+      "text": "The lifter lowers the kettlebell by hinging at the hip of the supporting leg. The free leg reaches back, then returns as the lifter stands."
     },
     "ex-single-leg-seated-leg-curl": {
       "name": "Single Leg Seated Leg Curl (Machine)",
@@ -1236,7 +1236,7 @@
     },
     "ex-stiff-leg-deadlift": {
       "name": "Stiff Leg Deadlift (Barbell)",
-      "text": "A movement centered on bending at the hips and then extending them to return upright."
+      "text": "A barbell hip hinge with the knees nearly straight throughout. It typically uses less knee bend than a Romanian deadlift."
     },
     "ex-straight-arm-pulldown": {
       "name": "Straight Arm Pulldown (Cable)",
@@ -1268,7 +1268,7 @@
     },
     "ex-trap-bar-deadlift": {
       "name": "Trap Bar Deadlift",
-      "text": "A movement centered on bending at the hips and then extending them to return upright."
+      "text": "Standing inside the trap bar, the lifter raises it from the floor by extending the hips and knees, then lowers it back to the floor."
     },
     "ex-treadmill-running": {
       "name": "Treadmill Running",
@@ -1401,6 +1401,30 @@
     "ex-overhead-press-cable": {
       "name": "Overhead Press (Cable)",
       "text": "An overhead press against cable resistance, moving the handle or bar from shoulder level to overhead."
+    },
+    "ex-clean": {
+      "name": "Clean (Barbell)",
+      "text": "The lifter pulls the barbell from the floor, moves under it to catch it across the front of the shoulders, then stands upright."
+    },
+    "ex-clean-and-jerk": {
+      "name": "Clean and Jerk (Barbell)",
+      "text": "The lifter cleans the barbell from the floor to the shoulders and stands. A dip and leg drive send the bar overhead, where the lifter catches it on straight arms and stands again."
+    },
+    "ex-jerk": {
+      "name": "Jerk (Barbell)",
+      "text": "Starting with the barbell at the shoulders, the lifter dips, drives upward with the legs and moves under the bar to catch it overhead on straight arms before standing."
+    },
+    "ex-power-clean": {
+      "name": "Power Clean (Barbell)",
+      "text": "The lifter pulls the barbell from the floor, catches it across the front of the shoulders with the hips above knee level, then stands upright."
+    },
+    "ex-power-snatch": {
+      "name": "Power Snatch (Barbell)",
+      "text": "The lifter takes the barbell from the floor to overhead in one motion, receiving it on straight arms with the hips above knee level before standing."
+    },
+    "ex-snatch": {
+      "name": "Snatch (Barbell)",
+      "text": "The lifter pulls the barbell from the floor to overhead in one continuous movement, moving under it to catch it on straight arms before standing upright."
     }
   },
   "families": {
@@ -1438,6 +1462,10 @@
     "combined": "An exercise that links several movements into one repetition.",
     "other": "An exercise with a movement pattern that depends on the chosen variation and setup.",
     "upright_row": "An exercise that pulls a load upward in front of the torso with the elbows moving outward and upward.",
-    "shoulder_extension": "An exercise that draws the upper arms down from an elevated position against resistance."
+    "shoulder_extension": "An exercise that draws the upper arms down from an elevated position against resistance.",
+    "jump": "A movement in which the legs propel the body off the ground before landing.",
+    "hip_external_rotation": "A movement that turns the thigh outward at the hip.",
+    "hip_extension": "A movement in which the thigh travels backward relative to the pelvis.",
+    "ankle_dorsiflexion": "A movement that brings the top of the foot and the shin closer together."
   }
 }

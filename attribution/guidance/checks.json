@@ -1,0 +1,273 @@
+{
+  "version": "1.0.0",
+  "proposal_version": "3.0.0",
+  "reviewed_on": "2026-12-29",
+  "sources": {
+    "bench_angle": {
+      "label": "Five bench inclinations",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33049982/",
+      "kind": "Surface EMG",
+      "summary": "Chest and anterior deltoid activity varied with inclination in the tested bench press. This cannot determine a set value for another machine."
+    },
+    "hip_position": {
+      "label": "Hip extension with different knee positions",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34496710/",
+      "kind": "Isometric testing and modelling",
+      "summary": "Changing hip and knee position affected estimated contributions to hip extension. Dynamic kickbacks were outside the comparison."
+    }
+  },
+  "checks": [
+    {
+      "exercises": [
+        "ex-aerobics"
+      ],
+      "text": "Which activity did you do? Record the actual movement or choose Later. Aerobics alone leaves the muscle groups unclear.",
+      "sources": []
+    },
+    {
+      "exercises": [
+        "ex-around-the-world"
+      ],
+      "text": "Confirm the arm path and body position. The description assumes a lying dumbbell arc. Choose Later if your variation differs.",
+      "sources": [
+        "upper"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-swimming"
+      ],
+      "text": "Stroke and interval format affect which muscles contribute. Choose Later until you can describe the swim.",
+      "sources": []
+    },
+    {
+      "exercises": [
+        "ex-tibialis-raise"
+      ],
+      "text": "The foot lifts toward the shin. Tibialis anterior is missing from the muscle list, so leave this for later unless you have a specific mapping.",
+      "sources": [
+        "lower"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-back-extension"
+      ],
+      "text": "This assumes a hinge at the hips on a Roman chair. If the pelvis stays fixed while the spine moves, review lower back, glutes and hamstrings.",
+      "sources": [
+        "backextension",
+        "lower",
+        "back"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-cable-pullover",
+        "ex-pullover-dumbbell",
+        "ex-pullover-machine",
+        "ex-straight-arm-pulldown"
+      ],
+      "text": "Check the upper arm path and how much the elbows bend. Review chest and lat credit. The available triceps target combines all heads.",
+      "sources": [
+        "upper"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-calf-press-leg-press",
+        "ex-calf-raise-bodyweight",
+        "ex-calf-raise-machine",
+        "ex-donkey-calf-raise-machine",
+        "ex-single-leg-calf-press-leg-press",
+        "ex-single-leg-calf-raise",
+        "ex-standing-calf-raise-dumbbell",
+        "ex-standing-calf-raise-machine",
+        "ex-standing-calf-raise-smith-machine"
+      ],
+      "text": "This assumes a mostly straight knee. Calf credit covers gastrocnemius only. The list has no separate soleus target.",
+      "sources": [
+        "lower",
+        "calf"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-seated-calf-raise",
+        "ex-seated-calf-raise-dumbbell"
+      ],
+      "text": "The bent knee changes gastrocnemius contribution. Soleus has no target here, so the calf total represents only part of the work.",
+      "sources": [
+        "lower",
+        "calf"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-jump-rope"
+      ],
+      "text": "Jump rope is treated as conditioning. Calf involvement carries no lifting set credit, and soleus has no separate target.",
+      "sources": [
+        "lower"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-captain-chair-knee-raise",
+        "ex-captain-chair-leg-raise",
+        "ex-hanging-knee-raise",
+        "ex-hanging-leg-raise",
+        "ex-lying-leg-raise"
+      ],
+      "text": "Does the pelvis curl up or do only the thighs lift? Review abdominal credit for that motion. The list omits iliopsoas.",
+      "sources": [
+        "trunk",
+        "lower"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-sit-up",
+        "ex-sit-up-weighted",
+        "ex-decline-sit-up",
+        "ex-v-up"
+      ],
+      "text": "Review how much the trunk curls and how much the hips bend. Hip flexors such as iliopsoas are missing from the muscle list.",
+      "sources": [
+        "trunk"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-l-sit",
+        "ex-flutter-kick"
+      ],
+      "text": "Check the effort needed to hold the trunk steady. Hip flexors help support the legs, but iliopsoas has no target here.",
+      "sources": [
+        "trunk"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-mountain-climber"
+      ],
+      "text": "This assumes a conditioning interval with a braced trunk. Knee drives involve hip flexors, including iliopsoas, which the list omits.",
+      "sources": [
+        "trunk"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-clamshell-resistance-band"
+      ],
+      "text": "This assumes the top thigh rotates outward against the band. The listed glute targets cover only part of that work.",
+      "sources": [
+        "lower"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-face-pull",
+        "ex-face-pull-resistance-band"
+      ],
+      "text": "Do the upper arms rotate outward against resistance at the finish? If you only row, review the rotator cuff credit.",
+      "sources": [
+        "upper"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-glute-kickback-cable",
+        "ex-glute-kickback-machine"
+      ],
+      "text": "Check the working knee angle. A bent knee can change how much the hamstrings assist hip extension.",
+      "sources": [
+        "lower",
+        "hip_position"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-high-row-machine",
+        "ex-wide-grip-seated-cable-row"
+      ],
+      "text": "This assumes the elbows travel wide. If you pull toward the hip with tucked elbows, review the balance of lat and upper back credit.",
+      "sources": [
+        "upper",
+        "back",
+        "pull"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-incline-bench-press-barbell",
+        "ex-incline-bench-press-dumbbell",
+        "ex-incline-bench-press-smith-machine",
+        "ex-incline-chest-press-machine"
+      ],
+      "text": "Check the actual incline and press path. Steeper angles can shift work toward the front delts. A seat number alone cannot tell you the angle.",
+      "sources": [
+        "incline",
+        "bench_angle"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-jm-press"
+      ],
+      "text": "Check how much the elbows bend and the upper arms move. Pressing and elbow extension can contribute differently across JM press variations.",
+      "sources": [
+        "upper"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-kettlebell-swing",
+        "ex-single-arm-kettlebell-swing"
+      ],
+      "text": "This assumes a resisted hip hinge. For conditioning intervals, review whether to count lifting sets or record involvement only.",
+      "sources": [
+        "lower"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-leg-press",
+        "ex-single-leg-press"
+      ],
+      "text": "Hamstring credit is an estimate. The list groups the biceps femoris heads, and research on one press setup may transfer poorly to another.",
+      "sources": [
+        "legpress"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-row-dumbbell"
+      ],
+      "text": "Check how the torso is supported. A bench or chest pad can change the work needed to keep your trunk steady.",
+      "sources": [
+        "back"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-side-bend-dumbbell"
+      ],
+      "text": "The obliques cover part of lateral trunk flexion. Quadratus lumborum has no target in this list.",
+      "sources": [
+        "trunk"
+      ]
+    },
+    {
+      "exercises": [
+        "ex-side-plank",
+        "ex-side-plank-hip-lift"
+      ],
+      "text": "Review shoulder and hip support for this setup. The trunk also uses quadratus lumborum, which has no target here.",
+      "sources": [
+        "trunk",
+        "upper",
+        "lower"
+      ]
+    }
+  ]
+}

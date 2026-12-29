@@ -612,7 +612,12 @@ def validate_muscle_parent(value, exercise_id=None):
     parent = ident(value, 'muscle guidance parent')
     if exercise_id in _EXERCISE_PROPOSALS['exercises'] or parent == exercise_id:
         invalid('Only custom variants can inherit muscle guidance; choose a different supplied exercise')
+    # Before 3.1 these exercises could have a saved 3.0 guidance parent.
+    # Retain that choice, but do not create chains within the supplement.
+    additions = _EXERCISE_PROPOSALS['supplement']['exercises']
     entry = _EXERCISE_PROPOSALS['exercises'].get(parent)
+    if entry is None and exercise_id not in additions:
+        entry = additions.get(parent)
     if not entry or not entry.get('roles'):
         invalid('Choose a supplied exercise with muscle guidance')
     return parent

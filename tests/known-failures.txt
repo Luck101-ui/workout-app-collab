@@ -27,7 +27,6 @@ tests/test_effort.cjs | templates expose target only and starting one never fabr
 tests/test_effort.cjs | tempo follows copied sets and template instances without copying logged effort
 tests/test_effort.cjs | uncertain effort works for both scales, remains separate from targets, and can be replaced or cleared
 tests/test_fatigue.cjs | viewer preferences retain window and stable mode IDs, relabel recovery, preserve legacy storage
-tests/test_group_mapping.cjs | frozen proposal coverage includes all built-ins and both named custom exercises without runtime inference
 tests/test_pack_downloads.cjs | tests/test_pack_downloads.cjs
 tests/test_parent_guidance.cjs | chart and separately packaged 3D agree for inherited guidance
 tests/test_planner_integration.cjs | a refused planning draft guard prevents navigation and applying an update

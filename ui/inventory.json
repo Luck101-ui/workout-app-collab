@@ -9262,6 +9262,7 @@
         "static/dashboard.js",
         "static/focus-widgets.css",
         "static/friend-profile.js",
+        "static/group-proposals.js",
         "static/groups.css",
         "static/library-browser.css",
         "static/mapping-ui.js",
@@ -11799,6 +11800,7 @@
         "static/axo-bank.js",
         "static/axo-language.js",
         "static/axo-replies.js",
+        "static/group-proposals.js",
         "static/set-keypad.js",
         "static/style.css",
         "static/tracking.js"
@@ -16261,6 +16263,7 @@
       "owner": "ui.utility",
       "references": [
         "static/exercise-details.js",
+        "static/group-proposals.js",
         "static/library-browser.css",
         "static/library-browser.js",
         "static/style.css",
@@ -16636,6 +16639,7 @@
         "static/focus-widgets.js",
         "static/friend-profile.css",
         "static/friend-profile.js",
+        "static/group-proposals.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/import-ui.js",
@@ -16891,6 +16895,8 @@
         "static/ask-axo.js",
         "static/axo-bank.js",
         "static/classification.js",
+        "static/exercise-details.js",
+        "static/group-proposals.js",
         "static/import-ui.js",
         "static/planner-ui.js",
         "static/planner.css",
@@ -19703,7 +19709,8 @@
       "status": "catalogued",
       "tests": [
         "tests/test_anatomy_browser.cjs",
-        "tests/test_mapping_workspace_browser.cjs"
+        "tests/test_mapping_workspace_browser.cjs",
+        "tests/test_guidance_browser.cjs"
       ]
     },
     "ui.appearance": {
