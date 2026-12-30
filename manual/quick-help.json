@@ -1,0 +1,549 @@
+[
+  {
+    "entry": "screen.axo",
+    "heading": "Recover a chat draft",
+    "signals": [
+      [
+        "chat",
+        "conversation",
+        "axo",
+        "thread"
+      ],
+      [
+        "draft",
+        "unfinished question",
+        "unsent",
+        "half a question"
+      ]
+    ],
+    "exclude": [
+      "microphone",
+      "dictated",
+      "dictation"
+    ]
+  },
+  {
+    "entry": "screen.axo",
+    "heading": "Open Conversations",
+    "signals": [
+      [
+        "chats",
+        "chat",
+        "axo",
+        "conversations"
+      ],
+      [
+        "swipe",
+        "gesture",
+        "open conversations",
+        "chat list"
+      ]
+    ],
+    "exclude": [
+      "delete",
+      "select",
+      "rename"
+    ]
+  },
+  {
+    "entry": "screen.axo",
+    "heading": "Dismiss conversation options",
+    "signals": [
+      [
+        "chat",
+        "chats",
+        "conversation",
+        "conversations"
+      ],
+      [
+        "close",
+        "dismiss",
+        "exit",
+        "back out"
+      ],
+      [
+        "options",
+        "menu"
+      ]
+    ]
+  },
+  {
+    "entry": "screen.axo",
+    "heading": "Check Axo upgrade details",
+    "signals": [
+      [
+        "axo"
+      ],
+      [
+        "upgrade",
+        "pricing",
+        "paid version",
+        "subscription"
+      ]
+    ]
+  },
+  {
+    "entry": "action.cancel-workout-prompt",
+    "heading": "Discard an unfinished workout",
+    "signals": [
+      [
+        "workout",
+        "session"
+      ],
+      [
+        "discard",
+        "scrap",
+        "cancel",
+        "abandon",
+        "throw away"
+      ]
+    ],
+    "exclude": [
+      "template",
+      "plan",
+      "schedule",
+      "timer",
+      "rest",
+      "finished",
+      "completed",
+      "set",
+      "sets",
+      "exercise"
+    ]
+  },
+  {
+    "entry": "action.edit-workout-date",
+    "heading": "Correct the recorded date",
+    "signals": [
+      [
+        "workout",
+        "session"
+      ],
+      [
+        "date",
+        "start time",
+        "started time"
+      ],
+      [
+        "change",
+        "correct",
+        "edit",
+        "fix",
+        "wrong",
+        "adjust",
+        "changed",
+        "corrected"
+      ]
+    ],
+    "exclude": [
+      "planned",
+      "schedule",
+      "reschedule",
+      "weekday",
+      "plan"
+    ]
+  },
+  {
+    "entry": "action.delete-set",
+    "heading": "Remove one set",
+    "signals": [
+      [
+        "set",
+        "sets",
+        "set row"
+      ],
+      [
+        "remove",
+        "delete",
+        "erase",
+        "get rid of",
+        "trash"
+      ]
+    ],
+    "exclude": [
+      "exercise",
+      "routine",
+      "entire workout",
+      "template",
+      "folder",
+      "record book",
+      "limit",
+      "count",
+      "undo",
+      "recover",
+      "restore",
+      "delete workout",
+      "remove workout",
+      "delete my workout",
+      "delete a workout",
+      "reps in reserve"
+    ]
+  },
+  {
+    "entry": "action.previous-set",
+    "heading": "How Previous is chosen",
+    "signals": [
+      [
+        "previous"
+      ],
+      [
+        "old set",
+        "decide",
+        "which set",
+        "which old",
+        "match",
+        "chosen",
+        "choose",
+        "selected",
+        "determine"
+      ]
+    ]
+  },
+  {
+    "entry": "action.superset-options",
+    "heading": "Group exercises into a superset",
+    "signals": [
+      [
+        "superset",
+        "supersets"
+      ],
+      [
+        "make",
+        "create",
+        "link",
+        "pair",
+        "group",
+        "set up",
+        "combine",
+        "edit",
+        "add"
+      ]
+    ]
+  },
+  {
+    "entry": "action.duplicate-template",
+    "heading": "Duplicate a saved template",
+    "signals": [
+      [
+        "template",
+        "templates",
+        "routine"
+      ],
+      [
+        "copy",
+        "duplicate",
+        "clone"
+      ]
+    ],
+    "exclude": [
+      "history",
+      "finished",
+      "completed",
+      "dashboard",
+      "preset",
+      "from a friend"
+    ]
+  },
+  {
+    "entry": "action.dashboard-edit",
+    "heading": "Resize a dashboard widget",
+    "signals": [
+      [
+        "widget",
+        "widgets",
+        "dashboard card"
+      ],
+      [
+        "resize",
+        "larger",
+        "bigger",
+        "smaller",
+        "taller",
+        "wider",
+        "height",
+        "width",
+        "change the size"
+      ]
+    ]
+  },
+  {
+    "entry": "action.dashboard-preset-preview",
+    "heading": "Preview a saved dashboard",
+    "signals": [
+      [
+        "layout",
+        "preset",
+        "presets",
+        "dashboard"
+      ],
+      [
+        "preview",
+        "without switching",
+        "without changing",
+        "without selecting",
+        "without applying"
+      ]
+    ]
+  },
+  {
+    "entry": "action.library-toggle-performed",
+    "heading": "Show exercises you have used",
+    "signals": [
+      [
+        "exercise",
+        "exercises",
+        "movements",
+        "lifts",
+        "library"
+      ],
+      [
+        "previously performed",
+        "done",
+        "performed",
+        "used before",
+        "already logged",
+        "trained before"
+      ]
+    ],
+    "exclude": [
+      "history",
+      "last time",
+      "yesterday"
+    ]
+  },
+  {
+    "entry": "action.export-data",
+    "heading": "Keep a copy of exercise collections",
+    "signals": [
+      [
+        "collections",
+        "collection",
+        "exercise lists"
+      ],
+      [
+        "export",
+        "back up",
+        "spare copy",
+        "make a backup",
+        "backup copy",
+        "save a copy"
+      ]
+    ],
+    "exclude": [
+      "restore",
+      "import",
+      "recover"
+    ]
+  },
+  {
+    "entry": "action.mapping-default",
+    "heading": "Restore a lift’s default mapping",
+    "signals": [
+      [
+        "mapping",
+        "mappings"
+      ],
+      [
+        "original",
+        "default",
+        "reset",
+        "restore"
+      ],
+      [
+        "exercise",
+        "this lift",
+        "one lift",
+        "selected lift",
+        "single lift"
+      ]
+    ],
+    "exclude": [
+      "all mappings",
+      "every exercise",
+      "whole library"
+    ]
+  },
+  {
+    "entry": "setting.motion",
+    "heading": "Reduce interface motion",
+    "signals": [
+      [
+        "animation",
+        "animations",
+        "motion",
+        "transitions"
+      ],
+      [
+        "reduce",
+        "less",
+        "limit",
+        "turn down",
+        "disable",
+        "off",
+        "stop",
+        "lower"
+      ]
+    ]
+  },
+  {
+    "entry": "setting.font",
+    "heading": "Change the typeface",
+    "signals": [
+      [
+        "font",
+        "typeface",
+        "lettering"
+      ],
+      [
+        "style",
+        "change",
+        "another",
+        "switch",
+        "rounded",
+        "different",
+        "choose"
+      ]
+    ],
+    "exclude": [
+      "size",
+      "bigger",
+      "larger",
+      "smaller"
+    ]
+  },
+  {
+    "entry": "action.groups-add-friends",
+    "heading": "Add a saved friend to a group",
+    "signals": [
+      [
+        "group",
+        "groups"
+      ],
+      [
+        "friend",
+        "friends",
+        "member",
+        "members"
+      ],
+      [
+        "add",
+        "put",
+        "include",
+        "invite",
+        "bring"
+      ]
+    ],
+    "exclude": [
+      "new group",
+      "create a group"
+    ]
+  },
+  {
+    "entry": "action.groups-goal-join",
+    "heading": "Join a shared goal",
+    "signals": [
+      [
+        "goal",
+        "goals"
+      ],
+      [
+        "group",
+        "shared",
+        "friend"
+      ],
+      [
+        "join",
+        "take part",
+        "participate",
+        "enter"
+      ]
+    ]
+  },
+  {
+    "entry": "action.groups-goal-leave",
+    "heading": "Leave a shared goal",
+    "signals": [
+      [
+        "goal",
+        "goals"
+      ],
+      [
+        "leave",
+        "leaving",
+        "quit",
+        "stop participating"
+      ]
+    ]
+  },
+  {
+    "entry": "action.groups-sort",
+    "heading": "Sort posts in a group",
+    "signals": [
+      [
+        "posts",
+        "feed"
+      ],
+      [
+        "group",
+        "groups"
+      ],
+      [
+        "order",
+        "sort",
+        "oldest",
+        "newest",
+        "chronological"
+      ]
+    ]
+  },
+  {
+    "entry": "action.share-inbox",
+    "heading": "Send a web link",
+    "signals": [
+      [
+        "website",
+        "link",
+        "web page",
+        "url",
+        "webpage"
+      ],
+      [
+        "messages",
+        "chat",
+        "friend",
+        "send",
+        "share"
+      ]
+    ],
+    "exclude": [
+      "invite code",
+      "connection code"
+    ]
+  },
+  {
+    "entry": "action.profile-avatar-open",
+    "heading": "Change your profile picture",
+    "signals": [
+      [
+        "my picture",
+        "my avatar",
+        "my photo",
+        "my profile"
+      ],
+      [
+        "change",
+        "update",
+        "upload",
+        "replace",
+        "edit"
+      ]
+    ],
+    "exclude": [
+      "name",
+      "friend",
+      "contact",
+      "remove",
+      "delete"
+    ]
+  }
+]

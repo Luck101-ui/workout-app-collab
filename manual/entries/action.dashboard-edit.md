@@ -14,3 +14,7 @@ In Edit mode, drag the curved bottom-right corner grip to resize an individual w
 Visible widgets gently wiggle while Edit is active. The motion stops when you choose Done, open a sheet, move or resize a widget, or focus its controls. Offscreen widgets do not animate. System Reduce Motion and the app’s Reduce Motion setting keep cards still while retaining their arrangement controls.
 
 In Edit mode, hold a non-control part of a widget for about half a second, then drag without lifting your finger. The complete widget follows your finger at its current size, with an empty slot marking its destination. Release to save. Moving before the hold completes scrolls normally. Buttons, links, text fields, chart canvases and resize controls keep their own actions; the six-dot handle can also start dragging immediately. Widget labels do not select text. Text fields remain selectable. Escape, a second touch, a cancelled touch, leaving Edit or changing screen size cancels the move. Failed saves or a changed layout keep the previous saved order.
+
+## Resize a dashboard widget
+
+{{steps:dashboard-edit}} Drag the curved grip at the bottom right of the widget to a supported size. Release it and tap Done. The sizes available depend on the widget.

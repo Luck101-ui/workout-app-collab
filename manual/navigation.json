@@ -761,5 +761,65 @@
     "parent": "active",
     "step": "Under the timed exercise, tap {label} in the set row. Enter whole seconds, such as 45 for a 45-second plank, then tap the checkmark to log the set.",
     "requires": "Use a timed exercise such as Plank. If you see Reps, add the timed version of the exercise using {{label:add-exercises}}."
+  },
+  "cancel-active": {
+    "label": "Cancel Workout",
+    "selector": "[data-action=cancel-workout-prompt]",
+    "parent": "active",
+    "step": "Scroll to the bottom and tap {label}."
+  },
+  "edit-date": {
+    "label": "Edit Date & Duration",
+    "selector": "[data-action=edit-workout-date]",
+    "parent": "workout-edit"
+  },
+  "duplicate-template": {
+    "label": "Duplicate Template",
+    "selector": "[data-action=duplicate-template]",
+    "parent": "template-menu"
+  },
+  "previously-performed": {
+    "label": "Previously performed",
+    "selector": "[data-action=library-toggle-performed]",
+    "parent": "library"
+  },
+  "preview-layout": {
+    "label": "Preview layout",
+    "selector": "[data-action=dashboard-preset-preview]",
+    "parent": "preset-menu",
+    "name": "Preview My dashboard"
+  },
+  "typography": {
+    "label": "Typography",
+    "selector": "#modal-root [data-section=type]",
+    "parent": "display"
+  },
+  "font-style": {
+    "label": "Font style",
+    "selector": "#appearance-font",
+    "parent": "typography",
+    "step": "Under {label}, choose System or Rounded system."
+  },
+  "motion": {
+    "label": "Animation",
+    "selector": "#accessibility-motion",
+    "parent": "accessibility",
+    "step": "Under {label}, choose Reduce motion."
+  },
+  "members": {
+    "label": "Members",
+    "selector": "[data-action=groups-members]",
+    "parent": "feed-options"
+  },
+  "group-goals": {
+    "label": "Goals",
+    "selector": "[data-action=groups-goals]",
+    "parent": "feed-options"
+  },
+  "sort-posts": {
+    "label": "Oldest first",
+    "selector": "[data-action=groups-sort][data-sort=oldest]",
+    "parent": "feed-options",
+    "step": "Choose {label} or Newest first to change the order of the feed."
   }
 }

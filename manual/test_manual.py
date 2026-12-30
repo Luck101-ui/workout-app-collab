@@ -27,6 +27,23 @@ class ManualPipeline(unittest.TestCase):
     def data(self):
         text=(self.root/'static/manual-data.js').read_text()
         return json.loads(text.split('window.WorkoutManual=',1)[1].rstrip(';\n'))
+    def test_passage_follows_manual_and_rejects_missing_heading(self):
+        rule={'entry':'action.example','heading':'Archive one item','signals':[['archive'],['item','entry']]}
+        source=self.root/'manual/quick-help.json'
+        source.write_text(json.dumps([rule]))
+        self.run_build(ok=False)
+        self.entry.write_text(self.entry.read_text()+'\n## Archive one item\n\nOpen Actions.\n')
+        self.run_build()
+        self.assertEqual(self.data()['quickHelp'],[rule])
+        self.entry.write_text(self.entry.read_text().replace('Open Actions.', 'Open Options.'))
+        self.run_build()
+        self.assertEqual(self.data()['entries'][0]['sections'][-1], ['Archive one item','Open Options.'])
+        source.write_text(json.dumps([rule,rule]))
+        self.run_build(ok=False)
+        source.write_text(json.dumps([{**rule,'signals':[['archive'],[]]}]))
+        self.run_build(ok=False)
+        source.write_text(json.dumps([{**rule,'entry':'action.removed'}]))
+        self.run_build(ok=False)
     def test_edit_propagates_to_reader_and_website(self):
         website=self.root/'web';self.run_build('--website',website)
         self.entry.write_text(self.entry.read_text().replace('Original explanation.','Changed what and how.'))

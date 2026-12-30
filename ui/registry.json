@@ -520,8 +520,10 @@
       "status": "catalogued",
       "sources": [
         "manual/navigation.json",
+        "manual/quick-help.json",
         "manual/navigation.py",
         "static/axo-guide.js",
+        "static/axo-manual.js",
         "static/axo-language.js",
         "static/ask-axo.js",
         "static/axo-replies.js",
@@ -534,6 +536,7 @@
         "tests/test_initial_configuration_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
         "tests/test_axo_language.cjs",
+        "tests/test_axo_manual.cjs",
         "tests/test_navigation_routes_browser.cjs",
         "manual/test_manual.py",
         "tests/test_axo_guide_retrieval_browser.cjs",

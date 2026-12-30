@@ -17,3 +17,7 @@ Open a received card to preview it. Add to My templates or Add to My plans creat
 
 ## Friend options
 Choose Friend options on a profile to mute unread alerts, report abuse or block a connected account. Blocking disconnects both directions. The owner sees reported material and can remove it or suspend sharing. Copies already saved may remain. Local demo contacts have local photo and friendship controls.
+
+## Send a web link
+
+Open Social → Messages and choose the friend. Tap the plus beside the message field and choose Web link. Paste the URL, tap Add to message, then tap the up arrow to send.

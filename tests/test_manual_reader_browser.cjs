@@ -16,7 +16,7 @@ const assert=require('node:assert/strict'),{spawn}=require('node:child_process')
   await page.reload();assert.equal(await page.locator('#entry h2').textContent(),title);
   assert.equal(await page.locator('#manual-index [aria-current=page]').count(),1);
   const search=page.locator('#manual-search'),results=page.locator('#manual-index a');
-  for(const file of ['ui-contracts.js','ui-components.js','axo-bank.js','axo-guide.js']){
+  for(const file of ['ui-contracts.js','ui-components.js','axo-bank.js','axo-manual.js','axo-guide.js']){
     await page.addScriptTag({url:'/'+file});
   }
   const manualLink=(question,ids)=>page.evaluate(({question,ids})=>{

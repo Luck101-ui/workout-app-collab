@@ -54,9 +54,28 @@ def read_entries(nav=None):
     nav.finish()
     return entries
 
+def quick_help(entries, rules):
+    # A route selects a reviewed section. It never supplies separate instructions.
+    listed = {e['id']: dict(e.get('sections', [])) for e in entries if e.get('listed', True)}
+    seen = set()
+    for rule in rules:
+        key = rule['entry'], rule['heading']
+        if key in seen or not listed.get(key[0], {}).get(key[1]):
+            raise ValueError(f'Unknown or duplicate Quick Help passage: {key}')
+        seen.add(key)
+        groups = rule['signals']
+        if not isinstance(groups,list) or len(groups)<2 or set(rule)-{'entry','heading','signals','exclude'}:
+            raise ValueError(f'Invalid Quick Help rule: {key}')
+        for group in groups + ([rule['exclude']] if 'exclude' in rule else []):
+            if not isinstance(group,list) or not group or not all(isinstance(w,str) and w.strip() for w in group):
+                raise ValueError(f'Invalid Quick Help signals: {key}')
+    return rules
+
 def compile_data(entries,nav):
     version=(MANUAL/'VERSION').read_text().strip()
     payload={'version':version,'entries':entries,'navigation':nav.public()}
+    if (MANUAL/'quick-help.json').is_file():
+        payload['quickHelp'] = quick_help(entries, json.loads((MANUAL/'quick-help.json').read_text()))
     # Ship the guide vocabulary with the standalone reader, including its offline copy.
     topics=nav.bank['topics']
     payload['guideSearch']={

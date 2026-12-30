@@ -32,6 +32,10 @@ const { chromium } = require('playwright');
     await ask('Why is my estimated 1RM missing?');
     await answer.waitFor();
     assert(!requests.some(u => u.includes('/axo-search/')));
+    await ask('Where is the app icon?');
+    await page.locator('[data-axo-guide] a[href*="#section.app-icon"]').waitFor();
+    assert.match(await page.locator('[data-axo-guide]').innerText(),/Muscle/);
+    assert(!requests.some(u => u.includes('/axo-search/')));
     await page.evaluate(()=>localStorage.removeItem('workout.askAxo.v1'));
     await page.reload();
     await ready();
@@ -55,6 +59,30 @@ const { chromium } = require('playwright');
     assert.equal(await active.locator('[data-guide-choices] button').count(),0);
     await active.getByRole('button',{name:'Back',exact:true}).click();
     assert(await active.locator('a[href*="start-empty"]').isVisible());
+    await ask('How do I delete a set from this exercise?');
+    await active.locator('a[href*="#action.delete-set"]').waitFor();
+    assert.match(await active.innerText(),/swipe left/i);
+    assert(requests.some(u=>u.endsWith('/engine-v2/passages.bin')));
+    // Verify the offline worker uses current section text even after an edit
+    // and preserves row numbers for the rest of the manual.
+    const check=await page.evaluate(async()=>{
+      const m=WorkoutAxoManual, rows=m.passages(WorkoutManual);
+      const idx=rows.findIndex(p=>p.entry==='action.delete-set'&&p.heading==='Remove one set');
+      const inputs=rows.map(m.input);
+      const worker=new Worker('/axo-search/engine-v2/search.js',{type:'module'});
+      const query=(question,inputs)=>new Promise((resolve,reject)=>{
+        worker.onerror=event=>reject(Error(event.message));
+        worker.onmessage=({data})=>data.passages?.length?resolve(data.passages[0].row):reject(Error('Missing offline match'));
+        worker.postMessage({request:crypto.randomUUID(),question,edition:WorkoutAxoBank.edition,
+          fingerprint:WorkoutAxoBank.searchFingerprint,inputs});
+      });
+      try{
+        inputs[0]='Synthetic manual change about a purple lighthouse on a remote island.';
+        return [idx,await query(inputs[idx],inputs),await query(inputs[0])];
+      }finally{worker.terminate();}
+    });
+    assert(check[0]>0);
+    assert.deepEqual(check.slice(1),[check[0],0]);
     assert.deepEqual(errors, []);
     assert(requests.every(u => u.startsWith(url+'/') || !u.startsWith('http')));
     console.log('Passed local-only requests, exact match, optional load, offline reload and unsupported question.');

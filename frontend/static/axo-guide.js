@@ -110,6 +110,10 @@
   const isTask=t=>/^(Add|Arrange|Back up|Change|Check|Choose|Clear|Correct|Create|Dictate|Enter|Export|Extend|Find|Finish|Fix|Get|Import|Keep|Log|Look up|Make|Move|Open|Pin|Recover|Remove|Rename|Reorder|Restore|Return|Reuse|Save|Search|Send|Set up|Shorten|Silence|Skip|Start|Stop|Substitute|Switch|Undo|Update|Vote)\b/.test(t.title);
   const browseFacet=(t,branch)=>isTask(t)&&branch==='missing'?'how':branch;
   const {destinations,sections}=window.WorkoutManual.navigation;
+  const reference=window.WorkoutAxoManual;
+  let index;
+  const manualIndex=()=>index ||= reference.compile(window.WorkoutManual);
+  const compatible=reference.compatible;
   const missingLabels={
     'add-widget':'My widget isn’t listed',navigation:'One of my tabs is missing',
     'add-movement':'My movement isn’t in the picker','resume-session':'I don’t see Resume workout',
@@ -212,13 +216,28 @@
       const body=node.heading?entry?.sections?.find(([heading])=>heading===node.heading)?.[1]:entry?.body;
       if(!body)return view({page:'referral',reason:'unknown'});
       if(!node.heading && entry.location)lines.push(entry.location);
-      lines.push(...body.split(/\n\s*\n/).slice(0,node.heading?undefined:1).map(p=>p.replaceAll('**','')));
-      return {title:node.heading||entry.title,lines,options,entry:entry.id};
+      const paragraphs=body.split(/\n\s*\n/).map(p=>p.replaceAll('**',''));
+      if(node.passage){
+        if(entry.location&&!lines.length)lines.push(entry.location);
+        for(const paragraph of paragraphs){
+          if(lines.length>1&&lines.join(' ').length+paragraph.length>650)break;
+          if(paragraph.length>650){
+            const preview=paragraph.slice(0,650).match(/^.*[.!?](?=\s)/);
+            if(preview)lines.push(preview[0]);
+            lines.push('Open the manual entry for the complete instructions.');
+            break;
+          }
+          lines.push(paragraph);
+        }
+      }else lines.push(...paragraphs.slice(0,node.heading?undefined:1));
+      // Preserve the article title when the lead section is a generic Overview.
+      const title=node.heading&&node.heading!=='Overview'?node.heading:entry.title;
+      return {title,lines,options,entry:entry.id};
     }
     if(page==='clarify'){
       title=node.question;
       for(const target of node.targets)options.push(button(view(target).title,target));
-      return {title,lines,options};
+      return {title,lines,options,manualSearch:!!node.manualSearch};
     }
     if(page==='start'){
       title='Would you like to start a workout or take a quick tour?';
@@ -260,6 +279,7 @@
         lines.push(id==='add-widget'&&node.control==='plus'?instructionLines(t)[0]+' The plus appears while you are editing the dashboard.':t.missing);
       }else{
         lines.push(t.answer);
+        if(id==='recovery')lines.push(t.missing);
         if(examples[id])lines.push('Example: '+examples[id]);
       }
       if(id==='equipment-booking')lines.push('For personal training advice, explore Axo Pro.');
@@ -311,10 +331,47 @@
     const chat=key=>manual('screen.axo',sections[key]);
     const clarify=(question,...targets)=>({page:'clarify',question,targets});
     const previous=current?.id;
+    const remove=/\b(remove|delete|erase|discard|scrap|trash)\b/.test(q);
+    // Never infer a destructive instruction from an explicitly negated action.
+    if(remove&&/\b(?:without|dont|do not|not|avoid|instead of)(?: \w+){0,3} (?:remove|delete|erase|discard|scrap|trash)\b/.test(q))
+      return {page:'referral',reason:'unknown'};
+    if(remove&&/\bfolders?\b/.test(q)&&/\b(rename|change the name)\b/.test(q))
+      return clarify('Which folder action do you mean?',how('folder-rename'),how('ungroup'));
+    if(remove&&/\bset(?: row)?\b/.test(q)&&/\b(add|insert)\b/.test(q))
+      return clarify('Do you want to add a set or remove one?',how('add-set'),manual('action.delete-set','Remove one set'));
+    if(/\bcollections?\b/.test(q)&&/\b(export|back up)\b/.test(q)&&/\b(restore|import)\b/.test(q))
+      return clarify('Are you saving a copy or restoring it?',manual('action.export-data','Keep a copy of exercise collections'),how('collection-restore'));
     const matched=id=>matches.some(t=>t.id===id);
     if(/^(?:show me how|how do i do (?:it|that))$/.test(q)&&topic(current?.help))return how(current.help);
     if(/^(?:what (?:are|is)|explain|whats)? ?(?:a |the )?(?:sets?|reps?|repetitions?)(?: and (?:sets?|reps?|repetitions?))?$/.test(q))
       return manual('attribute.setField','Sets and reps');
+    // A short continuation can refer to the prior field or shared goal.
+    if(previous==='rir'&&/\b(switch|turn it on|bring it back|enable it)\b/.test(q)&&
+       !/\b(timer|theme|layout|preset|sound|profile|setting for|rpe|exercise)\b/.test(q))return read('rir','missing');
+    if(current?.entry==='action.groups-goal-join'&&/\b(leav\w*|quit)\b/.test(q)&&
+       /\b(it|that|this|goal)\b/.test(q)&&!/\b(group|workout early)\b/.test(q))return manual('action.groups-goal-leave','Leave a shared goal');
+    if(/\b(picture|photo|avatar|image)\b/.test(q)&&/\bmy (?:own |profile )?(?:picture|photo|avatar|image)\b/.test(q)&&
+       /\b(friend|friends|contact|their)\b/.test(q))
+      return clarify('Whose photo do you want to change?',manual('action.profile-avatar-open','Change your profile picture'),how('save-contact'));
+    if(/^(?:can i |how (?:do|can) i )?(?:reorder|rearrange|sort) (?:it|things|them|items)$/.test(q))
+      return clarify('What do you want to reorder?',how('reorder'),how('navigation'),how('exercise-collection'));
+    if(/^(?:can you help me |how (?:do|can) i |can i )?(?:change|edit|adjust|fix) (?:the |my )?time$/.test(q))
+      return clarify('Which time do you want to change?',how('rest'),how('correct-duration'),how('move-planned-day'));
+    if(/^(?:(?:how (?:can|do) i|can i|where (?:can|do) i) )?(create|make|start|add) (?:a |another )?(?:new |fresh )?one$/.test(q)&&!current?.id&&!current?.entry)
+      return clarify('What do you want to create?',how('start-workout'),how('new-folder'),how('create-exercise'),chat('new-chat'));
+    if(/\b(grey|gray|colour|color)\b/.test(q)&&/\bmuscles?\b/.test(q)&&!/\b(recovery|distribution|effort|set)\b/.test(q))
+      return clarify('Which muscle view are you using?',read('recovery','meaning'),read('visual-sets','missing'));
+    if(/\b(chart|graph)\b/.test(q)&&intent(q)==='missing'&&!/\b(max|muscle|volume|recovery|weight|effort|rir|reps|strength|workout|1rm)\b/.test(q))
+      return clarify('Which chart is missing data?',read('estimated','missing'),read('effort','missing'),read('muscle-volume','missing'));
+    if(/\b(distance|weight|workout) units?\b/.test(q)&&/\b(change|set|switch)\b/.test(q))return how('measurement-units');
+    if(/\b(training days|days active|active days)\b/.test(q)&&/\b(count|twice|same day|one day|distinct)\b/.test(q))
+      return read('days','meaning');
+    if(remove&&/\bset(?: row)? (?:from|under|on) (?:the |an? |this |my )?(?:exercise|template)\b/.test(q))
+      return manual('action.delete-set','Remove one set');
+    if(/\b(sets?|set row)\b/.test(q)&&/\b(another|extra|additional|one more|add a set|new row)\b/.test(q)&&
+       !/\b(remove|delete|discard|wrong|correct|erase|drop|warmup|rest|timer|weight|reps|failure)\b/.test(q))return how('add-set');
+    const task=reference.selected(window.WorkoutManual,q);
+    if(task)return task;
     // Ask which object the person means before giving instructions that change it.
     const picture=/\b(photo|picture|image|avatar)\b/.test(q);
     if(picture&&/\b(remove|delete|clear|take .* off|get rid)\b/.test(q)){
@@ -509,6 +566,12 @@
     }
     if(!best && inside && current?.id && topic(current.id) &&
        /^(?:(?:where|how|why|what|can|do|does|is)\b.*\b(?:it|this|that|they)(?: (?:mean|work|count|go|missing|hidden|calculated|available|again|here|there|show up))?|which sets (?:count|are included)|what counts|how calculated|why|where|how so|why missing)$/.test(q))return read(current.id,facet);
+    if(best<1000){
+      const precise=manualIndex().exact(text);
+      if(precise && !ids.some(id=>topic(id).entry===precise.entry))return precise;
+      ids=ids.filter(id=>compatible(q,topic(id)));
+      if(!ids.length)best=0;
+    }
     if(!inside && best<1000 && !/\b(what|whats|why|where|mean|explain|enter|log|how|show|missing|which|can i|cant|cannot)\b/.test(q))return null;
     // A request to switch units can mention the same unit name as the logged-load field.
     if(ids.length===1 && ids[0]==='load' && /\b(pounds|kilograms|kilos|lbs?|kgs?)\b/.test(q) && /\b(switch|convert|instead)\b/.test(q))
@@ -557,7 +620,7 @@
       scores.set(id,(scores.get(id)||0)+score);
       answers[id]??=answer;
     }
-    const strong=wordMatches(text).filter(hit=>hit.score>=0.5);
+    const strong=wordMatches(text).filter(hit=>hit.score>=0.5&&compatible(q,topic(hit.id)));
     ranked.filter(hit=>hit.score>=0.46).forEach((hit,i)=>add(hit.id,1/(i+1),facet==='meaning'?hit.facet:facet));
     strong.forEach((hit,i)=>add(hit.id,1.5*hit.score/(i+1),facet));
     if(scores.size && current && /\b(it|that|they|those|them|this)\b/.test(q)){
@@ -572,6 +635,17 @@
     return {page:'suggestions',ids,answers:Object.fromEntries(ids.map(id=>[id,answers[id]]))};
   }
   // Load the optional pack only for a question the authored matcher could not resolve.
+  function fallback(text,current,ranked=[],passages=[]){
+    const q=normalize(text);
+    const options=ranked.filter(hit=>compatible(q,topic(hit.id)));
+    const guided=suggestions(text,current,options);
+    if(current?.ids?.some(id=>guided.ids?.includes(id)))return guided;
+    if(guided.page==='suggestions' && wordMatches(text).some(hit=>hit.score>=0.7&&guided.ids.includes(hit.id)))return guided;
+    const entry=manualIndex().choose(text,passages);
+    if(entry?.page==='manual')return entry;
+    if(guided.page==='referral'||!options.length||options[0].score<0.5)return entry||guided;
+    return guided;
+  }
   let worker, idleTimer;
   function releaseWorker(){
     worker?.terminate();
@@ -579,11 +653,12 @@
   }
   async function semantic(text,current,choicesOnly=false){
     clearTimeout(idleTimer);
-    const active=worker ||= new Worker('/axo-search/engine-v1/search.js',{type:'module'});
+    const initialize=!worker;
+    const active=worker ||= new Worker('/axo-search/engine-v2/search.js',{type:'module'});
     const edition=bank.edition, fingerprint=bank.searchFingerprint;
     const request=crypto.randomUUID();
     try {
-      const matches=await new Promise((resolve,reject)=>{
+      const {matches,passages}=await new Promise((resolve,reject)=>{
         const finish=(value,failed)=>{
           clearTimeout(timer);
           active.removeEventListener('message',message);
@@ -591,17 +666,22 @@
           if(failed)reject(Error('Guide search unavailable'));else resolve(value);
         };
         const message=event=>{
-          if(event.data.request===request)finish(event.data.matches,event.data.error);
+          if(event.data.request===request)finish(event.data,event.data.error);
         };
         const error=()=>finish(null,true);
         const timer=setTimeout(error,90000);
         active.addEventListener('message',message);
         active.addEventListener('error',error);
-        active.postMessage({request,question:text,edition,fingerprint});
+        active.postMessage({request,question:text,edition,fingerprint,inputs:initialize?manualIndex().inputs():undefined});
       });
       if(bank.edition!==edition)return null;
-      const ranked=matches.filter(hit=>topic(hit.id)&&Object.hasOwn(facets,hit.facet));
-      if(choicesOnly||!ranked.length||ranked[0].score<0.54)return suggestions(text,current,ranked);
+      const ranked=matches.filter(hit=>topic(hit.id)&&Object.hasOwn(facets,hit.facet)&&compatible(text,topic(hit.id)));
+      // Filtering a conflicting top result must not promote a weak runner-up.
+      if(matches[0]!==ranked[0])return fallback(text,current,ranked,passages);
+      if(choicesOnly)return suggestions(text,current,ranked);
+      if(!ranked.length||ranked[0].score<0.54)return fallback(text,current,ranked,passages);
+      const candidate=manualIndex().choose(text,passages);
+      if(candidate?.page==='manual' && ranked[0].score<0.68 && topic(ranked[0].id).entry!==candidate.entry)return candidate;
       const hint=intent(normalize(text));
       const choices=ranked.filter(hit=>hit.score>=0.54 && ranked[0].score-hit.score<0.075).slice(0,2);
       const answers=Object.fromEntries(choices.map(hit=>[hit.id,hint==='meaning'?hit.facet:hint]));
@@ -706,5 +786,5 @@
     if(!document.activeElement?.matches('textarea,input')){active.tabIndex=-1;active.focus({preventScroll:true});}
     window.WorkoutAxoReplies.write(log,[...active.querySelectorAll(':scope > p,:scope > ol')],[actions],actions.querySelectorAll('button, a'));
   }
-  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,unresolved,semantic,suggestions,suggestedTurn,currentNode,refresh,root,edition:()=>bank.edition};
+  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,unresolved,semantic,suggestions,fallback,suggestedTurn,currentNode,refresh,root,edition:()=>bank.edition};
 })();

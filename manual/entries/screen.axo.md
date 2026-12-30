@@ -54,3 +54,19 @@ Type “How can I keep this session to repeat it next week?” to find the guide
 Choose Help me use the app for a walkthrough of your first workout, instructions for an app task, or explanations of workout metrics. Try “How do I add an exercise?” and choose whether to create a movement or add one to your workout. Ask “Where do I find it?” for the location, or open Read the manual entry for the full instructions. Type a label such as “volume” to choose between its meanings. After an answer, you can ask “Where do I find it?” or “Which sets count?” without repeating the metric. Your choice appears as a message. Axo writes the reply underneath, and the conversation follows as the text grows. Suggested replies appear one at a time after Axo finishes writing. Scroll up to read earlier messages. Reduce Motion shows each reply immediately. Back retraces your choices. All help topics returns to the starting choices.
 
 Help works with the bundled question bank. When you open the guide online it checks for a newer compatible edition. An interrupted update leaves the last usable edition available.
+
+## Recover a chat draft
+
+{{steps:conversations}} Select the conversation you were typing in. The unsent text returns to the message field on this device. Each chat keeps its own draft.
+
+## Open Conversations
+
+{{path:conversations}}. Swipe right from the left edge or tap the three lines at the top left.
+
+## Dismiss conversation options
+
+Tap outside the options menu or press Escape. The conversation stays as it was.
+
+## Check Axo upgrade details
+
+In Axo, tap the Axo Pro row above the message field to review the plan and availability. Your draft stays in the conversation.

@@ -55,3 +55,22 @@ We reviewed the failures when selecting tasks. These counts measure improvements
 - The chat browser test covers 21 original prompts, 28 further questions and offline exchanges. The manual reader test checks that a spreadsheet query still leads to Export Backup.
 
 The navigation test follows 70 paths through 123 controls offline and compares 71 linked topics with the compiled manual. It uses disposable records and a simulated Workout Local profile list. It checks the final control before submission. Native switching, alternate user layouts and the result of each final action need separate verification.
+
+## Manual section search · 30 December 2026
+
+The 40 questions reserved above were opened for a separate v401 assessment. A reviewer judged 9 of the 40 first replies useful. Eight of 21 direct replies gave a wrong instruction. On the 33 questions with a documented answer, the first linked source was correct 12 times. We used those failures in developing Bundle 5, so the same questions now measure regressions.
+
+The v404 chat can search all 1,223 listed articles in 1,440 passages. The existing guide still contains 131 topics. We added short procedures to the manual, linked 23 tasks to specific sections and checked that candidate actions and subjects fit the question. This comparison measures the combined change. It cannot isolate the effect of MiniLM, keyword search or new wording.
+
+We replayed 164 questions in the packaged chat at phone width, offline after warming the optional model. Follow-ups continued the preceding conversation.
+
+| Check | v401 | v404 |
+| --- | ---: | ---: |
+| First source matches one of the accepted articles on the 33 recent questions | 12/33 | 33/33 |
+| First source matches on the earlier questions with a reference | 110/111 | 110/111 |
+
+All four recent ambiguous requests prompted a specific choice. The three unsupported requests explained the scope of Quick Help and mentioned Axo Pro. The 124 earlier prompts retained their displayed reply text. For the earlier quick tour question, the chat offers the tour but still links to starting a workout first.
+
+For example, deleting one extra set now explains how to swipe left on the row and tap the red trash button. Asking about a taller widget gives the resize handle’s location. The follow-up about leaving a group goal explains that logged workouts are kept. A separate browser check verified that a new passage could be matched offline after changing its text. The route test follows 80 paths through 134 controls with disposable data.
+
+**Interpretation.** A correct link alone cannot show that a reader can complete the task. No unused questions from this set remain. For a fresh usefulness estimate, freeze this release, collect new questions before tuning, and grade the visible first reply independently of link rank. Include confusing alternatives, follow-ups, requests to act and unsupported features. Count wrong instructions separately and try the steps in disposable profiles.

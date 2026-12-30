@@ -321,7 +321,7 @@
       }
       if(turn!==searchTurn||thread!==current||!area?.isConnected)return;
     }
-    if(guide.unresolved(node))node=guide.suggestions(text,activeNode);
+    if(guide.unresolved(node))node=guide.fallback(text,activeNode);
     if(current)current.draft='';else blankDraft='';
     if(!inside){ask({topic:'guide'},text);guide.refresh();}
     moveGuide(node,text,inside?'next':'start');
