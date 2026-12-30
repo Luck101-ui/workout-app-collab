@@ -7,4 +7,4 @@ location: "Social → Groups or Friends"
 ---
 # Save reply
 
-Add this reply to the opened device-local group post.
+Add this reply to the opened group post.

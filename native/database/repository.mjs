@@ -40,7 +40,7 @@ function auditScalar(prefix,value){return {[prefix+'_type']:value===undefined?'a
 export class Repository {
   constructor(driver,{appVersion='1.0.0',deviceName='This device'}={}){this.driver=driver;this.appVersion=appVersion;this.deviceName=deviceName;this.chain=Promise.resolve();}
   async init(){
-    const settings=Object.fromEntries((await this.driver.query('SELECT * FROM native_settings')).map(r=>[r.setting,r.value]));
+    const settings=Object.fromEntries((await this.driver.query("SELECT * FROM native_settings WHERE setting <> 'sync_before_link'")).map(r=>[r.setting,r.value]));
     const users=await this.driver.query('SELECT * FROM users');
     if(users.length>1)throw Error('Open each user in a separate local profile database before migration.');
     this.userId=settings.user_id||users[0]?.user_id||uuid();this.deviceId=settings.device_id||uuid();this.actorId=this.userId+':human';
@@ -68,7 +68,7 @@ export class Repository {
       await this.persist(next,{operation:'import',auditFields:false});return clone(this.state);
     });
   }
-  async persist(next,{operation='save',auditFields=true}={}){
+  async persist(next,{operation='save',auditFields=true,settings={}}={}){
     validateState(next);
     if(next.exercise_collections?.length===0)delete next.exercise_collections;
     if(operation!=='import')await validateLabelChanges(this.driver,this.state,next);
@@ -95,7 +95,7 @@ export class Repository {
       for(const[k,row]of previous)if(!current.has(k))statements.push({statement:'DELETE FROM '+table+' WHERE '+pk.map(k=>k+'=?').join(' AND '),values:pk.map(k=>row[k])});
       // Unique positions are enforced immediately, even with deferred FKs.
       // Move rows that change slots first, using the full key for membership.
-      if(operation!=='import'&&['workout_exercises','workout_sets','exercise_collections','exercise_collection_members'].includes(table)){
+      if(operation!=='import'&&['workout_exercises','workout_sets','exercise_collections','exercise_collection_members','sync_operations'].includes(table)){
         let offset=1;
         for(const rows of [previous,current])for(const row of rows.values())offset=Math.max(offset,row.position+1);
         const statement='UPDATE '+table+' SET position=? WHERE '+pk.map(k=>k+'=?').join(' AND ');
@@ -117,6 +117,9 @@ export class Repository {
       for(const table of domainTables)for(const row of encoded[table]||[])additions.push(insert(table,row));
     }
     statements.push(...additions);
+    for (const [setting,value] of Object.entries(settings)) {
+      statements.push(insert('native_settings',{setting,value}));
+    }
     let changes=0;
     for(const [kind,list]of Object.entries(kinds)){
       const before=new Map((this.state[list]||[]).map(e=>[e.id,e])),after=new Map((next[list]||[]).map(e=>[e.id,e]));
@@ -131,7 +134,12 @@ export class Repository {
     await this.driver.execute('BEGIN IMMEDIATE; PRAGMA defer_foreign_keys=ON;');
     try{await this.driver.batch(statements);const bad=await this.driver.query('PRAGMA foreign_key_check');if(bad.length)throw Error('Save rejected: relational references are invalid ('+JSON.stringify(bad.slice(0,2))+').');await this.driver.execute('COMMIT;');}
     catch(e){await this.driver.execute('ROLLBACK;');throw e;}
-    this.state=clone(next);this.revisions=revisions;this.rows=encoded;return changes;
+    // Persist and send the same wire shape even after an interrupted transfer.
+    this.state=clone(next);
+    this.state.outbox=decoded.state.outbox;
+    this.revisions=revisions;
+    this.rows=encoded;
+    return changes;
   }
   async integrity(){const checks=await this.driver.query('PRAGMA integrity_check'),foreignKeys=await this.driver.query('PRAGMA foreign_key_check');return {ok:checks.length===1&&Object.values(checks[0])[0]==='ok'&&!foreignKeys.length,checks,foreignKeys};}
 }

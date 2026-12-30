@@ -12,5 +12,5 @@ Automatically share future completed workouts to this group. Save group to apply
 ## What is shared
 Only workouts completed after you enable sharing are added; older workouts are not posted automatically. Each share is a snapshot of completed working sets and personal records. Personal notes, equipment setup details and private profile metrics are excluded.
 
-## Private preview
-The group is stored on this device and only you can access it. Invitations and access from other accounts are not connected yet. Turning sharing off stops future automatic posts; it does not remove existing posts.
+## Audience
+Connected group members can see the posts you share. Local previews stay on this device. Turning sharing off stops future automatic posts; it does not remove existing posts.

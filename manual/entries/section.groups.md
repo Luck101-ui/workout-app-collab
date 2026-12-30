@@ -7,7 +7,7 @@ location: "Settings → Features → Social"
 ---
 # Social settings
 
-Show or hide Social in bottom navigation. Use the title tabs to switch between Activity, Friends and Groups. Groups and contacts remain local to your device. Training status can be shared online between explicitly connected personal accounts. Group invitations remain unavailable.
+Show or hide Social in bottom navigation. Use the title tabs to switch between Activity, Friends and Groups. Connected groups use the private server. Older local groups remain separate. Training status can be shared online between explicitly connected personal accounts. Group invitations remain unavailable.
 
 ## Backups
 Groups, friends and goals are separate from workout sync. Export a Groups & goals backup to keep a copy. Restoring replaces the current local social data and turns automatic sharing off; workout history and profile settings remain unchanged.

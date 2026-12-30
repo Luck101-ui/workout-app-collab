@@ -103,7 +103,10 @@ function reconcile(s,g,rows,estimate,addPost){
   const post=previous.get(session.id);
   if(post){
    // Proof belongs to the logged result that was attached to it.
-   if(JSON.stringify(post.moduleEntry)!==JSON.stringify(entry))delete post.moduleVideo;
+   // PostgreSQL JSONB does not preserve object key order.
+   const canonical=(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
+    ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v;
+   if(JSON.stringify(post.moduleEntry,canonical)!==JSON.stringify(entry,canonical))delete post.moduleVideo;
    post.moduleEntry=entry;previous.delete(session.id);
   }else addPost(s,g,{kind:'discussion',title:c.title,body:'',origin,moduleEntry:entry,createdAt:session.started_at});
  }

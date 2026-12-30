@@ -57,9 +57,9 @@ class WorkoutSecretsPlugin: CAPPlugin, CAPBridgedPlugin {
     }
     @objc func requestConnection(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
-            let alert = UIAlertController(title: "Connect your private server", message: "Workouts already save on this iPhone. Connecting enables sync with your owner account over HTTPS.", preferredStyle: .alert)
-            alert.addTextField { field in field.placeholder = "https://your-private-server"; field.text = call.getString("url"); field.keyboardType = .URL; field.autocapitalizationType = .none; field.autocorrectionType = .no }
-            alert.addTextField { field in field.placeholder = "Owner access code"; field.isSecureTextEntry = true; field.autocapitalizationType = .none; field.autocorrectionType = .no }
+            let alert = UIAlertController(title: "Connect your private server", message: "Paste your private Workout link or enter the HTTPS address and your access code.", preferredStyle: .alert)
+            alert.addTextField { field in field.placeholder = "https://your-private-server"; field.text = call.getString("url"); field.keyboardType = .URL; field.isSecureTextEntry = true; field.autocapitalizationType = .none; field.autocorrectionType = .no }
+            alert.addTextField { field in field.placeholder = "Access code (if separate)"; field.isSecureTextEntry = true; field.autocapitalizationType = .none; field.autocorrectionType = .no }
             alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in call.resolve(["cancelled": true]) })
             alert.addAction(UIAlertAction(title: "Connect", style: .default) { _ in call.resolve(["url": alert.textFields?[0].text ?? "", "token": alert.textFields?[1].text ?? ""]) })
             self.bridge?.viewController?.present(alert, animated: true)

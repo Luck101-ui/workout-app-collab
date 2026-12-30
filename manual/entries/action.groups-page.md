@@ -17,7 +17,7 @@ An Admin or Co-admin opens Module library on Overview. Choose Shared total, Benc
 
 ## Join and score
 
-Choose Join challenge. Qualifying workouts performed after joining create score-only entries in this group on this device. A set must be completed and cannot be a warm-up. Estimated 1RM uses the app’s usual calculation for 1–10 reps. An edited or deleted workout updates its score. To stop, open Challenge details and leave. Group participation and entries stay in the existing local Groups preview.
+Choose Join challenge. Qualifying workouts performed after joining create score-only entries in this group. A set must be completed and cannot be a warm-up. Estimated 1RM uses the app’s usual calculation for 1–10 reps. An edited or deleted workout updates its score. To stop, open Challenge details and leave. Group participation and entries stay in the existing local Groups preview.
 
 For weekly plan consistency, select your weekly plan when joining. Complete its workouts from Training. Each prescribed occurrence counts once in a Monday–Sunday week. The challenge remembers the plan slots you joined with. A session-count goal also works without a saved plan.
 

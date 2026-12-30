@@ -3,6 +3,7 @@
 | Store | Definition | Access |
 | --- | --- | --- |
 | iPhone SQLite, schema 8 | migrations/001_relational.sql through 008_exercise_collections.sql | native/database/repository.mjs, codec.mjs, validation.mjs |
+| Mac mini PostgreSQL 17, schema 3 | [workout-postgres/sql](../workout-postgres/sql) | [Python adapter](../backend/postgres.py) and [setup guide](../workout-postgres/README.md) |
 | Web SQLite, schema 8 | backend/database.py at the repository root | backend/server.py |
 | Browser preferences and offline queue | frontend/static/store.js and app.js | Browser profile |
 

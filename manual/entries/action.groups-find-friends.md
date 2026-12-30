@@ -7,6 +7,6 @@ location: "Social → Groups or Friends"
 ---
 # Add friends
 
-In Social → Friends, tap Add friends or the plus beside All friends. Choose people already in your local groups, or use Activity sharing to connect a friend with their private connection code. Group invitations and account discovery remain unavailable.
+In Social → Friends, tap Add friends or the plus beside All friends. Exchange private activity codes in both directions to become mutual friends. In local mode you can also choose people from your local groups. Group invitations and account discovery remain unavailable.
 
 You can also choose Add friends in an empty Activity feed.

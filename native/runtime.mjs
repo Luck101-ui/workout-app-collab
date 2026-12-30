@@ -1,3 +1,4 @@
+import { destination, verifyAccount, prepareInitialSync, uploadInitial } from './sync.mjs';
 import { createProfileRegistry, describeProfile, openProfileDatabase } from './profiles.mjs';
 import { NativeDriver } from './database/capacitor-driver.mjs';
 import { Capacitor, CapacitorHttp, registerPlugin } from '@capacitor/core';
@@ -16,7 +17,7 @@ const Secrets=registerPlugin('WorkoutSecrets');
 const profileStorage=window.localStorage,profiles=createProfileRegistry(profileStorage);
 let currentProfile,profileWarning='';try{currentProfile=profiles.current();}catch(error){profileWarning=error.message;currentProfile=describeProfile({active:'owner',demos:[]});}
 window.WorkoutNativeProfile=currentProfile;
-let switching=false,testMode=false;
+let switching=false,testMode=false,binding='',connecting=false;
 
 let database='workout';
 let stage='starting';
@@ -38,8 +39,9 @@ async function open(){
     stage='exercise identities';
     await installExerciseIdentity(driver,await(await originalFetch('/native/exercise_identity.json')).json(),window.WorkoutExerciseIdentity);
     stage='repository';repository=new Repository(driver);await repository.init();
-    const settings=Object.fromEntries((await driver.query('SELECT * FROM native_settings')).map(r=>[r.setting,r.value]));
+    const settings=Object.fromEntries((await driver.query("SELECT * FROM native_settings WHERE setting <> 'sync_before_link'")).map(r=>[r.setting,r.value]));
     serverURL=settings.sync_url||'';syncSpace=settings.sync_space||'owner';generation=settings.sync_generation||'1';
+    binding=currentProfile.demo?'':settings.sync_initialized||'';
     if(currentProfile.demo){serverURL='';syncSpace='owner';generation='1';}
     stage='credentials';if(serverURL&&!currentProfile.demo){try{credential=(await Secrets.get({key:'sync-token'})).value||'';}catch{}}
     stage='integrity';const result=await repository.integrity();if(!result.ok)throw Error('Database integrity check failed. Existing data has been retained.');
@@ -47,15 +49,39 @@ async function open(){
   })();
   opening.catch(()=>{opening=null;});return opening;
 }
-async function connect({url,token,space='owner',generation:gen='1'}){
-  if(currentProfile.demo)throw Error('Demo profiles stay offline and cannot connect to your personal server.');
-  const parsed=new URL(url);if(parsed.protocol!=='https:'||parsed.username||parsed.password||parsed.search||parsed.hash)throw Error('Use an HTTPS server address without credentials or query parameters.');
-  const base=parsed.origin;if(!token?.trim())throw Error('Enter the server access code.');
-  const response=await CapacitorHttp.get({url:base+'/api/accounts/context',headers:{Authorization:'Bearer '+token,'X-Workout-Space':space,'X-Workout-Generation':gen},connectTimeout:10000,readTimeout:10000});
-  if(response.status!==200||response.data?.account?.kind!=='owner')throw Error('Use your private server’s owner account. Other accounts need a separate local profile.');
-  await open();await Secrets.set({key:'sync-token',value:token});
-  await repository.serial(async()=>{await repository.driver.execute('BEGIN IMMEDIATE;');try{await repository.driver.batch(Object.entries({sync_url:base,sync_space:space,sync_generation:gen}).map(([setting,value])=>({statement:'INSERT OR REPLACE INTO native_settings VALUES(?,?)',values:[setting,value]})));await repository.driver.execute('COMMIT;');}catch(error){await repository.driver.execute('ROLLBACK;');throw error;}});
-  serverURL=base;credential=token;syncSpace=space;generation=gen;return response.data;
+async function connect(input){
+  await open();
+  if(currentProfile.demo || testMode)throw Error('Use a personal profile for sync.');
+  const target=destination(input);
+  const {base,code,space,generation:gen}=target;
+  if(serverURL && !binding && (serverURL!==base || syncSpace!==space || generation!==gen))
+    throw Error('Connect your original account before changing the server address.');
+  const response=await CapacitorHttp.get({
+    url:base+'/api/accounts/context',disableRedirects:true,
+    headers:{Authorization:'Bearer '+code,'X-Workout-Space':space,'X-Workout-Generation':gen},
+    connectTimeout:10000,readTimeout:15000
+  });
+  if(response.status!==200)throw Error('Check the private address and account access code.');
+  const context=response.data;
+  verifyAccount(context,target,binding);
+  if(!binding && !window.confirm('Link this phone to '+context.account.name+' ('+space+') at '+base+
+      '? Sync '+repository.state.sessions.length+' workouts, routines, exercises, equipment, plans and body weight. A recovery copy will stay on this phone.')) return false;
+  await prepareInitialSync(repository,context.sync_id,context.catalogue_ids);
+  binding=context.sync_id;
+  await repository.serial(async()=>{
+    const driver=repository.driver;
+    await driver.execute('BEGIN IMMEDIATE;');
+    try{
+      const values={sync_url:base,sync_space:space,sync_generation:gen};
+      await driver.batch(Object.entries(values).map(([key,value])=>({
+        statement:'INSERT OR REPLACE INTO native_settings VALUES(?,?)',values:[key,value]
+      })));
+      await driver.execute('COMMIT;');
+    }catch(error){await driver.execute('ROLLBACK;');throw error;}
+  });
+  await Secrets.set({key:'sync-token',value:code});
+  serverURL=base;credential=code;syncSpace=space;generation=gen;
+  return true;
 }
 window.fetch=async(input,options={})=>{
   const url=new URL(typeof input==='string'?input:input.url,location.href);
@@ -64,10 +90,18 @@ window.fetch=async(input,options={})=>{
   }
   if(url.origin===location.origin&&url.pathname.startsWith('/api/')){
     if(currentProfile.demo)throw Error('Demo profiles are local-only. No server request was sent.');
-    await open();if(!serverURL||!credential)throw Error('This feature needs a configured server connection. Your workouts are saved locally.');
-    const headers=Object.fromEntries(new Headers(options.headers).entries());
-    Object.assign(headers,{Authorization:'Bearer '+credential,'X-Workout-Space':syncSpace,'X-Workout-Generation':generation});
-    const response=await CapacitorHttp.request({url:serverURL+url.pathname+url.search,method:options.method||'GET',headers,data:options.body?JSON.parse(options.body):undefined,connectTimeout:10000,readTimeout:15000});
+    await open();if(!window.WorkoutNative?.syncEnabled())throw Error('This feature needs a configured server connection. Your workouts are saved locally.');
+    const headers=new Headers(options.headers);
+    headers.set('Authorization','Bearer '+credential);
+    headers.set('X-Workout-Space',syncSpace);
+    headers.set('X-Workout-Generation',generation);
+    headers.set('X-Workout-Workspace',binding);
+    headers.set('Origin',serverURL);
+    const response=await CapacitorHttp.request({
+      url:serverURL+url.pathname+url.search,method:options.method||'GET',
+      headers:Object.fromEntries(headers.entries()),disableRedirects:true,
+      data:options.body?JSON.parse(options.body):undefined,connectTimeout:10000,readTimeout:30000
+    });
     return new Response(typeof response.data==='string'?response.data:JSON.stringify(response.data),{status:response.status,headers:{'Content-Type':'application/json'}});
   }
   return originalFetch(input,options);
@@ -77,9 +111,9 @@ async function exportData(data){
   const saved=await Filesystem.writeFile({directory:Directory.Documents,path,data:JSON.stringify(data,null,2),encoding:Encoding.UTF8});
   await Share.share({title:'Workout backup',url:saved.uri,dialogTitle:'Save your workout backup'});return data;
 }
-window.WorkoutNative={open,transaction:async change=>(await open()).transact(change),load:async()=>structuredClone((await open()).state),syncEnabled:()=>!currentProfile.demo&&!switching&&window.WorkoutPreferences?.get().syncEnabled===true&&!!(serverURL&&credential),syncConfigured:()=>!currentProfile.demo&&!!(serverURL&&credential),connect,exportData,get stage(){return stage;},get repository(){return repository;}};
+window.WorkoutNative={open,uploadInitial,workspace:()=>binding,hasRecovery:()=>!!binding,transaction:async change=>(await open()).transact(change),load:async()=>structuredClone((await open()).state),syncEnabled:()=>!currentProfile.demo&&!switching&&!connecting&&window.WorkoutPreferences?.get().syncEnabled===true&&!!(binding&&serverURL&&credential),syncConfigured:()=>!currentProfile.demo&&!!(binding&&serverURL&&credential),connect,exportData,get stage(){return stage;},get repository(){return repository;}};
 async function changeProfile(next){
- if(switching)throw Error('A profile switch is already in progress.');
+ if(switching||connecting)throw Error('A profile switch is already in progress.');
  if(testMode)throw Error('Profile switching is unavailable during a native storage test.');
  if(window.WorkoutStore?.getState().syncing)throw Error('Wait for the current sync to finish before switching profiles.');
  await window.WorkoutStore?.flushLocal?.();
@@ -117,10 +151,29 @@ document.addEventListener('click',event=>{if(event.target.closest('[data-action=
 Secrets.configuration().then(configuration=>{if(configuration.testMode)runSmokeTest(configuration.testMode,Secrets);}).catch(()=>{});
 
 document.addEventListener('click',async event=>{
-  if(!event.target.closest('[data-action="sync-now"]')||serverURL&&credential)return;
+  const backup=event.target.closest('[data-action="sync-recovery"]');
+  if(!backup&&!event.target.closest('[data-action="sync-connect"]'))return;
   event.preventDefault();event.stopImmediatePropagation();
-  try{if(currentProfile.demo)throw Error('Demo profiles stay offline.');const input=await Secrets.requestConnection({url:serverURL});if(input.cancelled)return;await connect(input);await window.WorkoutStore.sync();}
-  catch(error){window.alert(error.message||'Could not connect. Your workouts remain saved locally.');}
+  if(connecting||switching||window.WorkoutStore?.getState().syncing)return;
+  try{
+    if(currentProfile.demo)throw Error('Demo profiles stay offline.');
+    connecting=true;
+    if(backup){
+      const rows=await repository.driver.query("SELECT value FROM native_settings WHERE setting='sync_before_link'");
+      if(rows.length)await exportData(JSON.parse(rows[0].value));
+      return;
+    }
+    const address=serverURL+(syncSpace==='owner'?'':'/space/'+syncSpace+'/'+generation+'/');
+    const input=await Secrets.requestConnection({url:address});
+    if(input.cancelled||!await connect(input))return;
+    connecting=false;
+    await window.WorkoutStore.sync();
+    window.dispatchEvent(new Event('workout-linked'));
+    const state=window.WorkoutStore.getState();
+    window.alert(state.conflict?'Review the two versions in Data & sync.':
+      state.error|| (state.pending?'Connected. Open Data & sync to continue.':'Connected and synced.'));
+  }catch(error){window.alert(error.message||'Could not connect. Your workouts remain saved locally.');}
+  finally{connecting=false;}
 },true);
 
 document.addEventListener('click',event=>{
@@ -133,6 +186,7 @@ document.addEventListener('click',event=>{
       if(!file)return;
       if(file.size>100*1024*1024)throw Error('Backup is too large.');
       const backup=JSON.parse(await file.text()),repo=await open();
+      if(binding||connecting)throw Error('Import backups into an empty, unlinked device before connecting an account.');
       const next=prepareBackupImport(repo.state,backup,window.WorkoutExerciseIdentity);
       const count=next.exercise_collections?.length||0;
       const lists=count?' and '+count+' exercise collection'+(count===1?'':'s'):'';

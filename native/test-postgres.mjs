@@ -1,0 +1,164 @@
+// Invoked by tests/test_postgres.py only against its disposable HTTP server.
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+import {NodeDriver} from './database/node-driver.mjs';
+import {Repository,migrate} from './database/repository.mjs';
+import {readMigrations} from './database/files.mjs';
+import {destination,verifyAccount,prepareInitialSync,uploadInitial} from './sync.mjs';
+
+let input='';
+for await (const chunk of process.stdin) input+=chunk;
+const {url,token,session,filename,space}=JSON.parse(input);
+assert.match(url,/^http:\/\/127\.0\.0\.1:\d+$/);
+const headers={Authorization:'Bearer '+token,Origin:url,'X-Workout-Space':space,'X-Workout-Generation':'1'};
+const account=await (await fetch(url+'/api/accounts/context',{headers})).json();
+const link=destination({url:'https://example.test/api/open-workout?space='+encodeURIComponent(account.account.url)+'#access=sample'});
+verifyAccount(account,link,'');
+assert.throws(()=>verifyAccount(account,link,'different'));
+assert.throws(()=>destination({url:'http://example.test',token:'sample'}));
+headers['X-Workout-Workspace']=account.sync_id;
+const getRemote=async()=> (await fetch(url+'/api/state',{headers})).json();
+let enabled=false,loseReply=true;
+const program=await readFile('native/dist/native/store.js','utf8');
+async function phone(file=filename){
+  const driver=new NodeDriver(file);
+  await migrate(driver,await readMigrations());
+  const repo=new Repository(driver);
+  if(!(await driver.query('SELECT 1 FROM exercises LIMIT 1')).length)
+    await driver.execute(await readFile('database/seeds/catalogue.sql','utf8'));
+  await repo.init();
+  const native={open:async()=>repo,load:async()=>structuredClone(repo.state),
+    transaction:change=>repo.transact(change),syncEnabled:()=>enabled,uploadInitial};
+  const window={WorkoutNative:native,addEventListener(){}};
+  const context={window,document:{addEventListener(){}},navigator:{},crypto,AbortController,
+    structuredClone,console,setTimeout,clearTimeout,setInterval(){},fetch:async(path,options)=>{
+      const response=await fetch(url+path,{...options,headers:{...options.headers,...headers}});
+      if(!response.ok && response.status!==409)console.error(response.status,await response.clone().text());
+      if(path==='/api/native-import' && loseReply && response.ok){
+        await response.text();loseReply=false;throw Error('Interrupted after commit');
+      }
+      return response;
+    }};
+  vm.runInNewContext(program,context);
+  await window.WorkoutStore.init();
+  return {driver,repo,store:window.WorkoutStore};
+}
+
+let {driver,repo,store}=await phone();
+session.version=7;
+session.updated_at=session.ended_at;
+const custom={id:'custom-row',name:'Custom row',body_part:'Back',category:'Cable',measurement:'weight_reps',archived:false,notes:'',version:4};
+session.exercises[0].exercise_id=custom.id;
+session.exercises[0].name=custom.name;
+await repo.importState({...repo.state,exercises:[...repo.state.exercises,custom],sessions:[session]});
+await store.save('gym',{id:'gym',name:'Local gym',archived:false,notes:''});
+await prepareInitialSync(repo,account.sync_id,account.catalogue_ids);
+const queue=repo.state.outbox.map(x=>x.op_id);
+assert.equal(queue.length,3);
+enabled=true;
+await store.sync();
+assert.equal(loseReply,false);
+assert.equal((await getRemote()).sessions.length,1);
+assert.equal(repo.state.sessions.length,1);
+driver.close();
+enabled=false;
+({driver,repo,store}=await phone());
+await prepareInitialSync(repo,account.sync_id,account.catalogue_ids);
+assert.deepEqual(repo.state.outbox.map(x=>x.op_id),queue);
+enabled=true;
+await store.sync();
+assert.equal(store.getState().error,'');
+assert.equal(repo.state.outbox.length,0);
+assert.equal(repo.state.sessions[0].version,7);
+assert.equal(repo.state.sessions[0].exercises[0].sets.length,3);
+enabled=false;
+await store.save('session',{...repo.state.sessions[0],name:'Offline change'});
+enabled=true;
+await store.sync();
+assert.equal(store.getState().error,'');
+const remote=await getRemote();
+assert.equal(remote.sessions.length,1);
+assert.equal(remote.sessions[0].name,'Offline change');
+assert.equal(remote.sessions[0].version,8);
+assert.ok(remote.exercises.some(x=>x.id===custom.id));
+// Replaying a restored snapshot under a different operation ID must not
+// duplicate the record. A changed snapshot needs a decision, even at version 8.
+const post=async(path,body,extra={})=>fetch(url+path,{method:'POST',
+  headers:{...headers,'Content-Type':'application/json','X-Workout-Client':'workout-web',...extra},
+  body:JSON.stringify(body)});
+const initial=(entity,extra)=>post('/api/native-import',{operations:[{op_id:'initial-'+crypto.randomUUID(),
+  kind:'session',base_version:0,entity,setup_format:1,mapping_format:2}]},extra);
+const current=remote.sessions[0];
+assert.equal((await initial(current,{'X-Workout-Workspace':'wrong'})).status,403);
+assert.equal((await (await initial({...current,version:1})).json()).results.length,1);
+assert.equal((await (await initial({...current,name:'Different local revision'})).json()).conflict.current.name,current.name);
+assert.equal((await (await initial({...current,id:'different-id'})).json()).error,'duplicate_candidate');
+assert.equal((await getRemote()).sessions.length,1);
+const editRemote=async(entity,name)=>{
+  const res=await post('/api/mutate',{op_id:crypto.randomUUID(),kind:'session',base_version:entity.version,
+    entity:{...entity,name},setup_format:1,mapping_format:2});
+  assert.equal(res.status,200);
+  return (await res.json()).entity;
+};
+const pulled=await editRemote(current,'Server only');
+await store.sync();
+assert.equal(repo.state.sessions[0].name,'Server only');
+enabled=false;
+await store.save('session',{...repo.state.sessions[0],name:'Phone revision'});
+await editRemote(pulled,'Server revision');
+enabled=true;
+await store.sync();
+assert.equal(repo.state.conflict.current.name,'Server revision');
+assert.equal(repo.state.sessions[0].name,'Phone revision');
+await store.resolveConflict('local');
+assert.equal(repo.state.conflict,null);
+assert.equal(repo.state.recovery.at(-1).server.name,'Server revision');
+const final=await getRemote();
+assert.equal(final.sessions.length,1);
+assert.equal(final.sessions[0].name,'Phone revision');
+assert.equal(final.sessions[0].exercises[0].sets.length,3);
+const backup=await driver.query("SELECT value FROM native_settings WHERE setting='sync_before_link'");
+assert.equal(JSON.parse(backup[0].value).sessions[0].name,session.name);
+assert.ok((await repo.integrity()).ok);
+driver.close();
+
+// A second offline phone with three batches must merge the prior server
+// record. Lose the first response, edit one of its rows offline, retry twice.
+enabled=false;
+loseReply=true;
+({driver,repo,store}=await phone(filename+'.second'));
+const history=Array.from({length:65},(_,i)=>{
+  const entry=structuredClone(session);
+  const time=Date.UTC(2025,0,i+1,8);
+  entry.id='batch-'+i;
+  entry.started_at=new Date(time).toISOString();
+  entry.ended_at=entry.updated_at=new Date(time+3600000).toISOString();
+  entry.exercises[0].id='slot-'+i;
+  entry.exercises[0].sets.forEach((set,j)=>{
+    set.id='set-'+i+'-'+j;
+    if(set.completed_at)set.completed_at=new Date(time+600000).toISOString();
+  });
+  return entry;
+});
+await repo.importState({...repo.state,exercises:[...repo.state.exercises,custom],sessions:history});
+await prepareInitialSync(repo,account.sync_id,account.catalogue_ids);
+enabled=true;
+await store.sync();
+assert.equal(loseReply,false);
+enabled=false;
+await store.save('session',{...history[0],name:'Changed during retry'});
+enabled=true;
+await store.sync();
+assert.equal(store.getState().error,'');
+await store.sync();
+assert.equal(repo.state.outbox.length,0);
+const combined=await getRemote();
+for(const copy of [combined,repo.state]){
+  assert.equal(copy.sessions.length,66);
+  assert.equal(new Set(copy.sessions.map(row=>row.id)).size,66);
+  assert.equal(copy.sessions.find(row=>row.id===history[0].id).name,'Changed during retry');
+  assert.equal(copy.sessions.flatMap(row=>row.exercises[0].sets).length,198);
+}
+assert.ok((await repo.integrity()).ok);
+driver.close();

@@ -7,4 +7,4 @@ location: "Social → Groups or Friends"
 ---
 # Show archived goals
 
-Switch between active and archived goals stored on this device.
+Switch between active and archived goals.

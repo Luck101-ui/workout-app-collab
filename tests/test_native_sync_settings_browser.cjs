@@ -62,7 +62,8 @@ const bridge=`(()=>{
   assert.equal(await page.locator('[data-sync-settings-status]').innerText(),'Saved on phone · 3 waiting to sync');
   assert.equal(await page.locator('[data-sync-line]:visible').innerText(),'Saved on phone · 3 waiting to sync');
   assert(await page.getByRole('button',{name:'Sync Now',exact:true}).isDisabled());
-  assert.equal(await page.locator('[data-sync-preview-note]:visible').innerText(),'Sync across devices is coming soon.');
+  assert(await page.getByRole('button',{name:'Connect account',exact:true}).isEnabled());
+  assert.equal(await page.locator('[data-sync-preview-note]:visible').innerText(),'Connect your personal profile to sync existing workouts and future edits.');
   await page.locator('[data-action="settings-close"]').click();await settled();await page.screenshot({path:path.join(out,'history-sync-on.png')});await settings();
   await toggle().focus();await page.keyboard.press('Space');
   assert.equal(await toggle().isChecked(),false);assert(await toggle().evaluate(el=>el===document.activeElement));

@@ -7,6 +7,4 @@ location: "Settings → Data & sync"
 ---
 # Sync · Pro
 
-Preview optional sync in the local iPhone app. Off hides routine sync messages while workouts continue to save on this phone. On shows the number of changes waiting to sync. The choice stays on this device and never clears saved records or queued changes.
-
-Sync across devices is coming soon. Switching on does not connect an account or purchase Pro. Sync Now remains unavailable until a connection is configured. Save failures and conflicts remain visible in either mode. Export Backup remains available.
+Enable sync and tap Connect account. After you confirm the profile, the phone uploads existing workouts and checks for updates while the app is open. Turning sync off keeps edits on this phone until you enable it again. Use Export Backup before connecting. Review conflicting changes in Data & sync.

@@ -17,7 +17,7 @@ class Presence:
     def __init__(self, accounts):
         self.accounts = accounts
         with accounts.connect() as c:
-            c.executescript('''
+            if not accounts.postgres: c.executescript('''
             CREATE TABLE IF NOT EXISTS presence_people(
               id TEXT PRIMARY KEY, space TEXT NOT NULL, generation INTEGER NOT NULL,
               name TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 0, last_active REAL,
@@ -87,7 +87,7 @@ class Presence:
                 invite = c.execute('''SELECT i.*,p.name FROM presence_invites i
                   JOIN presence_people p ON p.id=i.owner
                   JOIN spaces s ON s.id=p.space AND s.generation=p.generation
-                  WHERE i.digest=? AND i.expires>? AND p.enabled=1 AND s.active=1''',
+                  WHERE i.digest=? AND i.expires>? AND p.enabled AND s.active''',
                   (self.accounts.digest(code.strip()), now)).fetchone()
                 if not invite or invite['owner'] == my_id or blocked(c, my_id, invite['owner']) or c.execute("SELECT 1 FROM social_reports WHERE subject=? AND decision='Suspend sharing'",(invite['owner'],)).fetchone():
                     raise APIError(400, 'invite', 'This code is unavailable. Ask your friend for a new code.')
@@ -95,7 +95,7 @@ class Presence:
                     raise APIError(400, 'limit', 'Disconnect an activity connection before adding another.')
                 if c.execute('SELECT COUNT(*) FROM presence_links WHERE owner=?', (invite['owner'],)).fetchone()[0] >= 100:
                     raise APIError(400, 'limit', 'This friend has reached their activity connection limit.')
-                c.execute('INSERT OR IGNORE INTO presence_links VALUES(?,?)', (invite['owner'], my_id))
+                c.execute('INSERT INTO presence_links VALUES(?,?) ON CONFLICT DO NOTHING', (invite['owner'], my_id))
                 c.execute('DELETE FROM presence_invites WHERE digest=?', (invite['digest'],))
                 extra = {'connected': {'id': invite['owner'], 'name': invite['name']}}
             elif action in ('disconnect', 'revoke'):
@@ -122,18 +122,18 @@ class Presence:
             return snapshot | self.sharing.handle(c, row, my_id, payload, now, snapshot, training_sessions) | extra
 
     def active_sessions(self, row):
-        with self.accounts.database(row).connect() as c:
-            return dict(c.execute("""SELECT id, CAST(strftime('%s',started_at) AS INTEGER)
-                                     FROM sessions WHERE status='active'"""))
+        db = self.accounts.database(row)
+        with db.transaction() as c:
+            epoch = "floor(extract(epoch FROM started_at::timestamptz))::bigint" if db.postgres else "CAST(strftime('%s',started_at) AS INTEGER)"
+            return {r[0]:r[1] for r in c.execute(f"SELECT id, {epoch} FROM sessions WHERE status='active'")}
 
     def session_state(self, person, session):
-        with self.accounts.database(person).connect() as c:
+        with self.accounts.database(person).transaction() as c:
             return c.execute('SELECT status,started_at,ended_at FROM sessions WHERE id=?',(session,)).fetchone()
 
     def workout_progress(self, person, session, together=False, hidden=(), finished=False):
         db = self.accounts.database({'id': person['space'], 'generation': person['generation']})
-        with db.connect() as c:
-            c.execute('BEGIN')
+        with db.transaction() as c:
             exercises = c.execute("""SELECT e.id,e.exercise_id,e.name,e.measurement,e.rest_seconds FROM session_exercises e
                 JOIN sessions s ON s.id=e.session_id WHERE s.id=? AND s.status=?
                 ORDER BY e.position""", (session, 'completed' if finished else 'active'))
@@ -190,7 +190,7 @@ class Presence:
         for p in c.execute('''SELECT p.* FROM presence_links l
           JOIN presence_people p ON p.id=l.owner
           JOIN spaces s ON s.id=p.space AND s.generation=p.generation
-          WHERE l.viewer=? AND s.active=1''', (my_id,)).fetchall():
+          WHERE l.viewer=? AND s.active''', (my_id,)).fetchall():
             until = started = None
             if p['enabled']:
                 active = self.active_sessions({'id':p['space'], 'generation':p['generation']})
@@ -207,5 +207,5 @@ class Presence:
         viewers = [dict(r) for r in c.execute('''SELECT p.id,p.name FROM presence_links l
           JOIN presence_people p ON p.id=l.viewer
           JOIN spaces s ON s.id=p.space AND s.generation=p.generation
-          WHERE l.owner=? AND s.active=1''', (my_id,)).fetchall()]
+          WHERE l.owner=? AND s.active''', (my_id,)).fetchall()]
         return {'me':me, 'friends':friends, 'viewers':viewers, 'server_now':now}

@@ -1,0 +1,99 @@
+# Workout en un Mac mini
+
+El instalador levanta **la web, la API de Python y PostgreSQL 17**. La API guarda perfiles, entrenamientos y cambios sincronizados en PostgreSQL. Una instalación nueva incluye 356 ejercicios y empieza sin entrenamientos personales. Solo necesitas Docker Desktop para el arranque normal.
+
+## Primera instalación
+
+1. Instala [Docker Desktop para Mac](https://docs.docker.com/desktop/setup/install/mac-install/) y ábrelo. Espera a que el motor esté activo.
+2. [Descarga el proyecto completo en ZIP](https://github.com/Luck101-ui/workout-app-collab/archive/refs/tags/v415.zip). Descomprímelo y guarda la carpeta en una ubicación privada y permanente. Deja `workout-postgres`, `backend` y `frontend` juntas en la raíz del proyecto.
+3. Abre Terminal, escribe `cd ` con un espacio al final, arrastra **la carpeta descomprimida del proyecto** a Terminal y pulsa Enter. Ejecuta este comando.
+
+   ```sh
+   sh workout-postgres/setup.sh
+   ```
+
+4. Cuando veas **Workout listo**, abre [Workout en el Mac mini](http://127.0.0.1:8517). En Finder abre `workout-postgres/private/owner-code.txt` y pega el código en **Access code**. Este primer perfil administra las demás cuentas. Guarda su código en privado.
+
+La primera vez se descargan las imágenes y se construye la web. El instalador genera contraseñas locales, prepara la base, comprueba el catálogo y espera a que la API y la web respondan. Para comprobar la conexión, abre [el estado de la API](http://127.0.0.1:8517/api/health). Debe indicar `"ok":true`, `"storage":"postgresql"` y `"storage_version":3`.
+
+Para dar acceso a otra persona, usa **Settings → Alpha testers → Add alpha tester** y entrégale únicamente su enlace privado. Si va a conectarse desde otro equipo, configura primero el acceso remoto y crea el enlace desde esa dirección HTTPS. Un enlace con `127.0.0.1` siempre apunta al propio dispositivo.
+
+## Si ya instalaste la versión anterior
+
+- **PostgreSQL de v354 o anterior**. Conserva la instalación original. En la carpeta antigua `workout-postgres`, ejecuta `sh backup.sh` y comprueba la copia. Copia el archivo oculto `.env` y, si existe, `private/` a la nueva carpeta `workout-postgres` antes de ejecutar el instalador. En Finder puedes ver archivos ocultos con ⌘⇧. El instalador reutiliza el volumen, guarda otro respaldo antes de actualizar el esquema 1 o 2 al 3 y conserva los datos. Solo debe funcionar una instalación de este proyecto Compose por Mac.
+- **Servicio web con SQLite**. El puerto nuevo es 8517. El instalador deja intactos el servicio anterior y sus archivos. No transfiere cuentas, datos ni cambios pendientes automáticamente. Sigue la sección de importación si necesitas historial. Mantén el servicio anterior y sus respaldos hasta comparar los resultados.
+- **Nueva descarga del mismo proyecto**. Conserva `.env`, `private/` y las copias. Repetir el instalador respeta la base y el código existente. Si falta `.env` y ya existe el volumen, el instalador se detiene para que recuperes el archivo original.
+
+## Uso diario y respaldos
+
+A partir de aquí, ejecuta los comandos **dentro de `workout-postgres`**. Desde la raíz entra con `cd workout-postgres`.
+
+| Tarea | Comando |
+| --- | --- |
+| Comprobar que ambos servicios indican `healthy` | `docker compose ps` |
+| Detener y conservar los datos | `docker compose stop` |
+| Volver a iniciar | `docker compose up -d --wait` |
+| Reconstruir y verificar tras actualizar el código | `sh setup.sh` |
+| Respaldar toda la base | `sh backup.sh` |
+| Probar una copia de confianza | `sh verify-backup.sh backups/NOMBRE.dump` |
+| Reemplazar el código del propietario | `sh access.sh rotate` |
+
+El último comando **invalida el código anterior** y guarda otro en `private/owner-code.txt`. La próxima vez que el servidor pida acceso, introduce el nuevo. No subas a GitHub ni compartas `.env`, `private/`, `backups/`, enlaces privados o exportaciones.
+
+Los entrenamientos residen en el volumen Docker `workout-postgres_workout_pg_data`. **Eliminar el volumen o ejecutar `docker compose down -v` borra los datos**. Guarda copias periódicas fuera del Mac. Los respaldos son manuales. Para PostgreSQL usa `sh backup.sh` en lugar del botón de respaldo SQLite por perfil.
+
+El respaldo se guarda en `backups/`. Sustituye `NOMBRE.dump` por el nombre real. La verificación restaura la copia en una base temporal, ejecuta controles y elimina solo esa base. Requiere espacio libre. Ante una incidencia, conserva el volumen y prueba primero la recuperación en una instalación aislada.
+
+## Mantenerlo disponible
+
+Activa el inicio de Docker Desktop al iniciar sesión. En los ajustes de Energía de macOS evita la suspensión automática y, si el equipo lo permite, activa el arranque al volver la corriente. Los dos servicios usan [reinicio automático de Docker](https://docs.docker.com/engine/containers/start-containers-automatically/) con `unless-stopped`. Después de reiniciar el Mac, comprueba que Docker haya arrancado y ambos servicios estén sanos. Puede hacer falta iniciar sesión. El servicio depende del Mac, la red y la corriente.
+
+### Acceso privado desde otro equipo (opcional)
+
+La configuración inicial publica la web en `127.0.0.1:8517` y PostgreSQL en `127.0.0.1:5433`. Para usar la web fuera del Mac mini puedes configurar [Tailscale Serve](https://tailscale.com/docs/reference/tailscale-cli/serve). Mantén cerrados los puertos del router y PostgreSQL fuera de Internet.
+
+1. Conecta el Mac mini y los dispositivos autorizados a tu red privada de Tailscale. Habilita HTTPS y la herramienta de terminal de Tailscale. Comprueba con `tailscale serve status` que el puerto HTTPS elegido esté libre. Conserva las rutas del servicio anterior.
+2. Para usar el puerto 8517 en esa red privada, ejecuta `tailscale serve --bg --https=8517 http://127.0.0.1:8517`. Si cambiaste el puerto web local, ajusta el destino.
+3. En `.env` añade o edita `WORKOUT_ALLOWED_HOST` con el nombre y puerto de la URL que devuelve Tailscale, por ejemplo `WORKOUT_ALLOWED_HOST=mi-mac.mi-red.ts.net:8517`. Omite `https://` y la barra final. Ejecuta `sh setup.sh` y abre la URL HTTPS desde el otro dispositivo. Comprueba primero `/api/health` y luego el inicio de sesión.
+
+Cada dirección tiene su propia caché y cola de cambios. Sincroniza antes de cambiar de dirección. La app nativa conserva su SQLite local. El servidor Docker no activa la integración privada de contabilidad de tiempo.
+
+## Conectar el iPhone con historial
+
+1. En la app instalada exporta **Settings → Data & sync → Export Backup**. Guarda también **Groups & goals backup** si lo usas. Anota el número de entrenamientos y comprueba las fechas del primero y del último. Conserva una copia verificable de los datos del dispositivo, incluidas las operaciones pendientes. No borres ni reinstales la app.
+2. Instala una actualización firmada del mismo proyecto sobre la app actual. La web del Mac mini por sí sola no actualiza la app ni puede leer su SQLite. Para preparar el código en un Mac con Xcode, clona el proyecto con Git conservando sus enlaces internos y sigue la [guía nativa](../native/README.md). Mantén el mismo equipo de firma y bundle ID, con un número de compilación nuevo.
+3. Con Tailscale conectado, abre en Safari la invitación HTTPS personal y completa la configuración si es una cuenta nueva. Guarda el enlace original en privado. Cada persona debe tener su propia cuenta. El propietario puede usar su dirección HTTPS y su código.
+4. En la **app nativa**, abre **Settings → Data & sync**, activa **Sync · Pro** y pulsa **Connect account**. Pega la invitación completa, incluido el fragmento de acceso, o la dirección HTTPS de tu perfil y tu código. Verifica el servidor y el perfil antes de confirmar. La app guarda la credencial en el llavero del iPhone. Cada base personal queda vinculada a un solo perfil del servidor. Los perfiles de demostración permanecen locales.
+5. Mantén la app abierta hasta que no queden cambios pendientes. Si se interrumpe la red, vuelve a abrirla y pulsa **Sync Now**. La app también reintenta al guardar, al recuperar conexión o al volver al primer plano. Compara el historial, las series de varias sesiones y sus fechas en el móvil y en la web del mismo perfil. Si ya había entrenamientos en el servidor, comprueba la unión de ambos historiales.
+6. La primera conexión guarda una copia local previa que puedes exportar con **Export pre-sync backup**. Si dos versiones del mismo ID difieren, revisa ambas y elige una. La app registra hasta 20 decisiones recientes para recuperación. Si coinciden inicio, fin y estado con un ID distinto, se pausa la importación para revisar el posible duplicado. Conserva ambas copias y solicita una revisión de los registros antes de volver a importar nada. No uses el importador web de SQLite con el archivo del iPhone.
+
+## Social
+
+El historial sincronizado es privado de cara a otros usuarios. Para compartir un entrenamiento, selecciona su audiencia o configura el envío de entrenamientos futuros. Elige **Only me** al terminar para mantenerlo privado. Intercambia códigos de actividad en ambos sentidos para aparecer como amigos mutuos. Solo los miembros activos acceden al grupo. Los administradores pueden incorporar amigos y gestionar permisos.
+
+Las publicaciones, encuestas, votos, reacciones, comentarios, objetivos de grupo, progreso y retos se guardan en el servidor. Los retos requieren inscripción. Los entrenamientos en pareja se publican cuando los dos lo autorizan. Se necesita conexión para las acciones de grupo. Las audiencias elegidas al terminar sin red esperan a que se sincronice el entrenamiento. Los grupos locales antiguos, perfiles de prueba y metas personales se conservan en el dispositivo y no se publican automáticamente. Los mensajes y archivos compartidos también ocupan espacio en los respaldos del servidor.
+
+## Importar una copia de SQLite web (opcional)
+
+Necesitas Python 3.9 o posterior en el Mac y **una copia independiente y consistente del esquema web 8**. Usa el respaldo del servidor web, nunca el archivo en uso, la base del iPhone ni el registro de cuentas. Si el exportador detecta un diario o WAL con datos, crea otra copia sin borrar los archivos originales.
+
+```sh
+sh backup.sh
+sh import-web.sh "/ruta/copia-web.sqlite3" perfil-1 "Mi perfil"
+```
+
+Elige un identificador nuevo con letras minúsculas, números y guiones, que empiece con letra o número. `owner` está reservado. La copia se lee sin modificarla. La importación crea un perfil independiente y suspendido en una sola transacción. En **Settings → Alpha testers**, abre el perfil, pulsa **Issue access code** y después **Manage profile → Restore access**. Para este ejemplo la ruta es `/space/perfil-1/1/`. Completa la configuración y compara el historial antes de dejar de usar la base anterior.
+
+Se incluyen ejercicios, rutinas, entrenamientos con series, planes, fases, equipo, gimnasios, pesos corporales, versiones, historial de importaciones y operaciones ya procesadas. Quedan fuera credenciales, mensajes, contactos, preferencias locales y colas pendientes. El SQL temporal se elimina al salir.
+
+## Diagnóstico
+
+- Si un puerto está ocupado, elige otro libre en `.env` mediante `WORKOUT_WEB_PORT` o `WORKOUT_PG_PORT` y repite `sh setup.sh`. Usa la dirección que imprima el instalador.
+- Si falla el arranque, revisa en privado `docker compose logs --tail 50 postgres api`. No cambies las contraseñas en `.env` para una base ya inicializada. Hacerlo no modifica las credenciales almacenadas.
+- Si el código del propietario se perdió, utiliza la rotación local indicada arriba. Si necesitas volver al servicio anterior, detén esta instalación sin eliminar su volumen. Los cambios nuevos de PostgreSQL no se copian a SQLite.
+
+## Referencia para desarrollo
+
+La [API Python](../backend/server.py) se inicia con `--postgres` y usa [psycopg](../backend/postgres.py) con el rol limitado `workout_app`. El rol `workout_owner` se reserva para administración. El [esquema inicial](sql/01-schema.sql) guarda los registros en JSONB. La [migración 2](sql/04-backend.sql) añade vistas por perfil y generación. La [migración 3](sql/05-sync-social.sql) asigna la identidad de sincronización y añade las tablas de Social. La imagen incluye Node 24 para ejecutar las mismas reglas de grupos y retos que la app. Las escrituras validan versiones y registran cada operación en la misma transacción para admitir reintentos. Sin `--postgres`, el servidor de desarrollo conserva SQLite.
+
+Para las [pruebas de integración](../tests/test_postgres.py), prepara el cliente con `npm ci && npm run build` y usa un servidor de pruebas aislado con el esquema 3, el catálogo, permisos equivalentes y **sin cuentas**. Configura las variables de libpq `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` y `PGDATABASE` para una base desechable cuyo nombre empiece por `workout_test_`. Con las dependencias de `requirements.txt` instaladas, desde la raíz ejecuta `WORKOUT_TEST_PG=1 PYTHONPATH=.:backend:tests python3 -B -m unittest -v test_postgres`. Las pruebas dejan datos sintéticos en esa base. Nunca uses la base de servicio.

@@ -7,4 +7,4 @@ location: "Social → Groups or Friends"
 ---
 # Group settings
 
-Edit this group’s details and sharing choices, or manage its archived state. Changes apply to the device-local preview.
+Edit this group’s details and sharing choices, or manage its archived state. Members see updated details on their next refresh.

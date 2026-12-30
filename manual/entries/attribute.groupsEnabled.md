@@ -7,4 +7,4 @@ location: "Social → Groups or Friends"
 ---
 # Social navigation
 
-Show or hide Social in bottom navigation. Groups, friends, posts and goals remain stored on this device.
+Show or hide Social in bottom navigation. Hiding Social does not change the audience or sharing settings.

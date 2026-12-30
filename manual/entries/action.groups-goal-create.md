@@ -7,4 +7,4 @@ location: "Social → Groups or Friends"
 ---
 # Create goal
 
-Choose the goal type, target and dates, then save it. Personal and group goals have different visibility in the local preview.
+Choose the goal type, target and dates, then save it. Personal goals stay on your device. A connected group can see its shared goals and participants’ progress.

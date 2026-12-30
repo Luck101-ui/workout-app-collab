@@ -7,7 +7,7 @@ location: "Social → Groups or Friends"
 ---
 # Leave group goal
 
-Stop participating in this group goal in the local preview. Your workout records remain saved.
+Stop participating in this group goal. Your workout records remain saved.
 
 ## Leave a shared goal
 

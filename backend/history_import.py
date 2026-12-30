@@ -387,8 +387,7 @@ def handle(db, payload):
     action = payload.get('action')
     if action not in ['preview', 'commit', 'review', 'undo', 'detail']:
         error('Unknown import action.')
-    with db.connect() as con:
-        con.execute('BEGIN IMMEDIATE' if action in ['commit', 'review', 'undo'] else 'BEGIN')
+    with db.transaction(write=action in ('commit', 'review', 'undo')) as con:
         old = get_batch(con, payload.get('batch_id')) if payload.get('batch_id') else None
         if action == 'detail':
             if not old:
@@ -472,5 +471,5 @@ def handle(db, payload):
                 if sid not in versions:
                     row = con.execute('SELECT snapshot FROM sessions WHERE id=?', (sid,)).fetchone(); session = json.loads(row[0]); session.update(status='discarded', version=version+1, updated_at=now); db._write(con, 'session', session); versions[sid] = session['version']
         batch = {'id': import_id, 'name': old['name'] if old else str(payload.get('name', 'Strong CSV'))[:200], 'source': 'strong', 'source_text': text, 'file_hash': parsed['hash'], 'status': 'imported', 'version': old['version']+1 if old else 1, 'created_at': old['created_at'] if old else now, 'updated_at': now, 'rules_version': RULES_VERSION, 'options': result['options'], 'decisions': result['decisions'], 'overrides': payload.get('overrides', old['overrides'] if old else {}), 'counts': result['counts'], 'session_versions': versions, 'exercise_versions': exercise_versions, 'decision_history': (old.get('decision_history', []) + [{'at': now, 'options': old['options'], 'decisions': old['decisions'], 'overrides': old['overrides']}] if old else [])}
-        con.execute('INSERT INTO history_imports VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET updated_at=excluded.updated_at,snapshot=excluded.snapshot', (import_id, now, encode(batch)))
+        db.save_import(con, import_id, now, encode(batch))
         return {'batch': summary(batch), 'replayed': False}

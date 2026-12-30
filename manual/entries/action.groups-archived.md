@@ -7,7 +7,7 @@ location: "{{path:archived-groups}}"
 ---
 # Show archived groups
 
-Archived groups lists groups moved out of your active list on this device. Opening the list does not restore them.
+Archived groups lists groups moved out of your active list. Opening the list does not restore them.
 
 ## How to use it
 

@@ -165,10 +165,16 @@
         if(state.conflict) return;
         while(state.outbox.length) {
           const op=clone(state.outbox[0]);
+          if(window.WorkoutNative && !window.WorkoutNative.syncEnabled())return;
+          if(window.WorkoutNative?.uploadInitial && op.op_id.startsWith('initial-')) {
+            await window.WorkoutNative.uploadInitial(state,request,transaction);
+            if(state.conflict)return;
+            continue;
+          }
           let reply;
           try { reply=await request('/api/mutate',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify(op)}); }
           catch(e) {
-            if(e.status===400 && e.data?.error==='validation') {
+            if(!window.WorkoutNative && e.status===400 && e.data?.error==='validation') {
               const repaired=await transaction(s=>{
                 const queued=s.outbox.filter(x=>x.kind===op.kind&&x.entity.id===op.entity.id);
                 if(queued.length<2)return false;
@@ -184,13 +190,15 @@
               });
               if(repaired)continue;
             }
-            if(e.status===409) {
+            if(e.status===409 && (!e.data?.error||e.data.error==='conflict') && (e.data?.current || !window.WorkoutNative)) {
               await transaction(s=>{s.conflict={...e.data,kind:op.kind,id:op.entity.id,op_id:op.op_id};});
               error='This record also changed on another device. Choose which version to keep.';
               return;
             }
             throw e;
           }
+          if(reply?.entity?.id!==op.entity.id || !Number.isSafeInteger(reply.entity.version))
+            throw Error('Invalid synchronization response.');
           await transaction(s=>{
             s.outbox=s.outbox.filter(x=>x.op_id!==op.op_id);
             const pending=s.outbox.some(x=>x.kind===op.kind&&x.entity.id===op.entity.id);
@@ -214,9 +222,12 @@
             }
             s[key]=[...merged.values()];
           }
-          s.history_imports=remote.history_imports||[];
+          const batches=new Map((remote.history_imports||[]).map(b=>[b.id,b]));
+          if(window.WorkoutNative)for(const batch of s.history_imports||[])batches.set(batch.id,batch);
+          s.history_imports=[...batches.values()];
           s.initialized=true;
         });
+        window.dispatchEvent?.(new Event('workout-synced'));
       });
     } catch(e) {
       if(!e.status) {reachable=false;error=state.initialized?'Saved on this phone. Waiting for your Mac.':'Connect to your Mac once to load the exercise library.';}

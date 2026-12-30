@@ -1,6 +1,6 @@
 {
   "contract": 2,
-  "edition": 7,
+  "edition": 8,
   "featured": [
     "rir",
     "effort",
@@ -2905,8 +2905,8 @@
         "sync now",
         "sync workout"
       ],
-      "shortAnswer": "Your entries have saved on this device. To send them, reopen the web app when your private server is reachable, or use {{path:sync}}.",
-      "missing": "Check your connection. In Workout Local, enabling the sync preference alone does not configure a server. Keep the device’s saved data while changes are pending.",
+      "shortAnswer": "Your entries are saved on this device. Open the app when your private server is reachable, or use {{path:sync}}.",
+      "missing": "Check your connection. In Workout Local, export a backup, enable Sync in Data & sync and choose Connect account. Confirm your personal HTTPS link before uploading your history. Keep the device’s saved data while changes are pending.",
       "related": [
         "log-offline",
         "update-app",
@@ -4007,10 +4007,10 @@
         "who can see my session",
         "post a completed session"
       ],
-      "shortAnswer": "At Finish Workout, Only me keeps the workout private. For a finished session, History → workout options → Workout post & audience lets you change the audience in this device's Social preview.",
+      "shortAnswer": "At Finish Workout, Only me keeps the workout private. For a finished session, History → workout options → Workout post & audience lets you change the audience. Connected posts are visible to your chosen friends and groups.",
       "where": "At Finish Workout, use Visible to. Afterward, open History → workout options → Workout post & audience.",
       "how": "For a completed session, choose its Friends or group audiences in Workout post & audience, then tap Save post & audience. To take it private, clear every audience and save. This removes those copies and replies and keeps the workout in History.",
-      "missing": "Activity posts are a device-local preview. A post here will not reach someone else's account. To give a friend a reusable routine, send a template in Messages on the private web app.",
+      "missing": "Only connected groups and mutual friends can receive posts. Local previews stay on the device. To give a friend a reusable routine, send a template in Messages on the private web app.",
       "related": [
         "send-template",
         "social-record",
@@ -4048,7 +4048,7 @@
         "restore my social data",
         "groups goals backup"
       ],
-      "shortAnswer": "Groups & goals has a separate backup for local groups, friends, posts and goals. Restoring it replaces that device's social data and goals. Your workout history stays in place.",
+      "shortAnswer": "Groups & goals has a separate backup for local groups, friends, posts and goals. Restoring it replaces local social data and goals. The server backs up connected groups separately. Your workout history stays in place.",
       "missing": "A regular workout backup cannot restore groups or goals. Use the separate Groups & goals file. After a restore, automatic workout sharing is off.",
       "related": [
         "export-history",

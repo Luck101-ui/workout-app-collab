@@ -36,7 +36,7 @@ Use the plus beside My Templates or Weekly plans to open its library. Explore of
 
 In the widget library, drag a preview’s bottom-right corner or tap it to try a supported size. On the dashboard, tap an outlined Add record slot in Record book to choose its exercise. Medium has two slots and Large has three. Exercise searches use the system keyboard. The numeric workout keypad still has a handle to collapse it.
 
-Open a group to see Overview. The banner keeps Back, Profile, Settings and group options above the title as you scroll either view. Admins and Co-admins open Module library to choose Shared total, Benchmark, Consistency or Leaderboard. Configure the score and dates, preview the cards and add the challenge. Join to score future completed workouts automatically. Group Activity holds the qualifying results and optional video evidence. A weekly-plan challenge counts sessions from each participant’s chosen plan. The demo uses fictional activity. Challenges and clips stay in this device’s group space. Tap Activity for group posts and Feed options. Switching views restores your place in the feed. Back returns to your groups.
+Open a group to see Overview. The banner keeps Back, Profile, Settings and group options above the title as you scroll either view. Admins and Co-admins open Module library to choose Shared total, Benchmark, Consistency or Leaderboard. Configure the score and dates, preview the cards and add the challenge. Join to score future completed workouts automatically. Group Activity holds the qualifying results and optional video evidence. A weekly-plan challenge counts sessions from each participant’s chosen plan. The demo uses fictional activity. Connected groups share challenge results and attached clips with group members. Local previews stay on this device. Tap Activity for group posts and Feed options. Switching views restores your place in the feed. Back returns to your groups.
 
 An empty Social tab offers Add friends or Create a group. Archived groups remain accessible from Groups.
 
@@ -77,6 +77,10 @@ In the set pad, Execution opens ROM and Focus for the current set. Choose a row 
 ## Layout and guidance
 
 Setup suggests a layout and guide from training experience. Focused opens Today with your expanded training week. Choose a weekly plan, open a day, then start or resume its workout. Your latest completed workout appears below the same Training week card used on the Training dashboard. Today has a Settings gear. Social has Inbox, Profile and Settings. History and Axo keep their own page controls. Its other tabs are History, Axo and Social. Select exercises inside a workout. Complete adds the exercise library, templates, basic analytics, RIR, RPE, drop sets and failure sets. Full control also enables programming, equipment setups, tempo, execution and muscle tools. Settings → General previews each layout and lists its switches under See everything. Step by step, Occasional guidance and On request control the existing dashboard guide independently. Previously configured profiles adopt a layout when you choose and apply one.
+
+## Mac mini server with PostgreSQL
+
+[Instalación en español](workout-postgres/README.md) · Download the entire branch, start Docker Desktop and run `sh workout-postgres/setup.sh` from the project root. This starts the web app, Python API and PostgreSQL together on a separate local origin. Existing SQLite installations are left intact. See the [iPhone setup](workout-postgres/README.md#conectar-el-iphone-con-historial) for the opt-in transfer of existing workouts and the [Social guide](workout-postgres/README.md#social) for groups, posts and challenges.
 
 ## First run
 

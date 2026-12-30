@@ -19,7 +19,7 @@ On Finish Workout, choose Only me, Friends, or your configured automatic audienc
 
 ## Activity settings
 
-Settings → Features → Social → Workout posts & Activity settings. Friends is the default for newly finished workouts; imported history is excluded. A per-workout Only me choice overrides both Friends and group auto-sharing. Turn a group’s Show in Activity switch off to hide it from Activity without leaving it or hiding its own feed. This switch is also in the group’s feed options and card options.
+Settings → Features → Social → Workout posts & Activity settings. In connected mode new finishes are private by default. Syncing your existing history never posts it to Friends. A per-workout Only me choice overrides both Friends and group auto-sharing. Turn a group’s Show in Activity switch off to hide it from Activity without leaving it or hiding its own feed. This switch is also in the group’s feed options and card options.
 
 ## Friends and Groups
 
@@ -27,6 +27,6 @@ Tap Activity, Friends or Groups to switch Social sections. Horizontal swipes mov
 
 Friends holds your contacts and shared profiles. Groups holds complete discussions, workouts, polls, goals and member lists. Open a group on Overview. Choose Activity beneath its name to see posts shared with that group, including posts from members outside your friends list. Tap Feed options → Post for a group discussion. Switching between Overview and Activity restores your place. Activity, Friends and Groups remain available on their own row below the top controls. Open the top-right Settings wheel for app-wide preferences; Activity preferences are in the Social settings section; group options remain with their content.
 
-## Preview and backup
+## Storage and backup
 
-Social posts, photos, replies, preferences and group membership are stored on this device, in the current account’s social preview. They are not delivered to other accounts. Connected live Training status remains a separate opt-in feature. Export Groups & goals backup before clearing data or moving devices. Restore preserves saved posts and photos but turns off automatic and pending per-workout sharing. It does not change private workout history.
+The private server stores connected groups, posts, photos, replies, votes, challenges and sharing choices. Use PostgreSQL backups to preserve them. Earlier local groups and personal goals stay on this device and are included in Groups & goals backup. Connected live Training status remains a separate opt-in feature. Export Groups & goals backup before clearing data or moving devices. Restore preserves saved posts and photos but turns off automatic and pending per-workout sharing. It does not change private workout history.

@@ -2,6 +2,12 @@
 
 From the repository root use npm ci, npm run build, npx cap sync ios and npm run test:native. Use Xcode 27 with the iOS platform and open ios/App/App.xcodeproj, scheme App. Android is a scaffold. The native app does not need a server to record workouts.
 
+## Optional personal sync
+
+Use the [Mac mini setup and iPhone pairing guide](../workout-postgres/README.md#conectar-el-iphone-con-historial) with PostgreSQL schema 3. Update the existing app in place after checking a full backup. Connect the personal profile in Settings → Data & sync. The credential lives in Keychain. The profile binding, pre-link recovery copy and pending operations live in the personal SQLite database. The initial transfer includes old sessions with an empty outbox. History stays private unless shared. Keep one server profile per personal database. Demo profiles, previous local groups, journal, nutrition, exercise collections and display choices remain local.
+
+The integration test in `tests/test_postgres.py` runs `native/test-postgres.mjs` with the packaged store and a disposable database. It never connects to a phone. Verify the Keychain prompt, HTTPS, backup export and reconnection on iOS before distributing a build.
+
 ## Local voice dictation
 
 Native preparation copies the Whisper English pack in `frontend/static/axo-voice/whisper-v1/` and its shared inference runtime in `frontend/static/axo-search/minilm-v1/vendor/` into the installer assets. The first mic tap prepares the local model. Recording requires the system microphone permission. For device acceptance, launch offline after installation, dictate a short question, review the draft, deny microphone permission and verify typing remains available. Android remains a scaffold.

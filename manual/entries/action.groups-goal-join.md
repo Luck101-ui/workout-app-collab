@@ -7,8 +7,8 @@ location: "Social → Groups or Friends"
 ---
 # Join group goal
 
-Join this shared group goal in the device-local preview so your eligible recorded activity can contribute.
+Join this shared group goal so your eligible recorded activity can contribute.
 
 ## Join a shared goal
 
-{{steps:group-goals}} Open the shared goal and tap Join goal. This joins the goal in the local preview.
+{{steps:group-goals}} Open the shared goal and tap Join goal. Connected group members can see your progress.

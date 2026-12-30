@@ -23,7 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from database import APIError, Database, encode
+from database import APIError, Database, StorageUnavailable, encode
 import app_icons
 
 MAX_BODY = 2 * 1024 * 1024
@@ -75,12 +75,13 @@ class WorkoutServer(ThreadingHTTPServer):
     # The default backlog of five resets burst connections before HTTP handling.
     request_queue_size = 64
 
-    def __init__(self, address, db, allowed_hosts=None, static_root=STATIC, time_db=None, accounts_root=None):
+    def __init__(self, address, db, allowed_hosts=None, static_root=STATIC, time_db=None, accounts_root=None, *, accounts=None):
         self.db = db
-        self.accounts = None
+        self.accounts = accounts
         if accounts_root:
             from accounts import Accounts
             self.accounts = Accounts(accounts_root, db)
+        if self.accounts is not None:
             from presence import Presence
             self.presence = Presence(self.accounts)
         self.time_accounting = None
@@ -179,11 +180,14 @@ class Handler(BaseHTTPRequestHandler):
         except APIError as exc:
             row=getattr(self,'account_row',None)
             if row and row['consent'] and self.command=='POST':
-                self.server.accounts.event(row['id'],'request-failed',{'endpoint':urlsplit(self.path).path,'code':exc.payload.get('error','error')})
+                try:
+                    self.server.accounts.event(row['id'],'request-failed',{'endpoint':urlsplit(self.path).path,'code':exc.payload.get('error','error')})
+                except (StorageUnavailable, APIError):
+                    pass
             # Rejecting before reading a request body requires a new connection.
             self.close_connection = True
             self._json(exc.status, exc.payload, {"Connection": "close"})
-        except sqlite3.OperationalError:
+        except (sqlite3.OperationalError, StorageUnavailable):
             self.close_connection = True
             self._json(503, {"error": "storage_unavailable", "message": "Storage is temporarily unavailable. Your device can retry."}, {"Connection": "close", "Retry-After": "3"})
         except (BrokenPipeError, ConnectionResetError, TimeoutError):
@@ -204,6 +208,9 @@ class Handler(BaseHTTPRequestHandler):
         if not self.server.accounts:
             return None, None, self.server.db
         actor, row = self.server.accounts.authenticate(self.headers)
+        binding=self.headers.get("X-Workout-Workspace")
+        if binding and (not self.server.accounts.postgres or binding!=self.server.accounts.sync_id(row)):
+            raise APIError(403,"workspace","Reconnect to the original Workout profile.")
         self.account_row = row
         return actor, row, self.server.accounts.database(row)
 
@@ -296,7 +303,7 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         account_request=path in ("/api/accounts/admin","/api/accounts/update","/api/accounts/presence")
         import_request = path == "/api/history-import"
-        if not account_request and not import_request and path != "/api/mutate":
+        if not account_request and not import_request and path not in ("/api/mutate","/api/native-import","/api/community"):
             raise APIError(404, "not_found", "Unknown API endpoint")
         if self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
             raise APIError(415, "content_type", "Send application/json")
@@ -311,7 +318,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError()
         except ValueError:
             raise APIError(400, "request", "A valid Content-Length is required")
-        if length > (8 * 1024 * 1024 if import_request else MAX_BODY):
+        if length > (8 * 1024 * 1024 if import_request or path=="/api/community" else MAX_BODY):
             raise APIError(413, "too_large", "Import requests must be smaller than 8 MB" if import_request else "Workout changes must be smaller than 2 MB")
         raw = self.rfile.read(length)
         if len(raw) != length:
@@ -327,6 +334,30 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200,result);return
         if row and row['kind'] in ('real','developer') and not row['consent']:
             raise APIError(403,'setup','Finish alpha setup before syncing changes.')
+        if path in ("/api/native-import","/api/community"):
+            if not row or not db.postgres or actor['id']!=row['id'] or row['kind']=='demo':
+                raise APIError(403,'account','Use your own PostgreSQL account.')
+            if path == "/api/community":
+                from community import handle
+                self._json(200,handle(self.server.accounts,row,payload))
+                return
+            if not self.headers.get("X-Workout-Workspace"):
+                raise APIError(403,"workspace","Link a personal profile first.")
+            operations = payload.get("operations") if isinstance(payload,dict) else None
+            if not isinstance(operations,list) or not 1<=len(operations)<=32:
+                raise APIError(400,"input","Send up to 32 changes.")
+            results=[]
+            for operation in operations:
+                try:
+                    result=db.mutate(operation,initial=True)
+                except APIError as exc:
+                    if exc.payload.get("error")!="conflict" or not exc.payload.get("current"):
+                        raise
+                    self._json(200,{"results":results,"conflict":{**exc.payload,"op_id":operation["op_id"]}})
+                    return
+                results.append({"op_id":operation["op_id"],**result})
+            self._json(200,{"results":results})
+            return
         if import_request:
             from history_import import handle
             result = handle(db, payload)
@@ -356,17 +387,45 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default="127.0.0.1", choices=["127.0.0.1"], help="Loopback only; use Tailscale Serve for private HTTPS")
     parser.add_argument("--port", type=int, default=8503)
-    parser.add_argument("--db", default=os.environ.get("WORKOUT_DB", str(Path(__file__).with_name("data") / "workouts.sqlite3")))
+    storage = parser.add_mutually_exclusive_group()
+    storage.add_argument("--db", help="SQLite path (default storage)")
+    storage.add_argument("--postgres", action="store_true", help="Use PostgreSQL with private accounts via PG* settings")
+    parser.add_argument("--container", action="store_true", help="Bind inside the isolated Compose network")
+    parser.add_argument("--owner-code", choices=("initial", "rotate"), help="Local PostgreSQL enrollment command")
     parser.add_argument("--allowed-host", action="append", default=[], help="Additional exact Host value, including external port when nonstandard")
     parser.add_argument("--time-db", help="Existing migrated central SQL database for completed-workout accounting")
     parser.add_argument("--accounts-root", help="Private alpha account registry and isolated databases")
     parser.add_argument("--backup", metavar="DESTINATION", help="Create an SQLite online backup then exit")
     args = parser.parse_args()
-    db = Database(args.db)
+    accounts = None
+    if args.postgres:
+        if args.accounts_root or args.backup or args.time_db:
+            parser.error("SQLite account, backup and time projection options cannot be used with PostgreSQL.")
+        from postgres import PostgresAccounts
+        try:
+            accounts = PostgresAccounts()
+            db = accounts.owner_db
+            if args.owner_code:
+                token = accounts.issue_initial_code() if args.owner_code == "initial" else accounts.bootstrap()
+                if token:
+                    print(token)
+                return
+            db.health()
+        except Exception as exc:
+            sys.exit(f"PostgreSQL startup failed ({type(exc).__name__}). Check settings and run setup.sh.")
+        if args.container:
+            args.host = "0.0.0.0"
+        public_host = os.environ.get("WORKOUT_ALLOWED_HOST", "").strip()
+        if public_host:
+            args.allowed_host.append(public_host)
+    else:
+        if args.container or args.owner_code:
+            parser.error("--container and --owner-code require --postgres")
+        db = Database(args.db or os.environ.get("WORKOUT_DB", str(Path(__file__).with_name("data") / "workouts.sqlite3")))
     if args.backup:
         print(f"Backup created: {db.backup(args.backup)}")
         return
-    server = WorkoutServer((args.host, args.port), db, args.allowed_host, time_db=args.time_db, accounts_root=args.accounts_root)
+    server = WorkoutServer((args.host, args.port), db, args.allowed_host, time_db=args.time_db, accounts_root=args.accounts_root, accounts=accounts)
     owner_access = None
     if args.accounts_root and args.allowed_host:
         from owner_access import start
