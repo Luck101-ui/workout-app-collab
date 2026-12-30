@@ -8,15 +8,41 @@ const {spawn}=require('node:child_process'),fs=require('node:fs'),assert=require
  assert.equal(await pageButton('overview').getAttribute('aria-current'),'page');
  assert.equal(await p.locator('.group-module-grid>div').count(),3);
  assert.equal(await p.locator('.group-feed-options,.group-post').count(),0);
+ const masthead=p.locator('.group-masthead');
+ const {PNG}=require('pngjs'),{default:pixelmatch}=await import('pixelmatch');
+ const referenceBanner=PNG.sync.read(await masthead.screenshot());
+ const safeTop=47;
+ await p.evaluate(inset=>document.documentElement.style.setProperty('--safe-top',inset+'px'),safeTop);
+ async function checkBanner(){
+  const banner=await masthead.boundingBox(),heading=await p.locator('.group-header').boundingBox();
+  assert.equal(banner.y,safeTop);
+  assert.equal(banner.height,60);
+  assert.equal(heading.y,banner.y+banner.height);
+  const controls=await masthead.locator('button').evaluateAll(buttons=>buttons.map(button=>{
+   const {left,top,width,height}=button.getBoundingClientRect();
+   const hit=document.elementFromPoint(left+width/2,top+height/2);
+   return [button.dataset.action,width>=44&&height>=44&&button.contains(hit)];
+  }));
+  assert.deepEqual(controls,[['groups-back',true],['profile-open',true],['settings',true],['groups-edit',true]]);
+ }
+ await checkBanner();
+ // A safe-area overlay can obscure these buttons even when pointer events pass through.
+ const visibleBanner=PNG.sync.read(await masthead.screenshot());
+ assert.equal(visibleBanner.width,referenceBanner.width);
+ assert.equal(visibleBanner.height,referenceBanner.height);
+ // Allow minor backdrop blur differences while comparing the painted controls.
+ const difference=pixelmatch(referenceBanner.data,visibleBanner.data,null,visibleBanner.width,visibleBanner.height,{threshold:0.1});
+ assert(difference<visibleBanner.width*visibleBanner.height*0.01,'Status inset must leave the whole banner visible');
  await pageButton('activity').click();
  await p.evaluate(()=>window.scrollTo(0,650));
  const feedPosition=await p.evaluate(()=>window.scrollY);
  assert(feedPosition>500);
- assert((await p.locator('.group-masthead').boundingBox()).y<0);
- assert.equal(Math.round((await p.locator('.group-header').boundingBox()).y),0);
+ await checkBanner();
  await pageButton('overview').click();
  await pageButton('activity').click();
  assert.equal(await p.evaluate(()=>window.scrollY),feedPosition);
+ await checkBanner();
+ await p.evaluate(()=>document.documentElement.style.removeProperty('--safe-top'));
  const post=p.locator('.group-post-title').nth(5);
  await post.scrollIntoViewIfNeeded();
  const openedPostId=await post.getAttribute('data-id');

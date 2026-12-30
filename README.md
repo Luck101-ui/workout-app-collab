@@ -36,7 +36,7 @@ Use the plus beside My Templates or Weekly plans to open its library. Explore of
 
 In the widget library, drag a preview’s bottom-right corner or tap it to try a supported size. On the dashboard, tap an outlined Add record slot in Record book to choose its exercise. Medium has two slots and Large has three. Exercise searches use the system keyboard. The numeric workout keypad still has a handle to collapse it.
 
-Open a group to see Overview. The first layout reserves one large module and two smaller modules. Tap Activity for group posts and Feed options. Switching views restores your place in the feed. Back returns to your groups.
+Open a group to see Overview. The banner keeps Back, Profile, Settings and group options above the title as you scroll either view. The first layout reserves one large module and two smaller modules. Tap Activity for group posts and Feed options. Switching views restores your place in the feed. Back returns to your groups.
 
 An empty Social tab offers Add friends or Create a group. Archived groups remain accessible from Groups.
 

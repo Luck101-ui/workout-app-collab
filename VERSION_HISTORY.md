@@ -918,3 +918,11 @@ Axo mode and data-permission pickers keep bold option titles, regular descriptio
 Source tag v412. Core, worker and manual use `20261230-axo-picker-highlight-1`. The change is presentation-only. Guide contract 2 edition 7, optional viewer `20261230-retire-context-viewer-1`, web schema 8, native schema 6 and sync APIs carry forward.
 
 The web and UI checks and the composer browser regression passed. Checks covered touch selection, keyboard focus, dismissal and offline mode and sharing preferences. The picker was inspected at phone width, with appearance checks under Graphite, Performance and Typewriter. A disposable v411 upgrade retained the chat draft, active set and queued edit through sync. This checkpoint precedes private web publication. The operations runbook records deployment and backup verification.
+
+## v413 · 30 December 2026 · Pinned group banner
+
+The group banner stays below the phone status bar on Overview and Activity. Back, Profile, Settings and group options remain visible while scrolling, with the group title and tabs directly beneath. The group heading no longer covers the banner when the device has a top safe-area inset.
+
+Source tag v413. Core, worker and manual use `20261230-group-banner-1`. Optional viewer `20261230-retire-context-viewer-1` and guide contract 2 edition 7 continue. This layout change keeps web schema 8, native schema 6, storage, sharing and sync contracts compatible.
+
+Disposable Chrome reproduced the obscured banner on v412 with a 47px status inset. The group regression checks painted banner pixels, four touch targets, scroll and return, offline use and four viewport widths. The Social header, page transitions and v412 upgrade checks passed. The upgrade retained a chat draft, active set and queued edit through sync. The older general header suite fails before reaching Groups on the same History-title assertion on v412. The operations guide records actual publication and backup verification separately. Physical iPhone visual acceptance is pending.
