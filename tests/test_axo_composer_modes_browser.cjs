@@ -1,0 +1,99 @@
+// Exercise the shipped composer with an old draft in a disposable browser profile.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const { once } = require('node:events');
+const { chromium } = require('playwright');
+
+(async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'axo-composer-'));
+  const server = spawn('python3', ['-B', 'server.py', '--port', '0', '--db', path.join(dir, 'qa.db')]);
+  let browser;
+  try {
+    const [line] = await once(server.stdout, 'data');
+    const url = String(line).match(/http:\/\/127\.0\.0\.1:\d+/)[0];
+    browser = await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+    const ctx = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(url);
+    await page.waitForFunction(() => WorkoutStore.getState().initialized && navigator.serviceWorker.controller);
+    const draft = 'Keep my question about the workout';
+    await page.evaluate(draft => localStorage.setItem('workout.askAxo.v1',JSON.stringify({threads:[],draft})), draft);
+    await page.reload();
+    const open = async () => {
+      await page.locator('.bottom-nav [data-tab=axo]').click();
+      await page.locator('.ask-composer textarea').waitFor();
+    };
+    await open();
+    const field = page.getByRole('textbox',{name:'Ask Axo',exact:true});
+    const mode = page.locator('.ask-composer [data-kind=mode]');
+    const privacy = page.locator('.ask-composer [data-kind=privacy]');
+    const send = page.getByRole('button',{name:'Send message',exact:true});
+    const menu = page.getByRole('dialog');
+    assert.equal(await field.inputValue(),draft);
+    assert.equal(await mode.innerText(),'Simple');
+    const requests = [];
+    ctx.on('request',req=>requests.push(req));
+    await ctx.setOffline(true);
+    for(const width of [320,390,768]){
+      await page.setViewportSize({width,height:844});
+      const fieldRect=await field.boundingBox();
+      const buttons=await page.locator('.ask-composer-tools button').evaluateAll(nodes=>nodes.map(node=>{
+        const {x,y,width,height}=node.getBoundingClientRect();return {x,y,width,height};
+      }));
+      assert.equal(buttons.length,5);
+      for(const button of buttons){
+        assert(button.y>=fieldRect.y+fieldRect.height-1);
+        assert(button.x>=0 && button.x+button.width<=width+1 && button.height>=44);
+      }
+      await mode.click();
+      const rect=await menu.boundingBox();
+      assert(rect.x>=0 && rect.x+rect.width<=width);
+      assert(rect.y>=0 && rect.y+rect.height<=(await mode.boundingBox()).y);
+      await page.keyboard.press('Escape');
+      assert(await mode.evaluate(el=>el===document.activeElement));
+    }
+    await page.setViewportSize({width:390,height:844});
+    await mode.click();
+    await menu.getByRole('button',{name:/^Assistant/}).click();
+    assert.equal(await mode.innerText(),'Axo Pro · Assistant');
+    assert(await send.isDisabled());
+    await mode.click();
+    await menu.getByRole('button',{name:/^Coach/}).click();
+    await field.press('Enter');
+    assert.equal(await field.inputValue(),draft);
+    assert.equal(await page.locator('.ask-turn').count(),0);
+    await privacy.click();
+    assert.equal(await menu.getByRole('button',{name:/^Ask each time/}).getAttribute('aria-pressed'),'true');
+    await menu.getByRole('button',{name:/^Allow relevant data/}).click();
+    await privacy.click();
+    await menu.getByRole('button',{name:/^Never share/}).click();
+    assert.equal(requests.filter(req=>req.method()==='POST'||!req.url().startsWith(url+'/')).length,0);
+    await page.reload();
+    await open();
+    assert.equal(await mode.innerText(),'Axo Pro · Coach');
+    assert.match(await privacy.getAttribute('aria-label'),/Never share/);
+    assert.equal(await field.inputValue(),draft);
+    await page.getByRole('button',{name:'More questions'}).click();
+    await page.getByRole('button',{name:'Plan my training week'}).click();
+    assert((await field.inputValue()).includes('Plan my training week'));
+    await mode.click();
+    await page.mouse.click(5,15);
+    assert.equal(await menu.count(),0);
+    await mode.click();
+    await menu.getByRole('button',{name:/^Simple/}).click();
+    assert(await send.isEnabled());
+    await field.fill('Where do I start?');
+    await send.click();
+    await page.locator('[data-axo-guide]').waitFor();
+    assert.deepEqual(errors,[]);
+    console.log('Passed two-row layout, menu placement, modes, permissions, offline persistence, legacy draft, private preview and Simple send.');
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+})().catch(error=>{console.error(error);process.exitCode=1;});

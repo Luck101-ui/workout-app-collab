@@ -1967,6 +1967,26 @@
         "static/chat-viewport.js"
       ]
     },
+    "ask-composer-picker": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/ask-axo.js"
+      ]
+    },
+    "ask-composer-tools": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/ask-axo.js"
+      ]
+    },
     "ask-drawer": {
       "definitions": [
         "static/ask-axo.css",
@@ -2059,6 +2079,26 @@
       "owner": "ui.page",
       "references": [
         "static/ask-axo.css"
+      ]
+    },
+    "ask-picker-group": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/ask-axo.js"
+      ]
+    },
+    "ask-picker-note": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.page",
+      "references": [
+        "static/ask-axo.css",
+        "static/ask-axo.js"
       ]
     },
     "ask-prompts": {
@@ -16265,6 +16305,7 @@
         "static/adaptive-ui.js",
         "static/anatomy/range-picker.js",
         "static/app.js",
+        "static/ask-axo.js",
         "static/axo-bank.js",
         "static/axo-drawer.js",
         "static/chat-viewport.js",
@@ -19776,7 +19817,8 @@
         "tests/test_ui_app_browser.cjs",
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs",
-        "tests/test_custom_collections_browser.cjs"
+        "tests/test_custom_collections_browser.cjs",
+        "tests/test_axo_composer_modes_browser.cjs"
       ]
     },
     "ui.card": {
@@ -20192,7 +20234,7 @@
       ]
     },
     "ui.page": {
-      "classCount": 82,
+      "classCount": 86,
       "classes": [
         "screen",
         "page-top",
@@ -20277,7 +20319,8 @@
         "tests/test_axo_chat_browser.cjs",
         "tests/test_axo_selection_browser.cjs",
         "tests/test_stationary_toolbar_browser.cjs",
-        "tests/test_exercise_library_layout_browser.cjs"
+        "tests/test_exercise_library_layout_browser.cjs",
+        "tests/test_axo_composer_modes_browser.cjs"
       ]
     },
     "ui.planning": {
@@ -20360,6 +20403,7 @@
         "static/app-icons.js",
         "static/app.js",
         "static/ask-axo.css",
+        "static/ask-axo.js",
         "static/axo-bank.js",
         "static/axo-drawer.js",
         "static/chat-viewport.js",
@@ -20438,7 +20482,8 @@
         "native/test-profiles-browser.mjs",
         "tests/test_settings_fullscreen_browser.cjs",
         "tests/test_saved_layouts_browser.cjs",
-        "tests/test_custom_collections_browser.cjs"
+        "tests/test_custom_collections_browser.cjs",
+        "tests/test_axo_composer_modes_browser.cjs"
       ]
     },
     "ui.social": {
@@ -21127,6 +21172,7 @@
       "static/style.css"
     ],
     "--popup-shadow": [
+      "static/ask-axo.css",
       "static/library-browser.css",
       "static/style.css",
       "static/themes.css"

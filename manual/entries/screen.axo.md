@@ -9,6 +9,8 @@ location: "Axo"
 
 Axo Quick Help is an on-device guide to using the app. Ask where a control is, how to use it, or what a recorded metric means. Quick Help does not choose your training, analyse your records or make changes. Personal training advice belongs to Axo Pro. Explore Axo Pro shows its current availability. Coming soon means the feature is still in preview. Your question stays in this conversation.
 
+Use the selector below the Axo message field to switch between Simple and the Axo Pro preview. Simple runs Quick Help. Under Axo Pro, choose Assistant for app guidance or Coach for training. You can draft or dictate in either preview. Switch to Simple to send a guide question. The shield opens sharing preferences for saved workout data. Choices stay with this profile on this device. The preview sends no messages or workout data to a Pro service.
+
 Tap the Axo Pro row above the message field to view the plan and keep your draft. Ask “Which Pro plan fits me?” or find it under +. Tap the conversation background or swipe down to dismiss the keyboard.
 
 ## Search Quick Help

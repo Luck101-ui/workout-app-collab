@@ -22,6 +22,12 @@
   const guide=window.WorkoutAxoGuide;
   let host, current, history = [], more = false, blankDraft='', draftTimer;
   let lastSaved, searchTurn=0;
+  const modes={simple:'Simple',assistant:'Assistant',coach:'Coach'};
+  const permissions={ask:'Ask each time',never:'Never share',allow:'Allow relevant data'};
+  let mode='simple', permission='ask';
+  const preview=()=>mode!=='simple';
+  const modeLabel=()=>preview()?'Axo Pro · '+modes[mode]:'Simple';
+  const placeholder=()=>preview()?'Draft for '+modes[mode]+'…':'Ask how to use the app…';
   const draft=()=>current?.draft||(!current?blankDraft:'');
   function init(adapter) {
     host = adapter;
@@ -30,6 +36,8 @@
       lastSaved=localStorage.getItem(key);
       saved=JSON.parse(lastSaved);
     }catch{saved=null;}
+    if(Object.hasOwn(modes,saved?.composer?.mode))mode=saved.composer.mode;
+    if(Object.hasOwn(permissions,saved?.composer?.permission))permission=saved.composer.permission;
     blankDraft=typeof saved?.draft==='string'?saved.draft:'';
     if (Array.isArray(saved?.threads)) {
       history = saved.threads.filter(t => t && Object.hasOwn(titles, t.topic)
@@ -47,7 +55,7 @@
         host.toast('Conversations changed in another tab. Reload to see the latest chats.');
         return false;
       }
-      const value=JSON.stringify({threads,open,draft:blankDraft});
+      const value=JSON.stringify({threads,open,draft:blankDraft,composer:{mode,permission}});
       localStorage.setItem(key,value);
       lastSaved=value;
       clearTimeout(draftTimer);
@@ -71,6 +79,7 @@
   function begin(exerciseId) {
     searchTurn++;
     more=false;
+    mode='simple';
     current=fresh('guide');
     const exercise=exerciseId && host.data().exercises.find(e=>e.id===exerciseId);
     current.prompt=exercise?'Help with '+displayName(exercise):titles.guide;
@@ -127,6 +136,10 @@
     pro:titles.pro
   };
   function questionList(all=false) {
+    if(preview()){
+      const examples=mode==='coach'?['Plan my training week','Adjust a workout']:['Explain a feature','Find a setting'];
+      return '<div class="ask-prompts" role="group" aria-label="Suggested drafts">'+examples.map(text=>control('suggest-draft',text,text)).join('')+'</div>';
+    }
     const shown=all?Object.entries(prompts):Object.entries(prompts).slice(0,3);
     return `<div class="ask-prompts" role="group" aria-label="Suggestions">${shown
       .map(([key,label])=>control('topic',host.esc(label),key)).join('')}</div>`;
@@ -140,6 +153,7 @@
       '<p>This is an earlier conversation. Quick Help now explains how to use the app. Personal training guidance belongs to Axo Pro.</p>';
   }
   function conversation() {
+    if(preview()&&(!current||current.topic==='draft'))return `<div class="ask-welcome">${axoFace}<h2>Axo Pro · ${modes[mode]}</h2><p>${mode==='coach'?'Goals, programs and workout adjustments.':'App guidance and settings.'}</p></div>`;
     if(!current||current.topic==='draft')return `<div class="ask-welcome">${axoFace}<h2>Axo Quick Help</h2><p>Ask about a feature, setting or metric. Choose a result to see the steps.</p>${more?'':questionList()}</div>`;
     const past=(current.past||[]).map(item=>user(item.question)+(item.answer?`<p>${host.esc(item.answer)}</p>`:'')).join('');
     let body;
@@ -156,14 +170,22 @@
   function footer() {
     const toggle=control('more',host.icon(more?'close':'plus'),'','icon',`aria-label="More questions" aria-expanded="${more}"`);
     const microphone=control('voice','<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg>','','icon','aria-label="Dictate a question" title="Dictate a question" aria-pressed="false"');
-    const send=control('send',host.icon('up'),'','icon',`aria-label="Send message" ${draft().trim()?'':'disabled'}`);
+    const picker=control('mode','<span>'+modeLabel()+'</span>'+host.icon('chevron'),'','text',
+      `aria-label="Choose Axo mode, current mode ${modeLabel()}" aria-haspopup="dialog" aria-expanded="false"`);
+    const shield='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.8 20 6v5.3c0 4.5-2.9 7.8-8 10-5.1-2.2-8-5.5-8-10V6Z"/><path d="m8.8 11.7 2.1 2.1 4.3-4.4"/></svg>';
+    const privacy=control('privacy',shield,'','icon',`aria-label="Axo data permissions, ${permissions[permission]}" aria-haspopup="dialog" aria-expanded="false"`);
+    const send=control('send',host.icon('up'),'','icon',`aria-label="Send message" ${draft().trim()&&!preview()?'':'disabled'}`);
     return `<div class="ask-footer">
       ${more?questionList(true):''}
-      <div class="ask-completions" aria-live="polite">${draft()&&!more?completions(draft()):''}</div>
+      <div class="ask-completions" aria-live="polite">${draft()&&!more&&!preview()?completions(draft()):''}</div>
       <small role="status" data-voice-status></small>
       <small role="status" data-guide-status></small>
       ${!current||current.topic==='draft'?window.WorkoutSubscriptions.feature('axo'):''}
-      <div class="ask-composer">${toggle}<textarea rows="1" maxlength="600" enterkeyhint="send" aria-label="Ask Axo" data-focus="axo-input" placeholder="Ask how to use the app…">${host.esc(draft())}</textarea>${microphone}${send}</div>
+      <div class="ask-composer">
+        <textarea rows="1" maxlength="600" enterkeyhint="send" aria-label="Ask Axo" data-focus="axo-input" placeholder="${placeholder()}">${host.esc(draft())}</textarea>
+        ${preview()?'<small data-pro-preview role="status">Pro preview · Sending is unavailable</small>':''}
+        <div class="ask-composer-tools">${toggle}${picker}${privacy}${microphone}${send}</div>
+      </div>
     </div>`;
   }
   function render() {
@@ -206,8 +228,8 @@
     clearTimeout(draftTimer);
     draftTimer=setTimeout(persist,250);
     resize(el);
-    footer.querySelector('[data-kind=send]').disabled=!el.value.trim();
-    footer.querySelector('.ask-completions').innerHTML=more?'':completions(el.value);
+    footer.querySelector('[data-kind=send]').disabled=preview()||!el.value.trim();
+    footer.querySelector('.ask-completions').innerHTML=more||preview()?'':completions(el.value);
   }
   function keyboard(event){
     if(!event.target.matches?.('.ask-composer textarea')||event.isComposing)return;
@@ -228,25 +250,32 @@
     if(!old)return;
     // Replace only the thread and replies. Keep the live keyboard, header and tab bar mounted.
     const section=old.querySelector('.ask-thread');
-    window.WorkoutAxoReplies.finish(section);
+    const controlsOnly=['mode','privacy'].includes(kind);
+    if(!controlsOnly)window.WorkoutAxoReplies.finish(section);
     const log=section.querySelector('[data-guide-log]');
     if(kind==='guideNext' && log)guide.append(log,current);
-    else section.innerHTML=conversation();
+    else if(!controlsOnly||!current||current.topic==='draft')section.innerHTML=conversation();
     const previous=old.querySelector('.ask-footer');
     const box=previous.querySelector('.ask-composer');
     const area=box.querySelector('textarea');
     const next=document.createElement('template');
     next.innerHTML=footer();
     const replacement=next.content.firstElementChild;
-    box.firstElementChild.replaceWith(replacement.querySelector('[data-kind=more]'));
-    box.lastElementChild.replaceWith(replacement.querySelector('[data-kind=send]'));
+    for(const name of ['more','mode','privacy','send']){
+      box.querySelector(`[data-kind="${name}"]`).replaceWith(replacement.querySelector(`[data-kind="${name}"]`));
+    }
+    box.querySelector('[data-pro-preview]')?.remove();
+    const note=replacement.querySelector('[data-pro-preview]');
+    if(note)area.after(note);
     previous.querySelectorAll(':scope > :not(.ask-composer)').forEach(el=>el.remove());
     box.before(...[...replacement.children].slice(0,-1));
-    area.value=draft();
+    area.placeholder=placeholder();
+    if(area.value!==draft())area.value=draft();
     resize(area);
+    if(controlsOnly)return;
     if(kind==='more'){
       if(more)transition(previous.querySelector('.ask-prompts'));
-      box.firstElementChild.focus({preventScroll:true});
+      box.querySelector('[data-kind=more]').focus({preventScroll:true});
       return;
     }
     if(current?.topic==='guide' && ['guideNext','guideNew','topic'].includes(kind)){
@@ -292,6 +321,7 @@
     current=next;
   }
   async function submit(text){
+    if(preview())return;
     const plan=language.subscription(text);
     if(plan){
       if(current)current.draft='';else blankDraft='';
@@ -330,6 +360,65 @@
     remember();
     redraw(action==='start'?'guideNew':'guideNext');
   }
+  function openPicker(kind){
+    const screen=live(),trigger=screen?.querySelector(`.ask-composer [data-kind="${kind}"]`);
+    if(!trigger||screen.querySelector('.ask-composer-picker[open]'))return;
+    const choosingMode=kind==='mode',selected=choosingMode?mode:permission;
+    const options=choosingMode?modes:permissions;
+    const details=choosingMode
+      ?{simple:'On-device Quick Help',assistant:'App guidance and settings',coach:'Goals and training programs'}
+      :{ask:'Choose what to share for each request',never:'Exclude saved workout data from Pro requests',allow:'Share relevant workout data without asking'};
+    const rows=Object.entries(options).map(([value,label])=>{
+      const group=choosingMode&&value==='assistant'?'<p class="ask-picker-group">Axo Pro · Preview</p>':'';
+      const html=`<span><strong>${label}</strong><small>${details[value]}</small></span>${selected===value?host.icon('check'):''}`;
+      return group+control('pick',html,value,'text',`aria-pressed="${value===selected}"`);
+    }).join('');
+    const note=choosingMode?'':'<p class="ask-picker-note">Saved workout data for Axo Pro. This preview stores your choice on this device.</p>';
+    screen.insertAdjacentHTML('beforeend',window.WorkoutUI.sheet({variant:'quick',nativeDialog:true,
+      className:'ask-composer-picker',title:choosingMode?'Axo mode':'Data permissions',body:note+rows}));
+    const menu=screen.lastElementChild,viewport=window.visualViewport,events=new AbortController();
+    const restore=()=>live()?.querySelector(`.ask-composer [data-kind="${kind}"]`);
+    function position(){
+      if(!menu.isConnected){clean();return;}
+      const rect=trigger.getBoundingClientRect(),left=(viewport?.offsetLeft||0)+8,top=(viewport?.offsetTop||0)+8;
+      const width=(viewport?.width||innerWidth)-16,height=(viewport?.height||innerHeight)-16;
+      const above=rect.top-top-8,below=top+height-rect.bottom-8;
+      const opensAbove=above>=below;
+      menu.style.maxWidth=width+'px';
+      menu.style.maxHeight=Math.max(44,opensAbove?above:below)+'px';
+      menu.style.left=Math.max(left,Math.min(rect.left,left+width-menu.offsetWidth))+'px';
+      menu.style.top=Math.max(top,opensAbove?rect.top-menu.offsetHeight-8:rect.bottom+8)+'px';
+    }
+    const observer=new ResizeObserver(position);
+    function clean(){
+      events.abort();observer.disconnect();menu.remove();trigger.setAttribute('aria-expanded','false');
+    }
+    menu.addEventListener('close',()=>{clean();restore()?.focus({preventScroll:true});},{once:true});
+    menu.onclick=event=>{
+      event.stopPropagation();
+      const option=event.target.closest('[data-kind=pick]');
+      if(option){
+        const value=option.dataset.value;
+        if(Object.hasOwn(options,value)&&value!==selected){
+          if(choosingMode){mode=value;more=false;}else permission=value;
+          if(!persist()){if(choosingMode)mode=selected;else permission=selected;}
+          redraw(kind);
+        }
+        menu.close();
+      }else if(event.target===menu){
+        const r=menu.getBoundingClientRect();
+        if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)menu.close();
+      }
+    };
+    trigger.focus({preventScroll:true});trigger.setAttribute('aria-expanded','true');
+    menu.showModal();position();
+    menu.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    observer.observe(trigger);observer.observe(menu);
+    window.addEventListener('resize',position,{signal:events.signal});
+    window.addEventListener('scroll',position,{signal:events.signal});
+    viewport?.addEventListener('resize',position,{signal:events.signal});
+    viewport?.addEventListener('scroll',position,{signal:events.signal});
+  }
   async function handle({kind,value}) {
     if(kind==='guide-open')return host.openGuideDestination(value);
     if(kind==='voice')return window.WorkoutAxoDictation.tap();
@@ -337,6 +426,14 @@
     searchTurn++;
     const status=live()?.querySelector('[data-guide-status]');
     if(status)status.textContent='';
+    if(kind==='mode'||kind==='privacy')return openPicker(kind);
+    if(kind==='suggest-draft'&&preview()){
+      const area=live().querySelector('.ask-composer textarea');
+      area.setRangeText(value,area.selectionStart,area.selectionEnd,'end');
+      area.value=area.value.slice(0,area.maxLength);
+      more=false;
+      area.dispatchEvent(new Event('input',{bubbles:true}));redraw('more');area.focus();return;
+    }
     // Reopened pre-suggestions chats may still carry a legacy unresolved turn.
     if(kind==='guide' && current?.topic!=='guide'){
       const prompt=current?.unclear||current?.prompt;
