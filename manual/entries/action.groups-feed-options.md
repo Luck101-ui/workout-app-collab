@@ -3,7 +3,7 @@ id: "action.groups-feed-options"
 title: "Feed options"
 category: "Social"
 help: false
-location: "Social → Groups or Friends"
+location: "{{path:feed-options}}"
 ---
 # Feed options
 

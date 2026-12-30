@@ -699,17 +699,22 @@
     "step": "Select your {label}.",
     "name": "2026 Hike Everest"
   },
+  "group-activity": {
+    "label": "Activity",
+    "selector": "[data-action=groups-page][data-page=activity]",
+    "parent": "group"
+  },
   "vote": {
     "label": "poll option",
     "selector": "[data-action=groups-vote][data-option=\"0\"] span",
-    "parent": "group",
+    "parent": "group-activity",
     "step": "Find the poll in the feed and tap a {label}.",
     "name": "7 am"
   },
   "feed-options": {
     "label": "Feed options",
     "selector": "[data-action=groups-feed-options]",
-    "parent": "group",
+    "parent": "group-activity",
     "join": "next"
   },
   "post": {

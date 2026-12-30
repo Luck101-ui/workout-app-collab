@@ -17,6 +17,26 @@ async function reconcile(){if(!data())return;if(reconciling){rerun=true;return;}
 async function init(context){api=context;window.WorkoutActivityFeed.init(context);await S.init();await C.init();window.WorkoutFriendPresence.init(context);F.init({getSocial:data,getTab:api.getTab,setTab:api.setTab,getModal:api.getModal,esc:api.esc,button:api.button,icon:api.icon,sheet:api.sheet,openModal:api.openModal,closeModal:api.closeModal,dismissModal:api.dismissModal,renderModal:api.renderModal,render:api.render,toast:api.toast});C.subscribe(()=>refresh());await reconcile();S.subscribe(()=>{if(!document.activeElement?.matches('input,textarea,select')||document.activeElement?.matches('[data-friends-search]'))refresh();});}
 const open=(type,values={})=>api.openModal({type:'groups-'+type,returnTo:api.getModal(),...values});
 function banner(g,small=false){return `<div class="group-banner ${esc(g.theme)} ${small?'small':''}" aria-hidden="true"><svg viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice"><circle cx="472" cy="42" r="22"/><path d="M0 155 134 42 214 107 319 13 488 155Z"/><path d="m134 42-36 52 38-15 21 16 9-26Zm185-29-51 69 52-25 25 17 17-15Z"/><path d="M0 160 99 112 167 147 252 99 355 152 467 92 600 135V160Z"/></svg></div>`;}
+let groupPage='overview';
+const groupScroll={overview:0,activity:0};
+function enterGroup(id){
+ groupId=id;
+ groupPage='overview';
+ groupScroll.overview=groupScroll.activity=0;
+ resetDescription();
+ filter='all';sort='newest';limit=30;
+}
+function groupPageNavigation(){
+ const links=['Overview','Activity'].map(label=>{
+  const page=label.toLowerCase();
+  return window.WorkoutUI.button({action:'groups-page',variant:'text',html:label,
+   attributes:`data-page="${page}" aria-current="${page===groupPage?'page':'false'}"`});
+ });
+ return `<nav class="group-page-nav" aria-label="Group views">${links.join('')}</nav>`;
+}
+function groupOverview(){
+ return '<section class="group-module-grid" aria-label="Group overview"><div>Primary module</div><div>Module</div><div>Module</div></section>';
+}
 function header(){const g=socialView==='groups'&&data()?.groups.find(g=>g.id===groupId&&!g.archived&&D.membership(data(),g.id));if(!g)return socialHeader();return `<div class="group-masthead">${banner(g)}<header class="group-navigation" aria-label="Group navigation">${b('groups-back',api.icon('back'),'groups-back','aria-label="All groups" title="All groups"')}<div class="row">${ic('profile-open','profile','Profile')}${ic('settings','settings','Settings')}${ic('groups-edit','more','Group settings',attr(g.id))}</div></header></div>`;}
 
 function socialHeader(){
@@ -410,8 +430,10 @@ function render(){
  if(!g){groupId=null;resetDescription();const groups=s.groups.filter(g=>!!g.archived===archived&&D.membership(s,g.id));if(!archived&&!groups.length)return `<div class="groups-page groups-index">${socialEmpty('groups','No groups yet','Create a group for your gym, training partners, or a shared challenge.',b('groups-create','Create a group','primary')+b('groups-archived','Archived groups'))}</div>`;
  return `<div class="groups-page groups-index"><div class="groups-heading"><h2>${archived?'Archived groups':'Your groups'}</h2><div class="row">${ic('groups-create','plus','Create group')}</div></div>${groups.length?`<div class="group-list">${groups.map(g=>`<article class="group-list-card social-surface">${banner(g,true)}${b('groups-card-options',api.icon('more'),'icon-button group-card-options',`${attr(g.id)} aria-label="Options for ${esc(g.title)}" aria-haspopup="dialog"`)}${b('groups-open',`<span class="group-list-title">${esc(g.title)}</span><span class="group-list-description muted">${esc(g.description||'Your place to train together.')}</span><small>${g.demo?'Demo · Fictional activity':'Private group'} · ${s.members.filter(m=>m.groupId===g.id&&m.active!==false).length} member${s.members.filter(m=>m.groupId===g.id&&m.active!==false).length===1?'':'s'}</small>`,'group-list-open',attr(g.id))}${g.archived&&D.permissions(s,g.id).admin?b('groups-archive','Restore group','secondary',attr(g.id)):''}</article>`).join('')}</div>`:empty('No archived groups','Groups you archive will appear here.')}${b('groups-archived',archived?'Back to active groups':'Archived groups','text-button full')}</div>`;}
  const description=String(g.description||'').trim(),memberCount=s.members.filter(m=>m.groupId===g.id&&m.active!==false).length;
+ const intro=`<div class="groups-page group-forum"><section class="group-header"><div class="group-intro"><div class="group-title-row"><h1>${esc(g.title)}</h1>${description?ic('groups-description','chevron',descriptionExpanded?'Collapse group description':'Expand group description',`aria-expanded="${descriptionExpanded}" aria-controls="group-description"`):''}</div>${description?`<p id="group-description" ${descriptionExpanded?'':'hidden'}>${esc(description)}</p>`:''}</div><span class="group-member-count">${g.demo?'<span class="group-demo-label">Demo</span> · ':''}${memberCount} member${memberCount===1?'':'s'}</span>${groupPageNavigation()}</section>`;
+ if(groupPage==='overview')return intro+groupOverview()+'</div>';
  const posts=s.posts.filter(p=>p.groupId===g.id).filter(p=>filter==='all'||filter===p.kind||(filter==='highlights'&&(p.kind==='achievement'||p.snapshot?.records?.length))).sort((a,b)=>(sort==='oldest'?-1:1)*(Date.parse(b.createdAt)-Date.parse(a.createdAt)||b.id.localeCompare(a.id)));
- return `<div class="groups-page group-forum"><section class="group-header"><div class="group-intro"><div class="group-title-row"><h1>${esc(g.title)}</h1>${description?ic('groups-description','chevron',descriptionExpanded?'Collapse group description':'Expand group description',`aria-expanded="${descriptionExpanded}" aria-controls="group-description"`):''}</div>${description?`<p id="group-description" ${descriptionExpanded?'':'hidden'}>${esc(description)}</p>`:''}</div></section><div class="group-feed-tools">${b('groups-feed-options',`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h18M3 17h18"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg><span>Feed options${filter!=='all'||sort!=='newest'?' ·':''}</span>`,'group-feed-options',attr(g.id))}<span class="group-member-count">${g.demo?'<span class="group-demo-label">Demo</span> · ':''}${memberCount} member${memberCount===1?'':'s'}</span></div><section class="group-feed" aria-label="Group feed">${posts.length?posts.slice(0,limit).map(p=>postCard(p)).join(''):empty(filter==='all'?'Start the conversation':'Nothing here yet',filter==='highlights'?'New personal records and achieved goals will appear here.':'Share a workout, ask a question or make a poll.')}</section>${posts.length>limit?b('groups-more','Show more','secondary full'):''}</div>`;
+ return intro+`<div class="group-feed-tools">${b('groups-feed-options',`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h18M3 17h18"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg><span>Feed options${filter!=='all'||sort!=='newest'?' ·':''}</span>`,'group-feed-options',attr(g.id))}</div><section class="group-feed" aria-label="Group feed">${posts.length?posts.slice(0,limit).map(p=>postCard(p)).join(''):empty(filter==='all'?'Start the conversation':'Nothing here yet',filter==='highlights'?'New personal records and achieved goals will appear here.':'Share a workout, ask a question or make a poll.')}</section>${posts.length>limit?b('groups-more','Show more','secondary full'):''}</div>`;
 }
 function prMarkup(p){const records=p.includeRecords===false?[]:p.snapshot?.records||[];return records.length?`<div class="group-pr">${api.icon('trophy')}<div><strong>${esc(name(p.authorId))} set ${records.length>1?`${records.length} load PRs`:'a load PR'}</strong>${records.map(r=>`<span>${esc(r.name)} · ${T.format(r.weight,'weight')} ${T.unit('weight')} × ${esc(r.reps)}</span>`).join('')}</div></div>`:'';}
 function pollMarkup(p){const votes=Object.values(p.votes),count=votes.length,own=p.votes[data().actorId];return `<div class="group-poll" aria-label="${esc(p.title)}">${p.options.map((option,i)=>{const n=votes.filter(v=>v===i).length;return b('groups-vote',`<span>${own===i?'✓ ':''}${esc(option)}</span><small>${count?Math.round(n/count*100):0}% · ${n}</small>`,'group-poll-option',`${attr(p.id)} data-option="${i}" aria-pressed="${own===i}" style="--vote:${count?n/count*100:0}%"`);}).join('')}<p class="small muted">${count} vote${count===1?'':'s'} · ${own===undefined?'Choose one option':'Tap another option to change your vote'}</p></div>`;}
@@ -546,14 +568,23 @@ async function handleAction(action,d={},origin){
  case 'groups-friend-activity':open('workout-view',{id:d.id,restoreSelector:`${origin?.classList.contains('group-post-title')?'.group-post-title':':not(.group-post-title)'}[data-action="groups-friend-activity"][data-id="${CSS.escape(d.id)}"]`});break;
  case 'groups-demo-friends':{await run('demo');for(const p of D.people(data()).filter(p=>p.demo))await run('friend-add',{id:p.id});setSocialView('friends');api.closeModal(true);api.render();break;}
  case 'groups-friend-add':case 'groups-friend-remove':if(action==='groups-friend-remove')await window.WorkoutFriendPresence.remove(d.id);if(api.getModal()?.type==='share-options')api.closeModal();await run(action==='groups-friend-add'?'friend-add':'friend-remove',{id:d.id});refresh();api.toast(action==='groups-friend-add'?'Friend added on this device':'Friend removed');break;
- case 'groups-person-group':setSocialView('groups');groupId=d.id;filter='all';sort='newest';limit=30;api.closeModal(true);api.render();window.scrollTo(0,0);break;
+ case 'groups-person-group':setSocialView('groups');enterGroup(d.id);api.closeModal(true);api.render();window.scrollTo(0,0);break;
  case 'groups-card-options':open('card-options',{id:d.id,restoreSelector:`[data-action="groups-card-options"][data-id="${CSS.escape(d.id)}"]`});break;
  case 'groups-feed-options':open('feed-options',{id:d.id});break;
  case 'groups-sort':sort=d.sort==='oldest'?'oldest':'newest';limit=30;api.closeModal(true);api.render();break;
  case 'groups-profile-goals-toggle':profileGoalsExpanded=!profileGoalsExpanded;api.render();document.querySelector('[data-action="groups-profile-goals-toggle"]')?.focus({preventScroll:true});break;
  case 'groups-description':descriptionExpanded=!descriptionExpanded;api.render();document.querySelector('[data-action="groups-description"]')?.focus({preventScroll:true});break;
- case 'groups-open':{socialView='groups';const g=data().groups.find(g=>g.id===d.id);if(g?.archived){api.toast('Restore this group to open it');break;}groupId=d.id;resetDescription();filter='all';sort='newest';limit=30;api.render();window.scrollTo(0,0);break;}
- case 'groups-back':groupId=null;api.render();break;
+ case 'groups-open':{socialView='groups';const g=data().groups.find(g=>g.id===d.id);if(g?.archived){api.toast('Restore this group to open it');break;}enterGroup(d.id);api.render();window.scrollTo(0,0);break;}
+ case 'groups-page':{
+  if(!groupId||!['overview','activity'].includes(d.page)||d.page===groupPage)break;
+  groupScroll[groupPage]=window.scrollY;
+  groupPage=d.page;
+  api.render();
+  window.scrollTo({top:groupScroll[groupPage],behavior:'instant'});
+  document.querySelector('.group-page-nav [aria-current=page]')?.focus({preventScroll:true});
+  break;
+ }
+ case 'groups-back':groupId=null;api.render();window.scrollTo(0,0);break;
  case 'groups-new':{const g=data()?.groups.find(g=>g.id===groupId&&!g.archived&&D.membership(data(),g.id));if(g)open('compose',{id:g.id,kind:'discussion'});else open('edit');break;}
  case 'groups-delete-prompt':open('delete',{id:d.id});break;
  case 'groups-delete':await run('group-delete',{id:d.id});groupId=null;api.closeModal(true);api.render();api.toast('Group deleted');break;
@@ -567,7 +598,7 @@ async function handleAction(action,d={},origin){
  case 'groups-edit':open('edit',{id:d.id});break;
  case 'groups-archive':await run('group-archive',{id:d.id});api.closeModal(true);groupId=null;api.render();break;
  case 'groups-archived':archived=!archived;api.render();break;
- case 'groups-demo':resetDescription();groupId=await run('demo');filter='all';sort='newest';api.render();window.scrollTo(0,0);break;
+ case 'groups-demo':enterGroup(await run('demo'));api.render();window.scrollTo(0,0);break;
  case 'groups-members':open('members',{id:d.id});break;
  case 'groups-goals':open('goals',{id:d.id});break;
  case 'groups-my-goals':await api.showGoals();break;
@@ -611,7 +642,7 @@ async function handleAction(action,d={},origin){
 }
 async function submit(form){
  if(!form.id.startsWith('groups-'))return false;const values=Object.fromEntries(new FormData(form)),id=form.dataset.id;
- if(form.id==='groups-group-form'){const fromCard=api.getModal()?.returnTo?.type==='groups-card-options',saved=await run('group-save',{...values,id:id||null,auto:values.auto==='on'});groupId=fromCard?null:saved;api.closeModal(fromCard);api.render();if(fromCard)document.querySelector(`[data-action="groups-card-options"][data-id="${CSS.escape(saved)}"]`)?.focus({preventScroll:true});api.toast('Group saved');}
+ if(form.id==='groups-group-form'){const fromCard=api.getModal()?.returnTo?.type==='groups-card-options',saved=await run('group-save',{...values,id:id||null,auto:values.auto==='on'});if(fromCard)groupId=null;else if(saved!==groupId)enterGroup(saved);api.closeModal(fromCard);api.render();if(fromCard)document.querySelector(`[data-action="groups-card-options"][data-id="${CSS.escape(saved)}"]`)?.focus({preventScroll:true});api.toast('Group saved');}
  if(form.id==='groups-post-form'){await run('post-create',{...values,kind:form.dataset.kind,groupId:id,options:(values.options||'').split('\n').map(s=>s.trim()).filter(Boolean)});api.closeModal(true);filter='all';api.render();}
  if(form.id==='groups-reply-form'){const post=api.getModal();await run('reply',{id,body:values.body});if(post)delete post.replyDraft;form.reset();api.renderModal();api.render();}
  if(form.id==='groups-share-form'){saveWorkoutDraft();if(api.getModal()?.photoLoading)throw Error('Wait for the photo to finish loading.');await run('workout-post',{sessionId:id,...api.getModal().draft});api.closeModal();api.render();api.toast('Workout post and audience saved');}

@@ -878,3 +878,11 @@ The local Axo mode is now called Help Search. Its search field opens existing gu
 Source tag v407. Core, worker and manual use `20261230-axo-help-search-2`. Optional viewer `20261230-retire-context-viewer-1` and guide contract 2 edition 6 carry forward. The stored Simple mode identifier is compatible with existing profiles. Existing chat, web schema 8, native schema 6 and offline sync remain compatible.
 
 The web suite and ten affected browser suites passed, including search, guided results, voice input, mode selection and subscription navigation. A disposable offline upgrade from v406 retained the draft, active set and pending edit through sync. This source checkpoint precedes private web publication. The owner operations guide records publication and backup verification. Physical iPhone acceptance is pending.
+
+## v408 · 30 December 2026 · Group Overview and Activity
+
+Opening a group lands on Overview with one primary and two supporting module placeholders. The shared group title, member count and two views sit beneath the banner. The title and switch stay visible while the group feed scrolls. Activity retains posts, filters, replies and voting. A fresh visit starts on Overview. Each view remembers its scroll position during the visit.
+
+Source tag v408. Core, manual and worker use `20261230-group-overview-4`. Guide contract 2 edition 7 includes the group Activity step for polls and posting. Optional viewer `20261230-retire-context-viewer-1`, web schema 8, native schema 6, sharing permissions and sync contracts remain compatible. The new navigation state lives in memory.
+
+Validation includes UI and manual checks, four responsive widths, post return, feed position, group re-entry, offline reload, Social header and swipe navigation, page transitions and an upgrade from v407 with a saved draft, active set and pending edit. Ten older Social, administration, header and theme scripts failed in their earlier setup or assertions in both revisions. This source checkpoint precedes private web publication. The owner operations guide records deployment and recovery verification. Physical iPhone visual acceptance is pending.

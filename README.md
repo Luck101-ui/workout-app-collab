@@ -32,6 +32,8 @@ Use the plus beside My Templates or Weekly plans to open its library. Explore of
 
 In the widget library, drag a preview’s bottom-right corner or tap it to try a supported size. On the dashboard, tap an outlined Add record slot in Record book to choose its exercise. Medium has two slots and Large has three. Exercise searches use the system keyboard. The numeric workout keypad still has a handle to collapse it.
 
+Open a group to see Overview. The first layout reserves one large module and two smaller modules. Tap Activity for group posts and Feed options. Switching views restores your place in the feed. Back returns to your groups.
+
 An empty Social tab offers Add friends or Create a group. Archived groups remain accessible from Groups.
 
 Social → Activity shows completed workouts shared by friends and people in your groups. Each workout appears once. Find your own workouts and sharing settings in History. Each Activity post uses the History card surface and rounded corners, spans the feed and opens on its exercise overview. Each exercise has an initials badge to the left of its name. If a photo is attached, swipe left or tap the second dot to see it edge to edge. Tap the exercise overview in Activity or View workout in Groups to open the read-only History-style summary of shared sets. Comment opens the audience conversation. Tap See more for the full description or open the overview for set-level records. Share a completed session from History → workout options → Workout post & audience. Open Groups for discussions, polls, and milestones. Group feed posts use the same width, surface and spacing. Shared workouts open with the exercise overview and show an optional photo on the next page.

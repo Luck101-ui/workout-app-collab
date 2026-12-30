@@ -134,7 +134,7 @@
 
 /* Banner overlays: round back control and a shared navigation capsule. */
 /* Keep the compact banner and its controls pinned below the safe area. */
-.group-masthead{position:sticky;top:var(--safe-top);z-index:30;isolation:isolate;background:var(--bg)}.group-masthead .group-navigation{position:absolute;left:12px;right:12px;bottom:6px;min-height:48px;padding:0}.group-navigation>.groups-back,.group-navigation>.row{background:var(--surface);background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid color-mix(in srgb,var(--text) 16%,transparent);box-shadow:0 3px 14px #0005;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--text)}.group-navigation>.groups-back{width:48px;height:48px;min-width:48px;min-height:48px;border-radius:50%;padding:0;justify-content:center}.group-navigation>.groups-back .icon{width:24px;height:24px}.group-navigation>.row{border-radius:var(--control-radius,28px);padding:1px 4px;gap:0}.group-navigation>.row .icon-button{width:44px;height:44px;min-width:44px;min-height:44px;padding:10px;background:transparent;color:var(--text);border-radius:50%}.group-navigation button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.group-forum .group-intro{padding-top:10px}
+.group-masthead{position:relative;z-index:30;isolation:isolate;background:var(--bg)}.group-masthead .group-navigation{position:absolute;left:12px;right:12px;bottom:6px;min-height:48px;padding:0}.group-navigation>.groups-back,.group-navigation>.row{background:var(--surface);background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid color-mix(in srgb,var(--text) 16%,transparent);box-shadow:0 3px 14px #0005;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--text)}.group-navigation>.groups-back{width:48px;height:48px;min-width:48px;min-height:48px;border-radius:50%;padding:0;justify-content:center}.group-navigation>.groups-back .icon{width:24px;height:24px}.group-navigation>.row{border-radius:var(--control-radius,28px);padding:1px 4px;gap:0}.group-navigation>.row .icon-button{width:44px;height:44px;min-width:44px;min-height:44px;padding:10px;background:transparent;color:var(--text);border-radius:50%}.group-navigation button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.group-forum .group-intro{padding-top:10px}
 
 /* Compact group-list heading. */
 .screen:has(.groups-index)>.page-top{margin-bottom:0}.groups-index>.groups-heading{margin:0 0 8px}
@@ -729,3 +729,23 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 [data-exercise-card][data-membership-motion]{overflow:clip;overflow-anchor:none}
 [data-together-list]:has([data-membership-motion]){overflow-anchor:none}
 [data-membership-outgoing]{position:absolute;inset-inline:0;pointer-events:none}
+
+.group-forum>.group-header{
+ position:sticky;top:var(--safe-top);z-index:31;
+ margin-inline:calc(-1 * var(--screen-gutter));padding-inline:var(--screen-gutter);
+ background:var(--bg);
+}
+.group-header>.group-member-count{display:block;color:var(--muted);font-size:.85rem}
+.group-page-nav{display:grid;grid-template-columns:1fr 1fr;margin-top:4px;border-bottom:1px solid var(--line)}
+.group-page-nav button{min-height:44px;border-radius:0;border-bottom:3px solid transparent;color:var(--muted)}
+.group-page-nav button[aria-current=page]{color:var(--text);border-bottom-color:var(--blue);font-weight:650}
+.group-module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--dashboard-widget-gap);margin-top:16px}
+.group-module-grid>div{min-height:112px;padding:16px;background:var(--deep);color:var(--text);font-weight:600;border-radius:var(--card-radius,18px);overflow-wrap:anywhere}
+.group-module-grid>div:first-child{grid-column:1/-1;min-height:160px}
+
+.group-module-grid>div::after{
+ content:"";display:block;width:68%;height:6px;margin-top:18px;border-radius:6px;
+ background:color-mix(in srgb,var(--text) 12%,transparent);
+}
+.group-module-grid>div:first-child::after{width:78%;box-shadow:0 14px color-mix(in srgb,var(--text) 7%,transparent)}
+.group-forum>.group-header::before{content:"";position:absolute;inset:calc(-1 * var(--safe-top)) 0 100%;background:var(--bg);pointer-events:none}

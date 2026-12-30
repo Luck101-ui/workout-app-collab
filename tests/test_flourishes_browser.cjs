@@ -13,7 +13,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{spawn}=require
  assert.equal(await p.evaluate(()=>WorkoutPreferences.get().flourishLevel),'none');
  if(!live){await p.evaluate(async()=>{await WorkoutStore.save('session',{id:'flourish-active',name:'Keep this workout',notes:'Saved workout notes',template_id:null,status:'active',started_at:new Date(Date.now()-600000).toISOString(),ended_at:null,version:0,exercises:[]});await WorkoutStore.sync();localStorage.setItem('workout.rest',JSON.stringify({until:Date.now()+600000,exId:null,alerted:false}));});await p.reload();await ready(p);}
  blockWrites=true;
- await p.locator('[data-tab=groups]').click();await p.evaluate(()=>WorkoutGroupsStore.command('demo',{},[]));await p.locator('[data-action=groups-open]').filter({hasText:'2026 Hike Everest'}).click();await p.locator('.group-post').first().waitFor();
+ await p.locator('[data-tab=groups]').click();await p.evaluate(()=>WorkoutGroupsStore.command('demo',{},[]));await p.locator('[data-action=groups-open]').filter({hasText:'2026 Hike Everest'}).click();await p.locator('[data-action=groups-page][data-page=activity]').click();await p.locator('.group-post').first().waitFor();
  assert.equal(await p.locator('.group-post-header .avatar-neutral').count(),25);assert.equal(await p.locator('.group-navigation [aria-label=Profile] .icon').count(),1);
  await p.locator('[data-action=groups-back]').click();await p.locator('[data-social-trigger][tabindex="0"]').click();await p.locator('[data-view=friends][data-action=groups-view]').click();assert.equal(await p.locator('.friends-contacts .avatar-neutral').count(),9);
  const initial=await snapshot();await settings();

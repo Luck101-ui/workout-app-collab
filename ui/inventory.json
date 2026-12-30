@@ -7466,6 +7466,16 @@
         "static/groups.css"
       ]
     },
+    "group-module-grid": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
     "group-navigation": {
       "definitions": [
         "static/groups.css"
@@ -7497,6 +7507,16 @@
       ]
     },
     "group-options-section": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "group-page-nav": {
       "definitions": [
         "static/groups.css"
       ],
@@ -8804,6 +8824,7 @@
       "references": [
         "static/app.js",
         "static/exercise-collections.js",
+        "static/groups-ui.js",
         "static/manual.css",
         "static/manual.html",
         "static/setup-preview.js"
@@ -20487,7 +20508,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 237,
+      "classCount": 239,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",
@@ -20518,7 +20539,7 @@
         "static/themes.css",
         "static/widget-editor.js"
       ],
-      "contract": "Shared exercises keep both profile positions fixed with independent progress and timers. Only the owner can edit or leave their slot. Leaving shows checked rows when present and otherwise keeps the full preview.",
+      "contract": "Group Overview and Activity share the group heading. Opening a group selects Overview and changing views restores the scroll position. Shared exercises keep both profile positions fixed with independent progress and timers. Only the owner can edit or leave their slot. Leaving shows checked rows when present and otherwise keeps the full preview.",
       "id": "ui.social",
       "name": "Profile and social",
       "sources": [

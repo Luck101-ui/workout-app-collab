@@ -25,7 +25,7 @@ Settings → Features → Social → Workout posts & Activity settings. Friends 
 
 Tap Activity, Friends or Groups to switch Social sections. Horizontal swipes move between the main bottom-navigation tabs and retain the selected Social section when you return. Cancelled swipes keep the current main tab and section.
 
-Friends holds your contacts and shared profiles. Groups holds complete discussions, workouts, polls, goals and member lists. Open a group and choose Feed options → Post for a group discussion. Activity, Friends and Groups remain available on their own row below the top controls. Open the top-right Settings wheel for app-wide preferences; Activity preferences are in the Social settings section; group options remain with their content.
+Friends holds your contacts and shared profiles. Groups holds complete discussions, workouts, polls, goals and member lists. Open a group on Overview. Choose Activity beneath its name to see posts shared with that group, including posts from members outside your friends list. Tap Feed options → Post for a group discussion. Switching between Overview and Activity restores your place. Activity, Friends and Groups remain available on their own row below the top controls. Open the top-right Settings wheel for app-wide preferences; Activity preferences are in the Social settings section; group options remain with their content.
 
 ## Preview and backup
 

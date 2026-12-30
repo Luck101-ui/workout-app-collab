@@ -34,7 +34,7 @@ const assert=require('node:assert/strict'),{spawn}=require('node:child_process')
   await p.setViewportSize({width:390,height:844});await tab('groups');assert.equal(await p.locator('.groups-heading [data-action="groups-settings"]').count(),0);
   await p.locator('.page-top .header-leading>.text-button').click();await p.locator('#groups-group-form').waitFor();await close();
   await p.evaluate(()=>WorkoutGroupsStore.command('demo',{},[]));await p.locator('[data-action=groups-open]').filter({hasText:'2026 Hike Everest'}).click();await checkGroup();
-  await p.locator('[data-action="groups-feed-options"]').click();await p.locator('[data-action="groups-compose"]').click();await p.locator('#groups-post-form').waitFor();await close();
+  await p.locator('[data-action=groups-page][data-page=activity]').click();await p.locator('[data-action="groups-feed-options"]').click();await p.locator('[data-action="groups-compose"]').click();await p.locator('#groups-post-form').waitFor();await close();
   await p.screenshot({path:'/tmp/workout-compact-group-banner.png'});
   for(const width of [320,390,430,960]){await p.setViewportSize({width,height:844});await checkGroup();}
   for(const theme of ['workout','graphite','midnight','classic','performance','soft','typewriter','pulse'])for(const scheme of ['dark','light']){
@@ -42,7 +42,7 @@ const assert=require('node:assert/strict'),{spawn}=require('node:child_process')
    await tab('exercises');await p.setViewportSize({width:320,height:844});await check('Exercises');await tab('start');await check('Training');assert(await p.locator('.page-title').evaluate(e=>e.scrollWidth<=e.clientWidth),'Training title fits');await p.evaluate(()=>scrollTo(0,300));await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await check('Training');assert.equal((await p.locator('.page-top').boundingBox()).y,0);await tab('groups');await checkGroup();
   }
   await p.evaluate(()=>document.documentElement.style.setProperty('--safe-top','47px'));
-  await p.evaluate(()=>window.scrollTo(0,600));await checkGroup();assert.equal((await p.locator('.group-masthead').boundingBox()).y,47);
+  await p.evaluate(()=>window.scrollTo(0,600));await checkGroup();assert.equal((await p.locator('.group-header').boundingBox()).y,47);
   await p.screenshot({path:'/tmp/workout-compact-group-banner-scrolled.png'});
   await p.locator('[data-action="groups-description"]').click();assert.equal(await p.locator('[data-action="groups-description"]').getAttribute('aria-expanded'),'true');await p.locator('.group-navigation [data-action="profile-open"]').click();await checkProfile();await p.getByRole('button',{name:'Back',exact:true}).click();await checkGroup();assert.equal(await p.locator('[data-action="groups-description"]').getAttribute('aria-expanded'),'false');await p.locator('[data-action="groups-description"]').click();await tab('history');await tab('groups');await checkGroup();assert.equal(await p.locator('[data-action="groups-description"]').getAttribute('aria-expanded'),'false');
   await p.locator('.group-navigation [data-action="settings"]').click();await p.locator('.settings-page').waitFor();await p.getByRole('button',{name:'Close Settings',exact:true}).click();
