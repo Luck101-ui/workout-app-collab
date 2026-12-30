@@ -34,7 +34,7 @@ const {chromium}=require('playwright');
   await update({set:{index:0,weight:90}},second);await expect(2,105);
   await second.close();
   // Expanded lift data and its open source evidence update in place.
-  await p.getByRole('button',{name:'Expand Lift progression',exact:true}).click();await expect(null,105,'#modal-root');
+  await p.locator('[data-focus-widget=lift-progression] [data-focus-action=settings]').click();await p.locator('[data-action=focus-widget-detail]').click();await expect(null,105,'#modal-root');
   await p.locator('#modal-root [data-exchart-point]').last().click();assert(await p.locator('#modal-root .widget-inspector-card').isVisible());
   await update({set:{index:0,weight:100}});await expect(null,116.7,'#modal-root');assert(await p.locator('#modal-root .widget-inspector-card').isVisible());assert.match(await p.locator('#modal-root .widget-inspector-card').innerText(),/In progress/);assert.match(await p.locator('#modal-root .widget-inspector-card').innerText(),/100 kg × 5 reps/);await p.keyboard.press('Escape');assert.equal(await p.locator('#modal-root .widget-inspector-card').count(),0);assert(await p.locator('#modal-root .dashboard-full-widget').isVisible());
   await p.locator('#modal-root [data-action="close-modal"]').last().click();await expect(2,116.7);

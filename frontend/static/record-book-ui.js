@@ -20,15 +20,14 @@ function recordSlots(settings){
   return ids.map(id=>rows.find(row=>row.id===id)||null);
  return Array.from({length:B().limit},(_,i)=>rows[i]||null);
 }
-const visibleSlots=options=>options.merged||options.size==='medium'?2:B().limit;
+const visibleSlots=options=>options.size==='medium'?2:B().limit;
 function render(o,options={}){
  const slots=recordSlots(o),shown=slots.slice(0,visibleSlots(options));
  const cells=shown.map((entry,index)=>{
   if(!entry)return `<li>${button('record-add-direct','<span aria-hidden="true">＋</span> Add record',`data-record-slot="${index}" aria-label="Add record to slot ${index+1}"`,'record-book-row record-book-add')}</li>`;
   const r=B().resolve(options.data||D(),entry),name=(options.data?r.exercise?.name:exerciseName(r.exercise))||'Exercise unavailable',value=r.unavailable?r.label:result(r.row,entry.measurement);return `<li>${button('record-board',`<span class="record-book-name">${esc(name)}</span><span class="record-book-result-line"><strong class="record-book-result${r.row?'':' is-unavailable'}">${r.unavailable?esc(value):resultMarkup(r.row,entry.measurement)}</strong>${r.row?`<time datetime="${r.row.date}" aria-label="${esc(date(r.row.date))}">${esc(date(r.row.date,true))}</time>`:'<span class="record-book-date">—</span>'}</span>`,`data-entry="${esc(entry.id)}" aria-label="${esc([name,r.label,value,r.row?date(r.row.date):'', 'Open Records'].filter(Boolean).join(' · '))}" ${r.exercise?'':'disabled'}`,'record-book-row')}</li>`;
  }).join('');
- const count=slots.filter(Boolean).length;
- return `<ol class="record-book ${options.merged?'is-compact':''}">${cells}</ol>${options.merged&&slots.slice(shown.length).some(Boolean)?`<p class="small muted record-book-more">${count} records · expand for all</p>`:''}`;
+ return `<ol class="record-book">${cells}</ol>`;
 }
 function renderCurrent(options,sample){
  if(!sample)return render(saved(),options);

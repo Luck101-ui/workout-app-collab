@@ -54,11 +54,6 @@
     "disposition": "shared",
     "reason": "Same function exposed through a DOM ID or conventional navigation control."
   },
-  "attribute.mergeSearch": {
-    "entry": "action.dashboard-merge",
-    "disposition": "shared",
-    "reason": "The Dashboard and Profile merge sheets share this library search."
-  },
   "attribute.libraryEquipment": {
     "entry": "action.equipment-manage",
     "disposition": "shared",

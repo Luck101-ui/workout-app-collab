@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261230-group-overview-4';
+const APP_RELEASE='20261230-independent-widgets-3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -54,8 +54,6 @@ const icons = {
  cloud:'<path d="M7 18H6a4 4 0 0 1-.5-8A6.5 6.5 0 0 1 18 8a5 5 0 0 1 0 10h-1M12 10v10m-3-3 3 3 3-3"/>',
  offline:'<path d="m3 3 18 18M8 8a6 6 0 0 1 10 1 5 5 0 0 1 3 7M5 10a4 4 0 0 0 1 8h10"/>',
  sort:'<path d="M7 4v16m-3-3 3 3 3-3M17 20V4m-3 3 3-3 3 3"/>', edit:'<path d="m16 3 5 5-12 12-6 1 1-6ZM14 5l5 5"/>',
- merge:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/>',
- unmerge:'<rect x="3" y="3" width="18" height="6" rx="1"/><rect x="3" y="15" width="18" height="6" rx="1"/><path d="M5 12h3m3 0h2m3 0h3"/>',
  trash:'<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/>', copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/>',
  note:'<path d="M5 3h14v18H5ZM8 7h8M8 11h8M8 15h5"/>', up:'<path d="M12 20V4m-6 6 6-6 6 6"/>', down:'<path d="M12 4v16m-6-6 6 6 6-6"/>',
  link:'<path d="m9 15 6-6M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0M16 8l2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 0) scale(.9)"/>',
@@ -98,7 +96,6 @@ window.WorkoutLibraryBrowser.init({
  addPreset,
  configure:async(m,id)=>{closeModal(true);state.tab='start';await window.WorkoutPlanningUI.setView('core-analytics');if(['weekly-workouts','core-overview'].includes(id)){document.querySelector(`[data-analytics-widget-id="${id}"]`)?.scrollIntoView({block:'center'});return;}window.WorkoutBasicAnalyticsUI.openSettings({'muscle-distribution':'main','muscle-volume-bars':'volume-bars','weekly-workouts':'weekly','core-overview':'overview'}[id],()=>openModal(m));}
 });
-window.WorkoutDashboardMerge.init({getModal:()=>state.modal,prefs,savePrefs,sheet,icon,openModal,closeModal,render,renderModal,toast,widget:dashboardWidgetMarkup});
 window.WorkoutDashboardPresets.init({dashboardDestination,getModal:()=>state.modal,prefs,savePrefs,sheet,icon,openModal,closeModal,render,renderModal});
 window.WorkoutDashboardBrowser.init({previewFocusChart,getModal:()=>state.modal,prefs,savePrefs,sheet,icon,openModal,render,renderModal,completeWidgetAddition,addWidget:addDashboardWidget,
  manageAnalyticsWidget:(source,id)=>{closeModal(true);state.analyticsEditing=source;render();document.querySelector(`[data-analytics-widget-id="${id}"]`)?.scrollIntoView({block:'center',behavior:'instant'});},
@@ -244,8 +241,8 @@ async function addDashboardWidget(widgetId,options={}){
 }
 function dashboardEditorMarkup(p){
  const D=window.WorkoutDashboard,chosen=D.dashboardUnits(p.dashboard),cards=chosen.filter(w=>w.placement!=='header'),available=D.modules.filter(m=>!m.legacy&&D.offered(m,p)&&!p.analyticsArchive[m.id]&&!p.dashboard.modules.includes(m.id));
- const row=(m,selected)=>{const i=cards.findIndex(w=>w.id===m.id);return `<article class="dashboard-editor-module" data-dashboard-editor-module="${m.id}" ${selected&&m.placement!=='header'?`data-reorder-key="${m.id}"`:''}><div class="dashboard-module-title">${icon(m.icon||'dashboard')}<div><h3>${esc(m.name)}</h3><p>${m.merged?'Merged widgets':esc(m.source)}</p></div></div><p class="small muted">${m.merged?'Two compact widgets. Settings and records remain independent.':esc(m.description)}</p><div class="dashboard-module-controls">${selected?`${m.placement==='header'?'':`${reorderHandle(m.name)}${iconButton('dashboard-module','up','Move '+m.name+' up',`data-module="${m.id}" data-operation="move" data-direction="-1" ${i===0?'disabled':''}`)}${iconButton('dashboard-module','down','Move '+m.name+' down',`data-module="${m.id}" data-operation="move" data-direction="1" ${i===cards.length-1?'disabled':''}`)}`}${m.merged?window.WorkoutDashboardMerge.groupControls(m):button('dashboard-module','Remove','text-button',`data-module="${m.id}" data-operation="remove" aria-label="Remove ${esc(m.name)}"`)}`:button('dashboard-module','Add','secondary',`data-module="${m.id}" data-operation="add" aria-label="Add ${esc(m.name)}"`)}</div></article>`;};
- return `${window.WorkoutDashboardPresets.toolbar()}<p class="sheet-note">Add, merge and arrange widgets. Changes save automatically.</p><h3 class="appearance-heading">On your dashboard</h3><div data-reorder-list="dashboard">${chosen.length?chosen.map(m=>row(m,true)).join(''):'<p class="sheet-note">No widgets selected.</p>'}</div><h3 class="appearance-heading">Available widgets</h3>${available.length?available.map(m=>row(m,false)).join(''):'<p class="sheet-note">All available widgets have been added.</p>'}`;
+ const row=(m,selected)=>{const i=cards.findIndex(w=>w.id===m.id);return `<article class="dashboard-editor-module" data-dashboard-editor-module="${m.id}" ${selected&&m.placement!=='header'?`data-reorder-key="${m.id}"`:''}><div class="dashboard-module-title">${icon(m.icon||'dashboard')}<div><h3>${esc(m.name)}</h3><p>${esc(m.source)}</p></div></div><p class="small muted">${esc(m.description)}</p><div class="dashboard-module-controls">${selected?`${m.placement==='header'?'':`${reorderHandle(m.name)}${iconButton('dashboard-module','up','Move '+m.name+' up',`data-module="${m.id}" data-operation="move" data-direction="-1" ${i===0?'disabled':''}`)}${iconButton('dashboard-module','down','Move '+m.name+' down',`data-module="${m.id}" data-operation="move" data-direction="1" ${i===cards.length-1?'disabled':''}`)}`}${button('dashboard-module','Remove','text-button',`data-module="${m.id}" data-operation="remove" aria-label="Remove ${esc(m.name)}"`)}`:button('dashboard-module','Add','secondary',`data-module="${m.id}" data-operation="add" aria-label="Add ${esc(m.name)}"`)}</div></article>`;};
+ return `${window.WorkoutDashboardPresets.toolbar()}<p class="sheet-note">Add and arrange widgets. Changes save automatically.</p><h3 class="appearance-heading">On your dashboard</h3><div data-reorder-list="dashboard">${chosen.length?chosen.map(m=>row(m,true)).join(''):'<p class="sheet-note">No widgets selected.</p>'}</div><h3 class="appearance-heading">Available widgets</h3>${available.length?available.map(m=>row(m,false)).join(''):'<p class="sheet-note">All available widgets have been added.</p>'}`;
 }
 function quickWorkoutMarkup(){
  const current=active();
@@ -269,10 +266,10 @@ function anatomyWidgetRootId(module){return module.id==='muscle-visualiser'?'ana
 function anatomyWidgetMarkup(module){return `<div id="${anatomyWidgetRootId(module)}" class="dashboard-anatomy-root" data-anatomy-initial-mode="${module.anatomyMode}" role="region" aria-label="${esc(module.name)}">${window.WorkoutAnatomy.placeholder({dashboard:true,initialMode:module.anatomyMode})}</div>`;}
 function dashboardWidgetMarkup(id,options={}){
  const D=window.WorkoutDashboard,m=D.modules.find(w=>w.id===id);if(!m)return '';
- if(D.widgetSource(id)==='basic')return options.merged||id==='muscle-volume-bars'&&['small','medium'].includes(options.size)?window.WorkoutBasicAnalyticsUI.renderCompact(id,all('sessions'),all('exercises'),options):window.WorkoutBasicAnalyticsUI.renderWidget(id,all('sessions'),all('exercises'),true);
+ if(D.widgetSource(id)==='basic')return id==='muscle-volume-bars'&&['small','medium'].includes(options.size)?window.WorkoutBasicAnalyticsUI.renderCompact(id,all('sessions'),all('exercises'),options):window.WorkoutBasicAnalyticsUI.renderWidget(id,all('sessions'),all('exercises'),true);
  return `<div class="dashboard-module-body">${m.needsWidget?window.WorkoutNeedsWidgets.render(id,options):m.focusWidget?window.WorkoutFocusWidgets.render(id,options):m.anatomyMode?anatomyWidgetMarkup(m):id==='goal-progress'?window.WorkoutGroupsUI.goalsDashboard():id==='start-workout'?quickWorkoutMarkup():id==='template-chooser'?dashboardTemplatesMarkup(options):window.WorkoutAnalyticsUI.renderWidget(id,state.store,true)}${D.widgets('advanced').some(w=>w.id===id)?`<div class="dashboard-module-actions">${analyticsWidgetSettingsButton(id,m.name)}</div>`:''}</div>`;
 }
-function dashboardArrangementControls(m,modules){return window.WorkoutWidgetEditor.controls(m,modules,{resize:w=>window.WorkoutWidgetEditor.resizeButton(w,'dashboard'),handle:m=>reorderHandle(m.name),move:(m,direction,disabled)=>iconButton('dashboard-module',direction<0?'up':'down','Move '+m.name+(direction<0?' up':' down'),`data-module="${m.id}" data-operation="move" data-direction="${direction}" ${disabled?'disabled':''}`),remove:m=>iconButton('dashboard-module','trash','Remove '+m.name,`data-module="${m.id}" data-operation="remove"`),group:m=>window.WorkoutDashboardMerge.groupControls(m,{compact:true})});}
+function dashboardArrangementControls(m,modules){return window.WorkoutWidgetEditor.controls(m,modules,{resize:w=>window.WorkoutWidgetEditor.resizeButton(w,'dashboard'),handle:m=>reorderHandle(m.name),move:(m,direction,disabled)=>iconButton('dashboard-module',direction<0?'up':'down','Move '+m.name+(direction<0?' up':' down'),`data-module="${m.id}" data-operation="move" data-direction="${direction}" ${disabled?'disabled':''}`),remove:m=>iconButton('dashboard-module','trash','Remove '+m.name,`data-module="${m.id}" data-operation="remove"`)});}
 let dashboardSample=null;
 function previewFocusChart(id,size){
  if(!['lift-progression','bodyweight-trend'].includes(id))return '';
@@ -314,8 +311,8 @@ function dashboardDestination(layout){
   const units=window.WorkoutDashboard.dashboardUnits(layout);
   const cards=units.map(unit=>{
    if(unit.placement==='header')return `<div class="page-top training-toolbar" data-widget-preview="${esc(unit.id)}"><h2>Training</h2>${button('quick-start','Start','training-start-pill')}</div>`;
-   const body=unit.merged?window.WorkoutDashboardMerge.parts(unit,{widget:example,preview:true}):example(unit.id,{size:unit.size});
-   return `<article class="dashboard-module ${unit.merged?'dashboard-merged':''} dashboard-size-${esc(unit.size)}">${body}</article>`;
+   const body=example(unit.id,{size:unit.size});
+   return `<article class="dashboard-module dashboard-size-${esc(unit.size)}">${body}</article>`;
   }).join('');
   const surface=document.createElement('div');
   surface.innerHTML=`<section class="workout-dashboard"><div class="dashboard-modules basic-distribution">${cards}</div></section>`;
@@ -332,7 +329,7 @@ function dashboardDestination(layout){
  }finally{dashboardSample=null;}
 }
 function dashboardCard(m,editing,modules,options={}){
- return `<article class="dashboard-module ${m.merged?'dashboard-merged':''} dashboard-size-${m.size}" data-dashboard-module="${m.id}" aria-label="${esc(m.name)}" ${editing?`data-reorder-key="${m.id}"`:''}>${editing?dashboardArrangementControls(m,modules):''}${m.merged?window.WorkoutDashboardMerge.parts(m):dashboardWidgetMarkup(m.id,{size:m.size,...options})}</article>`;
+ return `<article class="dashboard-module dashboard-size-${m.size}" data-dashboard-module="${m.id}" aria-label="${esc(m.name)}" ${editing?`data-reorder-key="${m.id}"`:''}>${editing?dashboardArrangementControls(m,modules):''}${dashboardWidgetMarkup(m.id,{size:m.size,...options})}</article>`;
 }
 function dashboardMarkup(){
  const p=prefs(),D=window.WorkoutDashboard,G=window.WorkoutGroupsUI,editing=!!state.dashboardEditing,focus=G.dashboardFocus(),chosen=D.dashboardUnits(p.layoutEdition===1?{...p.dashboard,modules:p.dashboard.modules.filter(id=>{
@@ -692,7 +689,7 @@ function render(prepared=null) {
  document.body.classList.toggle('workout-sheet-open',!!activeSheet);
  if(activeSheet){window.WorkoutGestures.show(editorOrigin,'workout');$('.active-workout').scrollTop=workoutScroll;window.WorkoutMotion.enter($('.active-workout'),state.editor.entity.id,'workout-sheet');}
  else window.WorkoutMotion.reset('workout-sheet');
- window.WorkoutPlanningUI?.layoutNav();restoreFocus(snap); updateTimers();window.WorkoutMotion?.[returning||prepared?'settle':'enter']($('#app .screen:not(.active-workout)'),state.editor?`editor:${state.editor.kind}:${state.editor.entity.id}:${state.editor.readonly}`:`tab:${state.tab}:${state.tab==='start'?window.WorkoutPlanningUI?.getMotionKey?.()||'templates':''}`);window.WorkoutMotion?.bindHeader($('#app .screen>.page-top'));arrangeAnalytics();bindDashboardCharts();window.WorkoutProfileWidgets.layoutControls();window.WorkoutDashboardMerge.syncCharts();window.WorkoutFlourishStudio.sync();window.WorkoutFriendPresence?.changed();if(returning)window.scrollTo({top:returning.scroll,behavior:'instant'});
+ window.WorkoutPlanningUI?.layoutNav();restoreFocus(snap); updateTimers();window.WorkoutMotion?.[returning||prepared?'settle':'enter']($('#app .screen:not(.active-workout)'),state.editor?`editor:${state.editor.kind}:${state.editor.entity.id}:${state.editor.readonly}`:`tab:${state.tab}:${state.tab==='start'?window.WorkoutPlanningUI?.getMotionKey?.()||'templates':''}`);window.WorkoutMotion?.bindHeader($('#app .screen>.page-top'));arrangeAnalytics();bindDashboardCharts();window.WorkoutProfileWidgets.layoutControls();window.WorkoutWidgetEditor.syncCharts();window.WorkoutFlourishStudio.sync();window.WorkoutFriendPresence?.changed();if(returning)window.scrollTo({top:returning.scroll,behavior:'instant'});
  window.WorkoutGroupsUI?.syncSocialContent();
  window.WorkoutActivityFeed?.bind();window.WorkoutAskAxo.mounted();
 }
@@ -812,7 +809,7 @@ function renderBottom() {
 // Replace corner content controls without changing header or widget geometry.
 const clearDashboardCorner=card=>window.WorkoutWidgetEditor.clear(card);
 const pinDashboardControls=card=>window.WorkoutWidgetEditor.pin(card);
-document.addEventListener('scroll',event=>{if(event.target.matches?.('#app .dashboard-modules>.dashboard-module,#app .dashboard-merge-part'))pinDashboardControls(event.target.closest('.dashboard-modules>.dashboard-module'));},{capture:true,passive:true});
+document.addEventListener('scroll',event=>{if(event.target.matches?.('#app .dashboard-modules>.dashboard-module'))pinDashboardControls(event.target.closest('.dashboard-modules>.dashboard-module'));},{capture:true,passive:true});
 // Reflow charts within fixed, user-selected widget sizes.
 let dashboardChartObserver=null,dashboardChartFrame=0,dashboardChartRefs=null;
 function updateDashboardCharts(){
@@ -852,7 +849,7 @@ function layoutDashboardCharts({grid,nav}){
   chart.style.setProperty('--dashboard-radar-label-size',Math.max(15,14/Math.min(chart.clientWidth/400,height/380))+'px');
  }
  for(const chart of grid.querySelectorAll('.exercise-specific-chart,.focus-weight-chart')){
-  if(chart.closest('.focus-widget.is-merged,.focus-widget[data-widget-size=small],.focus-widget[data-widget-size=medium]'))continue;
+  if(chart.closest('.focus-widget[data-widget-size=small],.focus-widget[data-widget-size=medium]'))continue;
   const box=chart.getBoundingClientRect(),view=chart.viewBox?.baseVal;if(!view?.width||!box.height)continue;
   const scale=Math.min(box.width/view.width,box.height/view.height),size=Math.max(16,12/scale)+'px';
   if(chart.style.getPropertyValue('--tile-chart-label-size')!==size)chart.style.setProperty('--tile-chart-label-size',size);
@@ -863,7 +860,7 @@ function layoutDashboardCharts({grid,nav}){
 function prepareTabLayout(screen){
  const grid=screen.querySelector(':is(.workout-dashboard,.analytics-widgets) .dashboard-modules,.profile-widget-grid'),nav=$('#app>.bottom-nav');
  if(grid&&nav)layoutDashboardCharts({grid,nav});
- window.WorkoutDashboardMerge.layoutCharts(screen);
+ window.WorkoutWidgetEditor.layoutCharts(screen);
  window.WorkoutProfileWidgets.layoutControls(screen);
 }
 function scheduleDashboardCharts(){if(dashboardChartRefs&&!dashboardChartFrame)dashboardChartFrame=requestAnimationFrame(()=>{dashboardChartFrame=0;updateDashboardCharts();});}
@@ -927,7 +924,7 @@ function workoutWelcome(){return `<section class="workout-dashboard" aria-label=
 function widgetResizeSnapshot(owner,id){
  const p=prefs(),D=window.WorkoutDashboard;if(!['dashboard','basic','advanced'].includes(owner))return null;
  const unit=owner==='dashboard'?D.dashboardUnits(p.dashboard).find(w=>w.id===id):p.analyticsWidgets[owner].includes(id)&&D.modules.find(w=>w.id===id);
- if(!unit||unit.merged||unit.placement==='header'||D.allowedSizes(id).length<2)return null;
+ if(!unit||unit.placement==='header'||D.allowedSizes(id).length<2)return null;
  return {owner,sizes:D.allowedSizes(id),widget:unit.id,name:unit.name,size:owner==='dashboard'?unit.size:D.widgetSize(unit.id,p.analyticsWidgetSizes?.[owner]),original:JSON.stringify(owner==='dashboard'?p.dashboard:{ids:p.analyticsWidgets[owner],sizes:p.analyticsWidgetSizes?.[owner]||{}}),restoreSelector:`[data-action=widget-resize][data-size-owner="${owner}"][data-widget="${unit.id}"]`};
 }
 function saveWidgetSize(m,size){
@@ -1682,7 +1679,7 @@ function renderModal(){quickCardObserver?.disconnect();quickCardObserver=null;if
  if(m?.type==='exercise-form'&&m.entity)m.originalValues??=exerciseValues();
  if(m?.type==='share-live-workout')window.WorkoutSharing.update();
  if(m?.messagePage)$('#modal-root .sheet')?.setAttribute('data-message-page','');
- if(m?.type==='settings'&&m.section==='main')filterSettings();restoreFocus(snap);if(m?.quick){positionQuickCard();quickCardObserver=new ResizeObserver(positionQuickCard);quickCardObserver.observe($('#modal-root .quick-card'));quickCardObserver.observe($('#modal-root .quick-card .sheet-content'));window.WorkoutMotion?.[returning?'settle':'enter']($('#modal-root .quick-card'),m.type,'quick-card');}else{window.WorkoutMotion?.reset('quick-card');if(m)window.WorkoutMotion?.[returning||m.messagePage?'settle':'enter']($('#modal-root .sheet'),task?.type||m.type,'sheet');else window.WorkoutMotion?.reset('sheet');}if(m&&(!snap||m.quick)){const el=$('#modal-root .title-view-menu [aria-current="page"]')||$('#modal-root .library-destination .sheet-footer button:not(:disabled)')||$('#modal-root button')||$('#modal-root .quick-card');el?.focus({preventScroll:true});}if(m?.type==='anatomy')mountAnatomy($('#anatomy-root'),m.exerciseId);if(m?.type==='quick-templates'){const root=$('#modal-root');root.querySelector('.sheet-content').scrollTop=m.scroll||0;if(m.focus)[...root.querySelectorAll('[data-action]')].find(el=>el.dataset.action===m.focus.action&&el.dataset.id===m.focus.id&&el.dataset.folder===m.focus.folder)?.focus({preventScroll:true});}if(m?.settingsAnchor){focusSettingsGroup(m.settingsAnchor);delete m.settingsAnchor;}window.WorkoutLibraryBrowser.afterRender(m);window.WorkoutDashboardBrowser.afterRender(m);window.WorkoutProfileWidgets.afterRender(m);window.WorkoutDashboardPresets.afterRender(m);window.WorkoutDashboardMerge.afterRender(m);window.WorkoutFlourishStudio.sync();const scroll=returning?.sheetScroll??profileScroll;if(scroll!=null&&$('#modal-root .sheet-content'))$('#modal-root .sheet-content').scrollTop=scroll;}
+ if(m?.type==='settings'&&m.section==='main')filterSettings();restoreFocus(snap);if(m?.quick){positionQuickCard();quickCardObserver=new ResizeObserver(positionQuickCard);quickCardObserver.observe($('#modal-root .quick-card'));quickCardObserver.observe($('#modal-root .quick-card .sheet-content'));window.WorkoutMotion?.[returning?'settle':'enter']($('#modal-root .quick-card'),m.type,'quick-card');}else{window.WorkoutMotion?.reset('quick-card');if(m)window.WorkoutMotion?.[returning||m.messagePage?'settle':'enter']($('#modal-root .sheet'),task?.type||m.type,'sheet');else window.WorkoutMotion?.reset('sheet');}if(m&&(!snap||m.quick)){const el=$('#modal-root .title-view-menu [aria-current="page"]')||$('#modal-root .library-destination .sheet-footer button:not(:disabled)')||$('#modal-root button')||$('#modal-root .quick-card');el?.focus({preventScroll:true});}if(m?.type==='anatomy')mountAnatomy($('#anatomy-root'),m.exerciseId);if(m?.type==='quick-templates'){const root=$('#modal-root');root.querySelector('.sheet-content').scrollTop=m.scroll||0;if(m.focus)[...root.querySelectorAll('[data-action]')].find(el=>el.dataset.action===m.focus.action&&el.dataset.id===m.focus.id&&el.dataset.folder===m.focus.folder)?.focus({preventScroll:true});}if(m?.settingsAnchor){focusSettingsGroup(m.settingsAnchor);delete m.settingsAnchor;}window.WorkoutLibraryBrowser.afterRender(m);window.WorkoutDashboardBrowser.afterRender(m);window.WorkoutProfileWidgets.afterRender(m);window.WorkoutDashboardPresets.afterRender(m);window.WorkoutWidgetEditor.syncCharts();window.WorkoutFlourishStudio.sync();const scroll=returning?.sheetScroll??profileScroll;if(scroll!=null&&$('#modal-root .sheet-content'))$('#modal-root .sheet-content').scrollTop=scroll;}
 function actionRow(action,label,im='more',attrs='',danger=false){return button(action,icon(im)+`<span>${esc(label)}</span>`,danger?'red':'',attrs);}
 function previewTemplate(entity){
  const ed={entity,readonly:true,kind:'template',preview:true};
@@ -1782,7 +1779,11 @@ function setDetails(s,target){
  return details;
 }
 function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget',window.WorkoutWidgetEditor.sizePicker(m),'',true);const focusWidget=window.WorkoutFocusWidgets?.modal(m);if(focusWidget!=null)return focusWidget;const adaptive=window.WorkoutAdaptiveUI?.markup(m);if(adaptive!=null)return adaptive;const imported=window.WorkoutImportUI?.markup(m);if(imported!=null)return imported;
- if(m.type==='dashboard-merge'||m.type==='dashboard-widget-detail')return window.WorkoutDashboardMerge.markup(m);
+ if(m.type==='dashboard-widget-detail'){
+  const d=prefs().dashboard,w=window.WorkoutDashboard.modules.find(w=>w.id===m.widgetId);
+  const current=w&&m.presetId===d.activePresetId&&d.modules.includes(w.id);
+  return sheet(w?.name||'Widget',current?`<div class="dashboard-full-widget basic-distribution">${dashboardWidgetMarkup(w.id)}</div>`:'<p>This dashboard has changed. Close this view and reopen the widget.</p>','',true);
+ }
  if(m.type==='dashboard-presets')return window.WorkoutDashboardPresets.markup(m);
  if(m.type==='dashboard-widgets')return window.WorkoutDashboardBrowser.markup(m);
  if(m.type==='library-browser')return window.WorkoutLibraryBrowser.markup(m);
@@ -2161,7 +2162,6 @@ async function doAction(action,el,beforeDismiss){
   return;
  }
  if(await window.WorkoutAdaptiveUI?.action(action,el))return;
- if(window.WorkoutDashboardMerge.handleAction(action,el))return;
  if(window.WorkoutDashboardPresets.handleAction(action,el))return;
  if(window.WorkoutDashboardBrowser.handleAction(action,el))return;
  if(await window.WorkoutLibraryBrowser.handleAction(action,el))return;
@@ -2274,7 +2274,8 @@ async function doAction(action,el,beforeDismiss){
  case 'widget-resize-set':{if(m?.type!=='widget-resize')break;try{saveWidgetSize(m,d.size);closeModal(true);render();document.querySelector(m.restoreSelector)?.focus({preventScroll:true});toast('Widget resized');}catch(e){m.error=e.message;renderModal();}break;}
  case 'dashboard-edit':toggleDashboardEditing();break;
  case 'dashboard-home':if(await window.WorkoutPlanningUI?.beforeLeave?.()===false)break;state.dashboardFeature=false;state.tab='start';render();window.scrollTo(0,0);break;
- case 'dashboard-module':{const D=window.WorkoutDashboard;if(d.operation==='add'){const w=D.modules.find(w=>w.id===d.module);if(w&&D.offered(w,prefs()))await addDashboardWidget(d.module);break;}const p=prefs(),units=D.dashboardUnits(p.dashboard),unit=units.find(w=>w.id===d.module);if(!unit)break;const i=units.indexOf(unit);if(d.operation==='remove'&&!unit.merged)p.dashboard.modules=p.dashboard.modules.filter(id=>id!==unit.id);else if(d.operation==='move'&&unit.placement!=='header'){const cards=units.filter(w=>w.placement!=='header'),from=cards.indexOf(unit),other=cards[from+Number(d.direction)],j=units.indexOf(other);if(j<0)break;[units[i],units[j]]=[units[j],units[i]];p.dashboard=D.reorderDashboard(p.dashboard,units.map(w=>w.id));}else break;if(!savePrefs(p))break;const scroll=$('.settings-page .sheet-content')?.scrollTop||0;render();renderModal();if($('.settings-page .sheet-content'))$('.settings-page .sheet-content').scrollTop=scroll;const updated=D.dashboardUnits(p.dashboard),focusId=d.operation==='remove'?updated[Math.min(i,updated.length-1)]?.id:unit.id;const row=$(`[data-dashboard-editor-module="${focusId}"]`)||$(`[data-dashboard-module="${focusId}"] .dashboard-inline-controls`);(row?.querySelector(`button[data-direction="${d.direction}"]:not(:disabled)`)||row?.querySelector('button:not(:disabled)')||$('#app [data-action=dashboard-edit]'))?.focus({preventScroll:!!m});break;}
+ case 'focus-widget-detail':if(prefs().dashboard.modules.includes(d.widget))openModal({type:'dashboard-widget-detail',widgetId:d.widget,presetId:prefs().dashboard.activePresetId,returnTo:m,restoreSelector:'[data-action=focus-widget-detail]'});break;
+ case 'dashboard-module':{const D=window.WorkoutDashboard;if(d.operation==='add'){const w=D.modules.find(w=>w.id===d.module);if(w&&D.offered(w,prefs()))await addDashboardWidget(d.module);break;}const p=prefs(),units=D.dashboardUnits(p.dashboard),unit=units.find(w=>w.id===d.module);if(!unit)break;const i=units.indexOf(unit);if(d.operation==='remove')p.dashboard.modules=p.dashboard.modules.filter(id=>id!==unit.id);else if(d.operation==='move'&&unit.placement!=='header'){const cards=units.filter(w=>w.placement!=='header'),from=cards.indexOf(unit),other=cards[from+Number(d.direction)],j=units.indexOf(other);if(j<0)break;[units[i],units[j]]=[units[j],units[i]];p.dashboard=D.reorderDashboard(p.dashboard,units.map(w=>w.id));}else break;if(!savePrefs(p))break;const scroll=$('.settings-page .sheet-content')?.scrollTop||0;render();renderModal();if($('.settings-page .sheet-content'))$('.settings-page .sheet-content').scrollTop=scroll;const updated=D.dashboardUnits(p.dashboard),focusId=d.operation==='remove'?updated[Math.min(i,updated.length-1)]?.id:unit.id;const row=$(`[data-dashboard-editor-module="${focusId}"]`)||$(`[data-dashboard-module="${focusId}"] .dashboard-inline-controls`);(row?.querySelector(`button[data-direction="${d.direction}"]:not(:disabled)`)||row?.querySelector('button:not(:disabled)')||$('#app [data-action=dashboard-edit]'))?.focus({preventScroll:!!m});break;}
  case 'dashboard-feature-settings':m.dashboardEditorReturn=m.section;m.section='feature-'+d.feature;m.dashboardEditor=true;renderModal();break;
  case 'dashboard-period':{const p=prefs();p.dashboard.days=Number(d.days)===30?30:7;savePrefs(p);render();break;}
  case 'anatomy-tab-move':{const p=prefs(),i=p.anatomyViewOrder.indexOf(d.key),j=i+Number(d.direction);if(i>=0&&Math.abs(Number(d.direction))===1&&j>=0&&j<p.anatomyViewOrder.length){[p.anatomyViewOrder[i],p.anatomyViewOrder[j]]=[p.anatomyViewOrder[j],p.anatomyViewOrder[i]];const scroll=$('.settings-page .sheet-content')?.scrollTop||0;savePrefs(p);renderModal();$('.settings-page .sheet-content').scrollTop=scroll;const row=$(`[data-anatomy-order="${d.key}"]`);(row?.querySelector(`[data-direction="${d.direction}"]:not(:disabled)`)||row?.querySelector('button:not(:disabled)'))?.focus({preventScroll:true});}break;}

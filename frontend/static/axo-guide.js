@@ -494,7 +494,6 @@
     if(/\b(undo|reverse)\b/.test(q)&&(/\bimport\b/.test(q)||previous==='import-strong'))return manual('import.undo');
     if(/\bwidgets?\b/.test(q)){
       if(/\b(remove|hide|take .* off)\b/.test(q))return manual('section.dashboard','Remove a widget');
-      if(/\b(merge|combine|share .*space|side by side)\b/.test(q))return manual('action.dashboard-merge');
     }
     if(/\b(dashboard|preset)\b/.test(q)&&/\b(save|copy|duplicate)\b/.test(q))return manual('section.dashboard','Save a dashboard');
     if(/\b(dark|light) (?:mode|theme|background|scheme)\b/.test(q))return manual('setting.scheme');

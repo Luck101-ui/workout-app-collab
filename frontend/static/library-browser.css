@@ -270,11 +270,8 @@ html[data-color-scheme=light] .widget-gallery-track{--deep:var(--raised)}
 }
 .profile-widget-browser .widget-preview-canvas>.profile-widget>.profile-widget-heading{flex:none}
 .profile-widget-browser .widget-preview-canvas>.profile-widget>.profile-widget-body{flex:1;min-height:0;max-height:none;overflow:hidden}
-.sheet:has(.profile-widget-browser) .profile-library-actions{margin-inline:13px}
 
 /* Library composition uses the same quiet, themed controls in both destinations. */
-.widget-library-merge{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 12px;border:0;border-radius:var(--control-radius,10px);background:var(--deep);color:var(--text);font-size:.875rem;font-weight:600}
-.widget-library-merge:active{background:var(--surface)}
 
 .widget-library-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:0;border-radius:var(--control-radius,10px);background:var(--deep);color:var(--text);font-size:.875rem;font-weight:600}
 .widget-gallery-context>.widget-library-back{flex:none}

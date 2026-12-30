@@ -82,7 +82,7 @@ const {chromium}=require('playwright');
   await p.locator('[data-action=profile-widget-options]').click();await search.fill('plan');await added.check();
   await p.getByRole('button',{name:'Show preview of Weekly plan',exact:true}).click();
   const beforeMerge=await p.evaluate(()=>JSON.stringify(WorkoutProfileWidgets.read('self')));
-  await p.getByRole('button',{name:'Merge widgets',exact:true}).click();await p.locator('[data-merge-operation=cancel]').click();
+  assert.equal(await p.getByRole('button',{name:'Merge widgets'}).count(),0);
   assert.equal(await search.inputValue(),'plan');assert(await added.isChecked());assert(await p.locator('#profile-preview-profile-week').isVisible());
   assert.equal(await p.evaluate(()=>JSON.stringify(WorkoutProfileWidgets.read('self'))),beforeMerge);
   assert(await p.locator('#profile-library-merge').evaluate(e=>e===document.activeElement));await close();

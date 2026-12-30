@@ -40,7 +40,7 @@ const {chromium,webkit}=require('playwright');
   await bar.getByRole('button',{name:'Presets',exact:true}).click();assert(await modal.getByRole('dialog',{name:'Dashboard presets',exact:true}).isVisible());await close();
   await page.screenshot({path:out+'/dashboard-edit.png'});
   await bar.locator('[data-action=dashboard-add-widget]').click();
-  const merge=modal.getByRole('button',{name:'Merge widgets',exact:true});assert(await merge.evaluate(e=>getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)'));await merge.click();await modal.getByRole('button',{name:'Cancel',exact:true}).click();
+  assert.equal(await modal.getByRole('button',{name:'Merge widgets'}).count(),0);
   await modal.getByRole('searchbox',{name:'Search widgets'}).fill('muscle');await modal.locator('[data-widget-preview-open=muscle-visualiser]').click();
   const anatomy=modal.locator('[data-gallery-widget=muscle-visualiser]');
   await anatomy.locator('img').evaluate(i=>i.decode());

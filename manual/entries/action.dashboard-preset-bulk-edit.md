@@ -7,4 +7,4 @@ location: "Training → Edit → Presets"
 ---
 # Modify widgets across presets
 
-Select saved presets and choose Modify widgets. Choose Add widgets or Remove widgets and tick the widgets. Review changes lists the exact additions, removals and affected merges per preset. Apply changes saves all affected layouts together. Existing names, independent settings, unselected presets and workout records are retained.
+Select saved presets and choose Modify widgets. Choose Add widgets or Remove widgets and tick the widgets. Review changes lists the exact additions and removals per preset. Apply changes saves all affected layouts together. Existing names, independent settings, unselected presets and workout records are retained.

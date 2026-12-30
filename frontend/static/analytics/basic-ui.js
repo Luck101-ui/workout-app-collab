@@ -63,11 +63,11 @@ function card(key,data,modal=false,showTitle=true,displayPrefs=prefs,selection='
  const tools=`<div class="basic-tools">${key!=='main'&&!bars?control(`data-basic-pin="${esc(key)}"`,(pinned?'Unpin ':'Pin ')+name,'pin',`aria-pressed="${pinned}"`):''}${control(`data-basic-settings="${esc(key)}"`,'Chart settings for '+name,'settings')}${modal?control('data-basic-dismiss','Close chart','close'):''}</div>`;
  return `<article class="basic-card ${key==='main'?'basic-main':modal?'basic-popup-card':'basic-pinned'}${compact?' basic-compact':''}${bars?' basic-volume-bars':''}" data-basic-card="${esc(key)}" aria-label="${key==='main'?'Muscle distribution':esc(name)}"><header>${showTitle?`<h3>${key==='main'?'Muscle distribution':esc(name)}</h3>`:''}${compact?period:''}${tools}</header><div class="basic-chart-controls">${compact?'':period}${overlays}</div>${chart(axesFor(key),data,l,{main:key==='main',bars})}<button type="button" class="text-button basic-count-note" data-basic-explain="${esc(key)}">How this is counted${data.coverage.library?' · includes library estimates':''}</button></article>`;
 }
-function volumeBarsCard(data,showTitle=true,merged=false){
+function volumeBarsCard(data,showTitle=true,compact=false){
  const axes=A.axes('main');
- return `<article class="basic-card basic-volume-bars basic-volume-summary${merged?' basic-merged-muscles basic-volume-inline':!showTitle?' basic-compact':''}" data-basic-card="volume-bars" aria-label="Muscle volume bar chart"><header>${showTitle?'<h3>Muscle volume</h3>':''}${control('data-basic-settings="volume-bars"','Muscle volume options','more')}</header>${merged?mergedVolumeBars(axes,data):chart(axes,data,{volume:true,effort:false},{bars:true,showScale:false})}</article>`;
+ return `<article class="basic-card basic-volume-bars basic-volume-summary${compact?' basic-volume-inline':!showTitle?' basic-compact':''}" data-basic-card="volume-bars" aria-label="Muscle volume bar chart"><header>${showTitle?'<h3>Muscle volume</h3>':''}${control('data-basic-settings="volume-bars"','Muscle volume options','more')}</header>${compact?compactVolumeBars(axes,data):chart(axes,data,{volume:true,effort:false},{bars:true,showScale:false})}</article>`;
 }
-function mergedVolumeBars(axes,data){
+function compactVolumeBars(axes,data){
  const max=Math.max(1,...axes.map(a=>data.values[a.id]?.sets||0));
  return `<div class="basic-bars basic-inline-bars">${axes.map(a=>{const sets=data.values[a.id]?.sets||0,fill=sets/max*100;return `<div class="basic-bar-row basic-inline-row" style="--volume-fill:${fill}%"><div class="basic-bar-track" aria-hidden="true"><div class="basic-bar volume" style="width:${fill}%"></div></div><div class="basic-bar-heading basic-inline-labels"><button type="button" class="basic-bar-label" data-basic-open="${esc(a.open)}" aria-label="Open ${esc(a.label)}">${esc(a.label)}</button><button type="button" class="text-button basic-total" data-basic-explain="${esc(a.id)}" aria-label="Explain ${esc(a.label)} total: ${fmt(sets)} set equivalents">${fmt(sets)}</button></div><div class="basic-inline-labels basic-inline-highlight" aria-hidden="true"><span>${esc(a.label)}</span><span>${fmt(sets)}</span></div></div>`;}).join('')}</div>`;
 }
@@ -91,16 +91,7 @@ function renderWidget(id,sessions,exercises=[],dashboard=false){context(dashboar
 // Summary adapters keep labels and exact values; detailed controls remain in the existing views.
 function renderCompact(id,sessions,exercises=[],options={}){
  context(true);
- if(id==='core-overview')return overviewCard(sessions,true);
- if(id==='weekly-workouts'){
-  const bins=window.WorkoutCoreAnalytics.weekly(sessions),max=Math.max(1,...bins.map(b=>b.count));
-  return `<article class="basic-card basic-merged-weekly" aria-label="Workouts per week"><header><h3>Workouts per week</h3></header><div class="merge-weekly-bars" role="img" aria-label="${esc(bins.map(b=>`Week of ${b.date}: ${b.count} workouts`).join('; '))}">${bins.map(b=>`<span class="merge-weekly-column"><span>${b.count}</span><i style="height:${b.count/max*100}%"></i></span>`).join('')}</div><div class="merge-weekly-range"><span>12 weeks</span><span>This week</span></div></article>`;
- }
  if(id==='muscle-volume-bars')return volumeBarsCard(A.aggregate(sessions,prefs.days,Date.now(),{exercises,source:prefs.mappingSource,defaults:prefs.libraryDefaults,active:!!dashboardContext}),true,true);
- if(id==='muscle-distribution'){
-  const data=A.aggregate(sessions,prefs.days,Date.now(),{exercises,source:prefs.mappingSource,defaults:prefs.libraryDefaults,active:!!dashboardContext}),allAxes=A.axes('main'),count=3,axes=[...allAxes].sort((a,b)=>(data.values[b.id]?.sets||0)-(data.values[a.id]?.sets||0)).slice(0,count);
-  return `<article class="basic-card basic-merged-muscles" data-basic-card="main" aria-label="Muscle distribution"><header><h3>Muscle distribution</h3>${control('data-basic-settings="main"','Chart settings for '+A.label('main'),'settings')}</header><p class="small muted">${Periods.label(prefs.days)} · top ${axes.length} regions</p>${chart(axes,data,{volume:true,effort:false})}<div class="merge-muscle-details"><button type="button" class="text-button" data-basic-open="main">All regions</button><button type="button" class="text-button basic-count-note" data-basic-explain="main">How this is counted${data.coverage.library?' · includes estimates':''}</button></div></article>`;
- }
  return renderWidget(id,sessions,exercises,true);
 }
 function renderDialog(sessions,exercises=[],dashboard=false){context(dashboard);if(!document.querySelector('.basic-distribution'))popup=[];const data=A.aggregate(sessions,prefs.days,Date.now(),{exercises,source:prefs.mappingSource,defaults:prefs.libraryDefaults,active:!!dashboardContext,setRole:!dashboard&&popup[0]?.distribution?prefs.setRole:'mixed'});queueMicrotask(syncDialog);return modal(data,sessions);}

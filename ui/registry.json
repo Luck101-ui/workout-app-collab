@@ -231,7 +231,6 @@
         "static/style.css",
         "static/library-browser.css",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/profile-widgets.js",
         "static/needs-widgets.js",
         "static/motion.css",

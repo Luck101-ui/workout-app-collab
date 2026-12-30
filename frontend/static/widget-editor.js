@@ -3,7 +3,7 @@
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const headingSelector='.analytics-widget-unit>header,.focus-heading,.basic-card>header,.basic-card>h3,.profile-month,.dashboard-template-chooser>header,.needs-heading,.goals-dashboard>.groups-heading,.anatomy-menu';
 const headingTitle=head=>head.matches('h2,h3')?head:head.querySelector(':scope>h2,:scope>h3,:scope>.text-button');
-function controls(unit,units,actions){const i=units.indexOf(unit);return `<div class="dashboard-inline-controls" role="group" aria-label="Arrange ${esc(unit.name)}, ${i+1} of ${units.length}">${actions.handle(unit)}${actions.move(unit,-1,i===0)}${actions.move(unit,1,i===units.length-1)}${unit.merged?actions.group(unit):actions.remove(unit)}</div>${unit.merged?'':actions.resize?.(unit)||''}`;}
+function controls(unit,units,actions){const i=units.indexOf(unit);return `<div class="dashboard-inline-controls" role="group" aria-label="Arrange ${esc(unit.name)}, ${i+1} of ${units.length}">${actions.handle(unit)}${actions.move(unit,-1,i===0)}${actions.move(unit,1,i===units.length-1)}${actions.remove(unit)}</div>${actions.resize?.(unit)||''}`;}
 function clear(card){
  for(const node of card.querySelectorAll('[data-dashboard-corner-hidden]')){node.inert=node.dataset.dashboardCornerHidden==='true';delete node.dataset.dashboardCornerHidden;}
  for(const node of card.querySelectorAll('.dashboard-arrange-heading,.dashboard-arrange-title')){node.classList.remove('dashboard-arrange-heading','dashboard-arrange-title');node.style.removeProperty('--dashboard-heading-height');node.style.removeProperty('--dashboard-title-width');}
@@ -33,25 +33,6 @@ function arrange({root,grid,editing,owner,units,cardSelector,idAttribute,markup,
   if(editing){const id=card.getAttribute(idAttribute),unit=units.find(u=>u.id===id);card.dataset.reorderKey=id;if(unit)card.insertAdjacentHTML('afterbegin',markup(unit,units));pin(card,headings);}
   else{delete card.dataset.reorderKey;clear(card);}
  }
-}
-function mergeOptions(m,index,items,matches){
- const shown=matches.filter(w=>w.id!==m.widgets[1-index]),selected=items.find(w=>w.id===m.widgets[index]);
- if(selected&&!shown.includes(selected))shown.unshift(selected);
- return '<option value="">Choose a widget</option>'+shown.map(w=>`<option value="${esc(w.id)}" ${w.id===m.widgets[index]?'selected':''}>${esc(window.WorkoutWidgetLibrary.displayName(w))}</option>`).join('');
-}
-function bindMergeSearch(m,items){
- const input=document.querySelector('#modal-root [data-merge-search]');if(!input)return;
- const form=input.closest('.dashboard-merge-form'),fields=form.querySelectorAll('[data-merge-field]'),empty=form.querySelector('[data-merge-no-results]');
- const update=()=>{m.query=input.value;const matches=window.WorkoutWidgetLibrary.matching(items,m.query);fields.forEach((field,index)=>{field.innerHTML=mergeOptions(m,index,items,matches);});empty.hidden=matches.length>0;};
- input.addEventListener('input',event=>{if(!event.isComposing)update();});
- input.addEventListener('compositionend',update);
-}
-function mergeForm(m,{items,stale,valid,label,command,parts,ids,allowed,icon,owner='dashboard'}){
- const available=items.map(w=>w.id),matches=window.WorkoutWidgetLibrary.matching(items,m.query);
- const field=(index,title)=>`<label class="field"><span>${title}</span><select data-merge-field="${index===0?'first':'second'}" ${m.groupId||stale?'disabled':''}>${mergeOptions(m,index,items,matches)}</select></label>`;
- const unavailable=ids.filter(id=>!available.includes(id)&&!m.widgets.includes(id));
- const search=!m.groupId&&!stale?`<label class="settings-search">${icon('search')}<input type="search" data-merge-search aria-label="Search mergeable widgets" placeholder="Search compatible widgets" value="${esc(m.query)}"></label><p class="small muted" data-merge-no-results role="status" ${matches.length?'hidden':''}>No compatible widgets match your search.</p>`:'';
- return `<div class="dashboard-merge-form">${stale?`<p role="alert">This ${owner} changed. Close this sheet and try again.</p>`:''}${available.length<2?'<p class="notice">Fewer than two compatible widgets are available.</p>':''}${search}<div class="dashboard-merge-fields">${field(0,'First widget')}${field(1,'Second widget')}</div>${valid?command('swap','Swap order'):''}${m.error&&!stale?`<p role="alert">${esc(m.error)}</p>`:''}${valid?`<h3>Preview</h3><p class="small muted">Preview uses your current data.</p><div class="dashboard-merge-preview dashboard-module">${parts(m,{preview:true})}</div>`:''}${unavailable.length?`<details class="dashboard-merge-availability"><summary>Other widgets on this ${owner}</summary><ul>${unavailable.map(id=>`<li><strong>${esc(label(id))}</strong> — ${allowed.includes(id)?'unavailable for this merge':'requires its full layout'}</li>`).join('')}</ul></details>`:''}</div>`;
 }
 function resizeButton(unit,owner,active=true){
  if(window.WorkoutDashboard.allowedSizes(unit.id).length<2||unit.placement==='header')return '';
@@ -142,5 +123,45 @@ window.addEventListener('blur',cancelResize);document.addEventListener('visibili
 document.addEventListener('scroll',event=>{if(event.target.querySelector?.(':scope>.widget-resize-handle'))pinResize(event.target);},{capture:true,passive:true});
 new MutationObserver(()=>{for(const card of resizeCards)if(!card.isConnected){cornerObserver.unobserve(card);resizeCards.delete(card);}if(resizeGesture&&!resizeGesture.handle.isConnected)cancelResize();for(const card of settlements.keys())if(!card.isConnected||!card.querySelector(':scope>.widget-resize-handle'))clearSettlement(card);}).observe(document.documentElement,{childList:true,subtree:true});
 function sizePicker(m,profile=false){return `<p class="sheet-note">${esc(m.name)}</p><div class="widget-size-options" role="group" aria-label="Widget size">${(m.sizes||window.WorkoutDashboard.allowedSizes(m.widget)).map(size=>`<button type="button" class="secondary" data-action="${profile?'profile-widget-resize-set':'widget-resize-set'}" data-size="${size}" aria-pressed="${m.size===size}">${size[0].toUpperCase()+size.slice(1)}</button>`).join('')}</div>${m.error?`<p role="alert">${esc(m.error)}</p>`:''}`;}
-window.WorkoutWidgetEditor={controls,clear,pin,arrange,mergeForm,bindMergeSearch,resizeButton,sizePicker,registerResize:(key,owner)=>resizeOwners.set(key,owner),cancelResize};
+// Reflow plot coordinates into the allocated rectangle, keeping labels and points undistorted.
+// Keep the original geometry so repeated resize/layout passes never accumulate rounding error.
+const trendGeometry=new WeakMap();let trendObserver;
+function fitTrendChart(svg){
+ if(!svg.isConnected||!svg.clientWidth||!svg.clientHeight)return;
+ let original=trendGeometry.get(svg);
+ if(!original){
+  const ticks=[...svg.querySelectorAll('.exchart-grid,.focus-chart-grid')].map(el=>({el,y:Number(el.getAttribute('d').match(/M[\d.]+ ([\d.-]+)/)?.[1]),end:Number(el.getAttribute('d').split('H')[1])}));
+  if(!ticks.length)return;
+  original={top:Math.min(...ticks.map(t=>t.y)),bottom:Math.max(...ticks.map(t=>t.y)),height:svg.viewBox.baseVal.height,end:ticks[0].end,ticks,
+   labels:[...svg.querySelectorAll('text')].map(el=>({el,x:Number(el.getAttribute('x')),y:Number(el.getAttribute('y'))})),
+   points:[...svg.querySelectorAll('polyline')].map(el=>({el,values:[...el.points].map(p=>({x:p.x,y:p.y}))})),
+   circles:[...svg.querySelectorAll('circle')].map(el=>({el,x:Number(el.getAttribute('cx')),y:Number(el.getAttribute('cy'))}))};
+  trendGeometry.set(svg,original);
+ }
+ const width=svg.clientWidth,height=svg.clientHeight,labelStyle=getComputedStyle(svg.querySelector('text')),labelSize=labelStyle.display==='none'?0:parseFloat(labelStyle.fontSize)||12;
+ const tickLabels=original.labels.filter(p=>p.x>original.end),axisWidth=labelSize?Math.max(...tickLabels.map(p=>p.el.getComputedTextLength()),20):0;
+ const left=5,right=Math.max(left+20,width-axisWidth-9),top=Math.max(4,labelSize*.7),bottom=Math.max(top+20,height-labelSize-(labelSize?10:4));
+ const x=value=>left+(value-18)/(original.end-18)*(right-left),y=value=>top+(value-original.top)/(original.bottom-original.top||1)*(bottom-top);
+ svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+ for(const tick of original.ticks)tick.el.setAttribute('d',`M${left} ${y(tick.y)}H${right}`);
+ for(const line of original.points)line.el.setAttribute('points',line.values.map(p=>`${x(p.x)},${y(p.y)}`).join(' '));
+ for(const point of original.circles){point.el.setAttribute('cx',x(point.x));point.el.setAttribute('cy',y(point.y));}
+ for(const point of original.labels){
+  const axis=point.x>original.end;
+  point.el.setAttribute('x',axis?width-1:x(point.x));
+  point.el.setAttribute('y',axis?y(point.y-4)+labelSize*.35:height-3);
+ }
+}
+function layoutCharts(root){
+ const charts=[...root?.querySelectorAll('.focus-widget:is([data-widget-size=small],[data-widget-size=medium]) :is(.exercise-specific-chart,.focus-weight-chart)')||[]];
+ for(const chart of charts)fitTrendChart(chart);
+ return charts;
+}
+function syncCharts(){
+ trendObserver?.disconnect();
+ const charts=[...layoutCharts(document.querySelector('#app')),...layoutCharts(document.querySelector('#modal-root'))];
+ if(!trendObserver&&typeof ResizeObserver!=='undefined')trendObserver=new ResizeObserver(entries=>{for(const entry of entries)fitTrendChart(entry.target);});
+ for(const chart of charts)trendObserver?.observe(chart);
+}
+window.WorkoutWidgetEditor={syncCharts,layoutCharts,controls,clear,pin,arrange,resizeButton,sizePicker,registerResize:(key,owner)=>resizeOwners.set(key,owner),cancelResize};
 })();

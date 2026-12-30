@@ -63,11 +63,11 @@ const {chromium}=require('playwright');
   const cornerLayouts=[];
   for(const scheme of ['light','dark'])for(const width of [320,390,430,960]){
    await p.setViewportSize({width,height:844});await p.evaluate(scheme=>{const prefs=WorkoutPreferences.get();localStorage.setItem('workout.settings',JSON.stringify({...prefs,scheme,textSize:120}));},scheme);await p.reload();await ready();
-   const bars=p.locator('#app .basic-inline-bars'),value=p.locator('#app .exchart-value');
-   const crop=async locator=>{const clip=await locator.evaluate(el=>{const b=el.getBoundingClientRect(),nav=document.querySelector('.bottom-nav').getBoundingClientRect(),part=el.closest('.dashboard-merge-part').getBoundingClientRect();const x=Math.max(0,b.left),y=Math.max(0,b.top,part.top),right=Math.min(innerWidth,b.right),bottom=Math.min(nav.top,b.bottom,part.bottom-2);return right>x&&bottom>y?{x,y,width:right-x,height:bottom-y}:null;});return clip?{clip,pixels:await p.screenshot({clip})}:null;};
+   const bars=p.locator('#app .basic-volume-bars'),value=p.locator('#app .exchart-value');
+   const crop=async locator=>{const clip=await locator.evaluate(el=>{const b=el.getBoundingClientRect(),nav=document.querySelector('.bottom-nav').getBoundingClientRect(),part=el.closest('.dashboard-module').getBoundingClientRect();const x=Math.max(0,b.left),y=Math.max(0,b.top,part.top),right=Math.min(innerWidth,b.right),bottom=Math.min(nav.top,b.bottom,part.bottom-2);return right>x&&bottom>y?{x,y,width:right-x,height:bottom-y}:null;});return clip?{clip,pixels:await p.screenshot({clip})}:null;};
    const barPixels=await crop(bars),valuePixels=await crop(value);
    check(await transition());
-   assert.equal(await p.locator('#app .dashboard-inline-controls').count(),2);
+   assert.equal(await p.locator('#app .dashboard-inline-controls').count(),3);
    const corners=await p.locator('#app .dashboard-modules>.dashboard-module').evaluateAll(cards=>cards.map(card=>{
     const a=card.getBoundingClientRect(),tools=card.querySelector('.dashboard-inline-controls'),b=tools.getBoundingClientRect(),head=card.querySelector('.dashboard-arrange-heading'),h=head.getBoundingClientRect();
     return {inside:b.left>=a.left&&b.right<=a.right&&Math.abs(a.right-b.right-9)<2,top:Math.abs((b.top+b.bottom)/2-(h.top+h.bottom)/2)<2,hidden:[...card.querySelectorAll('[data-dashboard-corner-hidden]')].every(el=>el.inert&&getComputedStyle(el).visibility==='hidden'),targets:[...tools.querySelectorAll('button')].every(el=>el.getBoundingClientRect().width>=44&&el.getBoundingClientRect().height>=44)};
@@ -75,12 +75,12 @@ const {chromium}=require('playwright');
    assert.equal(await p.getByRole('button',{name:'Expand Lift progression',exact:true}).count(),0);
    for(const [name,snapshot] of [['muscle',barPixels],['value',valuePixels]])if(snapshot){const current=await p.screenshot({clip:snapshot.clip});if(!samePixels(current,snapshot.pixels)){fs.writeFileSync(out+'/'+name+'-before.png',snapshot.pixels);fs.writeFileSync(out+'/'+name+'-after.png',current);}assert(samePixels(current,snapshot.pixels),name+' must paint identically at '+width+'px '+scheme);}
    if(width===390)await p.screenshot({path:out+'/corner-'+scheme+'.png'});
-   check(await transition());assert(await p.getByRole('button',{name:'Expand Lift progression',exact:true}).isVisible());assert.equal(await p.locator('[data-dashboard-corner-hidden]').count(),0);
+   check(await transition());assert(await p.locator('[data-focus-widget=lift-progression] [data-focus-action=settings]').isVisible());assert.equal(await p.locator('[data-dashboard-corner-hidden]').count(),0);
    cornerLayouts.push({width,scheme,textSize:120});
   }
   await p.setViewportSize({width:390,height:844});await p.evaluate(async()=>{for(let i=0;i<20;i++){document.querySelector('#app [data-action=dashboard-edit]').click();await new Promise(r=>setTimeout(r,35));}});await p.waitForTimeout(1100);
   assert.equal(await p.locator('.dashboard-edit-ghost').count(),0);assert.equal(await p.locator('.training-toolbar').count(),1);assert.equal(await p.locator('.training-title-area').count(),1);assert.equal(await p.locator('#app .dashboard-inline-controls').count(),0);check(await transition());check(await transition());
-  const otherWidgets=['goal-progress','template-chooser','activity-calendar','muscle-distribution','weekly-workouts','core-overview','start-workout'];
+  const otherWidgets=['exercise-watchlist','template-chooser','activity-calendar','muscle-distribution','weekly-workouts','core-overview','start-workout'];
   for(const module of otherWidgets){
    await p.evaluate(module=>{const prefs=WorkoutPreferences.get(),modules=module==='start-workout'?[module]:['start-workout-pill',module];prefs.dashboard={...prefs.dashboard,modules,mergedWidgets:[]};localStorage.setItem('workout.settings',JSON.stringify(prefs));},module);await p.reload();await ready();
    check(await transition());assert(await p.locator('#app .dashboard-inline-controls').isVisible());

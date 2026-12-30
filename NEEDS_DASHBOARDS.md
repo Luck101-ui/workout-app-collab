@@ -24,7 +24,7 @@ The 24 new starter choices are available in New preset. They are not silently in
 | Body measurements | Selected circumference, latest entries and change; cm stored, cm/in displayed. Not measured fat loss or muscle gain. |
 | Effort profile | Separate RPE/RIR distributions over 7/30/90 days, optional exercise filter and rated/missing coverage. Completed non-warm-up sets only. |
 
-This week’s target, Exercise progress, Muscle volume against plan, Conditioning, Effort profile and Body measurements support the existing two-widget merge mechanism. All nine are Dashboard-only; they are excluded from Profile and shared-profile catalogues. Each has an explicit labelled sample preview, aliases, topic and help entry.
+All nine are Dashboard-only; they are excluded from Profile and shared-profile catalogues. Each has an explicit labelled sample preview, aliases, topic and help entry.
 
 ## Existing widget enhancements
 

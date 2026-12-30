@@ -121,7 +121,7 @@ test('manual navigation stays on its release document offline instead of receivi
  await assert.rejects(w.fetch('/releases/unavailable/manual.html',{mode:'navigate'}),/Offline/);
 });
 
-test('merged-widget renderer and stylesheet are installed for cache-independent offline use',async()=>{
+test('widget editor and chart stylesheet are installed for cache-independent offline use',async()=>{
  const w=worker();await w.lifecycle('install');
- for(const file of ['dashboard-merge.js','dashboard-merge.css']){assert(w.cacheData.get(CURRENT).has(PREFIX+file));assert.equal((await w.fetch(PREFIX+file)).source,'cache');}
+ for(const file of ['widget-editor.js','analytics/style.css']){assert(w.cacheData.get(CURRENT).has(PREFIX+file));assert.equal((await w.fetch(PREFIX+file)).source,'cache');}
 });

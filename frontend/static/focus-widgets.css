@@ -39,7 +39,7 @@
 .focus-day-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .focus-day-actions>button{flex:1 1 auto;min-height:44px}
 
-/* Individual trend tiles have their own layout, separate from merged cards. */
+/* Trend tiles lay out their charts within the selected size. */
 .focus-widget[data-widget-size]:where([data-focus-widget="lift-progression"],[data-focus-widget="bodyweight-trend"]):where(:not([data-widget-size="detail"])){height:100%;min-height:0;display:flex;flex-direction:column}
 .focus-widget[data-widget-size]>.focus-heading{flex:none}
 .focus-widget[data-widget-size]:where(:not([data-widget-size="detail"]))>.exercise-specific-analytics{flex:1;min-height:0}

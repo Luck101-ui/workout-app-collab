@@ -45,7 +45,7 @@ const {chromium}=require('playwright');
     await p.waitForFunction(()=>!document.documentElement.dataset.pageSlide);
     if(stationary==='old'){
      assert.equal(await p.locator('.preset-preview-name').innerText(),'My lifting layout');
-     assert.equal(await p.locator('.library-destination .dashboard-merged').count(),1);
+     assert.equal(await p.locator('.library-destination .dashboard-merged').count(),0);
     }
    }
    await p.emulateMedia({reducedMotion:'reduce'});

@@ -7,7 +7,7 @@ help: true
 ---
 # Record book
 
-Display up to three chosen exercise records. Each entry shows the exercise name, actual result and achievement date. Results update automatically when an eligible finished workout improves them. Tap a row to open its Records board with the same setups. Medium and merged views show two entries; Large or an expanded merged view shows up to three.
+Display up to three chosen exercise records. Each entry shows the exercise name, actual result and achievement date. Results update automatically when an eligible finished workout improves them. Tap a row to open its Records board with the same setups. Medium shows two entries and Large shows up to three.
 
 Empty slots use the same card size as your records. Tap a dashed Add record slot to open the exercise library. Choose an exercise and tap Use exercises to save its main record in that slot. Search and filters preserve the selection. Closing the picker cancels the change. A failed save keeps the selection for retry.
 

@@ -89,32 +89,21 @@
 .profile-calendar-next .icon{transform:rotate(180deg)}
 .profile-calendar [aria-disabled=true]{opacity:.35}
 
-/* Profile uses the same overlay editor and equal merge model as Dashboard. */
+/* Profile uses the same overlay editor as Dashboard. */
 .profile-widget{position:relative}
 .profile-widget-heading{min-height:44px}
 .profile-widgets>.dashboard-heading{min-height:44px;flex-wrap:nowrap;gap:4px}
 .profile-widgets>.dashboard-heading h2{min-width:0}
 .profile-widgets>.dashboard-heading .dashboard-heading-actions{flex:none;flex-wrap:nowrap;gap:0}
-.profile-merge-launcher[hidden]{display:block!important;visibility:hidden;pointer-events:none}
 .profile-widgets .dashboard-inline-controls{background:var(--surface)}
-.profile-merged{padding:0;border:0;background:transparent;grid-column:1 / -1}
-.profile-merge-parts{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;min-width:0}
-.profile-merge-part{min-width:0;min-height:0;display:flex;flex-direction:column;padding:14px;background:var(--surface);border-radius:var(--card-radius,12px)}
-.profile-merge-part>.profile-widget-heading{flex:none}
-.profile-merge-part>.profile-widget-body{min-height:0;flex:1;max-height:none}
-.profile-merged::after{content:"";position:absolute;inset:-2px;pointer-events:none;border:1px dashed transparent;border-radius:var(--card-radius,12px)}
-.profile-widgets.is-editing .profile-merged::after{border-color:var(--muted)}
-@media(min-width:760px){.profile-widget-grid>.profile-merged>.profile-merge-parts{height:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}}
 
 /* Each profile card keeps its chosen height, including beside taller cards. */
 .profile-page .profile-widget-grid{align-items:start}
 
-.profile-library-actions{justify-content:space-between;margin-bottom:8px}
 
 .profile-widget-grid>.profile-widget{height:var(--widget-height);min-height:0;display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin}
 .profile-widget-grid>.profile-widget>.profile-widget-heading{flex:none}
 .profile-widget-grid>.profile-widget>.profile-widget-body{flex:1;min-height:0;max-height:none}
-.profile-widget-grid>.profile-merged{display:block;overflow:hidden}
 
 .friend-profile-heading [data-friend-actions]{display:flex;flex-wrap:wrap;column-gap:16px}
 .friend-profile-heading>.profile-avatar-button{align-self:start}

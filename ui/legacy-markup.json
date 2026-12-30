@@ -90,24 +90,10 @@
     "path": "static/analytics/basic-ui.js",
     "reason": "Existing button in static/analytics/basic-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/analytics/basic-ui.js:button:980e5e32f4f56a95b7bf": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"text-button\" data-basic-open=\"main\">",
-    "path": "static/analytics/basic-ui.js",
-    "reason": "Existing button in static/analytics/basic-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/analytics/basic-ui.js:button:98676a4d97815cf6ceab": {
     "count": 1,
     "kind": "button",
     "markup": "<button type=\"button\" class=\"text-button basic-count-note\" data-basic-explain=\"${esc(key)}\">",
-    "path": "static/analytics/basic-ui.js",
-    "reason": "Existing button in static/analytics/basic-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/analytics/basic-ui.js:button:bf434a6b0a22ccd9df49": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"text-button basic-count-note\" data-basic-explain=\"main\">",
     "path": "static/analytics/basic-ui.js",
     "reason": "Existing button in static/analytics/basic-ui.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },

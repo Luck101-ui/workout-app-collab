@@ -43,9 +43,8 @@ Open the card online once to download the optional model; cached assets can then
 
 Start pill appears beside Training instead of in the card list. Adding it replaces Start Workout in the selected preset, closes the library and highlights the pill. Add Start Workout to switch back. Edit → Remove beside Start pill removes it. Header placement is fixed; card reordering does not move it.
 
-## Merge widgets
+## Previously paired widgets
 
-In Edit, open the widget library with the **plus** and choose **Merge** beside **Added only**. Search for two compatible widgets and review the preview before merging. The widgets can come directly from the library. Lift progression, Bodyweight, Muscle distribution, Workouts per week and Training totals are supported. The pair moves together; **Edit merge** adjusts the order and **Unmerge** restores separate cards. Each widget keeps its controls and an Expand action. New Strength + Weight loss presets start with Lift progression and Bodyweight merged. Existing saved layouts stay unchanged.
-
+Each widget now appears as a separate card in its saved position. Its settings and size carry over.
 
 Needs-based starters and nine additional widgets are available. Setup recommends complete layouts from goals, detail and your optional tracking choices. Existing saved presets remain available. See Dashboards after setup in the manual.

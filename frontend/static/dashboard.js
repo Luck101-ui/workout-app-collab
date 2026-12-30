@@ -38,22 +38,8 @@ const startingChoices=Object.freeze([
  {id:'weekly-workouts',name:'Workouts Per Week',description:'Follow your training frequency from week to week.',image:'setup-previews/weekly.svg'},
  {id:'template-chooser',name:'Choose a Template',description:'Pick a saved workout to start your session.',image:'setup-previews/templates.svg'}
 ].map(Object.freeze));
-// Compaction is a per-widget capability. Groups store identity and layout, never copied records.
-const compactWidgets=Object.freeze(['exercise-watchlist','conditioning','effort-profile','body-measurements','lift-progression','bodyweight-trend','muscle-distribution','muscle-volume-bars','weekly-workouts','core-overview']);
-// Shared composition model. Dashboard wraps it in presets; Profile owns one layout.
-function mergedWidgets(value,ids,allowed=compactWidgets){
- const used=new Set(),seen=new Set(),result=[];
- for(const group of Array.isArray(value)?value:[]){
-  if(!group||typeof group.id!=='string'||!/^merge-[a-zA-Z0-9_-]{1,100}$/.test(group.id)||seen.has(group.id)||!Array.isArray(group.widgets)||group.widgets.length!==2)continue;
-  if(group.widgets[0]===group.widgets[1]||group.widgets.some(id=>!allowed.includes(id)||!ids.includes(id)||used.has(id)))continue;
-  seen.add(group.id);group.widgets.forEach(id=>used.add(id));result.push({id:group.id,widgets:[...group.widgets],emphasis:'equal'});
- }
- return result;
-}
-function widgetUnits(ids,groups,definitions=modules,allowed=compactWidgets){
- groups=mergedWidgets(groups,ids,allowed);const seen=new Set(),result=[];
- for(const id of ids){const group=groups.find(g=>g.widgets.includes(id));if(group){if(!seen.has(group.id)){seen.add(group.id);result.push({...group,size:'large',name:group.widgets.map(id=>definitions.find(m=>m.id===id).name).join(' + '),merged:true});}}else result.push({...definitions.find(m=>m.id===id),widgets:[id],merged:false});}
- return result;
+function widgetUnits(ids,definitions=modules){
+ return ids.map(id=>({...definitions.find(w=>w.id===id),widgets:[id]}));
 }
 const sizeNames=Object.freeze(['small','medium','large']);
 const sizeHeights=Object.freeze({small:130,medium:270,large:410});
@@ -74,28 +60,15 @@ const sizePolicies=Object.freeze(Object.fromEntries(Object.entries({
 function allowedSizes(id,definitions=modules){const w=definitions.find(w=>w.id===id);return w?.placement==='header'?[]:sizePolicies[id]||sizeNames;}
 function widgetSize(id,sizes,definitions=modules){const w=definitions.find(w=>w.id===id),allowed=allowedSizes(id,definitions);return allowed.includes(sizes?.[id])?sizes[id]:allowed.includes(w?.size)?w.size:allowed.at(-1)||'large';}
 function widgetSizes(value,definitions=modules){return Object.fromEntries(Object.entries(value&&typeof value==='object'&&!Array.isArray(value)?value:{}).filter(([id,size])=>definitions.some(w=>w.id===id&&w.placement!=='header')&&sizeNames.includes(size)).map(([id,size])=>[id,widgetSize(id,{[id]:size},definitions)]));}
-function sizedUnits(units,sizes,definitions=modules){return units.map(w=>({...w,size:w.merged?'large':widgetSize(w.id,sizes,definitions)}));}
-function dashboardUnits(value){return sizedUnits(widgetUnits(moduleOrder(value?.modules||[]),value?.mergedWidgets),value?.widgetSizes);}
-function resizeDashboard(value,id,size){const d=presets(value),unit=dashboardUnits(d).find(w=>w.id===id);if(!unit||unit.merged||unit.placement==='header'||!allowedSizes(id).includes(size))throw Error('This widget cannot be resized.');return presets({...d,widgetSizes:{...d.widgetSizes,[id]:size}});}
-function reorderLayout(value,order,{idsKey='modules',definitions=modules,allowed=compactWidgets}={}){
- const units=widgetUnits(value[idsKey],value.mergedWidgets,definitions,allowed);
+function sizedUnits(units,sizes,definitions=modules){return units.map(w=>({...w,size:widgetSize(w.id,sizes,definitions)}));}
+function dashboardUnits(value){return sizedUnits(widgetUnits(moduleOrder(value?.modules||[])),value?.widgetSizes);}
+function resizeDashboard(value,id,size){const d=presets(value),unit=dashboardUnits(d).find(w=>w.id===id);if(!unit||unit.placement==='header'||!allowedSizes(id).includes(size))throw Error('This widget cannot be resized.');return presets({...d,widgetSizes:{...d.widgetSizes,[id]:size}});}
+function reorderLayout(value,order,{idsKey='modules',definitions=modules}={}){
+ const units=widgetUnits(value[idsKey],definitions);
  if(order.length!==units.length||new Set(order).size!==units.length||order.some(id=>!units.some(u=>u.id===id)))throw Error('The widget layout changed. Try arranging it again.');
  return {...value,[idsKey]:order.flatMap(id=>units.find(u=>u.id===id).widgets)};
 }
-function mergeLayout(value,widgets,id,{idsKey='modules',allowed=compactWidgets,fromLibrary=false}={}){
- const placed=value[idsKey],groups=mergedWidgets(value.mergedWidgets,placed,allowed),existing=groups.find(g=>g.id===id);
- if(!Array.isArray(widgets)||widgets.length!==2||widgets[0]===widgets[1]||widgets.some(w=>!allowed.includes(w)||(!fromLibrary&&!placed.includes(w))))throw Error('Choose two different compatible widgets.');
- if(groups.some(g=>g.id!==id&&g.widgets.some(w=>widgets.includes(w))))throw Error('Unmerge these widgets before combining them again.');
- if(!/^merge-[a-zA-Z0-9_-]{1,100}$/.test(id))throw Error('Invalid merge layout.');
- if(existing&&existing.widgets.some(w=>!widgets.includes(w)))throw Error('Unmerge this card before changing its widgets.');
- const ids=fromLibrary?[...new Set([...placed,...widgets])]:placed;
- const position=Math.min(...widgets.map(w=>ids.indexOf(w))),rest=ids.filter(w=>!widgets.includes(w));rest.splice(position,0,...widgets);
- return {...value,[idsKey]:rest,mergedWidgets:groups.filter(g=>g.id!==id).concat({id,widgets:[...widgets],emphasis:'equal'})};
-}
-function unmergeLayout(value,id,options={}){const idsKey=options.idsKey||'modules',groups=mergedWidgets(value.mergedWidgets,value[idsKey],options.allowed||compactWidgets);if(!groups.some(g=>g.id===id))throw Error('This merged card is no longer available.');return {...value,[idsKey]:widgetUnits(value[idsKey],groups,options.definitions||modules,options.allowed||compactWidgets).flatMap(u=>u.widgets),mergedWidgets:groups.filter(g=>g.id!==id)};}
 function reorderDashboard(value,order){return presets(reorderLayout(presets(value),order));}
-function mergeDashboard(value,widgets,id,options){return presets(mergeLayout(presets(value),widgets,id,options));}
-function unmergeDashboard(value,id){return presets(unmergeLayout(presets(value),id));}
 const starterIds=Object.freeze(['start-workout','start-workout-pill']);
 function moduleOrder(ids){
  // Preserve an existing monthly card's position; otherwise replace the retired calendar in place.
@@ -115,7 +88,7 @@ function deferredPlacements(value){
 function layout(value){const base=defaults();if(!value||typeof value!=='object'||value.version!==1)return base;const deferredWidgets=deferredPlacements(value);return {version:1,modules:Array.isArray(value.modules)?moduleOrder(value.modules):base.modules,days:value.days===30?30:7,...(deferredWidgets.length?{deferredWidgets}:{})};}
 const copy=value=>JSON.parse(JSON.stringify(value));
 const settings=value=>value&&typeof value==='object'&&!Array.isArray(value)?copy(value):{};
-const snapshot=value=>{const base=layout(value);return {...base,mergedWidgets:mergedWidgets(value?.mergedWidgets,base.modules),widgetSettings:settings(value?.widgetSettings),widgetSizes:widgetSizes(value?.widgetSizes)};};
+const snapshot=value=>{const base=layout(value);return {...base,mergedWidgets:[],widgetSettings:settings(value?.widgetSettings),widgetSizes:widgetSizes(value?.widgetSizes)};};
 const cleanName=value=>typeof value==='string'?value.trim().slice(0,60):'';
 const freeze=value=>{for(const child of Object.values(value))if(child&&typeof child==='object')freeze(child);return Object.freeze(value);};
 const presetCategories=freeze([{id:'consistency',name:'Consistency'},{id:'conditioning',name:'Conditioning'},{id:'weight-gain',name:'Weight gain'},{id:'strength',name:'Strength'},{id:'hypertrophy',name:'Hypertrophy'},{id:'fat-loss',name:'Fat loss'},{id:'health',name:'Health'},{id:'custom',name:'Custom'}]);
@@ -165,11 +138,10 @@ function needsConfiguration(input={}){
  if(needs.trackWeight&&!ids.includes('bodyweight-trend'))ids.push('bodyweight-trend');
  if(needs.trackMeasurements)ids.push('body-measurements');
  ids=[...new Set(ids)];
- const pair=ids.includes('exercise-watchlist')&&ids.includes('bodyweight-trend')?['exercise-watchlist','bodyweight-trend']:ids.includes('exercise-watchlist')&&ids.includes('muscle-volume-bars')?['exercise-watchlist','muscle-volume-bars']:ids.includes('weekly-workouts')&&ids.includes('bodyweight-trend')?['weekly-workouts','bodyweight-trend']:[];
  const widgetSettings={'weekly-target':{mode:'count',target:needs.weeklyTarget,planId:needs.planId},'exercise-watchlist':{exerciseIds:needs.exerciseIds},'bodyweight-trend':{interval:7,range:'90',smooth:detail==='detailed'?'on':'off'},macros:{view:detail==='detailed'?'week':'day'},'effort-profile':{days:detail==='detailed'?30:7},basic:{days:detail==='detailed'?90:7,weeklyMax:7,libraryDefaults:true,mappingSource:'current',pins:[],layers:{}}};
  const name=needGoals.find(g=>g.id===primary).name+(secondary?' + '+needGoals.find(g=>g.id===secondary).name.toLowerCase():'')+' · '+({simple:'Light',some:'Standard',detailed:'Detailed'}[detail]);
  const reviewIds=['exercise-watchlist',...(primary==='hypertrophy'||secondary==='hypertrophy'?['muscle-volume-bars','muscle-estimated-sets']:['muscle-distribution']),'effort-profile',...(needs.trackMeasurements?['body-measurements']:[])];
- const layout={version:1,name,modules:ids,days:detail==='detailed'?30:7,widgetSettings,mergedWidgets:pair.length?[{id:'merge-needs-primary',widgets:pair,emphasis:'equal'}]:[]};
+ const layout={version:1,name,modules:ids,days:detail==='detailed'?30:7,widgetSettings,mergedWidgets:[]};
  return {...layout,needs,review:detail==='detailed'?{version:1,name:'Training review',modules:reviewIds,days:30,widgetSettings,mergedWidgets:[]}:null};
 }
 const needsStarters=needGoals.flatMap(goal=>['simple','some','detailed'].map(detail=>{const d=needsConfiguration({primary:goal.id,detail,structure:detail==='simple'?'spontaneous':'weekly'});return {...d,id:'needs-'+goal.id+'-'+detail,primaryFocus:goal.id==='review'?'custom':goal.id,name:d.name,description:'A '+detail+' starting layout for '+goal.name.toLowerCase()+'. Choose your own exercises, plan and targets in each widget.',needsStarter:true};}));
@@ -178,7 +150,7 @@ const starters=freeze([
  {id:'beginner',name:'Beginner',description:'Start or resume a workout and follow your training frequency and totals.',modules:['start-workout','activity-calendar','weekly-workouts','core-overview'],days:7,widgetSettings:{basic:{days:7,weeklyMax:7,libraryDefaults:true,mappingSource:'current',pins:[],layers:{}}}},
  {id:'experienced',name:'Experienced Lifter',description:'Keep your weekly consistency and muscle distribution in view. Open an exercise to review its performance charts and records.',modules:['start-workout','weekly-workouts','muscle-distribution'],days:30,widgetSettings:{basic:{days:30,weeklyMax:7,libraryDefaults:true,mappingSource:'current',pins:[],layers:{}}}},
  {id:'scientist',name:'Exercise Scientist',description:'Inspect training totals and muscle distribution. Muscle distribution uses a 90-day window, reviewed mappings and logged effort; estimates do not measure muscle growth or recovery.',modules:['core-overview','muscle-distribution'],days:30,widgetSettings:{basic:{days:90,weeklyMax:7,libraryDefaults:false,mappingSource:'current',pins:[],layers:{main:{effort:true}}}}}
- ,...[["strength","Strength",null],["strength-hypertrophy","Strength + Hypertrophy","muscle-distribution"],["strength-weight-loss","Strength + Fat loss","bodyweight-trend"],["strength-health","Strength + Health","monthly-workouts"]].map(([id,name,secondary])=>({...copy(focusBase),id,name,description:'A training-week preview and lift progression'+(secondary?' with '+({"muscle-distribution":'muscle distribution',"bodyweight-trend":'bodyweight tracking',"monthly-workouts":'completed workouts this month'}[secondary])+'.':'.'),modules:[...focusBase.modules,...(secondary?[secondary]:[])],...(id==='strength-weight-loss'?{mergedWidgets:[{id:'merge-strength-weight',widgets:['lift-progression','bodyweight-trend'],emphasis:'equal'}]}:{})}))
+ ,...[["strength","Strength",null],["strength-hypertrophy","Strength + Hypertrophy","muscle-distribution"],["strength-weight-loss","Strength + Fat loss","bodyweight-trend"],["strength-health","Strength + Health","monthly-workouts"]].map(([id,name,secondary])=>({...copy(focusBase),id,name,description:'A training-week preview and lift progression'+(secondary?' with '+({"muscle-distribution":'muscle distribution',"bodyweight-trend":'bodyweight tracking',"monthly-workouts":'completed workouts this month'}[secondary])+'.':'.'),modules:[...focusBase.modules,...(secondary?[secondary]:[])]}))
 ,...needsStarters
 ]);
 // Stable starter identity determines grouping; personal copies belong to Custom.
@@ -206,7 +178,7 @@ function createStarterPreset(value,key,id,name,archive={}){const starter=starter
 // Install once, retaining the selected preset and all user edits/deletions thereafter.
 function withStarterPresets(value,archive={}){let d=presets(value);const active=d.activePresetId;for(const starter of starters){if(starter.needsStarter)continue;if((focusStarters.includes(starter.id)?d.focusPresetsVersion:d.starterPresetsVersion)===1||d.presets.some(p=>p.starterId===starter.id))continue;let id='starter-'+starter.id,n=2;while(d.presets.some(p=>p.id===id))id='starter-'+starter.id+'-'+n++;d=createStarterPreset(d,starter.id,id,undefined,archive);}return {...selectPreset(d,active),starterPresetsVersion:1,focusPresetsVersion:1};}
 // Explicit, device-local review setup. Never called by startup or normalization.
-const reviewPresets=freeze([{"key":"review-01-planning","name":"Review 01 - Planning & starting","modules":["start-workout","training-week","template-chooser"],"mergedWidgets":[]},{"key":"review-02-performance","name":"Review 02 - Performance","modules":["exercise-watchlist","lift-progression","conditioning","effort-profile"],"mergedWidgets":[]},{"key":"review-03-consistency","name":"Review 03 - Consistency & goals","modules":["activity-calendar","weekly-workouts","monthly-workouts","core-overview"],"mergedWidgets":[]},{"key":"review-04-health","name":"Review 04 - Health & body","modules":["macros","bodyweight-trend","body-measurements"],"mergedWidgets":[]},{"key":"review-05-muscles","name":"Review 05 - Muscles & anatomy","modules":["muscle-volume-bars","muscle-distribution","muscle-visualiser","muscle-estimated-sets","muscle-recent-work"],"mergedWidgets":[]},{"key":"review-06-everyday","name":"Review 06 - Mixed everyday","modules":["start-workout-pill","exercise-watchlist","macros"],"mergedWidgets":[]},{"key":"review-07-merges","name":"Review 07 - Mixed merges","modules":["lift-progression","bodyweight-trend","conditioning","weekly-workouts","exercise-watchlist","muscle-volume-bars","effort-profile","muscle-distribution","body-measurements","core-overview"],"mergedWidgets":[{"id":"merge-review-lift-weight","widgets":["lift-progression","bodyweight-trend"],"emphasis":"equal"},{"id":"merge-review-conditioning-frequency","widgets":["conditioning","weekly-workouts"],"emphasis":"equal"},{"id":"merge-review-exercises-volume","widgets":["exercise-watchlist","muscle-volume-bars"],"emphasis":"equal"},{"id":"merge-review-effort-distribution","widgets":["effort-profile","muscle-distribution"],"emphasis":"equal"},{"id":"merge-review-measurements-totals","widgets":["body-measurements","core-overview"],"emphasis":"equal"}]}]);
+const reviewPresets=freeze([{"key":"review-01-planning","name":"Review 01 - Planning & starting","modules":["start-workout","training-week","template-chooser"],"mergedWidgets":[]},{"key":"review-02-performance","name":"Review 02 - Performance","modules":["exercise-watchlist","lift-progression","conditioning","effort-profile"],"mergedWidgets":[]},{"key":"review-03-consistency","name":"Review 03 - Consistency & goals","modules":["activity-calendar","weekly-workouts","monthly-workouts","core-overview"],"mergedWidgets":[]},{"key":"review-04-health","name":"Review 04 - Health & body","modules":["macros","bodyweight-trend","body-measurements"],"mergedWidgets":[]},{"key":"review-05-muscles","name":"Review 05 - Muscles & anatomy","modules":["muscle-volume-bars","muscle-distribution","muscle-visualiser","muscle-estimated-sets","muscle-recent-work"],"mergedWidgets":[]},{"key":"review-06-everyday","name":"Review 06 - Mixed everyday","modules":["start-workout-pill","exercise-watchlist","macros"],"mergedWidgets":[]},{"key":"review-07-merges","name":"Review 07 - Mixed tracking","modules":["lift-progression","bodyweight-trend","conditioning","weekly-workouts","exercise-watchlist","muscle-volume-bars","effort-profile","muscle-distribution","body-measurements","core-overview"],"mergedWidgets":[]}]);
 function reviewPresetPlan(value,{archive={}}={}){
  const before=presets(value);
  if(before.reviewPresetsVersion===1)throw Error('Widget review is already set up on this device. Removed widgets stay removed.');
@@ -221,15 +193,8 @@ function reviewPresetPlan(value,{archive={}}={}){
   let item=existing||{id,name:review.name,...snapshot({version:1,modules:[],days:7})};
   const previous=copy(item);
   for(const widget of review.modules)if(!item.modules.includes(widget))item={...item,modules:moduleOrder([...item.modules.filter(id=>!starterIds.includes(widget)||!starterIds.includes(id)),widget])};
-  for(const group of review.mergedWidgets){
-   const match=item.mergedWidgets.find(g=>group.widgets.every(w=>g.widgets.includes(w)));
-   if(match)continue;
-   if(item.mergedWidgets.some(g=>g.widgets.some(w=>group.widgets.includes(w))))throw Error('Unmerge the conflicting cards in '+review.name+' before setup. Your existing merges have been kept.');
-   let mergeId=group.id,n=2;while(item.mergedWidgets.some(g=>g.id===mergeId))mergeId=group.id+'-'+n++;
-   item=mergeLayout(item,group.widgets,mergeId);
-  }
   if(existing)d.presets[d.presets.indexOf(existing)]=item;else d.presets.push(item);
-  changes.push({id,name:item.name,created:!existing,added:item.modules.filter(id=>!previous.modules.includes(id)),removed:previous.modules.filter(id=>!item.modules.includes(id)),modules:[...item.modules],mergedWidgets:copy(item.mergedWidgets)});
+  changes.push({id,name:item.name,created:!existing,added:item.modules.filter(id=>!previous.modules.includes(id)),removed:previous.modules.filter(id=>!item.modules.includes(id)),modules:[...item.modules]});
  }
  // Align the active snapshot before normalization, which otherwise restores the old active layout.
  const first=d.presets.find(p=>p.id===changes[0].id);
@@ -244,7 +209,7 @@ function bulkPresets(value,ids,operation,{widgets:chosen=[],replacement='',archi
  if(operation==='delete'){
   items=before.presets.filter(p=>!selected.has(p.id));if(!items.length)throw Error('Keep at least one dashboard preset.');
   if(selected.has(activeId)){if(!items.some(p=>p.id===replacement))throw Error('Choose the dashboard to switch to.');activeId=replacement;}
-  for(const p of before.presets.filter(p=>selected.has(p.id)))changes.push({id:p.id,name:p.name,deleted:true,added:[],removed:[...p.modules],unmerged:p.mergedWidgets.length});
+  for(const p of before.presets.filter(p=>selected.has(p.id)))changes.push({id:p.id,name:p.name,deleted:true,added:[],removed:[...p.modules]});
  }else{
   if(!Array.isArray(chosen)||!chosen.length||new Set(chosen).size!==chosen.length||chosen.some(id=>!modules.some(w=>w.id===id)))throw Error('Choose available widgets.');
   if(operation==='add'&&chosen.some(id=>archive[id]))throw Error('Restore archived widgets before adding them.');
@@ -253,11 +218,11 @@ function bulkPresets(value,ids,operation,{widgets:chosen=[],replacement='',archi
    if(!selected.has(p.id))return p;
    let ids=[...p.modules];if(operation==='remove')ids=ids.filter(id=>!chosen.includes(id));else for(const id of [...chosen].reverse())if(!ids.includes(id))ids=withWidget(ids,id);
    const next={...p,...snapshot({...p,modules:ids})},added=next.modules.filter(id=>!p.modules.includes(id)),removed=p.modules.filter(id=>!next.modules.includes(id));
-   changes.push({id:p.id,name:p.name,added,removed,unmerged:p.mergedWidgets.length-next.mergedWidgets.length,deleted:false});return next;
+   changes.push({id:p.id,name:p.name,added,removed,deleted:false});return next;
   });
  }
  const active=items.find(p=>p.id===activeId),dashboard=presets({...before,...snapshot(active),presets:items,activePresetId:activeId});
- return {dashboard,changes,affected:changes.filter(c=>c.deleted||c.added.length||c.removed.length||c.unmerged).length};
+ return {dashboard,changes,affected:changes.filter(c=>c.deleted||c.added.length||c.removed.length).length};
 }
 // Library collections describe the capability people browse; provider ownership still controls availability.
 const libraryGroups=Object.freeze([
@@ -309,5 +274,5 @@ const libraryOwner=module=>module.libraryFeature||module.feature;
 const offered=(module,p={})=>available(module)&&(!libraryOwner(module)||libraryPreferences(p.dashboardLibrary)[libraryOwner(module)]!==false);
 const librarySources=(p={})=>sources.filter(s=>!s.feature||libraryPreferences(p.dashboardLibrary)[s.feature]!==false);
 const libraryCatalogue=(source,p={})=>(source==='all'?modules:catalogue(source)).filter(m=>!m.legacy&&offered(m,p));
-window.WorkoutDashboard=Object.freeze({initialConfiguration,setupGoals,muscleFocuses,sizeNames,allowedSizes,sizeHeights,fitHeights,widgetSizes,widgetSize,sizedUnits,resizeDashboard,reviewPresets,reviewPresetPlan,bulkPresets,libraryGroups,libraryGroup,detailLevels,hasDetail,widgetDetail,needsConfiguration,needGoals,widgetUnits,reorderLayout,mergeLayout,unmergeLayout,compactWidgets,mergedWidgets,dashboardUnits,reorderDashboard,mergeDashboard,unmergeDashboard,withWidget,libraryDefaults,libraryPreferences,libraryOwner,offered,librarySources,libraryCatalogue,modules,deferredModules,retiredModules,startingChoices,widgets,widgetSource,widgetLayouts,defaults,normalize,presets,selectPreset,createPreset,renamePreset,deletePreset,presetCategories,presetCategory,starters,starterName,createStarterPreset,withStarterPresets,available,navigation,sources,catalogue});
+window.WorkoutDashboard=Object.freeze({initialConfiguration,setupGoals,muscleFocuses,sizeNames,allowedSizes,sizeHeights,fitHeights,widgetSizes,widgetSize,sizedUnits,resizeDashboard,reviewPresets,reviewPresetPlan,bulkPresets,libraryGroups,libraryGroup,detailLevels,hasDetail,widgetDetail,needsConfiguration,needGoals,widgetUnits,reorderLayout,dashboardUnits,reorderDashboard,withWidget,libraryDefaults,libraryPreferences,libraryOwner,offered,librarySources,libraryCatalogue,modules,deferredModules,retiredModules,startingChoices,widgets,widgetSource,widgetLayouts,defaults,normalize,presets,selectPreset,createPreset,renamePreset,deletePreset,presetCategories,presetCategory,starters,starterName,createStarterPreset,withStarterPresets,available,navigation,sources,catalogue});
 })();

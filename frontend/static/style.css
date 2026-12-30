@@ -1021,7 +1021,6 @@ body:has(.training-screen>.anatomy-workspace){overflow:hidden;overscroll-behavio
 .preset-thumb-unit i{flex:1;background:var(--muted);opacity:.55;border-radius:1px}
 .preset-thumb-unit.is-header{flex:none;height:5px;width:45%;align-self:flex-end;background:var(--blue);padding:0}
 .preset-thumb-unit.is-header i{display:none}
-.preset-thumb-unit.is-merged{flex:2;flex-direction:column;background:var(--blue-soft)}
 .preset-thumb-overflow{font-size:10px;line-height:8px;text-align:center;color:var(--muted)}
 .preset-thumb-empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted)}
 .preset-summary{display:grid;gap:3px;min-width:0}
@@ -1412,7 +1411,6 @@ html[data-reduced-motion=true] .set-swipe>.set-row{transition:none}
 :is(.workout-dashboard,.profile-widgets,.analytics-widgets) .dashboard-module{position:relative}
 :is(.workout-dashboard,.profile-widgets,.analytics-widgets) .dashboard-inline-controls{position:absolute;z-index:5;top:8px;right:8px;left:auto;bottom:auto;transform:none;width:max-content;max-width:calc(100% - 16px);margin:0;padding:0;gap:0;flex-wrap:nowrap;min-height:44px;border:0;border-radius:10px;background:var(--deep);box-shadow:none}
 :is(.workout-dashboard,.profile-widgets,.analytics-widgets) .dashboard-inline-controls :is(.icon-button,.reorder-handle){flex:0 0 44px;width:44px;min-width:44px;height:44px;padding:0}
-:is(.workout-dashboard,.profile-widgets,.analytics-widgets) .dashboard-inline-controls .dashboard-merge-actions{flex:none;flex-wrap:nowrap;gap:0;margin:0}
 :is(.workout-dashboard,.profile-widgets,.analytics-widgets) [data-dashboard-corner-hidden]{visibility:hidden!important;pointer-events:none!important}
 :is(.workout-dashboard,.profile-widgets,.analytics-widgets) .dashboard-arrange-heading{height:var(--dashboard-heading-height);min-height:var(--dashboard-heading-height);flex-wrap:nowrap;box-sizing:border-box}
 :is(.workout-dashboard,.profile-widgets,.analytics-widgets) .dashboard-arrange-title{max-width:var(--dashboard-title-width);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex-shrink:0}

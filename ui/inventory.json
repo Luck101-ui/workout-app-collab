@@ -2705,25 +2705,23 @@
     },
     "basic-bar": {
       "definitions": [
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css"
       ]
     },
     "basic-bar-heading": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
         "static/style.css"
       ]
     },
@@ -2739,51 +2737,47 @@
     },
     "basic-bar-row": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
         "static/style.css"
       ]
     },
     "basic-bar-track": {
       "definitions": [
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css",
         "static/themes.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css",
         "static/themes.css"
       ]
     },
     "basic-bars": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
         "static/style.css"
       ]
     },
     "basic-card": {
       "definitions": [
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css",
         "static/widget-editor.js"
       ]
@@ -2890,47 +2884,47 @@
     },
     "basic-inline-bars": {
       "definitions": [
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css"
       ]
     },
     "basic-inline-highlight": {
       "definitions": [
-        "static/dashboard-merge.css"
+        "static/analytics/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css"
+        "static/analytics/style.css"
       ]
     },
     "basic-inline-labels": {
       "definitions": [
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css"
       ]
     },
     "basic-inline-row": {
       "definitions": [
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css"
       ]
     },
@@ -2965,16 +2959,6 @@
         "static/app.js",
         "static/style.css",
         "static/themes.css"
-      ]
-    },
-    "basic-merged-weekly": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.analytics",
-      "references": [
-        "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css"
       ]
     },
     "basic-method": {
@@ -3095,13 +3079,11 @@
     },
     "basic-scale-note": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
         "static/style.css"
       ]
     },
@@ -3136,13 +3118,11 @@
     },
     "basic-tools": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
         "static/style.css"
       ]
     },
@@ -3188,13 +3168,13 @@
     },
     "basic-volume-inline": {
       "definitions": [
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/themes.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/themes.css"
       ]
     },
@@ -3621,7 +3601,6 @@
     },
     "compact": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/style.css"
       ],
       "owner": "ui.utility",
@@ -3634,8 +3613,6 @@
         "static/anatomy/viewer.js",
         "static/app.js",
         "static/axo-bank.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
         "static/dashboard.js",
         "static/effort.css",
         "static/exercise-analytics.js",
@@ -3804,14 +3781,12 @@
     },
     "core-metrics": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/style.css",
         "static/themes.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css",
         "static/profile-widgets.js",
         "static/style.css",
         "static/themes.css"
@@ -3942,7 +3917,6 @@
       "owner": "ui.widget",
       "references": [
         "static/dashboard-presets.js",
-        "static/profile-widgets.js",
         "static/style.css"
       ]
     },
@@ -3960,15 +3934,14 @@
     },
     "dashboard-full-widget": {
       "definitions": [
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/needs-widgets.css",
         "static/themes.css"
       ],
       "owner": "ui.widget",
       "references": [
+        "static/analytics/style.css",
         "static/app.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
         "static/needs-widgets.css",
         "static/themes.css"
       ]
@@ -4012,128 +3985,8 @@
         "static/widget-editor.js"
       ]
     },
-    "dashboard-merge-actions": {
-      "definitions": [
-        "static/dashboard-merge.css",
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
-        "static/profile-widgets.js",
-        "static/style.css"
-      ]
-    },
-    "dashboard-merge-availability": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-merge.css",
-        "static/widget-editor.js"
-      ]
-    },
-    "dashboard-merge-expand": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js"
-      ]
-    },
-    "dashboard-merge-fields": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-merge.css",
-        "static/widget-editor.js"
-      ]
-    },
-    "dashboard-merge-footer": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
-        "static/profile-widgets.js"
-      ]
-    },
-    "dashboard-merge-form": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-merge.css",
-        "static/widget-editor.js"
-      ]
-    },
-    "dashboard-merge-muscle": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js"
-      ]
-    },
-    "dashboard-merge-part": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/app.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js"
-      ]
-    },
-    "dashboard-merge-parts": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js"
-      ]
-    },
-    "dashboard-merge-preview": {
-      "definitions": [
-        "static/dashboard-merge.css",
-        "static/themes.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-merge.css",
-        "static/themes.css",
-        "static/widget-editor.js"
-      ]
-    },
-    "dashboard-merged": {
-      "definitions": [
-        "static/dashboard-merge.css",
-        "static/themes.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/app.js",
-        "static/dashboard-merge.css",
-        "static/themes.css"
-      ]
-    },
     "dashboard-module": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/library-browser.css",
         "static/style.css",
         "static/themes.css"
@@ -4144,11 +3997,9 @@
         "static/analytics/core.js",
         "static/app.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
         "static/library-browser.css",
         "static/style.css",
-        "static/themes.css",
-        "static/widget-editor.js"
+        "static/themes.css"
       ]
     },
     "dashboard-module-actions": {
@@ -4163,14 +4014,14 @@
     },
     "dashboard-module-body": {
       "definitions": [
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css"
       ],
       "owner": "ui.widget",
       "references": [
+        "static/analytics/style.css",
         "static/app.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
         "static/style.css"
       ]
     },
@@ -4796,7 +4647,6 @@
     },
     "empty": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/manual.css",
         "static/style.css"
       ],
@@ -4811,7 +4661,6 @@
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/exercise-analytics.js",
@@ -4845,8 +4694,7 @@
         "static/store.js",
         "static/style.css",
         "static/train-together.js",
-        "static/weekly-review.js",
-        "static/widget-editor.js"
+        "static/weekly-review.js"
       ]
     },
     "empty-effort": {
@@ -5005,7 +4853,6 @@
         "static/axo-search/minilm-v1/search.js",
         "static/axo-voice/whisper-v1/transcribe.js",
         "static/contact-photos.js",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/flourish-studio.js",
         "static/focus-widgets.js",
@@ -5044,13 +4891,11 @@
     },
     "exchart-dot": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.css",
         "static/exercise-analytics.js",
         "static/focus-widgets.css",
         "static/style.css"
@@ -5106,9 +4951,9 @@
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.js",
         "static/exercise-analytics.js",
-        "static/style.css"
+        "static/style.css",
+        "static/widget-editor.js"
       ]
     },
     "exchart-hit": {
@@ -5144,13 +4989,11 @@
     },
     "exchart-value": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.css",
         "static/exercise-analytics.js",
         "static/focus-widgets.css",
         "static/style.css"
@@ -5158,13 +5001,11 @@
     },
     "exchart-values": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/app.js",
-        "static/dashboard-merge.css",
         "static/exercise-analytics.js",
         "static/style.css"
       ]
@@ -5466,13 +5307,11 @@
     },
     "exercise-specific-analytics": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/style.css"
       ],
       "owner": "ui.card",
       "references": [
-        "static/dashboard-merge.css",
         "static/exercise-analytics.js",
         "static/focus-widgets.css",
         "static/style.css"
@@ -5480,14 +5319,12 @@
     },
     "exercise-specific-card": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.card",
       "references": [
-        "static/dashboard-merge.css",
         "static/exercise-analytics.js",
         "static/focus-widgets.css",
         "static/groups.css",
@@ -5496,18 +5333,16 @@
     },
     "exercise-specific-chart": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/style.css"
       ],
       "owner": "ui.card",
       "references": [
         "static/app.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
         "static/exercise-analytics.js",
         "static/focus-widgets.css",
-        "static/style.css"
+        "static/style.css",
+        "static/widget-editor.js"
       ]
     },
     "exercise-title": {
@@ -5720,7 +5555,6 @@
     },
     "field": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/effort.css",
         "static/groups.css",
         "static/onboarding.css",
@@ -5740,8 +5574,6 @@
         "static/axo-language.js",
         "static/chat-viewport.js",
         "static/classification.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/disciplines.js",
         "static/effort.css",
@@ -5762,7 +5594,6 @@
         "static/onboarding.js",
         "static/planner-ui.js",
         "static/profile-ui.js",
-        "static/profile-widgets.js",
         "static/search-keyboard.js",
         "static/set-keypad.js",
         "static/setup-preview.js",
@@ -5771,7 +5602,6 @@
         "static/style.css",
         "static/tracking.js",
         "static/weekly-ui.js",
-        "static/widget-editor.js",
         "static/widget-inspector.js",
         "static/workout-jam.js"
       ]
@@ -5817,9 +5647,9 @@
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.js",
         "static/focus-widgets.css",
-        "static/focus-widgets.js"
+        "static/focus-widgets.js",
+        "static/widget-editor.js"
       ]
     },
     "focus-controls": {
@@ -5888,13 +5718,11 @@
     },
     "focus-heading": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/style.css",
@@ -5931,26 +5759,14 @@
     },
     "focus-lift-title": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/style.css"
-      ]
-    },
-    "focus-merge-log": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.analytics",
-      "references": [
-        "static/dashboard-merge.css",
-        "static/focus-widgets.js"
       ]
     },
     "focus-next-log": {
@@ -5964,12 +5780,10 @@
     },
     "focus-options": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css"
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/needs-widgets.js"
@@ -6001,24 +5815,20 @@
     },
     "focus-weigh-in": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css"
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/focus-widgets.js"
       ]
     },
     "focus-weigh-in-countdown": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css"
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/focus-widgets.js"
       ]
@@ -6035,12 +5845,10 @@
     },
     "focus-weigh-in-rule": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css"
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/focus-widgets.js"
       ]
@@ -6057,71 +5865,61 @@
     },
     "focus-weight-chart": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/app.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
         "static/focus-widgets.css",
         "static/focus-widgets.js",
-        "static/style.css"
+        "static/style.css",
+        "static/widget-editor.js"
       ]
     },
     "focus-weight-current": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css"
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/focus-widgets.js"
       ]
     },
     "focus-weight-summary": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css"
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/focus-widgets.js"
       ]
     },
     "focus-weight-values": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css"
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/focus-widgets.js"
       ]
     },
     "focus-widget": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/focus-widgets.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
         "static/app.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
         "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/nutrition-ui.js",
-        "static/style.css"
+        "static/style.css",
+        "static/widget-editor.js"
       ]
     },
     "focus-widget-settings": {
@@ -6731,8 +6529,7 @@
         "static/style.css",
         "static/themes.css",
         "static/tracking.js",
-        "static/weekly-review.js",
-        "static/widget-editor.js"
+        "static/weekly-review.js"
       ]
     },
     "full-height": {
@@ -7097,7 +6894,6 @@
         "static/ask-axo.css",
         "static/avatars.css",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
         "static/effort.css",
         "static/flourish-studio.css",
         "static/focus-widgets.css",
@@ -7952,7 +7748,6 @@
         "static/ask-axo.js",
         "static/axo-drawer.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/exercise-analytics.js",
@@ -8393,7 +8188,6 @@
         "static/axo-drawer.js",
         "static/axo-manual.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/exercise-collections.js",
@@ -8423,8 +8217,7 @@
         "static/sw.js",
         "static/themes.css",
         "static/train-together.js",
-        "static/weekly-ui.js",
-        "static/widget-editor.js"
+        "static/weekly-ui.js"
       ]
     },
     "icon-button": {
@@ -8441,7 +8234,6 @@
         "static/app.js",
         "static/ask-axo.css",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/exercise-analytics.js",
         "static/focus-widgets.js",
@@ -8758,7 +8550,6 @@
         "static/axo-search/engine-v2/search.js",
         "static/axo-search/minilm-v1/search.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard.js",
         "static/exercise-analytics.js",
         "static/exercise-identity.js",
@@ -8886,15 +8677,12 @@
     },
     "is-compact": {
       "definitions": [
-        "static/focus-widgets.css",
-        "static/needs-widgets.css"
+        "static/focus-widgets.css"
       ],
       "owner": "ui.utility",
       "references": [
         "static/exercise-analytics.js",
-        "static/focus-widgets.css",
-        "static/needs-widgets.css",
-        "static/record-book-ui.js"
+        "static/focus-widgets.css"
       ]
     },
     "is-current": {
@@ -8929,15 +8717,11 @@
     },
     "is-editing": {
       "definitions": [
-        "static/dashboard-merge.css",
-        "static/friend-profile.css",
         "static/style.css"
       ],
       "owner": "ui.utility",
       "references": [
         "static/app.js",
-        "static/dashboard-merge.css",
-        "static/friend-profile.css",
         "static/motion.js",
         "static/profile-ui.js",
         "static/profile-widgets.js",
@@ -9011,24 +8795,6 @@
       "references": [
         "static/dashboard-browser.js",
         "static/library-browser.css"
-      ]
-    },
-    "is-merged": {
-      "definitions": [
-        "static/dashboard-merge.css",
-        "static/needs-widgets.css",
-        "static/style.css"
-      ],
-      "owner": "ui.utility",
-      "references": [
-        "static/app.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
-        "static/dashboard-presets.js",
-        "static/focus-widgets.js",
-        "static/needs-widgets.css",
-        "static/needs-widgets.js",
-        "static/style.css"
       ]
     },
     "is-muscle": {
@@ -9258,7 +9024,6 @@
       "references": [
         "static/app.js",
         "static/axo-manual.js",
-        "static/dashboard-merge.css",
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/focus-widgets.css",
@@ -9314,7 +9079,6 @@
         "static/axo-replies.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/flourish-model.js",
@@ -10374,46 +10138,6 @@
         "static/manual.html"
       ]
     },
-    "merge-muscle-details": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.analytics",
-      "references": [
-        "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css"
-      ]
-    },
-    "merge-weekly-bars": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.analytics",
-      "references": [
-        "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css"
-      ]
-    },
-    "merge-weekly-column": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.analytics",
-      "references": [
-        "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css"
-      ]
-    },
-    "merge-weekly-range": {
-      "definitions": [
-        "static/dashboard-merge.css"
-      ],
-      "owner": "ui.analytics",
-      "references": [
-        "static/analytics/basic-ui.js",
-        "static/dashboard-merge.css"
-      ]
-    },
     "message-compose": {
       "definitions": [
         "static/groups.css",
@@ -10596,7 +10320,6 @@
       "owner": "ui.utility",
       "references": [
         "static/adaptive-ui.js",
-        "static/analytics/basic-ui.js",
         "static/analytics/ui.js",
         "static/app-icons.js",
         "static/app.js",
@@ -10614,11 +10337,9 @@
         "static/nutrition-ui.js",
         "static/onboarding.js",
         "static/profile-ui.js",
-        "static/record-book-ui.js",
         "static/setup-preview.js",
         "static/sharing.js",
-        "static/style.css",
-        "static/widget-editor.js"
+        "static/style.css"
       ]
     },
     "nav-highlight": {
@@ -10916,8 +10637,7 @@
         "static/setup.js",
         "static/style.css",
         "static/typewriter-fonts.css",
-        "static/weekly-ui.js",
-        "static/widget-editor.js"
+        "static/weekly-ui.js"
       ]
     },
     "nutrition-actions": {
@@ -11122,7 +10842,6 @@
         "static/classification.js",
         "static/contact-photos.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/exercise-details.js",
@@ -11169,7 +10888,6 @@
         "static/updates.js",
         "static/weekly-review.js",
         "static/weekly-ui.js",
-        "static/widget-editor.js",
         "static/workout-jam.js"
       ]
     },
@@ -11702,11 +11420,9 @@
         "static/axo-guide.js",
         "static/classification.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard.js",
         "static/flourish-studio.js",
         "static/flourishes.js",
-        "static/focus-widgets.css",
         "static/gestures.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
@@ -13593,11 +13309,9 @@
         "static/axo-guide.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/effort.css",
-        "static/exercise-analytics.js",
         "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/friend-profile.js",
@@ -13616,7 +13330,6 @@
         "static/planner-ui.js",
         "static/planner.css",
         "static/profile-ui.js",
-        "static/profile-widgets.js",
         "static/record-book-ui.js",
         "static/search-keyboard.js",
         "static/setup-application.js",
@@ -13855,61 +13568,6 @@
         "static/groups.css",
         "static/profile-ui.js",
         "static/style.css"
-      ]
-    },
-    "profile-library-actions": {
-      "definitions": [
-        "static/friend-profile.css",
-        "static/library-browser.css"
-      ],
-      "owner": "ui.social",
-      "references": [
-        "static/friend-profile.css",
-        "static/library-browser.css",
-        "static/profile-widgets.js"
-      ]
-    },
-    "profile-merge-launcher": {
-      "definitions": [
-        "static/friend-profile.css"
-      ],
-      "owner": "ui.social",
-      "references": [
-        "static/friend-profile.css"
-      ]
-    },
-    "profile-merge-part": {
-      "definitions": [
-        "static/friend-profile.css",
-        "static/themes.css"
-      ],
-      "owner": "ui.social",
-      "references": [
-        "static/friend-profile.css",
-        "static/profile-widgets.js",
-        "static/themes.css"
-      ]
-    },
-    "profile-merge-parts": {
-      "definitions": [
-        "static/friend-profile.css"
-      ],
-      "owner": "ui.social",
-      "references": [
-        "static/friend-profile.css",
-        "static/profile-widgets.js"
-      ]
-    },
-    "profile-merged": {
-      "definitions": [
-        "static/friend-profile.css",
-        "static/themes.css"
-      ],
-      "owner": "ui.social",
-      "references": [
-        "static/friend-profile.css",
-        "static/profile-widgets.js",
-        "static/themes.css"
       ]
     },
     "profile-metric-grid": {
@@ -14318,16 +13976,6 @@
         "static/needs-widgets.css"
       ]
     },
-    "record-book-more": {
-      "definitions": [
-        "static/needs-widgets.css"
-      ],
-      "owner": "ui.analytics",
-      "references": [
-        "static/needs-widgets.css",
-        "static/record-book-ui.js"
-      ]
-    },
     "record-book-name": {
       "definitions": [
         "static/needs-widgets.css"
@@ -14655,7 +14303,6 @@
         "static/classification.js",
         "static/contact-photos.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/exercise-details.js",
         "static/exercise-identity.js",
@@ -14788,8 +14435,7 @@
         "static/sharing.js",
         "static/style.css",
         "static/themes.css",
-        "static/weekly-ui.js",
-        "static/widget-editor.js"
+        "static/weekly-ui.js"
       ]
     },
     "search-keyboard": {
@@ -14822,10 +14468,8 @@
         "static/axo-drawer.js",
         "static/axo-guide.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
-        "static/exercise-analytics.js",
         "static/flourish-studio.js",
         "static/focus-widgets.js",
         "static/friend-presence.js",
@@ -14938,6 +14582,7 @@
         "static/exercise-details.js",
         "static/exercise-records.js",
         "static/flourish-studio.js",
+        "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/friend-presence.js",
         "static/friend-profile.css",
@@ -14970,8 +14615,7 @@
         "static/themes.css",
         "static/time-periods.js",
         "static/train-together.js",
-        "static/weekly-ui.js",
-        "static/widget-editor.js"
+        "static/weekly-ui.js"
       ]
     },
     "set-check": {
@@ -15643,8 +15287,7 @@
         "static/library-browser.js",
         "static/sharing.js",
         "static/style.css",
-        "static/themes.css",
-        "static/widget-editor.js"
+        "static/themes.css"
       ]
     },
     "setup-adjustment": {
@@ -16331,7 +15974,6 @@
         "static/axo-drawer.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/effort.css",
         "static/flourish-studio.js",
@@ -16367,7 +16009,6 @@
         "static/train-together.js",
         "static/ui-components.js",
         "static/weekly-ui.js",
-        "static/widget-editor.js",
         "static/workout-jam.js"
       ]
     },
@@ -16626,8 +16267,6 @@
         "static/axo-guide.js",
         "static/classification.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/disciplines.js",
@@ -16657,7 +16296,6 @@
         "static/planner-ui.js",
         "static/planner.css",
         "static/profile-widgets.js",
-        "static/record-book-ui.js",
         "static/set-keypad.css",
         "static/set-keypad.js",
         "static/setup-preview.js",
@@ -17201,7 +16839,6 @@
         "static/app.js",
         "static/ask-axo.css",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/exercise-analytics.js",
         "static/exercise-records.js",
@@ -17702,7 +17339,6 @@
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
         "static/dashboard-presets.js",
         "static/effort.css",
         "static/exercise-analytics.js",
@@ -17750,7 +17386,7 @@
     },
     "volume": {
       "definitions": [
-        "static/dashboard-merge.css",
+        "static/analytics/style.css",
         "static/style.css"
       ],
       "owner": "ui.utility",
@@ -17758,6 +17394,7 @@
         "static/analytics/basic-ui.js",
         "static/analytics/basic.js",
         "static/analytics/progression.js",
+        "static/analytics/style.css",
         "static/analytics/ui.js",
         "static/anatomy-launcher.js",
         "static/anatomy-settings.js",
@@ -17770,7 +17407,6 @@
         "static/axo-guide.js",
         "static/classification.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
         "static/dashboard.js",
         "static/exercise-analytics.js",
         "static/exercise-records.js",
@@ -18429,17 +18065,6 @@
       "references": [
         "static/dashboard-browser.js",
         "static/library-browser.css"
-      ]
-    },
-    "widget-library-merge": {
-      "definitions": [
-        "static/library-browser.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/dashboard-merge.js",
-        "static/library-browser.css",
-        "static/profile-widgets.js"
       ]
     },
     "widget-library-meta": {
@@ -19458,7 +19083,6 @@
     },
     "workout-dashboard": {
       "definitions": [
-        "static/dashboard-merge.css",
         "static/library-browser.css",
         "static/needs-widgets.css",
         "static/style.css",
@@ -19468,7 +19092,6 @@
       "references": [
         "static/app.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
         "static/focus-widgets.js",
         "static/library-browser.css",
         "static/needs-widgets.css",
@@ -19620,7 +19243,7 @@
   },
   "components": {
     "ui.analytics": {
-      "classCount": 195,
+      "classCount": 188,
       "classes": [],
       "consumers": [
         "static/adaptive-ui.js",
@@ -19634,8 +19257,6 @@
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
         "static/dashboard.js",
         "static/exercise-analytics.js",
         "static/exercise-records.js",
@@ -19771,7 +19392,6 @@
         "static/axo-guide.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/effort.css",
@@ -19865,8 +19485,6 @@
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
         "static/dashboard.js",
         "static/exercise-analytics.js",
         "static/exercise-records.js",
@@ -19895,7 +19513,8 @@
         "static/subscriptions.js",
         "static/sw.js",
         "static/themes.css",
-        "static/train-together.js"
+        "static/train-together.js",
+        "static/widget-editor.js"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified.",
       "id": "ui.card",
@@ -19953,8 +19572,6 @@
         "static/chat-viewport.js",
         "static/classification.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/disciplines.js",
@@ -19982,7 +19599,6 @@
         "static/onboarding.js",
         "static/planner-ui.js",
         "static/profile-ui.js",
-        "static/profile-widgets.js",
         "static/search-keyboard.js",
         "static/set-keypad.js",
         "static/setup-preview.js",
@@ -19993,7 +19609,6 @@
         "static/tracking.js",
         "static/train-together.js",
         "static/weekly-ui.js",
-        "static/widget-editor.js",
         "static/widget-inspector.js",
         "static/workout-jam.js"
       ],
@@ -20171,7 +19786,6 @@
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
         "static/dashboard.js",
         "static/effort.css",
         "static/exercise-analytics.js",
@@ -20430,7 +20044,6 @@
         "static/chat-viewport.js",
         "static/classification.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/disciplines.js",
         "static/effort.css",
@@ -20508,7 +20121,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 239,
+      "classCount": 234,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",
@@ -20573,7 +20186,7 @@
       ]
     },
     "ui.utility": {
-      "classCount": 134,
+      "classCount": 133,
       "classes": [
         "row",
         "stack",
@@ -20644,8 +20257,6 @@
         "static/classification.js",
         "static/contact-photos.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
         "static/disciplines.js",
@@ -20743,17 +20354,16 @@
       ]
     },
     "ui.widget": {
-      "classCount": 182,
+      "classCount": 170,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",
         "static/analytics/core.js",
+        "static/analytics/style.css",
         "static/anatomy/time-periods.js",
         "static/app.js",
         "static/axo-bank.js",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.css",
-        "static/dashboard-merge.js",
         "static/dashboard-presets.js",
         "static/exercise-analytics.js",
         "static/friend-profile.css",
@@ -20765,7 +20375,6 @@
         "static/needs-widgets.css",
         "static/nutrition.css",
         "static/planner.css",
-        "static/profile-widgets.js",
         "static/record-book-ui.js",
         "static/reorder.js",
         "static/style.css",
@@ -20787,7 +20396,6 @@
         "static/style.css",
         "static/library-browser.css",
         "static/dashboard-browser.js",
-        "static/dashboard-merge.js",
         "static/profile-widgets.js",
         "static/needs-widgets.js",
         "static/motion.css",
@@ -20812,8 +20420,8 @@
       ]
     }
   },
-  "legacyExceptions": 131,
-  "legacyMarkupCount": 147,
+  "legacyExceptions": 129,
+  "legacyMarkupCount": 145,
   "schemaVersion": 1,
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {
@@ -20864,7 +20472,6 @@
       "static/anatomy/viewer.css",
       "static/ask-axo.css",
       "static/avatars.css",
-      "static/dashboard-merge.css",
       "static/effort.css",
       "static/flourish-studio.css",
       "static/focus-widgets.css",
@@ -20997,7 +20604,6 @@
       "static/anatomy/viewer.css",
       "static/appearance.js",
       "static/ask-axo.css",
-      "static/dashboard-merge.css",
       "static/effort.css",
       "static/groups.css",
       "static/library-browser.css",
@@ -21055,13 +20661,13 @@
       "static/style.css"
     ],
     "--inline-fill": [
-      "static/dashboard-merge.css"
+      "static/analytics/style.css"
     ],
     "--inline-ink": [
-      "static/dashboard-merge.css"
+      "static/analytics/style.css"
     ],
     "--inline-track": [
-      "static/dashboard-merge.css",
+      "static/analytics/style.css",
       "static/themes.css"
     ],
     "--key-gap": [
@@ -21099,10 +20705,6 @@
     "--main-toolbar-height": [
       "static/style.css"
     ],
-    "--merge-radius": [
-      "static/dashboard-merge.css",
-      "static/themes.css"
-    ],
     "--modal-scrim": [
       "static/planner.css",
       "static/style.css",
@@ -21117,7 +20719,6 @@
       "static/anatomy/viewer.css",
       "static/ask-axo.css",
       "static/avatars.css",
-      "static/dashboard-merge.css",
       "static/effort.css",
       "static/flourish-studio.css",
       "static/focus-widgets.css",
@@ -21388,10 +20989,10 @@
     ],
     "--text": [
       "static/accounts.css",
+      "static/analytics/style.css",
       "static/anatomy/viewer.css",
       "static/ask-axo.css",
       "static/avatars.css",
-      "static/dashboard-merge.css",
       "static/effort.css",
       "static/flourish-studio.css",
       "static/focus-widgets.css",
@@ -21439,7 +21040,6 @@
     ],
     "--tile-chart-label-size": [
       "static/app.js",
-      "static/dashboard-merge.css",
       "static/focus-widgets.css",
       "static/style.css"
     ],
@@ -21451,7 +21051,7 @@
     ],
     "--volume-fill": [
       "static/analytics/basic-ui.js",
-      "static/dashboard-merge.css"
+      "static/analytics/style.css"
     ],
     "--vote": [
       "static/groups-ui.js",

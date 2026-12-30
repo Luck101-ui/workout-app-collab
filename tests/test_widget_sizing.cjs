@@ -7,9 +7,6 @@ test('size choices survive switching and duplication without modifying another p
  d=D.createPreset(d,'Copy','copy');d=D.resizeDashboard(d,'lift-progression','small');assert.equal(D.dashboardUnits(d).find(w=>w.id==='lift-progression').size,'small');d=D.selectPreset(d,'default');assert.equal(D.dashboardUnits(d).find(w=>w.id==='lift-progression').size,'medium');assert.equal(D.selectPreset(d,'copy').widgetSizes['lift-progression'],'small');
  assert.equal(D.createPreset(d,'Empty','empty',false).widgetSizes['lift-progression'],undefined);
 });
-test('merging fixes the pair at Large and unmerging restores the independent chosen sizes',()=>{
- let d=D.resizeDashboard(fixture(),'lift-progression','medium');d=D.resizeDashboard(d,'bodyweight-trend','small');const settings=JSON.stringify(d.widgetSettings);d=D.mergeDashboard(d,['lift-progression','bodyweight-trend'],'merge-pair');assert.equal(D.dashboardUnits(d).find(w=>w.id==='merge-pair').size,'large');assert.throws(()=>D.resizeDashboard(d,'merge-pair','small'));d=D.unmergeDashboard(d,'merge-pair');assert.equal(D.dashboardUnits(d).find(w=>w.id==='lift-progression').size,'medium');assert.equal(D.dashboardUnits(d).find(w=>w.id==='bodyweight-trend').size,'small');assert.equal(JSON.stringify(d.widgetSettings),settings);
-});
 test('invalid preferences cannot alter classes or resize absent, merged or header widgets',()=>{
  assert.deepEqual(plain(D.widgetSizes({'lift-progression':'bogus','weekly-workouts':'medium','unknown':'large','start-workout-pill':'small'})),{'weekly-workouts':'medium'});
  for(const [id,size] of [['unknown','small'],['start-workout-pill','large'],['lift-progression','bogus']])assert.throws(()=>D.resizeDashboard(fixture(),id,size));

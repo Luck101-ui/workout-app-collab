@@ -124,39 +124,21 @@ html[data-appearance-theme=axo][data-increase-contrast=true] :is(.dashboard-modu
 .theme-preview-switch[aria-checked=true] .theme-preview-track>span{transform:translateX(12px);background:var(--blue)}
 
 /* Light widget surfaces follow History: a bright card over the page canvas.
-   Scoped tokens keep nested controls quiet and merged content on bright surfaces. */
-html[data-color-scheme=light] :is(.workout-dashboard,.analytics-widgets,.profile-widgets,.profile-widget-browser,.dashboard-merge-preview,.dashboard-full-widget){
+   Scoped tokens keep nested controls quiet on bright widget surfaces. */
+html[data-color-scheme=light] :is(.workout-dashboard,.analytics-widgets,.profile-widgets,.profile-widget-browser,.dashboard-full-widget){
  --deep:var(--raised);
  --surface:color-mix(in srgb,var(--raised) 45%,var(--bg));
  --panel:var(--raised);
  --card:var(--raised);
 }
-html[data-color-scheme=light] :is(.workout-dashboard,.dashboard-merge-preview) .dashboard-module{background:var(--raised)}
-html[data-color-scheme=light] :is(.workout-dashboard,.dashboard-merge-preview,.dashboard-full-widget) .basic-bar-track{background:var(--surface)}
-html[data-color-scheme=light] :is(.workout-dashboard,.dashboard-merge-preview,.dashboard-full-widget) .basic-volume-inline{--inline-track:var(--surface)}
-
-/* Merged widgets use close spacing on the page canvas, with no enclosing surface. */
-html[data-color-scheme] .dashboard-module:is(.dashboard-merged,.dashboard-merge-preview){
- --merge-radius:var(--card-radius,18px);
- border-radius:var(--merge-radius);
- background:transparent;
- border:0;
- box-shadow:none;
- padding:0;
-}
-html[data-theme-collection=new] .dashboard-module:is(.dashboard-merged,.dashboard-merge-preview){
- --merge-radius:var(--theme-card-radius);
-}
-html[data-appearance-theme=axo][data-color-scheme] .dashboard-module:is(.dashboard-merged,.dashboard-merge-preview){
- background:transparent;
- box-shadow:none;
-}
+html[data-color-scheme=light] .workout-dashboard .dashboard-module{background:var(--raised)}
+html[data-color-scheme=light] :is(.workout-dashboard,.dashboard-full-widget) .basic-bar-track{background:var(--surface)}
+html[data-color-scheme=light] :is(.workout-dashboard,.dashboard-full-widget) .basic-volume-inline{--inline-track:var(--surface)}
 
 /* Widget surfaces share the Dashboard treatment across their owning sections. */
-html[data-color-scheme] :is(.workout-dashboard,.analytics-widgets) .dashboard-modules>.dashboard-module:not(.dashboard-merged),
-html[data-color-scheme] .profile-widget-grid>.profile-widget:not(.profile-merged),
-html[data-color-scheme] .profile-widget-browser .widget-preview-canvas>.profile-widget,
-html[data-color-scheme] .profile-merge-part{
+html[data-color-scheme] :is(.workout-dashboard,.analytics-widgets) .dashboard-modules>.dashboard-module,
+html[data-color-scheme] .profile-widget-grid>.profile-widget,
+html[data-color-scheme] .profile-widget-browser .widget-preview-canvas>.profile-widget{
  border:0;
  background:var(--deep);
  box-shadow:none;
@@ -179,8 +161,8 @@ html[data-theme-collection=new][data-color-scheme] :is(.history-card.history-men
 
 html[data-color-scheme] .analytics-widgets .basic-pinned{border:0;background:transparent}
 html[data-color-scheme] .profile-widgets .dashboard-inline-controls{background:var(--deep)}
-html[data-color-scheme] .profile-widget,html[data-color-scheme] .profile-merge-part{border-radius:var(--card-radius,18px)}
-html[data-theme-collection=new][data-color-scheme] :is(.profile-widget,.profile-merge-part){border-radius:var(--theme-card-radius)}
+html[data-color-scheme] .profile-widget{border-radius:var(--card-radius,18px)}
+html[data-theme-collection=new][data-color-scheme] .profile-widget{border-radius:var(--theme-card-radius)}
 
 /* Shared popup surfaces: quiet depth, one scrim, no decorative outlines. */
 html[data-color-scheme] :is(.sheet,.planner-modal,dialog,.alpha-dialog,#basic-chart-dialog,.anatomy-range-popover){border:0}

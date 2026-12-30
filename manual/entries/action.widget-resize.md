@@ -18,4 +18,4 @@ In Edit, resizable widgets show a curved grip at the bottom-right. Drag vertical
 
 Conditioning and Profile-only widgets retain their existing choices. The header Start pill keeps its header placement. Saved choices that are no longer supported fall back to the widget’s default supported size. Records, settings and preset identities remain intact.
 
-Sizes save for this placement and Dashboard preset. A failed save or changed layout keeps the previous saved choice. Reduce Motion skips the landing animation. Separate cards retain the shared 10px gaps and one/two/three-unit heights. Compatible merged pairs remain Large and keep their members’ individual supported sizes for unmerging. Longer content and unusually large text remain scrollable.
+Sizes save for this placement and Dashboard preset. A failed save or changed layout keeps the previous saved choice. Reduce Motion skips the landing animation. Separate cards retain the shared 10px gaps and one/two/three-unit heights. Longer content and unusually large text remain scrollable.

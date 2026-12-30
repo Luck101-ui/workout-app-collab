@@ -66,7 +66,7 @@ Profile keeps its interactive edge gesture. Bottom navigation and Social section
 
 Profile opens a single horizontal carousel with Workout calendar, Record book, Goals, Recent workouts, Training totals and Weekly plan. Reuse the shared carousel’s swipe, pointer and keyboard navigation. Keep the caption and action positions stable through scrolling. Each preview uses the placed Profile card with illustrative data, its actual size class, and a common scale. The preview area reserves enough space for the tallest card. Smaller cards retain their proportions. Drag the corner or tap it for supported sizes. During a corner drag, the shared editor dims the contents of the active card and keeps its grip, size label and proximity outline clear. Cancellation restores full contrast immediately. A completed drag restores it as soon as the height settles. Each gallery keeps these choices in its open sheet. Add uses the original placement size. The editor can resize the placed card. Fixed widgets have no resize control.
 
-The picker list is independent of the saved-layout catalogue so previously placed widgets and merged pairs can still render. Record book uses the active Dashboard preset’s record choices and is available on the owner’s Profile. Shared profiles retain their existing visibility rules.
+The picker list is independent of the saved-layout catalogue so previously placed widgets can still render. Record book uses the active Dashboard preset’s record choices and is available on the owner’s Profile. Shared profiles retain their existing visibility rules.
 
 ## Preview and check
 
@@ -119,7 +119,7 @@ Settings and large child pages use the shared `large-task-sheet` frame assigned 
 
 Settings remains one searchable sheet. Set Options stays one page. Features contains Dashboard, Templates, Basic Analytics and Muscle Visualizer; In development contains Adaptive Templates, Goals, Advanced Analytics and Programming. Developer is retained for tools. Keep stable preference/action IDs and existing enabled states; this regrouping does not add payment gates or change muscle mappings. Settings uses the shared tall-sheet contract above, with internal content scrolling.
 
-Dashboard Edit places Done at the left and Presets/plus at the right. Library Merge and Collections/Results back buttons use themed controls with 44px targets. The back button uses the registered `widget-library-back` namespace. Profile previews share placed-card theme surfaces. Both carousels omit the visible sample footer while retaining non-personal preview data and accessible sample descriptions.
+Dashboard Edit places Done at the left and Presets/plus at the right. Collections/Results back buttons use themed controls with 44px targets. The back button uses the registered `widget-library-back` namespace. Profile previews share placed-card theme surfaces. Both carousels omit the visible sample footer while retaining non-personal preview data and accessible sample descriptions.
 
 Anatomy previews use the existing attributed model snapshots with a flexible model stage, vertical camera-height cue, Interactive/Reset controls, and mode-specific selectors/scales. They are inert previews, not live calculations, and have no obsolete horizontal rotation strip.
 

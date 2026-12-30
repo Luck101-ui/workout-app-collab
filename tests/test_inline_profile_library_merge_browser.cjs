@@ -28,34 +28,8 @@ const {chromium,webkit}=require('playwright');
   await page.locator('[data-action=dashboard-edit]').click();
   assert.equal(await page.locator('.training-toolbar [data-merge-operation=open]').count(),0);
   await page.getByRole('button',{name:'Manage dashboard presets'}).click();await close();
-  const library=async scope=>{
-   const anchor=page.locator(`[data-action=${scope==='profile'?'profile-widget-add':'dashboard-add-widget'}]`);
-   assert.equal(await anchor.innerText(),'');assert.equal(await anchor.locator('svg').count(),1);
-   await anchor.click();const merge=modal.getByRole('button',{name:'Merge widgets',exact:true});
-   if(scope==='dashboard')assert(await merge.evaluate(el=>!!el.nextElementSibling?.querySelector('[data-widget-added]')));
-   await merge.click();
-  };
-  const pick=async(first,second)=>{
-   const search=modal.getByRole('searchbox',{name:'Search mergeable widgets'}),one=modal.getByLabel('First widget'),two=modal.getByLabel('Second widget');
-   await search.fill('no matching zz987');assert(await modal.getByText('No compatible widgets match your search.').isVisible());
-   await search.fill(first.query);await one.selectOption(first.id);
-   await search.fill(second.query);assert.equal(await one.inputValue(),first.id);await two.selectOption(second.id);
-   assert(await modal.locator('[data-merge-operation=save]').isEnabled());
-  };
-  const dash=()=>page.evaluate(()=>WorkoutPreferences.get().dashboard),profile=()=>page.evaluate(()=>WorkoutProfileWidgets.read());
-  const dashBefore=await dash(),profileBefore=await profile();
-  await library('dashboard');
-  await pick({query:'lift progression',id:'lift-progression'},{query:'bodyweight',id:'bodyweight-trend'});
-  assert.deepEqual(await dash(),dashBefore);
-  await modal.getByRole('button',{name:'Cancel'}).click();
-  assert.equal(await page.evaluate(()=>document.activeElement.id),'dashboard-library-merge');await close();
-  await library('dashboard');await pick({query:'lift progression',id:'lift-progression'},{query:'bodyweight',id:'bodyweight-trend'});
-  await modal.locator('[data-merge-operation=save]').click();await modal.getByRole('dialog').waitFor({state:'hidden'});
-  assert.deepEqual((await dash()).modules,[...dashBefore.modules,'lift-progression','bodyweight-trend']);
-  assert.deepEqual((await dash()).mergedWidgets[0].widgets,['lift-progression','bodyweight-trend']);
-  assert.deepEqual(await profile(),profileBefore);
-
   await page.locator('[data-action=dashboard-edit]').click();await page.locator('[data-action=profile-open]').click();
+  const profile=()=>page.evaluate(()=>WorkoutProfileWidgets.read()),profileBefore=await profile();
   const identity=page.locator('.profile-identity'),toolbar=page.getByRole('navigation',{name:'Profile navigation'});
   const editButton=toolbar.locator('[data-action=profile-edit]'),edit=()=>editButton.click();
   const nextAction=()=>editButton.evaluate(el=>el.nextElementSibling?.dataset.action);
@@ -82,7 +56,9 @@ const {chromium,webkit}=require('playwright');
   await identity.getByRole('textbox',{name:'Profile name',exact:true}).fill('Training profile');
   await identity.getByRole('textbox',{name:'Name, optional',exact:true}).fill('Test name');
   await page.locator('[data-action=profile-widget-add]').click();
+  assert.equal(await modal.getByRole('button',{name:'Merge widgets',exact:true}).count(),0);
   const track=modal.locator('[data-widget-gallery-track]'),slides=track.locator('[data-gallery-widget]');
+  await track.waitFor();
   assert.deepEqual(await slides.evaluateAll(items=>items.map(item=>item.dataset.galleryWidget)),[
    'activity-calendar','exercise-watchlist','profile-goals','recent-history','core-overview','profile-week'
   ]);
@@ -124,20 +100,13 @@ const {chromium,webkit}=require('playwright');
   await track.press('Home');
   assert(await modal.getByRole('button',{name:'Manage Workout calendar',exact:true}).isVisible());
   await close();
-  await library('profile');await pick({query:'record book',id:'exercise-watchlist'},{query:'training totals',id:'core-overview'});
-  assert.deepEqual((await profile()).widgets,profileBefore.widgets);
-  await modal.locator('[data-merge-operation=save]').click();await modal.getByRole('dialog').waitFor({state:'hidden'});
-  assert.deepEqual((await profile()).widgets,[...profileBefore.widgets,'exercise-watchlist','core-overview']);
   assert.equal(await identity.getByRole('textbox',{name:'Profile name',exact:true}).inputValue(),'Training profile');
   await page.screenshot({path:path.join(out,'profile-edit.png')});
   await edit();
   assert.equal(await identity.locator('h1').innerText(),'Training profile');
   assert.equal(await identity.locator('.profile-name p').innerText(),'Test name');
-  await page.locator('.profile-merge-parts').getByRole('button',{name:'Record book settings'}).click();
-  assert(await modal.getByRole('heading',{name:'Record book settings'}).isVisible());
-  await close();
   assert.equal(await records(),baseline);assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
-  const result={passed:true,profileGeometryLayouts:layouts,shadedUnderlinedFields:true,editButtonOrder:true,libraryMerges:['Dashboard','Profile'],cancelRestoredFocus:true,profileDraftSaved:true,recordsPreserved:true};
+  const result={passed:true,profileGeometryLayouts:layouts,shadedUnderlinedFields:true,editButtonOrder:true,profileDraftSaved:true,recordsPreserved:true};
   fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
  }finally{await browser?.close();server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
