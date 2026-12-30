@@ -972,3 +972,13 @@ Settings → Data & sync shows device and server totals for completed workouts, 
 Strict checks passed 631 JavaScript, 40 native and 341 Python tests without skips, using disposable PostgreSQL 17.12 and a synthetic Strong CSV of the reference size. Browser checks covered offline navigation, different histories with equal counts, account and network failures, late replies, local-only profiles, conflicts and deleted workout recovery. A real local HTTP session compared 18 completed workouts and read the verified backup report. Restoring a separate automatic archive preserved all 78 test sessions. Compose configuration, UI checks and Capacitor iOS asset preparation passed.
 
 Source checkpoint only. No live data, deployment, signing, iPhone installation or Apple distribution. Docker Engine, the Mac mini and a physical iPhone were unavailable for verification.
+
+## v419 · 31 December 2026 · Advanced data protection and alerts
+
+Source tag v419 follows v418. Core, worker and manual use `20261231-protection-2`. Guide contract 2 edition 8 and optional viewer `20261230-retire-context-viewer-1` continue. Native SQLite migrations through 008, web SQLite schema 8 and PostgreSQL 17 schema 3 are unchanged.
+
+Sync center compares completed exercise and set order, identifiers, type, completion, weight, repetitions, duration and distance. The authenticated comparison omits names and notes. A background pull keeps the device copy and warns when the same completed revision differs. Server and backup warnings use the existing sync indicator. Two opt-in Mac jobs independently write age-encrypted copies on a separate mounted volume and send success or failure signals to an external heartbeat monitor. The primary local archives and their retention are unchanged.
+
+Passed 631 JavaScript, 40 native and 346 Python tests without skips using isolated PostgreSQL 17.12, age 1.4.0 and a synthetic reference-size CSV. Browser coverage included 135 controls and 80 offline paths, same-version changes, backup failure and recovery, profile isolation and deleted workouts. Restoring a decrypted PostgreSQL archive reproduced 78 test sessions exactly. A local browser session verified 18 workouts with real SQL and a simulated external volume. Compose configuration, UI checks and Capacitor iOS asset preparation passed.
+
+Source checkpoint only. No live data, deployment, signed build, installation or distribution. The external notification transport and job registration were simulated. No real alert, account or external storage was configured. Docker Engine, the Mac mini, a separate physical drive and an iPhone remain unverified.

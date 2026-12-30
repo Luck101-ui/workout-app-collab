@@ -15,5 +15,7 @@ private/
 *.partial
 __pycache__/
 *.dump
+*.age
+*.agekey
 *.sql.gz
 .DS_Store

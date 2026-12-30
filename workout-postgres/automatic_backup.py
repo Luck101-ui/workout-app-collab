@@ -130,12 +130,18 @@ def publish_status(root, target, *, failed=False):
             report = {"state": "verified", "saved": int(archive.stat().st_mtime)}
         except (IndexError, ValueError, OSError):
             pass
-    report["checked"] = int(time.time())
-    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as tmp:
-        path = Path(tmp.name)
+    write_report(target, report)
+
+
+def write_report(target, report):
+    report = {**report, "checked": int(time.time())}
+    tmp = tempfile.NamedTemporaryFile(dir=target.parent, delete=False)
+    path = Path(tmp.name)
     try:
-        path.write_text(json.dumps(report), encoding="utf-8")
-        path.chmod(0o644)
+        with tmp:
+            tmp.write(json.dumps(report).encode("utf-8"))
+            tmp.flush()
+            os.fchmod(tmp.fileno(), 0o644)
         path.replace(target)
     finally:
         path.unlink(missing_ok=True)

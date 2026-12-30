@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261231-sync-center-3';
+const APP_RELEASE='20261231-protection-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -599,6 +599,11 @@ function focusSnapshot() { const el=document.activeElement; if (!el || !el.match
 function restoreFocus(snap) { if (!snap?.key) return; const el=$$('[data-focus], [id]').find(e => e.dataset.focus===snap.key || e.id===snap.key); if (!el) return; el.focus({preventScroll:true}); try { el.setSelectionRange(snap.start,snap.end); } catch {} }
 window.addEventListener('workout-linked',()=>{if(state.modal)state.modal.syncProbe=null;updateSync();if(state.modal)renderModal();});
 function syncUiEnabled() { return !window.WorkoutNative || prefs().syncEnabled; }
+function protectionWarning(){
+ const s=state.store;
+ if(!syncUiEnabled()||!s||window.WorkoutNative&&!window.WorkoutNative.syncConfigured?.())return '';
+ return s.divergent?.length?'Review workout differences':s.protectionAlert||'';
+}
 function syncDescription() {
  const s=state.store;if(!s)return 'Opening…';
  if(s.saveError)return 'Not saved · '+s.saveError;
@@ -609,10 +614,10 @@ function syncDescription() {
  if(s.pending)return `Saved on phone · ${s.pending} waiting to sync`;
  if(window.WorkoutNative&&!window.WorkoutNative.syncConfigured?.())return 'Saved on this phone';
  if(!s.online)return 'Offline · Saved on this phone';
- if(s.error)return 'Server unavailable · Using saved data';return 'Synced';
+ if(s.error)return 'Server unavailable · Using saved data';return protectionWarning()||'Synced';
 }
-function syncNeedsAttention() { const s=state.store;return !!(s?.saveError||s?.conflict||(syncUiEnabled()&&(s?.pending||s?.error||(!s?.online&&(!window.WorkoutNative||window.WorkoutNative.syncConfigured?.()))))); }
-function syncMarkup() { return button('sync-options',`${icon(state.store?.online?'cloud':'offline')}<span>${esc(syncDescription())}</span>`,'sync-line'+(state.store?.conflict?' problem':''),`data-sync-line ${syncNeedsAttention()?'':'hidden'}`); }
+function syncNeedsAttention() { const s=state.store;return !!(protectionWarning()||s?.saveError||s?.conflict||(syncUiEnabled()&&(s?.pending||s?.error||(!s?.online&&(!window.WorkoutNative||window.WorkoutNative.syncConfigured?.()))))); }
+function syncMarkup() { return button('sync-options',`${icon(state.store?.online?'cloud':'offline')}<span>${esc(syncDescription())}</span>`,'sync-line'+(state.store?.conflict||protectionWarning()?' problem':''),`data-sync-line ${syncNeedsAttention()?'':'hidden'}`); }
 function profileIndicator() { return iconButton('profile-open','profile','Profile'); }
 function mainHeaderActions() {
  if(window.WorkoutSetupApplication.focused(prefs())){
@@ -628,7 +633,7 @@ function updateSync() {
   warning.textContent=state.store?.error||'';
   warning.hidden=!!state.store?.saveError||!syncUiEnabled()||!state.store?.error;
  }
- $$('[data-sync-line]').forEach(el=>{el.innerHTML=`${icon(state.store?.online?'cloud':'offline')}<span>${esc(syncDescription())}</span>`;el.hidden=!syncNeedsAttention();el.classList.toggle('problem',!!state.store?.conflict);});
+ $$('[data-sync-line]').forEach(el=>{el.innerHTML=`${icon(state.store?.online?'cloud':'offline')}<span>${esc(syncDescription())}</span>`;el.hidden=!syncNeedsAttention();el.classList.toggle('problem',!!(state.store?.conflict||protectionWarning()));});
  $$('[data-sync-icon]').forEach(el=>{el.innerHTML=icon(state.store?.online?'cloud':'offline');el.setAttribute('aria-label',syncDescription());el.setAttribute('title',syncDescription());el.classList.toggle('attention',syncNeedsAttention());});
 }
 let editorOrigin=null;
@@ -1944,7 +1949,7 @@ function syncCenterStatus(){
  if(r.sqlite==='failed'||r.unique===false)return 'Check device';
  if(r.server!=='connected')return 'Check server';
  const count=state.store.sessions.filter(row=>row.status==='completed').length;
- return r.match===false||r.count!==count?'Review history':summary;
+ return r.match===false||r.count!==count?'Review history':r.warning||summary;
 }
 function syncCenterContent(probe){
  const s=state.store,r=probe.result||{},local=s.sessions.filter(row=>row.status==='completed').length;
@@ -1958,6 +1963,10 @@ function syncCenterContent(probe){
  if(backup.state==='verified'&&saved)copy=`Verified · ${saved}`;
  if(backup.state==='failed')copy='Backup failed';
  if(backup.state==='overdue')copy=saved?`Overdue · ${saved}`:'Overdue';
+ const external=r.external||{};
+ const externalTime=Number.isSafeInteger(external.saved)&&external.saved>0?syncTime(external.saved*1000):null;
+ const encrypted=external.state==='verified'&&externalTime?`Copied · ${externalTime}`:
+   ({off:'Not set up',failed:'Copy failed',overdue:'Overdue'})[external.state]||'Unknown';
  const messages=[];
  if(s.conflict)messages.push('Review the conflict before syncing again.');
  else if(s.pending)messages.push('Pending changes are only on this device.');
@@ -1967,12 +1976,25 @@ function syncCenterContent(probe){
  if(r.sqlite==='ok')messages.push('SQLite integrity and links passed.');
  if(r.unique===false)messages.push('A workout ID is missing or duplicated.');
  if(!s.pending&&!s.conflict&&!s.saveError&&r.unique&&r.sqlite!=='failed'){
-  if(r.match===true)messages.push('Completed workout IDs and versions match.');
+  if(r.match===true)messages.push(r.setsMatch?
+    'Completed workout IDs and versions match. Sets, weights, reps, time and distance match.':
+    'Completed workout IDs and versions match. Update the server to compare sets.');
   else if(r.match==null)messages.push('Local workout IDs are unique. Server comparison unavailable.');
  }
- if(!s.pending&&!s.conflict&&!s.saveError&&(r.match===false||r.count!=null&&local!==r.count))
+ const differences=r.differences||(deviceOnly?[]:s.divergent)||[];
+ if(differences.length){
+  const ids=new Set(differences);
+  const examples=s.sessions.filter(row=>ids.has(row.id)).slice(0,2).map(row=>`${row.name} (${String(row.started_at).slice(0,10)})`);
+  messages.push(`Set details differ in ${differences.length} workout${differences.length===1?'':'s'}. ${examples.join(', ')}. Export a backup before editing. Compare both copies on the original devices.`);
+ }
+ else if(!s.pending&&!s.conflict&&!s.saveError&&(r.match===false||r.count!=null&&local!==r.count))
   messages.push('Histories differ. Export a backup before syncing or resolving a conflict.');
- if(backup.state==='failed'||backup.state==='overdue')messages.push('Export a separate copy and check the backup service.');
+ if(backup.state==='failed'||backup.state==='overdue'||r.storage==='postgresql'&&backup.state==='unknown')
+  messages.push('Export a separate copy and check the backup service.');
+ if(['failed','unknown','overdue'].includes(external.state))
+  messages.push('Check the external drive and the encrypted copy job on the Mac.');
+ if(['unreachable','storage','error'].includes(r.server))
+  messages.push('Check the connection and server. Keep your local copy.');
  const detail=(label,value,warn=false)=>`<div><dt>${label}</dt><dd${warn?' class="red"':''}>${esc(String(value))}</dd></div>`;
  return `<div class="sync-totals">
   <div><strong>${local}</strong>On this device</div><div><strong>${r.count??'—'}</strong>On server</div>
@@ -1981,6 +2003,7 @@ function syncCenterContent(probe){
  ${detail('Last successful sync',syncTime(s.lastSyncAt))}
  ${detail('Server',server)}${detail('Database',storage,r.server==='storage')}
  ${detail('Server backup',copy,['failed','overdue'].includes(backup.state))}
+ ${r.storage==='postgresql'?detail('Encrypted copy',encrypted,['failed','overdue'].includes(external.state)):''}
  </dl>${messages.length?`<p>${esc(messages.join(' '))}</p>`:''}`;
 }
 // Each result belongs to one opening of the sheet. Ignore late responses

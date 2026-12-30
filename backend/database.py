@@ -1180,11 +1180,22 @@ class Database:
             result["history_imports"] = list_batches(con)
             return result
 
-    def completed_versions(self):
-        """Only the current workspace's completed history, without workout details."""
+    def completed_versions(self, *, sets=False):
+        """One workspace snapshot. Include only the requested comparison fields."""
         with self.transaction() as con:
-            rows = con.execute("SELECT id,version FROM sessions WHERE status='completed' ORDER BY id")
-            return [{"id": row[0], "version": row[1]} for row in rows]
+            fields = "id,version,snapshot" if sets else "id,version"
+            rows = con.execute(f"SELECT {fields} FROM sessions WHERE status='completed' ORDER BY id")
+            result = []
+            for row in rows:
+                item = {"id": row[0], "version": row[1]}
+                if sets:
+                    keys = ("id", "type", "weight", "reps", "duration", "distance", "completed")
+                    item["exercises"] = [
+                        {"id": ex["id"], "exercise_id": ex["exercise_id"],
+                         "sets": [{k: s.get(k) for k in keys} for s in ex["sets"]]}
+                        for ex in json.loads(row[2])["exercises"]]
+                result.append(item)
+            return result
 
     def health(self):
         with self.connect() as con:

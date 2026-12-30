@@ -79,7 +79,15 @@ class PostgresAPI(unittest.TestCase):
                 self.assertEqual(self.req(path, token, space), (200, {
                     'ok': True, 'storage': 'postgresql',
                     'completed': [{'id': 'probe-completed', 'version': 1}],
-                    'backup': {'state': 'verified', 'saved': now-30}}))
+                    'backup': {'state': 'verified', 'saved': now-30}, 'external': {'state': 'off'}}))
+                external = Path(tmp) / 'external.json'
+                external.write_text(json.dumps(dict(state='failed', checked=now, private='never')))
+                report = self.req('/api/state', token, space)[1]['protection']
+                self.assertEqual(report['external'], {'state':'failed'})
+                self.assertEqual(report['backup'], {'state':'verified','saved':now-30})
+                self.assertEqual(self.req(path, token, space)[1]['external'], report['external'])
+                self.assertNotIn('protection', self.req('/api/export', token, space)[1])
+                self.assertNotIn('external', self.req('/api/health')[1])
         self.assertNotIn('probe-completed', str(self.req(path, self.code)[1]))
 
     def test_catalogue_matches_web(self):

@@ -9,7 +9,7 @@
   let db, state = empty(), initialized = false, syncing = false, reachable = false, error = '', saveError = '', serial = Promise.resolve();
   // accounts.js scopes storage to the profile and generation. Never add
   // diagnostic metadata to workout snapshots, exports or the mutation queue.
-  let lastSyncAt = null;
+  let lastSyncAt = null, protectionAlert = '', divergent = [];
   const syncStampKey = () => 'workout.sync.last.' + (window.WorkoutNative ? window.WorkoutNative.workspace?.() || 'local' : 'web');
   const listeners = new Set();
   const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('workout-data') : null;
@@ -38,7 +38,7 @@
     return rows.filter(e=>!duplicate.includes(e) ||
       [s.sessions,s.templates,s.plans].some(list=>list.some(item=>item.exercises?.some(x=>x.exercise_id===e.id))));
   }
-  function getState() { return clone({...state, exercises:libraryExercises(state), deleted_library_ids:{template:state.templates.filter(x=>x.deleted).map(x=>x.id),weekly_plan:state.weekly_plans.filter(x=>x.deleted).map(x=>x.id)}, templates:state.templates.filter(x=>!x.deleted), weekly_plans:state.weekly_plans.filter(x=>!x.deleted), pending:state.outbox.length, lastSyncAt, online:reachable, syncing, error, saveError}); }
+  function getState() { return clone({...state, exercises:libraryExercises(state), deleted_library_ids:{template:state.templates.filter(x=>x.deleted).map(x=>x.id),weekly_plan:state.weekly_plans.filter(x=>x.deleted).map(x=>x.id)}, templates:state.templates.filter(x=>!x.deleted), weekly_plans:state.weekly_plans.filter(x=>!x.deleted), pending:state.outbox.length, lastSyncAt, protectionAlert, divergent, online:reachable, syncing, error, saveError}); }
   function transaction(change) {
     return new Promise((resolve,reject) => {
       const tx = db.transaction('state','readwrite'), store = tx.objectStore('state');
@@ -185,6 +185,33 @@
     if(saveError){saveError='';error='';emit();}
     sync();return result;
   }
+  // Compare ordered exercise and set identities without names or notes.
+  // Missing optional measurements and SQL null represent the same empty field.
+  function sameSets(a,b) {
+    const measurements=['weight','reps','duration','distance'];
+    if(!Array.isArray(a.exercises)||!Array.isArray(b.exercises)||a.exercises.length!==b.exercises.length)return false;
+    return a.exercises.every((x,i)=>{
+      const y=b.exercises[i];
+      if(!x?.id||!x.exercise_id||x.id!==y?.id||x.exercise_id!==y.exercise_id||
+         !Array.isArray(x.sets)||!Array.isArray(y.sets)||x.sets.length!==y.sets.length)return false;
+      return x.sets.every((s,j)=>{
+        const t=y.sets[j];
+        return !!s?.id&&s.id===t?.id&&!!s.type&&s.type===t.type&&
+          typeof s.completed==='boolean'&&s.completed===t.completed&&
+          measurements.every(k=>(s[k]??null)===(t[k]??null)&&(s[k]==null||Number.isFinite(s[k])));
+      });
+    });
+  }
+  function backupWarning(protection){
+    const {backup,external}=protection||{};
+    if(backup?.state==='failed')return 'Server backup failed';
+    if(backup?.state==='overdue')return 'Server backup overdue';
+    if(backup?.state==='unknown')return 'Server backup status unavailable';
+    if(external?.state==='failed')return 'Encrypted copy failed';
+    if(external?.state==='overdue')return 'Encrypted copy overdue';
+    if(external?.state==='unknown')return 'Encrypted copy status unavailable';
+    return '';
+  }
   // Diagnostics deliberately bypass request(): a probe must not change the
   // connection indicator, outbox, conflicts or time of the last successful sync.
   async function inspectSync(verify=false) {
@@ -209,7 +236,8 @@
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),12000);
     try {
-      const reply=await fetch('/api/sync-status',{cache:'no-store',signal:controller.signal});
+      const reply=await fetch('/api/sync-status',{cache:'no-store',signal:controller.signal,
+        headers:verify?{'X-Workout-Integrity':'sets-v1'}:{}});
       if(!reply.ok) {
         result.server=({401:'account',403:'account',409:'account',404:'legacy',503:'storage'})[reply.status]||'error';
         return result;
@@ -225,6 +253,8 @@
       result.storage=report.storage;
       result.count=versions.size;
       result.backup=report.backup;
+      result.external=report.external;
+      result.warning=report.storage==='postgresql'?backupWarning(report):'';
       if(verify) {
         const local=state.sessions.filter(row=>row.status==='completed');
         // Optimistic local edits can share the next version number with a
@@ -232,6 +262,13 @@
         result.match=!state.conflict && !state.outbox.length && !saveError &&
           result.unique && local.length===versions.size &&
           local.every(row=>versions.get(row.id)===row.version && versions.has(row.id));
+        if(result.match && report.integrity==='sets-v1'){
+          const records=new Map(rows.map(row=>[row.id,row]));
+          const changed=local.filter(row=>!sameSets(row,records.get(row.id)));
+          result.differences=changed.map(row=>row.id);
+          result.setsMatch=!changed.length;
+          result.match=result.setsMatch;
+        }
       }
       return result;
     } catch {
@@ -291,6 +328,7 @@
           });
         }
         const remote=await request('/api/state');
+        const differences=[];
         await transaction(s=>{
           for(const [kind,key] of Object.entries(lists)) {
             const protectedIds=new Set(s.outbox.filter(x=>x.kind===kind).map(x=>x.entity.id));
@@ -299,6 +337,15 @@
               ? new Set(window.WorkoutExerciseIdentity.missingAdditions([]).map(e=>e.id)) : null;
             for(const row of s[key]) {
               const synced=merged.get(row.id);
+              // A completed revision with two different sets of measurements
+              // must not silently replace the device copy on a background pull.
+              if(kind==='session' && row.status==='completed' && synced?.status==='completed' &&
+                 row.version>0 && row.version===synced.version && !protectedIds.has(row.id) &&
+                 !sameSets(row,synced)){
+                differences.push(row.id);
+                merged.set(row.id,row);
+                continue;
+              }
               if(protectedIds.has(row.id)||(row.version||0)>(synced?.version||0)||
                  (!synced && row.version==null && nativeSeeds?.has(row.id)))merged.set(row.id,row);
             }
@@ -312,7 +359,9 @@
           s.history_imports=[...batches.values()];
           s.initialized=true;
         });
-        if(!state.conflict && !state.outbox.length && !saveError) {
+        divergent=differences;
+        protectionAlert=backupWarning(remote.protection);
+        if(!state.conflict && !state.outbox.length && !saveError && !divergent.length) {
           lastSyncAt=Date.now();
           try { localStorage.setItem(syncStampKey(),String(lastSyncAt)); } catch {}
         }
