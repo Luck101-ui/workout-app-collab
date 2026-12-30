@@ -20,7 +20,7 @@ const {spawn}=require('node:child_process'),{once}=require('node:events'),{chrom
       await page.waitForFunction(()=>window.WorkoutStore?.getState().initialized&&navigator.serviceWorker.controller);
       await page.locator('.bottom-nav [data-tab=axo]').click();
     };
-    const input=page.getByRole('textbox',{name:'Ask Axo',exact:true});
+    const input=page.getByRole('textbox',{name:'Search the app guide',exact:true});
     const active=page.locator('[data-axo-guide]');
     const buttons=active.locator('[data-guide-results] button');
     const labels=()=>buttons.evaluateAll(els=>els.map(el=>el.getAttribute('aria-label')));
@@ -30,6 +30,11 @@ const {spawn}=require('node:child_process'),{once}=require('node:events'),{chrom
       await page.locator('.ask-answer').getByText(q,{exact:true}).last().waitFor({timeout:60000});
     };
     await page.goto(url);await enter();
+    await input.fill('I need help');await input.press('Enter');
+    await page.locator('[data-axo-guide]').getByText('Browse help topics',{exact:true}).waitFor();
+    assert.equal(await page.locator('[data-axo-guide] [data-guide-choices] button').count(),4);
+    await page.evaluate(()=>{localStorage.removeItem('workout.askAxo.v1');});
+    await page.reload();await enter();
     await ask('How do I change the weight for an exercise?');
     await buttons.first().waitFor();
     const names=await labels();

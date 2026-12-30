@@ -54,7 +54,7 @@ const {chromium} = require('playwright');
     await page.reload();
     await ready();
     await tab('axo');
-    const area=page.getByRole('textbox',{name:'Ask Axo',exact:true});
+    const area=page.getByRole('textbox',{name:'Search the app guide',exact:true});
     const say=async value=>{await area.fill(value);await area.press('Enter');};
     const panel=page.locator('.ask-drawer[open]');
     const closed=()=>panel.waitFor({state:'detached'});

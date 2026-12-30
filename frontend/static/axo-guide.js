@@ -188,23 +188,24 @@
   function view(node=root()){
     const {page,branch,group,id,facet}=node;
     const options=[], lines=[];
-    let title='What would you like help with?';
+    let title='Browse help topics';
     if(page==='results')return resultView(node);
     if(page==='referral'){
+      if(node.reason==='unknown')return {...view(root()),manualSearch:true};
       const reasons={
-        schedule:'Deciding how to fit training around your schedule belongs to Axo Pro. I can show you how to move a workout yourself.',
-        training:'Personal training recommendations belong to Axo Pro. Quick Help explains how to use the app.',
-        technique:'Exercise technique and personal training advice belong to Axo Pro. Quick Help explains how to use the app.',
-        review:'Personal workout reviews belong to Axo Pro. I can show you where to find your recorded sets.',
-        action:'Requests to make changes for you belong to Axo Pro. Quick Help can only show you the steps.',
-        unknown:'I couldn’t find instructions for that in Quick Help. You can search the manual or explore Axo Pro for help beyond the app guide.'
+        schedule:'Deciding how to fit training around your schedule belongs to Axo Pro. The guide includes steps for moving a workout.',
+        training:'Personal training recommendations belong to Axo Pro. Help Search covers app features and controls.',
+        technique:'Exercise technique and personal training advice belong to Axo Pro. Help Search covers app features and controls.',
+        review:'Personal workout reviews belong to Axo Pro. The guide shows where to find recorded sets.',
+        action:'Requests to make changes for you belong to Axo Pro. The guide provides steps you can follow.'
       };
-      title=node.reason==='unknown'?'That’s outside Quick Help':'That’s a question for Axo Pro';
-      lines.push(reasons[node.reason]||reasons.unknown);
-      if(node.reason==='training'&&node.help==='weekly-schedule')lines.push('I can show you how to set up a weekly plan yourself.');
+      if(!Object.hasOwn(reasons,node.reason))return {...view(root()),manualSearch:true};
+      title='Axo Pro';
+      lines.push(reasons[node.reason]);
+      if(node.reason==='training'&&node.help==='weekly-schedule')lines.push('The guide includes steps for setting up a weekly plan.');
       if(node.reason==='action'&&topic(node.help))lines.push('You can learn how to '+topic(node.help).title.toLowerCase()+'.');
       if(topic(node.help))options.push(button('Show me how',read(node.help,'how')));
-      return {title,lines,options,pro:true,manualSearch:node.reason==='unknown'};
+      return {title,lines,options,pro:true};
     }
     if(page==='exercise'){
       title='What would you like to do with this exercise?';
@@ -295,13 +296,13 @@
     }else if(page==='suggestions'||page==='search'){
       // Older saved searches can contain no topic IDs.
       if(!node.ids?.some(topic))return view(suggestions(''));
-      title=page==='suggestions'?'These guide topics may help':'Which one do you mean?';
+      title=page==='suggestions'?'Related help topics':'Which one do you mean?';
       if(page==='search' && node.ids.length===2){
         const pair=bank.clarifications.find(item=>item.ids.every(id=>node.ids.includes(id)));
         if(pair)title=pair.prompt;
       }
       for(const key of node.ids){const t=topic(key);if(t)options.push(button(t.title,read(key,node.answers?.[key]||facet)));}
-      if(page==='suggestions')lines.push('If none of these fit, search the manual. Personal guidance belongs to Axo Pro.');
+      if(page==='suggestions')lines.push('Search the full manual for more topics.');
       return {title,lines,options,manualSearch:page==='suggestions'};
     }else return view(root());
     return {title,lines,options};
@@ -525,7 +526,7 @@
   function resolve(text,current,inside=false){
     const q=normalize(text).replace(/\br i r\b/g,'rir').replace(/\br p e\b/g,'rpe');
     if(!q)return null;
-    if(['help me use the app','axo help','app help','all help topics'].includes(q))return root();
+    if(['help','i need help','help me','help me use the app','axo help','app help','all help topics','browse help topics'].includes(q))return root();
     for(const [branch,label] of Object.entries(branches))if(normalize(label)===q)return {page:'branch',branch};
     if(gettingStarted(q))return {page:'start'};
     if((current?.id==='add-widget'||/\bwidget\b/.test(q)) &&
@@ -710,7 +711,10 @@
   // survive a reload, and browsing does not add synthetic messages.
   function resultView(node){
     const options=node.items.map(({label,category},i)=>({label,category,index:i}));
-    if(node.pick==null)return {title:node.title,lines:[],options,results:true};
+    if(node.pick==null){
+      const oldHeading=['Is this what you’re looking for?','Which of these are you looking for?'].includes(node.title);
+      return {title:oldHeading?'Related help topics':node.title,lines:[],options,results:true};
+    }
     const item=node.items[node.pick];
     const page=item&&view(item.target);
     if(!page?.entry)return {title:'This result is no longer available',lines:[],options:[],detail:true};
@@ -814,8 +818,7 @@
       if(entry)add({page:'manual',entry,passage:true});
     }
     if(!items.length)return {page:'referral',reason:'unknown'};
-    const title=items.length===1?'Is this what you’re looking for?':
-      choices?.title||'Which of these are you looking for?';
+    const title=choices?.title||'Related help topics';
     return {page:'results',title,items};
   }
   async function search(text,current,hint){
@@ -845,8 +848,9 @@
     return page.options.find(item=>JSON.stringify(item.node)===value);
   }
   const reply=(node,prompt)=>{
-    const {title,lines,steps,prerequisite,summary}=view(node);
-    return {prompt,title,lines,steps,prerequisite,summary};
+    const {title,lines,steps,prerequisite,summary,entry}=view(node);
+    const article=entry && window.WorkoutManual?.entries.find(item=>item.id===entry)?.title;
+    return {prompt,title,lines,steps,prerequisite,summary,...(article&&article!==title?{article}:{})};
   };
   function turns(state){
     if(state.guideLog?.length)return state.guideLog;
@@ -900,7 +904,7 @@
     const backToResults=page?.detail?window.WorkoutUI.button({action:'ask-axo',variant:'text',
       attributes:'data-kind="result" data-value="list"',html:'<span aria-hidden="true">‹</span> Back to results'}):'';
     return '<div class="ask-answer"><span>'+esc(turn.prompt)+'</span></div>'+
-      '<section '+(page?'data-axo-guide':'data-guide-history')+'>'+backToResults+'<p data-guide-prompt>'+esc(turn.title)+'</p>'+
+      '<section '+(page?'data-axo-guide':'data-guide-history')+'>'+backToResults+(turn.article?'<small data-guide-source>'+esc(turn.article)+'</small>':'')+'<p data-guide-prompt>'+esc(turn.title)+'</p>'+
       (turn.summary?'<p>'+esc(turn.summary)+'</p>':'')+
       (turn.prerequisite?'<p>'+esc(turn.prerequisite)+'</p>':'')+
       (turn.steps?'<ol>'+turn.lines.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ol>':turn.lines.map(line=>'<p>'+esc(line)+'</p>').join(''))+(page?'<div data-guide-actions>'+actions+'</div>':'')+'</section>';
@@ -917,7 +921,8 @@
   }
   function latestMarkup(state){
     const node=currentNode(state), page=view(node), turn=turns(state).at(-1);
-    return turnMarkup(node.page==='suggestions'?{...turn,title:page.title,lines:page.lines}:turn,page,node.page!=='home',state.topic==='guide');
+    const browse=node.page==='home'||node.page==='suggestions'||(node.page==='referral'&&node.reason==='unknown')||page.results;
+    return turnMarkup(browse?{...turn,title:page.title,lines:page.lines}:turn,page,node.page!=='home',state.topic==='guide');
   }
   function transcript(state){
     return '<div data-guide-log>'+turns(state).slice(0,-1).map(t=>turnMarkup(t)).join('')+latestMarkup(state)+'</div>';
@@ -942,16 +947,11 @@
   }
   function play(log){
     const active=log.querySelector('[data-axo-guide]');
-    const actions=active.querySelector('[data-guide-actions]');
     if(!document.activeElement?.matches('textarea,input')){active.tabIndex=-1;active.focus({preventScroll:true});}
-    if(active.querySelector('[data-guide-results], [data-kind="result"]')){
-      const start=active.previousElementSibling.getBoundingClientRect().top;
-      const bottom=active.getBoundingClientRect().bottom;
-      const limit=active.closest('.ask-screen').querySelector('.ask-footer').getBoundingClientRect().top;
-      if(bottom>limit||start<0)window.scrollBy(0,Math.min(start-80,bottom-limit+12));
-      return;
-    }
-    window.WorkoutAxoReplies.write(log,[...active.querySelectorAll(':scope > p,:scope > ol')],[actions],actions.querySelectorAll('button, a'));
+    const start=active.previousElementSibling.getBoundingClientRect().top;
+    const bottom=active.getBoundingClientRect().bottom;
+    const limit=active.closest('.ask-screen').querySelector('.ask-footer').getBoundingClientRect().top;
+    if(bottom>limit||start<0)window.scrollBy(0,Math.min(start-80,bottom-limit+12));
   }
   window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,search,results,resultContext,selectResult,replaceResult,resolve,unresolved,semantic,suggestions,fallback,suggestedTurn,currentNode,refresh,root,edition:()=>bank.edition};
 })();

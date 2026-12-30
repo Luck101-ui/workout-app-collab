@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261230-axo-composer-1';
+const APP_RELEASE='20261230-axo-help-search-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -2078,7 +2078,7 @@ function exerciseDetail(m){const focused=window.WorkoutSetupApplication.focused(
 if(m.tab==='analytics'){content=window.WorkoutExerciseAnalytics.render(all('sessions'),{...e,id:m.id},m.analytics??={});}else if(m.tab==='history'){content=matching.length?matching.map(s=>{const entries=s.exercises.filter(v=>v.exercise_id===m.id);return `<div class="history-card"><div class="history-date">${esc(dateLabel(s.started_at))}</div><h3>${esc(s.name)}</h3>${entries.flatMap(ex=>ex.sets.filter(v=>v.completed).map(v=>({v,ex}))).map(({v,ex},i)=>`<div class="record-row">${historySetMarker(v,i)}<strong>${esc(formatSet(v,ex.measurement))}</strong></div>`).join('')}</div>`;}).join(''):'<div class="empty compact"><p>No completed sets yet.</p></div>';}else if(m.tab==='records'){const picker=detailSetupPicker(m);content=(picker?`<details class="exrecords-setups" ${m.recordsSetupsOpen?'open':''}><summary>${m.setupSelection===null||m.setupSelection===undefined?'All setups':m.setupSelection.length+' selected setup'+(m.setupSelection.length===1?'':'s')}</summary>${picker}</details>`:'')+(m.setupSelection?.length===0?'<p class="empty compact">Select at least one setup to view records.</p>':window.WorkoutExerciseRecords.render(matching,m.id,e.measurement,!!m.recordsHistory,m.setupSelection??null));}else{
  content=exerciseAbout(m,e);
  if(!state.editor&&prefs().axoEnabled&&state.tab==='exercises')content+=window.WorkoutUI.button({
-  action:'ask-axo',html:'Ask Axo',variant:'secondary',modifiers:['full'],
+  action:'ask-axo',html:'Search the app guide',variant:'secondary',modifiers:['full'],
   attributes:`data-kind="launch" data-id="${esc(m.id)}"`
  });
 }return sheet(exerciseName(e),`<div class="segmented exercise-detail-tabs" role="tablist" aria-label="Exercise details">${tabs.map(t=>button('detail-tab',t[0].toUpperCase()+t.slice(1),' '+(m.tab===t?'selected':''),`data-tab="${t}" role="tab" aria-selected="${m.tab===t}"`)).join('')}</div><div data-exercise-panel>${content}</div>`,'',true,entityById('exercise',m.id)?button('edit-exercise','Edit','text-button',`data-id="${esc(m.id)}"`):'');}

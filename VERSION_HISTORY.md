@@ -870,3 +870,11 @@ The Axo composer has an expanding text field and a separate row for suggestions,
 Source tag v406. Core, manual and worker use `20261230-axo-composer-1`. Optional viewer `20261230-retire-context-viewer-1` and guide contract 2 edition 6 are unchanged. The composer settings extend the local chat envelope. Older drafts default to Simple with Ask each time. Web schema 8, native schema 6, the API and pending sync queue remain compatible.
 
 Validation covered the web and UI gates, the two-row layout at 320, 390 and 768 pixels, both pickers, focus and dismissal, reload offline, Quick Help, local speech input, simulated keyboard geometry, subscription return and selecting older conversations. A synthetic upgrade from v405 kept an active set, a chat draft and an offline edit through sync. This source checkpoint precedes private web publication. The owner operations guide records deployment and backup verification. Physical iPhone acceptance is pending.
+
+## v407 · 30 December 2026 · Axo Help Search
+
+The local Axo mode is now called Help Search. Its search field opens existing guide instructions with an article title and immediately available navigation. A general request for help opens the topic browser. Unrecognized questions can reach the topic browser and full manual. The Axo figure, conversation history, dictation, drafts and Pro mode selector continue to use the shared composer.
+
+Source tag v407. Core, worker and manual use `20261230-axo-help-search-2`. Optional viewer `20261230-retire-context-viewer-1` and guide contract 2 edition 6 carry forward. The stored Simple mode identifier is compatible with existing profiles. Existing chat, web schema 8, native schema 6 and offline sync remain compatible.
+
+The web suite and ten affected browser suites passed, including search, guided results, voice input, mode selection and subscription navigation. A disposable offline upgrade from v406 retained the draft, active set and pending edit through sync. This source checkpoint precedes private web publication. The owner operations guide records publication and backup verification. Physical iPhone acceptance is pending.

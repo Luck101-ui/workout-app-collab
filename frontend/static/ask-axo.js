@@ -4,7 +4,7 @@
   const axoFace=`<svg class="icon axo-help-icon" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><g fill="#aa87ad" stroke="none"><path d="M7 11C4.6 10.8 3.5 9.2 2.9 8.1C2.2 6.7 .8 7.5 1.3 9.1C2.1 11.9 4.2 13.6 6.7 14ZM6.5 16C4.6 16.4 3.3 16 2 15.2C.6 14.3 .1 15.8 1.2 17C2.6 18.5 4.5 19.2 6.5 18.9ZM7 21C4.8 22.2 3.5 22.5 2 22.2C.5 21.9 .5 23.5 2 24.1C4.2 25 6.3 24 8 23Z"/><g transform="translate(36 0) scale(-1 1)"><path d="M7 11C4.6 10.8 3.5 9.2 2.9 8.1C2.2 6.7 .8 7.5 1.3 9.1C2.1 11.9 4.2 13.6 6.7 14ZM6.5 16C4.6 16.4 3.3 16 2 15.2C.6 14.3 .1 15.8 1.2 17C2.6 18.5 4.5 19.2 6.5 18.9ZM7 21C4.8 22.2 3.5 22.5 2 22.2C.5 21.9 .5 23.5 2 24.1C4.2 25 6.3 24 8 23Z"/></g></g><ellipse class="axo-face-fill" cx="18" cy="18" rx="12.4" ry="11.6" fill="#ddcce2" stroke="none"/><g fill="#332d36" stroke="none"><circle cx="13.6" cy="19" r="1.05"/><circle cx="22.4" cy="19" r="1.05"/><rect x="16.4" y="24" width="3.2" height="1.25" rx=".625"/></g><g class="axo-help-question" transform="translate(-1.15 6.8)"><circle cx="30.2" cy="6.2" r="5.6" fill="#79567f"/><path fill="#fff" d="M27.6 4.2c.2-1.5 1.2-2.3 2.7-2.3 1.6 0 2.7.9 2.7 2.3 0 1.1-.6 1.7-1.3 2.2-.6.4-.9.7-.9 1.4h-1.5c0-1.2.4-1.7 1.1-2.2.6-.4 1-.7 1-1.3 0-.5-.4-.9-1.1-.9-.6 0-1 .4-1.1 1Z"/><circle cx="30.05" cy="9.6" r=".85" fill="#fff"/></g></svg>`;
   const key = 'workout.askAxo.v1';
   const titles = {
-    guide: 'Help me use the app',
+    guide: 'Browse help topics',
     routine: 'Choose a routine for me',
     today: 'What should I do today?',
     exercise: 'Explain an exercise',
@@ -22,12 +22,12 @@
   const guide=window.WorkoutAxoGuide;
   let host, current, history = [], more = false, blankDraft='', draftTimer;
   let lastSaved, searchTurn=0;
-  const modes={simple:'Simple',assistant:'Assistant',coach:'Coach'};
+  const modes={simple:'Help Search',assistant:'Assistant',coach:'Coach'};
   const permissions={ask:'Ask each time',never:'Never share',allow:'Allow relevant data'};
   let mode='simple', permission='ask';
   const preview=()=>mode!=='simple';
-  const modeLabel=()=>preview()?'Axo Pro · '+modes[mode]:'Simple';
-  const placeholder=()=>preview()?'Draft for '+modes[mode]+'…':'Ask how to use the app…';
+  const modeLabel=()=>preview()?'Axo Pro · '+modes[mode]:modes.simple;
+  const placeholder=()=>preview()?'Draft for '+modes[mode]+'…':'Search the app guide…';
   const draft=()=>current?.draft||(!current?blankDraft:'');
   function init(adapter) {
     host = adapter;
@@ -150,11 +150,11 @@
     const details=[goals[t.goal],t.days && t.days+' days',t.equipment==='yes'?'Equipment available':t.equipment==='other'?'Other equipment':'',
       t.workout,t.exerciseId && displayName(host.data().exercises.find(e=>e.id===t.exerciseId)),t.term && language.terms[t.term]];
     return user(t.prompt||titles[t.topic])+details.filter(Boolean).map(value=>`<p>${host.esc(value)}</p>`).join('')+
-      '<p>This is an earlier conversation. Quick Help now explains how to use the app. Personal training guidance belongs to Axo Pro.</p>';
+      '<p>This is an earlier conversation. Help Search finds instructions in the app guide. Personal training guidance belongs to Axo Pro.</p>';
   }
   function conversation() {
     if(preview()&&(!current||current.topic==='draft'))return `<div class="ask-welcome">${axoFace}<h2>Axo Pro · ${modes[mode]}</h2><p>${mode==='coach'?'Goals, programs and workout adjustments.':'App guidance and settings.'}</p></div>`;
-    if(!current||current.topic==='draft')return `<div class="ask-welcome">${axoFace}<h2>Axo Quick Help</h2><p>Ask about a feature, setting or metric. Choose a result to see the steps.</p>${more?'':questionList()}</div>`;
+    if(!current||current.topic==='draft')return `<div class="ask-welcome">${axoFace}<h2>Help Search</h2><p>Find instructions and explanations in the app guide.</p>${more?'':questionList()}</div>`;
     const past=(current.past||[]).map(item=>user(item.question)+(item.answer?`<p>${host.esc(item.answer)}</p>`:'')).join('');
     let body;
     if(current.topic==='guide')body=guide.transcript(current);
@@ -174,7 +174,7 @@
       `aria-label="Choose Axo mode, current mode ${modeLabel()}" aria-haspopup="dialog" aria-expanded="false"`);
     const shield='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.8 20 6v5.3c0 4.5-2.9 7.8-8 10-5.1-2.2-8-5.5-8-10V6Z"/><path d="m8.8 11.7 2.1 2.1 4.3-4.4"/></svg>';
     const privacy=control('privacy',shield,'','icon',`aria-label="Axo data permissions, ${permissions[permission]}" aria-haspopup="dialog" aria-expanded="false"`);
-    const send=control('send',host.icon('up'),'','icon',`aria-label="Send message" ${draft().trim()&&!preview()?'':'disabled'}`);
+    const send=control('send',host.icon(preview()?'up':'search'),'','icon',`aria-label="${preview()?'Send message':'Search guide'}" ${draft().trim()&&!preview()?'':'disabled'}`);
     return `<div class="ask-footer">
       ${more?questionList(true):''}
       <div class="ask-completions" aria-live="polite">${draft()&&!more&&!preview()?completions(draft()):''}</div>
@@ -182,7 +182,7 @@
       <small role="status" data-guide-status></small>
       ${!current||current.topic==='draft'?window.WorkoutSubscriptions.feature('axo'):''}
       <div class="ask-composer">
-        <textarea rows="1" maxlength="600" enterkeyhint="send" aria-label="Ask Axo" data-focus="axo-input" placeholder="${placeholder()}">${host.esc(draft())}</textarea>
+        <textarea rows="1" maxlength="600" enterkeyhint="${preview()?'send':'search'}" aria-label="${preview()?'Ask Axo':'Search the app guide'}" data-focus="axo-input" placeholder="${placeholder()}">${host.esc(draft())}</textarea>
         ${preview()?'<small data-pro-preview role="status">Pro preview · Sending is unavailable</small>':''}
         <div class="ask-composer-tools">${toggle}${picker}${privacy}${microphone}${send}</div>
       </div>
@@ -270,7 +270,9 @@
     previous.querySelectorAll(':scope > :not(.ask-composer)').forEach(el=>el.remove());
     box.before(...[...replacement.children].slice(0,-1));
     area.placeholder=placeholder();
+    area.setAttribute('aria-label',replacement.querySelector('textarea').getAttribute('aria-label'));
     if(area.value!==draft())area.value=draft();
+    area.enterKeyHint=preview()?'send':'search';
     resize(area);
     if(controlsOnly)return;
     if(kind==='more'){
@@ -285,9 +287,6 @@
     if(switching){
       transition(section,true);
       window.scrollTo(0,kind==='open'&&current?.past?.length?document.documentElement.scrollHeight:0);
-    }else if(current?.topic==='pro'){
-      const question=section.querySelector('.axo-plan-guide > p');
-      if(question)window.WorkoutAxoReplies.write(section,[question],[]);
     }
   }
 
@@ -366,7 +365,7 @@
     const choosingMode=kind==='mode',selected=choosingMode?mode:permission;
     const options=choosingMode?modes:permissions;
     const details=choosingMode
-      ?{simple:'On-device Quick Help',assistant:'App guidance and settings',coach:'Goals and training programs'}
+      ?{simple:'Search the app guide on this device',assistant:'App guidance and settings',coach:'Goals and training programs'}
       :{ask:'Choose what to share for each request',never:'Exclude saved workout data from Pro requests',allow:'Share relevant workout data without asking'};
     const rows=Object.entries(options).map(([value,label])=>{
       const group=choosingMode&&value==='assistant'?'<p class="ask-picker-group">Axo Pro · Preview</p>':'';

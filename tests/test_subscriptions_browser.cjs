@@ -61,7 +61,7 @@ const {chromium} = require('playwright');
       await modal.getByText(name+' Pro · Coming soon',{exact:true}).waitFor();
     }
     await modal.getByRole('button',{name:'Close sheet'}).click();
-    const field=page.getByRole('textbox',{name:'Ask Axo'});
+    const field=page.getByRole('textbox',{name:'Search the app guide'});
     await field.fill('Why Stats Pro?');
     await field.press('Enter');
     await page.locator('.ask-turn').getByText('Stats Pro · Coming soon',{exact:true}).waitFor();

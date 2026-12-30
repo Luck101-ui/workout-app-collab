@@ -7,17 +7,17 @@ location: "Axo"
 ---
 # Axo guide
 
-Axo Quick Help is an on-device guide to using the app. Ask where a control is, how to use it, or what a recorded metric means. Quick Help does not choose your training, analyse your records or make changes. Personal training advice belongs to Axo Pro. Explore Axo Pro shows its current availability. Coming soon means the feature is still in preview. Your question stays in this conversation.
+Help Search is an on-device guide to using the app. Ask where a control is, how to use it, or what a recorded metric means. Help Search does not choose your training, analyse your records or make changes. Personal training advice belongs to Axo Pro. Explore Axo Pro shows its current availability. Coming soon means the feature is still in preview. Your question stays in this conversation.
 
-Use the selector below the Axo message field to switch between Simple and the Axo Pro preview. Simple runs Quick Help. Under Axo Pro, choose Assistant for app guidance or Coach for training. You can draft or dictate in either preview. Switch to Simple to send a guide question. The shield opens sharing preferences for saved workout data. Choices stay with this profile on this device. The preview sends no messages or workout data to a Pro service.
+Use the selector below the Axo message field to switch between Help Search and the Axo Pro preview. Under Axo Pro, choose Assistant for app guidance or Coach for training. You can draft or dictate in either preview. Switch to Help Search to send a guide question. The shield opens sharing preferences for saved workout data. Choices stay with this profile on this device. The preview sends no messages or workout data to a Pro service.
 
 Tap the Axo Pro row above the message field to view the plan and keep your draft. Ask “Which Pro plan fits me?” or find it under +. Tap the conversation background or swipe down to dismiss the keyboard.
 
-## Search Quick Help
+## Search the app guide
 
 Ask how to use a feature or what a total means. Choose one of up to five results. The smaller label shows which part of the app it covers. Tap **Back to results** to try another answer without sending the question again. **Read the manual entry** opens the full article.
 
-Quick Help searches on this device. Keywords work offline. The first search that needs the optional language model may download it while online. If nothing matches, try the name of the screen and what you want to do there.
+Help Search searches on this device. Keywords work offline. The first search that needs the optional language model may download it while online. If nothing matches, try the name of the screen and what you want to do there.
 
 ## Dictate a question
 
@@ -55,11 +55,11 @@ Tap the draft beside the microphone to edit any words it got wrong. Nothing is s
 
 {{steps:show-axo}}
 
-## Help me use the app
+## Browse help topics
 
 Type “How can I keep this session to repeat it next week?” to find the guide to reusing a completed workout. On the web, the first question that needs meaning-based matching downloads MiniLM from the app. Stay online for that first search. Later questions can use the cached files offline. Axo shows the written guide answer or offers topic choices.
 
-Choose Help me use the app for a walkthrough of your first workout, instructions for an app task, or explanations of workout metrics. Try “How do I add an exercise?” and choose whether to create a movement or add one to your workout. Ask “Where do I find it?” for the location, or open Read the manual entry for the full instructions. Type a label such as “volume” to choose between its meanings. After an answer, you can ask “Where do I find it?” or “Which sets count?” without repeating the metric. Your choice appears as a message. Axo writes the reply underneath, and the conversation follows as the text grows. Suggested replies appear one at a time after Axo finishes writing. Scroll up to read earlier messages. Reduce Motion shows each reply immediately. Back retraces your choices. All help topics returns to the starting choices.
+Choose Browse help topics for a walkthrough of your first workout, instructions for an app task, or explanations of workout metrics. Try “How do I add an exercise?” and choose whether to create a movement or add one to your workout. Ask “Where do I find it?” for the location, or open Read the manual entry for the full instructions. Type a label such as “volume” to choose between its meanings. After an answer, you can ask “Where do I find it?” or “Which sets count?” without repeating the metric. Your choice stays in the conversation. The guide text and available actions appear together. Scroll up to revisit earlier searches. Back retraces your choices. All help topics returns to the starting choices.
 
 Help works with the bundled question bank. When you open the guide online it checks for a newer compatible edition. An interrupted update leaves the last usable edition available.
 

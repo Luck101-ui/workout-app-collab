@@ -1,12 +1,12 @@
 ---
 id: "action.ask-axo"
-title: "Ask Axo"
+title: "Search the app guide"
 category: "Help and common controls"
 help: true
 location: "Axo, Training and exercise details"
 aliasOf: "screen.axo"
 listed: false
 ---
-# Ask Axo
+# Search the app guide
 
-Choose a question and follow the replies.
+Search for a feature or browse help topics. Open a result to read the instructions.

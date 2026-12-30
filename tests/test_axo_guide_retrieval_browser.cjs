@@ -92,7 +92,7 @@ const coverage=[
     await WorkoutStore.sync();
   });
   await screen.locator('.bottom-nav [data-tab=axo]').click();
-  const input=screen.getByRole('textbox',{name:'Ask Axo',exact:true});
+  const input=screen.getByRole('textbox',{name:'Search the app guide',exact:true});
   const send=async text=>{await input.fill(text);await input.press('Enter');};
   await send('What should I do today?');
   await screen.getByRole('button',{name:'Explore Axo Pro'}).waitFor();
@@ -174,7 +174,7 @@ const coverage=[
     },old);
     await screen.reload();
     await screen.locator('.bottom-nav [data-tab=axo]').click();
-    await card.getByText('These guide topics may help',{exact:true}).waitFor();
+    await card.getByText('Related help topics',{exact:true}).waitFor();
     await sync.click();
     await card.getByRole('link',{name:'Read the manual entry'}).waitFor();
     assert.equal(await card.locator('[data-guide-prompt]').textContent(),'Understand pending sync changes');

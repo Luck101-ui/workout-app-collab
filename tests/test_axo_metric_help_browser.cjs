@@ -40,7 +40,7 @@ const {chromium}=require('playwright');
     const button=name=>p.locator('[data-axo-guide]:visible').getByRole('button',{name,exact:true}).click();
     const answer=()=>p.locator('[data-axo-guide]:visible').innerText();
     const ask=async (text,selection)=>{
-      const input=p.getByRole('textbox',{name:'Ask Axo',exact:true});
+      const input=p.getByRole('textbox',{name:'Search the app guide',exact:true});
       const count=await p.locator('.ask-answer').count();
       await input.fill(text);await input.press('Enter');
       await p.waitForFunction(n=>document.querySelectorAll('.ask-answer').length>n,count);
@@ -62,17 +62,12 @@ const {chromium}=require('playwright');
       }).map(t=>t.id);
     });
     assert.deepEqual(broken,[]);
-    // Observe the real entrance. The first choice becomes usable while later
-    // choices are still hidden, and the prompt uses ordinary conversation type.
+    // Even with full motion enabled, fixed guide content and choices are immediately available.
     await p.emulateMedia({reducedMotion:'no-preference'});
-    await p.getByRole('button',{name:'Help me use the app',exact:true}).click();
-    await p.waitForFunction(()=>{
-      const actions=document.querySelector('[data-guide-actions]');
-      if(!actions || actions.hidden)return false;
-      const rows=actions.querySelectorAll('button');
-      const first=getComputedStyle(rows[0]),last=getComputedStyle(rows[rows.length-1]);
-      return first.visibility==='visible' && +first.opacity>0 && +first.opacity<1 && last.visibility==='hidden';
-    });
+    await p.getByRole('button',{name:'Browse help topics',exact:true}).click();
+    const visibleChoices=()=>p.locator('[data-axo-guide] [data-guide-actions]').evaluate(el=>
+      !el.hidden && [...el.querySelectorAll('button')].every(row=>getComputedStyle(row).visibility==='visible' && +getComputedStyle(row).opacity===1));
+    assert(await visibleChoices());
     const promptType=await p.evaluate(()=>{
       const type=el=>[getComputedStyle(el).fontSize,getComputedStyle(el).fontWeight];
       return [type(document.querySelector('[data-guide-prompt]')),type(document.querySelector('.ask-answer span'))];
@@ -90,11 +85,7 @@ const {chromium}=require('playwright');
       }));
     }
     await button('Show me around');
-    await p.waitForFunction(()=>{
-      const actions=document.querySelector('[data-guide-actions]');
-      const first=actions.querySelector('button'),last=actions.querySelector('nav button:last-child');
-      return !actions.hidden && last && +getComputedStyle(first).opacity>.15 && getComputedStyle(last).visibility==='hidden';
-    });
+    assert(await visibleChoices());
     const tour=p.locator('[data-axo-guide]').getByRole('button',{name:'Read the muscle chart',exact:true});
     await tour.focus();
     await p.keyboard.press('Enter');
@@ -133,7 +124,7 @@ const {chromium}=require('playwright');
     await ask('Arrange the tabs','Arrange the tabs');assert.match(await answer(),/six-dot handle/);
     await button('Open Navigation & layout');await p.locator('[data-groups-enabled]').waitFor();
     await p.locator('[data-action=settings-close]').click();
-    await ask('How do I delete this account?');await p.locator('[data-axo-guide] a[href*="#search="]').waitFor({timeout:30000});assert.match(await answer(),/Axo Pro/);
+    await ask('How do I delete this account?');await p.locator('[data-axo-guide] a[href*="#search="]').waitFor({timeout:30000});assert.match(await answer(),/Browse help topics/);
     await ask('unknown aardvark');assert.match(await answer(),/Search the app manual/);
     await ask('What should I do today?');assert.match(await answer(),/Axo Pro/);
 
@@ -169,17 +160,15 @@ const {chromium}=require('playwright');
     const live=p.locator('.ask-thread [data-axo-guide]');
     const body=live.locator('p:not([data-guide-prompt])').first();
     await p.waitForFunction(()=>document.querySelector('.ask-thread [data-axo-guide] p:not([data-guide-prompt])')?.textContent.length>40);
-    const partial=await body.textContent(), y=await p.evaluate(()=>scrollY);
-    assert(longAnswer.startsWith(partial) && partial.length<longAnswer.length);
+    assert.equal(await body.textContent(),longAnswer);
     assert(await topicList.evaluate(el=>el.isConnected && el.hasAttribute('data-guide-history')));
     assert.match(await live.evaluate(el=>el.previousElementSibling.textContent),/Reps in reserve/);
-    await p.waitForFunction(start=>scrollY>start+20,y,{timeout:4000});
+    assert(await visibleChoices());
     await p.evaluate(()=>window.scrollTo(0,0));
-    await p.waitForFunction(()=>!document.querySelector('.ask-thread [aria-busy=true]'));
-    assert.equal(await body.textContent(),longAnswer);
-    assert(await p.evaluate(()=>scrollY<4),'reader can scroll back while Axo finishes');
+    await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+    assert(await p.evaluate(()=>scrollY<4),'reader can scroll back through complete articles');
     await button('Where do I find it?');
-    await p.waitForFunction(()=>!!document.querySelector('.ask-thread [aria-busy=true]'));
+    assert.equal(await p.locator('.ask-thread [aria-busy=true]').count(),0);
     await p.reload();await ready();await tab('axo');
     assert.match(await answer(),/RIR beside Reps/);
     assert.equal(await p.locator('.ask-thread [aria-busy=true]').count(),0);

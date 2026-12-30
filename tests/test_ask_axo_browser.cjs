@@ -53,12 +53,12 @@ const {chromium} = require('playwright');
     await next();
     await page.locator('[data-setup-field=selectedGoal][value=consistency]').check();
     await next();
-    await page.getByRole('radio',{name:/Let Axo guide me/}).check();
+    await page.getByRole('radio',{name:/Browse workout help/}).check();
     await next();
     await next();
     await action('onboarding-v2-apply');
     await page.locator('.ask-thread').waitFor();
-    assert.match(await text(),/What would you like help with/);
+    assert.match(await text(),/Browse help topics/);
     assert.doesNotMatch(await text(),/Build a habit|Choose a routine/);
     const axoTab = page.locator('.bottom-nav').getByRole('button',{name:'Axo',exact:true});
     const verifyIcon = async selected => {
@@ -89,12 +89,12 @@ const {chromium} = require('playwright');
     await page.locator('.bottom-nav:not(.is-paging) [data-tab=exercises][aria-current=page]').waitFor();
     await verifyIcon(false);
     await page.locator('[data-action=exercise-detail][data-id=ex-goblet-squat]').first().click();
-    await page.getByRole('button',{name:'Ask Axo',exact:true}).click();
+    await page.getByRole('button',{name:'Search the app guide',exact:true}).click();
     await page.locator('.ask-thread').waitFor();
     assert.match(await text(),/Goblet Squat/);
     assert.match(await text(),/What would you like to do with this exercise/);
     await newConversation();
-    const input=page.getByRole('textbox',{name:'Ask Axo',exact:true});
+    const input=page.getByRole('textbox',{name:'Search the app guide',exact:true});
     const reply=page.locator('[data-axo-guide]');
     const ask=async question=>{
       await input.fill(question);
@@ -122,11 +122,13 @@ const {chromium} = require('playwright');
     await reply.getByRole('button',{name:'Show me how'}).click();
     assert.match(await reply.innerText(),/original weekday.*Start workout/s);
     assert.match(await reply.innerText(),/Open weekly plan.*Save assignment/s);
-    for(const question of ['Build me a workout plan','What should I do today?','Can you reschedule my Tuesday workout?','Choose a routine for me','I want to get stronger','How many reps should I do?','What should my RIR be?','Review my last workout','Explain goblet squat','Log my sets','Can the camera count my reps?']){
+    for(const question of ['Build me a workout plan','What should I do today?','Can you reschedule my Tuesday workout?','Choose a routine for me','I want to get stronger','How many reps should I do?','What should my RIR be?','Review my last workout','Explain goblet squat','Log my sets']){
       assert.match(await ask(question),/Axo Pro/,question);
       assert(await explore.isVisible(),question);
       assert.equal(await reply.locator('[data-kind=save],[data-kind=start],.ask-card').count(),0);
     }
+    assert.match(await ask('Can the camera count my reps?'),/Browse help topics/);
+    assert.equal(await explore.count(),0);
     assert.deepEqual(model,[]);
     assert.deepEqual(await records(),before);
     for(const [question,pattern] of [

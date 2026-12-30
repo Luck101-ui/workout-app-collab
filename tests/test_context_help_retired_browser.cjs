@@ -45,7 +45,7 @@ const {chromium} = require('playwright');
       await page.reload();
       await ready();
       await page.locator('.bottom-nav [data-tab=axo]').click();
-      await page.getByRole('button', {name:'Help me use the app',exact:true}).click();
+      await page.getByRole('button', {name:'Browse help topics',exact:true}).click();
       await page.locator('[data-axo-guide]').waitFor();
       await check();
       assert.deepEqual(errors, []);

@@ -348,6 +348,7 @@ html[data-appearance-theme=typewriter] .ask-footer > [data-plan=axo] strong {col
 [data-axo-guide]>button[data-kind=result]{padding-inline:0;min-height:44px;color:var(--muted);gap:6px;margin-bottom:4px}
 [data-axo-guide]:has([data-guide-results]) [data-guide-prompt],
 [data-axo-guide]:has(>button[data-kind=result]) [data-guide-prompt]{font-weight:600}
+[data-guide-source]{display:block;color:var(--muted);font-size:.82rem}
 [data-guide-choices] {display:grid;gap:.4rem}
 [data-guide-choices] button {text-align:start;white-space:normal;min-height:44px}
 [data-axo-guide] nav {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}

@@ -5,7 +5,7 @@
   const plans = Object.freeze({
     stats: {name: 'Stats Pro', benefit: 'Expanded workout statistics.', goal: 'Understand my progress', fit: 'Stats Pro adds workout statistics for a closer look at how your training changes over time.'},
     social: {name: 'Social Pro', benefit: 'Additional social features for training with others.', goal: 'Train with others', fit: 'Social Pro focuses on training with other people. Choose it if the social side of training is what you want to expand.'},
-    axo: {name: 'Axo Pro', benefit: 'Ask about workouts, technique, and exercise science.', goal: 'Ask a training question', fit: 'Axo Pro is for open-ended questions about your training. Free Axo Quick Help explains how to use the app.'}
+    axo: {name: 'Axo Pro', benefit: 'Ask about workouts, technique, and exercise science.', goal: 'Ask a training question', fit: 'Axo Pro is for open-ended questions about your training. Help Search finds instructions in the app guide.'}
   });
   const pending = new Set();
   const escape = text => String(text).replace(/[&<>"']/g, c => ({
