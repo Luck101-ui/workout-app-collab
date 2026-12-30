@@ -992,3 +992,13 @@ Settings → Server admin shows a snapshot of PostgreSQL account access, complet
 Passed 631 JavaScript, 40 native and 348 Python tests without skips using isolated PostgreSQL 17.12 and a synthetic reference-size CSV. Web checks covered 135 controls and 80 offline paths. Browser checks covered search, sorting, filters, loss of access, offline behaviour, profile isolation, setup, recovery and the native sync interface. Two account tests now follow the current profile-first setup. SQL tests checked role boundaries, social storage, demo resets and native permission changes. Chrome showed six disposable accounts with 121 completed workouts. Restoring the encrypted archive to another database reproduced all stored entities exactly. UI checks and Capacitor iOS asset preparation passed.
 
 Source checkpoint only. No personal records, deployment, signed build, device installation or Apple distribution. The external drive was simulated. Docker Engine, a physical drive, the Mac mini and an iPhone were unavailable for verification.
+
+## v421 · 31 December 2026 · Workout conflict and duplicate review
+
+Source tag v421 follows v420. Core, worker and manual use `20261231-workout-review-4`. Guide contract 2 edition 8 and optional viewer `20261230-retire-context-viewer-1` continue. Native SQLite migrations through 008, web SQLite schema 8 and PostgreSQL 17 schema 3 are unchanged.
+
+Settings → Data & sync → Sync center → Review workouts compares queued conflicts, equal-revision set differences and possible duplicates. Compatible completed sessions support set choices and a preview before saving. Different IDs are never merged. People can keep both or archive a copy. Version checks, a server check for competing archives, and the device’s existing 20-record recovery log protect review and undo. A linked iPhone can resume first transfer after reviewing a duplicate. Older clients retain the original duplicate response.
+
+Passed 636 JavaScript, 40 native and 350 Python tests without skips with isolated PostgreSQL 17.12 and a synthetic reference-size CSV. Real HTTP, IndexedDB, native SQLite and PostgreSQL tests covered interrupted acknowledgements, stale edits, independent IDs, opposite archive choices, restart, merge and undo. Browser tests covered 135 controls, 80 offline paths, mobile widths, preview, local-only profiles, backup status, deleted workouts and server administration. UI contracts and Capacitor iOS asset preparation passed.
+
+Source checkpoint only. Tests used disposable data. No production deployment, signed build, installation or Apple distribution. Docker Engine, the Mac mini and a physical iPhone were unavailable for verification.

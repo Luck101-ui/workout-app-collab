@@ -319,7 +319,7 @@ export class Decoder {
     const revision=id=>revisions.find(r=>r.version_id===id)?.entity??null;
     state.outbox=this.all('sync_operations','user_id',userId).sort((a,b)=>a.position-b.position).map(o=>({op_id:o.op_id,setup_format:1,mapping_format:2,kind:o.entity_kind,base_version:o.base_version,entity:revision(o.version_id)}));
     const c=this.all('sync_conflicts')[0];state.conflict=c?{kind:c.entity_kind,id:c.entity_id,op_id:c.op_id,current:revision(c.server_version_id),message:c.message}:null;
-    state.recovery=this.all('recovery_records').map(r=>({saved_at:r.saved_at,kind:r.entity_kind,reason:r.reason,local:revision(r.local_version_id),server:revision(r.server_version_id)}));
+    state.recovery=this.all('recovery_records').sort((a,b)=>Number(a.recovery_id)-Number(b.recovery_id)).map(r=>({saved_at:r.saved_at,kind:r.entity_kind,reason:r.reason,local:revision(r.local_version_id),server:revision(r.server_version_id)}));
     return {state,revisions};
   }
 }

@@ -1224,7 +1224,27 @@ class Database:
             target.close()
         return destination
 
-    def mutate(self, request, *, initial=False):
+    def _has_completed_copy(self, con, current):
+        if current["status"] != "completed":
+            return False
+        def instant(value):
+            return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        start, end = instant(current["started_at"]), instant(current["ended_at"])
+        signature = [x["exercise_id"] for x in current["exercises"]]
+        # Narrow the candidate window in SQL before loading workout data.
+        window = ("abs(extract(epoch FROM started_at::timestamptz-?::timestamptz))<=120" if self.postgres
+                  else "abs(julianday(started_at)-julianday(?))*86400<=120.001")
+        for row in con.execute("SELECT started_at,ended_at,snapshot FROM sessions WHERE status='completed' AND id<>? AND "+window,
+                               (current["id"], current["started_at"])):
+            other_start, other_end = instant(row[0]), instant(row[1])
+            if start == other_start and end == other_end:
+                return True
+            if signature and abs(start-other_start) <= timedelta(minutes=2) and abs(end-other_end) <= timedelta(minutes=2):
+                if signature == [x["exercise_id"] for x in json.loads(row[2])["exercises"]]:
+                    return True
+        return False
+
+    def mutate(self, request, *, initial=False, review_duplicates=False):
         obj(request, {"op_id", "kind", "base_version", "entity", "mapping_format", "setup_format"}, "mutation")
         if "mapping_format" in request: integer(request["mapping_format"], "mapping write format", 2, 2)
         if "setup_format" in request: integer(request["setup_format"], "setup write format", 1, 1)
@@ -1259,16 +1279,34 @@ class Database:
                     return {"entity":current,"replayed":True}
             if base != (row["version"] if row else 0):
                 raise APIError(409, "conflict", "This record changed on another device", kind=kind, id=entity["id"], current=current)
-            if initial and kind == "session":
-                # A restored history may also have been imported with new IDs.
-                # Never guess which one to discard or attach edits to another ID.
-                other = con.execute("""SELECT id FROM sessions WHERE id<>?
+            if kind == "session" and current and entity["status"] == "discarded" and op_id.startswith("review-archive-"):
+                # The account write lock also serializes opposite archive choices
+                # from different devices. Recheck after replay and version checks.
+                if not self._has_completed_copy(con, current):
+                    raise APIError(409, "conflict", "The other completed workout changed. Review both versions.",
+                                   kind=kind, id=entity["id"], current=current)
+            if initial and kind == "session" and not (review_duplicates and op_id.startswith("initial-reviewed-")):
+                # Older phones expect a 409. New phones also review small clock
+                # differences when the ordered exercise list matches. Never
+                # assign one workout's pending edits to another workout ID.
+                other = con.execute("""SELECT snapshot FROM sessions WHERE id<>?
                     AND started_at::timestamptz=?::timestamptz
                     AND ended_at::timestamptz IS NOT DISTINCT FROM ?::timestamptz
-                    AND status=? LIMIT 1""", (entity["id"],entity["started_at"],entity["ended_at"],entity["status"])).fetchone()
+                    AND status=? ORDER BY id LIMIT 1""", (entity["id"],entity["started_at"],entity["ended_at"],entity["status"])).fetchone()
+                if not other and review_duplicates and entity["status"] == "completed" and entity["exercises"]:
+                    signature = [x["exercise_id"] for x in entity["exercises"]]
+                    for candidate in con.execute("""SELECT snapshot FROM sessions
+                            WHERE id<>? AND status='completed'
+                            AND abs(extract(epoch FROM started_at::timestamptz-?::timestamptz))<=120
+                            AND abs(extract(epoch FROM ended_at::timestamptz-?::timestamptz))<=120
+                            ORDER BY id""", (entity["id"],entity["started_at"],entity["ended_at"])):
+                        if signature == [x["exercise_id"] for x in json.loads(candidate[0])["exercises"]]:
+                            other = candidate
+                            break
                 if other:
+                    details = dict(kind=kind, id=entity["id"], current=json.loads(other[0])) if review_duplicates else {}
                     raise APIError(409,"duplicate_candidate",
-                                   "A different workout has the same start and end time. Review "+entity["started_at"]+" before syncing.")
+                                   "A different workout has similar times. Review "+entity["started_at"]+" before syncing.", **details)
             if not initial:
                 guard_import_metadata(entity, current)
             if request.get("mapping_format") != 2: protect_layered_mappings(request["entity"], current)

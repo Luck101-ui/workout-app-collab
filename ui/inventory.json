@@ -83,6 +83,7 @@
         "static/set-keypad.css",
         "static/setup.js",
         "static/sharing.js",
+        "static/store.js",
         "static/style.css",
         "static/subscriptions.js",
         "static/train-together.js",
@@ -3671,6 +3672,7 @@
         "static/onboarding.js",
         "static/setup-preview.js",
         "static/sharing.js",
+        "static/store.js",
         "static/style.css",
         "static/time-periods.js",
         "static/train-together.js"
@@ -7764,6 +7766,7 @@
         "static/setup-preview.js",
         "static/sharing.js",
         "static/startup.js",
+        "static/store.js",
         "static/style.css",
         "static/subscriptions.js",
         "static/train-together.js",
@@ -14198,6 +14201,56 @@
         "static/style.css"
       ]
     },
+    "review-change": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "review-columns": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "review-copy": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "review-list": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "review-option": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "rir-editing": {
       "definitions": [
         "static/set-keypad.css"
@@ -19217,6 +19270,16 @@
         "static/style.css"
       ]
     },
+    "workout-review": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "workout-scrim": {
       "definitions": [
         "static/style.css"
@@ -19578,7 +19641,7 @@
       ]
     },
     "ui.field": {
-      "classCount": 39,
+      "classCount": 45,
       "classes": [
         "field",
         "search",
@@ -19593,7 +19656,13 @@
         "server-metrics",
         "server-panel",
         "server-person",
-        "server-result"
+        "server-result",
+        "workout-review",
+        "review-list",
+        "review-change",
+        "review-columns",
+        "review-option",
+        "review-copy"
       ],
       "consumers": [
         "static/accounts.js",
@@ -19688,6 +19757,7 @@
         "tests/test_native_sync_settings_browser.cjs",
         "tests/test_sync_center_browser.cjs",
         "tests/test_server_admin_browser.cjs",
+        "tests/test_workout_review_browser.cjs",
         "tests/test_disciplines.cjs",
         "tests/test_disciplines_browser.cjs",
         "tests/test_exercise_alias_editor_browser.cjs",

@@ -371,12 +371,13 @@ class Handler(BaseHTTPRequestHandler):
             operations = payload.get("operations") if isinstance(payload,dict) else None
             if not isinstance(operations,list) or not 1<=len(operations)<=32:
                 raise APIError(400,"input","Send up to 32 changes.")
+            review = payload.get("review_duplicates") is True
             results=[]
             for operation in operations:
                 try:
-                    result=db.mutate(operation,initial=True)
+                    result=db.mutate(operation,initial=True,review_duplicates=review)
                 except APIError as exc:
-                    if exc.payload.get("error")!="conflict" or not exc.payload.get("current"):
+                    if exc.payload.get("error") not in ("conflict", "duplicate_candidate") or not exc.payload.get("current"):
                         raise
                     self._json(200,{"results":results,"conflict":{**exc.payload,"op_id":operation["op_id"]}})
                     return

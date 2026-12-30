@@ -47,6 +47,17 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(raised.exception.payload["error"], error)
         return raised.exception
 
+    def test_opposite_duplicate_decisions_preserve_a_completed_workout(self):
+        first, second = workout("a"), workout("b")
+        for row in (first, second):
+            self.db.mutate(mutation(row, "session", op="add-"+row["id"]))
+        def archive(row):
+            return mutation(dict(row, status="discarded"), "session", 1, "review-archive-"+row["id"])
+        self.db.mutate(archive(first))
+        self.assertTrue(self.db.mutate(archive(first))["replayed"])
+        self.assertAPI("conflict", lambda: self.db.mutate(archive(second)))
+        self.assertEqual([s["id"] for s in self.db.state()["sessions"] if s["status"]=="completed"], ["b"])
+
     def test_seed_does_not_create_workout_history_or_overwrite_edits(self):
         state = self.db.state()
         self.assertGreaterEqual(len(state["exercises"]), 50)

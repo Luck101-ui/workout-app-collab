@@ -2038,3 +2038,28 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
  padding:4px 0;text-align:start;font-size:.85rem;color:var(--text);font-variant-numeric:tabular-nums;
 }
 .basic-region-detail svg {flex:none;width:16px;color:var(--blue)}
+
+/* Workout comparison uses the active theme and scales down to narrow phones. */
+.workout-review .sheet-content{overflow-wrap:anywhere;font-variant-numeric:tabular-nums;line-height:1.35}
+.workout-review h3{font-size:1.06rem;margin:19px 0 8px}
+.workout-review p,.workout-review small{font-size:.875rem;color:var(--muted);margin:7px 0 13px}
+.workout-review small,.workout-review strong,.workout-review b{display:block}
+.workout-review small{margin:3px 0;font-size:.8rem}
+.workout-review b{color:var(--blue);margin-bottom:7px;font-size:.85rem}
+.workout-review summary{color:var(--blue);padding:15px 0;cursor:pointer}
+.workout-review .sheet-content>.secondary{margin-top:10px}
+.review-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.review-columns>div,.review-copy,.review-option{min-width:0;border-radius:var(--control-radius,12px);padding:12px;background:var(--deep)}
+.review-columns>button{min-width:0;white-space:normal;overflow-wrap:anywhere;height:auto}
+.review-option{font-weight:600;color:var(--text);text-align:left;min-height:70px;border:1.5px solid var(--line)}
+.review-option[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--deep))}
+.review-option[aria-pressed=true] small:first-child{color:var(--blue)}
+.review-change{margin:16px 0}
+.review-change .review-columns{margin-top:7px}
+.review-copy strong:not(:first-child){margin-top:14px}
+.review-copy>div{padding:7px 0;border-bottom:1px solid var(--line)}
+.review-copy p{white-space:pre-wrap}
+.review-list .settings-link{height:auto;min-height:72px;text-align:left;padding-top:10px;padding-bottom:10px}
+.review-list .settings-link>span{flex:1;min-width:0;white-space:normal}
+.review-list .settings-link small:first-child{color:var(--blue)}
+@media(max-width:360px){.review-columns>div,.review-option{padding:9px;font-size:.9rem}}

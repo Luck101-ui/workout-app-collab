@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261231-server-admin-2';
+const APP_RELEASE='20261231-workout-review-4';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1839,6 +1839,7 @@ function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget'
  if(m.type==='settings')return settingsMarkup();
  if(m.type==='anatomy')return sheet('Muscle Visualizer',`${prefs().muscleMapping?button('review-attributions','Review muscle mappings','text-button anatomy-review'):''}<div id="anatomy-root"><p class="sheet-note">Opening anatomy…</p></div>`,'',true);
  if(m.type==='attribution-review')return attributionReview(m);
+ if(m.type==='workout-review')return reviewSheet(m);
  if(m.type==='history-recovery')return deletedWorkoutsSheet();
  if(m.type==='history-recovery-preview'){
   const row=store.deletedWorkouts(state.store).find(s=>s.id===m.id);
@@ -1932,6 +1933,153 @@ function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget'
 function durationFields(e,finishing=false){return `<label class="field">Duration (minutes)<input name="duration_minutes" type="number" inputmode="decimal" min="0.0166666667" step="any" placeholder="${Math.round(elapsed(e)/60)}" value="${finishing?'':Number((elapsed(e)/60).toFixed(4))}" ${finishing?'':'required'}></label>`;}
 function localDateValue(value){const d=new Date(value);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
 let appUpdateMessage='',appUpdateBusy=false;
+const reviewTitles={conflict:'Edit conflict',difference:'Different sets',transfer:'Possible duplicate',duplicate:'Possible duplicate',history:'Decision history'};
+const decisionNames={local:'Kept device',server:'Kept server',merge:'Merged',both:'Kept both','archive-a':'Archived first','archive-b':'Archived second',undone:'Undone',restored:'Restored',earlier:'Earlier decision'};
+function reviewButton(command,label,cls='secondary full',extra=''){
+ return button('workout-review',label,cls,`data-review="${command}" ${extra}`);
+}
+function reviewSummary(w){
+ const n=w.exercises.reduce((sum,x)=>sum+x.sets.filter(s=>s.completed).length,0);
+ return `<strong>${esc(w.name)}</strong><small>${esc(syncTime(Date.parse(w.started_at)))}</small><small>${n} completed sets · v${w.version||1}</small>`;
+}
+function reviewSet(set,x){
+ if(!set)return 'Absent';
+ return esc(formatSet(set,x.measurement))+
+  `<small>${esc(set.type)} · ${set.completed?'Done':'Unfinished'}</small>`;
+}
+function reviewWorkout(w){
+ return `<div class="review-copy">${reviewSummary(w)}
+  <small>${esc(w.status)} · ${w.ended_at?'Ends '+esc(syncTime(Date.parse(w.ended_at))):'No end time'}</small>
+  ${w.notes?`<p>${esc(w.notes)}</p>`:''}
+  ${w.exercises.map(x=>`<strong>${esc(x.name)}</strong>${x.notes?`<p>${esc(x.notes)}</p>`:''}
+    ${x.sets.map((set,i)=>`<div>${i+1}. ${reviewSet(set,x)}</div>`).join('')}`).join('')}
+ </div>`;
+}
+function reviewList(m){
+ const item=(pair,i,history)=>{
+  const title=history?decisionNames[pair.choice]:reviewTitles[pair.mode];
+  const extra=history?syncTime(Date.parse(pair.stamp)):pair.a.id!==pair.b.id?'Also found · '+pair.b.name:'Compare versions';
+  return reviewButton(history?'past':'inspect',`<span><small>${esc(title)}</small>${reviewSummary(pair.a)}<small>${esc(extra)}</small></span>${icon('chevron')}`,'settings-link',`data-index="${i}"`);
+ };
+ const {pending,history,more}=m.items;
+ return `<div class="review-list"><h3>Needs review · ${pending.length}${more?'+':''}</h3>
+  <p>Check edits and possible duplicates. Similar times can belong to separate workouts.</p>
+  ${pending.length?`<div class="settings-group">${pending.map((p,i)=>item(p,i,false)).join('')}</div>`:'<p>No matching issues on this device. Sync pending edits to check the server.</p>'}
+  <h3>Decision history</h3><p>Workout decisions from your last 20 recovery records on this device.</p>
+  ${history.length?`<div class="settings-group">${history.map((p,i)=>item(p,i,true)).join('')}</div>`:'<p>No decisions saved yet.</p>'}</div>`;
+}
+function reviewDiff(row,side,label){
+ const value=side==='a'?row.left:row.right;
+ let html;
+ if(row.kind==='set'){
+  html=reviewSet(value,row.exercise);
+  if(value&&row.left&&row.right){
+   // Surface differences that the unit formatter rounds or omits.
+   const fields=Object.keys({...row.left,...row.right}).filter(k=>
+    JSON.stringify(row.left[k]??null)!==JSON.stringify(row.right[k]??null));
+   const extras=fields.filter(k=>!['reps','type','completed'].includes(k));
+   if(extras.length)html+=extras.map(k=>{
+    const label=({weight:'kg',distance:'km',duration:'seconds'})[k]||k.replaceAll('_',' ');
+    const describe=v=>v==null?'—':typeof v!=='object'?String(v):
+     Object.entries(v).map(([key,item])=>key.replaceAll('_',' ')+' '+describe(item)).join(' · ');
+    return `<small>${esc(label)} · ${esc(describe(value[k]))}</small>`;
+   }).join('');
+  }
+ }
+ else if(row.kind==='exercise')html=value?`Include ${value.sets.length} sets`:'Exclude exercise';
+ else if(row.kind==='time')html=value.map(t=>esc(syncTime(Date.parse(t)))).join(' – ');
+ else html=esc(value||'Empty');
+ const chosen=row.selected===side;
+ return reviewButton('pick',`<small>${chosen?'✓ ':''}${label}</small>${html}`,'review-option',
+   `aria-pressed="${chosen}" data-index="${row.key}" data-side="${side}"`);
+}
+function reviewSheet(m){
+ const view=(title,body,footer='')=>sheet(title,body,footer,true,'','workout-review');
+ const warning=m.warning?`<p class="notice" role="alert">${esc(m.warning)}</p>`:'';
+ if(!m.pair)return view('Workout review',warning+reviewList(m),button('close-modal','Done','secondary full'));
+ const p=m.pair,{a,b,mode}=p;
+ const different=a.id!==b.id,history=mode==='history';
+ const [first,second]=different&&mode!=='transfer'?['Workout A','Workout B']:['Device','Server'];
+ const plan=store.reviewPlan(p,m.picks);
+ if(m.preview){
+  const choice=m.preview,archive=choice.startsWith('archive-');
+  const result=choice==='merge'?plan.merged:['server','archive-b','undo-b'].includes(choice)?b:a;
+  const both=choice==='both'||history&&p.choice==='both';
+  const message=history?(both?'Show this pair again for review.':'Restore the saved version as a new edit. Later edits are protected.'):
+   archive?'Move this workout to Deleted workouts. Only the other one will count in History.':
+   both?'Keep both workouts with their own identifiers. Both completed workouts count in History.':
+   choice==='merge'?'Save the selected sets as one workout.':'Use this version for the whole workout.';
+  const content=both?`<div class="review-columns">${reviewWorkout(a)}${reviewWorkout(b)}</div>`:reviewWorkout(result);
+  return view('Preview',warning+`<p>${message}</p>${content}<p>Both originals stay in local decision history. Pending changes sync when connected.</p>`,
+   reviewButton('confirm',m.saving?'Saving…':'Confirm','primary full',m.saving?'disabled':''));
+ }
+ const top=`<div class="review-columns"><div><b>${first}</b>${reviewSummary(a)}</div><div><b>${second}</b>${reviewSummary(b)}</div></div>`;
+ const copies=`<details ${different||history||plan.blocked?'open':''}><summary>Full workouts</summary>
+  <div class="review-columns">${reviewWorkout(a)}${reviewWorkout(b)}</div></details>`;
+ const preview=(action,text,disabled=false)=>reviewButton('preview',text,'secondary full',`data-choice="${action}" ${disabled?'disabled':''}`);
+ if(history){
+  const alternatives={local:['b'],server:['a'],merge:['a','b'],'archive-a':['a'],'archive-b':['b'],both:['a']};
+  const options=alternatives[p.choice]||[];
+  const choices=options.filter(side=>p.choice==='both'||p[side].status==='completed').map(side=>
+    preview('undo-'+side,options.length>1?'Restore '+(side==='a'?'device':'server')+' version':'Undo decision')).join('');
+  return view('Decision history',warning+`<p>${decisionNames[p.choice]} · ${esc(syncTime(Date.parse(p.stamp)))}</p>`+top+
+   (choices?`<p>Undo before making further edits. For linked profiles, finish syncing first.</p>${choices}`:'<p>Saved for reference.</p>')+copies);
+ }
+ if(different){
+  const allowed=a.status==='completed'&&b.status==='completed';
+  return view('Possible duplicate',warning+`<p>These workouts have different IDs. Compare both before deciding.</p>`+top+
+   preview('both','Keep both')+(allowed?preview('archive-a',mode==='duplicate'?'Archive workout A':'Archive device copy')+
+   (mode==='duplicate'?preview('archive-b','Archive workout B'):''):'')+copies);
+ }
+ const rows=plan.rows.filter(r=>r.different);
+ const differences=rows.map(r=>{
+   const detail=r.kind==='set'&&r.left&&r.right?Object.keys({...r.left,...r.right})
+     .filter(k=>JSON.stringify(r.left[k]??null)!==JSON.stringify(r.right[k]??null))
+     .map(k=>k.replaceAll('_',' ')).join(', '):'';
+   return `<div class="review-change"><strong>${esc(r.label)}</strong>${detail?`<small>${esc(detail)}</small>`:''}
+     <div class="review-columns">${reviewDiff(r,'a',first)}${reviewDiff(r,'b',second)}</div></div>`;
+ }).join('');
+ const merge=plan.blocked?`<p>${esc(plan.blocked)}</p>`:rows.length?
+  `<h3>Build one workout</h3><p>Choose a side for each difference. Matching sets stay. One-sided entries are included unless you exclude them.</p>
+   ${differences}<p role="status">${plan.unresolved?plan.unresolved+' choices left':'Ready to preview'}</p>`:'<p>No set differences to resolve.</p>';
+ return view(reviewTitles[mode],warning+top+merge+copies+`<h3>Use a whole version</h3><div class="review-columns">
+   ${preview('local','Keep device')}${preview('server','Keep server')}</div>`,
+   (!plan.blocked&&rows.length?reviewButton('preview','Preview merge','primary full',`data-choice="merge" ${plan.merged?'':'disabled'}`):''));
+}
+async function handleWorkoutReview(m,d){
+ if(d.review==='open'){
+  const items=store.reviewItems();
+  const pair=items.pending.find(p=>p.mode==='conflict'||p.mode==='transfer');
+  openModal({type:'workout-review',returnTo:m,items,pair,picks:{}});
+  return;
+ }
+ if(m?.type!=='workout-review'||m.saving)return;
+ const scroll=$('.workout-review .sheet-content')?.scrollTop||0;
+ m.warning='';
+ if(d.review==='inspect'||d.review==='past'){
+  m.pair=m.items[d.review==='past'?'history':'pending'][d.index];m.picks={};
+ }else if(d.review==='pick')m.picks[d.index]=d.side;
+ else if(d.review==='preview')m.preview=d.choice;
+ else if(d.review==='back'){
+  if(m.preview)delete m.preview;
+  else{delete m.pair;m.items=store.reviewItems();}
+ }else if(d.review==='confirm'&&m.preview){
+  if(state.editor){m.warning='Close the workout editor before applying a decision.';renderModal();return;}
+  m.saving=true;renderModal();
+  try{
+   await store.applyReview(m.pair,m.preview,m.picks);
+   delete m.preview;delete m.pair;m.items=store.reviewItems();
+   toast(state.store.conflict?'Another change needs review':state.store.pending?'Saved on device · sync pending':'Decision saved');
+  }catch(e){m.warning=e.message||'Could not save. Reopen the review.';}
+  finally{m.saving=false;}
+ }
+ if(state.modal!==m)return;
+ renderModal();
+ const content=$('.workout-review .sheet-content');
+ if(content)content.scrollTop=d.review==='pick'?scroll:0;
+ if(d.review==='pick')$(`.workout-review [data-review="pick"][data-index="${d.index}"][data-side="${d.side}"]`)?.focus({preventScroll:true});
+}
+
 function workoutConflict(s){
  const conflict=s.conflict;
  if(conflict?.kind!=='session')return '';
@@ -2125,7 +2273,7 @@ function syncCenterContent(probe){
  if(differences.length){
   const ids=new Set(differences);
   const examples=s.sessions.filter(row=>ids.has(row.id)).slice(0,2).map(row=>`${row.name} (${String(row.started_at).slice(0,10)})`);
-  messages.push(`Set details differ in ${differences.length} workout${differences.length===1?'':'s'}. ${examples.join(', ')}. Export a backup before editing. Compare both copies on the original devices.`);
+  messages.push(`Set details differ in ${differences.length} workout${differences.length===1?'':'s'}. ${examples.join(', ')}. Export a backup before editing. Open Review workouts after syncing to compare copies on this device.`);
  }
  else if(!s.pending&&!s.conflict&&!s.saveError&&(r.match===false||r.count!=null&&local!==r.count))
   messages.push('Histories differ. Export a backup before syncing or resolving a conflict.');
@@ -2178,7 +2326,9 @@ function appDataMarkup(about=false){
  const updateStatus=`<p class="sheet-note" data-app-update-status role="status" ${appUpdateMessage?'':'hidden'}>${esc(appUpdateMessage)}</p>`;
  if(about)return `<div class="settings-group">${row('install-help','Add to Home Screen','plus')}${updateRow}${row('repair-app','Repair App','refresh')}${button('privacy-open',`${icon('info')}<span>Privacy & your data</span>${icon('chevron')}`,'settings-link','data-privacy-origin="data"')}</div>${updateStatus}<h3 class="appearance-heading">Versions</h3><div class="settings-group"><p>Workout · ${esc(APP_RELEASE)}</p>${settingsFeatures.filter(([id])=>pluginVersions[id]).map(([id,title])=>`<p>${settingTitle(title)} · ${esc(pluginVersions[id])}</p>`).join('')}</div>`;
  const warning=!s.saveError&&enabled&&s.online?s.error:'',center=syncCenterMarkup();
- return `${s.conflict?`<div class="notice"><strong>This record changed on another device.</strong>${workoutConflict(s)}<p style="margin:8px 0">Choose which version to keep. Export a backup first if you want to retain both.</p><div class="stack">${button('conflict-local','Keep This Phone’s Version','secondary full')}${button('conflict-server','Use Server Version','secondary full')}</div></div>`:''}${native?`<div class="settings-group">${settingToggle('syncEnabled','Sync · Pro',enabled,'Sync workouts with your private server.')}</div>`:''}<div class="sync-heading"><h3>Sync center</h3><span data-sync-settings-status role="status">${esc(syncCenterStatus())}</span></div><section class="sync-center" aria-label="Sync center"><h4>Completed workouts</h4><div data-sync-center aria-live="polite">${center}</div></section>${native?`<p class="sheet-note" data-sync-preview-note data-settings-note ${enabled?'':'hidden'}>Connect your personal profile to sync existing workouts and future edits.</p>`:''}<p class="small muted" data-sync-settings-error data-settings-note role="alert" ${warning?'':'hidden'}>${esc(warning||s.error||'')}</p><div class="settings-group">${row('sync-check','Check integrity','check',s.syncing||state.modal.syncProbe?.verify&&state.modal.syncProbe.busy?'disabled':'')}${row('sync-now','Sync Now','refresh',`${enabled?'':'hidden'} ${configured?'':'disabled aria-disabled="true" title="Sync is not connected yet"'}`)}${native&&!window.WorkoutNativeProfile?.demo?row('sync-connect',configured?'Reconnect account':'Connect account','cloud',enabled?'':'hidden'):''}${native&&window.WorkoutNative.hasRecovery?.()?row('sync-recovery','Export pre-sync backup','export'):''}${updateRow}</div>${updateStatus}<h3 class="appearance-heading">Backup & transfer</h3><div class="settings-group">${row('export-data','Export Backup','export')}${row('history-recovery','Deleted workouts','trash')}${row('groups-settings','Groups & goals backup','groups')}${row('settings-section','Import data','sort','data-section="import-export"')}</div><p class="sheet-note" style="margin:20px 0 0">${native?'Workouts save on this phone. Export a backup to keep a separate copy.':'Workouts save on this phone first. Open the app when your private server is reachable to sync. Unsynced entries are only on this device.'}</p>`;
+ const conflict=s.conflict?.kind==='session'&&s.conflict.current?.id&&s.sessions.some(x=>x.id===s.conflict.id);
+ const review=reviewButton('open',icon('history')+' Review workouts'+icon('chevron'),'settings-link');
+ return `${conflict?`<div class="notice"><strong>${s.conflict.id===s.conflict.current.id?'Workout changed on another device':'Possible duplicate workout'}</strong><p>Compare both copies to resume syncing.</p></div>`:s.conflict?`<div class="notice"><strong>This record changed on another device.</strong>${workoutConflict(s)}<p style="margin:8px 0">Choose which version to keep. Export a backup first if you want to retain both.</p><div class="stack">${button('conflict-local','Keep This Phone’s Version','secondary full')}${button('conflict-server','Use Server Version','secondary full')}</div></div>`:''}${native?`<div class="settings-group">${settingToggle('syncEnabled','Sync · Pro',enabled,'Sync workouts with your private server.')}</div>`:''}<div class="sync-heading"><h3>Sync center</h3><span data-sync-settings-status role="status">${esc(syncCenterStatus())}</span></div><section class="sync-center" aria-label="Sync center"><h4>Completed workouts</h4><div data-sync-center aria-live="polite">${center}</div><div class="settings-group">${review}</div></section>${native?`<p class="sheet-note" data-sync-preview-note data-settings-note ${enabled?'':'hidden'}>Connect your personal profile to sync existing workouts and future edits.</p>`:''}<p class="small muted" data-sync-settings-error data-settings-note role="alert" ${warning?'':'hidden'}>${esc(warning||s.error||'')}</p><div class="settings-group">${row('sync-check','Check integrity','check',s.syncing||state.modal.syncProbe?.verify&&state.modal.syncProbe.busy?'disabled':'')}${row('sync-now','Sync Now','refresh',`${enabled?'':'hidden'} ${configured?'':'disabled aria-disabled="true" title="Sync is not connected yet"'}`)}${native&&!window.WorkoutNativeProfile?.demo?row('sync-connect',configured?'Reconnect account':'Connect account','cloud',enabled?'':'hidden'):''}${native&&window.WorkoutNative.hasRecovery?.()?row('sync-recovery','Export pre-sync backup','export'):''}${updateRow}</div>${updateStatus}<h3 class="appearance-heading">Backup & transfer</h3><div class="settings-group">${row('export-data','Export Backup','export')}${row('history-recovery','Deleted workouts','trash')}${row('groups-settings','Groups & goals backup','groups')}${row('settings-section','Import data','sort','data-section="import-export"')}</div><p class="sheet-note" style="margin:20px 0 0">${native?'Workouts save on this phone. Export a backup to keep a separate copy.':'Workouts save on this phone first. Open the app when your private server is reachable to sync. Unsynced entries are only on this device.'}</p>`;
 }
 function installMarkup(){return `<p class="sheet-note">Open this private address in Safari on your iPhone.</p><ol class="install-steps"><li>Tap Safari’s Share button.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Keep <strong>Open as Web App</strong> enabled, then tap Add.</li><li>Open Workout while connected once so it can save the app and exercise library.</li></ol><p class="sheet-note">After that, logging works offline. Reopen the app when your Mac and Tailscale are reachable to sync.</p>`;}
 function exerciseChoices(name,label,options,selected){
@@ -2580,11 +2730,12 @@ async function doAction(action,el,beforeDismiss){
  case 'core-period':state.coreDays=Number(d.days)===30?30:7;render();break;
  case 'settings-data':await navigateSettings(m,'data');break;
  case 'sync-options':openModal({type:'settings',section:'data'});break;
- case 'task-back':if(!m?.saving){if(m?.returnTo)closeModal();else await dismissModal();}break;
+ case 'task-back':if(m?.type==='workout-review'&&m.pair){await handleWorkoutReview(m,{review:'back'});break;}if(!m?.saving){if(m?.returnTo)closeModal();else await dismissModal();}break;
  case 'exercise-keep':$('#exercise-discard').close();break;
  case 'exercise-discard':$('#exercise-discard').close();closeModal();break;
  case 'close-modal':await dismissModal(beforeDismiss);break;
  case 'backdrop':if(el===eventTargetBackdrop)await dismissModal();break;
+ case 'workout-review':await handleWorkoutReview(m,d);break;
  case 'sync-check':{
   const panel=$('[data-sync-center]');
   if(panel&&!state.store.syncing){

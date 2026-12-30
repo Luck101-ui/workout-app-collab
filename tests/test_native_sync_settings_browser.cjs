@@ -108,6 +108,21 @@ const bridge=`(()=>{
   await page.evaluate(async()=>{window.__failSave=false;await WorkoutStore.save('gym',{id:'qa-recovered',name:'Recovered save',notes:'',archived:false});});
   await page.waitForFunction(()=>!WorkoutStore.getState().saveError);
   assert.equal(await page.locator('[data-sync-line]:visible').count(),0);
+  // A never-linked phone can review local duplicates without an HTTP call.
+  await page.evaluate(async()=>{
+    window.WorkoutNative.workspace=()=>'';
+    const base={status:'completed',name:'Local training',notes:'',template_id:null,exercises:[],
+      started_at:'2026-11-09T03:00:00Z',ended_at:'2026-11-09T04:00:00Z'};
+    for(const id of ['local-one','local-two'])await WorkoutStore.save('session',{...base,id});
+    const item=WorkoutStore.reviewItems().pending[0];
+    if(item?.mode!=='duplicate')throw Error('Missing local duplicate');
+    await WorkoutStore.applyReview(item,'archive-a');
+    const decision=WorkoutStore.reviewItems().history[0];
+    if(WorkoutStore.getState().sessions.filter(w=>w.status==='completed').length!==1)throw Error('Local archive failed');
+    await WorkoutStore.applyReview(decision,'undo-a');
+    if(WorkoutStore.getState().sessions.filter(w=>w.status==='completed').length!==2)throw Error('Local restore failed');
+  });
+  assert.deepEqual((await persisted()).outbox.slice(0,3),before.outbox);
   // Simulate a conflict in the isolated view; do not resolve or discard it.
   await page.evaluate(()=>{const get=WorkoutStore.getState;WorkoutStore.getState=()=>({...get(),conflict:{kind:'session'}});window.dispatchEvent(new Event('offline'));});
   await page.waitForFunction(()=>document.querySelector('[data-sync-line]')?.textContent.includes('needs your review'));

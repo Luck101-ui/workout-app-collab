@@ -214,7 +214,13 @@
         "server-metrics",
         "server-panel",
         "server-person",
-        "server-result"
+        "server-result",
+        "workout-review",
+        "review-list",
+        "review-change",
+        "review-columns",
+        "review-option",
+        "review-copy"
       ],
       "tests": [
         "tests/test_input_browser.cjs",
@@ -225,6 +231,7 @@
         "tests/test_native_sync_settings_browser.cjs",
         "tests/test_sync_center_browser.cjs",
         "tests/test_server_admin_browser.cjs",
+        "tests/test_workout_review_browser.cjs",
         "tests/test_disciplines.cjs",
         "tests/test_disciplines_browser.cjs",
         "tests/test_exercise_alias_editor_browser.cjs",

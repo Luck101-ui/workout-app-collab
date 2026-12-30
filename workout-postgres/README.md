@@ -5,7 +5,7 @@ El instalador levanta **la web, la API de Python y PostgreSQL 17**. La API guard
 ## Primera instalación
 
 1. Instala [Docker Desktop para Mac](https://docs.docker.com/desktop/setup/install/mac-install/) y ábrelo. Espera a que el motor esté activo.
-2. [Descarga el proyecto completo en ZIP](https://github.com/Luck101-ui/workout-app-collab/archive/refs/tags/v420.zip). Descomprímelo y guarda la carpeta en una ubicación privada y permanente. Deja `workout-postgres`, `backend` y `frontend` juntas en la raíz del proyecto.
+2. [Descarga el proyecto completo en ZIP](https://github.com/Luck101-ui/workout-app-collab/archive/refs/tags/v421.zip). Descomprímelo y guarda la carpeta en una ubicación privada y permanente. Deja `workout-postgres`, `backend` y `frontend` juntas en la raíz del proyecto.
 3. Abre Terminal, escribe `cd ` con un espacio al final, arrastra **la carpeta descomprimida del proyecto** a Terminal y pulsa Enter. Ejecuta este comando.
 
    ```sh
@@ -75,7 +75,7 @@ La comprobación no sustituye la base en uso. Requiere espacio libre y los roles
 
 ## Centro de sincronización y protección de datos
 
-Para actualizar a **v420**, sigue los pasos de [actualización](#si-ya-instalaste-la-versión-anterior) y ejecuta `sh workout-postgres/setup.sh` desde la raíz de la nueva descarga. Se reconstruyen la API y el servicio de copias. Se conserva el esquema 3 de PostgreSQL. En la web pulsa **Update App**. Para la app nativa hay que actualizar también el paquete iOS sobre la instalación que ya tiene los entrenamientos. Exporta una copia antes y conserva la app instalada.
+Para actualizar a **v421**, sigue los pasos de [actualización](#si-ya-instalaste-la-versión-anterior) y ejecuta `sh workout-postgres/setup.sh` desde la raíz de la nueva descarga. Se reconstruyen la API y el servicio de copias. Se conserva el esquema 3 de PostgreSQL. En la web pulsa **Update App**. Para la app nativa hay que actualizar también el paquete iOS sobre la instalación que ya tiene los entrenamientos. Exporta una copia antes y conserva la app instalada.
 
 Entra en **Settings → Data & sync → Sync center** con tu perfil. Los contadores incluyen los entrenamientos terminados. Excluyen el activo y los eliminados. Una raya indica que falta el dato del servidor. La fecha de la última sincronización correcta empieza a registrarse con esta versión y usa la hora local del dispositivo.
 
@@ -94,6 +94,19 @@ El [manual de protección del Mac mini](PROTECCION.md) explica cómo activar cad
 
 - **Encrypted copy** muestra el resultado de la segunda copia cifrada con age en un volumen externo. **Not set up** indica que falta configurarla. Las copias automáticas locales se conservan sin cifrar.
 - **Avisos externos**. Un monitor opcional puede avisar de fallos de la API, PostgreSQL o las copias, incluso si el Mac deja de responder. Sin configuración adicional, los avisos se muestran en la aplicación al sincronizar.
+
+## Revisar conflictos y duplicados
+
+Actualiza el servidor y la web. Si utilizas la app nativa, actualízala también sobre la instalación existente. La v421 mantiene los esquemas de almacenamiento y el vínculo de la cuenta. Conserva tu copia exportada. Si la primera transferencia ya estaba en curso, pulsa **Sync Now** para continuar sin importar todo de nuevo.
+
+En el perfil que tiene los entrenamientos, abre **Settings → Data & sync → Sync center → Review workouts**. También puedes tocar el aviso de sincronización para entrar en **Data & sync**. Cierra el editor del entrenamiento antes de confirmar una decisión.
+
+1. **Dos versiones del mismo entrenamiento.** Compara el dispositivo y el servidor. Para dos versiones completadas con ejercicios y series compatibles, elige qué lado conservar en cada diferencia. Las entradas que solo aparecen en un lado se incluyen por defecto. Elige **Absent** para excluir una serie. Pulsa **Preview merge** y revisa el resultado completo. También puedes elegir una versión entera con **Keep device** o **Keep server**. Si cambiaron el orden o las referencias y la app no puede emparejarlos, solo ofrece versiones enteras.
+2. **Dos entrenamientos con identificadores distintos.** La app sugiere comprobar horarios idénticos y también sesiones que empiezan y terminan con hasta dos minutos de diferencia y tienen los mismos ejercicios en el mismo orden. Puedes conservar las dos con **Keep both** o mover una a **Deleted workouts**. En una primera transferencia solo puedes archivar la copia del dispositivo. Revisa especialmente las sesiones realizadas en paralelo. Archivar cambia los totales y puede modificar el progreso de los retos.
+3. **Antes de guardar.** Vuelve atrás para corregir la selección o pulsa **Confirm**. Si la cuenta está vinculada, archivar requiere conexión para comprobar la otra copia. En el iPhone sin vincular puedes revisar duplicados locales sin conexión. Si se corta la red, recupera la conexión, pulsa **Sync Now** y comprueba que la cola se vacíe.
+4. **Deshacer.** En **Decision history**, abre la decisión y utiliza **Undo decision** o elige cuál de las dos versiones anteriores a la fusión quieres restaurar. Se comprueba la versión antes de guardar el cambio. Si hay cambios posteriores o una sincronización pendiente, la app puede bloquear la restauración. Exporta una copia antes de seguir. En un duplicado con horarios idénticos, utiliza la decisión guardada para deshacer el archivado.
+
+El historial muestra decisiones de entrenamiento entre los últimos 20 registros de recuperación de ese perfil y dispositivo. Las dos versiones se guardan en la misma transacción local que la decisión. El panel de administración no recibe estas copias. **Check integrity** sigue siendo de solo lectura. Si avisa de diferencias de series, sincroniza antes de abrir la revisión. Los avisos de posibles duplicados se revisan de forma manual.
 
 ## Recuperar un entrenamiento
 
@@ -122,7 +135,7 @@ Cada dirección tiene su propia caché y cola de cambios. Sincroniza antes de ca
 3. Con Tailscale conectado, abre en Safari la invitación HTTPS personal y completa la configuración si es una cuenta nueva. Guarda el enlace original en privado. Cada persona debe tener su propia cuenta. El propietario puede usar su dirección HTTPS y su código.
 4. En la **app nativa**, abre **Settings → Data & sync**, activa **Sync · Pro** y pulsa **Connect account**. Pega la invitación completa, incluido el fragmento de acceso, o la dirección HTTPS de tu perfil y tu código. Verifica el servidor y el perfil antes de confirmar. La app guarda la credencial en el llavero del iPhone. Cada base personal queda vinculada a un solo perfil del servidor. Los perfiles de demostración permanecen locales.
 5. Mantén la app abierta hasta que no queden cambios pendientes. Si se interrumpe la red, vuelve a abrirla y pulsa **Sync Now**. La app también reintenta al guardar, al recuperar conexión o al volver al primer plano. Compara el historial, las series de varias sesiones y sus fechas en el móvil y en la web del mismo perfil. Si ya había entrenamientos en el servidor, comprueba la unión de ambos historiales.
-6. La primera conexión guarda una copia local previa que puedes exportar con **Export pre-sync backup**. Si dos versiones del mismo ID difieren, revisa ambas y elige una. La app registra hasta 20 decisiones recientes para recuperación. Si coinciden inicio, fin y estado con un ID distinto, se pausa la importación para revisar el posible duplicado. Conserva ambas copias y solicita una revisión de los registros antes de volver a importar nada. No uses el importador web de SQLite con el archivo del iPhone.
+6. La primera conexión guarda una copia local previa que puedes exportar con **Export pre-sync backup**. Si la transferencia se detiene por un conflicto o posible duplicado, abre [Review workouts](#revisar-conflictos-y-duplicados). Las operaciones ya confirmadas se conservan. Reanuda la sincronización tras revisar las copias. No uses el importador web de SQLite con el archivo del iPhone.
 
 ## Social
 

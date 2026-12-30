@@ -328,7 +328,7 @@
           });
         }
         const remote=await request('/api/state');
-        const differences=[];
+        const differences=[],copies=new Map();
         await transaction(s=>{
           for(const [kind,key] of Object.entries(lists)) {
             const protectedIds=new Set(s.outbox.filter(x=>x.kind===kind).map(x=>x.entity.id));
@@ -342,7 +342,7 @@
               if(kind==='session' && row.status==='completed' && synced?.status==='completed' &&
                  row.version>0 && row.version===synced.version && !protectedIds.has(row.id) &&
                  !sameSets(row,synced)){
-                differences.push(row.id);
+                differences.push(row.id);copies.set(row.id,clone(synced));
                 merged.set(row.id,row);
                 continue;
               }
@@ -360,7 +360,7 @@
           s.initialized=true;
         });
         serverAdmin=remote.server_admin===true;
-        divergent=differences;
+        divergent=differences;driftCopies=copies;
         protectionAlert=backupWarning(remote.protection);
         if(!state.conflict && !state.outbox.length && !saveError && !divergent.length) {
           lastSyncAt=Date.now();
@@ -374,7 +374,228 @@
       else error=`Sync paused: ${e.message}. Your changes remain on this phone.`;
     } finally {syncing=false;emit();}
   }
+  // A review is a snapshot. Rebuild it inside the write transaction before
+  // applying anything. Keep snapshots in the profile's existing recovery log.
+  let driftCopies=new Map();
+  function equalReview(a,b) {
+    if(a===b)return true;
+    if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+    const keys=Object.keys(a);
+    return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&equalReview(a[k],b[k]));
+  }
+  function workoutConflictPair(s) {
+    const c=s.conflict;
+    if(c?.kind!=='session'||!c.current?.id)return null;
+    const a=s.sessions.find(x=>x.id===c.id),b=c.current;
+    if(!a)return null;
+    return {mode:a.id===b.id?'conflict':'transfer',a,b,op:c.op_id};
+  }
+  function decisionRows(s) {
+    return (s.recovery||[]).filter(r=>r.kind==='session'&&r.local&&r.server).map(r=>{
+      const [,choice,revision]=/^review:([a-z-]+):(\d+)$/.exec(r.reason||'')||[];
+      return {mode:'history',a:r.local,b:r.server,choice:choice||'earlier',version:Number(revision)||0,stamp:r.saved_at};
+    }).reverse();
+  }
+  function pairKey(a,b) {
+    return JSON.stringify([a,b].map(x=>[x.id,x.version||1]).sort(([x],[y])=>x<y?-1:1));
+  }
+  function localProfile(){
+    return typeof window.WorkoutNative?.workspace==='function'&&!window.WorkoutNative.workspace();
+  }
+  function reviewItems(s=state) {
+    const pending=[],history=decisionRows(s);
+    const conflict=workoutConflictPair(s);
+    if(conflict)pending.push(conflict);
+    const held=new Set(localProfile()?[]:s.outbox.filter(op=>op.kind==='session').map(op=>op.entity.id));
+    const ignored=new Set(history.filter(r=>r.choice==='both').map(r=>pairKey(r.a,r.b)));
+    const complete=[];
+    for(const a of s.sessions){
+      if(a.status!=='completed'||held.has(a.id))continue;
+      const b=driftCopies.get(a.id);
+      if(b&&a.version===b.version&&!sameSets(a,b)){pending.push({mode:'difference',a,b});continue;}
+      complete.push(a);
+    }
+    // Use a two-minute window instead of comparing every pair in a long history.
+    complete.sort((a,b)=>Date.parse(b.started_at)-Date.parse(a.started_at)||a.id.localeCompare(b.id));
+    for(let i=0;i<complete.length;i++){
+      const a=complete[i],start=Date.parse(a.started_at),end=Date.parse(a.ended_at);
+      if(!Number.isFinite(start)||!Number.isFinite(end))continue;
+      for(let j=i+1;j<complete.length;j++){
+        const b=complete[j],gap=start-Date.parse(b.started_at),finish=Math.abs(end-Date.parse(b.ended_at));
+        if(gap>120000)break;
+        if(!(finish<=120000)||ignored.has(pairKey(a,b)))continue;
+        if((gap||finish)&&(!a.exercises.length||a.exercises.length!==b.exercises.length||
+           !a.exercises.every((x,k)=>x.exercise_id===b.exercises[k].exercise_id)))continue;
+        if(pending.length>=50)return clone({pending,history,more:true});
+        pending.push({mode:'duplicate',a,b});
+      }
+    }
+    return clone({pending,history});
+  }
+
+  // Merge only aligned exercise instances and sets. An addition on either
+  // side may also represent a deletion on the other. Show every inclusion.
+  function reviewPlan(pair,picks={}) {
+    const {a,b}=pair,rows=[];
+    let unresolved=0,blocked='';
+    function choose(label,left,right,kind,exercise){
+      const comparable=x=>kind==='set'&&x?Object.fromEntries(Object.entries(x).filter(([,v])=>v!=null)):x;
+      const different=!equalReview(comparable(left),comparable(right));
+      const key=rows.length;
+      const selected=different?(picks[key]||(!left?'b':!right?'a':'')):'a';
+      if(different&&selected!=='a'&&selected!=='b')unresolved++;
+      rows.push({key,label,left,right,kind,exercise,different,selected});
+      return selected==='b'?right:left;
+    }
+    function aligned(left,right){
+      const longer=left.length>=right.length?left:right,shorter=longer===left?right:left;
+      const ids=new Set(shorter.map(x=>x.id));
+      const shared=longer.filter(x=>ids.has(x.id));
+      if(shared.length!==shorter.length||!shared.every((x,i)=>x.id===shorter[i].id))return null;
+      const l=new Map(left.map(x=>[x.id,x])),r=new Map(right.map(x=>[x.id,x]));
+      return longer.map(x=>[l.get(x.id),r.get(x.id)]);
+    }
+    const without=(x,...keys)=>Object.fromEntries(Object.entries(x).filter(([k,v])=>v!=null&&!keys.includes(k)));
+    if(a.id!==b.id||a.status!=='completed'||b.status!=='completed')
+      return {blocked:'Only completed versions of the same workout can be merged.',rows};
+    const exercises=aligned(a.exercises,b.exercises);
+    if(!exercises)return {blocked:'Exercise IDs or order changed. Choose a whole workout to avoid counting exercises twice.',rows};
+    const result={...a,exercises:[]};
+    const unsafe='Training context changed. Choose a whole workout to preserve the original references.';
+    const header=x=>without(x,'exercises','name','notes','version','updated_at','started_at','ended_at');
+    if(!equalReview(header(a),header(b)))blocked=unsafe;
+    for(const field of ['name','notes']){
+      result[field]=choose(field==='name'?'Workout':'Notes',a[field]??'',b[field]??'','text');
+    }
+    const times=choose('Time',[a.started_at,a.ended_at],[b.started_at,b.ended_at],'time');
+    [result.started_at,result.ended_at]=times;
+    const ids=new Set();
+    for(const [x,y] of exercises){
+      if(!x||!y){
+        const one=x||y;
+        if(one.import_source||one.superset_id)blocked=unsafe;
+        const keep=choose(one.name,x,y,'exercise');
+        if(keep)result.exercises.push(keep);
+        continue;
+      }
+      const base=z=>without(z,'sets','notes');
+      if(!equalReview(base(x),base(y)))blocked=unsafe;
+      const sets=aligned(x.sets,y.sets);
+      if(!sets){blocked='Set IDs or order changed. Choose one whole workout to avoid counting sets twice.';break;}
+      const out={...x,sets:[]};
+      out.notes=choose(x.name+' · Notes',x.notes??'',y.notes??'','text');
+      for(const [index,[l,r]] of sets.entries()){
+        if(!equalReview(l?.import_source??null,r?.import_source??null))blocked=unsafe;
+        const selected=choose(x.name+' · Set '+(index+1),l,r,'set',x);
+        if(selected)out.sets.push(selected);
+      }
+      if(out.sets.length>100||!out.sets.length&&(x.sets.length||y.sets.length))blocked='Keep at least one set per exercise or choose a whole workout.';
+      result.exercises.push(out);
+    }
+    for(const x of result.exercises)for(const set of x.sets){
+      if(ids.has(set.id))blocked=unsafe;
+      ids.add(set.id);
+    }
+    if(!result.exercises.length)blocked='Choose a whole workout.';
+    return {rows,blocked,unresolved,merged:!blocked&&!unresolved?clone(result):null};
+  }
+
+  function saveDecision(s,pair,choice,version) {
+    s.recovery.push({kind:'session',reason:'review:'+choice+':'+(version||0),
+      saved_at:new Date().toISOString(),local:clone(pair.a),server:clone(pair.b)});
+    s.recovery=s.recovery.slice(-20);
+  }
+  function reviewWrite(s,pair,choice,picks) {
+    const {a,b,mode}=pair;
+    const stale=()=>{throw Error('Workout changed. Reopen the review before choosing a version.');};
+    const get=id=>s.sessions.find(x=>x.id===id);
+    const queued=id=>!localProfile()&&s.outbox.some(op=>op.kind==='session'&&op.entity.id===id);
+    const revise=(input,current)=>applyEntries(s,[{kind:'session',entity:{...clone(input),version:current.version}}])[0];
+    if(mode==='history'){
+      const entry=s.recovery.find(r=>r.saved_at===pair.stamp&&equalReview(decisionRows({recovery:[r]})[0],pair));
+      if(!entry||s.conflict||!['undo-a','undo-b'].includes(choice))return stale();
+      if(pair.choice==='both'){
+        entry.reason='review:undone:0';
+        return;
+      }
+      if(!['local','server','merge','archive-a','archive-b'].includes(pair.choice))return stale();
+      const original=choice==='undo-a'?a:b,current=get(original.id);
+      if(a.id!==b.id&&choice!==(pair.choice==='archive-a'?'undo-a':'undo-b'))return stale();
+      if(!current||current.version!==pair.version||queued(current.id)||driftCopies.has(current.id)||
+         original.status!=='completed'||current.status==='active')return stale();
+      const restored=revise(original,current);
+      entry.reason='review:undone:0';
+      saveDecision(s,{a:current,b:original},'restored',restored.version);
+      return;
+    }
+    if(mode==='conflict'||mode==='transfer'){
+      if(!equalReview(workoutConflictPair(s),pair)||!s.outbox.some(o=>o.op_id===pair.op&&o.kind==='session'&&o.entity.id===a.id))return stale();
+    }else if(!reviewItems(s).pending.some(row=>equalReview(row,pair)))return stale();
+    if(mode==='transfer'||mode==='duplicate'){
+      const initial=mode==='transfer';
+      if(initial&&(!pair.op.startsWith('initial-')||!window.WorkoutNative))return stale();
+      if(choice!=='both'&&choice!=='archive-a'&&!(choice==='archive-b'&&!initial))return stale();
+      const target=choice==='archive-b'?b:a;
+      if(choice!=='both'&&(a.status!=='completed'||b.status!=='completed'||queued(b.id)))return stale();
+      if(initial){
+        // Replace only this ID's never-accepted operations. The new initial
+        // operation remains replayable even if the acknowledgement is lost.
+        const row=get(a.id);
+        if(choice==='archive-a'){
+          row.status='discarded';row.version=(row.version||0)+1;row.updated_at=new Date().toISOString();
+        }
+        s.outbox=s.outbox.filter(o=>o.kind!=='session'||o.entity.id!==a.id);
+        s.outbox.unshift({op_id:'initial-reviewed-'+crypto.randomUUID(),kind:'session',entity:clone(row),
+          base_version:0,mapping_format:2,setup_format:1});
+        saveDecision(s,pair,choice,row.version);
+        s.conflict=null;
+      }else{
+        const saved=choice==='both'?target:revise({...target,status:'discarded'},target);
+        if(choice!=='both')s.outbox.at(-1).op_id='review-archive-'+crypto.randomUUID();
+        saveDecision(s,pair,choice,saved.version);
+      }
+      return;
+    }
+    if(!['conflict','difference'].includes(mode)||a.id!==b.id)return stale();
+    const result=choice==='merge'?reviewPlan(pair,picks).merged:choice==='local'?a:choice==='server'?b:null;
+    if(!result)throw Error('Review every differing set before merging.');
+    if(mode==='conflict'){
+      s.outbox=s.outbox.filter(o=>o.kind!=='session'||o.entity.id!==a.id);
+      s.conflict=null;
+    }
+    s.sessions[s.sessions.findIndex(x=>x.id===a.id)]=clone(b);
+    const saved=choice==='server'?b:revise(result,b);
+    if(choice!=='server')s.outbox.unshift(s.outbox.pop());
+    saveDecision(s,pair,choice,saved.version);
+  }
+  async function applyReview(pair,choice,picks={}) {
+    const expected=clone(pair),selections=clone(picks);
+    await lock(async()=>{
+      // Do not archive the only remaining copy if the other device changed
+      // the candidate during review. A failed read leaves the queue untouched.
+      if(!localProfile()&&(choice==='archive-a'||choice==='archive-b')){
+        if(window.WorkoutNative&&!window.WorkoutNative.syncEnabled())throw Error('Reconnect to confirm both workouts.');
+        const keep=choice==='archive-a'?expected.b:expected.a;
+        let remote;
+        try{remote=await request('/api/state');}
+        catch{throw Error('Reconnect to confirm both workouts. Nothing was changed.');}
+        const found=remote.sessions.find(x=>x.id===keep.id);
+        if(!found||found.status!=='completed'||found.version!==keep.version||!sameSets(found,keep))
+          throw Error('The other workout changed. Sync and review both copies again.');
+      }
+      await transaction(s=>reviewWrite(s,expected,choice,selections));
+      if(expected.mode==='difference'){
+        driftCopies.delete(expected.a.id);
+        divergent=divergent.filter(id=>id!==expected.a.id);
+      }
+    });
+    error='';
+    await sync();
+  }
+
   async function resolveConflict(choice) {
+    const pair=workoutConflictPair(state);
+    if(pair)return applyReview(pair,choice);
     if(!['local','server'].includes(choice))throw new Error('Choose phone or server.');
     await lock(async()=>{
       await transaction(s=>{
@@ -544,5 +765,5 @@
     return data;
   }
   async function flushLocal(){await lock(async()=>{});if(saveError)throw Error(saveError);}
-  window.WorkoutStore={init,getState,inspectSync,canManageServer:()=>serverAdmin,deletedWorkouts,restoreWorkout,exerciseName,preferredLabel,setPreferredLabel,saveExerciseCollection,deleteExerciseCollection,collectionRestorePreview,restoreExerciseCollections,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
+  window.WorkoutStore={init,getState,reviewItems:()=>reviewItems(),reviewPlan,applyReview,inspectSync,canManageServer:()=>serverAdmin,deletedWorkouts,restoreWorkout,exerciseName,preferredLabel,setPreferredLabel,saveExerciseCollection,deleteExerciseCollection,collectionRestorePreview,restoreExerciseCollections,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
 })();

@@ -112,13 +112,17 @@ export async function uploadInitial(state,request,transaction) {
   }
   const response=await request('/api/native-import',{method:'POST',headers:{
     'Content-Type':'application/json','X-Workout-Client':'workout-web'
-  },body:JSON.stringify({operations})});
+  },body:JSON.stringify({operations,review_duplicates:true})});
   if (!response.results?.length && !response.conflict) throw Error('Missing import results.');
   await transaction(next=>{
     acknowledge(next,operations.slice(0,response.results.length),response.results);
     if (response.conflict) {
       const op=next.outbox[0], conflict=response.conflict;
-      if (!op || op.op_id!==conflict.op_id || conflict.current?.id!==op.entity.id) throw Error('Unexpected conflict.');
+      const duplicate=conflict.error==='duplicate_candidate' && op?.kind==='session' &&
+        conflict.kind==='session' && conflict.id===op.entity.id &&
+        conflict.current?.id && conflict.current.id!==op.entity.id;
+      if (!op || op.op_id!==conflict.op_id || (!duplicate && conflict.current?.id!==op.entity.id))
+        throw Error('Unexpected conflict.');
       next.conflict=conflict;
     } else if (response.results.length!==operations.length) throw Error('Incomplete sync response.');
   });

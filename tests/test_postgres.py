@@ -274,6 +274,19 @@ class PostgresAPI(unittest.TestCase):
         self.a.update(row,row,{'action':'setup','draft':{'name':name},'consent':CONSENT})
         return (created['code'],row['id'])
 
+    def test_opposite_duplicate_decisions_are_serialized(self):
+        account = self.profile("Concurrent review")
+        for ident in ("archive-one", "archive-two"):
+            self.assertEqual(self.req('/api/mutate', *account,
+                data=mutation(workout(ident), "session", op="add-"+ident))[0], 200)
+        def discard(ident):
+            return self.req('/api/mutate', *account, data=mutation(
+                workout(ident, "discarded"), "session", 1, "review-archive-"+ident))[0]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(sorted(pool.map(discard, ("archive-one","archive-two"))), [200,409])
+        sessions = self.req('/api/state', *account)[1]["sessions"]
+        self.assertEqual(sorted(s["status"] for s in sessions), ["completed","discarded"])
+
     def test_native_transfer(self):
         import json
         import subprocess

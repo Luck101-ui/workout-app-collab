@@ -218,6 +218,99 @@ for(const copy of [combined,repo.state]){
 assert.ok((await repo.integrity()).ok);
 driver.close();
 
+// A first transfer matches a different ID even with a small clock shift.
+// Acknowledged operations must survive the pause and the conflicting pair
+// must still be reviewable after a cold SQLite restart.
+enabled=false;
+const file=filename+'.duplicate';
+({driver,repo,store}=await phone(file));
+const candidate=structuredClone(session);
+candidate.id='different-workout';
+candidate.started_at=new Date(Date.parse(session.started_at)+60000).toISOString();
+candidate.ended_at=new Date(Date.parse(session.ended_at)+60000).toISOString();
+candidate.exercises[0].sets[0].reps=12;
+await repo.importState({...repo.state,exercises:[...repo.state.exercises,custom],sessions:[candidate]});
+await prepareInitialSync(repo,account.sync_id,account.catalogue_ids);
+enabled=true;
+await store.sync();
+assert.equal(repo.state.conflict?.id,candidate.id,store.getState().error);
+assert.equal(repo.state.conflict.current.id,session.id);
+assert.equal(repo.state.outbox.length,1);
+assert.equal((await getRemote()).sessions.length,67);
+driver.close();
+enabled=false;
+({driver,repo,store}=await phone(file));
+const pair=store.reviewItems().pending[0];
+assert.equal(pair.mode,'transfer');
+assert.equal(pair.a.exercises[0].sets[0].reps,12);
+await assert.rejects(store.applyReview(pair,'archive-a'),/Reconnect/);
+assert.equal(repo.state.outbox.length,1);
+assert.equal(repo.state.recovery.length,0);
+enabled=true;
+loseReply=true;
+await store.applyReview(pair,'archive-a');
+assert.equal(repo.state.conflict,null);
+assert.equal(repo.state.outbox.length,1);
+assert.equal(repo.state.recovery.length,1);
+assert.equal(repo.state.recovery[0].local.status,'completed');
+assert.equal(repo.state.recovery[0].server.id,session.id);
+driver.close();
+enabled=false;
+({driver,repo,store}=await phone(file));
+enabled=true;
+await store.sync();
+assert.equal(repo.state.outbox.length,0,store.getState().error);
+assert.equal(repo.state.sessions.filter(x=>x.status==='completed').length,66);
+assert.equal(repo.state.sessions.find(x=>x.id===candidate.id).status,'discarded');
+const decision=store.reviewItems().history[0];
+assert.equal(decision.choice,'archive-a');
+await store.applyReview(decision,'undo-a');
+assert.equal(repo.state.sessions.filter(x=>x.status==='completed').length,67);
+assert.equal((await getRemote()).sessions.filter(x=>x.id===candidate.id).length,1);
+assert.equal(repo.state.sessions.find(x=>x.id===candidate.id).exercises[0].sets[0].reps,12);
+const possible=store.reviewItems().pending.find(x=>x.mode==='duplicate');
+assert.ok(possible);
+await store.applyReview(possible,'both');
+assert.equal(store.reviewItems().pending.filter(x=>x.mode==='duplicate').length,0);
+assert.ok((await repo.integrity()).ok);
+driver.close();
+
+// Merge the first phone's extra set with another device's updated reps.
+enabled=false;
+({driver,repo,store}=await phone(file));
+const localEdit=structuredClone(repo.state.sessions.find(row=>row.id===session.id));
+const otherEdit=structuredClone(localEdit);
+const localSets=localEdit.exercises[0].sets;
+localSets.push({...localSets[0],id:'last-extra-set',reps:4});
+await store.save('session',localEdit);
+otherEdit.exercises[0].sets[0].reps=5;
+await editRemote(otherEdit,otherEdit.name);
+enabled=true;
+await store.sync();
+const clash=store.reviewItems().pending.find(item=>item.mode==='conflict');
+assert.ok(clash,store.getState().error);
+const plan=store.reviewPlan(clash);
+assert.equal(plan.blocked,'');
+const change=plan.rows.find(r=>r.kind==='set'&&r.left?.id==='set-1');
+assert.ok(change?.different);
+const picks=Object.fromEntries(plan.rows.filter(r=>r.different&&r.left&&r.right).map(r=>[r.key,'b']));
+await store.applyReview(clash,'merge',picks);
+assert.equal(repo.state.outbox.length,0,store.getState().error);
+const merged=(await getRemote()).sessions.find(row=>row.id===session.id);
+assert.equal(merged.exercises[0].sets.length,4);
+assert.equal(merged.exercises[0].sets[0].reps,5);
+assert.equal(merged.exercises[0].sets.at(-1).reps,4);
+driver.close();
+enabled=false;
+({driver,repo,store}=await phone(file));
+assert.equal(store.reviewItems().history[0].choice,'merge');
+enabled=true;
+await store.applyReview(store.reviewItems().history[0],'undo-b');
+assert.equal(repo.state.outbox.length,0,store.getState().error);
+assert.equal((await getRemote()).sessions.find(row=>row.id===session.id).exercises[0].sets.length,3);
+assert.ok((await repo.integrity()).ok);
+driver.close();
+
 // Use a separate SQLite file to check that server privileges are granted
 // by a bound sync only and are cleared when the server rejects the binding.
 enabled=false;
