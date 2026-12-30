@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261230-axo-coverage-4';
+const APP_RELEASE='20261230-joint-workout-4';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1402,7 +1402,7 @@ function freshInstances(list) { const groupIds=new Map();return list.map(e=>{if(
 function workoutName(){ const h=new Date().getHours();return `${h<12?'Morning':h<17?'Afternoon':'Evening'} Workout`; }
 async function beginWorkout(template=null) { if(template?.adaptive){window.WorkoutAdaptiveUI.open();return;} if(active()){openModal({type:'existing-active',templateId:template?.id||null});return;} const session={id:id(),name:template?.name||workoutName(),template_id:template?.id||null,started_at:now(),ended_at:null,status:'active',notes:template?.notes||'',exercises:freshInstances(template?.exercises||[]),version:0}; const saved=await store.save('session',session);openEditor('session',saved); }
 // Add only selected exercises a partner session needs. Existing logged sets stay personal.
-async function joinPartnerWorkout(rows,expected){
+async function joinPartnerWorkout(rows,expected,skipped=[]){
  await flushEditor();
  const existing=active();
  if((existing?.id||null)!==expected)throw Error('Your active workout changed. Reopen Join to review it.');
@@ -1424,9 +1424,17 @@ async function joinPartnerWorkout(rows,expected){
   used.add(exercise.id);pairs[exercise.id]=row.slot;
  }
  if(session.exercises.length>100)throw Error('A workout can hold 100 exercises. Select fewer shared exercises.');
+ const away=[];
+ for(const row of skipped){
+  const exercise=session.exercises.find(e=>!used.has(e.id)&&e.exercise_id===row.exercise_id&&e.measurement===row.measurement);
+  if(!exercise)continue;
+  used.add(exercise.id);
+  pairs[exercise.id]=row.slot;
+  away.push(exercise.id);
+ }
  const saved=!existing||session.exercises.length!==existing.exercises.length?await store.save('session',session):session;
  openEditor('session',saved);
- return {session:saved.id,pairs};
+ return {session:saved.id,pairs,away};
 }
 async function beginAdaptiveWorkout(preview){
  return exclusive(async()=>{if(active()){openEditor('session',active());toast('Finish or cancel your active workout before starting another.');return;}
@@ -1849,7 +1857,7 @@ function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget'
    ${exerciseSetupsEnabled()?button('equipment-setup','Setup override','text-button full',attrs):''}
   </div>`,'set-options-sheet');
  }
- if(m.type==='editor-options'){const ed=state.editor,isTemplate=ed.kind==='template';return quickCard(ed.entity.name,`<div class="action-list">${!ed.readonly&&ed.entity.exercises.length>1?actionRow('reorder-exercises','Reorder exercises','up'):''}${!ed.readonly?actionRow('workout-note',ed.entity.notes?'Edit Workout Note':'Add Workout Note','note'):''}${(!isTemplate||ed.weeklyContext)&&prefs().templates?actionRow('save-as-template','Save as Template','copy'):''}${!isTemplate&&ed.readonly?actionRow('repeat-workout','Perform Again','play',`data-id="${esc(ed.entity.id)}"`):''}${!isTemplate&&ed.entity.status==='completed'?actionRow('edit-workout-duration','Edit Duration','timer'):''}${!isTemplate?actionRow('edit-workout-date','Edit Date & Duration','calendar'):''}${isTemplate&&!ed.weeklyContext?actionRow('template-add-week','Add to Weekly Plan','folder',`data-id="${esc(ed.entity.id)}"`):''}${isTemplate&&!ed.weeklyContext?actionRow('pin-template',ed.entity.pinned?'Unpin Template':'Pin Template','pin',`data-id="${esc(ed.entity.id)}"`):''}${isTemplate&&!ed.weeklyContext?actionRow('archive-template-prompt','Archive Template','trash',`data-id="${esc(ed.entity.id)}"`,true):ed.entity.status==='completed'?actionRow('discard-history-prompt','Remove from History','trash','',true):''}</div>`);}
+ if(m.type==='editor-options'){const ed=state.editor,isTemplate=ed.kind==='template';return quickCard(window.WorkoutTogether.title(ed.entity),`<div class="action-list">${window.WorkoutTogether.joinedRoom(ed.entity.id)?actionRow('share-together-rename','Rename workout','edit')+actionRow('share-together-jam-edit','Spotify Jam invite','link')+actionRow('share-together-end','Leave partner session','close'):''}${!ed.readonly&&ed.entity.exercises.length>1?actionRow('reorder-exercises','Reorder exercises','up'):''}${!ed.readonly?actionRow('workout-note',ed.entity.notes?'Edit Workout Note':'Add Workout Note','note'):''}${(!isTemplate||ed.weeklyContext)&&prefs().templates?actionRow('save-as-template','Save as Template','copy'):''}${!isTemplate&&ed.readonly?actionRow('repeat-workout','Perform Again','play',`data-id="${esc(ed.entity.id)}"`):''}${!isTemplate&&ed.entity.status==='completed'?actionRow('edit-workout-duration','Edit Duration','timer'):''}${!isTemplate?actionRow('edit-workout-date','Edit Date & Duration','calendar'):''}${isTemplate&&!ed.weeklyContext?actionRow('template-add-week','Add to Weekly Plan','folder',`data-id="${esc(ed.entity.id)}"`):''}${isTemplate&&!ed.weeklyContext?actionRow('pin-template',ed.entity.pinned?'Unpin Template':'Pin Template','pin',`data-id="${esc(ed.entity.id)}"`):''}${isTemplate&&!ed.weeklyContext?actionRow('archive-template-prompt','Archive Template','trash',`data-id="${esc(ed.entity.id)}"`,true):ed.entity.status==='completed'?actionRow('discard-history-prompt','Remove from History','trash','',true):''}</div>`);}
  if(m.type==='workout-date'){const e=state.editor.entity;return sheet('Date & Duration',`<form id="date-form"><label class="field">Started<input type="datetime-local" name="started" value="${localDateValue(e.started_at)}" required></label>${e.status==='completed'?`<label class="field">Finished<input type="datetime-local" name="ended" value="${localDateValue(e.ended_at)}" required></label>`:''}<button class="primary full" type="submit">Save</button></form>`);}
  if(m.type==='finish'||m.type==='finished'){
   const done=m.type==='finished',e=done?entityById('session',m.id):state.editor.entity;
@@ -1869,7 +1877,7 @@ function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget'
    ${!stats.sets?'<p class="notice">No checked sets. Save an empty workout?</p>':''}
    ${durationFields(e,true)}
    ${!prefs().templates?'':template?`<label class="field">${esc(template.name)} template<select name="template_action"><option value="keep">Keep Original Template</option><option value="values">Update Values Only</option><option value="all">Update Template and Values</option></select></label>`:`<label class="row small"><input name="save_template" type="checkbox">Save as a new template</label>`}
-   ${window.WorkoutGroupsUI?.finishAudience(e)||''}
+   ${window.WorkoutTogether.finishForm(e.id)||window.WorkoutGroupsUI?.finishAudience(e)||''}
    <button class="primary full" type="submit">Finish Workout</button>
   </form>`;
   return window.WorkoutUI.sheet({variant:'workout',title:done?'Workout Complete':'Finish Workout',body});
@@ -2499,9 +2507,11 @@ async function submitForm(form){
  if(form.id==='date-form'){const started=new Date(data.get('started')),ended=data.get('ended')?new Date(data.get('ended')):null;if(!Number.isFinite(started.valueOf())||(ended&&!Number.isFinite(ended.valueOf())))throw new Error('Enter a valid date');if(started>Date.now())throw new Error('Start time cannot be in the future');if(ended&&ended>Date.now())throw new Error('Finish time cannot be in the future');if(ended&&ended<started)throw new Error('Finish time must be after the start');ed.entity.started_at=started.toISOString();if(ended)ed.entity.ended_at=ended.toISOString();const readonly=ed.readonly;ed.readonly=false;await persistEditor();ed.readonly=readonly;closeModal(true);render();return;}
  if(form.id==='finish-form'){
   await flushEditor();const finished=clone(ed.entity);finished.name=String(data.get('name')).trim();if(!finished.name)throw new Error('Enter a workout name');finished.status='completed';finished.ended_at=data.get('duration_minutes')?window.WorkoutSetup.durationEnd(finished.started_at,data.get('duration_minutes')):now();const template=finished.template_id&&entityById('template',finished.template_id),choice=data.get('template_action');
-  await window.WorkoutGroupsUI?.prepareFinish(finished,data.get('social_audience'));
+  const joint=window.WorkoutTogether.finishContext(finished.id);
+  await window.WorkoutGroupsUI?.prepareFinish(finished,joint?'private':data.get('social_audience'));
+  window.WorkoutTogether.rememberFinish(joint,finished,data.has('joint_share'));
   // Save the workout first: a template update must never lose the workout itself.
-  const saved=await store.save('session',finished);state.editor=null;timer=null;writeLocal('workout.rest',null);
+  const saved=await store.save('session',finished);window.WorkoutTogether.syncFinishes().catch(()=>{});state.editor=null;timer=null;writeLocal('workout.rest',null);
   try{
    if(prefs().templates&&template&&choice&&choice!=='keep'){const t=clone(template);if(choice==='all'){t.exercises=freshInstances(finished.exercises);t.notes=finished.notes;}else if(choice==='values'){const used=new Set();t.exercises.forEach(te=>{const idx=finished.exercises.findIndex((fe,i)=>!used.has(i)&&fe.exercise_id===te.exercise_id);if(idx<0)return;used.add(idx);const fe=finished.exercises[idx];te.sets=te.sets.map((ts,i)=>{const fs=fe.sets[i];return fs?{...ts,weight:fs.weight,reps:fs.reps,duration:fs.duration,distance:fs.distance,tempo:fs.tempo??null,execution_focus:fs.execution_focus?clone(fs.execution_focus):null,effort:null,target_effort:fs.target_effort?clone(fs.target_effort):null,completed:false,completed_at:null}:ts;});});}await store.save('template',t);}
    else if(prefs().templates&&!template&&data.get('save_template'))await store.save('template',{id:id(),name:finished.name,folder:'',notes:finished.notes,archived:false,exercises:freshInstances(finished.exercises),version:0});

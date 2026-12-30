@@ -31,8 +31,12 @@ const note='<span data-jam-note aria-hidden="true">♫</span>';
 function link(url,label){
  return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+label+' <span aria-hidden="true">↗</span></a>';
 }
-function row(c){
+function row(c,compact=false){
  const url=saved(c);
+ if(compact){
+  const label=c.guest?(url?'Open Jam':'Join Jam'):(url?'Manage Jam':'Add Jam');
+  return '<div data-jam-row>'+ (c.guest&&url?link(url,note+' '+label):button('edit',note+' '+label,'text','aria-haspopup="dialog"'))+'</div>';
+ }
  if(c.guest&&url)return '<div data-jam-row>'+link(url,note+' Join Spotify Jam')+button('edit','Edit','text','aria-label="Edit Jam invite"')+'</div>';
  const label=c.guest?'Join Spotify Jam':url?'Jam link added':'Add Spotify Jam';
  return '<div data-jam-row>'+button('edit',note+' '+label,'text','aria-haspopup="dialog"')+'</div>';

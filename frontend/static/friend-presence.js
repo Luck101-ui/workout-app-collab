@@ -53,19 +53,20 @@ async function request(payload){
   payload.exercise_rest={token:snapshot.together.token,enabled,
    slot:enabled?timer?.exId:null,seconds:enabled&&timer?Math.ceil((timer.until-Date.now())/1000):0};
  }
- const r=await fetch('/api/accounts/presence',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify({...payload,messages:true,together_client:true,partner_view:payload.partner_view||(api.getModal()?.type==='share-live-workout'?api.getModal().id.replace(/^presence:/,''):undefined)}),cache:'no-store',signal:AbortSignal.timeout(10000)});
+ const r=await fetch('/api/accounts/presence',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify({...payload,messages:true,together_client:true,joint_client:true,partner_view:payload.partner_view||(api.getModal()?.type==='share-live-workout'?api.getModal().id.replace(/^presence:/,''):undefined)}),cache:'no-store',signal:AbortSignal.timeout(10000)});
  const d=await r.json();if(!r.ok)throw Error(d.message||'Activity is unavailable. Try again online.');return {...d,seq};
 }
 function accept(d){if(d.seq<(snapshot?.seq||0))return;
  if(d.venues)venues=d.venues;
  if(d.lease)lease=d.lease;
  if(!d.checkin)lease='';
- const {items,reports,threads,...summary}=d;snapshot=summary;received=performance.now();wallReceived=Date.now();failed=false;update();}
+ const changedPosts=JSON.stringify(d.joint_posts||[])!==JSON.stringify(snapshot?.joint_posts||[]);
+ const {items,reports,threads,...summary}=d;snapshot=summary;received=performance.now();wallReceived=Date.now();failed=false;update();if(changedPosts&&document.querySelector('#app>.screen .activity-page'))api.render();}
 async function refresh(force=false){
  update();if(!eligible()||!visible())return;
  if(busy){rerun=rerun||force;return;}if(!force&&Date.now()<next)return;
  busy=true;next=Date.now()+interval;
- try{accept(await request(snapshot?.me.enabled||lease?{action:'pulse',device,session:api.getTraining()||(snapshot?.together?api.activeSession():null)||null,lease}:{action:'state'}));await window.WorkoutSharing.refreshMessages();}
+ try{accept(await request(snapshot?.me.enabled||lease?{action:'pulse',device,session:api.getTraining()||(snapshot?.together?api.activeSession():null)||null,lease}:{action:'state'}));await window.WorkoutTogether.syncFinishes();await window.WorkoutSharing.refreshMessages();}
  catch{failed=true;update();}finally{busy=false;if(rerun){rerun=false;refresh(true);}}
 }
 function changed(){if(!api)return;const value=api.getTraining();if(value!==lastTraining){lastTraining=value;if(snapshot?.me.enabled||lease)refresh(true);}}

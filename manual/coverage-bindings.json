@@ -1,4 +1,9 @@
 {
+  "attribute.name.joint_share": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "Both people choose whether to publish their partner workout at Finish."
+  },
   "action.exercise-keep": {
     "entry": "action.edit-exercise",
     "disposition": "shared",

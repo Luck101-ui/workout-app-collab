@@ -22,6 +22,66 @@ class Sharing(unittest.TestCase):
         code = self.presence('invite','jess')[1]['invite']
         self.assertTrue(self.presence('connect',code=code,name='Alex')[1]['friends'][0]['mutual'])
 
+    def start_joint(self):
+        self.mutual()
+        self.active()
+        guest = self.a.database(self.a.row('jess'))
+        with guest.connect() as c:
+            c.execute("INSERT INTO sessions VALUES('g1','Own',NULL,'2026-12-15T10:00:00Z',NULL,'active',1,'now','{}')")
+        self.presence('training-partner',peer=self.peer,previous=None)
+        self.presence('training-partner','jess',peer=self.owner_id,previous=None)
+        self.presence('pulse',device='phone',session='s1')
+        self.presence('pulse','jess',device='phone',session='g1')
+        offer = self.presence('state','jess')[1]['friends'][0]['together_workout']
+        consent = dict(joint_client=True,together_client=True)
+        result = self.presence('together','jess',operation='invite',peer=self.owner_id,workout=offer,
+                               session='g1',pairs={},plans_client=True,**consent)[1]
+        token = result['together']['token']
+        self.assertTrue(self.presence('together',operation='accept',peer=self.peer,token=token,**consent)[1]['together']['joint'])
+        return token,guest
+
+    def finish_choice(self, token, who, session, share):
+        return self.presence('joint-finish',who,token=token,session=session,share=share,joint_client=True)[1]
+
+    def test_joint_finishes_survive_restart_and_publish_once(self):
+        token,guest = self.start_joint()
+        self.assertEqual(self.finish_choice(token,'jess','g1',True)['joint_result'],'sync')
+        with guest.connect() as c:
+            c.execute("UPDATE sessions SET status='completed',ended_at='2026-12-15T10:24:00Z' WHERE id='g1'")
+        self.assertEqual(self.finish_choice(token,'jess','g1',True)['joint_posts'],[])
+        self.server.presence = Presence(self.a)
+        state = self.presence('state',joint_client=True,together_client=True)[1]
+        self.assertEqual(state['together']['peer_finished_at'],'2026-12-15T10:24:00Z')
+        self.assertEqual(state['joint_posts'],[])
+        with self.owner.connect() as c:
+            c.execute("UPDATE sessions SET status='completed',ended_at='2026-12-15T10:48:00Z' WHERE id='s1'")
+        posts = self.finish_choice(token,'owner','s1',True)['joint_posts']
+        self.assertEqual(len(posts),1)
+        self.assertEqual(posts[0]['participants'],[{'name':'Jess','minutes':24},{'name':'Alex','minutes':48}])
+        self.assertEqual(self.finish_choice(token,'owner','s1',True)['joint_posts'],posts)
+        self.assertEqual(self.presence('state','jess',joint_client=True)[1]['joint_posts'],posts)
+        with self.a.connect() as c:
+            feed = self.server.presence.sharing.joint_posts
+            self.assertEqual(feed(c,'third-friend'),[])
+            for author in [self.peer,self.owner_id]:
+                c.executemany('INSERT INTO presence_links VALUES(?,?)',[(author,'third-friend'),('third-friend',author)])
+            self.assertEqual(feed(c,'third-friend'),posts)
+            c.execute('DELETE FROM presence_links WHERE owner=? AND viewer=?',(self.peer,'third-friend'))
+            self.assertEqual(feed(c,'third-friend'),[])
+
+    def test_one_private_finish_keeps_joint_post_private(self):
+        token,guest = self.start_joint()
+        for db,who,session,share in [(self.owner,'owner','s1',False),(guest,'jess','g1',True)]:
+            with db.connect() as c:
+                c.execute("UPDATE sessions SET status='completed',ended_at='2026-12-15T10:24:00Z' WHERE id=?",(session,))
+            self.assertEqual(self.finish_choice(token,who,session,share)['joint_posts'],[])
+        self.assertEqual(self.finish_choice(token,'owner','s1',True)['joint_posts'],[])
+
+    def test_leaving_cancels_pending_joint_post(self):
+        token,guest = self.start_joint()
+        self.presence('together',operation='leave',token=token,peer=self.peer)
+        self.assertEqual(self.finish_choice(token,'jess','g1',True)['joint_result'],'ended')
+
     def test_together_invitation_consent_and_session_scope(self):
         self.mutual()
         self.active()

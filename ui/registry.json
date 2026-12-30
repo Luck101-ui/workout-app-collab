@@ -342,6 +342,7 @@
         "static/app.js",
         "static/workout-jam.js",
         "static/train-together.js",
+        "static/groups.css",
         "static/set-keypad.js",
         "static/set-keypad.css",
         "static/gestures.js",
@@ -361,7 +362,7 @@
         "tests/test_mapping_workspace_browser.cjs",
         "tests/test_compact_menus_browser.cjs"
       ],
-      "contract": "Execution uses independent ROM and primary focus lists in the content pane. The mode rail stays anchored. Lists scroll within the pad and return after selection. Partner tables use a fixed footer and animate only changed field text and table size. Respect reduced motion."
+      "contract": "Each participant edits their own sets. Skipped partner exercises collapse and retain personal rows for rejoining. Partner set views are read-only."
     },
     {
       "id": "ui.analytics",

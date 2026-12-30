@@ -58,7 +58,8 @@ function liveRoom(){
  const partner=source.selectedPartner();
  if(!isJess(partner)||partner.id!==demo.peer)return null;
  const exercises=demoWorkout(partner);
- return {...demo,plans:demo.plans||[],name:'Jess',personId:demo.peer,state:'joined',exercises};
+ const finish = demoFinishTime(demo,exercises);
+ return {...demo,joint:true,peer_finished_at:Date.now()>=finish?new Date(finish).toISOString():null,plans:demo.plans||[],name:'Jess',personId:demo.peer,state:'joined',exercises};
 }
 function joinButton(p){
  if(!p?.canViewLiveWorkout)return '';
@@ -72,12 +73,76 @@ function available(p){
  if(isJess(p))return demoWorkout(p);
  return source.live()?.friends.find(f=>'presence:'+f.id===p?.id&&f.training_partner)?.workout_progress||[];
 }
+function finishTime(value){
+ const date=new Date(value);
+ const hour=date.getHours();
+ return (hour%12||12)+':'+String(date.getMinutes()).padStart(2,'0')+(hour<12?' a.m.':' p.m.');
+}
+function demoFinishTime(room,exercises=demoWorkout(source.selectedPartner())){
+ return room.started+20000*exercises.reduce((sum,ex)=>sum+ex.sets.length,0);
+}
 function header(room){
  if(!room)return '';
- const name=esc(room.name),leave=button('end','Leave','','text');
+ const name=esc(room.name);
  if(room.state==='invited')return `<aside data-together-strip><strong>${name} wants to train with you</strong><div>${button('accept','Accept')}${button('leave','Decline','','text')}</div></aside>`;
  if(room.state==='waiting')return `<aside data-together-strip><span>Waiting for ${name} to accept</span>${button('leave','Cancel','','text')}</aside>`;
- return `<div data-together-header-line><strong>Training with ${name}</strong>${leave}</div>`;
+ const status=room.peer_finished_at?'Finished at '+finishTime(room.peer_finished_at):'<i aria-hidden="true"></i>Training';
+ const avatar=source.avatar(source.contact(room.personId,room.name));
+ return `<div data-together-header-line>${avatar}<strong>${name}</strong><small>${status}</small>${window.WorkoutJam.row(jamContext(room.session,room),true)}</div>`;
+}
+function joinedRoom(session){
+ if(!api||!source)return null;
+ const room=liveRoom();
+ return room?.state==='joined'&&room.session===session?room:null;
+}
+function finishContext(session){
+ const room=joinedRoom(session);
+ if(room)return {token:room.token,session,owner:room.demo?'demo':source.live().me.id,peer:room.peer,demo:!!room.demo,supported:!!room.joint};
+ return !source.live()&&cache?.session===session?cache.finish:null;
+}
+function finishForm(session){
+ const context=finishContext(session);
+ if(!context)return '';
+ if(context.supported===false)return '<p class="sheet-note">This workout saves privately. Both participants need the updated app to share a joint post.</p>';
+ return '<label class="setting-toggle"><span>Share joint post<small>Both participants and friends you have in common can see it once you both finish and share.</small></span><span class="core-switch"><input name="joint_share" type="checkbox" role="switch" aria-label="Share joint post"><span class="core-switch-track" aria-hidden="true"></span></span></label>';
+}
+const receiptPrefix='workout.together.finish.';
+function rememberFinish(context,session,share){
+ if(!context||context.supported===false)return;
+ const receipt={...context,share};
+ if(context.demo){
+  receipt.name=window.WorkoutProfile.read().name?.trim()||'Athlete';
+  receipt.minutes=Math.max(0,Math.round((Date.parse(session.ended_at)-Date.parse(session.started_at))/60000));
+  receipt.partnerEnd=demoFinishTime(demo);
+  receipt.partnerMinutes=Math.round((receipt.partnerEnd-demo.started)/60000);
+  receipt.published=Math.max(Date.now(),receipt.partnerEnd)/1000;
+ }
+ localStorage.setItem(receiptPrefix+context.token,JSON.stringify(receipt));
+}
+function receipts(){
+ return Object.keys(localStorage).filter(k=>k.startsWith(receiptPrefix)).map(key=>JSON.parse(localStorage.getItem(key))).filter(Boolean);
+}
+let sending=false;
+async function syncFinishes(){
+ const live=source?.live();
+ if(sending||!live)return;
+ sending=true;
+ try{
+  for(const item of receipts()){
+   if(item.demo||item.owner!==live.me.id||!api.getData().sessions.some(s=>s.id===item.session&&s.status==='completed'))continue;
+   const result=await source.call({action:'joint-finish',token:item.token,session:item.session,share:item.share});
+   if(['saved','ended'].includes(result.joint_result))localStorage.removeItem(receiptPrefix+item.token);
+  }
+ }finally{sending=false;}
+}
+function posts(){
+ if(!source)return [];
+ const feed=[...(source.live()?.joint_posts||[])];
+ for(const item of receipts()){
+  if(!item.demo||!item.share||Date.now()<item.partnerEnd||!api.getData().sessions.some(s=>s.id===item.session&&s.status==='completed'))continue;
+  feed.push({id:item.token,published:item.published,participants:[{name:item.name,minutes:item.minutes},{name:'Jess',minutes:item.partnerMinutes}]});
+ }
+ return feed.map(post=>({...post,kind:'joint',id:'joint:'+post.id,createdAt:new Date(post.published*1000).toISOString()}));
 }
 function match(room,ex){return room.exercises.find(e=>e.exercise_id===ex.exercise_id&&e.measurement===ex.measurement&&!Object.values(room.pairs).includes(e.slot)&&!room.plans?.some(p=>p.other===e.slot));}
 function menu(ex){
@@ -93,9 +158,9 @@ function modal(m){
   const list=m.rows.map(r=>`<label data-together-choice><input type="checkbox" value="${esc(r.slot)}" checked><span>${esc(r.name)}<small>${r.sets.length} planned sets</small></span></label>`).join('');
   return api.sheet('Train with '+m.name,`<p class="sheet-note">${m.demo?'Jess accepts automatically in this demo.':'Your partner will receive an invitation.'} ${m.expected?'Join the selected exercises in your active workout.':'Join the selected exercises. You can also start with none selected.'} Each person logs their own sets.</p><h3>Shared exercises</h3>${list||'<p>Add exercises together once connected.</p>'}`,button('join','Join workout','','primary'));
  }
- if(m.type==='share-together-exit')return api.sheet('Leave exercise?',
-  '<p>Stop sharing '+esc(m.name)+' with '+esc(m.partner)+'? Only checked sets will show here. Rejoin with + to see all your sets.</p>',
-  button('exit','Leave exercise','data-slot="'+esc(m.slot)+'"','primary'));
+ if(m.type==='share-together-exit')return api.sheet('Skip exercise?',
+  '<p>Your logged sets and unfinished entries are saved. Tap + Join to return to '+esc(m.name)+'.</p>',
+  button('exit','Skip exercise','data-slot="'+esc(m.slot)+'"','primary'));
  if(m.type==='share-together-end')return api.sheet('Leave partner session?', '<p>Your workout and logged sets stay open.</p>',button('leave','Leave session','','primary'));
  return null;
 }
@@ -124,9 +189,14 @@ async function handle(op,d,m){
   if(!p||(!m.demo&&source.live()?.friends.find(f=>'presence:'+f.id===p.id)?.together_workout!==m.workout))throw Error('This workout has changed. Reopen Join.');
   joining=true;
   try{
-   const result=await api.joinPartnerWorkout(m.rows.filter(row=>selected.has(row.slot)),m.expected);
+   const declined=m.rows.filter(row=>!selected.has(row.slot));
+   const result=await api.joinPartnerWorkout(m.rows.filter(row=>selected.has(row.slot)),m.expected,declined);
+   const paired=new Set(Object.values(result.pairs));
+   const skipped=declined.filter(row=>!paired.has(row.slot));
    if(m.demo){
-    saveDemo({...result,demo:true,token:crypto.randomUUID(),peer:p.id,started:Date.now(),plans:[]});
+    const plans=skipped.map(row=>({id:crypto.randomUUID(),exercise_id:row.exercise_id,other:row.slot,revision:1,skipped:true,
+     sets:row.sets.map(({type,reps,duration})=>({id:crypto.randomUUID(),type,reps,duration,target_effort:null}))}));
+    saveDemo({...result,demo:true,token:crypto.randomUUID(),peer:p.id,started:Date.now(),plans});
    }else{
     const store=window.WorkoutStore;
     await store.sync();
@@ -136,7 +206,7 @@ async function handle(op,d,m){
     const saved=store.getState();
     if(saved.pending||saved.conflict)throw Error('Your workout is saved on this device. Sync it, then reopen Join.');
     await source.call({action:'pulse',device:source.device,session:result.session});
-    const response=await source.call({action:'together',operation:'invite',plans_client:true,peer:p.id.slice(9),workout:m.workout,...result});
+    const response=await source.call({action:'together',operation:'invite',plans_client:true,peer:p.id.slice(9),workout:m.workout,skipped:skipped.map(row=>row.slot),...result});
     if(response.together)window.WorkoutJam.rememberGuest(response.together.token);
    }
    update();
@@ -144,6 +214,7 @@ async function handle(op,d,m){
   return true;
  }
  if(!r||r.session!==api.editorSession()?.id)throw Error('Open the active partner workout first.');
+ if(op==='rename'){api.closeModal(true);const input=document.querySelector('.editor-name-input');input?.focus();input?.select();return true;}
  if(op==='end'){api.openModal({type:'share-together-end',token:r.token});return true;}
  if(m?.token&&m.token!==r.token)throw Error('The partner session has changed.');
  if(op==='view'||op==='self'){
@@ -159,6 +230,8 @@ async function handle(op,d,m){
   }
   await api.flushEditor();
   await command(r,op==='exit'?'leave-exercise':'rejoin-exercise',{slot:ex.id});
+  switches.get(ex.id)?.animations.forEach(animation=>animation.cancel());
+  switches.delete(ex.id);
   viewing.delete(ex.id);
   if(m)api.closeModal(true);
   update();
@@ -175,6 +248,7 @@ async function handle(op,d,m){
  if(!['accept','leave','pair','unpair'].includes(op))return true;
  const other=ex&&match(r,ex)?.slot;
  if(op==='leave'){
+  localStorage.removeItem(receiptPrefix+r.token);
   await api.flushEditor();
   await keepDrafts(r.session);
  }
@@ -209,16 +283,11 @@ function planning(session){
  const room=liveRoom();
  return room?.session===session&&room.state==='joined'||cache?.session===session;
 }
-function selfName(room){
- return (!room.demo&&source.live()?.me.name)||window.WorkoutProfile.read().name?.trim()||'You';
-}
 function title(session){
  if(!api||!source)return session.name;
  const room=liveRoom();
  if(room?.session!==session.id||room.state!=='joined'||!/^(Morning|Afternoon|Evening) Workout$/.test(session.name))return session.name;
- if(selfName(room)==='You')return room.name+' & You · Workout';
- const names=[room.name,selfName(room)].sort();
- return names.join(' and ').slice(0,150)+'’s Workout';
+ return 'Partner workout';
 }
 function planRows(exercise){
  return exercise.sets.map(({id,type,reps,duration,target_effort})=>({
@@ -445,25 +514,33 @@ function remaining(room,exercise,own){
  return rest?.enabled&&rest.slot===exercise.slot?Math.ceil(rest.until-source.live().now):0;
 }
 function profile(room,ex,person,own,pressed){
- const name=own?selfName(room):room.name;
+ const name=own?'You':room.name;
  const work=person?.sets.filter(set=>set.type!=='warmup')||[];
  const count=work.filter(set=>set.completed).length;
  const summary=work.length?count+' of '+work.length+' working sets complete':person?.sets.length?'Warm-ups only':'No working sets';
  const avatar=own?window.WorkoutAvatars.markup(window.WorkoutProfile.read()):source.avatar(source.contact(room.personId,room.name));
  const progress=work.map(s=>s.completed?'<i data-done></i>':'<i></i>').join('');
- const status=count&&count===work.length?'<span data-finished>'+api.icon('check')+'</span>':
+ const ended=!own&&room.peer_finished_at;
+ const status=ended?'<small data-peer-ended>Finished</small>':count&&count===work.length?'<span data-finished>'+api.icon('check')+'</span>':
   remaining(room,person,own)>0?'<span data-countdown>'+api.icon('timer')+'<span></span></span>':'';
- const attrs=`data-slot="${esc(ex.id)}" aria-label="${esc(name+', '+summary)}" data-person="${own?'self':'view'}" aria-pressed="${pressed}"`;
+ const attrs=`data-slot="${esc(ex.id)}" aria-label="${esc(name+', '+(ended?'Finished, ':'')+summary)}" data-person="${own?'self':'view'}" aria-pressed="${pressed}"`;
  const content=`${avatar}<span data-person-name>${esc(name)}</span>${status}<span data-progress role="presentation" ${work.length>15?'data-dense':''}>${progress}</span>`;
  return own?button('self',content,attrs,'text'):button('view',content,attrs,'text');
+}
+function skipping(room,id){
+ return room.away?.includes(id)||!!room.plans?.find(p=>p.id===entryFor(id)?.plan)?.skipped;
 }
 function rail(room,ex,joined,other,partner,selected){
  const attrs='data-slot="'+esc(ex.id)+'"';
  const mine=joined?profile(room,ex,ex,true,!selected)+button('exit',api.icon('close'),
   attrs+' aria-label="Leave exercise '+esc(ex.name)+'"','text'):'';
- const peer=other?profile(room,ex,partner,false,selected):'';
- const join=joined?'':button('participate',api.icon('plus'),attrs+' aria-label="Join '+esc(ex.name)+'"','text');
- return `<div data-together-people ${joined?'data-joined':''}>${mine}${join}${peer}</div>`;
+ let peer=other?profile(room,ex,partner,false,selected):'';
+ const skipped=!joined&&skipping(room,ex.id);
+ if(skipped&&other){
+  const hint='<small data-skip-label>You’re skipping</small>'+'<span data-peer-chevron aria-hidden="true">'+api.icon('chevron')+'</span>';
+  peer=peer.replace('aria-pressed=',`aria-expanded="${selected}" aria-pressed=`).replace('<span data-progress',hint+'<span data-progress');
+ }
+ return `<div data-together-people ${joined?'data-joined':''}>${mine}${peer}${!joined&&!other&&skipped?'<small data-skip-label>You’re skipping</small>':''}</div>`;
 }
 function partnerBody(room,partner,id){
  const rest=timersEnabled()&&room.peer_rest?.enabled!==false&&partner?.rest_seconds?
@@ -472,11 +549,7 @@ function partnerBody(room,partner,id){
  return (partner?source.partnerTable(partner,true,!!draft(id)):'<p class="sheet-note">Partner sets unavailable</p>')+
   `<div data-joint-footer>${rest}<span data-view-only>${lock}<span>${esc(room.name)}’s sets · View only</span></span></div>`;
 }
-function checkedOnly(ex,joined){
- return !joined&&!draft(ex.id)&&ex.sets.some(set=>set.completed);
-}
 function personalControls(card,ex,joined){
- if(card.hasAttribute('data-checked-only'))return;
  if(!card.querySelector('[data-joint-footer]')){
   const add=card.querySelector('.add-set'),rest=card.querySelector('.rest-divider');
   const footer=document.createElement('div');
@@ -493,15 +566,6 @@ function personalControls(card,ex,joined){
    if(ex.sets[i]?.type!=='warmup')number++;
    if(ex.sets[i]?.type==='normal')node.textContent=number;
   });
- }
- // Filter the rendered entries after numbering. The personal log, drafts and
- // history comparisons keep their original row IDs and positions for rejoining.
- if(checkedOnly(ex,joined)){
-  card.setAttribute('data-checked-only','');
-  for(const entry of card.querySelectorAll('.set-entry')){
-   if(!entry.querySelector('.set-row.complete'))entry.remove();
-  }
-  card.querySelector('[data-joint-footer]').remove();
  }
  card.querySelectorAll('.set-check').forEach(check=>check.disabled=!joined);
 }
@@ -532,6 +596,7 @@ function updateRail(node,html){
     current.removeAttribute('aria-description');
     current.setAttribute('aria-label',replacement.getAttribute('aria-label'));
     current.setAttribute('aria-pressed',replacement.getAttribute('aria-pressed'));
+    if(replacement.hasAttribute('aria-expanded'))current.setAttribute('aria-expanded',replacement.getAttribute('aria-expanded'));
     current.replaceChildren(...replacement.childNodes);
    }
    replacement.remove();
@@ -554,8 +619,13 @@ function updateCard(room,node,entity){
  const {ex,joined,other,partner}=state;
  if(!other)viewing.delete(id);
  const selected=viewing.has(id);
- const restoreRows=card.hasAttribute('data-checked-only')&&!checkedOnly(ex,joined);
- if(!selected&&(card.hasAttribute('data-viewing-partner')||restoreRows)){
+ const collapsed=!joined&&!selected&&skipping(room,id);
+ const restoreRows=card.hasAttribute('data-collapsed-exercise')&&!collapsed;
+ const tools=card.querySelector('.exercise-tools');
+ const join=tools?.querySelector('[data-action=share-together-participate]');
+ if(joined)join?.remove();
+ else if(tools&&!join)tools.insertAdjacentHTML('afterbegin',button('participate','+ Join','data-slot="'+esc(id)+'" aria-label="Join '+esc(ex.name)+'"','text'));
+ if(!selected&&!collapsed&&(card.hasAttribute('data-viewing-partner')||restoreRows)){
   const restored=document.createElement('template');
   restored.innerHTML=api.renderExerciseCard(ex);
   const slot=restored.content.querySelector('[data-together-slot]');
@@ -570,6 +640,13 @@ function updateCard(room,node,entity){
   clock.closest('[data-person]').setAttribute('aria-description','Rest remaining '+value);
   if(clock.lastElementChild.textContent!==value)clock.lastElementChild.textContent=value;
  }
+ if(collapsed){
+  card.setAttribute('data-collapsed-exercise','');
+  card.removeAttribute('data-viewing-partner');
+  while(node.nextElementSibling)node.nextElementSibling.remove();
+  return;
+ }
+ card.removeAttribute('data-collapsed-exercise');
  if(!selected){personalControls(card,ex,joined);return;}
  if(!card.hasAttribute('data-viewing-partner')){
   card.setAttribute('data-viewing-partner','');
@@ -612,6 +689,12 @@ function switchPerson(room,id,op){
  if(!node||!state)return;
  const last=switches.get(id),card=node.closest('[data-exercise-card]');
  const peer=op==='view'&&!(last?.peer??viewing.has(id));
+ if(!state.joined&&skipping(room,id)){
+  if(peer)viewing.add(id);else viewing.delete(id);
+  updateCard(room,node,entity);
+  slot()?.querySelector('[data-person=view]')?.focus({preventScroll:true});
+  return;
+ }
  if(last){
   last.animations.forEach(a=>a.cancel());
   switches.delete(id);
@@ -684,9 +767,18 @@ function update(){
  const container=document.querySelector('[data-together-drafts]');
  const input=document.querySelector('.active-workout .editor-name-input');
  if(input&&document.activeElement!==input&&input.value!==title(entity))input.value=title(entity);
+ const joined=room?.state==='joined';
+ const edit=node.closest('.editor-header').querySelector('[data-action=editor-options]');
+ if(edit)source.replace(edit,joined?api.icon('more'):'Edit');
+ const date=node.closest('.editor-header').querySelector('.editor-date');
+ if(date&&!date.querySelector('[data-participant-count]')&&joined)date.insertAdjacentHTML('beforeend','<span data-participant-count>· 2 participants</span>');
+ if(!joined)date?.querySelector('[data-participant-count]')?.remove();
  source.replace(node,header(room));
- source.replace(document.querySelector('[data-workout-jam]'),window.WorkoutJam.row(jamContext(entity.id,room)));
- if(room?.state==='joined'&&container)syncDrafts(room,entity,container);
+ source.replace(document.querySelector('[data-workout-jam]'),joined?'':window.WorkoutJam.row(jamContext(entity.id,room)));
+ if(joined&&container){
+  syncDrafts(room,entity,container);
+  if(!cache.finish){cache.finish=finishContext(entity.id);saveCache();}
+ }
  else if(!room&&cache?.session===entity.id){
   if(source.live()||cache.demo){
    container?.replaceChildren();
@@ -703,5 +795,5 @@ function update(){
  }
  for(const el of document.querySelectorAll('.active-workout [data-together-slot]'))updateCard(room,el,entity);
 }
-window.WorkoutTogether={init,joinButton,menu,away,update,modal,handle,demoWorkout,draft,draftMenu,typedWeight,planning,addPlans,capture,nextLoad,title};
+window.WorkoutTogether={joinedRoom,finishContext,finishForm,rememberFinish,syncFinishes,posts,init,joinButton,menu,away,update,modal,handle,demoWorkout,draft,draftMenu,typedWeight,planning,addPlans,capture,nextLoad,title};
 })();

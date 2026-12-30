@@ -1,4 +1,5 @@
 """Private, mutual plan exchange. Venue leases live in RAM only."""
+from datetime import datetime
 import json
 import re
 import uuid
@@ -22,8 +23,14 @@ VENUES = {
 }
 LEASE = 120
 ACTIONS = {'inbox', 'share', 'read', 'saved', 'mute', 'block', 'unblock', 'report',
-           'threads', 'thread', 'reply', 'reports', 'resolve', 'preferences', 'checkin', 'stop', 'unfriend', 'training-partner', 'together'}
+           'threads', 'thread', 'reply', 'reports', 'resolve', 'preferences', 'checkin', 'stop', 'unfriend', 'training-partner', 'together', 'joint-finish'}
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS joint_sessions(
+ token TEXT PRIMARY KEY, guest TEXT NOT NULL, host TEXT NOT NULL, room TEXT, published REAL);
+CREATE INDEX IF NOT EXISTS joint_pair ON joint_sessions(guest,host);
+CREATE TABLE IF NOT EXISTS joint_finishes(
+ token TEXT, owner TEXT, name TEXT NOT NULL, minutes INTEGER NOT NULL, share INTEGER NOT NULL,
+ PRIMARY KEY(token,owner));
 CREATE TABLE IF NOT EXISTS training_partner_choices(
  owner TEXT PRIMARY KEY, peer TEXT NOT NULL, CHECK(owner != peer));
 CREATE INDEX IF NOT EXISTS training_partner_requests ON training_partner_choices(peer);
@@ -166,7 +173,14 @@ class Sharing:
         self.catalog = {x['id']:x for x in json.loads(Path(__file__).with_name('seed_exercises.json').read_text())}
         c.executescript(SCHEMA)
 
-    def end_together(self, person):
+    def cancel_joint(self, c, person, peer=None):
+        where = '(guest=? OR host=?)' + (' AND (guest=? OR host=?)' if peer else '')
+        args = (person, person, peer, peer) if peer else (person, person)
+        c.execute(f'DELETE FROM joint_finishes WHERE token IN (SELECT token FROM joint_sessions WHERE published IS NULL AND {where})', args)
+        c.execute(f'DELETE FROM joint_sessions WHERE published IS NULL AND {where}', args)
+
+    def end_together(self, c, person):
+        self.cancel_joint(c, person)
         for key in list(self.workouts_together):
             if person in key:
                 del self.workouts_together[key]
@@ -227,6 +241,56 @@ class Sharing:
             plan['sets'] = self.plan_sets(plan['exercise_id'], data.get('sets'))
             plan['revision'] += 1
 
+    def finish_joint(self, c, row, me, peer, data, now, name):
+        token = ident(data.get('token'), 'partner session')
+        joint = c.execute('SELECT * FROM joint_sessions WHERE token=?',(token,)).fetchone()
+        if not joint or {me, peer} != {joint['guest'], joint['host']}:
+            return 'ended'
+        if c.execute('SELECT 1 FROM joint_finishes WHERE token=? AND owner=?',(token,me)).fetchone():
+            return 'saved'
+        if not joint['room']:
+            return 'ended'
+        room = json.loads(joint['room'])
+        session = room['sessions'][me]
+        require(data.get('session') == session, 'Workout has changed.', 409)
+        workout = self.presence.session_state(row, session)
+        if not workout or workout['status'] == 'discarded':
+            return 'ended'
+        if workout['status'] != 'completed':
+            return 'sync'
+        share = boolean(data.get('share'), 'Share joint post')
+        start, end = (datetime.fromisoformat(workout[k].replace('Z','+00:00')) for k in ('started_at','ended_at'))
+        minutes = max(0, round((end-start).total_seconds()/60))
+        c.execute('INSERT INTO joint_finishes VALUES(?,?,?,?,?)',(token,me,name,minutes,share))
+        count, shared = c.execute('SELECT COUNT(*),SUM(share) FROM joint_finishes WHERE token=?',(token,)).fetchone()
+        if count == 2:
+            # A workout can be discarded after its first consent is recorded.
+            recipient = c.execute('SELECT space AS id,generation FROM presence_people WHERE id=?',(peer,)).fetchone()
+            other = self.presence.session_state(recipient, room['sessions'][peer])
+            publish = shared == 2 and other and other['status'] == 'completed'
+            c.execute('UPDATE joint_sessions SET published=?,room=NULL WHERE token=?',(now if publish else None,token))
+            key = tuple(sorted((me,peer)))
+            if self.workouts_together.get(key,{}).get('token') == token:
+                self.workouts_together.pop(key)
+        return 'saved'
+
+    def joint_posts(self, c, me):
+        # Each reader must be an author or a mutual friend of both authors.
+        rows = c.execute("""SELECT j.token,j.published,a.name,a.minutes,b.name,b.minutes
+            FROM joint_sessions j
+            JOIN joint_finishes a ON a.token=j.token AND a.owner=j.guest
+            JOIN joint_finishes b ON b.token=j.token AND b.owner=j.host
+            WHERE j.published IS NOT NULL AND NOT EXISTS (
+              SELECT 1 FROM joint_finishes f WHERE f.token=j.token AND (
+                NOT EXISTS (SELECT 1 FROM presence_people p JOIN spaces s ON s.id=p.space AND s.generation=p.generation
+                            WHERE p.id=f.owner AND s.active=1)
+                OR EXISTS (SELECT 1 FROM social_reports WHERE subject=f.owner AND decision='Suspend sharing')
+                OR EXISTS (SELECT 1 FROM social_rules WHERE blocked AND ((owner=f.owner AND peer=?) OR (owner=? AND peer=f.owner)))
+                OR (f.owner!=? AND NOT EXISTS (SELECT 1 FROM presence_links l JOIN presence_links r
+                    ON r.owner=l.viewer AND r.viewer=l.owner WHERE l.owner=f.owner AND l.viewer=?))))
+            ORDER BY j.published DESC,j.token LIMIT 200""",(me,me,me,me))
+        return [{'id':r[0], 'published':r[1], 'participants':[{'name':r[2],'minutes':r[3]}, {'name':r[4],'minutes':r[5]}]} for r in rows]
+
     def together(self, c, row, me, peer, data, now, snapshot, training):
         """A temporary invitation binds two personal workouts. Never write either log."""
         action = data['action'] == 'together'
@@ -235,11 +299,34 @@ class Sharing:
             require(peer and data.get('peer') == peer and snapshot['me']['enabled'],
                     'Choose each other as training partners and enable activity sharing.')
         if not peer or not snapshot['me']['enabled']:
-            self.end_together(me)
+            self.end_together(c, me)
             return None
         key = tuple(sorted((me, peer)))
         room = self.workouts_together.get(key)
-        if room:
+        if not room:
+            saved = c.execute("""SELECT room FROM joint_sessions WHERE room IS NOT NULL AND
+                ((guest=? AND host=?) OR (guest=? AND host=?)) ORDER BY rowid DESC LIMIT 1""",(me,peer,peer,me)).fetchone()
+            if saved:
+                room = json.loads(saved[0])
+                room['away'] = {person:set(slots) for person, slots in room['away'].items()}
+                self.workouts_together[key] = room
+        finished = None
+        if room and room.get('joint') and room['accepted']:
+            person = c.execute('SELECT space,space AS id,generation FROM presence_people WHERE id=?',(peer,)).fetchone()
+            own = self.presence.session_state(row, room['sessions'][me])
+            other = self.presence.session_state(person, room['sessions'][peer])
+            if not own or not other or 'discarded' in (own['status'],other['status']):
+                self.cancel_joint(c, me, peer)
+                del self.workouts_together[key]
+                room = None
+            elif own['status'] == 'completed':
+                if op != 'invite':
+                    return None
+                del self.workouts_together[key]
+                room = None
+            elif other['status'] == 'completed':
+                finished = other['ended_at']
+        elif room:
             active = self.presence.active_sessions(row)
             if peer in training:
                 peer_active = training[peer][1] == room['sessions'][peer]
@@ -253,12 +340,17 @@ class Sharing:
             return None
         if op == 'leave':
             require(room and room['token'] == data.get('token'), 'This invitation has ended.', 409)
+            c.execute('DELETE FROM joint_finishes WHERE token=?',(room['token'],))
+            c.execute('DELETE FROM joint_sessions WHERE token=? AND published IS NULL',(room['token'],))
             del self.workouts_together[key]
             return None
         if action:
-            require(peer in training, 'Your partner is no longer sharing an active workout.', 409)
+            require(peer in training or finished, 'Your partner is no longer sharing an active workout.', 409)
         peer_rows = self.presence.workout_progress(*training[peer], together=True) if peer in training else []
+        if finished:
+            peer_rows = self.presence.workout_progress(person, room['sessions'][peer], together=True, finished=True)
         if op == 'invite':
+            require(peer in training, 'Your partner has finished.', 409)
             guest_session = data.get('session')
             require(isinstance(guest_session,str) and guest_session in self.presence.active_sessions(row),
                     'Sync your active workout before joining.', 409)
@@ -279,11 +371,27 @@ class Sharing:
                 room = {'token':str(uuid.uuid4()),'guest':me,'sessions':{me:guest_session,peer:peer_session},
                         'away':{me:set(),peer:set()},'rests':{},
                         'accepted':False,'pairs':pairs,'plans':{},'ready':{},'expires':now+300}
+                room['joint'] = data.get('joint_client') is True
+                if room['joint']:
+                    away = data.get('away', [])
+                    require(isinstance(away,list) and len(away)<=len(pairs) and all(isinstance(slot,str) and slot in pairs for slot in away),
+                            'Choose your own exercises to skip.',400)
+                    room['away'][me].update(away)
+                    skipped = data.get('skipped', [])
+                    require(isinstance(skipped,list) and len(skipped)<=100 and all(isinstance(x,str) and x in peer_ids and x not in pairs.values() for x in skipped),'Choose available exercises.',400)
+                    require(len(pairs)+len(set(skipped))<=100,'Too many shared exercises.',400)
+                    for ex in peer_rows:
+                        if ex['slot'] not in skipped or ex['exercise_id'] not in self.catalog:
+                            continue
+                        pid = str(uuid.uuid4())
+                        sets = [{'id':str(uuid.uuid4()),'type':v['type'],'reps':v['reps'],'duration':v['duration'],'target_effort':None} for v in ex['sets']]
+                        room['plans'][pid] = {'id':pid,'exercise_id':ex['exercise_id'],'revision':1,'sets':sets,'members':{peer:ex['slot']},'skipped':me}
                 self.workouts_together[key] = room
         elif action:
             require(room and room['token'] == data.get('token'), 'This invitation has ended.', 409)
             if op == 'accept':
                 require(me != room['guest'], 'Only the invited partner can accept.')
+                room['joint'] = room.get('joint') and data.get('joint_client') is True
                 room['accepted'] = True
                 room['expires'] = now+86400
             elif op in ('add-plans', 'edit-plan', 'remove-plan', 'join-plan'):
@@ -357,7 +465,13 @@ class Sharing:
         for plan in room['plans'].values():
             plans.append({key:plan[key] for key in ('id', 'exercise_id', 'sets', 'revision')})
             plans[-1].update(mine=plan['members'].get(me), other=plan['members'].get(peer))
-        return {'plans':plans, 'token':room['token'],'peer':peer,'session':room['sessions'][me],
+            plans[-1]['skipped'] = plan.get('skipped') == me
+        if action and room.get('joint') and room['accepted']:
+            encoded = json.dumps(room,default=sorted)
+            host = next(p for p in room['sessions'] if p != room['guest'])
+            c.execute('''INSERT INTO joint_sessions(token,guest,host,room) VALUES(?,?,?,?)
+                ON CONFLICT(token) DO UPDATE SET room=excluded.room''',(room['token'],room['guest'],host,encoded))
+        return {'joint':bool(room.get('joint')), 'peer_finished_at':finished, 'plans':plans, 'token':room['token'],'peer':peer,'session':room['sessions'][me],
                 'state':'joined' if room['accepted'] else ('waiting' if guest else 'invited'),
                 'pairs':room['pairs'] if guest else {b:a for a,b in room['pairs'].items()},
                 'ready':room['ready'].get(me),'peer_ready':room['ready'].get(peer),
@@ -396,9 +510,10 @@ class Sharing:
         options = prefs(me)
         extra = {}
         if action == 'sharing' and not data.get('enabled'):
-            self.end_together(me)
+            self.end_together(c, me)
         if action in ('disconnect','revoke','block','unfriend'):
             peer = ident(data.get('id') if action in ('disconnect','revoke') else data.get('peer'), 'Friend')
+            self.cancel_joint(c, me, peer)
             self.workouts_together.pop(tuple(sorted((me,peer))),None)
             c.execute('DELETE FROM training_partner_choices WHERE (owner=? AND peer=?) OR (owner=? AND peer=?)',
                       (me,peer,peer,me))
@@ -515,7 +630,7 @@ class Sharing:
                     c.execute('DELETE FROM presence_links WHERE owner=? OR viewer=?',(subject,subject))
                     c.execute('DELETE FROM presence_invites WHERE owner=?',(subject,))
                     c.execute('DELETE FROM training_partner_choices WHERE owner=? OR peer=?',(subject,subject))
-                    self.end_together(subject)
+                    self.end_together(c, subject)
                     self.live.pop(subject,None)
                     for grant in self.live.values():
                         grant['audience'].discard(subject)
@@ -560,7 +675,7 @@ class Sharing:
                     'Choose a mutually connected friend.')
             require('previous' in data and data['previous'] == selected, 'Your partner choice changed. Refresh and try again.', 409)
             if selected != peer:
-                self.end_together(me)
+                self.end_together(c, me)
                 c.execute('DELETE FROM training_partner_choices WHERE owner=? OR (owner=? AND peer=?)',
                           (me,selected,me))
                 if peer:
@@ -599,6 +714,10 @@ class Sharing:
                 else:
                     self.live.pop(key,None)
         reciprocal = next((p['id'] for p in snapshot['friends'] if p.get('training_partner') and p['shared']), None)
+        if action == 'joint-finish':
+            extra['joint_result'] = self.finish_joint(c,row,me,reciprocal,data,now,snapshot['me']['name']) if reciprocal and snapshot['me']['enabled'] else 'ended'
+        if data.get('joint_client') is True:
+            extra['joint_posts'] = self.joint_posts(c, me)
         if action == 'together' or data.get('together_client') is True:
             extra['together'] = self.together(c,row,me,reciprocal,data,now,snapshot,training_sessions)
         own=self.live.get(me)

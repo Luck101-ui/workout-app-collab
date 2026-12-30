@@ -126,13 +126,17 @@ class Presence:
             return dict(c.execute("""SELECT id, CAST(strftime('%s',started_at) AS INTEGER)
                                      FROM sessions WHERE status='active'"""))
 
-    def workout_progress(self, person, session, together=False, hidden=()):
+    def session_state(self, person, session):
+        with self.accounts.database(person).connect() as c:
+            return c.execute('SELECT status,started_at,ended_at FROM sessions WHERE id=?',(session,)).fetchone()
+
+    def workout_progress(self, person, session, together=False, hidden=(), finished=False):
         db = self.accounts.database({'id': person['space'], 'generation': person['generation']})
         with db.connect() as c:
             c.execute('BEGIN')
             exercises = c.execute("""SELECT e.id,e.exercise_id,e.name,e.measurement,e.rest_seconds FROM session_exercises e
-                JOIN sessions s ON s.id=e.session_id WHERE s.id=? AND s.status='active'
-                ORDER BY e.position""", (session,))
+                JOIN sessions s ON s.id=e.session_id WHERE s.id=? AND s.status=?
+                ORDER BY e.position""", (session, 'completed' if finished else 'active'))
             result = []
             for exercise in exercises:
                 if exercise['id'] in hidden:
