@@ -902,3 +902,11 @@ Choosing a Help Search card or opening a ranked result reveals the new heading, 
 Source tag v410. Core, manual and worker use `20261230-manual-navigation-2`. Optional viewer `20261230-retire-context-viewer-1`, guide contract 2 edition 7, web schema 8, native schema 6 and the sync API carry forward. A disposable v409 upgrade retained the active set and draft and synced the queued edit.
 
 Validation covers the web suite, UI and manual checks, guide transitions and reduced motion, offline theme handoff, article deep links, back navigation, and 320, 390 and 960 pixel widths. The older appearance browser script stops at a missing Start Workout control in its fixture before exercising appearance. The same failure was reproduced before these changes. The owner operations runbook records private publication and recovery verification. Physical iPhone acceptance is pending.
+
+## v411 · 30 December 2026 · Borderless Axo controls
+
+Suggested questions, completions and replies use plain text actions. The composer keeps its surface when you tap the message field or change modes. The mode and data-permission pickers use a checkmark for the selection. Keyboard focus is visible on the label or icon; Escape returns focus to the picker button.
+
+Source tag v411. Core, worker and manual use `20261230-axo-flat-controls-1`. Guide contract 2 edition 7, viewer `20261230-retire-context-viewer-1`, web schema 8, native schema 6 and sync contracts carry forward. The interface change is CSS only.
+
+The web suite, UI gates, Axo composer, conversation and guide results checks passed. Disposable Chrome checks covered touch and keyboard focus, 320, 390 and 768 pixel widths, both menus and offline draft persistence. Both reported screen states were inspected at phone width. The borderless treatment was verified under Graphite, Performance and Typewriter. A v410 upgrade retained a draft and active set and synced a queued edit. This checkpoint precedes private web publication. The operations runbook records deployment and backup verification.

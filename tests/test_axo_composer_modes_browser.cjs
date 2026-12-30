@@ -37,6 +37,28 @@ const { chromium } = require('playwright');
     assert.equal(await field.inputValue(),draft);
     assert.equal(await mode.innerText(),'Help Search');
     assert.equal(await field.getAttribute('aria-label'),'Search the app guide');
+    const flat = async locator => {
+      const style=await locator.evaluate(el=>{
+        const s=getComputedStyle(el);
+        return [s.outlineStyle,s.boxShadow,s.borderTopWidth];
+      });
+      assert.deepEqual(style,['none','none','0px']);
+    };
+    const prompt=page.getByRole('button',{name:'Browse help topics',exact:true});
+    await flat(prompt);
+    await field.tap();
+    await flat(field);
+    await flat(page.locator('.ask-composer'));
+    await mode.tap();
+    const selected=menu.locator('[aria-pressed=true]');
+    await flat(selected);
+    assert.equal(await selected.locator('svg').count(),1);
+    await page.keyboard.press('Tab');
+    const focused=menu.locator('button:focus-visible');
+    assert.equal(await focused.evaluate(el=>getComputedStyle(el).textDecorationLine),'underline');
+    await page.keyboard.press('Escape');
+    await flat(mode);
+    assert.equal(await mode.evaluate(el=>el===document.activeElement),true);
     const requests = [];
     ctx.on('request',req=>requests.push(req));
     await ctx.setOffline(true);
