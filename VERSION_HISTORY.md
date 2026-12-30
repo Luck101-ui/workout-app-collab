@@ -886,3 +886,11 @@ Opening a group lands on Overview with one primary and two supporting module pla
 Source tag v408. Core, manual and worker use `20261230-group-overview-4`. Guide contract 2 edition 7 includes the group Activity step for polls and posting. Optional viewer `20261230-retire-context-viewer-1`, web schema 8, native schema 6, sharing permissions and sync contracts remain compatible. The new navigation state lives in memory.
 
 Validation includes UI and manual checks, four responsive widths, post return, feed position, group re-entry, offline reload, Social header and swipe navigation, page transitions and an upgrade from v407 with a saved draft, active set and pending edit. Ten older Social, administration, header and theme scripts failed in their earlier setup or assertions in both revisions. This source checkpoint precedes private web publication. The owner operations guide records deployment and recovery verification. Physical iPhone visual acceptance is pending.
+
+## v409 · 30 December 2026 · Independent Dashboard and Profile widgets
+
+Widget merging is retired. Existing pairs render as separate cards from the saved widget order, sizes and settings in Dashboard presets and Profile. Adding, removing, moving and resizing work independently. New layouts, the editor, library, preset previews, review setup and help use individual widgets. The Profile picker also supplies valid sample slots for its Weekly plan preview.
+
+Source tag v409. Core, manual and worker use `20261230-independent-widgets-3`. Optional viewer `20261230-retire-context-viewer-1`, guide contract 2 edition 7, web schema 8 and native schema 6 carry forward. Layout normalization clears the obsolete pairing metadata on save. The change requires no record migration or backend update.
+
+The web suite, UI gates and 54 layout, preset and shell checks passed. Disposable Chrome checks covered offline legacy pairs on both screens, saved presets, review setup, Profile editing and gallery, Dashboard edit controls, Record book and resizing by mouse, touch and keyboard. An upgrade from v408 retained the active set, widget size and both placements, and synced the queued edit. This source checkpoint precedes private web publication. The operations runbook records deployment and backup verification.

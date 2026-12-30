@@ -1,4 +1,4 @@
-/* Fixed row geometry, persistent resize choices, retained merges and isolated records. */
+/* Fixed row geometry, persistent resize choices, independent widgets and isolated records. */
 const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require('node:child_process');
 const {chromium}=require('playwright');
 (async()=>{

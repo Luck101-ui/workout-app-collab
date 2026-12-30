@@ -42,7 +42,7 @@ assert.deepEqual(copy(D.modules.filter(m=>m.size==='small').map(m=>m.id)),['macr
 assert(D.modules.filter(m=>m.placement!=='header').every(m=>['small','medium','large'].includes(m.size)));
 const sized=D.dashboardUnits({modules:['training-week','muscle-volume-bars','lift-progression'],mergedWidgets:[{id:'merge-size',widgets:['muscle-volume-bars','lift-progression'],emphasis:'equal'}]});
 assert.deepEqual(copy(sized.map(m=>m.size)),['small','large','large']);
-console.log('PASS every card has a supported size and merged groups always use large without storing size choices.');
+console.log('PASS every card has a supported size and legacy pairs use individual widget sizes.');
 
 // The retired calendar consolidates into the retained monthly widget on every saved layout.
 assert(D.retiredModules.includes('health-calendar'));assert(!D.modules.some(m=>m.id==='health-calendar'));assert(!D.catalogue('coreGoals').some(m=>m.id==='health-calendar'));assert(D.libraryCatalogue('coreAnalytics').some(m=>m.id==='monthly-workouts'));

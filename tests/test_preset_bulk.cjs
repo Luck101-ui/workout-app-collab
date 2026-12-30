@@ -8,7 +8,7 @@ test('bulk additions preserve unrelated presets and each selected preset’s set
  for(const p of d.presets){const n=r.dashboard.presets.find(x=>x.id===p.id);if(!ids.includes(p.id))assert.deepEqual(plain(n),plain(p));else{assert.deepEqual(plain(n.widgetSettings),plain(p.widgetSettings));assert.equal(n.name,p.name);assert.equal(n.starterId,p.starterId);}}
  assert.deepEqual(plain(r.dashboard.mergedWidgets),plain(d.mergedWidgets));assert.equal(D.bulkPresets(r.dashboard,ids,'add',{widgets:['start-workout','effort-profile']}).affected,0);
 });
-test('bulk removal dissolves affected merges, retains the other member and preserves stored settings',()=>{
+test('bulk removal retains adjacent widgets and preserves stored settings',()=>{
  const d=fixture(),r=D.bulkPresets(d,['starter-strength-weight-loss'],'remove',{widgets:['bodyweight-trend']});assert.equal(r.affected,1);assert.equal(r.dashboard.mergedWidgets.length,0);assert(r.dashboard.modules.includes('lift-progression'));assert(!r.dashboard.modules.includes('bodyweight-trend'));assert.deepEqual(plain(r.dashboard.widgetSettings),plain(d.widgetSettings));
 });
 test('bulk deletion requires a surviving active replacement and protects the final preset',()=>{
