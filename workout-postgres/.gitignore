@@ -3,6 +3,7 @@
 backups/
 private/
 *.sql
+!backup-role.sql
 !/sql/01-schema.sql
 !/sql/02-catalogue.sql
 !/sql/03-app-role.sql

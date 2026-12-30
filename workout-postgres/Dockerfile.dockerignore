@@ -22,6 +22,7 @@
 !build_disciplines.py
 !startup_images.py
 !workout-postgres/requirements.txt
+!workout-postgres/automatic_backup.py
 backend/disciplines.py
 **/.env*
 **/private

@@ -15,6 +15,12 @@ Tap anywhere on the card to see full exercise names and a read-only summary. Dur
 
 While a workout is active, its elapsed timer and Resume action sit in a separate bar above the bottom tabs. Scroll to bring the last history card fully above the bar.
 
+## Recover a deleted workout
+
+Open History → Deleted workouts or Settings → Data & sync → Deleted workouts. The list includes canceled sessions with a recorded end time. Check the date, notes and completed sets. Tap Restore to History to mark the same session completed. Close the preview to leave it unchanged.
+
+The change saves on this device, even offline. Reconnect the same profile to sync. An active workout remains open. Records, time accounting and opted-in challenges can change. A duplicate interval or a conflicting version needs review first. An undone CSV import is managed separately through Import data.
+
 ## Workout options
 
 Use a workout’s menu for its available actions. Open the Training tab to start a session.

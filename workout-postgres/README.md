@@ -5,7 +5,7 @@ El instalador levanta **la web, la API de Python y PostgreSQL 17**. La API guard
 ## Primera instalación
 
 1. Instala [Docker Desktop para Mac](https://docs.docker.com/desktop/setup/install/mac-install/) y ábrelo. Espera a que el motor esté activo.
-2. [Descarga el proyecto completo en ZIP](https://github.com/Luck101-ui/workout-app-collab/archive/refs/tags/v415.zip). Descomprímelo y guarda la carpeta en una ubicación privada y permanente. Deja `workout-postgres`, `backend` y `frontend` juntas en la raíz del proyecto.
+2. [Descarga el proyecto completo en ZIP](https://github.com/Luck101-ui/workout-app-collab/archive/refs/tags/v416.zip). Descomprímelo y guarda la carpeta en una ubicación privada y permanente. Deja `workout-postgres`, `backend` y `frontend` juntas en la raíz del proyecto.
 3. Abre Terminal, escribe `cd ` con un espacio al final, arrastra **la carpeta descomprimida del proyecto** a Terminal y pulsa Enter. Ejecuta este comando.
 
    ```sh
@@ -20,7 +20,7 @@ Para dar acceso a otra persona, usa **Settings → Alpha testers → Add alpha t
 
 ## Si ya instalaste la versión anterior
 
-- **PostgreSQL de v354 o anterior**. Conserva la instalación original. En la carpeta antigua `workout-postgres`, ejecuta `sh backup.sh` y comprueba la copia. Copia el archivo oculto `.env` y, si existe, `private/` a la nueva carpeta `workout-postgres` antes de ejecutar el instalador. En Finder puedes ver archivos ocultos con ⌘⇧. El instalador reutiliza el volumen, guarda otro respaldo antes de actualizar el esquema 1 o 2 al 3 y conserva los datos. Solo debe funcionar una instalación de este proyecto Compose por Mac.
+- **PostgreSQL de v415 o anterior**. Conserva la instalación original. En la carpeta antigua `workout-postgres`, ejecuta `sh backup.sh` y comprueba la copia con `sh verify-backup.sh backups/NOMBRE.dump`. Si ya usas el servicio de copias, detenlo con `docker compose stop backups` antes de cambiar de carpeta y conserva también `backups/`. Copia el archivo oculto `.env` y, si existe, `private/` a la nueva carpeta `workout-postgres` antes de ejecutar el instalador. En Finder puedes ver archivos ocultos con ⌘⇧. El instalador reutiliza el volumen, guarda otro respaldo antes de actualizar el esquema 1 o 2 al 3 y conserva los datos. Solo debe funcionar una instalación de este proyecto Compose por Mac.
 - **Servicio web con SQLite**. El puerto nuevo es 8517. El instalador deja intactos el servicio anterior y sus archivos. No transfiere cuentas, datos ni cambios pendientes automáticamente. Sigue la sección de importación si necesitas historial. Mantén el servicio anterior y sus respaldos hasta comparar los resultados.
 - **Nueva descarga del mismo proyecto**. Conserva `.env`, `private/` y las copias. Repetir el instalador respeta la base y el código existente. Si falta `.env` y ya existe el volumen, el instalador se detiene para que recuperes el archivo original.
 
@@ -30,7 +30,7 @@ A partir de aquí, ejecuta los comandos **dentro de `workout-postgres`**. Desde 
 
 | Tarea | Comando |
 | --- | --- |
-| Comprobar que ambos servicios indican `healthy` | `docker compose ps` |
+| Comprobar que los tres servicios indican `healthy` | `docker compose ps` |
 | Detener y conservar los datos | `docker compose stop` |
 | Volver a iniciar | `docker compose up -d --wait` |
 | Reconstruir y verificar tras actualizar el código | `sh setup.sh` |
@@ -40,13 +40,36 @@ A partir de aquí, ejecuta los comandos **dentro de `workout-postgres`**. Desde 
 
 El último comando **invalida el código anterior** y guarda otro en `private/owner-code.txt`. La próxima vez que el servidor pida acceso, introduce el nuevo. No subas a GitHub ni compartas `.env`, `private/`, `backups/`, enlaces privados o exportaciones.
 
-Los entrenamientos residen en el volumen Docker `workout-postgres_workout_pg_data`. **Eliminar el volumen o ejecutar `docker compose down -v` borra los datos**. Guarda copias periódicas fuera del Mac. Los respaldos son manuales. Para PostgreSQL usa `sh backup.sh` en lugar del botón de respaldo SQLite por perfil.
+Los entrenamientos residen en el volumen Docker `workout-postgres_workout_pg_data`. **Eliminar el volumen o ejecutar `docker compose down -v` borra los datos**. Guarda copias periódicas fuera del Mac. Puedes seguir usando `sh backup.sh` para guardar una copia manual adicional, por ejemplo antes de una actualización.
 
 El respaldo se guarda en `backups/`. Sustituye `NOMBRE.dump` por el nombre real. La verificación restaura la copia en una base temporal, ejecuta controles y elimina solo esa base. Requiere espacio libre. Ante una incidencia, conserva el volumen y prueba primero la recuperación en una instalación aislada.
 
+## Copias automáticas del servidor
+
+Tras ejecutar `sh setup.sh`, `backups` comprueba el estado cada 15 minutos. Crea la primera copia al arrancar y una por día UTC a partir de medianoche. Si el Mac estaba apagado, crea la del día en curso al arrancar. No reconstruye días pasados. Al repetir el instalador el mismo día, comprueba la copia existente. La cuenta `workout_backup` tiene acceso de lectura a las tablas y secuencias de Workout. Su contraseña se guarda en `private/backup-password`.
+
+- Cada carpeta `backups/automatic/daily-…/` contiene `workout.dump` y `workout.sha256`. El servicio lee el archivo entero con `pg_restore` y verifica el SHA-256 antes de publicar la carpeta. Elimina las copias automáticas antiguas tras guardar la nueva y conserva los últimos 14 días con copias. No borra respaldos manuales. Conserva por separado archivos dañados para su revisión.
+- La copia incluye las cuentas y los hashes de sus códigos de acceso, el historial sincronizado, los grupos y las publicaciones. No incluye cambios que aún estén solo en el móvil, archivos de configuración ni las contraseñas del servidor. El dump contiene datos privados y **no está cifrado**. Mantén el disco protegido y copia periódicamente una carpeta completa a un almacenamiento cifrado fuera del Mac. Guarda `.env` y `private/` por separado.
+- Comprueba el estado con `docker compose ps`. Si el respaldo falla, se reintenta en 15 minutos. Un fallo registrado, una copia ausente o con más de 26 horas hace que el servicio pierda su estado saludable. Revisa `docker compose logs --tail 30 backups`, el espacio libre y que `WORKOUT_FILES_USER` en `.env` coincida con el resultado de `echo "$(id -u):$(id -g)"` del usuario que instaló el servidor. El servicio no envía avisos externos.
+
+Para comprobar el último archivo y restaurarlo en una **base temporal**, ejecuta desde `workout-postgres` estos dos comandos, en orden. Solo continúa si el primero tiene éxito.
+
+```sh
+copia=$(docker compose exec -T backups python3 -B /opt/automatic_backup.py check)
+sh verify-backup.sh "backups/automatic/$copia"
+```
+
+La comprobación no sustituye la base en uso. Requiere espacio libre y los roles que crea el instalador. Tras una pérdida completa, prepara una instancia aislada con el mismo esquema y los roles, restaura allí, compara los datos y revisa cambios posteriores antes de cambiar el servicio. No restaures toda la base para recuperar un solo entrenamiento.
+
+## Recuperar un entrenamiento
+
+Abre **History → Deleted workouts** o **Settings → Data & sync → Deleted workouts** en la cuenta correcta. Comprueba la fecha, las notas y las series, y pulsa **Restore to History**. Se mantiene el identificador original. Las versiones anteriores guardaban juntas sesiones eliminadas y canceladas con hora de fin. Verifica que querías dar por terminada esa sesión. Al recuperarla pueden cambiar las estadísticas y los retos en los que participas.
+
+Puedes recuperar una sesión sin conexión si el registro está en el dispositivo. Después vuelve a conectarte y deja que termine la sincronización. La recuperación no tiene el límite de 14 copias del servidor. Funciona mientras exista el registro descartado. Si hay otra sesión completada con idéntico inicio y fin, revisa el historial antes de continuar. Una importación CSV anulada se gestiona en **Import data**.
+
 ## Mantenerlo disponible
 
-Activa el inicio de Docker Desktop al iniciar sesión. En los ajustes de Energía de macOS evita la suspensión automática y, si el equipo lo permite, activa el arranque al volver la corriente. Los dos servicios usan [reinicio automático de Docker](https://docs.docker.com/engine/containers/start-containers-automatically/) con `unless-stopped`. Después de reiniciar el Mac, comprueba que Docker haya arrancado y ambos servicios estén sanos. Puede hacer falta iniciar sesión. El servicio depende del Mac, la red y la corriente.
+Activa el inicio de Docker Desktop al iniciar sesión. En los ajustes de Energía de macOS evita la suspensión automática y, si el equipo lo permite, activa el arranque al volver la corriente. Los tres servicios usan [reinicio automático de Docker](https://docs.docker.com/engine/containers/start-containers-automatically/) con `unless-stopped`. Después de reiniciar el Mac, comprueba que Docker haya arrancado y los tres servicios estén sanos. Puede hacer falta iniciar sesión. El servicio depende del Mac, la red y la corriente.
 
 ### Acceso privado desde otro equipo (opcional)
 

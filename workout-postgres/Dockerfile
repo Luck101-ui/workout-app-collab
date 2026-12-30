@@ -1,4 +1,10 @@
 # syntax=docker/dockerfile:1
+FROM postgres:17 AS backup
+RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*
+COPY workout-postgres/automatic_backup.py /opt/automatic_backup.py
+ENTRYPOINT ["python3","-B","/opt/automatic_backup.py"]
+CMD ["run"]
+
 FROM node:24-bookworm-slim AS node
 FROM python:3.12-slim-bookworm AS assets
 RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 libatomic1 && rm -rf /var/lib/apt/lists/*

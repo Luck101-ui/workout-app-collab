@@ -7,4 +7,4 @@ location: "Workout editor"
 ---
 # Delete recorded workout
 
-Open a confirmation to remove this workout from History and time accounting. The record remains in your data export. Check the workout name and date before confirming.
+Open a confirmation to remove this workout from History and time accounting. The record remains in your data export and can be restored in History → Deleted workouts. Check the workout name and date before confirming.

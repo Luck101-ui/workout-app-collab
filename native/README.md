@@ -6,6 +6,8 @@ From the repository root use npm ci, npm run build, npx cap sync ios and npm run
 
 Use the [Mac mini setup and iPhone pairing guide](../workout-postgres/README.md#conectar-el-iphone-con-historial) with PostgreSQL schema 3. Update the existing app in place after checking a full backup. Connect the personal profile in Settings → Data & sync. The credential lives in Keychain. The profile binding, pre-link recovery copy and pending operations live in the personal SQLite database. The initial transfer includes old sessions with an empty outbox. History stays private unless shared. Keep one server profile per personal database. Demo profiles, previous local groups, journal, nutrition, exercise collections and display choices remain local.
 
+History → Deleted workouts restores a discarded session using the original ID and its existing SQLite sync queue. Check canceled sessions carefully before marking them completed. This feature uses the existing schema. The server backup only contains data already synced.
+
 The integration test in `tests/test_postgres.py` runs `native/test-postgres.mjs` with the packaged store and a disposable database. It never connects to a phone. Verify the Keychain prompt, HTTPS, backup export and reconnection on iOS before distributing a build.
 
 ## Local voice dictation

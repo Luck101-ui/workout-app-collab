@@ -24,6 +24,33 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
+  backups:
+    build:
+      context: ..
+      dockerfile: workout-postgres/Dockerfile
+      target: backup
+    restart: unless-stopped
+    user: "${WORKOUT_FILES_USER:-501:20}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: workout
+      PGUSER: workout_backup
+    volumes:
+      - ./backups/automatic:/backups
+      - ./private/backup-password:/run/workout-password:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python3", "-B", "/opt/automatic_backup.py", "status"]
+      interval: 60s
+      timeout: 10s
+      retries: 2
+      start_period: 2m
   api:
     build:
       context: ..

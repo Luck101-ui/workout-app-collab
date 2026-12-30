@@ -139,6 +139,30 @@
       return clone(entity);
     });
   }
+  // Older versions used "discarded" for both removed history and cancellations.
+  // Never turn an undone CSV import back into a second copy of the same batch.
+  function deletedWorkouts(data) {
+    const undone=new Set((data?.history_imports||[]).filter(b=>b.status==='undone').map(b=>b.id));
+    return (data?.sessions||[]).filter(row=>row.status==='discarded' && row.ended_at &&
+      !undone.has(row.import_source?.batch_id)).sort((a,b)=>Date.parse(b.started_at)-Date.parse(a.started_at));
+  }
+  async function restoreWorkout(id,expectedVersion) {
+    if(!db)throw Error('Device storage is not ready.');
+    const saved=await transaction(s=>{
+      if(s.conflict)throw Error('Resolve your sync conflict in Data & sync first.');
+      const row=deletedWorkouts(s).find(r=>r.id===id);
+      if(!row || !Number.isSafeInteger(expectedVersion) || row.version!==expectedVersion)
+        throw Error('This workout changed. Reopen Deleted workouts.');
+      if(s.sessions.some(r=>r.status==='completed' && Date.parse(r.started_at)===Date.parse(row.started_at)
+          && Date.parse(r.ended_at)===Date.parse(row.ended_at)))
+        throw Error('A workout with these times already exists. Check History before restoring.');
+      // Re-read inside the same local write transaction as the versioned queue
+      // entry. A stale preview or double tap cannot create a second workout.
+      return applyEntries(s,[{kind:'session',entity:{...row,status:'completed'}}])[0];
+    });
+    sync();
+    return saved;
+  }
   async function resetMappings(expected) {
     if(!db)throw new Error('Device storage is not ready.');
     const M=window.WorkoutMapping;
@@ -223,7 +247,10 @@
             s[key]=[...merged.values()];
           }
           const batches=new Map((remote.history_imports||[]).map(b=>[b.id,b]));
-          if(window.WorkoutNative)for(const batch of s.history_imports||[])batches.set(batch.id,batch);
+          if(window.WorkoutNative)for(const batch of s.history_imports||[]){
+            const server=batches.get(batch.id);
+            batches.set(batch.id,server?.version>batch.version?{...batch,...server}:batch);
+          }
           s.history_imports=[...batches.values()];
           s.initialized=true;
         });
@@ -404,5 +431,5 @@
     return data;
   }
   async function flushLocal(){await lock(async()=>{});if(saveError)throw Error(saveError);}
-  window.WorkoutStore={init,getState,exerciseName,preferredLabel,setPreferredLabel,saveExerciseCollection,deleteExerciseCollection,collectionRestorePreview,restoreExerciseCollections,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
+  window.WorkoutStore={init,getState,deletedWorkouts,restoreWorkout,exerciseName,preferredLabel,setPreferredLabel,saveExerciseCollection,deleteExerciseCollection,collectionRestorePreview,restoreExerciseCollections,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
 })();

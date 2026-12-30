@@ -3731,6 +3731,7 @@
         "static/sharing.js",
         "static/social-demo.js",
         "static/split-library.js",
+        "static/store.js",
         "static/train-together.js",
         "static/weekly-review.js",
         "static/weekly-ui.js"

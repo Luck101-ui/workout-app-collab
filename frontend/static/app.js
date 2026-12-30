@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261231-private-sync-4';
+const APP_RELEASE='20261231-workout-recovery-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1019,9 +1019,21 @@ function renderStart() {
  return `${trainingHeader()}${!prefs().visible.weekly&&!prefs().visible.templates?`<p class="sheet-note">Both sections are hidden. Show them in Settings → Features → Templates.</p>`:''}<div class="home-sections">${prefs().order.filter(key=>prefs().templates&&prefs().visible[key]).map(key=>`<section data-home-section="${key}">${sections[key]}</section>`).join('')}</div>`;
 
 }
+function deletedWorkoutsSheet(){
+ const rows=store.deletedWorkouts(state.store);
+ if(!rows.length)return sheet('Deleted workouts','<p class="sheet-note">No deleted workouts in this profile.</p>');
+ const items=rows.map(row=>{
+  const sets=row.exercises.reduce((count,ex)=>count+ex.sets.filter(set=>set.completed).length,0);
+  const label=`<span>${esc(row.name)}<small>${esc(new Date(row.started_at).toLocaleString())} · ${sets} completed set${sets===1?'':'s'}</small></span>`;
+  return button('history-recovery-preview',label+icon('chevron'),'settings-link',`data-id="${esc(row.id)}"`);
+ });
+ return sheet('Deleted workouts',`<p class="sheet-note">This includes canceled sessions. Select a workout to review it before restoring.</p><div class="settings-group">${items.join('')}</div>`);
+}
 function renderHistory() {
+ const removed=store.deletedWorkouts(state.store).length;
+ const recovery=removed?button('history-recovery',icon('trash')+`<span>Deleted workouts (${removed})</span>`,'text-button'):'';
  const rows=sessions(),dates={month:new Intl.DateTimeFormat(undefined,{month:'long',year:'numeric'}),day:new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric'}),time:new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'})};let month='';
- return `${topBar('History')}${syncMarkup()}${window.WorkoutImportUI.banner()}${rows.length?`<p class="statistics-line">${rows.length} workout${rows.length===1?'':'s'} completed</p>`+rows.map(s=>{const m=dates.month.format(new Date(s.started_at));const h=m!==month?`<h2 class="history-month">${esc(m)}</h2>`:'';month=m;return h+historyCard(s,false,dates);}).join(''):`<div class="empty">${icon('history')}<h2>No workouts yet</h2><p>Your completed workouts appear here.</p>${button('go-start','Start a Workout')}</div>`}`;
+ return `${topBar('History')}${syncMarkup()}${recovery}${window.WorkoutImportUI.banner()}${rows.length?`<p class="statistics-line">${rows.length} workout${rows.length===1?'':'s'} completed</p>`+rows.map(s=>{const m=dates.month.format(new Date(s.started_at));const h=m!==month?`<h2 class="history-month">${esc(m)}</h2>`:'';month=m;return h+historyCard(s,false,dates);}).join(''):`<div class="empty">${icon('history')}<h2>No workouts yet</h2><p>Your completed workouts appear here.</p>${button('go-start','Start a Workout')}</div>`}`;
 }
 function historyCard(s, detail=false, dates=null) {
  const stats=sessionStats(s),completed=s.exercises.filter(e=>e.sets.some(v=>v.completed)),preview=detail?completed:completed.slice(0,3),remaining=completed.length-preview.length;
@@ -1070,11 +1082,16 @@ function historySummaryExercise(ex,records=[]){
  }).join('');
  return `<section class="history-summary-exercise library-group"><div class="history-exercise-heading"><h3>${esc(ex.name)}</h3>${historySummarySetup(ex)}</div><table class="history-results" aria-label="${esc(ex.name)} completed sets"><thead><tr><th scope="col">Set</th>${columns.map(([,label])=>`<th scope="col">${label}</th>`).join('')}${hasEffort?'<th scope="col">Effort</th>':''}</tr></thead>${rows}</table>${ex.notes?`<p class="view-note history-exercise-note"><span class="history-note-label">Exercise note</span> ${esc(ex.notes)}</p>`:''}</section>`;
 }
-function historySummary(s){
+function historySummary(s,recover=false){
  const started=new Date(s.started_at);
  const stats=sessionStats(s),unconfirmedDuration=s.import_source&&!s.import_source.duration_confirmed;
  const metric=(value,label)=>`<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`;
- const content=`${s.import_source?`<div class="import-notice"><strong>Imported from ${esc(window.WorkoutImportSources.label(s.import_source.source))}</strong><span>${esc(s.import_source.issues.join(' · ')||'Source decisions reviewed')}</span><button class="secondary" data-import-action="open-batch" data-id="${esc(s.import_source.batch_id)}" data-source="${esc(s.import_source.source)}">Review source and decisions</button></div>`:''}<time class="history-summary-date" datetime="${esc(s.started_at)}">${esc(started.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))} · ${esc(started.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}))}</time><dl class="history-summary-stats">${metric(unconfirmedDuration?'Unconfirmed':duration(elapsed(s)),'Duration')}${metric(stats.uncertainVolume?'Needs review':T.format(stats.volume,'weight'),`Volume · ${T.unit('weight')}·reps`)}${metric(stats.sets,'Working sets')}</dl>${s.notes?`<p class="view-note history-workout-note"><span class="history-note-label">Workout note</span> ${esc(s.notes)}</p>`:''}${s.exercises.filter(ex=>ex.sets.some(set=>set.completed)).map(ex=>historySummaryExercise(ex)).join('')||'<p class="sheet-note">No completed sets recorded.</p>'}`;
+ const content=`${s.import_source&&!recover?`<div class="import-notice"><strong>Imported from ${esc(window.WorkoutImportSources.label(s.import_source.source))}</strong><span>${esc(s.import_source.issues.join(' · ')||'Source decisions reviewed')}</span><button class="secondary" data-import-action="open-batch" data-id="${esc(s.import_source.batch_id)}" data-source="${esc(s.import_source.source)}">Review source and decisions</button></div>`:''}<time class="history-summary-date" datetime="${esc(s.started_at)}">${esc(started.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))} · ${esc(started.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}))}</time><dl class="history-summary-stats">${metric(unconfirmedDuration?'Unconfirmed':duration(elapsed(s)),'Duration')}${metric(stats.uncertainVolume?'Needs review':T.format(stats.volume,'weight'),`Volume · ${T.unit('weight')}·reps`)}${metric(stats.sets,'Working sets')}</dl>${s.notes?`<p class="view-note history-workout-note"><span class="history-note-label">Workout note</span> ${esc(s.notes)}</p>`:''}${s.exercises.filter(ex=>ex.sets.some(set=>set.completed)).map(ex=>historySummaryExercise(ex)).join('')||'<p class="sheet-note">No completed sets recorded.</p>'}`;
+ if(recover){
+  const info='<p class="sheet-note">Restore as a completed workout on its original date. This can update your records and any challenges you joined. Your active workout stays open.</p>';
+  const restore=button('history-restore','Restore to History','primary full');
+  return sheet(s.name,content+info+restore,'',false,'','history-summary-sheet');
+ }
  return sheet(s.name,content,'',false,iconButton('history-options','more','Workout actions',`data-id="${esc(s.id)}" aria-haspopup="dialog"`),'history-summary-sheet');
 }
 function historyShareText(s){return [s.name,dateLabel(s.started_at,true),`${Math.round(elapsed(s)/60)} minutes`,...s.exercises.filter(e=>e.sets.some(v=>v.completed)).flatMap(e=>['',e.name,...e.sets.filter(v=>v.completed).map(v=>(v.type==='warmup'?'Warm-up: ':'')+formatSet(v,e.measurement))])].join('\n');}
@@ -1813,6 +1830,11 @@ function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget'
  if(m.type==='settings')return settingsMarkup();
  if(m.type==='anatomy')return sheet('Muscle Visualizer',`${prefs().muscleMapping?button('review-attributions','Review muscle mappings','text-button anatomy-review'):''}<div id="anatomy-root"><p class="sheet-note">Opening anatomy…</p></div>`,'',true);
  if(m.type==='attribution-review')return attributionReview(m);
+ if(m.type==='history-recovery')return deletedWorkoutsSheet();
+ if(m.type==='history-recovery-preview'){
+  const row=store.deletedWorkouts(state.store).find(s=>s.id===m.id);
+  return row&&row.version===m.version?historySummary(row,true):sheet('Workout changed','<p class="sheet-note">Reopen Deleted workouts to review the latest version.</p>');
+ }
  if(m.type==='history-detail'){const s=entityById('session',m.id);return s?historySummary(s):sheet('Workout','<p>Workout no longer available.</p>');}
  if(m.type==='exercises-views')return exercisesViewsMarkup();
  if(m.type==='training-views')return trainingViewsMarkup();
@@ -1918,7 +1940,7 @@ function appDataMarkup(about=false){
  const updateStatus=`<p class="sheet-note" data-app-update-status role="status" ${appUpdateMessage?'':'hidden'}>${esc(appUpdateMessage)}</p>`;
  if(about)return `<div class="settings-group">${row('install-help','Add to Home Screen','plus')}${updateRow}${row('repair-app','Repair App','refresh')}${button('privacy-open',`${icon('info')}<span>Privacy & your data</span>${icon('chevron')}`,'settings-link','data-privacy-origin="data"')}</div>${updateStatus}<h3 class="appearance-heading">Versions</h3><div class="settings-group"><p>Workout · ${esc(APP_RELEASE)}</p>${settingsFeatures.filter(([id])=>pluginVersions[id]).map(([id,title])=>`<p>${settingTitle(title)} · ${esc(pluginVersions[id])}</p>`).join('')}</div>`;
  const warning=!s.saveError&&enabled&&s.online?s.error:'';
- return `${s.conflict?`<div class="notice"><strong>This record changed on another device.</strong>${workoutConflict(s)}<p style="margin:8px 0">Choose which version to keep. Export a backup first if you want to retain both.</p><div class="stack">${button('conflict-local','Keep This Phone’s Version','secondary full')}${button('conflict-server','Use Server Version','secondary full')}</div></div>`:''}${native?`<div class="settings-group">${settingToggle('syncEnabled','Sync · Pro',enabled,'Sync workouts with your private server.')}</div>`:''}<p class="sheet-note" data-sync-settings-status role="status">${esc(syncDescription())}</p>${native?`<p class="sheet-note" data-sync-preview-note data-settings-note ${enabled?'':'hidden'}>Connect your personal profile to sync existing workouts and future edits.</p>`:''}<p class="small muted" data-sync-settings-error data-settings-note role="alert" ${warning?'':'hidden'}>${esc(warning||s.error||'')}</p><div class="settings-group">${row('sync-now','Sync Now','refresh',`${enabled?'':'hidden'} ${configured?'':'disabled aria-disabled="true" title="Sync is not connected yet"'}`)}${native&&!window.WorkoutNativeProfile?.demo?row('sync-connect',configured?'Reconnect account':'Connect account','cloud',enabled?'':'hidden'):''}${native&&window.WorkoutNative.hasRecovery?.()?row('sync-recovery','Export pre-sync backup','export'):''}${updateRow}</div>${updateStatus}<h3 class="appearance-heading">Backup & transfer</h3><div class="settings-group">${row('export-data','Export Backup','export')}${row('groups-settings','Groups & goals backup','groups')}${row('settings-section','Import data','sort','data-section="import-export"')}</div><p class="sheet-note" style="margin:20px 0 0">${native?'Workouts save on this phone. Export a backup to keep a separate copy.':'Workouts save on this phone first. Open the app when your private server is reachable to sync. Unsynced entries are only on this device.'}</p>`;
+ return `${s.conflict?`<div class="notice"><strong>This record changed on another device.</strong>${workoutConflict(s)}<p style="margin:8px 0">Choose which version to keep. Export a backup first if you want to retain both.</p><div class="stack">${button('conflict-local','Keep This Phone’s Version','secondary full')}${button('conflict-server','Use Server Version','secondary full')}</div></div>`:''}${native?`<div class="settings-group">${settingToggle('syncEnabled','Sync · Pro',enabled,'Sync workouts with your private server.')}</div>`:''}<p class="sheet-note" data-sync-settings-status role="status">${esc(syncDescription())}</p>${native?`<p class="sheet-note" data-sync-preview-note data-settings-note ${enabled?'':'hidden'}>Connect your personal profile to sync existing workouts and future edits.</p>`:''}<p class="small muted" data-sync-settings-error data-settings-note role="alert" ${warning?'':'hidden'}>${esc(warning||s.error||'')}</p><div class="settings-group">${row('sync-now','Sync Now','refresh',`${enabled?'':'hidden'} ${configured?'':'disabled aria-disabled="true" title="Sync is not connected yet"'}`)}${native&&!window.WorkoutNativeProfile?.demo?row('sync-connect',configured?'Reconnect account':'Connect account','cloud',enabled?'':'hidden'):''}${native&&window.WorkoutNative.hasRecovery?.()?row('sync-recovery','Export pre-sync backup','export'):''}${updateRow}</div>${updateStatus}<h3 class="appearance-heading">Backup & transfer</h3><div class="settings-group">${row('export-data','Export Backup','export')}${row('history-recovery','Deleted workouts','trash')}${row('groups-settings','Groups & goals backup','groups')}${row('settings-section','Import data','sort','data-section="import-export"')}</div><p class="sheet-note" style="margin:20px 0 0">${native?'Workouts save on this phone. Export a backup to keep a separate copy.':'Workouts save on this phone first. Open the app when your private server is reachable to sync. Unsynced entries are only on this device.'}</p>`;
 }
 function installMarkup(){return `<p class="sheet-note">Open this private address in Safari on your iPhone.</p><ol class="install-steps"><li>Tap Safari’s Share button.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Keep <strong>Open as Web App</strong> enabled, then tap Add.</li><li>Open Workout while connected once so it can save the app and exercise library.</li></ol><p class="sheet-note">After that, logging works offline. Reopen the app when your Mac and Tailscale are reachable to sync.</p>`;}
 function exerciseChoices(name,label,options,selected){
@@ -2374,11 +2396,25 @@ async function doAction(action,el,beforeDismiss){
  case 'minimize-editor':{if(!checkEditorFields())break;await flushEditor();if(state.editor!==ed||state.modal)break;const commit=()=>{if(state.editor!==ed||state.modal)return;state.editor=null;render();if(ed.libraryReturn)openModal(ed.libraryReturn);};if(beforeDismiss){if(await beforeDismiss())commit();}else{setKeypad?.close({immediate:true});const sheet=$('.active-workout');if(sheet&&window.WorkoutMotion)await window.WorkoutMotion.dismiss(sheet,commit);else commit();}break;}
  case 'save-editor':if(!checkEditorFields())break;await persistEditor();await flushEditor();state.editor=null;render();if(ed.libraryReturn)openModal(ed.libraryReturn);toast('Saved');break;
  case 'open-session':{const s=entityById('session',d.id);if(s)openModal({type:'history-detail',id:s.id,...(m?.type==='weekly-review'?{returnTo:m}:{})});break;}
+ case 'history-recovery':openModal({type:'history-recovery',returnTo:m||null,restoreSelector:'[data-action="history-recovery"]'});break;
+ case 'history-recovery-preview':{
+  const row=store.deletedWorkouts(state.store).find(s=>s.id===d.id);
+  if(row)openModal({type:'history-recovery-preview',id:row.id,version:row.version,returnTo:m});
+  else renderModal();
+  break;
+ }
+ case 'history-restore':{
+  if(m?.type!=='history-recovery-preview')break;
+  await exclusive(async()=>{
+   await store.restoreWorkout(m.id,m.version);
+   closeModal(true);render();toast('Workout restored to History.');
+  });break;
+ }
  case 'history-options':openModal({type:'history-options',id:d.id,returnTo:m?.type==='history-detail'?m:null});break;
  case 'history-edit':{const s=entityById('session',d.id);if(s?.import_source){await window.WorkoutImportUI.openBatch(s.import_source.batch_id,s.import_source.source);break;}if(s)await openEditor('session',s,false);break;}
  case 'history-duration':{const s=entityById('session',d.id);if(s?.import_source){await window.WorkoutImportUI.openBatch(s.import_source.batch_id,s.import_source.source);break;}if(s){await openEditor('session',s,true);openModal({type:'workout-duration'});}break;}
  case 'history-template':{const s=entityById('session',d.id);if(s?.import_source&&s.exercises.some(e=>e.import_source?.status==='defer')){await window.WorkoutImportUI.openBatch(s.import_source.batch_id,s.import_source.source);toast('Match or create the unresolved exercises before using this workout again.');break;}if(s){await exclusive(()=>store.save('template',{id:id(),name:s.name,folder:'',notes:s.notes||'',archived:false,exercises:freshInstances(s.exercises),version:0}));closeModal(true);render();toast('Saved as template');}break;}
- case 'history-delete':{const s=entityById('session',d.id);if(s)confirmAction('Delete Workout?','Remove this workout from History and time accounting? It remains in your data export.',async()=>{await store.save('session',{...clone(s),status:'discarded'});closeModal(true);render();},'Delete Workout',true);break;}
+ case 'history-delete':{const s=entityById('session',d.id);if(s)confirmAction('Delete Workout?','Remove this workout from History and time accounting? You can restore it from Deleted workouts.',async()=>{await store.save('session',{...clone(s),status:'discarded'});closeModal(true);render();},'Delete Workout',true);break;}
  case 'history-share':{const s=entityById('session',d.id);if(!s)break;if(navigator.share){try{await navigator.share({title:s.name,text:historyShareText(s)});}catch(error){if(error.name!=='AbortError')openModal({type:'history-share',id:s.id,returnTo:m});}}else openModal({type:'history-share',id:s.id,returnTo:m});break;}
  case 'history-copy':{const s=entityById('session',d.id);if(s){try{await navigator.clipboard.writeText(historyShareText(s));toast('Workout summary copied');}catch{toast('Select and copy the summary text above');}}break;}
  case 'edit-history':ed.readonly=false;render();break;
@@ -2391,7 +2427,7 @@ async function doAction(action,el,beforeDismiss){
  case 'edit-workout-duration':openModal({type:'workout-duration'});break;
  case 'edit-workout-date':openModal({type:'workout-date'});break;
  case 'save-as-template':{await flushEditor();const t=await store.save('template',{id:id(),name:ed.entity.name,folder:'',notes:ed.entity.notes||'',archived:false,exercises:ed.weeklyContext?clone(ed.entity.exercises):freshInstances(ed.entity.exercises),version:0});closeModal(true);toast(`Saved ${t.name} as a template`);break;}
- case 'discard-history-prompt':confirmAction('Remove from History?','This workout will be hidden from History and records. It remains in your data export.',async()=>{await flushEditor();await store.save('session',{...clone(ed.entity),status:'discarded'});state.editor=null;closeModal(true);render();},'Remove Workout',true);break;
+ case 'discard-history-prompt':confirmAction('Remove from History?','This workout will be hidden from History and records. You can restore it from Deleted workouts.',async()=>{await flushEditor();await store.save('session',{...clone(ed.entity),status:'discarded'});state.editor=null;closeModal(true);render();},'Remove Workout',true);break;
  case 'add-exercises':openExercisePicker({superset:false});break;
  case 'pick-no-exercise':if(m?.type==='picker'&&m.emptyChoice){m.selected=[];renderModal();}break;
  case 'pick-exercise':{

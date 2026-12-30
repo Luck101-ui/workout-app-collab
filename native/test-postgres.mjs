@@ -118,6 +118,33 @@ const final=await getRemote();
 assert.equal(final.sessions.length,1);
 assert.equal(final.sessions[0].name,'Phone revision');
 assert.equal(final.sessions[0].exercises[0].sets.length,3);
+// Recover after a cold SQLite restart, with a different active session and
+// a later edit still in the offline outbox. No new training ID is minted.
+enabled=false;
+const original=structuredClone(repo.state.sessions[0]);
+const removed=await store.save('session',{...original,status:'discarded'});
+const active=await store.save('session',{...original,id:'active-other',version:0,status:'active',
+  name:'Current training',started_at:'2026-12-02T10:00:00Z',ended_at:null,exercises:[]});
+driver.close();
+({driver,repo,store}=await phone());
+assert.equal(store.deletedWorkouts(store.getState()).length,1);
+await assert.rejects(store.restoreWorkout(removed.id,removed.version-1),/changed/);
+await store.restoreWorkout(removed.id,removed.version);
+await assert.rejects(store.restoreWorkout(removed.id,removed.version),/changed/);
+assert.equal(repo.state.outbox.length,3);
+assert.equal(repo.state.sessions.find(s=>s.id===active.id).status,'active');
+enabled=true;
+await store.sync();
+await store.sync();
+assert.equal(store.getState().error,'');
+assert.equal(repo.state.outbox.length,0);
+const restored=(await getRemote()).sessions.filter(r=>r.id===original.id);
+assert.equal(restored.length,1);
+assert.equal(restored[0].status,'completed');
+assert.equal(restored[0].version,original.version+2);
+assert.deepEqual(restored[0].exercises,final.sessions[0].exercises);
+assert.equal(restored[0].started_at,final.sessions[0].started_at);
+assert.equal(restored[0].ended_at,final.sessions[0].ended_at);
 const backup=await driver.query("SELECT value FROM native_settings WHERE setting='sync_before_link'");
 assert.equal(JSON.parse(backup[0].value).sessions[0].name,session.name);
 assert.ok((await repo.integrity()).ok);
@@ -155,10 +182,11 @@ await store.sync();
 assert.equal(repo.state.outbox.length,0);
 const combined=await getRemote();
 for(const copy of [combined,repo.state]){
-  assert.equal(copy.sessions.length,66);
-  assert.equal(new Set(copy.sessions.map(row=>row.id)).size,66);
+  assert.equal(copy.sessions.length,67);
+  assert.equal(new Set(copy.sessions.map(row=>row.id)).size,67);
+  assert.equal(copy.sessions.filter(row=>row.status==='completed').length,66);
   assert.equal(copy.sessions.find(row=>row.id===history[0].id).name,'Changed during retry');
-  assert.equal(copy.sessions.flatMap(row=>row.exercises[0].sets).length,198);
+  assert.equal(copy.sessions.flatMap(row=>row.exercises.flatMap(ex=>ex.sets)).length,198);
 }
 assert.ok((await repo.integrity()).ok);
 driver.close();

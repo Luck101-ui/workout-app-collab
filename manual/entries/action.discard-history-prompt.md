@@ -7,4 +7,4 @@ location: "Workout editor"
 ---
 # Discard history edits
 
-Review leaving the completed-workout editor without saving its pending changes. Its previously saved results remain.
+Confirm removal from History and records. Use Deleted workouts to review the last saved sets and restore this workout to its original date.

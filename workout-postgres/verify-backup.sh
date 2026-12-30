@@ -7,6 +7,13 @@ if [ "$#" -ne 1 ] || [ ! -s "$1" ]; then
   echo "Uso desde workout-postgres: sh verify-backup.sh backups/archivo.dump" >&2
   exit 1
 fi
+if [ "$(basename "$1")" = workout.dump ]; then
+  checksum="$(dirname "$1")/workout.sha256"
+  if [ ! -f "$checksum" ] || [ "$(shasum -a 256 < "$1" | awk '{print $1}')" != "$(cat "$checksum")" ]; then
+    echo "Falta workout.sha256 o la suma no coincide. Conserva el archivo y elige otra copia." >&2
+    exit 1
+  fi
+fi
 db="workout_check_$(openssl rand -hex 10)"
 docker compose exec -T postgres createdb -U workout_owner -T template0 "$db"
 cleanup() {

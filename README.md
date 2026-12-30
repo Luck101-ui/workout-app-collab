@@ -80,7 +80,7 @@ Setup suggests a layout and guide from training experience. Focused opens Today 
 
 ## Mac mini server with PostgreSQL
 
-[Instalación en español](workout-postgres/README.md) · Download the entire branch, start Docker Desktop and run `sh workout-postgres/setup.sh` from the project root. This starts the web app, Python API and PostgreSQL together on a separate local origin. Existing SQLite installations are left intact. See the [iPhone setup](workout-postgres/README.md#conectar-el-iphone-con-historial) for the opt-in transfer of existing workouts and the [Social guide](workout-postgres/README.md#social) for groups, posts and challenges.
+[Instalación en español](workout-postgres/README.md) · Download the entire branch, start Docker Desktop and run `sh workout-postgres/setup.sh` from the project root. This starts the web app, Python API and PostgreSQL together on a separate local origin. Existing SQLite installations are left intact. The [daily backup service](workout-postgres/README.md#copias-automáticas-del-servidor) keeps 14 days of server snapshots. To recover an individual workout, choose History → Deleted workouts, check the saved sets and select Restore to History. See the [iPhone setup](workout-postgres/README.md#conectar-el-iphone-con-historial) for the opt-in transfer of existing workouts and the [Social guide](workout-postgres/README.md#social) for groups, posts and challenges.
 
 ## First run
 
