@@ -844,3 +844,9 @@ Core, manual and worker use `20261230-joint-workout-4`. Optional viewer `2026123
 The existing presence endpoint adds opt-in joint-session operations. The account registry gains joint_sessions and joint_finishes. Web workout schema 8, native schema 6 and the personal sync queue remain compatible. Earlier clients retain their invitation protocol. A device-local finish receipt retries after a completed personal workout syncs.
 
 Validation covers UI and manual checks, the web suite, phone-width demo and two-account Chrome flows, offline first finish, server restart, duplicate requests, private finish, leave, audience visibility, named post rendering, workout controls, Activity and a v401 offline queue upgrade. This tag records the source before private web publication. The owner’s operations guide records the deployed commit and recovery copies. Physical iPhone acceptance remains separate.
+
+## v403 · 30 December 2026 · Keep partner exercises in program order
+
+Core, manual and worker use `20261230-partner-order-1`. Optional viewer `20261230-retire-context-viewer-1`. The invitation, active workout and rejoined personal exercise use the same program positions, including repeated exercises. Skipped exercises remain collapsed in place. Skip and + Join animate the card height and partner row over 200 ms. Reduce Motion applies the final layout immediately.
+
+The existing presence response adds an optional list of invited occurrence IDs in host order. Accepted rooms from earlier versions can reconstruct that order. Web workout schema 8, native schema 6 and sync queues stay compatible. Validation covers the web and UI gates, private two-account and demo regressions, repeated occurrences, server restart, old-room recovery, measured intermediate geometry, Reduce Motion and a disposable v402 offline upgrade. The source tag precedes web publication. The owner’s operations guide records the deployed commit and recovery checks.

@@ -456,6 +456,12 @@ class Sharing:
                     and (slot in shared or any(p['members'].get(me) == slot for p in room['plans'].values()))):
                 current.update(slot=slot, until=now + seconds)
             room['rests'][me] = current
+        # Capture only the occurrences in the invitation, before hiding any
+        # opted-out rows. The same path recovers an older accepted room.
+        if guest and 'program_slots' not in room and (op == 'invite' or peer_rows):
+            invited = set(room['pairs'].values())
+            invited.update(plan['members'].get(peer) for plan in room['plans'].values() if plan.get('skipped') == me)
+            room['program_slots'] = [ex['slot'] for ex in peer_rows if ex['slot'] in invited]
         peer_rows = [ex for ex in peer_rows if ex['slot'] not in room['away'][peer]]
         remote = room['rests'].get(peer, {}) if peer_rows else {}
         if remote.get('until', 0) <= now or not any(
@@ -471,7 +477,8 @@ class Sharing:
             host = next(p for p in room['sessions'] if p != room['guest'])
             c.execute('''INSERT INTO joint_sessions(token,guest,host,room) VALUES(?,?,?,?)
                 ON CONFLICT(token) DO UPDATE SET room=excluded.room''',(room['token'],room['guest'],host,encoded))
-        return {'joint':bool(room.get('joint')), 'peer_finished_at':finished, 'plans':plans, 'token':room['token'],'peer':peer,'session':room['sessions'][me],
+        return {'program_slots':room.get('program_slots',[]) if guest else [],
+                'joint':bool(room.get('joint')), 'peer_finished_at':finished, 'plans':plans, 'token':room['token'],'peer':peer,'session':room['sessions'][me],
                 'state':'joined' if room['accepted'] else ('waiting' if guest else 'invited'),
                 'pairs':room['pairs'] if guest else {b:a for a,b in room['pairs'].items()},
                 'ready':room['ready'].get(me),'peer_ready':room['ready'].get(peer),

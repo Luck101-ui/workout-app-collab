@@ -362,7 +362,7 @@
         "tests/test_mapping_workspace_browser.cjs",
         "tests/test_compact_menus_browser.cjs"
       ],
-      "contract": "Each participant edits their own sets. Skipped partner exercises collapse and retain personal rows for rejoining. Partner set views are read-only."
+      "contract": "Each participant edits their own sets. Partner exercise occurrences keep their program positions. Skip and rejoin animate the row and card height, respect reduced motion and retain personal entries. Partner set views are read-only."
     },
     {
       "id": "ui.analytics",

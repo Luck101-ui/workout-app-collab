@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261230-joint-workout-4';
+const APP_RELEASE='20261230-partner-order-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -1402,14 +1402,15 @@ function freshInstances(list) { const groupIds=new Map();return list.map(e=>{if(
 function workoutName(){ const h=new Date().getHours();return `${h<12?'Morning':h<17?'Afternoon':'Evening'} Workout`; }
 async function beginWorkout(template=null) { if(template?.adaptive){window.WorkoutAdaptiveUI.open();return;} if(active()){openModal({type:'existing-active',templateId:template?.id||null});return;} const session={id:id(),name:template?.name||workoutName(),template_id:template?.id||null,started_at:now(),ended_at:null,status:'active',notes:template?.notes||'',exercises:freshInstances(template?.exercises||[]),version:0}; const saved=await store.save('session',session);openEditor('session',saved); }
 // Add only selected exercises a partner session needs. Existing logged sets stay personal.
-async function joinPartnerWorkout(rows,expected,skipped=[]){
+async function joinPartnerWorkout(rows,expected,selected){
  await flushEditor();
  const existing=active();
  if((existing?.id||null)!==expected)throw Error('Your active workout changed. Reopen Join to review it.');
  const session=existing?clone(existing):{id:id(),name:workoutName(),template_id:null,started_at:now(),ended_at:null,status:'active',notes:'',exercises:[],version:0};
- const pairs={},used=new Set();
+ const pairs={},away=[],used=new Set();
  for(const row of rows){
   let exercise=session.exercises.find(e=>e.exercise_id===row.exercise_id&&e.measurement===row.measurement&&!used.has(e.id));
+  if(!exercise&&!selected.has(row.slot))continue;
   if(!exercise){
    const library=entityById('exercise',row.exercise_id);
    if(!library||library.archived||library.measurement!==row.measurement)throw Error('An exercise is unavailable in your library.');
@@ -1421,18 +1422,18 @@ async function joinPartnerWorkout(rows,expected,skipped=[]){
    });
    session.exercises.push(exercise);
   }
+  if(!selected.has(row.slot))away.push(exercise.id);
   used.add(exercise.id);pairs[exercise.id]=row.slot;
  }
  if(session.exercises.length>100)throw Error('A workout can hold 100 exercises. Select fewer shared exercises.');
- const away=[];
- for(const row of skipped){
-  const exercise=session.exercises.find(e=>!used.has(e.id)&&e.exercise_id===row.exercise_id&&e.measurement===row.measurement);
-  if(!exercise)continue;
-  used.add(exercise.id);
-  pairs[exercise.id]=row.slot;
-  away.push(exercise.id);
- }
- const saved=!existing||session.exercises.length!==existing.exercises.length?await store.save('session',session):session;
+ // Keep unrelated personal slots in place and arrange the shared subsequence
+ // in the same occurrence order the participant reviewed in the invitation.
+ const ordered=Array.from(used).map(id=>session.exercises.find(ex=>ex.id===id));
+ let index=0;
+ session.exercises=session.exercises.map(ex=>used.has(ex.id)?ordered[index++]:ex);
+ const changed=!existing||existing.exercises.length!==session.exercises.length||
+  existing.exercises.some((ex,i)=>ex.id!==session.exercises[i].id);
+ const saved=changed?await store.save('session',session):session;
  openEditor('session',saved);
  return {session:saved.id,pairs,away};
 }
@@ -1494,14 +1495,18 @@ async function saveExerciseEdit(exId){
  try{window.WorkoutTogether.capture(exId);}
  catch(error){toast('Could not save this draft on your phone. Keep the workout open.');throw error;}
 }
-async function keepPartnerExercises(session,exercises){
+async function keepPartnerExercises(session,exercises,order=[]){
  const editor=state.editor;
  if(editor?.entity.id!==session||editor.kind!=='session'||editor.entity.status!=='active')throw Error('Reopen your active workout.');
  const list=editor.entity.exercises;
  const added=exercises.filter(ex=>!list.some(item=>item.id===ex.id));
  if(list.length+added.length>100)throw Error('A workout can hold 100 exercises.');
  // Shared row IDs belong to the plan. Log entries have their own local IDs.
- for(const ex of added)list.push({...ex,sets:ex.sets.map(set=>({...set,id:id()}))});
+ for(const ex of added){
+  const position=order.indexOf(ex.id);
+  const next=position<0?null:order.slice(position+1).find(id=>list.some(row=>row.id===id));
+  list.splice(next?list.findIndex(row=>row.id===next):list.length,0,{...ex,sets:ex.sets.map(set=>({...set,id:id()}))});
+ }
  await persistEditor();
  if(state.editor===editor)render();
 }
@@ -1513,7 +1518,7 @@ function renderEditor(){
  const started=!isTemplate?new Date(e.started_at):null;
  const shortDate=started?.toLocaleDateString(undefined,{day:'numeric',month:'short',...(started.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})});
  const date=ed.weeklyContext?`<p class="editor-date">${esc(ed.weeklyContext.plan.name)}</p>`:isTemplate?`<input class="folder-input" aria-label="Template folder" placeholder="My Templates · add a folder" data-editor-field="folder" data-focus="editor-folder" maxlength="100" value="${esc(e.folder||'')}">`:`<p class="editor-date" title="${esc(dateLabel(e.started_at,true))}">${icon('calendar')}<span>${esc(shortDate)}</span>${!isActive?`<span class="history-duration">${icon('history')}${duration(elapsed(e))}</span>`:''}</p>`;
- return `<main class="screen editor ${isActive?'active-workout':''} ${readonly?'editor-readonly':''}" ${isActive?'role="dialog" aria-modal="true" aria-label="Active workout"':''}>${isActive?'<div class="workout-controls">':''}<div class="editor-toolbar" ${isActive?'data-sheet-drag-region':''}>${toolbar}</div>${isActive?renderRestBanner()+'</div>':''}<div class="editor-header"><div class="row"><div class="grow">${readonly?`<h1>${esc(e.name)}</h1>`:`<input class="editor-name-input" aria-label="${isTemplate?'Template':'Workout'} name" data-editor-field="name" data-focus="editor-name" maxlength="160" value="${esc(e.name)}">`}</div>${button(ed.reordering?'reorder-exercises':'editor-options',ed.reordering?'Done':'Edit','text-button workout-edit',`aria-label="${ed.reordering?'Done reordering exercises':'Workout options'}"`)}</div><div class="editor-meta">${date}${notePreview}</div>${isActive?'<div data-together-header></div><div data-workout-jam></div><div data-gym-control></div>':''}${e.adaptive_snapshot?`<details class="adaptive-origin"><summary>Adaptive · ${esc(e.adaptive_snapshot.template_name)}</summary><p class="sheet-note">Frozen at start from ${esc(e.adaptive_snapshot.source_name)}. Editing this workout does not change the rotation or its source templates.</p>${e.adaptive_snapshot.reasons.map(r=>`<p class="small muted">${esc(r)}</p>`).join('')}</details>`:''}${readonly&&ed.notesOpen?`<p class="view-note workout-note-full">${esc(e.notes)}</p>`:notes}</div>${ed.reordering?'<p class="exercise-reorder-hint" role="status">Drag the handles to reorder exercises.</p>':''}<div ${!readonly&&ed.reordering?'data-reorder-list="exercises"':''}>${e.exercises.map((ex,i)=>renderExerciseCard(ex,i)).join('')}</div>${isActive&&!ed.reordering?'<div data-together-drafts></div>':''}<div class="editor-actions ${e.exercises.length?'':'is-empty'}">${!readonly?button('add-exercises','Add Exercises','secondary full'):button('repeat-workout','Perform Again','secondary full',`data-id="${esc(e.id)}"`)}${isActive?button('cancel-workout-prompt','Cancel Workout','danger-soft full'):''}</div><div class="save-state" data-editor-save ${syncNeedsAttention()||ed.persistError?'':'hidden'}>${esc(syncDescription())}</div></main>`;
+ return `<main class="screen editor ${isActive?'active-workout':''} ${readonly?'editor-readonly':''}" ${isActive?'role="dialog" aria-modal="true" aria-label="Active workout"':''}>${isActive?'<div class="workout-controls">':''}<div class="editor-toolbar" ${isActive?'data-sheet-drag-region':''}>${toolbar}</div>${isActive?renderRestBanner()+'</div>':''}<div class="editor-header"><div class="row"><div class="grow">${readonly?`<h1>${esc(e.name)}</h1>`:`<input class="editor-name-input" aria-label="${isTemplate?'Template':'Workout'} name" data-editor-field="name" data-focus="editor-name" maxlength="160" value="${esc(e.name)}">`}</div>${button(ed.reordering?'reorder-exercises':'editor-options',ed.reordering?'Done':'Edit','text-button workout-edit',`aria-label="${ed.reordering?'Done reordering exercises':'Workout options'}"`)}</div><div class="editor-meta">${date}${notePreview}</div>${isActive?'<div data-together-header></div><div data-workout-jam></div><div data-gym-control></div>':''}${e.adaptive_snapshot?`<details class="adaptive-origin"><summary>Adaptive · ${esc(e.adaptive_snapshot.template_name)}</summary><p class="sheet-note">Frozen at start from ${esc(e.adaptive_snapshot.source_name)}. Editing this workout does not change the rotation or its source templates.</p>${e.adaptive_snapshot.reasons.map(r=>`<p class="small muted">${esc(r)}</p>`).join('')}</details>`:''}${readonly&&ed.notesOpen?`<p class="view-note workout-note-full">${esc(e.notes)}</p>`:notes}</div>${ed.reordering?'<p class="exercise-reorder-hint" role="status">Drag the handles to reorder exercises.</p>':''}<div ${!readonly&&ed.reordering?'data-reorder-list="exercises"':isActive?'data-together-list':''}>${e.exercises.map((ex,i)=>renderExerciseCard(ex,i)).join('')}</div><div class="editor-actions ${e.exercises.length?'':'is-empty'}">${!readonly?button('add-exercises','Add Exercises','secondary full'):button('repeat-workout','Perform Again','secondary full',`data-id="${esc(e.id)}"`)}${isActive?button('cancel-workout-prompt','Cancel Workout','danger-soft full'):''}</div><div class="save-state" data-editor-save ${syncNeedsAttention()||ed.persistError?'':'hidden'}>${esc(syncDescription())}</div></main>`;
 }
 function workoutSetHeader(measurement,rirColumn,isTemplate=false){
  const one=['reps','duration'].includes(measurement);

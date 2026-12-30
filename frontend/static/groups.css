@@ -725,3 +725,7 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 [data-joint-avatars] i{display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--raised);border-radius:50%;color:var(--text);background:var(--raised);font-style:normal;font-weight:600}
 [data-joint-avatars] i:first-child{background:color-mix(in srgb,var(--blue) 25%,var(--raised));z-index:1}
 [data-joint-avatars] i+i{margin-inline-start:-7px}
+
+[data-exercise-card][data-membership-motion]{overflow:clip;overflow-anchor:none}
+[data-together-list]:has([data-membership-motion]){overflow-anchor:none}
+[data-membership-outgoing]{position:absolute;inset-inline:0;pointer-events:none}

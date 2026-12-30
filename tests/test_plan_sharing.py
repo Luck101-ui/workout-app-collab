@@ -22,12 +22,16 @@ class Sharing(unittest.TestCase):
         code = self.presence('invite','jess')[1]['invite']
         self.assertTrue(self.presence('connect',code=code,name='Alex')[1]['friends'][0]['mutual'])
 
-    def start_joint(self):
+    def start_joint(self, program=()):
         self.mutual()
         self.active()
         guest = self.a.database(self.a.row('jess'))
         with guest.connect() as c:
             c.execute("INSERT INTO sessions VALUES('g1','Own',NULL,'2026-12-15T10:00:00Z',NULL,'active',1,'now','{}')")
+        if program:
+            with self.owner.connect() as c:
+                for position, slot in enumerate(program):
+                    c.execute("INSERT INTO session_exercises VALUES('s1',?,'ex-ab-wheel',?,'Ab Wheel','Core','core','reps','',60,NULL)",(slot,position))
         self.presence('training-partner',peer=self.peer,previous=None)
         self.presence('training-partner','jess',peer=self.owner_id,previous=None)
         self.presence('pulse',device='phone',session='s1')
@@ -35,10 +39,27 @@ class Sharing(unittest.TestCase):
         offer = self.presence('state','jess')[1]['friends'][0]['together_workout']
         consent = dict(joint_client=True,together_client=True)
         result = self.presence('together','jess',operation='invite',peer=self.owner_id,workout=offer,
-                               session='g1',pairs={},plans_client=True,**consent)[1]
+                               session='g1',pairs={},skipped=list(reversed(program)),plans_client=True,**consent)[1]
         token = result['together']['token']
         self.assertTrue(self.presence('together',operation='accept',peer=self.peer,token=token,**consent)[1]['together']['joint'])
         return token,guest
+
+    def test_invitation_order_uses_host_positions_for_repeated_exercises(self):
+        program=['last-by-name','first-by-name','middle']
+        token,_ = self.start_joint(program)
+        query = dict(together_client=True,joint_client=True)
+        def order():
+            return self.presence('state','jess',**query)[1]['together']['program_slots']
+        self.assertEqual(order(),program)
+        self.assertEqual(self.presence('state',**query)[1]['together']['program_slots'],[])
+        self.server.presence=Presence(self.a)
+        self.assertEqual(order(),program)
+        with self.a.connect() as c:
+            room=json.loads(c.execute('SELECT room FROM joint_sessions WHERE token=?',(token,)).fetchone()[0])
+            del room['program_slots']
+            c.execute('UPDATE joint_sessions SET room=? WHERE token=?',(json.dumps(room),token))
+        self.server.presence=Presence(self.a)
+        self.assertEqual(order(),program)
 
     def finish_choice(self, token, who, session, share):
         return self.presence('joint-finish',who,token=token,session=session,share=share,joint_client=True)[1]
@@ -104,6 +125,7 @@ class Sharing(unittest.TestCase):
         self.assertEqual(status,200)
         token = s['together']['token']
         self.assertEqual(s['together']['state'],'waiting')
+        self.assertEqual(s['together']['program_slots'],['host-slot'])
         self.assertEqual(command('jess','accept',token=token,peer=self.owner_id)[0],403)
         self.assertEqual(command('owner','ready',token=token,peer=self.peer,slot='host-slot')[0],403)
         self.assertEqual(command('owner','accept',token=token,peer=self.peer)[1]['together']['state'],'joined')

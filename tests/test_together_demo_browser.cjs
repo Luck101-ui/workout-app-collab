@@ -32,9 +32,70 @@ const {spawn}=require('node:child_process'),{chromium}=require('playwright');
   await page.getByRole('dialog').getByRole('button',{name:'Join workout with Jess'}).click();
   const sheet=page.getByRole('dialog',{name:'Train with Jess'});
   await sheet.getByRole('checkbox',{name:/Step-ups/}).uncheck();
-  await sheet.getByRole('checkbox',{name:/Wrist Curl/}).uncheck();
+  const ordering=process.argv.includes('--program-order');
+  if(!ordering)await sheet.getByRole('checkbox',{name:/Wrist Curl/}).uncheck();
   await sheet.getByRole('button',{name:'Join workout',exact:true}).click();
   await page.locator('[data-together-header-line]').getByText('Jess',{exact:true}).waitFor();
+  const program=['ex-step-up-dumbbell','ex-bench-press-barbell','ex-wrist-curl-dumbbell','ex-lat-pulldown'];
+  const displayed=()=>page.locator('[data-together-list] .exercise-title').evaluateAll(nodes=>nodes.map(n=>n.dataset.id));
+  assert.deepEqual(await displayed(),program);
+  if(ordering){
+   const step=page.locator('[data-exercise-card]').filter({has:page.locator('.exercise-title[data-id=ex-step-up-dumbbell]')});
+   const join=step.locator('[data-action=share-together-participate]'),exit=step.locator('[data-action=share-together-exit]');
+   assert.equal(await step.locator('.set-table').count(),0);
+   await page.emulateMedia({reducedMotion:'no-preference'});
+   await page.evaluate(()=>{
+    window.moves=[];
+    const animate=Element.prototype.animate;
+    Element.prototype.animate=function(frames,opts){
+     const anim=animate.call(this,frames,opts);
+     if(opts?.id?.startsWith('membership-')){
+      moves.push(opts.id);
+      anim.pause();anim.currentTime=100;
+     }
+     return anim;
+    };
+   });
+   async function geometry(){
+    return step.evaluate(card=>({top:card.getBoundingClientRect().top,height:card.getBoundingClientRect().height,
+     peer:card.querySelector('[data-person=view]').getBoundingClientRect().width,
+     next:document.querySelector('[data-exercise-card]:has(.exercise-title[data-id=ex-bench-press-barbell])').getBoundingClientRect().top}));
+   }
+   const finishMotion=async()=>{
+    await page.evaluate(()=>document.getAnimations().filter(a=>a.id?.startsWith('membership-')).forEach(a=>a.finish()));
+    await page.waitForFunction(()=>!document.querySelector('[data-membership-motion]'));
+   };
+   await step.scrollIntoViewIfNeeded();
+   const folded=await geometry();
+   await join.click();
+   await step.locator('[data-together-people][data-joined]').waitFor();
+   await page.waitForFunction(()=>document.getAnimations().some(a=>a.id==='membership-height'));
+   const middle=await geometry();await finishMotion();
+   const open=await geometry();
+   assert(folded.height<middle.height&&middle.height<open.height);
+   assert(folded.peer>middle.peer&&middle.peer>open.peer);
+   assert(Math.abs(middle.top-open.top)<2);
+   assert(middle.next-middle.top<open.next-open.top);
+   assert.deepEqual(await displayed(),program);
+   assert.deepEqual(await page.evaluate(()=>WorkoutStore.getState().sessions.find(s=>s.status==='active').exercises.map(e=>e.exercise_id)),program);
+   await exit.click();
+   await step.locator('[data-person=view][aria-expanded=false]').waitFor();
+   const closing=await geometry();await finishMotion();
+   assert(closing.height>folded.height&&closing.height<open.height);
+   assert(closing.peer<folded.peer&&closing.peer>open.peer);
+   assert.deepEqual(await displayed(),program);
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await page.evaluate(()=>moves.length=0);
+   await join.click();await exit.waitFor();await exit.click();await join.waitFor();
+   assert.equal(await page.evaluate(()=>moves.length),0);
+   await page.reload();await page.waitForFunction(()=>window.WorkoutStore?.getState().initialized);
+   if(!await page.locator('.editor').isVisible())await click('resume');
+   await join.waitFor();assert.deepEqual(await displayed(),program);
+   assert.equal(await step.locator('.set-table').count(),0);
+   assert.deepEqual(errors,[]);
+   console.log('PASS original program order, persisted rejoin, reload, measured mid-transition geometry and Reduce Motion');
+   return;
+  }
   await page.getByRole('button',{name:'Join Jam'}).click();
   const invite=page.getByLabel('Jam invite link');
   await invite.fill('https://example.org/invite');
@@ -50,7 +111,7 @@ const {spawn}=require('node:child_process'),{chromium}=require('playwright');
   const session=()=>page.evaluate(()=>WorkoutStore.getState().sessions.find(s=>s.status==='active'));
   const started=await session();assert.equal(started.exercises.length,2);
   assert(started.exercises.every(ex=>ex.sets.every(set=>!set.completed)));
-  const bench=page.locator('[data-exercise-card]').first(),lat=page.locator('[data-exercise-card]').filter({hasText:'Lat Pulldown'});
+  const bench=page.locator('[data-exercise-card]').filter({hasText:'Bench Press (Barbell)'}),lat=page.locator('[data-exercise-card]').filter({hasText:'Lat Pulldown'});
   const skipped=page.locator('[data-together-drafts] [data-collapsed-exercise]');
   assert.equal(await skipped.count(),2);
   assert.equal(await skipped.locator('.set-table').count(),0);

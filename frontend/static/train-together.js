@@ -190,13 +190,13 @@ async function handle(op,d,m){
   joining=true;
   try{
    const declined=m.rows.filter(row=>!selected.has(row.slot));
-   const result=await api.joinPartnerWorkout(m.rows.filter(row=>selected.has(row.slot)),m.expected,declined);
+   const result=await api.joinPartnerWorkout(m.rows,m.expected,selected);
    const paired=new Set(Object.values(result.pairs));
    const skipped=declined.filter(row=>!paired.has(row.slot));
    if(m.demo){
     const plans=skipped.map(row=>({id:crypto.randomUUID(),exercise_id:row.exercise_id,other:row.slot,revision:1,skipped:true,
      sets:row.sets.map(({type,reps,duration})=>({id:crypto.randomUUID(),type,reps,duration,target_effort:null}))}));
-    saveDemo({...result,demo:true,token:crypto.randomUUID(),peer:p.id,started:Date.now(),plans});
+    saveDemo({...result,demo:true,token:crypto.randomUUID(),peer:p.id,started:Date.now(),program_slots:m.rows.map(row=>row.slot),plans});
    }else{
     const store=window.WorkoutStore;
     await store.sync();
@@ -228,16 +228,18 @@ async function handle(op,d,m){
    api.openModal({type:'share-together-exit',token:r.token,slot:ex.id,name:ex.name,partner:r.name});
    return true;
   }
-  await api.flushEditor();
-  await command(r,op==='exit'?'leave-exercise':'rejoin-exercise',{slot:ex.id});
-  switches.get(ex.id)?.animations.forEach(animation=>animation.cancel());
-  switches.delete(ex.id);
-  viewing.delete(ex.id);
-  if(m)api.closeModal(true);
-  update();
+  await changeMembership(r,ex.id,op==='participate',async()=>{
+   await api.flushEditor();
+   switches.get(ex.id)?.animations.forEach(animation=>animation.cancel());
+   switches.delete(ex.id);
+   viewing.delete(ex.id);
+   await command(r,op==='exit'?'leave-exercise':'rejoin-exercise',{slot:ex.id});
+   if(m)api.closeModal(true);
+   update();
+  });
   return true;
  }
- if(op==='participate'){await participate(r,d.slot);return true;}
+ if(op==='participate'){await changeMembership(r,d.slot,true,()=>participate(r,d.slot));return true;}
  if(op==='remove'){
   const entry=entryFor(d.slot);
   if(!entry||entry.frozen)throw Error('This exercise has changed.');
@@ -426,7 +428,7 @@ async function keepDrafts(session,items=cache?.entries.filter(item=>item.persona
  if(!active.length)return;
  try{
   for(const item of active)item.kept=true;
-  keeping=api.keepPartnerExercises(session,active.map(item=>item.exercise));
+  keeping=api.keepPartnerExercises(session,active.map(item=>item.exercise),cache.order);
   await keeping;
   if(cache?.session===session){
    cache.entries=cache.entries.filter(item=>!active.includes(item));
@@ -441,6 +443,38 @@ function draftMenu(ex){
  const item=entryFor(ex.id),attrs='data-slot="'+esc(ex.id)+'"';
  return button('participate','Join exercise',attrs)+
   (!item.frozen?button('remove','Remove from shared plan',attrs,'text'):'');
+}
+
+function arrangeExercises(room,entity,container){
+ const nodes=new Map(Array.from(container.children,node=>[node.dataset.exerciseCard||node.dataset.togetherDrafts,node]));
+ const personal=entity.exercises.map(ex=>ex.id);
+ const slots=new Map(Object.entries(room.pairs).map(([mine,other])=>[other,mine]));
+ const planned=[];
+ for(const plan of room.plans||[]){
+  const id=plan.mine||cache.entries.find(item=>item.plan===plan.id)?.exercise.id;
+  if(!nodes.has(id))continue;
+  planned.push(id);
+  if(plan.other)slots.set(plan.other,id);
+ }
+ const original=room.program_slots||(room.demo||room.plans?.some(p=>p.skipped)?room.exercises.map(ex=>ex.slot):[]);
+ const program=Array.from(new Set([...original.map(slot=>slots.get(slot)),...planned])).filter(id=>nodes.has(id));
+ // Only insert the missing drafts. Personal rows retain any deliberate reorder.
+ const order=personal.slice();
+ for(let i=program.length-1;i>=0;i--){
+  const id=program[i];
+  if(order.includes(id))continue;
+  const next=order.indexOf(program[i+1]);
+  const previous=next<0?program.slice(0,i).reverse().find(slot=>order.includes(slot)):null;
+  order.splice(next>=0?next:previous?order.indexOf(previous)+1:order.length,0,id);
+ }
+ let anchor=null;
+ for(let i=order.length-1;i>=0;i--){
+  const node=nodes.get(order[i]);
+  if(!node)continue;
+  if(node.hasAttribute('data-together-drafts')&&node.nextElementSibling!==anchor)container.insertBefore(node,anchor);
+  anchor=node;
+ }
+ if(JSON.stringify(cache.order)!==JSON.stringify(order)){cache.order=order;saveCache();}
 }
 
 function syncDrafts(room,entity,container){
@@ -485,12 +519,13 @@ function syncDrafts(room,entity,container){
   if(dirty&&!item.frozen&&!pending.has(item))scheduleEdit(item);
   visible.add(ex.id);
   const old=container.querySelector('[data-exercise-card="'+CSS.escape(ex.id)+'"]');
-  if(!old)container.insertAdjacentHTML('beforeend',api.renderExerciseCard(ex));
+  if(!old)container.insertAdjacentHTML('beforeend','<div data-together-drafts="'+esc(ex.id)+'">'+api.renderExerciseCard(ex)+'</div>');
   else if(redraw)old.outerHTML=api.renderExerciseCard(ex);
  }
- for(const node of container.querySelectorAll('[data-exercise-card]')){
-  if(!visible.has(node.dataset.exerciseCard))node.remove();
+ for(const node of container.querySelectorAll('[data-together-drafts]')){
+  if(!visible.has(node.dataset.togetherDrafts))node.remove();
  }
+ arrangeExercises(room,entity,container);
  const removed=cache.entries.filter(entry=>!room.plans?.some(p=>p.id===entry.plan));
  if(removed.length){
   recover.push(...removed.filter(entry=>entry.personal));
@@ -655,6 +690,78 @@ function updateCard(room,node,entity){
  }
  source.replace(node.nextElementSibling,partnerBody(room,partner,id));
 }
+// Measure before the membership command. Play against the committed card,
+// which can be a new DOM node when a draft becomes a personal exercise.
+const membershipChanges=new Map();
+const membershipEffects=new Map();
+const motionAllowed=()=>document.documentElement.dataset.reducedMotion!=='true'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function exerciseCard(id){
+ return document.querySelector('.active-workout [data-exercise-card="'+CSS.escape(id)+'"]');
+}
+async function changeMembership(room,id,join,change){
+ if(membershipChanges.has(id))return;
+ const card=exerciseCard(id),slot=card?.querySelector('[data-together-slot]');
+ const peer=slot?.querySelector('[data-person=view]')?.getBoundingClientRect();
+ const bounds=card?.getBoundingClientRect();
+ const before={token:room.token,join,height:bounds?.height,peerWidth:peer?.width,
+  peerLeft:peer&&bounds?peer.left-bounds.left:null,played:!motionAllowed()||!slot};
+ membershipEffects.get(id)?.();
+ if(!join&&slot&&!before.played){
+  before.body=[];
+  for(let node=slot.nextElementSibling;node;node=node.nextElementSibling)before.body.push(node);
+  before.bodyTop=slot.getBoundingClientRect().bottom-bounds.top;
+ }
+ membershipChanges.set(id,before);
+ try{await change();}finally{membershipChanges.delete(id);}
+}
+function animateMembership(room){
+ for(const [id,before] of membershipChanges){
+  if(before.played||before.token!==room?.token)continue;
+  const card=exerciseCard(id),rail=card?.querySelector('[data-together-people]');
+  if(!rail||rail.hasAttribute('data-joined')!==before.join)continue;
+  before.played=true;
+  if(!motionAllowed())continue;
+  const bounds=card.getBoundingClientRect(),peer=rail.querySelector('[data-person=view]');
+  const options={duration:200,easing:'cubic-bezier(.2,.7,.25,1)'};
+  const effects=[];
+  let outgoing;
+  if(Math.abs(bounds.height-before.height)>1){
+   card.setAttribute('data-membership-motion','');
+   effects.push(card.animate([{height:before.height+'px'},{height:bounds.height+'px'}],{...options,id:'membership-height'}));
+  }
+  if(peer&&before.peerWidth){
+   const after=peer.getBoundingClientRect(),dx=before.peerLeft-(after.left-bounds.left);
+   effects.push(peer.animate([
+    {transform:'translateX('+dx+'px)',width:before.peerWidth+'px',maxWidth:'none'},
+    {transform:'translateX(0)',width:after.width+'px',maxWidth:'none'}
+   ],{...options,id:'membership-peer'}));
+  }
+  if(before.join){
+   for(const node of card.querySelectorAll('.set-table,[data-joint-footer],[data-person=self]')){
+    effects.push(node.animate([{opacity:0},{opacity:1}],{duration:150,easing:'ease-out',id:'membership-in'}));
+   }
+  }else if(before.body?.length){
+   outgoing=document.createElement('div');
+   outgoing.dataset.membershipOutgoing='';
+   outgoing.inert=true;
+   outgoing.setAttribute('aria-hidden','true');
+   outgoing.style.top=before.bodyTop+'px';
+   outgoing.append(...before.body.filter(node=>!node.isConnected));
+   rail.parentNode.append(outgoing);
+   effects.push(outgoing.animate([{opacity:1},{opacity:0}],{duration:110,fill:'forwards',id:'membership-out'}));
+  }
+  function clean(){
+   if(membershipEffects.get(id)!==clean)return;
+   membershipEffects.delete(id);
+   for(const effect of effects)effect.cancel();
+   outgoing?.remove();
+   card.removeAttribute('data-membership-motion');
+  }
+  membershipEffects.set(id,clean);
+  Promise.allSettled(effects.map(effect=>effect.finished)).then(clean);
+ }
+}
+
 // Compare rendered fields by visual row, independent of each log's set IDs.
 function fields(root){
  const result=new Map();
@@ -707,7 +814,7 @@ function switchPerson(room,id,op){
  if(peer===viewing.has(id)){
   updateCard(room,node,entity);focus();return;
  }
- const motion=document.documentElement.dataset.reducedMotion!=='true'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const motion=motionAllowed();
  const task={peer,animations:[]};
  switches.set(id,task);
  const before=fields(card),table=card.querySelector('.set-table');
@@ -764,7 +871,7 @@ function update(){
    queueMicrotask(()=>window.WorkoutFriendPresence.refresh(true));
   }
  }
- const container=document.querySelector('[data-together-drafts]');
+ const container=document.querySelector('.active-workout [data-together-list]');
  const input=document.querySelector('.active-workout .editor-name-input');
  if(input&&document.activeElement!==input&&input.value!==title(entity))input.value=title(entity);
  const joined=room?.state==='joined';
@@ -781,7 +888,7 @@ function update(){
  }
  else if(!room&&cache?.session===entity.id){
   if(source.live()||cache.demo){
-   container?.replaceChildren();
+   container?.querySelectorAll('[data-together-drafts]').forEach(node=>node.remove());
    if(!keeping){
     const old=cache;
     keepDrafts(entity.id).then(()=>{
@@ -790,10 +897,11 @@ function update(){
    }
   }else{
    source.replace(node,'<p class="sheet-note">Reconnect to resume shared planning.</p>');
-   container?.replaceChildren();
+   container?.querySelectorAll('[data-together-drafts]').forEach(node=>node.remove());
   }
  }
  for(const el of document.querySelectorAll('.active-workout [data-together-slot]'))updateCard(room,el,entity);
+ animateMembership(room);
 }
 window.WorkoutTogether={joinedRoom,finishContext,finishForm,rememberFinish,syncFinishes,posts,init,joinButton,menu,away,update,modal,handle,demoWorkout,draft,draftMenu,typedWeight,planning,addPlans,capture,nextLoad,title};
 })();

@@ -15,7 +15,7 @@ Your profile appears on the left when you join. Tap your partner on the right to
 
 Each segment under a name represents one working set. Warm-ups stay in the table. A green check means all current working sets are complete. Add another set to reopen progress. With rest timers enabled, each profile can show its own countdown between sets.
 
-Tap × on your half of an exercise to skip it. Skipping at the invitation works the same way. Your partner fills the row. Tap their name to expand or collapse their read-only sets. Tap + Join beside the exercise menu to restore your half and your saved sets. The workout options menu includes Rename workout and Leave partner session.
+Tap × on your half of an exercise to skip it. Skipping at the invitation works the same way. The exercise keeps its place in the program. Your partner fills the row as the sets fold away. Reduce Motion makes the change immediate. Tap their name to expand or collapse their read-only sets. Tap + Join beside the exercise menu to restore your half and your saved sets. The workout options menu includes Rename workout and Leave partner session.
 
 Finish saves your personal workout. The other participant sees your finish time and can continue logging. Select Share joint post when finishing to share one Activity post once both people finish and opt in. Both names and each person’s workout duration are visible to the two participants and their mutual friends in common.
 

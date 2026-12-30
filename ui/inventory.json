@@ -20112,7 +20112,7 @@
         "static/weekly-review.js",
         "static/weekly-ui.js"
       ],
-      "contract": "Each participant edits their own sets. Skipped partner exercises collapse and retain personal rows for rejoining. Partner set views are read-only.",
+      "contract": "Each participant edits their own sets. Partner exercise occurrences keep their program positions. Skip and rejoin animate the row and card height, respect reduced motion and retain personal entries. Partner set views are read-only.",
       "id": "ui.logging",
       "name": "Workout logging and keypad",
       "sources": [
