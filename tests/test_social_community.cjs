@@ -21,9 +21,9 @@ test('expanded community has connected, varied identities and a valid backup',()
 });
 test('existing demo upgrades once without replacing identities, photos or user practice posts',()=>{
  const s=demo(),g=s.groups[0],j=s.members.find(m=>m.name==='Jess'),originalJess=j.userId;
- s.posts=s.posts.filter(p=>!p.demoKey);s.members=s.members.filter(m=>['You','Jess','Luis'].includes(m.name));s.goals=s.goals.slice(0,1);s.participations=s.participations.slice(0,1);s.friends=[j.userId];delete g.demoVersion;
+ s.posts=s.posts.filter(p=>!p.demoKey);s.members=s.members.filter(m=>['You','Jess','Luis'].includes(m.name));s.goals=s.goals.slice(0,1);s.participations=s.participations.slice(0,1);s.friends=[j.userId];delete g.demoVersion;delete g.challenge;
  j.photo='data:image/png;base64,YQ==';delete j.avatar;const originalPosts=s.posts.map(p=>p.id);s.posts.push({...structuredClone(s.posts[0]),id:'practice',authorId:s.actorId,title:'My practice post'});
- D.migrate(s);assert.equal(s.posts.length,26);assert.equal(s.members.find(m=>m.name==='Jess').userId,originalJess);assert.equal(s.members.find(m=>m.name==='Jess').photo,j.photo);assert(originalPosts.every(id=>s.posts.some(p=>p.id===id)));assert(s.posts.some(p=>p.id==='practice'));
+ D.migrate(s);assert.equal(g.challenge.kind,'total');assert.equal(g.challenge.members.length,10);assert.equal(s.posts.length,26);assert.equal(s.members.find(m=>m.name==='Jess').userId,originalJess);assert.equal(s.members.find(m=>m.name==='Jess').photo,j.photo);assert(originalPosts.every(id=>s.posts.some(p=>p.id===id)));assert(s.posts.some(p=>p.id==='practice'));
  D.apply(s,'friend-remove',{id:j.userId});D.apply(s,'post-delete',{id:s.posts.find(p=>p.demoKey).id});const before=JSON.stringify(s);D.migrate(s);D.apply(s,'demo');assert.equal(JSON.stringify(s),before);assert.equal(D.validateBackup(backup(s)).posts.length,25);
 });
 test('legacy member avatars persist and malformed avatar imports fail safely',()=>{

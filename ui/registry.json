@@ -408,6 +408,8 @@
       "sources": [
         "static/style.css",
         "static/profile-ui.js",
+        "static/group-modules.js",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/groups.js",
         "static/groups.css",
@@ -425,6 +427,8 @@
         "tests/test_workout_sheet_profile_browser.cjs",
         "tests/test_plan_sharing.py",
         "tests/test_profile_browser.cjs",
+        "tests/test_group_modules.cjs",
+        "tests/test_group_modules_browser.cjs",
         "tests/test_groups_browser.cjs",
         "tests/test_friends_directory_browser.cjs",
         "tests/test_activity_feed_browser.cjs",

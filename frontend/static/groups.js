@@ -3,6 +3,8 @@
 'use strict';
 const uuid=()=>crypto.randomUUID(),iso=()=>new Date().toISOString(),copy=v=>JSON.parse(JSON.stringify(v));
 const A=typeof module==='object'&&module.exports?require('./avatars.js'):globalThis.WorkoutAvatars,Demo=typeof module==='object'&&module.exports?require('./social-demo.js'):globalThis.WorkoutSocialDemo;
+const Modules=typeof module==='object'&&module.exports?require('./group-modules.js'):globalThis.WorkoutGroupModules;
+const estimate=set=>(typeof module==='object'&&module.exports?require('./analytics/progression.js'):globalThis.WorkoutProgression).estimate(set);
 const themes=['mountains','ocean','sunrise','forest'];
 const day=value=>{const d=new Date(value);return Number.isFinite(+d)?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:'';};
 const text=(value,max,label,required=true)=>{const s=String(value??'').trim();if((required&&!s)||s.length>max)throw Error(`${label}: ${required?'enter 1':'use 0'}–${max} characters`);return s;};
@@ -146,7 +148,9 @@ function removeGroup(s,g,keepFriends=true){
 function memberName(s,userId,name){return userId===s.actorId?(name||'You'):s.members.find(m=>m.userId===userId)?.name||(s.contacts||[]).find(p=>p.id===userId)?.name||'Member';}
 function addPost(s,g,fields){const p={id:uuid(),groupId:g?.id||null,authorId:s.actorId,createdAt:iso(),reactions:[],replies:[],...fields};s.posts.push(p);return p;}
 function share(s,g,session,rows){if(g.demo)throw Error('Real workouts are kept out of the demo group');const origin=`workout:${session.id}:${g.id}:${s.actorId}`,data=snapshot(session,rows),existing=s.posts.find(p=>p.origin===origin);s.suppressed=s.suppressed.filter(k=>k!==origin);if(existing){existing.snapshot=data;existing.title=data.name;existing.updatedAt=iso();return existing;}return addPost(s,g,{kind:'workout',title:data.name,body:'',origin,snapshot:data});}
-function reconcile(s,rows){
+function reconcile(s,rows,scoreModules=true){
+ const challenges=s.groups.filter(g=>g.challenge&&!g.archived&&membership(s,g.id));
+ if(scoreModules&&challenges.length){const finished=completed(rows);for(const g of challenges)Modules.reconcile(s,g,finished,estimate,addPost);}
  for(const part of s.participations.filter(p=>p.userId===s.actorId)){
   const goal=s.goals.find(g=>g.id===part.goalId);if(!goal||goal.archived||(goal.demo&&goal.kind!=='manual'))continue;
   const result=progress(goal,part,rows);part.value=result.value;part.met=result.met;
@@ -167,7 +171,34 @@ function reconcile(s,rows){
 }
 function apply(s,command,args={},rows=[]){
  migrate(s);const a=args;let result=null;
- if(command==='feed-group'){
+ if(command==='module-save'){
+  const g=groupFor(s,a.id);manager(s,g);
+  if((g.challenge?.id||'')!==a.previous)throw Error('The module changed. Reopen the library.');
+  const c={...Modules.rule(a.rule),id:uuid(),members:[]};
+  if(g.demo&&c.metric!=='planned')for(const m of s.members.filter(m=>m.groupId===g.id&&m.demo&&m.active!==false))Modules.join(c,m.userId,null,new Date(c.start+'T00:00:00').toISOString());
+  g.challenge=c;result=c.id;
+ }else if(command==='module-join'||command==='module-leave'){
+  const g=groupFor(s,a.id),c=g.challenge;
+  if(!c||c.id!==a.challengeId)throw Error('This challenge changed. Reopen Overview.');
+  if(command==='module-join'){
+   if(c.end&&day(Date.now())>c.end)throw Error('This challenge has ended.');
+   const member=Modules.enrolled(c,s.actorId);
+   if(member?.paused){member.paused=false;member.resumedAt=iso();}
+   else Modules.join(c,s.actorId,a.plan);
+  }else c.members=c.members.filter(m=>m.userId!==s.actorId);
+ }else if(command==='module-video'){
+  const p=s.posts.find(p=>p.id===a.id);if(!p?.moduleEntry||p.authorId!==s.actorId)throw Error('Choose one of your challenge entries.');
+  const g=groupFor(s,p.groupId);
+  if(g.challenge?.id!==p.moduleEntry.challengeId||!Modules.enrolled(g.challenge,s.actorId))throw Error('Join the current challenge first.');
+  if(a.expected&&JSON.stringify(a.expected)!==JSON.stringify(p.moduleEntry))throw Error('This result changed. Review it before attaching a video.');
+  if(!Modules.validVideo(a.video))throw Error('Choose an MP4, MOV or WebM clip smaller than 3 MB.');
+  const used=s.posts.reduce((n,other)=>n+(other.id===p.id?0:other.moduleVideo?.length||0),0);
+  if(used+a.video.length>32*1024*1024)throw Error('Video storage is full. Remove an older clip first.');
+  p.moduleVideo=a.video;
+ }else if(command==='module-video-remove'){
+  const p=s.posts.find(p=>p.id===a.id);if(!p||p.authorId!==s.actorId)throw Error('Choose one of your entries.');
+  groupFor(s,p.groupId);delete p.moduleVideo;
+ }else if(command==='feed-group'){
   groupFor(s,a.id);if(typeof a.show!=='boolean')throw Error('Choose whether to show this group');
   s.feedHiddenGroups=s.feedHiddenGroups.filter(id=>id!==a.id);if(!a.show)s.feedHiddenGroups.push(a.id);
  }else if(command==='friends-auto'){
@@ -224,6 +255,7 @@ function apply(s,command,args={},rows=[]){
   const g=groupFor(s,a.id);manager(s,g);
   if(!canManageMember(s,g.id,a.userId))throw Error('You cannot remove this member');
   const m=membership(s,g.id,a.userId);m.active=false;m.role='member';
+  if(g.challenge)g.challenge.members=g.challenge.members.filter(p=>p.userId!==a.userId);
   const goals=new Set(s.goals.filter(x=>x.groupId===g.id).map(x=>x.id));s.participations=s.participations.filter(x=>x.userId!==a.userId||!goals.has(x.goalId));
  }else if(command==='post-create'){
   const g=a.groupId?groupFor(s,a.groupId):null,kind=a.kind;if(!['discussion','poll','conversation'].includes(kind))throw Error('Choose a post type');
@@ -260,7 +292,7 @@ function apply(s,command,args={},rows=[]){
   const g=s.groups.find(g=>g.id===a.id&&g.demo);if(!g)throw Error('Demo group unavailable');owner(s,g);removeGroup(s,g,false);
  }else if(command==='demo'){const old=s.groups.find(g=>g.demo);if(old){old.archived=false;return old.id;}result=seedDemo(s);
  }else if(command!=='reconcile')throw Error('Unknown Groups action');
- reconcile(s,rows);return result;
+ reconcile(s,rows,command==='reconcile');return result;
 }
 function seedDemo(s){
  const g={id:uuid(),ownerId:s.actorId,title:'2026 Hike Everest',description:'Training together for the trail. Small steps, stronger legs and a little encouragement.',theme:'mountains',createdAt:iso(),demo:true,archived:false,autoSince:null};s.groups.push(g);
@@ -271,10 +303,16 @@ function seedDemo(s){
  addPost(s,g,{kind:'poll',authorId:l,title:'When should we meet on Saturday?',body:'Choose the time that works for you.',options:['7 am','8 am','9 am'],votes:{[j]:1,[l]:0},createdAt:at(90)});
  addPost(s,g,{kind:'workout',authorId:j,title:'Legs for the trail',body:'',createdAt:at(45),snapshot:{sessionId:'demo-only',name:'Legs for the trail',startedAt:at(100),minutes:55,sets:9,exercises:[{exerciseId:'demo-squat',name:'Squat (Barbell)',measurement:'weight_reps',sets:[{weight:60,reps:8},{weight:65,reps:8},{weight:70,reps:6}]},{exerciseId:'demo-step',name:'Step Up (Dumbbell)',measurement:'weight_reps',sets:[{weight:12,reps:10},{weight:12,reps:10},{weight:12,reps:10}]},{exerciseId:'demo-calf',name:'Calf Raise',measurement:'weight_reps',sets:[{weight:40,reps:12},{weight:40,reps:12},{weight:40,reps:12}]}],records:[{name:'Squat (Barbell)',weight:70,reps:6,previous:65,setup:'demo'}]}});
  const goal={id:uuid(),groupId:g.id,authorId:s.actorId,title:'Build our hiking habit',kind:'manual',target:4,unit:'trail walks',startDay:day(Date.now()),createdAt:iso(),archived:false,demo:true,minReps:1,exerciseId:null};s.goals.push(goal);s.participations.push({goalId:goal.id,userId:j,manual:4,value:4,met:true,achievedAt:at(15)});
- addPost(s,g,{kind:'achievement',authorId:j,title:goal.title,body:'Four trail walks complete. Next stop: the mountains!',goalId:goal.id,createdAt:at(15)});Demo.expand(s,g,addPost,uuid);ensureAvatars(s);return g.id;
+ addPost(s,g,{kind:'achievement',authorId:j,title:goal.title,body:'Four trail walks complete. Next stop: the mountains!',goalId:goal.id,createdAt:at(15)});Demo.expand(s,g,addPost,uuid);g.challenge=demoModule(s,g);ensureAvatars(s);return g.id;
 }
 function ensureAvatars(s){const chosen=new Map();for(const m of s.members)if(A.valid(m.avatar)&&!chosen.has(m.userId))chosen.set(m.userId,m.avatar);for(const m of s.members){if(!chosen.has(m.userId))chosen.set(m.userId,A.defaultId);if(!A.valid(m.avatar))m.avatar=chosen.get(m.userId);}}
-function migrate(s){if(!Array.isArray(s.feedHiddenGroups))s.feedHiddenGroups=[];if(!Array.isArray(s.workoutAudiences))s.workoutAudiences=[];if(s.autoFriendsSince===undefined)s.autoFriendsSince=null;if(!Array.isArray(s.contacts))s.contacts=[];for(const m of s.members)if(m.role==='owner'&&s.groups.some(g=>g.id===m.groupId&&g.ownerId===m.userId))m.role='admin';for(const g of s.groups)if(g.demo&&g.ownerId===s.actorId)Demo.expand(s,g,addPost,uuid);ensureAvatars(s);}
+function migrate(s){if(!Array.isArray(s.feedHiddenGroups))s.feedHiddenGroups=[];if(!Array.isArray(s.workoutAudiences))s.workoutAudiences=[];if(s.autoFriendsSince===undefined)s.autoFriendsSince=null;if(!Array.isArray(s.contacts))s.contacts=[];for(const m of s.members)if(m.role==='owner'&&s.groups.some(g=>g.id===m.groupId&&g.ownerId===m.userId))m.role='admin';for(const g of s.groups)if(g.demo&&g.ownerId===s.actorId){Demo.expand(s,g,addPost,uuid);if(!g.challenge)g.challenge=demoModule(s,g);}ensureAvatars(s);}
+function demoModule(s,g){
+ const start=day(Date.parse(g.createdAt)-30*86400000);
+ const c={...Modules.rule({kind:'total',metric:'workouts',title:'Train for the trail',target:50,start}),id:'demo-module-'+g.id,members:[]};
+ for(const m of s.members.filter(m=>m.groupId===g.id&&m.active!==false))Modules.join(c,m.userId,null,new Date(start+'T00:00:00').toISOString());
+ return c;
+}
 function validateBackup(value){
  if(value?.format!=='workout-groups-backup'||value?.data?.schema!==1)throw Error('Choose a Groups backup from this app');
  const s=copy(value.data),ids=new Set(),validId=v=>typeof v==='string'&&v.length>0&&v.length<=180&&!['__proto__','constructor','prototype'].includes(v);
@@ -290,6 +328,24 @@ function validateBackup(value){
   if(m.role==='owner')m.role='admin';
  }
  for(const g of s.groups){const admins=s.members.filter(m=>m.groupId===g.id&&m.role==='admin');if(admins.length!==1||admins[0].userId!==g.ownerId||admins[0].active===false)throw Error('Invalid group Admin');}
+ for(const g of s.groups)if(g.challenge){
+  const c=g.challenge;Object.assign(c,Modules.rule(c));
+  if(!validId(c.id)||!Array.isArray(c.members)||c.members.length>100000||new Set(c.members.map(m=>m.userId)).size!==c.members.length)throw Error('Invalid challenge members');
+  for(const m of c.members){
+   if(!isMember(m.userId,g.id)||!Number.isFinite(Date.parse(m.joinedAt)))throw Error('Invalid challenge participation');
+   if(m.resumedAt&&!Number.isFinite(Date.parse(m.resumedAt)))throw Error('Invalid challenge resumption');
+   if(c.metric==='planned')m.plan=Modules.planSnapshot(m.plan);
+   if(m.userId===s.actorId&&!g.demo)m.paused=true;
+  }
+ }
+ for(const p of s.posts){
+  if(p.moduleEntry){const e=p.moduleEntry;
+   if(!p.groupId||p.kind!=='discussion'||!validId(e.challengeId)||!validId(e.sessionId)||!Object.hasOwn(Modules.metrics,e.metric)||!(Number.isFinite(e.value)&&e.value>0)||!Number.isFinite(Date.parse(e.performed)))throw Error('Invalid challenge result');
+   if(e.set&&(!Number.isFinite(e.set.weight)||e.set.weight<0||!Number.isInteger(e.set.reps)||e.set.reps<1))throw Error('Invalid challenge set');
+  }
+  if(p.moduleVideo&&(!p.moduleEntry||!Modules.validVideo(p.moduleVideo)))throw Error('Invalid challenge video');
+ }
+ if(s.posts.reduce((n,p)=>n+(p.moduleVideo?.length||0),0)>32*1024*1024)throw Error('Invalid challenge video storage');
  if(s.contacts===undefined)s.contacts=[];
  if(!Array.isArray(s.contacts)||s.contacts.length>100000||new Set(s.contacts.map(p=>p?.id)).size!==s.contacts.length)throw Error('Invalid contacts');
  for(const p of s.contacts){if(!p||!validId(p.id)||p.id===s.actorId)throw Error('Invalid contact');text(p.name,80,'Contact name');if(p.avatar!==undefined&&!A.valid(p.avatar))throw Error('Invalid avatar');if(p.averageBpm!=null&&(!Number.isInteger(p.averageBpm)||p.averageBpm<1||p.averageBpm>999))throw Error('Invalid shared average BPM');if(p.photo&&!photo(p.photo))throw Error('Invalid profile photo');if(p.bio!==undefined)text(p.bio,240,'Contact bio',false);}

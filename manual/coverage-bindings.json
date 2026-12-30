@@ -358,5 +358,80 @@
     "entry": "action.app-icon-copy",
     "disposition": "shared",
     "reason": "Read-only setup address used by Copy setup link."
+  },
+  "action.groups-module-clip": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "action.groups-module-download": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "action.groups-module-enroll": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "action.groups-module-join": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "action.groups-module-leave": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "action.groups-module-library": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "action.groups-module-preview": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "action.groups-module-remove-video": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "action.groups-module-rules": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "action.groups-module-save": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "action.groups-module-setup": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "action.groups-module-standings": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "attribute.moduleVideo": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "attribute.name.proof": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "form.groups-module-form": {
+    "entry": "action.groups-page",
+    "disposition": "shared",
+    "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
   }
 }

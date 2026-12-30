@@ -60,6 +60,8 @@
         "static/friend-profile.css",
         "static/friend-profile.js",
         "static/gestures.js",
+        "static/group-modules-ui.js",
+        "static/group-modules.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -720,6 +722,7 @@
         "static/exercise-records.js",
         "static/focus-widgets.css",
         "static/groups-ui.js",
+        "static/groups.js",
         "static/index.html",
         "static/library-browser.css",
         "static/library-browser.js",
@@ -2683,6 +2686,7 @@
         "static/exercise-identity.js",
         "static/flourish-studio.js",
         "static/gestures.js",
+        "static/group-modules-ui.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -3354,6 +3358,7 @@
         "static/disciplines.js",
         "static/flourish-studio.js",
         "static/friend-presence.js",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/import-ui.js",
         "static/mapping-ui.js",
@@ -3700,6 +3705,8 @@
         "static/exercise-details.js",
         "static/exercise-records.js",
         "static/focus-model.js",
+        "static/group-modules-ui.js",
+        "static/group-modules.js",
         "static/groups-ui.js",
         "static/groups.js",
         "static/import-ui.js",
@@ -5562,6 +5569,7 @@
         "static/exercise-analytics.js",
         "static/exercise-identity.js",
         "static/friend-presence.js",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/groups.js",
@@ -6489,9 +6497,11 @@
         "static/friend-presence.js",
         "static/friend-profile.css",
         "static/friend-profile.js",
+        "static/group-modules-ui.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
         "static/groups.css",
+        "static/groups.js",
         "static/import-ui.js",
         "static/library-browser.css",
         "static/library-browser.js",
@@ -7249,7 +7259,7 @@
       ],
       "owner": "ui.social",
       "references": [
-        "static/groups-ui.js",
+        "static/group-modules-ui.js",
         "static/groups.css"
       ]
     },
@@ -7738,6 +7748,7 @@
         "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/gestures.js",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/index.html",
@@ -8175,6 +8186,7 @@
         "static/friend-presence.js",
         "static/friend-profile.css",
         "static/friend-profile.js",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/index.html",
@@ -10103,6 +10115,8 @@
       "owner": "ui.utility",
       "references": [
         "static/friend-profile.js",
+        "static/group-modules-ui.js",
+        "static/group-modules.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/groups.js",
@@ -10150,6 +10164,66 @@
         "static/planner-ui.js",
         "static/reorder.js",
         "static/style.css"
+      ]
+    },
+    "module-controls": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/group-modules-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "module-empty": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/group-modules-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "module-library": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/group-modules-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "module-player": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/group-modules-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "module-result": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/group-modules-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "module-standing": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.social",
+      "references": [
+        "static/group-modules-ui.js",
+        "static/groups.css"
       ]
     },
     "monthly-workouts-calendar": {
@@ -10717,6 +10791,7 @@
         "static/focus-widgets.js",
         "static/friend-profile.js",
         "static/gestures.js",
+        "static/group-modules-ui.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
         "static/groups.js",
@@ -11290,6 +11365,7 @@
         "static/flourish-studio.js",
         "static/flourishes.js",
         "static/gestures.js",
+        "static/group-modules-ui.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -11411,6 +11487,8 @@
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/dashboard-presets.js",
+        "static/group-modules-ui.js",
+        "static/group-modules.js",
         "static/groups-ui.js",
         "static/groups.js",
         "static/import-ui.js",
@@ -13060,6 +13138,8 @@
         "static/exercise-identity.js",
         "static/flourishes.js",
         "static/gestures.js",
+        "static/group-modules-ui.js",
+        "static/group-modules.js",
         "static/groups-ui.js",
         "static/groups.js",
         "static/import-ui.js",
@@ -13169,6 +13249,7 @@
         "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/friend-profile.js",
+        "static/group-modules-ui.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -14164,6 +14245,7 @@
         "static/flourish-studio.js",
         "static/friend-profile.js",
         "static/gestures.js",
+        "static/group-modules.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -14330,6 +14412,7 @@
         "static/focus-widgets.js",
         "static/friend-presence.js",
         "static/friend-profile.js",
+        "static/group-modules-ui.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -14442,6 +14525,7 @@
         "static/focus-widgets.js",
         "static/friend-presence.js",
         "static/friend-profile.css",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/groups.js",
@@ -15836,6 +15920,7 @@
         "static/friend-presence.js",
         "static/friend-profile.js",
         "static/gestures.js",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/import-ui.js",
@@ -16019,6 +16104,7 @@
         "static/flourish-studio.js",
         "static/friend-presence.js",
         "static/friend-profile.js",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/import-ui.js",
@@ -16115,6 +16201,7 @@
         "static/focus-widgets.js",
         "static/friend-profile.css",
         "static/friend-profile.js",
+        "static/group-modules-ui.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -16330,6 +16417,7 @@
       "references": [
         "static/adaptive-ui.js",
         "static/app.js",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/style.css"
       ]
@@ -17248,6 +17336,8 @@
         "static/exercise-analytics.js",
         "static/exercise-records.js",
         "static/focus-widgets.js",
+        "static/group-modules-ui.js",
+        "static/group-modules.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
         "static/index.html",
@@ -17307,6 +17397,7 @@
         "static/exercise-details.js",
         "static/focus-model.js",
         "static/focus-widgets.js",
+        "static/group-modules.js",
         "static/groups.js",
         "static/mapping.js",
         "static/muscle-accounting.js",
@@ -17343,6 +17434,8 @@
         "static/axo-bank.js",
         "static/focus-widgets.js",
         "static/friend-profile.js",
+        "static/group-modules-ui.js",
+        "static/group-modules.js",
         "static/library-browser.js",
         "static/manual-reader.js",
         "static/needs-model.js",
@@ -19240,6 +19333,7 @@
         "static/friend-presence.js",
         "static/friend-profile.css",
         "static/friend-profile.js",
+        "static/group-modules-ui.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -19420,6 +19514,7 @@
         "static/flourish-studio.js",
         "static/focus-widgets.js",
         "static/friend-presence.js",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/groups.js",
@@ -19895,6 +19990,7 @@
         "static/friend-presence.js",
         "static/friend-profile.js",
         "static/gestures.js",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/import-ui.js",
@@ -19964,7 +20060,7 @@
       ]
     },
     "ui.social": {
-      "classCount": 234,
+      "classCount": 240,
       "classes": [],
       "consumers": [
         "static/activity-feed.js",
@@ -19980,6 +20076,7 @@
         "static/friend-presence.js",
         "static/friend-profile.css",
         "static/friend-profile.js",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/groups.js",
@@ -20001,6 +20098,8 @@
       "sources": [
         "static/style.css",
         "static/profile-ui.js",
+        "static/group-modules.js",
+        "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/groups.js",
         "static/groups.css",
@@ -20018,6 +20117,8 @@
         "tests/test_workout_sheet_profile_browser.cjs",
         "tests/test_plan_sharing.py",
         "tests/test_profile_browser.cjs",
+        "tests/test_group_modules.cjs",
+        "tests/test_group_modules_browser.cjs",
         "tests/test_groups_browser.cjs",
         "tests/test_friends_directory_browser.cjs",
         "tests/test_activity_feed_browser.cjs",
@@ -20118,6 +20219,8 @@
         "static/friend-profile.css",
         "static/friend-profile.js",
         "static/gestures.js",
+        "static/group-modules-ui.js",
+        "static/group-modules.js",
         "static/group-proposals.js",
         "static/groups-store.js",
         "static/groups-ui.js",
