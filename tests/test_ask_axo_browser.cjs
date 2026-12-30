@@ -100,6 +100,9 @@ const {chromium} = require('playwright');
       await input.fill(question);
       await input.press('Enter');
       await page.locator('.ask-answer').getByText(question,{exact:true}).last().waitFor();
+      // This suite is offline without a cached model. Open the leading text match.
+      const results=reply.locator('[data-guide-results] button');
+      if(await results.count()&&question!=='How do I change the weight?')await results.first().click();
       return reply.innerText();
     };
     const records=()=>page.evaluate(()=>{

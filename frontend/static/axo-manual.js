@@ -12,7 +12,7 @@
     'search find locate lookup', 'send message share sending', 'link url website webpage hyperlink',
     'chat thread conversation', 'reorder sort order arrange rearrange ordering',
     'resize bigger larger wider taller shorter smaller size height width', 'exercise lift movement',
-    'preview inspect', 'session workout', 'friend buddy contact', 'template routine',
+    'preview inspect', 'session workout', 'machine equipment apparatus', 'minimize minimise collapse', 'rep repetition', 'friend buddy contact', 'template routine',
     'photo picture avatar image', 'join participate', 'leave leaving quit',
     'restore import recover', 'font typeface lettering', 'motion animation', 'enable activate',
     'disable deactivate','archive archiving','unarchive unarchiving', 'past previous earlier prior old', 'switch toggle',
@@ -139,7 +139,11 @@
         const risky=overlap(sensitive,p.label)||/\b(replace|clear|uninstall)\b/.test(normalize(p.topic));
         const strong=object&&anchored&&!risky&&matched>=2&&matched>=q.size*0.5&&
           (label>=2&&coverage>=0.79||similarity>=0.69&&coverage>=0.54);
-        if((object && (coverage>=0.42||similarity>=0.48))||similarity>=0.65||similarity>=0.51&&matched>=2)
+        // A distinctive term in the body can be the exact UI label a person
+        // remembers, even if the article title uses different terminology.
+        const rare=keys.some(w=>frequency.get(w)<=10&&!actions.has(w)&&p.tokens.has(w));
+        if((object && (coverage>=0.42||similarity>=0.48))||similarity>=0.65||similarity>=0.51&&matched>=2||
+            rare&&matched>=2&&coverage>=0.32)
           ranked.push({p,score,similarity,coverage,strong});
       }
       return ranked.sort((a,b)=>b.score-a.score);

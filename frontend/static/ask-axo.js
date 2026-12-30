@@ -140,7 +140,7 @@
       '<p>This is an earlier conversation. Quick Help now explains how to use the app. Personal training guidance belongs to Axo Pro.</p>';
   }
   function conversation() {
-    if(!current||current.topic==='draft')return `<div class="ask-welcome">${axoFace}<h2>Axo Quick Help</h2><p>Ask how to use the app, find a setting or understand a metric.</p>${more?'':questionList()}</div>`;
+    if(!current||current.topic==='draft')return `<div class="ask-welcome">${axoFace}<h2>Axo Quick Help</h2><p>Ask about a feature, setting or metric. Choose a result to see the steps.</p>${more?'':questionList()}</div>`;
     const past=(current.past||[]).map(item=>user(item.question)+(item.answer?`<p>${host.esc(item.answer)}</p>`:'')).join('');
     let body;
     if(current.topic==='guide')body=guide.transcript(current);
@@ -302,26 +302,23 @@
       return;
     }
     const inside=current?.topic==='guide';
-    const activeNode=inside && guide.currentNode(current);
+    const activeNode=inside && guide.resultContext(current);
     let node=guide.resolve(text,activeNode,inside);
     if(guide.unresolved(node)){
       // A named lift is a technique question unless an app task matched above.
       if(language.exercise(text,host.data().exercises).topic)node={page:'referral',reason:'technique'};
     }
-    if(guide.unresolved(node) && text.trim().split(/\s+/).length>=3){
+    if(!['referral','home','branch','start','tour'].includes(node?.page)){
       const turn=searchTurn, thread=current, area=live()?.querySelector('.ask-composer textarea');
       const status=live()?.querySelector('[data-guide-status]');
       if(status)status.textContent='Searching the guide on this device…';
       try {
-        node=await guide.semantic(text,activeNode);
-      } catch {
-        node=null;
+        node=await guide.search(text,activeNode,node);
       } finally {
         if(turn===searchTurn && status)status.textContent='';
       }
       if(turn!==searchTurn||thread!==current||!area?.isConnected)return;
     }
-    if(guide.unresolved(node))node=guide.fallback(text,activeNode);
     if(current)current.draft='';else blankDraft='';
     if(!inside){ask({topic:'guide'},text);guide.refresh();}
     moveGuide(node,text,inside?'next':'start');
@@ -345,6 +342,28 @@
       const prompt=current?.unclear||current?.prompt;
       const target=prompt && guide.choice(guide.suggestions(prompt),value);
       if(target){ask({topic:'guide'},target.label);guide.refresh();moveGuide(target.node,target.label,'start');}
+      return;
+    }
+    if(kind==='result' && current?.topic==='guide'){
+      const selected=guide.currentNode(current).pick;
+      if(!guide.selectResult(current,value))return;
+      const screen=live(), log=screen.querySelector('[data-guide-log]');
+      const active=log.querySelector('[data-axo-guide]');
+      const top=active.getBoundingClientRect().top;
+      remember();
+      guide.replaceResult(log,current);
+      const target=log.querySelector('[data-axo-guide]').querySelector(value==='list'?`[data-kind="result"][data-value="${selected}"]`:'[data-kind="result"]');
+      if(target){
+        target.focus({preventScroll:true});
+        const start=target.closest('[data-axo-guide]').getBoundingClientRect().top;
+        const end=screen.querySelector('.ask-footer').getBoundingClientRect().top;
+        const offset=Math.min(Math.max(top,85),Math.max(85,end-180));
+        window.scrollBy(0,start-offset);
+        if(value==='list'){
+          const bottom=target.getBoundingClientRect().bottom;
+          if(bottom>end)window.scrollBy(0,bottom-end+8);
+        }
+      }
       return;
     }
     if(kind==='guide' && current?.topic==='guide'){

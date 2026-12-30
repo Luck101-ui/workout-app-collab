@@ -114,12 +114,12 @@ const coverage=[
   await card.getByRole('button',{name:'Show me around',exact:true}).waitFor();
   // No model has loaded in this context. A short query still ranks the bundled terms.
   await send('wifi connection');
-  await card.getByText('These guide topics may help',{exact:true}).waitFor();
+  await card.locator('[data-guide-results]').waitFor();
   const sync=card.getByRole('button',{name:'Understand pending sync changes',exact:true});
   await sync.click();
   await card.getByRole('link',{name:'Read the manual entry'}).waitFor();
   assert.equal(await card.locator('[data-guide-prompt]').textContent(),'Understand pending sync changes');
-  await card.getByRole('button',{name:'Back',exact:true}).click();
+  await card.getByRole('button',{name:'Back to results',exact:true}).click();
   await sync.waitFor();
   await send('Will they show up when I’m back on wifi?');
   await sync.click();
@@ -155,6 +155,9 @@ const coverage=[
   ]){
     await send(question);
     await screen.locator('.ask-answer').getByText(question,{exact:true}).last().waitFor();
+    const result=card.getByRole('button',{name:title,exact:true});
+    assert(await result.isVisible(),question+'\n'+await card.innerText());
+    await result.click();
     await card.locator('[data-guide-prompt]').filter({hasText:title}).waitFor();
     assert.match(await card.innerText(),detail,question);
   }

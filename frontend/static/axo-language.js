@@ -100,7 +100,7 @@
     if(act){
       const help=/\b(start|begin)\b/.test(q)&&planning?'start-workout':
         /\b(log|record)\b/.test(q)&&/\b(sets?|reps?)\b/.test(q)?'log-set':undefined;
-      if(help||!planning)return referral('action',help);
+      if(help||!planning||/\b(rename|pin|delete|archive|copy|export|remove|duplicate)\b/.test(q))return referral('action',help);
     }
     const routine=planning && (act || /^(?:get|give|find|show|make|design|build|write|create) (?:me |a |an )|^i (?:want|need) (?:a |an )/.test(q));
     const shortcut=/^(?:whats |what is )?(?:my )?(?:next workout|todays workout|whats next|.*days (?:a|per) week|build a habit|improve general fitness|explain an exercise)$/.test(q);

@@ -11,6 +11,12 @@ Axo Quick Help is an on-device guide to using the app. Ask where a control is, h
 
 Tap the Axo Pro row above the message field to view the plan and keep your draft. Ask “Which Pro plan fits me?” or find it under +. Tap the conversation background or swipe down to dismiss the keyboard.
 
+## Search Quick Help
+
+Ask how to use a feature or what a total means. Choose one of up to five results. The smaller label shows which part of the app it covers. Tap **Back to results** to try another answer without sending the question again. **Read the manual entry** opens the full article.
+
+Quick Help searches on this device. Keywords work offline. The first search that needs the optional language model may download it while online. If nothing matches, try the name of the screen and what you want to do there.
+
 ## Dictate a question
 
 {{steps:voice}}

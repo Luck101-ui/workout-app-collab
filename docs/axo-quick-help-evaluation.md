@@ -74,3 +74,23 @@ All four recent ambiguous requests prompted a specific choice. The three unsuppo
 For example, deleting one extra set now explains how to swipe left on the row and tap the red trash button. Asking about a taller widget gives the resize handle’s location. The follow-up about leaving a group goal explains that logged workouts are kept. A separate browser check verified that a new passage could be matched offline after changing its text. The route test follows 80 paths through 134 controls with disposable data.
 
 **Interpretation.** A correct link alone cannot show that a reader can complete the task. No unused questions from this set remain. For a fresh usefulness estimate, freeze this release, collect new questions before tuning, and grade the visible first reply independently of link rank. Include confusing alternatives, follow-ups, requests to act and unsupported features. Count wrong instructions separately and try the steps in disposable profiles.
+
+## Choosing a Quick Help result
+
+On 30 December 2026 we replayed 40 new synthetic questions on the packaged web apps for v404 (`20261230-axo-manual-4`) and v405 (`20261230-axo-results-4`). Both used guide contract 2 edition 6. Each ran in a disposable offline Chrome profile at 390 × 844 after caching MiniLM. On v405 the browser opened all 117 visible results across the run and confirmed that **Back to results** restored the same text and order.
+
+The 33 questions with documented outcomes included two follow-ups. A seeded draw (10165333270054289011) selected 15 guide-linked articles and 16 other articles across 14 categories, excluding the 31 primary articles in the previous sample. We wrote the prompts and minimum answers before the v405 run, checked the frozen input hashes and graded the displayed instructions. Each primary question started a fresh conversation. For follow-ups the browser selected the first topic if a list was available. The questions and minimums were the same on both versions.
+
+| Useful instructions available | Guide-linked (16) | Other manual (17) | Total (33) |
+| --- | ---: | ---: | ---: |
+| v404 initial answer or a visible topic choice | 10 | 10 | 20 (61%) |
+| v405 first result | 10 | 13 | 23 (70%) |
+| v405 within two | 12 | 15 | 27 (82%) |
+| v405 within three | 13 | 16 | 29 (88%) |
+| v405 within five | 13 | 16 | 29 (88%) |
+
+The baseline included 11 direct answers and nine questions with a useful selectable topic. Titles, article links and generic follow-up prompts earned no credit by themselves. A result had to meet the minimum using the opened instructions. For example, the question about reusing a completed workout required the Save as Template route. Perform Again alone did not meet it. These are single-reviewer judgments about availability within one selection. The sample does not measure whether someone chooses correctly, how long that takes, or whether they succeed in the workout app. It also cannot isolate the effect of the interface from changes to ranking and excerpts.
+
+Ten questions gained a useful answer. One lost it. The new list offered voting in an existing poll but dropped creating a poll. Both versions missed an assistance record tiebreaker, the control to exclude estimated muscle mappings and the maximum reps graph definition. The graph question was wrongly referred to Pro. Fourteen documented questions offered a fourth or fifth choice. Those positions added no successes in this sample. In a separate replay of the earlier questions, the fourth choice explained when warm-ups count in Basic Analytics.
+
+We assessed seven further prompts separately. Ambiguous requests got a clarification or plausible alternatives on two of four in v404 and three of four in v405. Both versions handled two of three boundary cases. They referred personal scheduling and requested deletion to Pro but confused booking a flight with app topics. The new list also missed “Can I use another one?” These cases and the 33 documented questions now belong to regression testing. Use new questions for another independent estimate.

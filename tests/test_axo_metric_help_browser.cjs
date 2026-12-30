@@ -39,7 +39,13 @@ const {chromium}=require('playwright');
     const tab=name=>p.locator('[data-tab="'+name+'"]').first().click();
     const button=name=>p.locator('[data-axo-guide]:visible').getByRole('button',{name,exact:true}).click();
     const answer=()=>p.locator('[data-axo-guide]:visible').innerText();
-    const ask=async text=>{const input=p.getByRole('textbox',{name:'Ask Axo',exact:true});await input.fill(text);await input.press('Enter');};
+    const ask=async (text,selection)=>{
+      const input=p.getByRole('textbox',{name:'Ask Axo',exact:true});
+      const count=await p.locator('.ask-answer').count();
+      await input.fill(text);await input.press('Enter');
+      await p.waitForFunction(n=>document.querySelectorAll('.ask-answer').length>n,count);
+      if(selection)await button(selection);
+    };
     await p.goto(url);await ready();await tab('axo');
     const broken=await p.evaluate(()=>{
       const {view,resolve}=WorkoutAxoGuide;
@@ -100,21 +106,21 @@ const {chromium}=require('playwright');
     assert.match(await answer(),/0.5/);
     await button('All help topics');await button('How do I do something?');await button('Logging a set');await button('Reps in reserve (RIR)');
     assert.match(await answer(),/cell beside Reps/);
-    await ask('Why can’t I see it?');assert.match(await answer(),/Enable RIR/);
-    await button('Back');assert.match(await answer(),/cell beside Reps/);
+    await ask('Why can’t I see it?','Reps in reserve (RIR)');assert.match(await answer(),/Enable RIR/);
+    await button('Back to results');await button('Back');assert.match(await answer(),/cell beside Reps/);
     await button('All help topics');await button('I can’t find something');await button('Strength and records');await button('Estimated one-rep max');
     assert.match(await answer(),/1–10/);
     await button('All help topics');await button('What does something mean?');await button('Personal records');await button('Best at N+ reps and predicted weight');
     assert.match(await answer(),/Predicted loads reverse/);
     await ask('What is volume?');assert.match(await answer(),/Which one/);await button('Single-set volume record');assert.match(await answer(),/one eligible working set/);
-    await ask('What does the orange line mean?');await ask('Which sets count?');assert.match(await answer(),/10 − RIR/);
+    await ask('What does the orange line mean?','Orange effort line');await ask('Which sets count?','Orange effort line');assert.match(await answer(),/10 − RIR/);
     await ask('How do I add an exercise?');
     assert.match(await answer(),/Which one/);
     await button('Create a custom exercise');
     assert.match(await answer(),/tap Create exercise/);
-    await ask('Where do I find it?');assert.match(await answer(),/Exercise Library → Search/);
+    await ask('Where do I find it?','Create a custom exercise');assert.match(await answer(),/Exercise Library → Search/);
     assert.match(await p.getByRole('link',{name:'Read the manual entry'}).getAttribute('href'),/#action.new-exercise$/);
-    await ask('How do I add a widget?');assert.match(await answer(),/sliders to edit/);
+    await ask('How do I add a widget?','Add a dashboard widget');assert.match(await answer(),/sliders to edit/);await button('Back to results');
     await button('All help topics');await button('I can’t find something');
     await button('Dashboard widgets and app settings');await button('Add a dashboard widget');
     const card=p.locator('.ask-thread [data-axo-guide]');
@@ -122,9 +128,9 @@ const {chromium}=require('playwright');
     assert.equal(await card.locator('[data-guide-choices] button').count(),1);
     await button('Open Training dashboard');await p.locator('.workout-dashboard').waitFor();
     await tab('axo');await button('My widget isn’t listed');assert.match(await answer(),/Show in widget library/);
-    await ask('The add widget button disappeared');assert.match(await answer(),/plus appears while you are editing/);
+    await ask('The add widget button disappeared','Add a dashboard widget');assert.match(await answer(),/plus appears while you are editing/);
     await ask('I can’t find my widget');await button('The plus button');assert.match(await answer(),/plus appears while you are editing/);
-    await ask('Arrange the tabs');assert.match(await answer(),/six-dot handle/);
+    await ask('Arrange the tabs','Arrange the tabs');assert.match(await answer(),/six-dot handle/);
     await button('Open Navigation & layout');await p.locator('[data-groups-enabled]').waitFor();
     await p.locator('[data-action=settings-close]').click();
     await ask('How do I delete this account?');await p.locator('[data-axo-guide] a[href*="#search="]').waitFor({timeout:30000});assert.match(await answer(),/Axo Pro/);
@@ -135,8 +141,8 @@ const {chromium}=require('playwright');
 
     const longAnswer='A revised synthetic RIR explanation. '+('A logged rating describes that set. '.repeat(54)).trim();
     bank.edition=updated;bank.topics.find(t=>t.id==='rir').answer=longAnswer;
-    await tab('axo');await ask('What does RIR mean?');await p.waitForFunction(expected=>WorkoutAxoGuide.edition()===expected,updated);
-    await ask('What does RIR mean?');assert.match(await answer(),/revised synthetic/);
+    await tab('axo');await ask('What does RIR mean?','Reps in reserve (RIR)');await p.waitForFunction(expected=>WorkoutAxoGuide.edition()===expected,updated);
+    await ask('What does RIR mean?','Reps in reserve (RIR)');assert.match(await answer(),/revised synthetic/);
     for(const problem of ['digest','contract','broken link','older']){
       const good=structuredClone(bank);
       bank.edition=problem==='older'?initial.edition:updated+1;badDigest=problem==='digest';offeredContract=problem==='contract'?3:2;
@@ -147,9 +153,10 @@ const {chromium}=require('playwright');
     }
     await ctx.unroute('**/axo-help/v2/**');
     await ctx.setOffline(true);await p.reload();await ready();await tab('axo');
-    await ask('How do I update my app?');assert.match(await answer(),/tap Update App/);
-    await ask('What does RIR mean?');assert.match(await answer(),/revised synthetic/);
-    await ask('Where do I enter it?');assert.match(await answer(),/cell beside Reps/);
+    await ask('How do I update my app?','Update the web app');assert.match(await answer(),/tap Update App/);
+    await ask('What does RIR mean?','Reps in reserve (RIR)');assert.match(await answer(),/revised synthetic/);
+    await ask('Where do I enter it?','Reps in reserve (RIR)');assert.match(await answer(),/cell beside Reps/);
+    await button('Back to results');
     // Watch actual frames with normal motion. New messages must append below
     // the selected bubble and keep the reading position when the user scrolls up.
     await p.setViewportSize({width:320,height:580});

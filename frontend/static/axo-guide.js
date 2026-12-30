@@ -189,6 +189,7 @@
     const {page,branch,group,id,facet}=node;
     const options=[], lines=[];
     let title='What would you like help with?';
+    if(page==='results')return resultView(node);
     if(page==='referral'){
       const reasons={
         schedule:'Deciding how to fit training around your schedule belongs to Axo Pro. I can show you how to move a workout yourself.',
@@ -220,9 +221,12 @@
       if(node.passage){
         if(entry.location&&!lines.length)lines.push(entry.location);
         for(const paragraph of paragraphs){
-          if(lines.length>1&&lines.join(' ').length+paragraph.length>650)break;
-          if(paragraph.length>650){
-            const preview=paragraph.slice(0,650).match(/^.*[.!?](?=\s)/);
+          if(lines.length>1&&lines.join(' ').length+paragraph.length>1400){
+            lines.push('Open the manual entry for the complete instructions.');
+            break;
+          }
+          if(paragraph.length>1400){
+            const preview=paragraph.slice(0,1400).match(/^.*[.!?](?=\s)/);
             if(preview)lines.push(preview[0]);
             lines.push('Open the manual entry for the complete instructions.');
             break;
@@ -332,6 +336,9 @@
     const clarify=(question,...targets)=>({page:'clarify',question,targets});
     const previous=current?.id;
     const remove=/\b(remove|delete|erase|discard|scrap|trash)\b/.test(q);
+    if(/\b(equipment|machine|apparatus)\b/.test(q)&&/\bset\b/.test(q)&&/\b(override|different|change|adjust|switch)\b/.test(q))
+      return manual('action.equipment-setup');
+    if(/\bkeyboard\b/.test(q)&&/\b(axo|chat|conversation)\b/.test(q))return manual('screen.axo','Overview');
     // Never infer a destructive instruction from an explicitly negated action.
     if(remove&&/\b(?:without|dont|do not|not|avoid|instead of)(?: \w+){0,3} (?:remove|delete|erase|discard|scrap|trash)\b/.test(q))
       return {page:'referral',reason:'unknown'};
@@ -494,10 +501,10 @@
     if(/\b(estimated|estimate|1rm|one rep max)\b/.test(q)&&/\b(dont get|dont i get|no estimate|doesnt show)\b/.test(q))return read('estimated','missing');
     if(/\beffort\b/.test(q)&&/\b(no logged|no data|no effort|missing|nothing)\b/.test(q))return read('effort','missing');
     if(/\bmuscle\b/.test(q)&&/\bchart\b/.test(q)&&/\b(sets|count|tapping)\b/.test(q))return manual('attribute.basicSetRole');
-    if(/\b(direct|indirect)\b/.test(q)&&/\b(sets?|mixed|count)\b/.test(q))return manual('attribute.basicSetRole');
+    if(/\b(direct|indirect)\b/.test(q)&&/\b(sets?|mixed|count)\b/.test(q)&&!/\b(targets?|programming|weekly)\b/.test(q))return manual('attribute.basicSetRole');
     if(/\b(add|connect|find)\b/.test(q)&&/\b(friends?|someone as a friend)\b/.test(q))return manual('action.groups-find-friends');
     if(/\b(new|create|start|set up|make) (?:a |my |our |first |training )*group\b/.test(q))return manual('action.groups-create');
-    if(/\b(choose|set|select|change)\b/.test(q)&&/\btraining partner\b/.test(q))return manual('action.share-partner');
+    if(/\b(choose|set|select|change|remove|stop|cancel|end)\b/.test(q)&&/\btraining partner\b/.test(q))return manual('action.share-partner');
     if(/\bfriends?\b/.test(q)&&/\b(training|working out|active)\b/.test(q)&&/\b(now|currently|live)\b/.test(q))return manual('action.share-live-workout');
     if(/\b(who|audience|visible|visibility)\b/.test(q)&&/\b(post|posting|workout)\b/.test(q))return how('workout-audience');
     if(/\b(message|send|share)\b/.test(q)&&/\b(templates?|routines?|splits?)\b/.test(q)&&/\b(friend|partner)\b/.test(q))return how('send-template');
@@ -507,6 +514,8 @@
     if(/\b(remove|delete|get rid of) (?:it|something|this)$/.test(q))
       return clarify('What would you like to remove?',manual('section.dashboard','Remove a widget'),how('remove-workout-exercise'),chat('delete-chats'));
     if(/\bshare (?:it|something|this)\b/.test(q))return clarify('What would you like to share?',how('send-template'),how('workout-audience'));
+    if(/^(?:how (?:can|do) i |can i )?(?:change|edit|adjust|correct) (?:the |my )?(?:weight|load) (?:for|on|of) (?:an? |this |my |the )?(?:exercise|lift|set)$/.test(q))
+      return clarify('Which weight do you mean?',how('load'),how('correct-active-set'),how('measurement-units'),how('edit-history'),manual('attribute.plSetField.weight'));
     if(/^(?:can i |how do i )?change (?:the |my )?weight$/.test(q))
       return clarify('Which weight do you mean?',how('load'),how('measurement-units'),how('bodyweight'));
     if(/\brestore\b/.test(q)&&/\bbackup\b/.test(q)&&!/\b(group|groups|collection|collections)\b/.test(q))
@@ -651,7 +660,7 @@
     worker?.terminate();
     worker=null;
   }
-  async function semantic(text,current,choicesOnly=false){
+  async function retrieve(text){
     clearTimeout(idleTimer);
     const initialize=!worker;
     const active=worker ||= new Worker('/axo-search/engine-v2/search.js',{type:'module'});
@@ -674,24 +683,159 @@
         active.addEventListener('error',error);
         active.postMessage({request,question:text,edition,fingerprint,inputs:initialize?manualIndex().inputs():undefined});
       });
-      if(bank.edition!==edition)return null;
-      const ranked=matches.filter(hit=>topic(hit.id)&&Object.hasOwn(facets,hit.facet)&&compatible(text,topic(hit.id)));
-      // Filtering a conflicting top result must not promote a weak runner-up.
-      if(matches[0]!==ranked[0])return fallback(text,current,ranked,passages);
-      if(choicesOnly)return suggestions(text,current,ranked);
-      if(!ranked.length||ranked[0].score<0.54)return fallback(text,current,ranked,passages);
-      const candidate=manualIndex().choose(text,passages);
-      if(candidate?.page==='manual' && ranked[0].score<0.68 && topic(ranked[0].id).entry!==candidate.entry)return candidate;
-      const hint=intent(normalize(text));
-      const choices=ranked.filter(hit=>hit.score>=0.54 && ranked[0].score-hit.score<0.075).slice(0,2);
-      const answers=Object.fromEntries(choices.map(hit=>[hit.id,hint==='meaning'?hit.facet:hint]));
-      return choices.length===1?read(choices[0].id,answers[choices[0].id]):{page:'search',ids:choices.map(hit=>hit.id),answers};
+      return {matches:bank.edition===edition?matches:[],passages};
     } catch(error){
       releaseWorker();
       throw error;
     } finally {
       idleTimer=setTimeout(releaseWorker,120000);
     }
+  }
+  async function semantic(text,current,choicesOnly=false){
+    const {matches,passages}=await retrieve(text);
+    const ranked=matches.filter(hit=>topic(hit.id)&&Object.hasOwn(facets,hit.facet)&&compatible(text,topic(hit.id)));
+    // Filtering a conflicting top result must not promote a weak runner-up.
+    if(matches[0]!==ranked[0])return fallback(text,current,ranked,passages);
+    if(choicesOnly)return suggestions(text,current,ranked);
+    if(!ranked.length||ranked[0].score<0.54)return fallback(text,current,ranked,passages);
+    const candidate=manualIndex().choose(text,passages);
+    if(candidate?.page==='manual' && ranked[0].score<0.68 && topic(ranked[0].id).entry!==candidate.entry)return candidate;
+    const hint=intent(normalize(text));
+    const choices=ranked.filter(hit=>hit.score>=0.54 && ranked[0].score-hit.score<0.075).slice(0,2);
+    const answers=Object.fromEntries(choices.map(hit=>[hit.id,hint==='meaning'?hit.facet:hint]));
+    return choices.length===1?read(choices[0].id,answers[choices[0].id]):{page:'search',ids:choices.map(hit=>hit.id),answers};
+  }
+  // Save article references, not embeddings or a second copy of the manual.
+  // Opening a result replaces only the current answer. The question and order
+  // survive a reload, and browsing does not add synthetic messages.
+  function resultView(node){
+    const options=node.items.map(({label,category},i)=>({label,category,index:i}));
+    if(node.pick==null)return {title:node.title,lines:[],options,results:true};
+    const item=node.items[node.pick];
+    const page=item&&view(item.target);
+    if(!page?.entry)return {title:'This result is no longer available',lines:[],options:[],detail:true};
+    const info=item.target.page==='answer'?topic(item.target.id):null;
+    // A procedure alone can omit the consequence or scope of an operation.
+    // Show the short explanation with the steps, without duplicating prose.
+    if(info&&item.target.facet==='how'&&info.answer.length<=340&&
+       !page.lines.join(' ').includes(info.answer)&&!info.answer.includes(page.lines.join(' '))){
+      page.summary=info.answer;
+    }
+    return {...page,title:item.label,options:[],detail:true};
+  }
+  function resultContext(state){
+    const node=currentNode(state);
+    if(node.page!=='results')return node;
+    return node.items[node.pick??(node.items.length===1?0:-1)]?.target;
+  }
+  function selectResult(state,value){
+    const node=currentNode(state);
+    if(node.page!=='results'||!state.guideLog?.length)return false;
+    if(value==='list'&&node.pick!=null)delete node.pick;
+    else if(/^[0-4]$/.test(value)&&node.items[Number(value)])node.pick=Number(value);
+    else return false;
+    const last=state.guideLog.at(-1);
+    state.guideLog[state.guideLog.length-1]=reply(node,last.prompt);
+    return true;
+  }
+  const literalTopic=(t,q)=>t&&[t.title,...t.terms,...Object.values(t.examples).flat()].some(s=>normalize(s)===q);
+  const genericHeading=/^(?:overview|how to use it|how to find it|example|availability|troubleshooting|settings)$/i;
+  function results(text,current,hint,{matches=[],passages=[]}={}){
+    const q=normalize(text), index=manualIndex(), ranked=index.rank(text,passages);
+    const items=[],sources=new Set(),names=new Set();
+    const articles=window.WorkoutManual.entries;
+    function add(target,variant){
+      if(!target||items.length>=5)return;
+      const t=target.page==='answer'&&topic(target.id);
+      const entry=articles.find(e=>e.id===(t?.entry||target.entry)&&e.listed!==false);
+      if(!entry)return;
+      const heading=target.heading&&!genericHeading.test(target.heading)?target.heading:'';
+      const label=variant||t?.title||heading||entry.title;
+      // A shared screen article can contain several independent procedures.
+      const shared=entry.sections?.filter(([h])=>!genericHeading.test(h)).length>1;
+      const key=entry.id+'#'+(variant||(shared?heading:''));
+      const body=entry.body.slice(0,145);
+      if(!variant&&body.length>90&&(!shared||!heading)&&sources.has(body))return;
+      if(sources.has(key)||names.has(normalize(label)))return;
+      sources.add(key);
+      if(!variant&&body.length>90&&(!shared||!heading))sources.add(body);
+      names.add(normalize(label));
+      items.push({label,category:entry.category,target});
+    }
+    function addArticle(p){
+      // Include the procedure as well as the overview for single-task articles.
+      const heading=p.heading&&!genericHeading.test(p.heading)?p.heading:'';
+      add({page:'manual',entry:p.entry,heading,passage:true});
+    }
+    const direct=hint?.page==='answer'||hint?.page==='manual';
+    const choices=['clarify','search','widget-check'].includes(hint?.page)&&!unresolved(hint)?view(hint):null;
+    const exact=index.exact(text);
+    const known=hint?.id&&topic(hint.id);
+    const literal=literalTopic(known,q);
+    const selected=hint?.page==='manual'&&!!hint.heading&&!hint.passage;
+    const continuation=current&&/\b(it|there|they|them|that|this|those|instead|again)\b/.test(q);
+    // Keep a strong authored route, but never let it consume all the places
+    // or prevent the independent passage search from contributing.
+    if(direct&&(literal||selected||continuation||!passages.length||known?.entry===ranked[0]?.p.entry))add(hint);
+    const focused=choices&&hint.page==='clarify'&&choices.options.length===5;
+    if(choices&&(hint.page!=='clarify'||focused))for(const option of choices.options.slice(0,focused?5:3))
+      add(option.node,hint.page==='widget-check'?option.label:undefined);
+    if(exact)add(exact);
+    const candidates=ranked.filter(hit=>hit.score>=0.30&&hit.score>=ranked[0].score-0.24);
+    const keywords=wordMatches(text).filter(hit=>hit.score>=0.58&&compatible(q,topic(hit.id)));
+    const strongGuide=keywords[0];
+    if(!direct&&!choices&&!passages.length&&strongGuide)add(read(strongGuide.id,intent(q)));
+    if(candidates.length){
+      const pick=choices?.options.find(({node})=>topic(node.id)?.entry===candidates[0].p.entry);
+      if(pick)add(pick.node);
+      else addArticle(candidates[0].p);
+    }
+    if(direct)add(hint);
+    if(choices&&hint.page==='clarify'&&!focused)for(const option of choices.options)add(option.node);
+    const facet=intent(q);
+    const related=matches.filter(hit=>hit.score>=0.54&&topic(hit.id)&&compatible(q,topic(hit.id)));
+    if(!direct&&!choices&&related.length){
+      const hit=related[0];
+      add(read(hit.id,facet==='meaning'?hit.facet:facet));
+    }
+    if(!direct&&!choices&&strongGuide&&passages.length)add(read(strongGuide.id,facet));
+    for(const {p} of candidates)addArticle(p);
+    if(choices&&hint.page==='search')for(const option of choices.options.slice(3))add(option.node);
+    if(!items.length||(!direct&&!choices&&!related.length&&!passages.length)){
+      // Guide keywords can cover absent vocabulary on a first offline launch.
+      for(const hit of keywords)add(read(hit.id,facet));
+    }
+    if(!items.length){
+      const extra=suggestions(text,current,related);
+      for(const id of extra.ids||[])add(read(id,extra.answers[id]));
+    }
+    if(!items.length&&current&&/\b(it|them|they|those|that|there)\b/.test(q)){
+      const entry=current.entry||topic(current.id)?.entry;
+      if(entry)add({page:'manual',entry,passage:true});
+    }
+    if(!items.length)return {page:'referral',reason:'unknown'};
+    const title=items.length===1?'Is this what you’re looking for?':
+      choices?.title||'Which of these are you looking for?';
+    return {page:'results',title,items};
+  }
+  async function search(text,current,hint){
+    // Exact lookups stay local even on a fresh installation. Every supported
+    // question runs through the manual ranker, including authored matches.
+    const q=normalize(text);
+    const known=hint?.id&&topic(hint.id);
+    const exact=manualIndex().exact(text)||literalTopic(known,q);
+    let hits;
+    const namedMetric=known&&hint.facet==='missing'&&known.terms.some(term=>normalize(term).length>=3&&(' '+q+' ').includes(' '+normalize(term)+' '));
+    if(worker||(!exact&&!namedMetric)){
+      // A slow first download must not stall a text search. Only the single
+      // completed list is committed, even if the worker finishes later.
+      let timer;
+      try{
+        hits=await Promise.race([retrieve(text),new Promise(done=>{timer=setTimeout(done,3500);})]);
+      }catch{/* The bundled text works without the optional pack. */}
+      finally{clearTimeout(timer);}
+    }
+    return results(text,current,hint,hits);
   }
   const manualURL=new URL('manual.html',document.currentScript.src).href;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -701,8 +845,8 @@
     return page.options.find(item=>JSON.stringify(item.node)===value);
   }
   const reply=(node,prompt)=>{
-    const {title,lines,steps,prerequisite}=view(node);
-    return {prompt,title,lines,steps,prerequisite};
+    const {title,lines,steps,prerequisite,summary}=view(node);
+    return {prompt,title,lines,steps,prerequisite,summary};
   };
   function turns(state){
     if(state.guideLog?.length)return state.guideLog;
@@ -732,7 +876,12 @@
         if((destination!=='dashboard'||prefs.coreDashboard)&&(destination!=='history'||prefs.historyEnabled))
           actions=window.WorkoutUI.button({action:'ask-axo',variant:'primary',html:esc(label),attributes:'data-kind="guide-open" data-value="'+esc(destination)+'"'});
       }
-      actions+=choices(page.options);
+      if(page.results){
+        actions+='<div data-guide-results role="group" aria-label="Search results">'+page.options.map(({label,category,index})=>
+          window.WorkoutUI.button({action:'ask-axo',variant:'secondary',
+            attributes:`data-kind="result" data-value="${index}" aria-label="${esc(label)}"`,
+            html:`<span>${esc(label)}<small>${esc(category)}</small></span><span aria-hidden="true">›</span>`})).join('')+'</div>';
+      }else if(!page.detail)actions+=choices(page.options);
       if(chat && page.pro){
         const subscriptions=window.WorkoutSubscriptions;
         actions+=subscriptions.axoLink();
@@ -746,10 +895,13 @@
       }
       if(page.entry && window.WorkoutManual?.entries.some(e=>e.id===page.entry))
         actions+='<a href="'+esc(manualURL)+'#'+encodeURIComponent(page.entry)+'" target="_blank" rel="noopener">Read the manual entry</a>';
-      if(back)actions+='<nav aria-label="Help navigation">'+control('Back','back')+control('All help topics','home')+'</nav>';
+      if(back&&!page.detail)actions+='<nav aria-label="Help navigation">'+control('Back','back')+control('All help topics','home')+'</nav>';
     }
+    const backToResults=page?.detail?window.WorkoutUI.button({action:'ask-axo',variant:'text',
+      attributes:'data-kind="result" data-value="list"',html:'<span aria-hidden="true">‹</span> Back to results'}):'';
     return '<div class="ask-answer"><span>'+esc(turn.prompt)+'</span></div>'+
-      '<section '+(page?'data-axo-guide':'data-guide-history')+'><p data-guide-prompt>'+esc(turn.title)+'</p>'+
+      '<section '+(page?'data-axo-guide':'data-guide-history')+'>'+backToResults+'<p data-guide-prompt>'+esc(turn.title)+'</p>'+
+      (turn.summary?'<p>'+esc(turn.summary)+'</p>':'')+
       (turn.prerequisite?'<p>'+esc(turn.prerequisite)+'</p>':'')+
       (turn.steps?'<ol>'+turn.lines.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ol>':turn.lines.map(line=>'<p>'+esc(line)+'</p>').join(''))+(page?'<div data-guide-actions>'+actions+'</div>':'')+'</section>';
   }
@@ -770,11 +922,19 @@
   function transcript(state){
     return '<div data-guide-log>'+turns(state).slice(0,-1).map(t=>turnMarkup(t)).join('')+latestMarkup(state)+'</div>';
   }
+  function replaceResult(log,state){
+    window.WorkoutAxoReplies.finish(log);
+    const active=log.querySelector('[data-axo-guide]');
+    const template=document.createElement('template');
+    template.innerHTML=latestMarkup(state);
+    active.replaceWith(template.content.lastElementChild);
+  }
   function append(log,state){
     window.WorkoutAxoReplies.finish(log);
     const previous=log.querySelector('[data-axo-guide]');
     if(previous){
       previous.querySelector('[data-guide-actions]')?.remove();
+      previous.querySelector('[data-kind="result"]')?.remove();
       previous.removeAttribute('data-axo-guide');
       previous.setAttribute('data-guide-history','');
     }
@@ -784,7 +944,14 @@
     const active=log.querySelector('[data-axo-guide]');
     const actions=active.querySelector('[data-guide-actions]');
     if(!document.activeElement?.matches('textarea,input')){active.tabIndex=-1;active.focus({preventScroll:true});}
+    if(active.querySelector('[data-guide-results], [data-kind="result"]')){
+      const start=active.previousElementSibling.getBoundingClientRect().top;
+      const bottom=active.getBoundingClientRect().bottom;
+      const limit=active.closest('.ask-screen').querySelector('.ask-footer').getBoundingClientRect().top;
+      if(bottom>limit||start<0)window.scrollBy(0,Math.min(start-80,bottom-limit+12));
+      return;
+    }
     window.WorkoutAxoReplies.write(log,[...active.querySelectorAll(':scope > p,:scope > ol')],[actions],actions.querySelectorAll('button, a'));
   }
-  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,resolve,unresolved,semantic,suggestions,fallback,suggestedTurn,currentNode,refresh,root,edition:()=>bank.edition};
+  window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,search,results,resultContext,selectResult,replaceResult,resolve,unresolved,semantic,suggestions,fallback,suggestedTurn,currentNode,refresh,root,edition:()=>bank.edition};
 })();

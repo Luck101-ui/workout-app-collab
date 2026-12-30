@@ -320,6 +320,14 @@ html[data-appearance-theme=typewriter] .ask-footer > [data-plan=axo] strong {col
 [data-guide-actions] > small {display:block;margin-top:.4rem;text-align:center;color:var(--muted)}
 [data-guide-actions] button.secondary {background:color-mix(in srgb, currentColor 9%, transparent);color:var(--text)}
 [data-guide-actions] button.secondary:active {background:color-mix(in srgb, currentColor 17%, transparent)}
+[data-guide-results]{background:var(--deep);border-radius:16px;padding:0 14px}
+[data-guide-results] button.secondary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:11px 0;background:transparent;text-align:start;white-space:normal;overflow-wrap:anywhere;border-radius:0;line-height:1.28;font-weight:500}
+[data-guide-results] button+button{border-top:1px solid var(--popup-divider)}
+[data-guide-results] small{display:block;margin-top:3px;color:var(--muted);font-weight:400;font-size:.82em}
+[data-guide-results] [aria-hidden]{font-size:1.35em;color:var(--muted);font-weight:400}
+[data-axo-guide]>button[data-kind=result]{padding-inline:0;min-height:44px;color:var(--muted);gap:6px;margin-bottom:4px}
+[data-axo-guide]:has([data-guide-results]) [data-guide-prompt],
+[data-axo-guide]:has(>button[data-kind=result]) [data-guide-prompt]{font-weight:600}
 [data-guide-choices] {display:grid;gap:.4rem}
 [data-guide-choices] button {text-align:start;white-space:normal;min-height:44px}
 [data-axo-guide] nav {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
