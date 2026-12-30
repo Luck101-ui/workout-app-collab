@@ -9,7 +9,7 @@
 | Social is visible | A packaged Chromium run with a disposable native bridge found one visible Social navigation item. frontend/static/groups-ui.js enables it by default. Remove all entry points from the local-only candidate, including settings, profile links and sharing prompts. Test new and upgraded profiles offline. Do not build a server just for review. |
 | Inconsistent privacy explanation | manual/entries/section.privacy.md and shared onboarding contain private-alpha server language. Inspect the actual native onboarding, privacy screen and help. Describe device storage, exports, optional transfers and deletion accurately. Provide a working public privacy policy link both in the app and in the appropriate metadata. |
 | Preview features | The Sync Pro control displays a future feature and settings include development options. Exclude unfinished paths from the beta. Verify no nonfunctional purchase or login controls and no unadvertised functionality. |
-| Automated failures | Review tests/known-failures.txt. Triage planner, effort, update and dashboard failures before relying on those paths. Browser tests use disposable bridges. Repeat on a physical phone and supported iOS simulator. |
+| Automated failures | Run `npm run test:strict` and the relevant browser tests for the planner, effort, updates and dashboard. Browser tests use disposable bridges. Repeat on a physical phone and supported iOS simulator. |
 | Signing and availability | Select the existing team locally, check provisioning and entitlements, choose a fresh build number and verify a signed archive. Confirm SDK eligibility, upload validation and actual processing separately. |
 
 ## Evidence and repeatable checks

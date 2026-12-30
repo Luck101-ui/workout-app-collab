@@ -1,6 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
-const box={window:{}};vm.createContext(box);
-for(const file of ['dashboard','setup-application','setup-preview'])vm.runInContext(fs.readFileSync(require('node:path').resolve(__dirname,'..')+'/static/'+file+'.js','utf8'),box);
+const box={window:{matchMedia:()=>({matches:false,addEventListener(){}})},CustomEvent,
+ document:{documentElement:{dataset:{},style:{setProperty(){}}},querySelector:()=>null,dispatchEvent(){}}};vm.createContext(box);
+for(const file of ['dashboard','appearance','setup-application','setup-preview'])vm.runInContext(fs.readFileSync(require('node:path').resolve(__dirname,'..')+'/static/'+file+'.js','utf8'),box);
 const {WorkoutDashboard:D,WorkoutSetupApplication:A,WorkoutSetupPreview:Q}=box.window;
 const plain=x=>JSON.parse(JSON.stringify(x));
 function plan(choice,extra={}){const d={name:'Test',theme:'graphite',scheme:'light',units:'metric',experience:'experienced',familiarity:'detailed',support:'minimal',goals:['Optimise training for hypertrophy'],overrides:{},dashboardChoice:choice,...extra};return A.plan(d,Q.recommendation(d));}

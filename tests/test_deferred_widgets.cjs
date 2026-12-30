@@ -14,8 +14,11 @@ test('active and inactive placements become dormant without losing settings or m
  assert.deepEqual(plain(D.presets(d)),plain(d));assert.deepEqual(plain(D.dashboardUnits(input).map(w=>w.id)),['training-week','start-workout']);
 });
 test('dormant placement survives edit, switch, duplication, bulk edits and serialized restore',()=>{
- let d=D.presets(legacy());d=D.reorderDashboard(d,['start-workout','training-week']);d.widgetSettings['weekly-target']={target:3};d=D.bulkPresets(d,['main'],'add',{widgets:['weekly-target']}).dashboard;d=D.selectPreset(d,'only');assert.deepEqual(plain(d.modules),[]);d=D.selectPreset(d,'main');d=D.createPreset(d,'Copy','copy');d=D.renamePreset(d,'copy','Renamed copy');d=D.withStarterPresets(D.presets(plain(d)));
- assert.equal(d.activePresetId,'copy');assert.deepEqual(plain(d.deferredWidgets),[{id:'training-block',index:1}]);assert.equal(d.widgetSettings['training-block'].reviewDate,'2027-01-04');assert.equal(d.widgetSettings['weekly-target'].target,3);assert.deepEqual(plain(d.modules),['weekly-target','start-workout','training-week']);assert.equal(d.reviewPresetsVersion,1);
+ let d=D.presets(legacy());d=D.reorderDashboard(d,['start-workout','training-week']);d.widgetSettings['weekly-target']={target:3};
+ // A retired widget keeps its settings but must not be offered for new placements.
+ assert.throws(()=>D.bulkPresets(d,['main'],'add',{widgets:['weekly-target']}),/available/);
+ d=D.bulkPresets(d,['main'],'add',{widgets:['weekly-workouts']}).dashboard;d=D.selectPreset(d,'only');assert.deepEqual(plain(d.modules),[]);d=D.selectPreset(d,'main');d=D.createPreset(d,'Copy','copy');d=D.renamePreset(d,'copy','Renamed copy');d=D.withStarterPresets(D.presets(plain(d)));
+ assert.equal(d.activePresetId,'copy');assert.deepEqual(plain(d.deferredWidgets),[{id:'training-block',index:1}]);assert.equal(d.widgetSettings['training-block'].reviewDate,'2027-01-04');assert.equal(d.widgetSettings['weekly-target'].target,3);assert.deepEqual(plain(d.modules),['weekly-workouts','start-workout','training-week']);assert.equal(d.reviewPresetsVersion,1);
 });
 test('invalid dormant metadata is rejected, repeated identities are deduplicated and empty layouts stay empty',()=>{
  const value={version:1,modules:['training-block','training-block'],deferredWidgets:[null,{id:'missing',index:0},{id:'training-block',index:-1},{id:'training-block',index:'1'}]};const d=D.presets(value);assert.deepEqual(plain(d.modules),[]);assert.deepEqual(plain(d.deferredWidgets),[{id:'training-block',index:0}]);assert.deepEqual(plain(D.presets(d)),plain(d));

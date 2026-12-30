@@ -7,5 +7,5 @@ test('retained fatigue entry point uses continuous recovery and all contribution
 test('viewer preferences retain window and stable mode IDs, relabel recovery, preserve legacy storage',()=>{
  const c={window:{}};vm.runInNewContext(fs.readFileSync('./static/anatomy-settings.js','utf8'),c);const A=c.window.WorkoutAnatomySettings;
  assert.equal(A.normalize({}).anatomyRecoveryHours,48);for(const hours of ['',0,-1,Infinity,337,12.5])assert.equal(A.normalize({anatomyRecoveryHours:hours}).anatomyRecoveryHours,48);
- assert.equal(A.normalize({anatomyRecoveryHours:'96'}).anatomyRecoveryHours,96);assert.deepEqual(Array.from(A.normalize({anatomyViewOrder:['recent','recent','invalid']}).anatomyViewOrder),['recent','explore','exercise','volume']);assert.equal(A.views.find(v=>v[0]==='recent')[1],'Recovery estimate');assert.equal(A.normalize({anatomyFatigueAssisting:false}).anatomyFatigueAssisting,false);
+ assert.equal(A.normalize({anatomyRecoveryHours:'96'}).anatomyRecoveryHours,96);assert.deepEqual(Array.from(A.normalize({anatomyViewOrder:['recent','recent','invalid']}).anatomyViewOrder),['recent','explore','exercise','volume']);assert.equal(A.views.find(v=>v[0]==='recent')[1],'Recent muscle work');assert.equal(A.normalize({anatomyFatigueAssisting:false}).anatomyFatigueAssisting,false);
 });

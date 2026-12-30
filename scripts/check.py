@@ -1,4 +1,4 @@
-"""Reproducible checks. Fail on new JavaScript failures or missing tests."""
+"""Reproducible checks. Require all non-browser JavaScript tests to run and pass."""
 import os, re, subprocess, sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
@@ -18,16 +18,13 @@ run(*py,'-m','unittest','discover','-s','tests')
 files=sorted(str(p) for p in Path('tests').glob('test_*.cjs') if 'browser' not in p.name)
 result=subprocess.run(['node','--test','--test-reporter=spec',*files],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
 print(result.stdout)
-cases=re.findall(r'^test at (tests/[^\n]+)\n✖ (.+?) \([\d.]+ms\)',result.stdout,re.M)
-known=set(Path('tests/known-failures.txt').read_text().splitlines())
-failed={path.split(':')[0]+' | '+name for path,name in cases}
-total=re.search(r'^ℹ tests (\d+)',result.stdout,re.M)
-count=re.search(r'^ℹ fail (\d+)',result.stdout,re.M)
-if not total or int(total[1])<584 or not count or len(cases)!=int(count[1]) or failed-known or (result.returncode and not failed):
-    sys.exit('Check test totals and unexpected failures: '+str(sorted(failed-known)))
-print(len(cases),'existing JS failures. Retire repaired entries:',sorted(known-failed))
-if '--strict' in sys.argv and result.returncode:
+# Keep test:strict compatible. Both commands now reject every failure.
+if result.returncode:
     sys.exit(result.returncode)
+minimum=631
+summary={name:int(value) for name,value in re.findall(r'^ℹ (tests|pass) (\d+)$',result.stdout,re.M)}
+if summary.get('tests',0)<minimum or summary.get('pass')!=summary.get('tests'):
+    sys.exit(f'Expected at least {minimum} JavaScript tests, all passing. Check for skipped or missing tests.')
 if '--browser' in sys.argv:
     run(*py,'ui/check.py','--browser','chromium')
     run('node','tests/test_set_keypad_browser.cjs')

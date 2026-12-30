@@ -9,37 +9,42 @@ const path=require('node:path').resolve(__dirname,'..')+'/static/';
 const appSource=fs.readFileSync(path+'app.js','utf8');
 const RELEASE=appSource.match(/const APP_RELEASE=['"]([^'"]+)['"]/)[1];
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
-function events(){const handlers=new Map();return {addEventListener(type,fn){const list=handlers.get(type)||[];list.push(fn);handlers.set(type,list);},emit(type,event){return(handlers.get(type)||[]).map(fn=>fn(event));},handlers};}
-function harness({meta=RELEASE,missing,hash='',data,realUpdates=false,networkFails=false}={}){
+function harness({meta=RELEASE,missing,hash='',data,realUpdates=false,networkFails=false,workspaceStart='templates'}={}){
  const nodes=new Map(),storage=new Map([['existing-private-record','kept']]),storeCalls=[],navigation=[],fetches=[],timers=new Map(),network={fails:networkFails,version:RELEASE,barrier:null};let nextTimer=0,updateOptions=null;
- function node(){return {...events(),innerHTML:'',textContent:'',hidden:false,id:'',dataset:{},style:{},classList:{add(){},remove(){},toggle(){}},focus(){},remove(){},setAttribute(){},matches(){return false;},querySelectorAll(){return[];},querySelector(){return null;}};}
- for(const id of ['app','modal-root','toast','app-update'])nodes.set('#'+id,node());
- const noticeLabel=node(),applyButton=node(),menuButton=node();
- for(const [button,action,text]of [[applyButton,'apply-app-update','Update now'],[menuButton,'check-app-update','Update App']]){
-  button.dataset.action=action;button.disabled=false;button.textContent=text;
-  button.closest=selector=>selector==='[data-action]'?button:null;
-  nodes.set('[data-action="'+action+'"]',button);
+ const {appDocument,installAppDependencies}=require('./app-fixture.cjs');
+ const document=appDocument();
+ if(meta!==null){
+  const release=document.createElement('meta');
+  release.name='workout-release';release.content=meta;document.head.append(release);
  }
- nodes.get('#app-update').querySelector=selector=>selector==='span'?noticeLabel:null;
- nodes.get('#app-update').hidden=true;
- const document={...events(),activeElement:null,visibilityState:'visible',body:node(),querySelector(selector){if(selector==='meta[name="workout-release"]')return meta===null?null:{content:meta};return nodes.get(selector)||null;},querySelectorAll(selector){return selector==='[data-action="apply-app-update"], [data-action="check-app-update"]'?[applyButton,menuButton]:[];},createElement(){return node();}};
- document.body.appendChild=el=>{if(el.id)nodes.set('#'+el.id,el);return el;};
+ document.body.insertAdjacentHTML('beforeend','<aside id="app-update" hidden><span></span><button data-action="apply-app-update">Update now</button></aside><button data-action="check-app-update">Update App</button>');
+ for(const id of ['app','modal-root','toast','app-update'])nodes.set('#'+id,document.querySelector('#'+id));
+ const noticeLabel=document.querySelector('#app-update span');
+ const applyButton=document.querySelector('[data-action="apply-app-update"]');
+ const menuButton=document.querySelector('[data-action="check-app-update"]');
  const initial=data||{exercises:[],templates:[],sessions:[],plans:[],phases:[],outbox:[],conflict:null,recovery:[],initialized:true,pending:0,online:true,syncing:false,error:''};
  const original=structuredClone(initial);
  const store={async init(){storeCalls.push('init');return structuredClone(initial);},getState(){return structuredClone(initial);},subscribe(){storeCalls.push('subscribe');return()=>{};},async save(){throw Error('Boot must not write a workout');},async saveBatch(){throw Error('Boot must not write a plan');}};
  const forbidden=new Proxy({}, {get(_,property){throw Error('Unexpected personal-storage access: '+String(property));}});
- const window={...events(),scrollTo(){},WorkoutStore:store,WorkoutUpdates:{version:RELEASE,async init(options){updateOptions=options;return false;}}};
+ const window={addEventListener(){},scrollTo(){},WorkoutStore:store,WorkoutUpdates:{version:RELEASE,async init(options){updateOptions=options;return false;}}};
  const context={console,structuredClone,crypto:webcrypto,Date,Intl,Set,Map,Number,String,Object,Array,Promise,Math,JSON,AbortController,document,window,
-  navigator:{},location:{hash,assign(url){navigation.push(url);},reload(){navigation.push('reload');}},
+  navigator:{},location:{hash,replace(url){navigation.push(url);},reload(){navigation.push('reload');}},
   localStorage:{getItem:key=>storage.get(key)||null,setItem(){throw Error('Boot must not overwrite preferences');},clear(){throw Error('Must not clear personal storage');},removeItem(){throw Error('Must not remove personal storage');}},indexedDB:forbidden,caches:forbidden,
   setTimeout(fn){const id=++nextTimer;timers.set(id,fn);return id;},clearTimeout(id){timers.delete(id);},setInterval(){return 0;},
   fetch:async(url,options)=>{fetches.push({url,options});if(network.barrier)await network.barrier;if(network.fails)throw Error('Offline');return {ok:true,json:async()=>({version:network.version}),text:async()=>url.startsWith('/api/open-workout')?`<meta content="${network.version}"><script src="/releases/${network.version}/app.js"></script>`:'app content'};}
  };
  vm.createContext(context);
- for(const [globalName,file]of [['WorkoutPlanner','planner.js'],['WorkoutPlanningUI','planner-ui.js'],['WorkoutWeeklyUI','weekly-ui.js']])if(missing!==globalName)vm.runInContext(fs.readFileSync(path+file,'utf8'),context);
- if(realUpdates)vm.runInContext(fs.readFileSync(path+'updates.js','utf8'),context);
+ installAppDependencies(context);
+ const dashboard=window.WorkoutDashboard.withStarterPresets(window.WorkoutDashboard.defaults());
+ // A returning user can choose the opening workspace. A legacy tab layout
+ // predates the dashboard and should still start at Templates.
+ const preferences=workspaceStart==='legacy'?{homeLayout:'tabs'}:{navigationVersion:2,workspaceStart};
+ storage.set('workout.settings',JSON.stringify({...preferences,dashboard}));
+
+ for(const [globalName,file]of [['WorkoutPlanningUI','planner-ui.js'],['WorkoutWeeklyUI','weekly-ui.js']])if(missing!==globalName)vm.runInContext(fs.readFileSync(path+file,'utf8'),context);
+ if(realUpdates)vm.runInContext(fs.readFileSync(path+'updates.js','utf8'),context,{filename:'updates.js'});
  if(missing)delete window[missing];
- vm.runInContext(appSource,context);
+ vm.runInContext(appSource,context,{filename:'app.js'});
  return {context,window,document,nodes,storeCalls,navigation,fetches,initial,original,storage,network,applyButton,menuButton,noticeLabel,get updateOptions(){return updateOptions;}};
 }
 
@@ -48,13 +53,13 @@ test('missing or mismatched document metadata shows a fresh launch instead of si
   const h=harness({meta});await settle();
   assert.match(h.nodes.get('#app').innerHTML,/Part of this app is out of date/);
   assert.match(h.nodes.get('#app').innerHTML,/href="\/api\/open-workout#plan"/);
-  assert.doesNotMatch(h.nodes.get('#app').innerHTML,/aria-label="Workout workspace"/);
+  assert.doesNotMatch(h.nodes.get('#app').innerHTML,/aria-label="Training navigation"/);
   assert.deepEqual(h.storeCalls,[]);assert.deepEqual(h.navigation,[]);
   assert.deepEqual(h.initial,h.original);assert.equal(h.storage.get('existing-private-record'),'kept');
  }
 });
 test('missing planner/update modules fail visibly before opening personal data',async()=>{
- for(const missing of ['WorkoutPlanner','WorkoutPlanningUI','WorkoutUpdates']){
+ for(const missing of ['WorkoutPlanner','WorkoutPlanningUI','WorkoutWeeklyUI','WorkoutUpdates']){
   const h=harness({missing});await settle();
   assert.match(h.nodes.get('#app').innerHTML,/Open latest app/);
   assert.match(h.nodes.get('#app').innerHTML,/out of date/);
@@ -68,17 +73,30 @@ test('a missing local store gets the recovery link without attempting data delet
 });
 test('the complete expected bundle boots the real planner navigation and retains existing records',async()=>{
  const h=harness();await settle();const markup=h.nodes.get('#app').innerHTML;
- assert.match(markup,/aria-label="Workout workspace"/);
- assert.match(markup,/data-view="templates"/);assert.doesNotMatch(markup,/data-view="plan"/);assert.match(markup,/data-view="programming"/);
+ assert.match(markup,/aria-label="Training navigation"/);
+ const switcher=h.document.querySelector('[data-action="training-views"][tabindex="0"]');
+ assert.match(switcher.textContent,/Templates/);
+ click(h,switcher);await flushClicks();
+ const menu=h.nodes.get('#modal-root').innerHTML;
+ assert.match(menu,/data-view="templates"/);assert.doesNotMatch(menu,/data-view="plan"/);assert.match(menu,/data-view="programming"/);
  assert.match(markup,/Weekly plans/);assert.equal(h.window.WorkoutPlanningUI.getView(),'templates');
  assert.deepEqual(h.storeCalls,['init','subscribe']);assert.equal(typeof h.updateOptions.beforeReload,'function');
  assert.deepEqual(h.initial,h.original);assert.deepEqual(h.navigation,[]);
 });
-test('legacy #plan links open the new Templates workspace without losing data',async()=>{
- const h=harness({hash:'#plan'});await settle();
+test('legacy #plan links retain Templates for the old tab layout without losing data',async()=>{
+ const h=harness({hash:'#plan',workspaceStart:'legacy'});await settle();
  assert.equal(h.window.WorkoutPlanningUI.getView(),'templates');
  assert.match(h.nodes.get('#app').innerHTML,/Weekly plans/);
  assert.deepEqual(h.initial,h.original);
+});
+test('old bookmarks preserve a saved Dashboard start without writing data',async()=>{
+ const h=harness({hash:'#plan',workspaceStart:'dashboard'});
+ await settle();
+ assert.equal(h.window.WorkoutPlanningUI.getView(),'dashboard');
+ assert.match(h.nodes.get('#app').innerHTML,/workout-dashboard/);
+ assert.deepEqual(h.storeCalls,['init','subscribe']);
+ assert.deepEqual(h.initial,h.original);
+ assert.deepEqual(h.navigation,[]);
 });
 test('only recognized initial views are accepted; programming and arbitrary hashes stay safe',async()=>{
  const programming=harness({hash:'#programming'});await settle();
@@ -109,16 +127,17 @@ test('network preflight failure never navigates away from a working app or edits
 test('a failed actual workout save blocks fresh navigation through the real app guard',async()=>{
  const data={exercises:[],templates:[],plans:[],phases:[],sessions:[{id:'existing-session',name:'Existing workout',notes:'',template_id:null,status:'active',started_at:'2026-11-22T10:00:00Z',ended_at:null,exercises:[],version:1}],outbox:[],conflict:null,recovery:[],initialized:true,pending:0,online:true,syncing:false,error:''};
  const h=harness({realUpdates:true,data});await settle();
- const resume={dataset:{action:'resume'},closest(){return this;}};
- h.document.emit('click',{target:resume,preventDefault(){}});await settle();
- assert.match(h.nodes.get('#app').innerHTML,/aria-label="Workout name"/);
- h.document.emit('input',{target:{dataset:{editorField:'name'},value:'Changed workout',hasAttribute(){return false;}}});await settle();
+ click(h,h.document.querySelector('[data-action="resume"]'));await settle();
+ const name=h.document.querySelector('[data-editor-field="name"]');
+ assert(name);name.value='Changed workout';
+ for(const field of h.document.querySelectorAll('.editor input'))field.checkValidity=()=>true;
+ name.dispatchEvent(new h.context.Event('input',{bubbles:true}));await settle();
  await assert.rejects(h.window.WorkoutUpdates.refresh(),/Boot must not write a workout/);
  assert.deepEqual(h.navigation,[]);assert.deepEqual(h.initial,h.original);
 });
 
 
-function click(h,button){h.document.emit('click',{target:button,preventDefault(){}});}
+function click(h,button){button.click();}
 async function flushClicks(){await settle();await settle();}
 
 test('the real status callback disables both update controls while checking or opening',async()=>{
