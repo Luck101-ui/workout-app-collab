@@ -17,6 +17,7 @@ import re
 import sqlite3
 import sys
 import gzip
+import time
 from functools import lru_cache
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -34,6 +35,32 @@ CSP = "; ".join([
     "frame-src https://www.openstreetmap.org/export/embed.html", "worker-src 'self'", "manifest-src 'self'", "object-src 'none'",
     "base-uri 'none'", "frame-ancestors 'none'", "form-action 'self'",
 ])
+
+
+def backup_status():
+    """Read only the worker's small, replace-on-write status file."""
+    unknown = {"state": "unknown"}
+    filename = os.environ.get("WORKOUT_BACKUP_STATUS")
+    if not filename:
+        return unknown
+    try:
+        with open(filename, "rb") as status:
+            raw = status.read(1025)
+        if len(raw) > 1024:
+            return unknown
+        data = json.loads(raw)
+        checked = data["checked"]
+        if type(checked) is not int or not 0 <= time.time() - checked < 45 * 60:
+            return unknown
+        if data["state"] == "failed":
+            return {"state": "failed"}
+        saved = data["saved"]
+        if data["state"] != "verified" or type(saved) is not int or not 0 < saved <= checked:
+            return unknown
+        state = "verified" if time.time() - saved < 26 * 3600 else "overdue"
+        return {"state": state, "saved": saved}
+    except (OSError, KeyError, TypeError, ValueError, RecursionError):
+        return unknown
 
 
 def accepts_gzip(value):
@@ -236,6 +263,13 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/api/health":
             self._json(200, {**self.server.db.health(), 'time_accounting': self.server.time_accounting.status if self.server.time_accounting else {'enabled':False}})
+        elif path == "/api/sync-status":
+            actor, row, db = self._account()
+            health = db.health()
+            storage = health.get("storage", "sqlite")
+            self._json(200, {"ok": health["ok"], "storage": storage,
+                             "completed": db.completed_versions(),
+                             "backup": backup_status() if storage == "postgresql" else {"state": "unknown"}})
         elif path == "/api/state":
             actor,row,db=self._account()
             self._json(200, db.state())

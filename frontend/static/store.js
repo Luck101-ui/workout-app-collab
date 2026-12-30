@@ -7,6 +7,10 @@
   const empty = () => ({exercises:[], templates:[], sessions:[], plans:[], phases:[], equipment:[], weekly_plans:[], gyms:[], bodyweights:[], nutrition:{schema_version:1,entries:[],targets:{},snapshots:[]}, journal:{schema_version:1,checkins:[],measurements:[]}, history_imports:[], outbox:[], conflict:null, recovery:[], initialized:false});
   function normalize(value) { const next=value||empty(); if(!next.journal)next.journal={schema_version:1,checkins:[],measurements:[]}; if(!next.nutrition)next.nutrition={schema_version:1,entries:[],targets:{},snapshots:[]}; for(const key of Object.values(lists)) if(!Array.isArray(next[key]))next[key]=[]; return window.WorkoutPlanner?.detachWeeklyTemplates(next)||next; }
   let db, state = empty(), initialized = false, syncing = false, reachable = false, error = '', saveError = '', serial = Promise.resolve();
+  // accounts.js scopes storage to the profile and generation. Never add
+  // diagnostic metadata to workout snapshots, exports or the mutation queue.
+  let lastSyncAt = null;
+  const syncStampKey = () => 'workout.sync.last.' + (window.WorkoutNative ? window.WorkoutNative.workspace?.() || 'local' : 'web');
   const listeners = new Set();
   const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('workout-data') : null;
   function emit() { for (const cb of listeners) { try { cb(getState()); } catch(e) { console.error(e); } } }
@@ -34,7 +38,7 @@
     return rows.filter(e=>!duplicate.includes(e) ||
       [s.sessions,s.templates,s.plans].some(list=>list.some(item=>item.exercises?.some(x=>x.exercise_id===e.id))));
   }
-  function getState() { return clone({...state, exercises:libraryExercises(state), deleted_library_ids:{template:state.templates.filter(x=>x.deleted).map(x=>x.id),weekly_plan:state.weekly_plans.filter(x=>x.deleted).map(x=>x.id)}, templates:state.templates.filter(x=>!x.deleted), weekly_plans:state.weekly_plans.filter(x=>!x.deleted), pending:state.outbox.length, online:reachable, syncing, error, saveError}); }
+  function getState() { return clone({...state, exercises:libraryExercises(state), deleted_library_ids:{template:state.templates.filter(x=>x.deleted).map(x=>x.id),weekly_plan:state.weekly_plans.filter(x=>x.deleted).map(x=>x.id)}, templates:state.templates.filter(x=>!x.deleted), weekly_plans:state.weekly_plans.filter(x=>!x.deleted), pending:state.outbox.length, lastSyncAt, online:reachable, syncing, error, saveError}); }
   function transaction(change) {
     return new Promise((resolve,reject) => {
       const tx = db.transaction('state','readwrite'), store = tx.objectStore('state');
@@ -81,6 +85,7 @@
     });
     db.onversionchange=()=>db.close();
     await reload(); initialized=true;
+    try { lastSyncAt=Number(localStorage.getItem(syncStampKey()))||null; } catch {}
     channel && (channel.onmessage=()=>reload().catch(()=>{}));
     window.addEventListener('online',()=>sync());
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();});
@@ -180,6 +185,59 @@
     if(saveError){saveError='';error='';emit();}
     sync();return result;
   }
+  // Diagnostics deliberately bypass request(): a probe must not change the
+  // connection indicator, outbox, conflicts or time of the last successful sync.
+  async function inspectSync(verify=false) {
+    const native=window.WorkoutNative;
+    const result={server:'local'};
+    if(verify) {
+      if(native) {
+        const repo=native.repository;
+        try {
+          const check=await repo.serial(()=>repo.integrity());
+          result.sqlite=check.ok?'ok':'failed';
+        } catch { result.sqlite='unknown'; }
+      }
+      const ids=new Set();
+      result.unique=state.sessions.every(row=>{
+        if(!row.id || ids.has(row.id))return false;
+        ids.add(row.id);
+        return true;
+      });
+    }
+    if(native && (!native.syncEnabled?.() || window.WorkoutNativeProfile?.demo))return result;
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),12000);
+    try {
+      const reply=await fetch('/api/sync-status',{cache:'no-store',signal:controller.signal});
+      if(!reply.ok) {
+        result.server=({401:'account',403:'account',409:'account',404:'legacy',503:'storage'})[reply.status]||'error';
+        return result;
+      }
+      const report=await reply.json();
+      const rows=report?.completed;
+      if(report?.ok!==true || !['postgresql','sqlite'].includes(report.storage) ||
+         !Array.isArray(rows) || !rows.every(r=>typeof r?.id==='string' && r.id &&
+           Number.isSafeInteger(r.version) && r.version>0))return {...result,server:'error'};
+      const versions=new Map(rows.map(row=>[row.id,row.version]));
+      if(versions.size!==rows.length)return {...result,server:'error'};
+      result.server='connected';
+      result.storage=report.storage;
+      result.count=versions.size;
+      result.backup=report.backup;
+      if(verify) {
+        const local=state.sessions.filter(row=>row.status==='completed');
+        // Optimistic local edits can share the next version number with a
+        // different server edit. Never certify a queued or conflicted revision.
+        result.match=!state.conflict && !state.outbox.length && !saveError &&
+          result.unique && local.length===versions.size &&
+          local.every(row=>versions.get(row.id)===row.version && versions.has(row.id));
+      }
+      return result;
+    } catch {
+      return {...result,server:'unreachable'};
+    } finally { clearTimeout(timer); }
+  }
   async function sync() {
     if(!db || syncing) return;
     syncing=true; error=''; emit();
@@ -254,6 +312,10 @@
           s.history_imports=[...batches.values()];
           s.initialized=true;
         });
+        if(!state.conflict && !state.outbox.length && !saveError) {
+          lastSyncAt=Date.now();
+          try { localStorage.setItem(syncStampKey(),String(lastSyncAt)); } catch {}
+        }
         window.dispatchEvent?.(new Event('workout-synced'));
       });
     } catch(e) {
@@ -431,5 +493,5 @@
     return data;
   }
   async function flushLocal(){await lock(async()=>{});if(saveError)throw Error(saveError);}
-  window.WorkoutStore={init,getState,deletedWorkouts,restoreWorkout,exerciseName,preferredLabel,setPreferredLabel,saveExerciseCollection,deleteExerciseCollection,collectionRestorePreview,restoreExerciseCollections,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
+  window.WorkoutStore={init,getState,inspectSync,deletedWorkouts,restoreWorkout,exerciseName,preferredLabel,setPreferredLabel,saveExerciseCollection,deleteExerciseCollection,collectionRestorePreview,restoreExerciseCollections,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
 })();

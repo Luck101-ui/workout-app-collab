@@ -41,6 +41,7 @@ services:
       PGUSER: workout_backup
     volumes:
       - ./backups/automatic:/backups
+      - ./backups/status:/run/workout-status
       - ./private/backup-password:/run/workout-password:ro
     read_only: true
     cap_drop: [ALL]
@@ -64,9 +65,12 @@ services:
       PGPORT: "5432"
       PGDATABASE: workout
       PGUSER: workout_app
+      WORKOUT_BACKUP_STATUS: /run/workout-status/backup.json
       PGPASSWORD: ${WORKOUT_APP_PASSWORD:?Run setup.sh first}
       WORKOUT_ALLOWED_HOST: ${WORKOUT_ALLOWED_HOST:-}
       WORKOUT_WEB_PORT: "${WORKOUT_WEB_PORT:-8517}"
+    volumes:
+      - ./backups/status:/run/workout-status:ro
     command: ["python", "server.py", "--postgres", "--container", "--port", "${WORKOUT_WEB_PORT:-8517}"]
     ports:
       - "127.0.0.1:${WORKOUT_WEB_PORT:-8517}:${WORKOUT_WEB_PORT:-8517}"

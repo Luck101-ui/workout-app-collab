@@ -24,7 +24,8 @@ chmod 600 .env
 if ! grep -q '^WORKOUT_FILES_USER=' .env; then
   printf '\nWORKOUT_FILES_USER=%s:%s\n' "$(id -u)" "$(id -g)" >> .env
 fi
-mkdir -p private backups/automatic
+mkdir -p private backups/automatic backups/status
+chmod 755 backups/status
 chmod 700 private backups backups/automatic
 if [ ! -e private/backup-password ]; then
   (set -C; openssl rand -hex 32 > private/backup-password)

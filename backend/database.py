@@ -1180,6 +1180,12 @@ class Database:
             result["history_imports"] = list_batches(con)
             return result
 
+    def completed_versions(self):
+        """Only the current workspace's completed history, without workout details."""
+        with self.transaction() as con:
+            rows = con.execute("SELECT id,version FROM sessions WHERE status='completed' ORDER BY id")
+            return [{"id": row[0], "version": row[1]} for row in rows]
+
     def health(self):
         with self.connect() as con:
             con.execute("SELECT 1").fetchone()

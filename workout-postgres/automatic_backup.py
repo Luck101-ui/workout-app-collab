@@ -1,6 +1,7 @@
 """Daily server snapshots. No restore, application writes or Docker socket."""
 import fcntl
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -120,6 +121,26 @@ def run_once(root, env, now, *, restart=False):
             raise
 
 
+def publish_status(root, target, *, failed=False):
+    # No archive path, digest, user data or exception details cross into the API.
+    report = {"state": "failed"}
+    if not failed and not (root / '.failed').exists():
+        try:
+            archive = check(snapshots(root)[0], full=True)
+            report = {"state": "verified", "saved": int(archive.stat().st_mtime)}
+        except (IndexError, ValueError, OSError):
+            pass
+    report["checked"] = int(time.time())
+    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as tmp:
+        path = Path(tmp.name)
+    try:
+        path.write_text(json.dumps(report), encoding="utf-8")
+        path.chmod(0o644)
+        path.replace(target)
+    finally:
+        path.unlink(missing_ok=True)
+
+
 def main():
     os.umask(0o077)
     command = sys.argv[1] if len(sys.argv) == 2 else ''
@@ -131,14 +152,20 @@ def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     restart = True
     while True:
+        failed = False
         try:
             env = dict(os.environ, PGPASSWORD=PASSWORD.read_text().strip(),
                        PGCONNECT_TIMEOUT='10', PGOPTIONS='-c default_transaction_read_only=on')
             run_once(ROOT, env, datetime.now(timezone.utc), restart=restart)
             restart = False
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            failed = True
             print('Respaldo pendiente. Se reintentará en 15 minutos.', type(exc).__name__,
                   file=sys.stderr, flush=True)
+        try:
+            publish_status(ROOT, Path('/run/workout-status/backup.json'), failed=failed)
+        except OSError:
+            print('Estado del respaldo no disponible.', file=sys.stderr, flush=True)
         time.sleep(900)
 
 

@@ -28,7 +28,7 @@ async function phone(file=filename){
   if(!(await driver.query('SELECT 1 FROM exercises LIMIT 1')).length)
     await driver.execute(await readFile('database/seeds/catalogue.sql','utf8'));
   await repo.init();
-  const native={open:async()=>repo,load:async()=>structuredClone(repo.state),
+  const native={repository:repo,open:async()=>repo,load:async()=>structuredClone(repo.state),
     transaction:change=>repo.transact(change),syncEnabled:()=>enabled,uploadInitial};
   const window={WorkoutNative:native,addEventListener(){}};
   const context={window,document:{addEventListener(){}},navigator:{},crypto,AbortController,
@@ -59,6 +59,7 @@ assert.equal(queue.length,3);
 enabled=true;
 await store.sync();
 assert.equal(loseReply,false);
+assert.equal(store.getState().lastSyncAt,null);
 assert.equal((await getRemote()).sessions.length,1);
 assert.equal(repo.state.sessions.length,1);
 driver.close();
@@ -91,6 +92,7 @@ const initial=(entity,extra)=>post('/api/native-import',{operations:[{op_id:'ini
   kind:'session',base_version:0,entity,setup_format:1,mapping_format:2}]},extra);
 const current=remote.sessions[0];
 assert.equal((await initial(current,{'X-Workout-Workspace':'wrong'})).status,403);
+assert.equal((await fetch(url+'/api/sync-status',{headers:{...headers,'X-Workout-Workspace':'wrong'}})).status,403);
 assert.equal((await (await initial({...current,version:1})).json()).results.length,1);
 assert.equal((await (await initial({...current,name:'Different local revision'})).json()).conflict.current.name,current.name);
 assert.equal((await (await initial({...current,id:'different-id'})).json()).error,'duplicate_candidate');
@@ -110,6 +112,9 @@ await editRemote(pulled,'Server revision');
 enabled=true;
 await store.sync();
 assert.equal(repo.state.conflict.current.name,'Server revision');
+const paused=structuredClone(repo.state);
+assert.equal((await store.inspectSync(true)).match,false);
+assert.deepEqual(repo.state,paused);
 assert.equal(repo.state.sessions[0].name,'Phone revision');
 await store.resolveConflict('local');
 assert.equal(repo.state.conflict,null);
@@ -180,6 +185,19 @@ await store.sync();
 assert.equal(store.getState().error,'');
 await store.sync();
 assert.equal(repo.state.outbox.length,0);
+const beforeCheck=structuredClone(repo.state);
+const syncedAt=store.getState().lastSyncAt;
+assert.ok(syncedAt>0);
+const report=await store.inspectSync(true);
+assert.equal(report.storage,'postgresql');
+assert.equal(report.sqlite,'ok');
+assert.equal(report.count,66);
+assert.equal(report.match,true);
+assert.deepEqual(repo.state,beforeCheck);
+assert.equal(store.getState().lastSyncAt,syncedAt);
+enabled=false;
+assert.equal((await store.inspectSync(true)).server,'local');
+enabled=true;
 const combined=await getRemote();
 for(const copy of [combined,repo.state]){
   assert.equal(copy.sessions.length,67);

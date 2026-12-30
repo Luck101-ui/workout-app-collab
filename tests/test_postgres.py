@@ -57,6 +57,31 @@ class PostgresAPI(unittest.TestCase):
         self.assertEqual(self.req('/api/accounts/context',self.jess,'jess')[0],200)
         self.assertEqual(len(self.req('/api/state',self.code)[1]['exercises']),356)
 
+    def test_sync_status_is_private_and_scoped_to_completed_workouts(self):
+        import json
+        import tempfile
+        import time
+        from pathlib import Path
+        path = '/api/sync-status'
+        token, space = self.profile('Sync report')
+        self.assertEqual(self.req(path)[0], 401)
+        self.assertEqual(self.req(path, self.jess, space)[0], 403)
+        self.assertEqual(self.req(path, token, space, 2)[0], 409)
+        for status in ('active', 'completed', 'discarded'):
+            op = mutation(workout('probe-'+status, status), 'session', op='sync-'+status)
+            self.assertEqual(self.req('/api/mutate', token, space, data=op)[0], 200)
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / 'backup.json'
+            now = int(time.time())
+            file.write_text(json.dumps(dict(saved=now-30, checked=now, state='verified',
+                                            private='Do not send')))
+            with patch.dict(os.environ, WORKOUT_BACKUP_STATUS=str(file)):
+                self.assertEqual(self.req(path, token, space), (200, {
+                    'ok': True, 'storage': 'postgresql',
+                    'completed': [{'id': 'probe-completed', 'version': 1}],
+                    'backup': {'state': 'verified', 'saved': now-30}}))
+        self.assertNotIn('probe-completed', str(self.req(path, self.code)[1]))
+
     def test_catalogue_matches_web(self):
         import json
         from pathlib import Path

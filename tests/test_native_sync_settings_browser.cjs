@@ -58,6 +58,13 @@ const bridge=`(()=>{
   assert.equal(await page.locator('[data-sync-settings-status]').innerText(),'Saved on this phone');
   assert.equal(await page.getByRole('button',{name:'Sync Now',exact:true}).isVisible(),false);
   await page.screenshot({path:path.join(out,'sync-off.png')});
+  const center=page.locator('[data-sync-center]');
+  assert.match(await center.textContent(),/Pending changes3/);
+  assert.match(await center.textContent(),/Sync off/);
+  await page.getByRole('button',{name:'Check integrity'}).click();
+  await page.waitForFunction(()=>document.querySelector('[data-sync-center]').textContent.includes('Could not check SQLite'));
+  assert.match(await center.textContent(),/Pending changes3/);
+  assert.deepEqual(await persisted(),before);
   await toggle().check();assert.equal(await toggle().isChecked(),true);
   assert.equal(await page.locator('[data-sync-settings-status]').innerText(),'Saved on phone · 3 waiting to sync');
   assert.equal(await page.locator('[data-sync-line]:visible').innerText(),'Saved on phone · 3 waiting to sync');

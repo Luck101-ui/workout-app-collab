@@ -16561,6 +16561,26 @@
         "static/style.css"
       ]
     },
+    "sync-center": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "sync-heading": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "sync-indicator": {
       "definitions": [
         "static/style.css"
@@ -16575,6 +16595,16 @@
         "static/style.css"
       ],
       "owner": "ui.utility",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "sync-totals": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
       "references": [
         "static/app.js",
         "static/style.css"
@@ -19477,12 +19507,15 @@
       ]
     },
     "ui.field": {
-      "classCount": 29,
+      "classCount": 32,
       "classes": [
         "field",
         "search",
         "filters",
-        "setting-toggle"
+        "setting-toggle",
+        "sync-center",
+        "sync-heading",
+        "sync-totals"
       ],
       "consumers": [
         "static/accounts.js",
@@ -19574,6 +19607,7 @@
         "tests/test_settings_switches_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs",
+        "tests/test_sync_center_browser.cjs",
         "tests/test_disciplines.cjs",
         "tests/test_disciplines_browser.cjs",
         "tests/test_exercise_alias_editor_browser.cjs",

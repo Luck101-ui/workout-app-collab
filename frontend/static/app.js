@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261231-workout-recovery-1';
+const APP_RELEASE='20261231-sync-center-3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -399,7 +399,7 @@ function settingsIndex(){
  </div></section>
  ${featureList()}
  <section class="settings-index-group"><h3>System</h3><div class="settings-group">
- ${row('data',navLabels.data,'refresh','app & data sync pro across devices backup export retry update','settings-data')}
+ ${row('data',navLabels.data,'refresh','app & data sync center integrity protection pro across devices backup export retry update','settings-data')}
  ${row('about','About & support','info','update version repair recovery installation add home screen')}
  </div></section>
  <section class="settings-index-group" data-search-only><h3>Matching pages</h3><div class="settings-group">
@@ -515,6 +515,7 @@ function settingsMarkup(){const p=prefs(),section=state.modal.section||'main';le
  if(section==='privacy')content=privacyMarkup();
  if(section==='setup-launcher')content=window.WorkoutOnboarding.launcherMarkup(state.modal);
  if(section==='data')content=appDataMarkup();
+ else state.modal.syncProbe=null;
  if(section==='import-export')content=importExportMarkup();
  if(section==='import-source')content=window.WorkoutImportUI.sourceMarkup(state.modal.importSource);
  if(section==='install')content=installMarkup();
@@ -564,7 +565,7 @@ function resetSettings(section){const p=prefs(),defaults=clone(settingDefaults);
 document.addEventListener('basic-analytics-change',()=>{render();if(['profile-widget-details','dashboard-widget-detail'].includes(state.modal?.type))renderModal();});
 document.addEventListener('change',event=>{const el=event.target;if(el.hasAttribute('data-guide-choice')){
  const p=prefs();if(window.WorkoutSetupApplication.guidance.some(([id])=>id===el.value)&&savePrefs({...p,guidance:el.value,guideDismissed:false})){render();renderModal();$('[data-guide-choice]')?.focus({preventScroll:true});}return;
- }if(el.dataset.widgetVisible){const p=prefs(),source=el.dataset.widgetSource,id=el.dataset.widgetVisible,list=p.analyticsWidgets[source];if(!list||!window.WorkoutDashboard.widgets(source).some(w=>w.id===id))return;p.analyticsWidgets[source]=el.checked?[...new Set([...list,id])]:list.filter(v=>v!==id);savePrefs(p);refreshWidgetControls();return;}const key=el.dataset.setting;if(!key)return;if(key==='flourishLevel'){if(!setFlourishLevel(el.value))el.value=prefs().flourishLevel;return;}if(Object.hasOwn(window.WorkoutAppearance.themes[prefs().theme].locks||{},key))return;if(key==='accent'){saveAccent(el.value);return;}if(key==='anatomyRecoveryHours'&&!el.reportValidity())return;const p=prefs(),value=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;if(key==='anatomyRecoveryHours'&&value===p.anatomyRecoveryHours)return;if(key==='analytics'){writeLocal('workout.analyticsBeta',value);if(!value&&state.tab==='analytics')state.tab='start';}else if(key==='sound'){p.restSound=value;writeLocal('workout.sound',value);}else if(key.startsWith('dashboardLibrary.')&&Object.hasOwn(window.WorkoutDashboard.libraryDefaults,key.slice(17)))p.dashboardLibrary[key.slice(17)]=value;else if(key.startsWith('visible.'))p.visible[key.slice(8)]=value;else if(key in settingDefaults)p[key]=value;else return;if(!savePrefs(p)){if(key==='resumeLayout')el.value=prefs().resumeLayout==='bar'?'bar':'pill';if(key==='syncEnabled')el.checked=prefs().syncEnabled;return;}if(key==='restTimer'&&!value){timer=null;writeLocal('workout.rest',null);}if(key==='syncEnabled'){updateSync();updateEditorSaveState();const area=$('[data-sync-settings-status]');if(area)area.textContent=syncDescription();const syncRow=$('.settings-page [data-action="sync-now"]');if(syncRow)syncRow.hidden=!value;const connectRow=$('[data-action="sync-connect"]');if(connectRow)connectRow.hidden=!value;if(window.WorkoutNative?.syncConfigured?.()){if(value)store.sync();window.dispatchEvent(new Event('workout-linked'));}const previewNote=$('[data-sync-preview-note]');if(previewNote)previewNote.hidden=!value;const errorRow=$('[data-sync-settings-error]');if(errorRow)errorRow.hidden=!(state.store?.saveError||(value&&state.store?.error));return;}if((key==='restSound'||key==='sound')&&value)prepareAudio();if(key==='weeklyExpanded')window.WorkoutWeeklyUI?.setExpanded(value);if(key==='templatesExpanded')state.templatesExpanded=value;render();const scroll=$('.settings-page .sheet-content')?.scrollTop||0;renderModal();if($('.settings-page .sheet-content'))$('.settings-page .sheet-content').scrollTop=scroll;});
+ }if(el.dataset.widgetVisible){const p=prefs(),source=el.dataset.widgetSource,id=el.dataset.widgetVisible,list=p.analyticsWidgets[source];if(!list||!window.WorkoutDashboard.widgets(source).some(w=>w.id===id))return;p.analyticsWidgets[source]=el.checked?[...new Set([...list,id])]:list.filter(v=>v!==id);savePrefs(p);refreshWidgetControls();return;}const key=el.dataset.setting;if(!key)return;if(key==='flourishLevel'){if(!setFlourishLevel(el.value))el.value=prefs().flourishLevel;return;}if(Object.hasOwn(window.WorkoutAppearance.themes[prefs().theme].locks||{},key))return;if(key==='accent'){saveAccent(el.value);return;}if(key==='anatomyRecoveryHours'&&!el.reportValidity())return;const p=prefs(),value=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;if(key==='anatomyRecoveryHours'&&value===p.anatomyRecoveryHours)return;if(key==='analytics'){writeLocal('workout.analyticsBeta',value);if(!value&&state.tab==='analytics')state.tab='start';}else if(key==='sound'){p.restSound=value;writeLocal('workout.sound',value);}else if(key.startsWith('dashboardLibrary.')&&Object.hasOwn(window.WorkoutDashboard.libraryDefaults,key.slice(17)))p.dashboardLibrary[key.slice(17)]=value;else if(key.startsWith('visible.'))p.visible[key.slice(8)]=value;else if(key in settingDefaults)p[key]=value;else return;if(!savePrefs(p)){if(key==='resumeLayout')el.value=prefs().resumeLayout==='bar'?'bar':'pill';if(key==='syncEnabled')el.checked=prefs().syncEnabled;return;}if(key==='restTimer'&&!value){timer=null;writeLocal('workout.rest',null);}if(key==='syncEnabled'){const panel=$('[data-sync-center]');if(panel){state.modal.syncProbe=null;panel.innerHTML=syncCenterMarkup();$('[data-action="sync-check"]').disabled=!!state.store.syncing;}updateSync();updateEditorSaveState();const area=$('[data-sync-settings-status]');if(area)area.textContent=syncDescription();const syncRow=$('.settings-page [data-action="sync-now"]');if(syncRow)syncRow.hidden=!value;const connectRow=$('[data-action="sync-connect"]');if(connectRow)connectRow.hidden=!value;if(window.WorkoutNative?.syncConfigured?.()){if(value)store.sync();window.dispatchEvent(new Event('workout-linked'));}const previewNote=$('[data-sync-preview-note]');if(previewNote)previewNote.hidden=!value;const errorRow=$('[data-sync-settings-error]');if(errorRow)errorRow.hidden=!(state.store?.saveError||(value&&state.store?.error));return;}if((key==='restSound'||key==='sound')&&value)prepareAudio();if(key==='weeklyExpanded')window.WorkoutWeeklyUI?.setExpanded(value);if(key==='templatesExpanded')state.templatesExpanded=value;render();const scroll=$('.settings-page .sheet-content')?.scrollTop||0;renderModal();if($('.settings-page .sheet-content'))$('.settings-page .sheet-content').scrollTop=scroll;});
 document.addEventListener('change',event=>{const key=event.target.dataset.workspaceVisible;if(!key)return;const p=prefs(),selected=workspaceFeatures().filter(f=>f.enabled);if(event.target.checked&&selected.length>=workspaceCapacity()){event.target.checked=false;toast(`Choose up to ${workspaceCapacity()} tabs on this screen.`);return;}if(!event.target.checked&&selected.length===1){event.target.checked=true;toast('Keep at least one Training screen selected.');return;}p.hiddenWorkspaces=event.target.checked?p.hiddenWorkspaces.filter(k=>k!==key):[...new Set([...p.hiddenWorkspaces,key])];if(p.hiddenWorkspaces.includes(p.workspaceStart))p.workspaceStart='first';savePrefs(p);render();renderModal();});
 window.addEventListener('resize',()=>{if(state.modal?.type==='settings')$$('[data-workspace-capacity]').forEach(el=>{el.outerHTML=workspaceCapacityMarkup();});});
 function saveAccent(value){if(!/^#[a-f\d]{6}$/i.test(value))return;const p=prefs();if(window.WorkoutAppearance.themes[p.theme].locks?.accent)return;p.accent=value;savePrefs(p);applyDisplaySettings();}
@@ -596,7 +597,7 @@ function sessionStats(s) { const sets = s.exercises.flatMap(e => e.sets).filter(
 function toast(msg) { const el=$('#toast'); el.textContent=msg; el.classList.add('visible'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>el.classList.remove('visible'),3500); }
 function focusSnapshot() { const el=document.activeElement; if (!el || !el.matches('input,textarea,select')) return null; return {key:el.dataset.focus || el.id, start:el.selectionStart,end:el.selectionEnd}; }
 function restoreFocus(snap) { if (!snap?.key) return; const el=$$('[data-focus], [id]').find(e => e.dataset.focus===snap.key || e.id===snap.key); if (!el) return; el.focus({preventScroll:true}); try { el.setSelectionRange(snap.start,snap.end); } catch {} }
-window.addEventListener('workout-linked',()=>{updateSync();if(state.modal)renderModal();});
+window.addEventListener('workout-linked',()=>{if(state.modal)state.modal.syncProbe=null;updateSync();if(state.modal)renderModal();});
 function syncUiEnabled() { return !window.WorkoutNative || prefs().syncEnabled; }
 function syncDescription() {
  const s=state.store;if(!s)return 'Opening…';
@@ -621,7 +622,7 @@ function mainHeaderActions() {
  return `${profileIndicator()}${iconButton('settings','settings','Settings')}`; }
 function updateSync() {
  const summary=$('[data-sync-settings-status]');
- if(summary)summary.textContent=syncDescription();
+ if(summary)summary.textContent=syncCenterStatus();
  const warning=$('[data-sync-settings-error]');
  if(warning){
   warning.textContent=state.store?.error||'';
@@ -1933,14 +1934,88 @@ function workoutConflict(s){
  };
  return '<p>Phone · '+esc(describe(s.sessions.find(x=>x.id===conflict.id)))+'</p><p>Server · '+esc(describe(conflict.current))+'</p>';
 }
+function syncTime(ms){
+ const date=new Date(ms);
+ return ms>0&&Number.isFinite(date.getTime())?date.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'Not recorded';
+}
+function syncCenterStatus(){
+ const summary=syncDescription(),r=state.modal?.syncProbe?.result;
+ if(summary!=='Synced'||!r)return summary;
+ if(r.sqlite==='failed'||r.unique===false)return 'Check device';
+ if(r.server!=='connected')return 'Check server';
+ const count=state.store.sessions.filter(row=>row.status==='completed').length;
+ return r.match===false||r.count!==count?'Review history':summary;
+}
+function syncCenterContent(probe){
+ const s=state.store,r=probe.result||{},local=s.sessions.filter(row=>row.status==='completed').length;
+ const deviceOnly=!!window.WorkoutNative&&!window.WorkoutNative.syncEnabled?.();
+ const server=deviceOnly?(window.WorkoutNativeProfile?.demo?'Local demo':syncUiEnabled()?'Not connected':'Sync off'):
+   ({connected:'Connected',unreachable:'Unreachable',account:'Check account',legacy:'Update server',storage:'Connected',error:'Unavailable'})[r.server]||
+   (s.syncing?'Syncing…':probe.busy?'Checking…':'Unknown');
+ const storage=r.storage==='postgresql'?'PostgreSQL · Online':r.storage==='sqlite'?'SQLite · Online':r.server==='storage'?'Unavailable':'Unknown';
+ const backup=r.backup||{},saved=Number.isSafeInteger(backup.saved)&&backup.saved>0?syncTime(backup.saved*1000):null;
+ let copy='Unknown';
+ if(backup.state==='verified'&&saved)copy=`Verified · ${saved}`;
+ if(backup.state==='failed')copy='Backup failed';
+ if(backup.state==='overdue')copy=saved?`Overdue · ${saved}`:'Overdue';
+ const messages=[];
+ if(s.conflict)messages.push('Review the conflict before syncing again.');
+ else if(s.pending)messages.push('Pending changes are only on this device.');
+ if(probe.verify&&probe.busy)messages.push('Checking workout history…');
+ if(r.sqlite==='failed')messages.push('SQLite integrity check failed. Keep this installation and export a backup.');
+ if(r.sqlite==='unknown')messages.push('Could not check SQLite.');
+ if(r.sqlite==='ok')messages.push('SQLite integrity and links passed.');
+ if(r.unique===false)messages.push('A workout ID is missing or duplicated.');
+ if(!s.pending&&!s.conflict&&!s.saveError&&r.unique&&r.sqlite!=='failed'){
+  if(r.match===true)messages.push('Completed workout IDs and versions match.');
+  else if(r.match==null)messages.push('Local workout IDs are unique. Server comparison unavailable.');
+ }
+ if(!s.pending&&!s.conflict&&!s.saveError&&(r.match===false||r.count!=null&&local!==r.count))
+  messages.push('Histories differ. Export a backup before syncing or resolving a conflict.');
+ if(backup.state==='failed'||backup.state==='overdue')messages.push('Export a separate copy and check the backup service.');
+ const detail=(label,value,warn=false)=>`<div><dt>${label}</dt><dd${warn?' class="red"':''}>${esc(String(value))}</dd></div>`;
+ return `<div class="sync-totals">
+  <div><strong>${local}</strong>On this device</div><div><strong>${r.count??'—'}</strong>On server</div>
+ </div><dl>
+ ${detail('Pending changes',s.pending||0)}${detail('Open conflict',s.conflict?'Yes':'None',!!s.conflict)}
+ ${detail('Last successful sync',syncTime(s.lastSyncAt))}
+ ${detail('Server',server)}${detail('Database',storage,r.server==='storage')}
+ ${detail('Server backup',copy,['failed','overdue'].includes(backup.state))}
+ </dl>${messages.length?`<p>${esc(messages.join(' '))}</p>`:''}`;
+}
+// Each result belongs to one opening of the sheet. Ignore late responses
+// after a sync, account change, toggle, navigation or a newer check.
+function syncCenterMarkup(verify=false){
+ const m=state.modal,s=state.store;
+ const remote=!window.WorkoutNative||!!window.WorkoutNative.syncEnabled?.();
+ if(s.syncing)m.syncProbe=null;
+ if(!s.syncing&&(verify||!m.syncProbe||m.syncProbe.remote!==remote)){
+  const probe=m.syncProbe={remote,verify,busy:remote||verify};
+  if(probe.busy)queueMicrotask(async()=>{
+   const current=()=>state.modal===m&&m.section==='data'&&m.syncProbe===probe;
+   if(!current())return;
+   try{probe.result=await store.inspectSync(verify);}
+   catch{probe.result={server:'error'};}
+   probe.busy=false;
+   if(!current())return;
+   const panel=$('[data-sync-center]');
+   if(panel)panel.innerHTML=syncCenterContent(probe);
+   const summary=$('[data-sync-settings-status]');
+   if(summary)summary.textContent=syncCenterStatus();
+   const check=$('[data-action="sync-check"]');
+   if(check)check.disabled=false;
+  });
+ }
+ return syncCenterContent(m.syncProbe||{});
+}
 function appDataMarkup(about=false){
  const s=state.store,native=!!window.WorkoutNative,enabled=syncUiEnabled(),configured=!native||!!window.WorkoutNative.syncConfigured?.();
  const row=(action,label,im,attributes='')=>button(action,`${icon(im)}<span ${action==='check-app-update'?'data-app-update-label':''}>${esc(label)}</span>${icon('chevron')}`,'settings-link',attributes);
  const updateRow=row('check-app-update',appUpdateBusy?'Updating…':'Update App','refresh',appUpdateBusy?'disabled':'');
  const updateStatus=`<p class="sheet-note" data-app-update-status role="status" ${appUpdateMessage?'':'hidden'}>${esc(appUpdateMessage)}</p>`;
  if(about)return `<div class="settings-group">${row('install-help','Add to Home Screen','plus')}${updateRow}${row('repair-app','Repair App','refresh')}${button('privacy-open',`${icon('info')}<span>Privacy & your data</span>${icon('chevron')}`,'settings-link','data-privacy-origin="data"')}</div>${updateStatus}<h3 class="appearance-heading">Versions</h3><div class="settings-group"><p>Workout · ${esc(APP_RELEASE)}</p>${settingsFeatures.filter(([id])=>pluginVersions[id]).map(([id,title])=>`<p>${settingTitle(title)} · ${esc(pluginVersions[id])}</p>`).join('')}</div>`;
- const warning=!s.saveError&&enabled&&s.online?s.error:'';
- return `${s.conflict?`<div class="notice"><strong>This record changed on another device.</strong>${workoutConflict(s)}<p style="margin:8px 0">Choose which version to keep. Export a backup first if you want to retain both.</p><div class="stack">${button('conflict-local','Keep This Phone’s Version','secondary full')}${button('conflict-server','Use Server Version','secondary full')}</div></div>`:''}${native?`<div class="settings-group">${settingToggle('syncEnabled','Sync · Pro',enabled,'Sync workouts with your private server.')}</div>`:''}<p class="sheet-note" data-sync-settings-status role="status">${esc(syncDescription())}</p>${native?`<p class="sheet-note" data-sync-preview-note data-settings-note ${enabled?'':'hidden'}>Connect your personal profile to sync existing workouts and future edits.</p>`:''}<p class="small muted" data-sync-settings-error data-settings-note role="alert" ${warning?'':'hidden'}>${esc(warning||s.error||'')}</p><div class="settings-group">${row('sync-now','Sync Now','refresh',`${enabled?'':'hidden'} ${configured?'':'disabled aria-disabled="true" title="Sync is not connected yet"'}`)}${native&&!window.WorkoutNativeProfile?.demo?row('sync-connect',configured?'Reconnect account':'Connect account','cloud',enabled?'':'hidden'):''}${native&&window.WorkoutNative.hasRecovery?.()?row('sync-recovery','Export pre-sync backup','export'):''}${updateRow}</div>${updateStatus}<h3 class="appearance-heading">Backup & transfer</h3><div class="settings-group">${row('export-data','Export Backup','export')}${row('history-recovery','Deleted workouts','trash')}${row('groups-settings','Groups & goals backup','groups')}${row('settings-section','Import data','sort','data-section="import-export"')}</div><p class="sheet-note" style="margin:20px 0 0">${native?'Workouts save on this phone. Export a backup to keep a separate copy.':'Workouts save on this phone first. Open the app when your private server is reachable to sync. Unsynced entries are only on this device.'}</p>`;
+ const warning=!s.saveError&&enabled&&s.online?s.error:'',center=syncCenterMarkup();
+ return `${s.conflict?`<div class="notice"><strong>This record changed on another device.</strong>${workoutConflict(s)}<p style="margin:8px 0">Choose which version to keep. Export a backup first if you want to retain both.</p><div class="stack">${button('conflict-local','Keep This Phone’s Version','secondary full')}${button('conflict-server','Use Server Version','secondary full')}</div></div>`:''}${native?`<div class="settings-group">${settingToggle('syncEnabled','Sync · Pro',enabled,'Sync workouts with your private server.')}</div>`:''}<div class="sync-heading"><h3>Sync center</h3><span data-sync-settings-status role="status">${esc(syncCenterStatus())}</span></div><section class="sync-center" aria-label="Sync center"><h4>Completed workouts</h4><div data-sync-center aria-live="polite">${center}</div></section>${native?`<p class="sheet-note" data-sync-preview-note data-settings-note ${enabled?'':'hidden'}>Connect your personal profile to sync existing workouts and future edits.</p>`:''}<p class="small muted" data-sync-settings-error data-settings-note role="alert" ${warning?'':'hidden'}>${esc(warning||s.error||'')}</p><div class="settings-group">${row('sync-check','Check integrity','check',s.syncing||state.modal.syncProbe?.verify&&state.modal.syncProbe.busy?'disabled':'')}${row('sync-now','Sync Now','refresh',`${enabled?'':'hidden'} ${configured?'':'disabled aria-disabled="true" title="Sync is not connected yet"'}`)}${native&&!window.WorkoutNativeProfile?.demo?row('sync-connect',configured?'Reconnect account':'Connect account','cloud',enabled?'':'hidden'):''}${native&&window.WorkoutNative.hasRecovery?.()?row('sync-recovery','Export pre-sync backup','export'):''}${updateRow}</div>${updateStatus}<h3 class="appearance-heading">Backup & transfer</h3><div class="settings-group">${row('export-data','Export Backup','export')}${row('history-recovery','Deleted workouts','trash')}${row('groups-settings','Groups & goals backup','groups')}${row('settings-section','Import data','sort','data-section="import-export"')}</div><p class="sheet-note" style="margin:20px 0 0">${native?'Workouts save on this phone. Export a backup to keep a separate copy.':'Workouts save on this phone first. Open the app when your private server is reachable to sync. Unsynced entries are only on this device.'}</p>`;
 }
 function installMarkup(){return `<p class="sheet-note">Open this private address in Safari on your iPhone.</p><ol class="install-steps"><li>Tap Safari’s Share button.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Keep <strong>Open as Web App</strong> enabled, then tap Add.</li><li>Open Workout while connected once so it can save the app and exercise library.</li></ol><p class="sheet-note">After that, logging works offline. Reopen the app when your Mac and Tailscale are reachable to sync.</p>`;}
 function exerciseChoices(name,label,options,selected){
@@ -2341,6 +2416,14 @@ async function doAction(action,el,beforeDismiss){
  case 'exercise-discard':$('#exercise-discard').close();closeModal();break;
  case 'close-modal':await dismissModal(beforeDismiss);break;
  case 'backdrop':if(el===eventTargetBackdrop)await dismissModal();break;
+ case 'sync-check':{
+  const panel=$('[data-sync-center]');
+  if(panel&&!state.store.syncing){
+   $('[data-action="sync-check"]').disabled=true;
+   panel.innerHTML=syncCenterMarkup(true);
+  }
+  break;
+ }
  case 'sync-now':await store.sync();renderModal();toast(state.store?.pending?'Changes are saved on this phone':syncDescription());break;
  case 'export-data':await store.exportData();toast('Backup exported');break;
  case 'apply-app-update':

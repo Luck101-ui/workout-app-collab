@@ -3,7 +3,9 @@ from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime, timedelta, timezone
 from importlib.util import module_from_spec, spec_from_file_location
 from io import StringIO
+import json
 import os
+from server import backup_status
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -44,6 +46,40 @@ class AutomaticBackup(unittest.TestCase):
     def run_day(self, days, **options):
         with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
             return worker.run_once(self.root, {}, self.start + timedelta(days=days), **options)
+
+    def test_status_report_only_exposes_recent_checked_metadata(self):
+        folder = self.root / 'status'
+        folder.mkdir()
+        target = folder / 'backup.json'
+        with patch.dict(os.environ, WORKOUT_BACKUP_STATUS=str(target)):
+            for bad in (None, '{', 'null', '[]', '{"state":"verified"}'):
+                if bad:
+                    target.write_text(bad)
+                self.assertEqual(backup_status(), {'state': 'unknown'})
+            self.run_day(0)
+            archive = worker.status(self.root)
+            worker.publish_status(self.root, target)
+            stamp = int(archive.stat().st_mtime)
+            self.assertEqual(backup_status(), {'state': 'verified', 'saved': stamp})
+            self.assertEqual(set(json.loads(target.read_text())), {'state','saved','checked'})
+            self.assertEqual(list(folder.iterdir()), [target])
+            target.write_text(target.read_text() + ' ' * 1025)
+            self.assertEqual(backup_status(), {'state': 'unknown'})
+            worker.publish_status(self.root, target)
+            self.assertEqual(target.stat().st_mode & 0o777, 0o644)
+            with patch('time.time', return_value=stamp + 46*60):
+                self.assertEqual(backup_status(), {'state': 'unknown'})
+            with patch('time.time', return_value=stamp - 60):
+                self.assertEqual(backup_status(), {'state': 'unknown'})
+            old = stamp - 26*3600
+            os.utime(archive, (old, old))
+            worker.publish_status(self.root, target)
+            self.assertEqual(backup_status(), {'state': 'overdue', 'saved': old})
+            worker.publish_status(self.root, target, failed=True)
+            self.assertEqual(backup_status(), {'state': 'failed'})
+            archive.write_bytes(b'broken')
+            worker.publish_status(self.root, target)
+            self.assertEqual(backup_status(), {'state': 'failed'})
 
     def test_first_run_restart_midnight_and_retention(self):
         manual = self.root / 'workout-manual.dump'

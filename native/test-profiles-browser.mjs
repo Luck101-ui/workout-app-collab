@@ -92,8 +92,12 @@ try{
  await p.reload();await ready(a.id);assert.equal(await p.locator('.onboarding-preview').count(),0);
  assert.deepEqual(await local(),demo);
  console.log('Completed setup and reload');
+ const localReport=await p.evaluate(()=>WorkoutStore.inspectSync(true));
+ assert.equal(localReport.server,'local');
+ assert.equal(localReport.sqlite,'ok');
+ assert.equal(await p.evaluate(()=>WorkoutStore.getState().lastSyncAt),null);
  // Even explicitly enabling sync cannot make a demo contact the owner server/keychain.
- await p.evaluate(async()=>{localStorage.setItem('workout.settings',JSON.stringify({...WorkoutPreferences.get(),syncEnabled:true}));await WorkoutStore.sync();await fetch('/api/sync').catch(()=>{});await WorkoutNative.connect({url:'https://example.com',token:'test'}).catch(()=>{});});assert.equal(calls.http,0);assert.equal(calls.secrets,0);
+ await p.evaluate(async()=>{localStorage.setItem('workout.settings',JSON.stringify({...WorkoutPreferences.get(),syncEnabled:true}));await WorkoutStore.sync();await WorkoutStore.inspectSync(true);await fetch('/api/sync').catch(()=>{});await WorkoutNative.connect({url:'https://example.com',token:'test'}).catch(()=>{});});assert.equal(calls.http,0);assert.equal(calls.secrets,0);
  await openManager();await p.locator('[data-action=native-profile-setup]').click();await p.locator('[data-setup-step=profile]').waitFor();assert.equal(await p.evaluate(()=>WorkoutStore.getState().gyms[0].name),'Demo gym');
  await openManager();failClose=true;await p.locator(`[data-action=native-profile-switch][data-id="owner"]`).click();await p.getByRole('alert').filter({hasText:'Test close failed'}).waitFor();assert.equal(await p.evaluate(()=>WorkoutNativeProfile.id),a.id);assert(!(await p.locator('[data-action=native-profile-create]').isDisabled()));await p.evaluate(async()=>WorkoutStore.save('gym',{id:'post-failure',name:'Still writable',notes:'',archived:false}));
  // Failed metadata storage must keep the original selection and reopened database.
