@@ -59,8 +59,22 @@ const {spawn}=require('node:child_process'),{once}=require('node:events'),{chrom
     }
     assert.equal(requests.filter(u=>u.includes('/axo-search/')).length,savedCount);
     await ctx.setOffline(true);
+    await page.evaluate(()=>{
+      const settings={...JSON.parse(localStorage.getItem('workout.settings')||'{}'),theme:'midnight',scheme:'light',textSize:110};
+      localStorage.setItem('workout.settings',JSON.stringify(settings));
+      WorkoutAppearance.apply(settings);
+    });
     await buttons.first().press('Enter');
     await back.waitFor();
+    const articleLink=active.getByRole('link',{name:'Read the manual entry'});
+    assert.equal(new URL(await articleLink.getAttribute('href')).searchParams.get('theme'),'midnight');
+    await articleLink.click();
+    await page.locator('#entry h1').waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('theme'),'midnight',page.url());
+    assert.equal(await page.locator('#directory').isVisible(),false);
+    assert.deepEqual(await page.evaluate(()=>[document.documentElement.dataset.appearanceTheme,
+      document.documentElement.dataset.colorScheme,getComputedStyle(document.documentElement).fontSize]),['midnight','light','17.6px']);
+    await page.goBack();await enter();
     await page.reload();await enter();
     await back.click();
     assert.deepEqual(await labels(),names);

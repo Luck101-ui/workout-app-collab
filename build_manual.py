@@ -106,7 +106,8 @@ def main():
         if not target.exists() or target.read_text()!=result:raise SystemExit('Manual output has drifted; run build_manual.py')
     else: target.write_text(result)
     if args.website:
-        for name in ['manual-data.js','manual.html','manual-reader.js','manual.css']:
+        for name in ['manual-data.js','manual.html','manual-reader.js','manual.css','appearance.js','typewriter-fonts.css',
+                     'iAWriterQuattroS-Regular.woff2','iAWriterQuattroS-Bold.woff2','iAWriterMonoS-Regular.woff2']:
             src=STATIC/name;dst=args.website/name
             if not src.exists():raise SystemExit(f'Missing reader asset: {src}')
             if args.check:

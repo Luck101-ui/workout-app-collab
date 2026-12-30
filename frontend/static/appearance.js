@@ -38,6 +38,17 @@ function palette(value,systemDark=true){
 let current=defaults;const media=window.matchMedia('(prefers-color-scheme: dark)');
 function apply(value){const previousTheme=document.documentElement.dataset.appearanceTheme;current=normalize(value);const {p,mode,colors,ink,onAccent,soft}=palette(current,media.matches),root=document.documentElement,d=design(p);root.dataset.colorScheme=mode;root.dataset.increaseContrast=String(p.increaseContrast);root.dataset.appearanceTheme=p.theme;root.dataset.themeCollection=themes[p.theme].collection||'original';root.style.colorScheme=mode;['bg','raised','surface','deep','line','text','muted'].forEach((key,i)=>root.style.setProperty('--'+key,colors[i]));const props={...shapes(p),'blue':ink,'blue-soft':soft,'accent-fill':p.accent,'on-accent':onAccent,'green':mode==='dark'?'#2acb70':'#187d45','red':mode==='dark'?'#ff777b':'#b32838','border':colors[4],'theme-radius':d.radius+'px','theme-card-radius':d.cardRadius+'px','theme-mono-font':typewriterFonts.mono,'theme-heading-font':d.headingFont,'theme-heading-weight':d.headingWeight,'theme-heading-tracking':d.headingTracking};for(const [key,value] of Object.entries(props))root.style.setProperty('--'+key,value);root.style.fontFamily=d.bodyFont;root.style.fontSize=p.textSize/100*16+'px';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',colors[0]);if(previousTheme!==p.theme)document.dispatchEvent(new CustomEvent('workout-appearance-changed',{detail:{theme:p.theme,previousTheme}}));}
 media.addEventListener('change',()=>{if(current.scheme==='system')apply(current);});
-window.WorkoutAppearance={defaults,themes,plannedThemes,catalogue,groups,design,shapes,normalize,resolve,palette,contrast,apply};
-try{apply(JSON.parse(localStorage.getItem('workout.settings')||'{}'));}catch{apply(defaults);}
+// Carry only the active visual choices into a separately opened manual.
+function manualURL(base){
+ const url=new URL(base);
+ for(const [key,value] of Object.entries(current))url.searchParams.set(key,String(value));
+ return url.href;
+}
+window.WorkoutAppearance={manualURL,defaults,themes,plannedThemes,catalogue,groups,design,shapes,normalize,resolve,palette,contrast,apply};
+if(document.currentScript?.hasAttribute('data-manual')){
+ const options=new URLSearchParams(location.search);
+ apply({theme:options.get('theme'),scheme:options.get('scheme')||'system',font:options.get('font'),accent:options.get('accent'),textSize:options.get('textSize'),increaseContrast:options.get('increaseContrast')==='true'});
+}else{
+ try{apply(JSON.parse(localStorage.getItem('workout.settings')||'{}'));}catch{apply(defaults);}
+}
 })();

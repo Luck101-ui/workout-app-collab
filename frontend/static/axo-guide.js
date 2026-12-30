@@ -839,7 +839,8 @@
     }
     return results(text,current,hint,hits);
   }
-  const manualURL=new URL('manual.html',document.currentScript.src).href;
+  const manualPage=new URL('manual.html',document.currentScript.src).href;
+  const manualURL=()=>window.WorkoutAppearance?.manualURL?.(manualPage) || manualPage;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function choice(node,value){
     if(value==='home')return button('All help topics',root());
@@ -893,11 +894,11 @@
       if(page.manualSearch||(!page.pro&&!page.entry&&page.options.length===0)){
         const suggestions=page.options.map(option=>topic(option.node.id)?.entry);
         const entries=[...new Set(suggestions)].filter(id=>id&&window.WorkoutManual?.entries.some(entry=>entry.id===id&&entry.listed!==false)).slice(0,3);
-        const link=manualURL+'#search='+encodeURIComponent(turn.prompt)+entries.map(id=>'&entry='+encodeURIComponent(id)).join('');
-        actions+='<a href="'+esc(link)+'" target="_blank" rel="noopener">Search the app manual</a>';
+        const link=manualURL()+'#search='+encodeURIComponent(turn.prompt)+entries.map(id=>'&entry='+encodeURIComponent(id)).join('');
+        actions+='<a href="'+esc(link)+'">Search the app manual</a>';
       }
       if(page.entry && window.WorkoutManual?.entries.some(e=>e.id===page.entry))
-        actions+='<a href="'+esc(manualURL)+'#'+encodeURIComponent(page.entry)+'" target="_blank" rel="noopener">Read the manual entry</a>';
+        actions+='<a href="'+esc(manualURL())+'#'+encodeURIComponent(page.entry)+'">Read the manual entry</a>';
       if(back&&!page.detail)actions+='<nav aria-label="Help navigation">'+control('Back','back')+control('All help topics','home')+'</nav>';
     }
     const backToResults=page?.detail?window.WorkoutUI.button({action:'ask-axo',variant:'text',
@@ -947,10 +948,11 @@
   function play(log){
     const active=log.querySelector('[data-axo-guide]');
     if(!document.activeElement?.matches('textarea,input')){active.tabIndex=-1;active.focus({preventScroll:true});}
+    window.WorkoutMotion.revealGuide(active);
     const start=active.previousElementSibling.getBoundingClientRect().top;
     const bottom=active.getBoundingClientRect().bottom;
     const limit=active.closest('.ask-screen').querySelector('.ask-footer').getBoundingClientRect().top;
-    if(bottom>limit||start<0)window.scrollBy(0,Math.min(start-80,bottom-limit+12));
+    if(bottom>limit||start<0)window.scrollBy({top:Math.min(start-80,bottom-limit+12),behavior:window.WorkoutMotion.reduced()?'instant':'smooth'});
   }
   window.WorkoutAxoGuide={record,turns,transcript,append,play,choice,view,search,results,resultContext,selectResult,replaceResult,resolve,unresolved,semantic,suggestions,fallback,suggestedTurn,currentNode,refresh,root,edition:()=>bank.edition};
 })();

@@ -41,6 +41,7 @@
         "static/anatomy/viewer.css",
         "static/anatomy/viewer.js",
         "static/app.js",
+        "static/appearance.js",
         "static/ask-axo.css",
         "static/ask-axo.js",
         "static/axo-bank.js",
@@ -4389,21 +4390,6 @@
         "static/tracking.js"
       ]
     },
-    "edition": {
-      "definitions": [
-        "static/manual.css"
-      ],
-      "owner": "ui.utility",
-      "references": [
-        "static/axo-bank.js",
-        "static/axo-guide.js",
-        "static/axo-search/engine-v1/search.js",
-        "static/axo-search/engine-v2/search.js",
-        "static/manual-reader.js",
-        "static/manual.css",
-        "static/manual.html"
-      ]
-    },
     "editor": {
       "definitions": [
         "static/accounts.css",
@@ -4647,7 +4633,6 @@
     },
     "empty": {
       "definitions": [
-        "static/manual.css",
         "static/style.css"
       ],
       "owner": "ui.utility",
@@ -4674,8 +4659,6 @@
         "static/index.html",
         "static/library-browser.css",
         "static/library-browser.js",
-        "static/manual-reader.js",
-        "static/manual.css",
         "static/mapping-ui.js",
         "static/needs-model.js",
         "static/needs-widgets.css",
@@ -5510,8 +5493,7 @@
       "owner": "ui.utility",
       "references": [
         "static/manual-reader.js",
-        "static/manual.css",
-        "static/manual.html"
+        "static/manual.css"
       ]
     },
     "failure": {
@@ -6901,7 +6883,6 @@
         "static/groups.css",
         "static/library-browser.css",
         "static/library-browser.js",
-        "static/manual.css",
         "static/motion.css",
         "static/needs-widgets.css",
         "static/nutrition.css",
@@ -8529,55 +8510,6 @@
         "static/style.css"
       ]
     },
-    "index": {
-      "definitions": [
-        "static/manual.css"
-      ],
-      "owner": "ui.utility",
-      "references": [
-        "static/adaptive.js",
-        "static/analytics/core.js",
-        "static/analytics/shared.js",
-        "static/analytics/ui.js",
-        "static/anatomy/focus.js",
-        "static/anatomy/model-data.js",
-        "static/anatomy/prepare-worker.js",
-        "static/anatomy/viewer.js",
-        "static/app.js",
-        "static/axo-guide.js",
-        "static/axo-replies.js",
-        "static/axo-search/engine-v1/search.js",
-        "static/axo-search/engine-v2/search.js",
-        "static/axo-search/minilm-v1/search.js",
-        "static/dashboard-browser.js",
-        "static/dashboard.js",
-        "static/exercise-analytics.js",
-        "static/exercise-identity.js",
-        "static/exercise-records.js",
-        "static/gestures.js",
-        "static/groups-ui.js",
-        "static/library-browser.js",
-        "static/manual-reader.js",
-        "static/manual.css",
-        "static/manual.html",
-        "static/mapping-ui.js",
-        "static/motion.js",
-        "static/nutrition-model.js",
-        "static/planner-ui.js",
-        "static/planner.js",
-        "static/record-book-ui.js",
-        "static/reorder.js",
-        "static/search-keyboard.js",
-        "static/setup.js",
-        "static/sharing.js",
-        "static/split-library.js",
-        "static/store.js",
-        "static/sw.js",
-        "static/train-together.js",
-        "static/weekly-review.js",
-        "static/widget-editor.js"
-      ]
-    },
     "inline-label": {
       "definitions": [
         "static/style.css"
@@ -8605,20 +8537,6 @@
       "references": [
         "static/app.js",
         "static/style.css"
-      ]
-    },
-    "intro": {
-      "definitions": [
-        "static/manual.css"
-      ],
-      "owner": "ui.utility",
-      "references": [
-        "static/app.js",
-        "static/exercise-collections.js",
-        "static/groups-ui.js",
-        "static/manual.css",
-        "static/manual.html",
-        "static/setup-preview.js"
       ]
     },
     "is-active": {
@@ -9061,45 +8979,6 @@
       "references": [
         "static/app.js",
         "static/style.css"
-      ]
-    },
-    "layout": {
-      "definitions": [
-        "static/manual.css"
-      ],
-      "owner": "ui.utility",
-      "references": [
-        "static/anatomy/range-picker.js",
-        "static/anatomy/viewer.css",
-        "static/anatomy/viewer.js",
-        "static/app.js",
-        "static/avatars.js",
-        "static/axo-bank.js",
-        "static/axo-guide.js",
-        "static/axo-replies.js",
-        "static/chat-viewport.js",
-        "static/dashboard-browser.js",
-        "static/dashboard-presets.js",
-        "static/dashboard.js",
-        "static/flourish-model.js",
-        "static/flourish-studio.js",
-        "static/focus-widgets.css",
-        "static/groups-ui.js",
-        "static/library-browser.css",
-        "static/library-browser.js",
-        "static/manual.css",
-        "static/manual.html",
-        "static/motion.css",
-        "static/profile-widgets.js",
-        "static/reorder.js",
-        "static/search-keyboard.js",
-        "static/set-keypad.css",
-        "static/set-keypad.js",
-        "static/setup-application.js",
-        "static/setup-preview.js",
-        "static/style.css",
-        "static/themes.css",
-        "static/widget-editor.js"
       ]
     },
     "letter-heading": {
@@ -9667,6 +9546,7 @@
         "static/app-icons.js",
         "static/app-update.js",
         "static/app.js",
+        "static/appearance.js",
         "static/axo-guide.js",
         "static/axo-manual.js",
         "static/index.html",
@@ -10126,16 +10006,6 @@
       "references": [
         "static/mapping-ui.js",
         "static/style.css"
-      ]
-    },
-    "masthead": {
-      "definitions": [
-        "static/manual.css"
-      ],
-      "owner": "ui.utility",
-      "references": [
-        "static/manual.css",
-        "static/manual.html"
       ]
     },
     "message-compose": {
@@ -10622,7 +10492,6 @@
     },
     "notice": {
       "definitions": [
-        "static/manual.css",
         "static/style.css"
       ],
       "owner": "ui.utility",
@@ -10631,8 +10500,6 @@
         "static/dashboard-browser.js",
         "static/import-ui.js",
         "static/library-browser.js",
-        "static/manual.css",
-        "static/manual.html",
         "static/profile-widgets.js",
         "static/setup.js",
         "static/style.css",
@@ -10859,7 +10726,6 @@
         "static/library-browser.css",
         "static/library-browser.js",
         "static/manual-reader.js",
-        "static/manual.html",
         "static/mapping-ui.js",
         "static/motion.js",
         "static/needs-widgets.js",
@@ -11428,8 +11294,6 @@
         "static/groups-ui.js",
         "static/groups.css",
         "static/library-browser.js",
-        "static/manual-reader.js",
-        "static/manual.html",
         "static/mapping-ui.js",
         "static/mapping.js",
         "static/needs-widgets.js",
@@ -11562,16 +11426,6 @@
         "static/sw.js",
         "static/train-together.js",
         "static/weekly-ui.js"
-      ]
-    },
-    "permalink": {
-      "definitions": [
-        "static/manual.css"
-      ],
-      "owner": "ui.utility",
-      "references": [
-        "static/manual-reader.js",
-        "static/manual.css"
       ]
     },
     "person-avatar": {
@@ -14386,6 +14240,7 @@
         "static/groups-ui.js",
         "static/groups.css",
         "static/index.html",
+        "static/manual-reader.js",
         "static/motion.css",
         "static/motion.js",
         "static/onboarding.js",
@@ -14411,6 +14266,7 @@
         "static/app-icons.js",
         "static/app-update.js",
         "static/app.js",
+        "static/appearance.js",
         "static/ask-axo.css",
         "static/ask-axo.js",
         "static/axo-bank.js",
@@ -14591,7 +14447,6 @@
         "static/groups.js",
         "static/import-ui.js",
         "static/library-browser.js",
-        "static/manual-reader.js",
         "static/mapping-ui.js",
         "static/mapping.js",
         "static/motion.css",
@@ -16223,25 +16078,6 @@
         "static/weekly-ui.js"
       ]
     },
-    "skip": {
-      "definitions": [
-        "static/manual.css"
-      ],
-      "owner": "ui.utility",
-      "references": [
-        "static/adaptive.js",
-        "static/app.js",
-        "static/axo-bank.js",
-        "static/axo-language.js",
-        "static/chat-viewport.js",
-        "static/import-model.js",
-        "static/import-ui.js",
-        "static/manual.css",
-        "static/manual.html",
-        "static/onboarding.js",
-        "static/store.js"
-      ]
-    },
     "small": {
       "definitions": [
         "static/focus-widgets.css",
@@ -16285,6 +16121,8 @@
         "static/import-ui.js",
         "static/library-browser.css",
         "static/library-browser.js",
+        "static/manual-reader.js",
+        "static/manual.css",
         "static/mapping-ui.js",
         "static/motion.js",
         "static/needs-widgets.css",
@@ -17348,7 +17186,6 @@
         "static/groups-ui.js",
         "static/groups.css",
         "static/library-browser.css",
-        "static/manual-reader.js",
         "static/mapping-ui.js",
         "static/mapping.js",
         "static/motion.css",
@@ -19561,6 +19398,7 @@
         "static/app-icons.js",
         "static/app-update.js",
         "static/app.js",
+        "static/appearance.js",
         "static/ask-axo.css",
         "static/ask-axo.js",
         "static/axo-bank.js",
@@ -19664,6 +19502,10 @@
         "manual/navigation.py",
         "static/axo-guide.js",
         "static/axo-manual.js",
+        "static/manual.html",
+        "static/manual-reader.js",
+        "static/manual.css",
+        "static/motion.js",
         "static/ask-axo.css",
         "static/axo-language.js",
         "static/ask-axo.js",
@@ -19678,6 +19520,7 @@
         "tests/test_axo_metric_help_browser.cjs",
         "tests/test_axo_language.cjs",
         "tests/test_axo_manual.cjs",
+        "tests/test_manual_reader_browser.cjs",
         "tests/test_axo_results_browser.cjs",
         "tests/test_navigation_routes_browser.cjs",
         "manual/test_manual.py",
@@ -20186,7 +20029,7 @@
       ]
     },
     "ui.utility": {
-      "classCount": 133,
+      "classCount": 126,
       "classes": [
         "row",
         "stack",
@@ -20223,7 +20066,6 @@
         "static/anatomy/history.js",
         "static/anatomy/horizontal-swipe.js",
         "static/anatomy/metrics.js",
-        "static/anatomy/model-data.js",
         "static/anatomy/muscle-accounting.js",
         "static/anatomy/prepare-worker.js",
         "static/anatomy/range-picker.js",
@@ -20266,7 +20108,6 @@
         "static/exercise-details.js",
         "static/exercise-identity.js",
         "static/exercise-records.js",
-        "static/flourish-model.js",
         "static/flourish-studio.css",
         "static/flourish-studio.js",
         "static/flourishes.js",
@@ -20427,7 +20268,6 @@
   "tokens": {
     "--accent": [
       "static/groups.css",
-      "static/manual.css",
       "static/style.css"
     ],
     "--accent-fill": [
@@ -20478,6 +20318,7 @@
       "static/friend-profile.css",
       "static/groups.css",
       "static/library-browser.css",
+      "static/manual.css",
       "static/motion.css",
       "static/needs-widgets.css",
       "static/nutrition.css",
@@ -20526,6 +20367,7 @@
       "static/friend-profile.css",
       "static/groups.css",
       "static/library-browser.css",
+      "static/manual.css",
       "static/needs-widgets.css",
       "static/onboarding.css",
       "static/planner.css",
@@ -20560,6 +20402,7 @@
       "static/effort.css",
       "static/groups.css",
       "static/library-browser.css",
+      "static/manual.css",
       "static/needs-widgets.css",
       "static/onboarding.css",
       "static/planner.css",
@@ -20607,6 +20450,7 @@
       "static/effort.css",
       "static/groups.css",
       "static/library-browser.css",
+      "static/manual.css",
       "static/needs-widgets.css",
       "static/onboarding.css",
       "static/planner.css",
@@ -20939,9 +20783,6 @@
     "--secondary-text": [
       "static/style.css"
     ],
-    "--selected": [
-      "static/manual.css"
-    ],
     "--set-action-width": [
       "static/gestures.js",
       "static/style.css"
@@ -21018,15 +20859,18 @@
     ],
     "--theme-heading-font": [
       "static/groups.css",
+      "static/manual.css",
       "static/onboarding.css",
       "static/themes.css"
     ],
     "--theme-heading-tracking": [
       "static/groups.css",
+      "static/manual.css",
       "static/onboarding.css",
       "static/themes.css"
     ],
     "--theme-heading-weight": [
+      "static/manual.css",
       "static/onboarding.css",
       "static/themes.css"
     ],

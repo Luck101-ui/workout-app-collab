@@ -110,6 +110,15 @@ function revealChoices(rows){
  const frames=[{opacity:0,visibility:'hidden',translate:'0 5px'},{opacity:1,visibility:'visible',translate:'0 0'}];
  rows.forEach((row,i)=>animate(row,frames,{duration:190,delay:i*step,fill:'backwards',easing:'ease-out'}));
 }
+// Guide text is already complete and selectable. Animate only the new reading blocks.
+function revealGuide(section){
+ if(reduced()||!section?.animate)return;
+ const blocks=section.querySelectorAll(':scope > :not(ol,[data-guide-actions]), :scope > ol > li, :scope > [data-guide-actions] > :not([data-guide-choices],[data-guide-results]), :scope > [data-guide-actions] > :is([data-guide-choices],[data-guide-results]) > *');
+ const stagger=Math.min(55,220/Math.max(1,blocks.length-1));
+ blocks.forEach((block,index)=>animate(block,[
+  {opacity:0.15,translate:'0 6px'},{opacity:1,translate:'0 0'}
+ ],{id:'axo-guide-reveal',duration:260,delay:index*stagger,fill:'backwards',easing:'cubic-bezier(.2,.7,.2,1)'}));
+}
 const clock=()=>performance.now();
 function enter(node,key,channel='screen'){
  if(!node)return;
@@ -480,5 +489,5 @@ window.visualViewport?.addEventListener('resize',scheduleHeader,{passive:true});
 motionQuery?.addEventListener?.('change',applyPreference);
 document.fonts?.ready.then(scheduleHeader);
 try{configure(JSON.parse(localStorage.getItem('workout.settings')||'{}').motion);}catch{configure('system');}
-window.WorkoutMotion=Object.freeze({revealChoices,slideMessage,cancelMessageSlide,changingPage,interruptPageForPopup,navigatePage,releasePageSnapshot,enter,moveMenu,settle,insert,revealWidget,reset,dismiss,cancelDismiss,sheetBusy,bindHeader,configure,reduced,beginTab,moveTab,endTab,holdTab,tabState,tabBusy,cancelTab,completeTab,dashboardEdit,cancelDashboardEdit});
+window.WorkoutMotion=Object.freeze({revealGuide,revealChoices,slideMessage,cancelMessageSlide,changingPage,interruptPageForPopup,navigatePage,releasePageSnapshot,enter,moveMenu,settle,insert,revealWidget,reset,dismiss,cancelDismiss,sheetBusy,bindHeader,configure,reduced,beginTab,moveTab,endTab,holdTab,tabState,tabBusy,cancelTab,completeTab,dashboardEdit,cancelDashboardEdit});
 })();

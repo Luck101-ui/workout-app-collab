@@ -66,8 +66,10 @@ const {chromium}=require('playwright');
     await p.emulateMedia({reducedMotion:'no-preference'});
     await p.getByRole('button',{name:'Browse help topics',exact:true}).click();
     const visibleChoices=()=>p.locator('[data-axo-guide] [data-guide-actions]').evaluate(el=>
-      !el.hidden && [...el.querySelectorAll('button')].every(row=>getComputedStyle(row).visibility==='visible' && +getComputedStyle(row).opacity===1));
+      !el.hidden && [...el.querySelectorAll('button')].every(row=>getComputedStyle(row).visibility==='visible' && !row.hidden));
     assert(await visibleChoices());
+    const animation=await p.locator('[data-axo-guide]').evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.id==='axo-guide-reveal').map(a=>a.effect.getTiming().delay));
+    assert(animation.length>1 && new Set(animation).size>1,'whole guide blocks enter in sequence');
     const promptType=await p.evaluate(()=>{
       const type=el=>[getComputedStyle(el).fontSize,getComputedStyle(el).fontWeight];
       return [type(document.querySelector('[data-guide-prompt]')),type(document.querySelector('.ask-answer span'))];
@@ -90,6 +92,7 @@ const {chromium}=require('playwright');
     await tour.focus();
     await p.keyboard.press('Enter');
     await p.emulateMedia({reducedMotion:'reduce'});
+    await p.waitForFunction(()=>document.documentElement.dataset.reducedMotion==='true');
     const nextStep=p.getByRole('button',{name:'Next · Direct and indirect set equivalents',exact:true});
     await nextStep.waitFor();
     assert(await p.locator('[data-guide-actions]').evaluate(el=>!el.hidden && !el.getAnimations({subtree:true}).length));

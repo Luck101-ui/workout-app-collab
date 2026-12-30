@@ -3,20 +3,31 @@
 'use strict';
 const data=window.WorkoutManual, index=document.getElementById('manual-index'), article=document.getElementById('entry'), search=document.getElementById('manual-search'), category=document.getElementById('manual-category'), count=document.getElementById('manual-count');
 const make=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;};
-if(!data||!Array.isArray(data.entries)){article.replaceChildren(make('h2','Manual unavailable'),make('p','Reload this page to try again. In the app, check for an app update when you have a connection.'));return;}
-// Preserve the signed-in app route when opening a bundled manual.
-if(location.pathname.includes('/releases/')){
- const home=document.querySelector('.home-link');
- try{const previous=new URL(document.referrer);if(previous.origin===location.origin&&!previous.pathname.endsWith('manual.html')){home.href=previous.href;home.textContent='Back to app';home.addEventListener('click',event=>{if(history.length>1&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();history.back();}});}}catch{}
+const directory=document.getElementById('directory'),heading=document.getElementById('directory-title'),back=document.getElementById('manual-back'),home=document.querySelector('.home-link');
+if(!data||!Array.isArray(data.entries)){
+ directory.hidden=true;article.hidden=false;
+ article.append(make('h1','Manual unavailable'),make('p','Reload the manual when you have a connection.'));
+ return;
 }
+let appPath=history.state?.manualAppPath;
+try{
+ const previous=new URL(document.referrer);
+ if(!appPath&&previous.origin===location.origin&&!previous.pathname.endsWith('manual.html')){
+  appPath=previous.pathname+previous.search+(location.pathname.includes('/releases/')?'#axo':'');
+ }
+}catch{}
+if(appPath)home.href=appPath;
+history.replaceState({...history.state,manualAppPath:appPath},'');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 const entries=data.entries.filter(entry=>entry.listed!==false).sort((a,b)=>String(a.title).localeCompare(String(b.title))||a.id.localeCompare(b.id));
 const byId=new Map(data.entries.map(entry=>[entry.id,entry]));
 const groupOf=entry=>entry.category||'General';
 const categories=[...new Set(entries.map(groupOf))].sort((a,b)=>a.localeCompare(b));
 for(const name of categories){const option=make('option',name);option.value=name;category.append(option);}
-document.getElementById('manual-version').textContent='Edition '+data.version;
-document.getElementById('manual-search-form').addEventListener('submit',event=>event.preventDefault());
-let selected='';
+document.getElementById('manual-search-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ search.blur();
+});
 let guideQuery='',guideEntries=[];
 const filler=new Set("a all am an and any are as at be been but by can cant could did do does doesnt dont for from get got had has have here how i id if im in into is isnt it its ive just know like me mine my need no of on or our please should so some than that the their them then there these they this those to too use want was we were what whats when where which while who why will with without would you your".split(' '));
 const genericActions=new Set(['add','change','do','find','get','open','show']);
@@ -68,54 +79,146 @@ function rankedEntries(input){
  }
  return matches.sort((a,b)=>b.priority-a.priority||b.score-a.score).map(row=>row.entry);
 }
-function appendList(title,members){
- const section=make('section'),heading=make('h2',title),list=make('ul');
- for(const entry of members){const item=make('li'),link=make('a',entry.title);link.href='#'+encodeURIComponent(entry.id);link.dataset.entryId=entry.id;if(selected===entry.id)link.setAttribute('aria-current','page');item.append(link);list.append(item);}
- section.append(heading,list);index.append(section);
+const sectionLink=name=>'#section='+encodeURIComponent(name);
+const firstSections=['Getting started','Workout logging','Templates and plans','Exercises'];
+const orderedSections=[...new Set([...firstSections.filter(name=>categories.includes(name)),...categories])];
+const members=new Map(categories.map(name=>[name,entries.filter(entry=>groupOf(entry)===name)]));
+
+function renderList(rows){
+ const list=make('ul');
+ for(const row of rows){
+  const item=make('li'),link=make('a'),label=make('span',row.title);
+  link.href=row.href;
+  if(row.id)link.dataset.entryId=row.id;
+  if(row.category)label.append(make('small',row.category));
+  link.append(label);
+  if(row.count)link.append(make('small',String(row.count)));
+  item.append(link);list.append(item);
+ }
+ index.replaceChildren(list);
 }
 function renderIndex(){
- const query=search.value.trim();
- const visible=query?rankedEntries(query):entries.filter(entry=>!category.value||groupOf(entry)===category.value);
- index.replaceChildren();count.textContent=visible.length+' '+(visible.length===1?'function':'functions');
- if(!visible.length){index.append(make('p','No matching functions. Try a shorter search or choose All sections.','empty'));return;}
- if(query){appendList(category.value||'Search results',visible);return;}
- for(const group of categories){
-  const members=visible.filter(entry=>groupOf(entry)===group);if(!members.length)continue;
-  appendList(group,members);
+ const query=search.value.trim(),section=category.value;
+ heading.textContent=section&&!query?section:'Workout manual';
+ category.hidden=!query;
+ if(!query&&!section){
+  count.textContent='Browse by section';
+  renderList(orderedSections.map(name=>({title:name,href:sectionLink(name),count:members.get(name).length})));
+  return;
+ }
+ const matches=query?rankedEntries(query):members.get(section);
+ count.textContent=matches.length+' '+(query?(matches.length===1?'result':'results'):(matches.length===1?'article':'articles'));
+ if(!matches.length){
+  index.replaceChildren(make('p',section?'Try another term or choose All sections.':'Try a screen, setting or exercise name.'));
+  const browse=make('a','Browse all sections');browse.href='#';index.append(browse);return;
+ }
+ renderList(matches.map(entry=>({id:entry.id,title:entry.title,href:'#'+encodeURIComponent(entry.id),category:query&&!section?groupOf(entry):''})));
+}
+function renderArticle(entry){
+ article.replaceChildren();
+ if(!entry){
+  delete article.dataset.entryId;
+  article.append(make('h1','Article not found'),make('p','Browse the manual to find the current instructions.'));
+  document.title='Article not found — Workout manual';
+  return;
+ }
+ article.dataset.entryId=entry.id;
+ const eyebrow=make('a',groupOf(entry),'eyebrow');
+ eyebrow.href=sectionLink(groupOf(entry));
+ article.append(eyebrow,make('h1',entry.title));
+ if(entry.location){
+  const route=make('p',undefined,'location');
+  route.append(make('strong','Where to find it'),document.createTextNode(entry.location));
+  article.append(route);
+ }
+ const headings=[];
+ for(const [name,body] of entry.sections?.length?entry.sections:[['',entry.body]]){
+  if(name && !(headings.length===0&&name==='Overview')){
+   const title=make('h2',name);
+   title.tabIndex=-1;article.append(title);headings.push(title);
+  }
+  for(const paragraph of String(body||'').split(/\n\s*\n/).filter(Boolean))article.append(make('p',paragraph));
+ }
+ if(headings.length>=3){
+  const select=make('select');
+  select.setAttribute('aria-label','Jump to article section');
+  select.append(make('option','On this page'));
+  for(const title of headings)select.append(make('option',title.textContent));
+  select.addEventListener('change',()=>{
+   const target=headings[select.selectedIndex-1];
+   if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}
+   select.selectedIndex=0;
+  });
+  (article.querySelector('.location')||article.querySelector('h1')).after(select);
+ }
+ document.title=entry.title+' — Workout manual';
+}
+function setBack(label,hash){
+ back.hidden=!label;
+ back.textContent=label;
+ back.setAttribute('href',hash||'#');
+}
+function render(moveFocus=false){
+ const hash=location.hash.slice(1);
+ const searching=hash.startsWith('search='),browsing=hash.startsWith('section=');
+ const reading=!!hash&&!searching&&!browsing;
+ directory.hidden=reading;article.hidden=!reading;
+ if(reading){
+  let id='';try{id=decodeURIComponent(hash);}catch{}
+  const parent=history.state?.manualParent||'';
+  const parentSection=new URLSearchParams(parent.slice(1)).get('section');
+  setBack(parent.startsWith('#search=')?'Search results':parentSection||'Manual',parent);
+  renderArticle(byId.get(id));
+ }else{
+  const params=new URLSearchParams(hash);
+  guideQuery=searching?params.get('search')||'':'';
+  guideEntries=[...new Set(params.getAll('entry'))].filter(id=>byId.has(id)&&byId.get(id).listed!==false).slice(0,3);
+  const section=params.get(searching?'category':'section');
+  category.value=members.has(section)?section:'';
+  if(search.value!==guideQuery)search.value=guideQuery;
+  renderIndex();
+  setBack(browsing||searching?'Manual':'','#');
+  document.title=category.value?category.value+' — Workout manual':'Workout manual';
+ }
+ if(moveFocus){
+  let target=reading?article:heading;
+  const saved=history.state?.manualFocus;
+  if(!reading&&saved)target=Array.from(index.querySelectorAll('a')).find(a=>a.hash===saved)||target;
+  target.focus({preventScroll:true});
+  window.scrollTo(0,history.state?.manualScroll||0);
  }
 }
-function renderEntry(moveFocus=false){
- let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch{}
- if(id==='entry'){if(moveFocus)article.focus();return;}
- const searching=location.hash.startsWith('#search=');
- if(searching){
-   // Split before decoding so punctuation in the original question stays literal.
-   const [question,...candidates]=location.hash.slice('#search='.length).split('&entry=');
-   try{guideQuery=decodeURIComponent(question);}catch{guideQuery='';}
-   guideEntries=[...new Set(candidates)].filter(id=>byId.has(id)&&byId.get(id).listed!==false).slice(0,3);
-   search.value=guideQuery;
-   id='';
-   renderIndex();
- }
- selected=id;
- const entry=byId.get(id);article.replaceChildren();delete article.dataset.entryId;
- if(!id){article.append(make('h2','Choose a function'),make('p','Browse the index or search for a name or action. Each explanation has its own link, so you can bookmark it for later.'));document.title='Workout manual';}
- else if(!entry){article.append(make('h2','Function not found'),make('p','This link does not match an entry in this manual version. Search the index to find the current instructions.'));document.title='Function not found — Workout manual';}
- else{
-  article.dataset.entryId=id;article.append(make('p',groupOf(entry),'eyebrow'),make('h2',entry.title));
-  if(entry.location)article.append(make('p','Find it: '+entry.location,'location'));
-  if(Array.isArray(entry.sections)&&entry.sections.length){for(const [title,body] of entry.sections){if(title)article.append(make('h3',title));for(const paragraph of String(body||'').split(/\n\s*\n/).filter(Boolean))article.append(make('p',paragraph));}}
-  else for(const paragraph of String(entry.body||'').split(/\n\s*\n/).filter(Boolean))article.append(make('p',paragraph));
-  const permanent=make('a','Link to this function','permalink');permanent.href='#'+encodeURIComponent(id);article.append(permanent);
-  document.title=entry.title+' — Workout manual';
- }
- index.querySelectorAll('a[data-entry-id]').forEach(link=>{if(link.dataset.entryId===id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
- if(moveFocus&&!searching){article.focus({preventScroll:true});article.scrollIntoView({block:'start',behavior:'instant'});}
+function updateSearch(keepHints){
+ const query=search.value.trim(),section=category.value;
+ if(!keepHints){guideQuery='';guideEntries=[];}
+ const params=new URLSearchParams();
+ if(query){
+  params.set('search',query);
+  if(section)params.set('category',section);
+  for(const id of guideEntries)params.append('entry',id);
+ }else if(section)params.set('section',section);
+ const url=location.pathname+location.search+(params.size?'#'+params:'');
+ history.replaceState({manualAppPath:appPath},'',url);
+ setBack(query||section?'Manual':'','#');
+ document.title=section?section+' — Workout manual':'Workout manual';
+ renderIndex();
 }
-search.addEventListener('input',()=>{guideQuery='';guideEntries=[];renderIndex();});
-category.addEventListener('change',renderIndex);
-index.addEventListener('click',event=>{const link=event.target.closest('a[data-entry-id]');if(link&&link.dataset.entryId===selected){event.preventDefault();renderEntry(true);}});
-window.addEventListener('hashchange',()=>renderEntry(true));
-renderEntry(false);renderIndex();
-if(location.hash&&selected)requestAnimationFrame(()=>article.scrollIntoView({block:'start',behavior:'instant'}));
+search.addEventListener('input',()=>updateSearch(false));
+category.addEventListener('change',()=>updateSearch(true));
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]');
+ if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ if(link===back&&history.state?.manualParent!==undefined&&link.hash===history.state.manualParent){
+  history.back();return;
+ }
+ const parent=location.hash;
+ history.replaceState({...history.state,manualScroll:window.scrollY,manualFocus:link.hash},'');
+ const state={manualAppPath:appPath};
+ if(link.dataset.entryId)state.manualParent=parent;
+ history.pushState(state,'',link.href);
+ render(true);
+});
+window.addEventListener('hashchange',()=>render(true));
+render();
 })();

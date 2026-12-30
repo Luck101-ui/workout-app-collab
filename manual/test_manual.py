@@ -14,7 +14,8 @@ class ManualPipeline(unittest.TestCase):
         guide={'topics':[{'entry':'action.example','title':'A guide topic','terms':['search alias'],
                           'examples':{'how':['How can I use the example?']}}]}
         (self.root/'manual/axo-catalogue.json').write_text(json.dumps(guide))
-        for name in ['manual.html','manual-reader.js','manual.css']:
+        for name in ['manual.html','manual-reader.js','manual.css','appearance.js','typewriter-fonts.css',
+                     'iAWriterQuattroS-Regular.woff2','iAWriterQuattroS-Bold.woff2','iAWriterMonoS-Regular.woff2']:
             shutil.copyfile(APP/'static'/name,self.root/'static'/name)
         self.entry=self.root/'manual/entries/action.example.md'
         self.entry.write_text('---\nid: "action.example"\ntitle: "Example"\ncategory: "Workouts"\nhelp: true\n---\n# Example\n\nOriginal explanation.\n')

@@ -894,3 +894,11 @@ Widget merging is retired. Existing pairs render as separate cards from the save
 Source tag v409. Core, manual and worker use `20261230-independent-widgets-3`. Optional viewer `20261230-retire-context-viewer-1`, guide contract 2 edition 7, web schema 8 and native schema 6 carry forward. Layout normalization clears the obsolete pairing metadata on save. The change requires no record migration or backend update.
 
 The web suite, UI gates and 54 layout, preset and shell checks passed. Disposable Chrome checks covered offline legacy pairs on both screens, saved presets, review setup, Profile editing and gallery, Dashboard edit controls, Record book and resizing by mouse, touch and keyboard. An upgrade from v408 retained the active set, widget size and both placements, and synced the queued edit. This source checkpoint precedes private web publication. The operations runbook records deployment and backup verification.
+
+## v410 · 30 December 2026 · Guide transitions and the Workout manual
+
+Choosing a Help Search card or opening a ranked result reveals the new heading, paragraphs, steps and actions in sequence. The full text and controls are available throughout the transition. The guide scrolls toward the new content and follows Reduce Motion. Axo opens the bundled manual in the same tab, using the active palette, font, contrast and text size. The reader has separate section, search and article views. Back restores results, keyboard focus and scroll position. Existing article IDs and guide search links continue to work offline.
+
+Source tag v410. Core, manual and worker use `20261230-manual-navigation-2`. Optional viewer `20261230-retire-context-viewer-1`, guide contract 2 edition 7, web schema 8, native schema 6 and the sync API carry forward. A disposable v409 upgrade retained the active set and draft and synced the queued edit.
+
+Validation covers the web suite, UI and manual checks, guide transitions and reduced motion, offline theme handoff, article deep links, back navigation, and 320, 390 and 960 pixel widths. The older appearance browser script stops at a missing Start Workout control in its fixture before exercising appearance. The same failure was reproduced before these changes. The owner operations runbook records private publication and recovery verification. Physical iPhone acceptance is pending.

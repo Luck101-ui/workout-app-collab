@@ -454,11 +454,10 @@
         const start=target.closest('[data-axo-guide]').getBoundingClientRect().top;
         const end=screen.querySelector('.ask-footer').getBoundingClientRect().top;
         const offset=Math.min(Math.max(top,85),Math.max(85,end-180));
-        window.scrollBy(0,start-offset);
-        if(value==='list'){
-          const bottom=target.getBoundingClientRect().bottom;
-          if(bottom>end)window.scrollBy(0,bottom-end+8);
-        }
+        let distance=start-offset;
+        if(value==='list')distance=Math.max(distance,target.getBoundingClientRect().bottom-end+8);
+        window.WorkoutMotion.revealGuide(target.closest('[data-axo-guide]'));
+        window.scrollBy({top:distance,behavior:window.WorkoutMotion.reduced()?'instant':'smooth'});
       }
       return;
     }

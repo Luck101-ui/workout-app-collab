@@ -52,7 +52,7 @@ python3 -B build_manual.py --check --website '/path/to/site/dist'
 
 Change `VERSION` for a new manual edition. Package the generated assets with a new immutable app release using the normal shell release process; never overwrite a published bundle. The app installs the matching manual through Update App and can read it offline. Website readers see the published edition after a reload. Editing a Markdown file alone does not update an installed app or publish the website.
 
-The manual page has search, subject sections, stable function links and the edition label. A direct link ends with an entry ID, for example `manual.html#action.dashboard-edit`. Axo can link directly to an entry from a guide answer.
+The manual opens to a searchable section directory. Opening an article shows a reading view. Back restores the previous list and search. Links from Axo carry the current visual preferences. The standalone reader uses the system colour scheme. A direct link ends with an entry ID, for example `manual.html#action.dashboard-edit`. Axo can link directly to an entry from a guide answer.
 
 ## Audit boundaries and recovery
 

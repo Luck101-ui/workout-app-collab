@@ -7,19 +7,30 @@ const assert=require('node:assert/strict'),{spawn}=require('node:child_process')
   const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:18842/manual.html');
   await page.waitForSelector('#manual-index a');
-  const number=await page.locator('#manual-index a').count();assert(number>100);
-  const first=await page.locator('#manual-index a').first().getAttribute('href');
+  const sections=page.locator('#manual-index [href^="#section="]');
+  const sectionCount=await sections.count();assert(sectionCount>10);
+  await sections.first().click();
+  const first=await page.locator('#manual-index a[data-entry-id]').first().getAttribute('href');
+  await page.locator('#manual-back').click();
+  await page.waitForFunction(()=>!location.hash);
   await page.locator('#manual-search').fill('dashboard');
-  assert(await page.locator('#manual-index a').count()>0);assert(await page.locator('#manual-index a').count()<number);
-  const item=page.locator('#manual-index a').first(),title=await item.textContent(),hash=await item.getAttribute('href');
-  await item.click();await page.waitForFunction(t=>document.querySelector('#entry h2').textContent===t,title);assert.equal(await page.locator('#entry h2').textContent(),title);assert.equal(await page.locator('#entry').evaluate(e=>document.activeElement===e),true);
-  await page.reload();assert.equal(await page.locator('#entry h2').textContent(),title);
-  assert.equal(await page.locator('#manual-index [aria-current=page]').count(),1);
-  const search=page.locator('#manual-search'),results=page.locator('#manual-index a');
+  const item=page.locator('#manual-index [data-entry-id]').first(),id=await item.getAttribute('data-entry-id');
+  const title=await item.locator('span').evaluate(el=>el.firstChild.textContent);
+  await item.click();await page.waitForFunction(t=>document.querySelector('#entry h1')?.textContent===t,title);
+  assert(await page.locator('#entry').evaluate(el=>document.activeElement===el));
+  assert(await page.locator('#directory').isHidden());
+  await page.reload();assert.equal(await page.locator('#entry h1').textContent(),title);
+  await page.locator('#manual-back').click();
+  await page.waitForFunction(()=>document.activeElement?.dataset.entryId);
+  assert.equal(await page.locator('#manual-search').inputValue(),'dashboard');
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.entryId),id);
+  const search=page.locator('#manual-search'),results=page.locator('#manual-index [data-entry-id]');
+  const source=await browser.newPage();
+  await source.goto('http://127.0.0.1:18842/manual.html');
   for(const file of ['ui-contracts.js','ui-components.js','axo-bank.js','axo-manual.js','axo-guide.js']){
-    await page.addScriptTag({url:'/'+file});
+    await source.addScriptTag({url:'/'+file});
   }
-  const manualLink=(question,ids)=>page.evaluate(({question,ids})=>{
+  const manualLink=(question,ids)=>source.evaluate(({question,ids})=>{
     const guide=window.WorkoutAxoGuide,state={};
     guide.record(state,{page:'suggestions',ids},question,'start');
     const holder=document.createElement('div');
@@ -69,19 +80,28 @@ const assert=require('node:assert/strict'),{spawn}=require('node:child_process')
   assert.equal(await page.locator('#manual-index [data-entry-id="action.export-data"]').count(),0);
   await page.locator('#manual-category').selectOption('');
   assert.equal(await results.first().getAttribute('data-entry-id'),'action.export-data');
-  await page.locator('#manual-search').fill('no-match-zzzzzz');assert.equal(await page.locator('#manual-index a').count(),0);assert.match(await page.locator('#manual-count').textContent(),/^0 functions$/);
+  await page.locator('#manual-search').fill('no-match-zzzzzz');assert.equal(await results.count(),0);assert.equal(await page.locator('#manual-count').textContent(),'0 results');
   await page.locator('#manual-search').fill('');
-  assert.equal(await results.count(),number);
-  const categories=await page.locator('#manual-category option').allTextContents();assert(categories.length>1);
-  await page.locator('#manual-category').selectOption({label:categories[1]});assert.equal(await page.locator('#manual-index section').count(),1);
-  await page.goto('http://127.0.0.1:18842/manual.html#missing-function');assert.equal(await page.locator('#entry h2').textContent(),'Function not found');
-  await page.goto('http://127.0.0.1:18842/manual.html#section.exercise-analytics');assert(await page.locator('#entry h3').count()>=4);assert.match(await page.locator('#entry').textContent(),/1 \+ reps\/30/);assert(!(await page.locator('#entry').textContent()).includes('##'));
-  await page.goto('http://127.0.0.1:18842/manual.html'+first);
+  assert.equal(await sections.count(),sectionCount);
+  await sections.first().click();assert(await results.count()>0);
+  await page.goto('http://127.0.0.1:18842/manual.html#missing-function');assert.equal(await page.locator('#entry h1').textContent(),'Article not found');
+  await page.goto('http://127.0.0.1:18842/manual.html#section.exercise-analytics');assert(await page.locator('#entry h2').count()>=3);assert.match(await page.locator('#entry').textContent(),/1 \+ reps\/30/);assert(!(await page.locator('#entry').textContent()).includes('##'));
+  const jump=page.getByLabel('Jump to article section');
+  await jump.selectOption({index:2});
+  assert.equal(await page.evaluate(()=>document.activeElement.tagName),'H2');
+  await page.goto('http://127.0.0.1:18842/manual.html?theme=typewriter&scheme=dark&textSize=120'+first);
+  assert.deepEqual(await page.evaluate(()=>[document.documentElement.dataset.colorScheme,getComputedStyle(document.documentElement).fontSize]),['light','19.2px']);
   for(const width of [320,390,960]){await page.setViewportSize({width,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width);}
   await page.emulateMedia({colorScheme:'dark'});await page.setViewportSize({width:390,height:844});
+  await page.goto('http://127.0.0.1:18842/manual.html?theme=graphite&scheme=dark#action.start-empty');
+  assert(await page.locator('#entry h1').isVisible());
+  assert((await page.locator('#entry h1').boundingBox()).y<200);
   const out=process.env.MANUAL_SCREENSHOT||'/tmp/workout-manual-reader.png';await page.evaluate(()=>window.scrollTo(0,0));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await page.screenshot({path:out,fullPage:true});
   await page.locator('#entry').screenshot({path:out.replace('.png','-entry.png')});
+  await page.locator('#manual-back').click();
+  await page.waitForSelector('#directory:visible');
+  await page.screenshot({path:out.replace('.png','-directory.png')});
   assert.deepEqual(errors,[]);
-  console.log('PASS: '+number+' entries; search, categories, deep links, reload, selected state, focus, unknown links, 320/390/960px and dark mode. Screenshot '+out);
+  console.log('PASS: '+sectionCount+' sections; search, categories, deep links, reload, selected state, focus, unknown links, 320/390/960px and dark mode. Screenshot '+out);
  }finally{await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1});
