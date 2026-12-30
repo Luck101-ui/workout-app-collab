@@ -910,3 +910,11 @@ Suggested questions, completions and replies use plain text actions. The compose
 Source tag v411. Core, worker and manual use `20261230-axo-flat-controls-1`. Guide contract 2 edition 7, viewer `20261230-retire-context-viewer-1`, web schema 8, native schema 6 and sync contracts carry forward. The interface change is CSS only.
 
 The web suite, UI gates, Axo composer, conversation and guide results checks passed. Disposable Chrome checks covered touch and keyboard focus, 320, 390 and 768 pixel widths, both menus and offline draft persistence. Both reported screen states were inspected at phone width. The borderless treatment was verified under Graphite, Performance and Typewriter. A v410 upgrade retained a draft and active set and synced a queued edit. This checkpoint precedes private web publication. The operations runbook records deployment and backup verification.
+
+## v412 · 30 December 2026 · Axo picker selection
+
+Axo mode and data-permission pickers keep bold option titles, regular descriptions and a checkmark on the selected row. A subtle background marks the current choice and a separate highlight follows keyboard focus. Option labels and descriptions stay free of underlines when the picker opens, when navigating with Tab and when returning to the current choice.
+
+Source tag v412. Core, worker and manual use `20261230-axo-picker-highlight-1`. The change is presentation-only. Guide contract 2 edition 7, optional viewer `20261230-retire-context-viewer-1`, web schema 8, native schema 6 and sync APIs carry forward.
+
+The web and UI checks and the composer browser regression passed. Checks covered touch selection, keyboard focus, dismissal and offline mode and sharing preferences. The picker was inspected at phone width, with appearance checks under Graphite, Performance and Typewriter. A disposable v411 upgrade retained the chat draft, active set and queued edit through sync. This checkpoint precedes private web publication. The operations runbook records deployment and backup verification.

@@ -226,12 +226,14 @@ dialog.ask-composer-picker{position:fixed;inset:auto;margin:0;width:18rem;paddin
   gap:8px;min-height:44px;padding:9px 10px;text-align:start;color:var(--text);border-radius:var(--control-radius,10px)}
 .ask-composer-picker .text-button strong,.ask-composer-picker .text-button small{display:block}
 .ask-composer-picker .text-button small,.ask-picker-note,.ask-picker-group{font-size:.8rem;line-height:1.35;color:var(--muted);font-weight:400}
+.ask-composer-picker .text-button[aria-pressed=true]{background:color-mix(in srgb,var(--text) 7%,transparent)}
+.ask-composer-picker .text-button:focus-visible{outline:none;background:var(--blue-soft)}
 .ask-composer-picker .text-button svg{color:var(--blue);flex:none;width:18px;height:18px}
 .ask-picker-note{margin:0 0 7px}
 .ask-picker-group{margin:10px 10px 3px;font-weight:600}
 .ask-composer textarea::placeholder{color:var(--muted);opacity:1}
 /* Keep keyboard focus local to the label or glyph on Axo's flat controls. */
-.ask-screen :is(.ask-prompts,.ask-replies,.ask-completions,.ask-composer,.ask-composer-picker) button:focus-visible,
+.ask-screen :is(.ask-prompts,.ask-replies,.ask-completions,.ask-composer) button:focus-visible,
 .ask-screen .ask-footer > [data-plan=axo]:focus-visible {
   outline:none;text-decoration:underline;text-underline-offset:.2em;
 }

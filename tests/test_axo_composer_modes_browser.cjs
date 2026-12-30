@@ -55,7 +55,21 @@ const { chromium } = require('playwright');
     assert.equal(await selected.locator('svg').count(),1);
     await page.keyboard.press('Tab');
     const focused=menu.locator('button:focus-visible');
-    assert.equal(await focused.evaluate(el=>getComputedStyle(el).textDecorationLine),'underline');
+    const rowStyle=el=>({
+      decoration:getComputedStyle(el).textDecorationLine,
+      background:getComputedStyle(el).backgroundColor,
+      titleWeight:Number(getComputedStyle(el.querySelector('strong')).fontWeight),
+      detailWeight:Number(getComputedStyle(el.querySelector('small')).fontWeight)
+    });
+    const checkedStyle=await selected.evaluate(rowStyle),focusStyle=await focused.evaluate(rowStyle);
+    assert.equal(checkedStyle.decoration,'none');
+    assert.equal(focusStyle.decoration,'none');
+    assert(checkedStyle.titleWeight>checkedStyle.detailWeight);
+    assert.notEqual(checkedStyle.background,'rgba(0, 0, 0, 0)');
+    assert.notEqual(focusStyle.background,checkedStyle.background);
+    await page.keyboard.press('Shift+Tab');
+    assert(await selected.evaluate(el=>el===document.activeElement));
+    assert.equal((await selected.evaluate(rowStyle)).decoration,'none');
     await page.keyboard.press('Escape');
     await flat(mode);
     assert.equal(await mode.evaluate(el=>el===document.activeElement),true);
@@ -64,13 +78,15 @@ const { chromium } = require('playwright');
     await ctx.setOffline(true);
     for(const width of [320,390,768]){
       await page.setViewportSize({width,height:844});
-      const fieldRect=await field.boundingBox();
-      const buttons=await page.locator('.ask-composer-tools button').evaluateAll(nodes=>nodes.map(node=>{
-        const {x,y,width,height}=node.getBoundingClientRect();return {x,y,width,height};
+      const {fieldBottom,buttons}=await page.locator('.ask-composer').evaluate(composer=>({
+        fieldBottom:composer.querySelector('textarea').getBoundingClientRect().bottom,
+        buttons:[...composer.querySelectorAll('.ask-composer-tools button')].map(button=>{
+          const {x,y,width,height}=button.getBoundingClientRect();return {x,y,width,height};
+        })
       }));
       assert.equal(buttons.length,5);
       for(const button of buttons){
-        assert(button.y>=fieldRect.y+fieldRect.height-1);
+        assert(button.y>=fieldBottom-1);
         assert(button.x>=0 && button.x+button.width<=width+1 && button.height>=44);
       }
       await mode.click();
