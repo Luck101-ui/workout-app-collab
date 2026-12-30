@@ -7,4 +7,4 @@ location: "Templates and weekly plans"
 ---
 # Template folder options
 
-Open the available actions for this template folder. Review any rename or removal prompt before applying it.
+Use {{label:folder-menu}} to add a template, rename the folder or move all its templates to My Templates. {{label:ungroup}} takes effect immediately. To move only one workout, open {{label:template-menu}} on its card and choose {{label:edit-template}}.

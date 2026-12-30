@@ -3,8 +3,14 @@ id: "attribute.name.options"
 title: "Poll options"
 category: "Social"
 help: true
-location: "Social → Groups or Friends"
+location: "{{path:poll-options}}"
 ---
 # Poll options
 
-Enter the choices for this group poll using the form’s indicated format, then review the poll before saving.
+The Options field holds two to six different answers. Put each answer on its own line. Details is for extra context about the question.
+
+## How to use it
+
+{{steps:poll-options}}
+
+Check the group audience and tap Post to group when you are ready.

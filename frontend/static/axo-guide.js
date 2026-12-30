@@ -107,7 +107,7 @@
   const root=()=>({page:'home'});
   const button=(label,node)=>({label,node});
   // A named task selected while browsing is more specific than the opening category.
-  const isTask=t=>/^(Add|Arrange|Back up|Change|Choose|Correct|Create|Dictate|Export|Find|Finish|Fix|Get|Import|Keep|Log|Look up|Make|Move|Open|Recover|Restore|Return|Reuse|Send|Set up|Silence|Skip|Start|Substitute|Update)\b/.test(t.title);
+  const isTask=t=>/^(Add|Arrange|Back up|Change|Check|Choose|Clear|Correct|Create|Dictate|Enter|Export|Extend|Find|Finish|Fix|Get|Import|Keep|Log|Look up|Make|Move|Open|Pin|Recover|Remove|Rename|Reorder|Restore|Return|Reuse|Save|Search|Send|Set up|Shorten|Silence|Skip|Start|Stop|Substitute|Switch|Undo|Update|Vote)\b/.test(t.title);
   const browseFacet=(t,branch)=>isTask(t)&&branch==='missing'?'how':branch;
   const {destinations,sections}=window.WorkoutManual.navigation;
   const missingLabels={
@@ -306,14 +306,76 @@
   // A small set of additional tasks can use the manual verbatim. Store stable
   // entry IDs and section headings so a wording change reaches both surfaces.
   const manual=(entry,heading)=>({page:'manual',entry,heading});
-  function appTask(q,current){
+  function appTask(q,current,matches){
     const how=id=>read(id,'how');
     const chat=key=>manual('screen.axo',sections[key]);
     const clarify=(question,...targets)=>({page:'clarify',question,targets});
     const previous=current?.id;
+    const matched=id=>matches.some(t=>t.id===id);
     if(/^(?:show me how|how do i do (?:it|that))$/.test(q)&&topic(current?.help))return how(current.help);
     if(/^(?:what (?:are|is)|explain|whats)? ?(?:a |the )?(?:sets?|reps?|repetitions?)(?: and (?:sets?|reps?|repetitions?))?$/.test(q))
       return manual('attribute.setField','Sets and reps');
+    // Ask which object the person means before giving instructions that change it.
+    const picture=/\b(photo|picture|image|avatar)\b/.test(q);
+    if(picture&&/\b(remove|delete|clear|take .* off|get rid)\b/.test(q)){
+      if(/\b(posts?|workout)\b/.test(q))return manual('action.groups-photo-remove');
+      if(/\b(friend|contact|their)\b/.test(q)||previous==='save-contact'&&!/\bmy (?:own )?profile\b/.test(q))
+        return manual('action.groups-person-photo-remove');
+      if(/\b(profile|avatar|my own)\b/.test(q)||previous==='profile-name')return how('avatar-remove');
+      return clarify('Which picture do you want to remove?',how('avatar-remove'),manual('action.groups-photo-remove'),manual('action.groups-person-photo-remove'));
+    }
+    if(/\b(filters?|filtered)\b/.test(q)&&/\b(clear|undo|reset|remove|default|all|everything)\b/.test(q)){
+      if(/\bcollections?\b/.test(q))return how('clear-collection');
+      if(/\b(exercises?|library|picker|movements?)\b/.test(q))return how('clear-library');
+      if(!/\b(history|dashboard|posts?|feed|group|templates?|presets?)\b/.test(q))
+        return clarify('Which exercise filters do you want to clear?',how('clear-library'),how('clear-collection'));
+    }
+    if(/\b(timers?|countdown|rests?|breaks?)\b/.test(q)&&!/\b(rest of|break down|workout timer)\b/.test(q)){
+      if(matched('rest-audio')||/\b(alarm|chime|alert sound)\b/.test(q))return how('rest-audio');
+      const recurring=/\b(every set|each set|between (?:my )?sets|future sets|default|permanently|always|all sets)\b/.test(q);
+      if(/\b(this|one|a single|a specific|just one) (exercise|lift|movement)\b/.test(q)&&!/\b(current|running|right now)\b/.test(q))
+        return how('rest');
+      if(/\b(turn off|disable|switch off)\b/.test(q)||recurring&&matched('timer-end'))
+        return manual('setting.restTimer');
+      if(recurring||matched('rest'))return how('rest');
+      if(matched('timer-end'))return how('timer-end');
+      if(matched('timer-less'))return how('timer-less');
+      if(matched('timer-more'))return how('timer-more');
+      if(/\b(adjust|change|longer|shorter|increase|reduce)\b/.test(q))
+        return clarify('Which rest time do you want to change?',how('timer-more'),how('timer-less'),how('timer-end'),how('rest'));
+    }
+    if(matched('profile-name')&&/\b(see|visible|shown|displayed|appears|public)\b/.test(q))return read('profile-name','meaning');
+    if(/\bpoll\b/.test(q)){
+      if(/\b(choices|options|answers|possible responses|one per line)\b/.test(q))return how('poll-options');
+      if(/\b(start|create|make|post a|set up|new)\b/.test(q))return how('poll');
+      if(/\b(vote|voting|respond|answer|pick)\b/.test(q))return how('vote');
+    }
+    if(/\b(folder|folders)\b/.test(q)&&!/\b(collection|files?|backup)\b/.test(q)){
+      // Removing a whole folder affects every template. Identify the object first.
+      if(/\b(exercise|movement|lift)\b/.test(q)&&/\b(remove|delete|out of)\b/.test(q))
+        return clarify('What do you want to remove?',how('remove-workout-exercise'),how('move-template'),how('ungroup'));
+      if(/\b(template|routine|saved workout)\b/.test(q)&&/\b(from|out of|into|to|between|in) (?:a |my |one |its |this |that |the |another |different |new )*folders?\b/.test(q)){
+        if(/\bdelete\b/.test(q))return clarify('Do you want to keep this template?',how('move-template'),manual('action.delete-template-prompt'));
+        if(/\b(move|remove|take|put|file|transfer)\b/.test(q))return how('move-template');
+      }
+      if(matched('ungroup'))return how('ungroup');
+      if(matched('folder-rename'))return how('folder-rename');
+      if(matched('new-folder'))return how('new-folder');
+      if(/\b(organise|organize|manage|templates?|routines?)\b/.test(q))
+        return clarify('What do you want to do with the folder?',how('new-folder'),how('folder-rename'),how('ungroup'));
+    }
+    if(matched('preset-undo'))return how('preset-undo');
+    const details=/\b(sets?|reps?|weights?|lifts?|specific|individual|last session)\b/.test(q);
+    if(details&&/\b(find|look up|see|where|view|open|review|check)\b/.test(q)&&
+       /\b(yesterdays?|last (?:week|time|session|workout)|past week|previous week|days ago)\b/.test(q)&&
+       !/\b(edit|wrong|correct|fix|change|add|mistake|typo)\b/.test(q))
+      return read('past-session',intent(q)==='where'?'where':'how');
+    if(matched('collection-file'))return how('collection-file');
+    if(!/\b(add|connect|invite|new|live|now|code)\b/.test(q)){
+      if(/\b(look up|find|search for) (?:a friend|friends|someone)\b/.test(q)&&!/\b(saved|my|list|already|contacts|by name|by their name)\b/.test(q))
+        return clarify('Is this person already in your friends list?',how('friend-search'),manual('action.groups-find-friends'));
+      if(matched('friend-search'))return read('friend-search',intent(q)==='where'?'where':'how');
+    }
     if(/\b(axo|chats?|conversations?)\b/.test(q) || current?.entry==='screen.axo' && /\b(it|one|them)\b/.test(q)){
       if(/\b(bottom bar|hide|unhide|turn off|tabs?)\b/.test(q))return chat('show-axo');
       if(/\b(talk|speak|voice|microphone|dictat\w*)\b/.test(q))return read('dictate',intent(q)==='where'?'where':'how');
@@ -353,8 +415,7 @@
     if(/\btrained\b/.test(q)&&/\b(used|logged|weights?)\b/.test(q))return how('past-session');
     if(/\b(template|routine)\b/.test(q)&&/\b(reusable|turn .* into)\b/.test(q))return how('save-template');
     if(/\b(from|using) (?:a |my )?(?:saved )?template\b/.test(q)&&/\b(train|start)\b/.test(q))return how('choose-template');
-    if(/\b(timer|countdown|rest)\b/.test(q)&&/\b(running|trim|shorten|longer|increase|adjust|extend|add time)\b/.test(q)
-       || previous==='rest' && /\b(break|every set)\b/.test(q))return how('rest');
+    if(previous==='rest' && /\b(break|every set)\b/.test(q))return how('rest');
     if(/\b(kg|lbs?|kilograms?|pounds?)\b/.test(q)&&/\b(stop entering|switch|instead|change units)\b/.test(q))return read('measurement-units',intent(q)==='where'?'where':'how');
     if(/\b(exercise|movement|lift)\b/.test(q)&&/\b(rename|change .*called|change .*name)\b/.test(q))return how('exercise-name');
     if(/\b(exercise|movement|lift)\b/.test(q)&&/\b(my own|custom|not listed|not in the list)\b/.test(q)&&/\b(make|create|add|missing)\b/.test(q))return how('create-exercise');
@@ -377,9 +438,7 @@
     if(/\beffort\b/.test(q)&&/\b(no logged|no data|no effort|missing|nothing)\b/.test(q))return read('effort','missing');
     if(/\bmuscle\b/.test(q)&&/\bchart\b/.test(q)&&/\b(sets|count|tapping)\b/.test(q))return manual('attribute.basicSetRole');
     if(/\b(direct|indirect)\b/.test(q)&&/\b(sets?|mixed|count)\b/.test(q))return manual('attribute.basicSetRole');
-    if(/\b(photo|picture|image)\b/.test(q)&&/\b(post|workout)\b/.test(q)&&/\b(remove|delete|clear|take .* off)\b/.test(q))return manual('action.groups-photo-remove');
     if(/\b(add|connect|find)\b/.test(q)&&/\b(friends?|someone as a friend)\b/.test(q))return manual('action.groups-find-friends');
-    if(/\bpoll\b/.test(q)&&/\b(start|create|make|options|answers)\b/.test(q))return manual('action.groups-compose','Create a poll');
     if(/\b(new|create|start|set up|make) (?:a |my |our |first |training )*group\b/.test(q))return manual('action.groups-create');
     if(/\b(choose|set|select|change)\b/.test(q)&&/\btraining partner\b/.test(q))return manual('action.share-partner');
     if(/\bfriends?\b/.test(q)&&/\b(training|working out|active)\b/.test(q)&&/\b(now|currently|live)\b/.test(q))return manual('action.share-live-workout');
@@ -387,7 +446,7 @@
     if(/\b(message|send|share)\b/.test(q)&&/\b(templates?|routines?|splits?)\b/.test(q)&&/\b(friend|partner)\b/.test(q))return how('send-template');
     if(previous==='send-template' && /\b(they|friend|recipient)\b/.test(q))return how('receive-template');
     if(/\b(rename|change the name of) (?:it|something|this)\b/.test(q))
-      return clarify('What do you want to rename?',chat('rename-save'),how('exercise-name'));
+      return clarify('What do you want to rename?',chat('rename-save'),how('exercise-name'),how('folder-rename'),how('preset-rename'));
     if(/\b(remove|delete|get rid of) (?:it|something|this)$/.test(q))
       return clarify('What would you like to remove?',manual('section.dashboard','Remove a widget'),how('remove-workout-exercise'),chat('delete-chats'));
     if(/\bshare (?:it|something|this)\b/.test(q))return clarify('What would you like to share?',how('send-template'),how('workout-audience'));
@@ -417,19 +476,27 @@
     }
     const named=bank.topics.find(t=>normalize(t.title)===q);
     if(named)return read(named.id,isTask(named)?'how':'meaning');
-    const route=window.WorkoutAxoLanguage.boundary(q)||appTask(q,current);
-    if(route)return route;
+    const boundary=window.WorkoutAxoLanguage.boundary(q);
+    if(boundary)return boundary;
     const phrase=' '+q+' ';
     const hasCue=cue=>phrase.includes(' '+normalize(cue)+' ');
+    const tasks=bank.topics.filter(t=>t.signals?.every(group=>group.some(hasCue)));
     // A short follow-up can change the subject within a task, e.g. sender to recipient.
     const previous=current?.id?[current.id]:current?.ids||[];
     const followups=previous.flatMap(id=>topic(id)?.followups||[])
       .filter(rule=>rule.cues.some(hasCue));
-    if(followups.length===1)return read(followups[0].id,followups[0].facet);
-    // Require evidence for each part of the task before overriding a broad field name.
-    const tasks=bank.topics.filter(t=>t.signals?.every(group=>group.some(hasCue)));
+    const follow=followups.length===1&&followups[0];
+    // A named new subject takes priority over a cue inherited from another task.
+    const specific=/\b(templates?|folders?|presets?|workouts?|exercises?|poll|group|chat|profile|timer|collection|settings|widget|dashboard)\b/.test(q);
+    const sameFolder=follow?.id==='ungroup'&&/\bkeep (?:the |my )?templates\b/.test(q);
+    if(follow&&!tasks.length&&(!specific||sameFolder))return read(follow.id,follow.facet);
+    const route=appTask(q,current,tasks);
+    if(route)return route;
     const facet=intent(q);
-    if(tasks.length===1)return read(tasks[0].id,facet);
+    if(tasks.length===1){
+      const t=tasks[0];
+      return read(t.id,facet==='meaning'&&isTask(t)&&!/^what\b/.test(q)?'how':facet);
+    }
     if(tasks.length>1)return {page:'search',ids:tasks.map(t=>t.id),facet};
     let best=0, ids=[];
     for(const t of bank.topics){

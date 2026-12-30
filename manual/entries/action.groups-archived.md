@@ -3,8 +3,12 @@ id: "action.groups-archived"
 title: "Show archived groups"
 category: "Social"
 help: false
-location: "Social → Groups or Friends"
+location: "{{path:archived-groups}}"
 ---
 # Show archived groups
 
-Switch between active and archived groups stored on this device.
+Archived groups lists groups moved out of your active list on this device. Opening the list does not restore them.
+
+## How to use it
+
+{{steps:archived-groups}} Tap Back to active groups to return.

@@ -82,7 +82,7 @@
     const prescription=/\b(what to train|workout for (?:me|today)|train (?:my|for)|how many (?:reps|sets) (?:for|to)|what weight (?:for|to)|how much (?:to|should i) lift|plan for me)\b/.test(q);
     const optimization=/\b(best|ideal|optimal|better|enough|too much|too many)\b/.test(q) &&
       /\b(reps?|sets?|rir|rpe|workouts?|exercises?|hypertrophy|training|protein|diet|routine)\b/.test(q);
-    const command=/^(?:(?:can|could|would|will) you |please |axo )*(?:make|write|build|plan|design|create|change|choose|pick|update|adjust|swap|move|reschedule|edit|rearrange|delete|remove|cancel|save|start|log|send|add)\b/.test(q);
+    const command=/^(?:(?:can|could|would|will) you |please |axo )*(?:make|write|build|plan|design|create|change|choose|pick|update|adjust|swap|move|reschedule|edit|rearrange|reorder|rename|unpin|pin|vote|clear|undo|extend|stop|delete|remove|cancel|save|start|log|send|add)\b/.test(q);
     const act=command && (/\b(you|for me|my|me)\b/.test(q) || /^(please|axo) /.test(q));
     const advice=!controls && (personal || !instruction && (prescription || optimization));
     const unavailable=/\b(barcode|watch face|garmin|translate|translation|pdf|email me)\b/.test(q) ||

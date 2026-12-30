@@ -3,7 +3,7 @@ id: "action.groups-person-photo"
 title: "Your contact photo"
 category: "Social"
 help: true
-location: "Social → Groups or Friends"
+location: "{{path:contact-photo}}"
 ---
 # Your contact photo
 

@@ -13,7 +13,16 @@ const leaves=Object.keys(controls).filter(k=>!parents.has(k));
 async function follow(page,key){
   for(const id of route(key)){
     const {selector,label,name}=controls[id];
-    const control=page.locator(selector).filter({visible:true});
+    // Some controls only appear for a running timer, active filter or existing record.
+    if(id==='preset-undo')await page.locator(controls['preset-select'].selector).click();
+    if(id==='clear-library')await page.locator('[data-action=library-toggle-performed]').click();
+    if(id==='clear-collection')await page.locator('[data-search=collection]').fill('Example');
+    if(['timer-more','timer-less','timer-end'].includes(id)){
+      await page.locator('[data-action=timer-open]').click();
+      await page.locator('[data-action=manual-timer][data-seconds="90"]').click();
+    }
+    const matches=page.locator(selector).filter({visible:true});
+    const control=['vote','contact'].includes(id)?matches.filter({hasText:name}):matches;
     await control.waitFor();
     const actual=await control.evaluate(el=>{
       const label=el.labels?.[0]?.cloneNode(true);
@@ -21,6 +30,7 @@ async function follow(page,key){
       return (el.getAttribute('aria-label')||label?.textContent||el.innerText).replace(/\s+/g,' ').trim();
     });
     const expected=(name||label).replace('{label}',label);
+    if(id==='set-seconds')assert.match(await control.locator('xpath=ancestor::section[1]').locator('.set-row.header').innerText(),/Seconds/i);
     if(id==='exercise')assert(actual.startsWith(expected+' '),id+' '+actual);
     else assert.equal(actual,expected,id);
     assert(await control.isEnabled(),id+' disabled');
@@ -75,7 +85,8 @@ async function compare(page){
     page.on('pageerror',err=>errors.push(err.message));
     page.setDefaultTimeout(5000);
     await page.addInitScript(()=>{
-      localStorage.setItem('workout.settings',JSON.stringify({navigationVersion:2,coreDashboard:true,coreAnalytics:true,
+      const record=sessionStorage.getItem('test-record');
+      localStorage.setItem('workout.settings',JSON.stringify({dashboard:record?JSON.parse(record):undefined,navigationVersion:2,coreDashboard:true,coreAnalytics:true,
         templates:true,workspaceStart:'dashboard',theme:'graphite',axoEnabled:true,restTimer:true,advancedSetMeasures:true,warmupEnabled:true,dropEnabled:true,failureEnabled:true,rirEnabled:true,rpeEnabled:true}));
       localStorage.setItem('workout.askAxo.v1',JSON.stringify({threads:[
         {id:'route-chat',time:Date.now(),topic:'guide',name:'Sample chat'}]}));
@@ -86,6 +97,7 @@ async function compare(page){
     };
     await load();
     await page.evaluate(async()=>{
+      await WorkoutStore.save('template',{id:'sample-t',name:'Sample template',folder:'Sample folder',notes:'',archived:false,version:0,exercises:[]});
       await WorkoutStore.save('session',{id:'sample',name:'Sample workout',notes:'',template_id:null,status:'completed',
         started_at:'2026-11-26T08:00:00.000Z',ended_at:'2026-11-26T09:00:00.000Z',version:0,exercises:[
           {id:'sample-ex',exercise_id:'ex-goblet-squat',name:'Goblet Squat',body_part:'Legs',category:'Dumbbell',
@@ -101,6 +113,23 @@ async function compare(page){
     const active=leaves.filter(k=>route(k)[0]==='active');
     for(const key of [...leaves.filter(k=>!active.includes(k)),...active]){
       await load();
+      if(key==='book-remove'){
+        await page.evaluate(()=>{
+          const dashboard={version:1,modules:['start-workout','exercise-watchlist'],starterPresetsVersion:1,focusPresetsVersion:1,
+            widgetSettings:{'exercise-watchlist':{records:[{id:'sample-record',exerciseId:'ex-goblet-squat',measurement:'weight_reps',key:'metric:weight',setups:null}]}}};
+          sessionStorage.setItem('test-record',JSON.stringify(dashboard));
+        });
+        await load();
+        await page.evaluate(()=>sessionStorage.removeItem('test-record'));
+      }
+      if(route(key).includes('social')&&!await page.evaluate(()=>WorkoutGroupsStore.get().friends.length))
+        await page.evaluate(()=>WorkoutGroupsStore.command('demo',{},[]));
+      if(key==='avatar-remove')await page.evaluate(()=>WorkoutProfile.save({...WorkoutProfile.read(),photo:document.createElement('canvas').toDataURL('image/jpeg')}));
+      // Render the local-only settings with a stub. Never open a native database.
+      if(key==='my-profile')await page.evaluate(()=>{
+        const current={id:'demo',name:'Test',demo:true};
+        window.WorkoutNativeProfiles={current,list:()=>[current,{id:'owner',name:'Personal'}]};
+      });
       if(key===active[0]){
         // Create the active-workout fixture only after testing the empty dashboard.
         await page.locator(controls['start-workout'].selector).click();
@@ -112,8 +141,14 @@ async function compare(page){
       }else if(active.includes(key)){
         await page.locator('.workout-dashboard [data-action=resume]').click();
       }
+      if(key==='reorder'||key==='set-seconds'){
+        await page.locator(controls['add-exercises'].selector).click();
+        const exercise=key==='reorder'?'ex-back-extension':'ex-plank';
+        await page.locator(`[data-action=pick-exercise][data-id=${exercise}]`).click();
+        await page.locator('[data-action=add-picked]').click();
+      }
       try{await follow(page,key);}
-      catch(error){errors.push(route(key).join(' → ')+': '+error.message);}
+      catch(error){console.error(key,error.message.slice(0,170));errors.push(route(key).join(' → ')+': '+error.message);}
     }
     assert.deepEqual(errors,[]);
     console.log('PASS',Object.keys(controls).length,'controls,',leaves.length,'paths,',topics.length,'linked topics offline');

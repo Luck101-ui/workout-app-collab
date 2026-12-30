@@ -3,11 +3,11 @@ id: "action.dashboard-preset-manage"
 title: "Dashboard presets"
 category: "Dashboard"
 help: true
-location: "Training \u2192 Edit \u2192 Presets"
+location: "{{path:presets}}"
 ---
 # Dashboard presets
 
-Open Edit in Training, then tap Presets. Compact rows show a layout thumbnail, included widget names, widget count and a checkmarked Current label. Tap a row to switch; Undo restores the previous selection while the layouts remain unchanged.
+Open {{path:presets}}. Compact rows show a layout thumbnail, included widget names, widget count and a checkmarked Current label. Tap a row to switch; Undo restores the previous selection while the layouts remain unchanged.
 
 The category picker includes All categories and populated focus groups. All four Strength combinations remain under Strength; personal layouts, copies and general starters belong to Custom. The library opens in the current preset’s category. Search appears for more than six saved presets and matches preset names, included widgets and related words within the selected category. Show all presets clears an empty-result search and filter. Browsing and previewing do not change the dashboard.
 

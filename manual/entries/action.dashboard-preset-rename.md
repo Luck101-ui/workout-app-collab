@@ -3,10 +3,12 @@ id: "action.dashboard-preset-rename"
 title: "Rename dashboard preset"
 category: "Dashboard"
 help: true
-location: "Training → Edit → Presets"
+location: "{{path:preset-rename}}"
 ---
 # Rename dashboard preset
 
-Open the preset’s … options, then choose Rename.
+Rename changes a saved layout’s name without switching dashboards or changing its widgets.
 
-Use Rename on the row you want to change. That preset does not need to be current. Enter a unique name of 1–60 characters and choose Save name. The current dashboard, widgets and settings stay the same. Back or Cancel returns to the list without saving.
+## How to use it
+
+{{steps:preset-rename}} Enter a unique name of 1–60 characters and choose Save name. Back or Cancel leaves it unchanged.

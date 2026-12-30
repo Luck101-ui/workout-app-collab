@@ -197,15 +197,15 @@
   "templates": {
     "label": "Templates",
     "selector": "[data-action=training-view][data-view=templates]",
-    "parent": "switch",
-    "requires": "For repeating plans, enable Templates and show Weekly plans on the Templates page."
+    "parent": "switch"
   },
   "weekly": {
     "label": "Add weekly plan",
     "selector": "[data-action=weekly-add]",
     "parent": "templates",
     "step": "Tap the plus beside Weekly plans ({label}).",
-    "join": "next"
+    "join": "next",
+    "requires": "For repeating plans, enable Templates and show Weekly plans on the Templates page."
   },
   "new-plan": {
     "label": "Create your own",
@@ -432,5 +432,334 @@
     "parent": "set-options",
     "name": "{label}: Not set, set 1",
     "requires": "Enable {{label:advanced-enabled}} in {{parent:advanced-enabled}}."
+  },
+  "timer-more": {
+    "label": "+15s",
+    "selector": ".rest-banner [data-action=timer-plus]",
+    "parent": "active",
+    "step": "On the countdown bar, tap {label} once for each extra 15 seconds.",
+    "requires": "A countdown must be running. Enable {{path:timer-enabled}} to use rest timers."
+  },
+  "timer-end": {
+    "label": "Stop rest timer",
+    "selector": ".rest-banner [data-action=timer-stop]",
+    "parent": "active",
+    "step": "Tap the × at the right of the countdown bar ({label}).",
+    "requires": "A countdown must be running."
+  },
+  "workout-edit": {
+    "label": "Edit",
+    "selector": ".editor [data-action=editor-options]",
+    "parent": "active",
+    "step": "Tap {label} beside the workout title.",
+    "name": "Workout options"
+  },
+  "reorder": {
+    "label": "Reorder exercises",
+    "selector": "[data-action=reorder-exercises]",
+    "parent": "workout-edit",
+    "step": "Choose {label} to reveal the drag handles.",
+    "requires": "The editable workout needs at least two exercises."
+  },
+  "presets": {
+    "label": "Presets",
+    "selector": "#dashboard-preset-controls [data-action=dashboard-preset-manage]",
+    "parent": "dashboard-edit"
+  },
+  "preset-menu": {
+    "label": "preset options",
+    "selector": "[data-action=dashboard-preset-options][aria-label=\"Options for My dashboard\"]",
+    "parent": "presets",
+    "step": "Open the three dots beside the layout you want to change ({label}).",
+    "name": "Options for My dashboard"
+  },
+  "preset-rename": {
+    "label": "Rename",
+    "selector": "[data-action=dashboard-preset-rename]",
+    "parent": "preset-menu",
+    "name": "Rename My dashboard"
+  },
+  "preset-select": {
+    "label": "saved layout",
+    "selector": "[data-action=dashboard-preset-select][aria-label=\"Use Beginner\"]",
+    "parent": "presets",
+    "step": "Tap a {label} to switch to it. Look for Current on its row.",
+    "name": "Use Beginner"
+  },
+  "preset-undo": {
+    "label": "Undo",
+    "selector": "[data-action=dashboard-preset-undo]",
+    "parent": "presets",
+    "step": "After a switch, tap {label} at the bottom before closing the library.",
+    "name": "Undo preset switch",
+    "requires": "If you have just switched and the preset list is still open, go straight to Undo."
+  },
+  "book": {
+    "label": "Record book settings",
+    "selector": "[aria-label=\"Record book settings\"]",
+    "parent": "dashboard",
+    "step": "Open {label} on the Record book widget.",
+    "requires": "The dashboard needs a Record book widget with a saved entry."
+  },
+  "book-remove": {
+    "label": "Remove",
+    "selector": "[data-needs-action=record-remove]",
+    "parent": "book",
+    "step": "Tap {label} beside the entry you want to take off the widget.",
+    "name": "Remove record 1: Goblet Squat (Dumbbell)"
+  },
+  "new-folder": {
+    "label": "New folder",
+    "selector": "[data-action=new-folder]",
+    "parent": "templates",
+    "step": "Tap the folder icon beside My Templates ({label})."
+  },
+  "folder-menu": {
+    "label": "Folder options",
+    "selector": "[data-action=folder-options]",
+    "parent": "templates",
+    "step": "Open the three dots beside the folder name ({label})."
+  },
+  "folder-rename": {
+    "label": "Rename Folder",
+    "selector": "[data-action=rename-folder]",
+    "parent": "folder-menu"
+  },
+  "ungroup": {
+    "label": "Move Templates to My Templates",
+    "selector": "[data-action=ungroup-folder]",
+    "parent": "folder-menu",
+    "step": "Choose {label}. This moves all the templates immediately and removes the empty grouping."
+  },
+  "template-menu": {
+    "label": "Template options",
+    "selector": "[data-action=template-options]",
+    "parent": "templates",
+    "step": "Open the three dots on the saved template card ({label})."
+  },
+  "pin-template": {
+    "label": "Pin Template",
+    "selector": "[data-action=pin-template]",
+    "parent": "template-menu",
+    "step": "Choose {label}. To reverse it, reopen the same menu and choose Unpin Template."
+  },
+  "exercise-views": {
+    "label": "Exercises view",
+    "selector": "[data-exercises-trigger=large]",
+    "parent": "exercises",
+    "step": "Tap the title at the top to switch {label}.",
+    "name": "Exercises — switch {label}",
+    "join": "next"
+  },
+  "collections": {
+    "label": "Exercise Collections",
+    "selector": "[data-action=exercises-view][data-view=collections]",
+    "parent": "exercise-views"
+  },
+  "collection-card": {
+    "label": "collection",
+    "selector": "[data-action=exercise-collection][data-id=calisthenics] strong",
+    "parent": "collections",
+    "step": "Open the {label} you filtered.",
+    "name": "Calisthenics"
+  },
+  "clear-collection": {
+    "label": "Clear collection filters",
+    "selector": "[data-action=collection-clear]",
+    "parent": "collection-card",
+    "step": "Tap {label} beside the results count."
+  },
+  "collection-file": {
+    "label": "Restore collections from backup",
+    "selector": "[data-action=collection-restore]",
+    "parent": "collections",
+    "step": "Below the collection cards, tap {label}.",
+    "requires": "On the original device, create a Workout JSON file with {{path:backup}}."
+  },
+  "library": {
+    "label": "Exercise Library",
+    "selector": "[data-action=exercises-view][data-view=library]",
+    "parent": "exercise-views"
+  },
+  "filter-library": {
+    "label": "Filter exercises",
+    "selector": "[data-action=library-filters][aria-controls=library-inline-filters]",
+    "parent": "library",
+    "step": "Tap the filter icon beside Search exercises ({label}).",
+    "join": "next"
+  },
+  "clear-library": {
+    "label": "Clear filters",
+    "selector": "[data-action=library-clear-filters]",
+    "parent": "filter-library"
+  },
+  "settings-search": {
+    "label": "Search settings",
+    "selector": "#settings-search",
+    "parent": "settings",
+    "step": "At the top, enter a feature or control name in {label}."
+  },
+  "local-profiles": {
+    "label": "Demo profiles",
+    "selector": "[data-section=demo-profiles]",
+    "parent": "settings",
+    "step": "Under Developer, open {label}.",
+    "requires": "These instructions apply to Workout Local on the device with the demo open."
+  },
+  "my-profile": {
+    "label": "Return to my profile",
+    "selector": "[data-action=native-profile-switch]",
+    "parent": "local-profiles",
+    "step": "Choose {label} on your personal profile and wait for the app to reopen."
+  },
+  "profile": {
+    "label": "Profile",
+    "selector": "#app [data-action=profile-open]",
+    "step": "Tap the person icon beside Settings to open {label}.",
+    "join": "next"
+  },
+  "profile-edit": {
+    "label": "Edit profile",
+    "selector": "[data-action=profile-edit]",
+    "parent": "profile",
+    "step": "Tap the pencil ({label})."
+  },
+  "profile-name": {
+    "label": "Profile name",
+    "selector": "#profile-name-input",
+    "parent": "profile-edit",
+    "step": "Check or change {label} at the top, then tap Done."
+  },
+  "profile-avatar": {
+    "label": "Change profile avatar",
+    "selector": "[data-action=profile-avatar-open]",
+    "parent": "profile",
+    "step": "Tap your picture ({label})."
+  },
+  "avatar-remove": {
+    "label": "Remove photo",
+    "selector": "[data-action=profile-avatar-remove]",
+    "parent": "profile-avatar",
+    "step": "Choose {label} to return to your character.",
+    "requires": "This option appears when your profile has a photo."
+  },
+  "social": {
+    "label": "Social",
+    "selector": ".bottom-nav [data-tab=groups]",
+    "step": "Open {label}.",
+    "join": "next"
+  },
+  "friends": {
+    "label": "Friends",
+    "selector": "[data-action=groups-section][data-view=friends]",
+    "parent": "social"
+  },
+  "friend-search": {
+    "label": "Search friends",
+    "selector": "[data-friends-search]",
+    "parent": "friends",
+    "step": "Under All friends, type part of the displayed name in {label}.",
+    "requires": "You need at least one saved friend."
+  },
+  "contact": {
+    "label": "saved friend",
+    "selector": ".friend-open[data-contact=true] .friend-identity strong",
+    "parent": "friends",
+    "step": "Tap the {label} to open their profile.",
+    "name": "Amara"
+  },
+  "contact-photo": {
+    "label": "contact photo",
+    "selector": "[data-action=groups-person-photo]",
+    "parent": "contact",
+    "step": "Tap their {label} to see the image choices.",
+    "name": "Choose a photo for Amara"
+  },
+  "save-contact": {
+    "label": "Save photo choice",
+    "selector": "[data-action=groups-person-photo-save]",
+    "parent": "contact-photo",
+    "step": "Choose Upload my image and pick a picture. Check that My image is selected and tap {label}."
+  },
+  "groups": {
+    "label": "Groups",
+    "selector": "[data-action=groups-section][data-view=groups]",
+    "parent": "social"
+  },
+  "archived-groups": {
+    "label": "Archived groups",
+    "selector": "[data-action=groups-archived]",
+    "parent": "groups",
+    "step": "Tap {label} below the group list."
+  },
+  "group": {
+    "label": "group",
+    "selector": "[data-action=groups-open] .group-list-title",
+    "parent": "groups",
+    "step": "Select your {label}.",
+    "name": "2026 Hike Everest"
+  },
+  "vote": {
+    "label": "poll option",
+    "selector": "[data-action=groups-vote][data-option=\"0\"] span",
+    "parent": "group",
+    "step": "Find the poll in the feed and tap a {label}.",
+    "name": "7 am"
+  },
+  "feed-options": {
+    "label": "Feed options",
+    "selector": "[data-action=groups-feed-options]",
+    "parent": "group",
+    "join": "next"
+  },
+  "post": {
+    "label": "Post",
+    "selector": "[data-action=groups-compose]",
+    "parent": "feed-options",
+    "join": "next"
+  },
+  "poll": {
+    "label": "Poll",
+    "selector": "[data-action=groups-compose-kind][data-kind=poll]",
+    "parent": "post"
+  },
+  "poll-options": {
+    "label": "Options",
+    "selector": "textarea[name=options]",
+    "parent": "poll",
+    "step": "Enter the question, then type two to six different answers in {label}, one per line.",
+    "name": "Options (one per line, 2–6)"
+  },
+  "timer-less": {
+    "label": "−15s",
+    "selector": ".rest-banner [data-action=timer-minus]",
+    "parent": "active",
+    "step": "Tap {label} on the running countdown to subtract 15 seconds. Tap again to shorten it further.",
+    "requires": "A countdown must be running."
+  },
+  "edit-template": {
+    "label": "Edit Template",
+    "selector": "[data-action=edit-template]",
+    "parent": "template-menu"
+  },
+  "template-folder": {
+    "label": "Template folder",
+    "selector": "[data-editor-field=folder]",
+    "parent": "edit-template",
+    "step": "In the {label} field under the title, erase the folder name to move just this workout to My Templates. To move it to another folder, enter that folder’s name."
+  },
+  "template-save": {
+    "label": "Save",
+    "selector": "[data-action=save-editor]",
+    "parent": "template-folder",
+    "step": "Tap {label}. Other templates stay where they are."
+  },
+  "set-seconds": {
+    "label": "Seconds",
+    "name": "Plank set 1 duration",
+    "selector": ".editor [data-set-field=duration][aria-label=\"Plank set 1 duration\"]",
+    "parent": "active",
+    "step": "Under the timed exercise, tap {label} in the set row. Enter whole seconds, such as 45 for a 45-second plank, then tap the checkmark to log the set.",
+    "requires": "Use a timed exercise such as Plank. If you see Reps, add the timed version of the exercise using {{label:add-exercises}}."
   }
 }

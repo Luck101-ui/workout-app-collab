@@ -1,6 +1,6 @@
 {
   "contract": 2,
-  "edition": 5,
+  "edition": 6,
   "featured": [
     "rir",
     "effort",
@@ -591,9 +591,7 @@
         "timed set",
         "set duration"
       ],
-      "where": "Active workout → exercise → set row",
-      "how": "Tap the field in the set row, enter the result, and check the set when finished.",
-      "missing": "The exercise tracking type controls which fields appear. Open a workout containing an exercise of the corresponding type.",
+      "missing": "If the row shows Reps, choose a movement that tracks Duration, such as Plank. A custom exercise needs Duration or Distance & duration to show a {{label:set-seconds}} field.",
       "related": [
         "time",
         "duration-record"
@@ -612,7 +610,23 @@
         "missing": [
           "My exercise only lets me enter reps"
         ]
-      }
+      },
+      "signals": [
+        [
+          "plank",
+          "timed movement",
+          "isometric hold",
+          "hold time"
+        ],
+        [
+          "duration",
+          "record",
+          "seconds",
+          "time instead",
+          "length"
+        ]
+      ],
+      "route": "set-seconds"
     },
     {
       "id": "distance",
@@ -1272,7 +1286,18 @@
           "I haven't got any personal bests showing"
         ]
       },
-      "shortAnswer": "The Record book shows up to three chosen exercise records with the result and date."
+      "shortAnswer": "The Record book shows up to three chosen exercise records with the result and date.",
+      "followups": [
+        {
+          "id": "book-remove",
+          "facet": "how",
+          "cues": [
+            "remove an entry",
+            "remove one",
+            "take one off"
+          ]
+        }
+      ]
     },
     {
       "id": "basic-sets",
@@ -1529,7 +1554,8 @@
         "comparable working sets",
         "matched load increase",
         "matched load increases",
-        "previous week"
+        "previous week",
+        "review last week"
       ],
       "missing": "A matched increase needs results in both full weeks with the same exercise, reps, confirmed setup, execution, tempo and effort. Unknown dates or units can exclude imported sets.",
       "related": [],
@@ -1550,7 +1576,25 @@
         ]
       },
       "shortAnswer": "Weekly review compares the last complete Monday–Sunday week with the preceding week. The dates at the top tell you which workouts are included.",
-      "route": "review"
+      "route": "review",
+      "signals": [
+        [
+          "last week",
+          "past week",
+          "previous week",
+          "weekly review"
+        ],
+        [
+          "where",
+          "look over",
+          "find",
+          "open",
+          "view",
+          "see my review",
+          "review screen",
+          "weekly summary"
+        ]
+      ]
     },
     {
       "id": "effort",
@@ -3631,9 +3675,7 @@
       "title": "Restore exercise collections",
       "group": "Data and devices",
       "entry": "action.collection-restore",
-      "contexts": [
-        "attribute.id.collection-file"
-      ],
+      "contexts": [],
       "terms": [
         "restore exercise collections",
         "transfer my exercise collections",
@@ -3641,8 +3683,6 @@
         "restore collections from backup"
       ],
       "shortAnswer": "Restore collections from backup copies personal lists from a Workout device backup. It skips matching collection IDs or names and keeps existing workouts and library exercises.",
-      "where": "Open Exercises → Exercise Collections. Restore collections from backup is below the built-in cards. Make the source file on the original device with {{path:backup}}.",
-      "how": "Choose Restore collections from backup, select the device backup JSON and review the counts. Tap Restore collections to copy the new lists into this profile.",
       "missing": "If there are no new collections, the lists may already exist here. A collection carries exercise references only. Open its card → Edit to see archived or unavailable members.",
       "related": [
         "exercise-collection",
@@ -3662,7 +3702,18 @@
         "missing": [
           "My collections backup skipped a list that was already here"
         ]
-      }
+      },
+      "route": "collection-file",
+      "followups": [
+        {
+          "id": "collection-file",
+          "facet": "how",
+          "cues": [
+            "which file",
+            "pick the file"
+          ]
+        }
+      ]
     },
     {
       "id": "send-template",
@@ -4018,7 +4069,19 @@
           "After restoring my groups my workouts stopped posting automatically"
         ]
       },
-      "route": "groups-settings"
+      "route": "groups-settings",
+      "signals": [
+        [
+          "groups",
+          "goals",
+          "social"
+        ],
+        [
+          "backup",
+          "back up",
+          "restore"
+        ]
+      ]
     },
     {
       "id": "log-offline",
@@ -4189,6 +4252,1673 @@
           "The local app won't take my old phone's backup"
         ]
       }
+    },
+    {
+      "id": "timer-more",
+      "entry": "action.timer-plus",
+      "title": "Extend a running rest timer",
+      "group": "Logging a set",
+      "terms": [
+        "extend rest countdown",
+        "more time on the timer",
+        "extra rest time",
+        "add 15 seconds",
+        "longer break"
+      ],
+      "contexts": [],
+      "missing": "The +15s button only appears during a countdown. For a longer break after every set, change the exercise’s rest interval.",
+      "related": [
+        "timer-end",
+        "rest",
+        "rest-audio",
+        "timer-less"
+      ],
+      "examples": {
+        "meaning": [
+          "Does adding time affect future sets?"
+        ],
+        "where": [
+          "Where is the extra fifteen seconds button?"
+        ],
+        "how": [
+          "My current rest needs another thirty seconds"
+        ],
+        "missing": [
+          "I lost the plus button after the countdown ended"
+        ]
+      },
+      "signals": [
+        [
+          "break",
+          "rest",
+          "resting",
+          "countdown",
+          "timer"
+        ],
+        [
+          "more time",
+          "extra time",
+          "extend",
+          "add time",
+          "another 15",
+          "extra seconds",
+          "too short",
+          "add seconds",
+          "more seconds",
+          "add 15",
+          "add another",
+          "another minute",
+          "another thirty",
+          "add a bit",
+          "add a little",
+          "add some",
+          "extra 15",
+          "longer"
+        ]
+      ],
+      "route": "timer-more",
+      "followups": [
+        {
+          "id": "timer-end",
+          "facet": "how",
+          "cues": [
+            "stop it",
+            "cancel it",
+            "end it",
+            "skip it"
+          ]
+        },
+        {
+          "id": "rest",
+          "facet": "how",
+          "cues": [
+            "for every set",
+            "every time",
+            "permanently",
+            "next sets",
+            "each time",
+            "every set",
+            "for all sets",
+            "after each set"
+          ]
+        },
+        {
+          "id": "rest-audio",
+          "facet": "how",
+          "cues": [
+            "just the sound",
+            "only the beep",
+            "mute it"
+          ]
+        },
+        {
+          "id": "timer-less",
+          "facet": "how",
+          "cues": [
+            "take time off",
+            "reduce it",
+            "trim it",
+            "shorten it"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timer-less",
+      "title": "Shorten a running rest timer",
+      "entry": "action.timer-minus",
+      "group": "Logging a set",
+      "route": "timer-less",
+      "terms": [
+        "shorten countdown",
+        "trim my break",
+        "less time on the timer",
+        "reduce current rest",
+        "subtract 15 seconds"
+      ],
+      "contexts": [],
+      "examples": {
+        "meaning": [
+          "Does minus fifteen change my next break?"
+        ],
+        "where": [
+          "Where is the minus button on the countdown?"
+        ],
+        "how": [
+          "How can I take half a minute off this rest period?"
+        ],
+        "missing": [
+          "I cannot see the minus sign on my countdown"
+        ]
+      },
+      "related": [
+        "timer-more",
+        "timer-end",
+        "rest"
+      ],
+      "signals": [
+        [
+          "timer",
+          "countdown",
+          "rest",
+          "break"
+        ],
+        [
+          "subtract",
+          "less time",
+          "trim",
+          "reduce",
+          "shorten",
+          "take time off",
+          "too much time",
+          "too long",
+          "shorter"
+        ]
+      ],
+      "followups": [
+        {
+          "id": "timer-end",
+          "facet": "how",
+          "cues": [
+            "stop it",
+            "cancel it",
+            "end it",
+            "skip it"
+          ]
+        },
+        {
+          "id": "rest",
+          "facet": "how",
+          "cues": [
+            "for every set",
+            "every time",
+            "permanently",
+            "next sets",
+            "each time",
+            "every set",
+            "for all sets",
+            "after each set"
+          ]
+        },
+        {
+          "id": "rest-audio",
+          "facet": "how",
+          "cues": [
+            "just the sound",
+            "only the beep",
+            "mute it"
+          ]
+        },
+        {
+          "id": "timer-less",
+          "facet": "how",
+          "cues": [
+            "take time off",
+            "reduce it",
+            "trim it",
+            "shorten it"
+          ]
+        }
+      ],
+      "missing": "The minus button appears on the active countdown bar. To change future breaks, edit the interval on the exercise instead."
+    },
+    {
+      "id": "timer-end",
+      "entry": "action.timer-stop",
+      "title": "Stop a running rest timer",
+      "group": "Logging a set",
+      "terms": [
+        "skip rest",
+        "stop rest countdown",
+        "cancel rest timer",
+        "end a break",
+        "dismiss timer"
+      ],
+      "contexts": [],
+      "missing": "The × appears while the countdown runs. To disable future countdowns, turn off {{label:timer-enabled}} in {{parent:timer-enabled}}.",
+      "related": [
+        "timer-more",
+        "rest",
+        "rest-audio"
+      ],
+      "examples": {
+        "meaning": [
+          "Does cancelling a countdown finish my session?"
+        ],
+        "where": [
+          "Where is the close button for a rest period?"
+        ],
+        "how": [
+          "Can I skip what remains of this break?"
+        ],
+        "missing": [
+          "I cannot see the cross on my rest bar"
+        ]
+      },
+      "signals": [
+        [
+          "break",
+          "countdown",
+          "timer",
+          "rest period",
+          "rest",
+          "resting"
+        ],
+        [
+          "end",
+          "skip",
+          "cancel",
+          "stop",
+          "dismiss",
+          "cut short",
+          "finish early"
+        ]
+      ],
+      "route": "timer-end",
+      "followups": [
+        {
+          "id": "timer-more",
+          "facet": "how",
+          "cues": [
+            "extend it",
+            "more time",
+            "longer instead"
+          ]
+        },
+        {
+          "id": "rest",
+          "facet": "how",
+          "cues": [
+            "for every set",
+            "every time",
+            "permanently",
+            "next sets",
+            "each time",
+            "every set",
+            "for all sets",
+            "after each set"
+          ]
+        },
+        {
+          "id": "rest-audio",
+          "facet": "how",
+          "cues": [
+            "just the sound",
+            "only the beep",
+            "mute it"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reorder",
+      "entry": "action.reorder-exercises",
+      "title": "Reorder exercises in a workout",
+      "group": "Workouts and exercises",
+      "terms": [
+        "change exercise order",
+        "reorder lifts",
+        "move an exercise up",
+        "swap exercise order",
+        "rearrange movements"
+      ],
+      "contexts": [],
+      "missing": "Add a second exercise if there is only one. In History, open the workout’s three dots and choose Edit Workout first.",
+      "related": [
+        "add-movement",
+        "edit-history",
+        "swap-movement"
+      ],
+      "examples": {
+        "meaning": [
+          "What happens to my logged sets if I rearrange my lifts?"
+        ],
+        "where": [
+          "Where are the drag handles in my session?"
+        ],
+        "how": [
+          "Can I put the last movement first in this workout?"
+        ],
+        "missing": [
+          "There is no reorder item for my only exercise"
+        ]
+      },
+      "signals": [
+        [
+          "workout",
+          "session",
+          "exercises",
+          "lifts",
+          "movements",
+          "exercise"
+        ],
+        [
+          "ahead of",
+          "move up",
+          "move down",
+          "reorder",
+          "rearrange",
+          "change the order",
+          "put first",
+          "before the other",
+          "move the last",
+          "put before",
+          "change exercise order"
+        ]
+      ],
+      "route": "reorder"
+    },
+    {
+      "id": "clear-collection",
+      "entry": "action.collection-clear",
+      "title": "Clear collection filters",
+      "group": "Workouts and exercises",
+      "terms": [
+        "reset collection search",
+        "clear collection filters",
+        "remove collection filters"
+      ],
+      "contexts": [],
+      "missing": "Clear collection filters appears after you search, filter or change the sort order inside a collection.",
+      "related": [
+        "clear-library",
+        "exercise-collection"
+      ],
+      "examples": {
+        "meaning": [
+          "Does resetting a collection remove any exercises?"
+        ],
+        "where": [
+          "Where is reset in an exercise collection?"
+        ],
+        "how": [
+          "How do I undo my search inside a movement collection?"
+        ],
+        "missing": [
+          "Clear collection filters is hidden"
+        ]
+      },
+      "signals": [
+        [
+          "collection",
+          "collections"
+        ],
+        [
+          "clear",
+          "reset",
+          "default",
+          "undo filters",
+          "see all",
+          "all exercises again",
+          "all movements again"
+        ]
+      ],
+      "route": "clear-collection",
+      "followups": [
+        {
+          "id": "clear-library",
+          "facet": "how",
+          "cues": [
+            "in the library",
+            "in my library"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clear-library",
+      "entry": "action.library-clear-filters",
+      "title": "Clear Exercise Library filters",
+      "group": "Workouts and exercises",
+      "terms": [
+        "reset exercise filters",
+        "clear library filters",
+        "show all movements",
+        "remove exercise filters"
+      ],
+      "contexts": [],
+      "missing": "Clear filters is disabled when no filters are active. If results are still limited, check Search exercises and whether you opened a collection.",
+      "related": [
+        "clear-collection",
+        "add-movement"
+      ],
+      "examples": {
+        "meaning": [
+          "Does clearing exercise filters erase my selections?"
+        ],
+        "where": [
+          "Where do I clear a filter in the exercise picker?"
+        ],
+        "how": [
+          "I need to undo the equipment filter in the library"
+        ],
+        "missing": [
+          "I cleared the filters but still only see one exercise"
+        ]
+      },
+      "signals": [
+        [
+          "library",
+          "exercises",
+          "exercise list",
+          "exercise picker"
+        ],
+        [
+          "clear filters",
+          "reset filters",
+          "clear the filters",
+          "all the movements",
+          "show all",
+          "reset the filters",
+          "filter off",
+          "remove filters",
+          "all exercises again",
+          "remove the filters",
+          "unfilter",
+          "see everything"
+        ]
+      ],
+      "route": "clear-library",
+      "followups": [
+        {
+          "id": "clear-collection",
+          "facet": "how",
+          "cues": [
+            "in a collection",
+            "in my collection"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preset-select",
+      "entry": "action.dashboard-preset-select",
+      "title": "Switch dashboard presets",
+      "group": "Making the app yours",
+      "terms": [
+        "switch layouts",
+        "choose a dashboard preset",
+        "change dashboard preset",
+        "apply saved dashboard"
+      ],
+      "contexts": [],
+      "missing": "Check the category picker and clear any preset search. Use All categories to see layouts from other groups.",
+      "related": [
+        "preset-undo",
+        "preset-rename",
+        "add-widget"
+      ],
+      "examples": {
+        "meaning": [
+          "What changes when I use a different dashboard?"
+        ],
+        "where": [
+          "Where are my saved dashboard layouts?"
+        ],
+        "how": [
+          "Show me how to activate a different preset"
+        ],
+        "missing": [
+          "A dashboard layout is missing from the list"
+        ]
+      },
+      "signals": [
+        [
+          "dashboard",
+          "presets",
+          "preset"
+        ],
+        [
+          "switch",
+          "activate",
+          "apply",
+          "select a different",
+          "choose another"
+        ]
+      ],
+      "route": "preset-select",
+      "followups": [
+        {
+          "id": "preset-undo",
+          "facet": "how",
+          "cues": [
+            "undo that",
+            "go back",
+            "switch back",
+            "undo it",
+            "previous one"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preset-undo",
+      "entry": "action.dashboard-preset-undo",
+      "title": "Undo a dashboard switch",
+      "group": "Making the app yours",
+      "terms": [
+        "undo preset switch",
+        "revert dashboard",
+        "previous dashboard preset",
+        "go back to old layout"
+      ],
+      "contexts": [],
+      "missing": "Undo is temporary. Once you leave the library, choose the former preset from the list. After a bulk change Undo applies to that change instead.",
+      "related": [
+        "preset-select",
+        "preset-rename"
+      ],
+      "examples": {
+        "meaning": [
+          "What does Undo do after choosing a layout?"
+        ],
+        "where": [
+          "Where did the undo button go in Presets?"
+        ],
+        "how": [
+          "Can I restore the layout I had before switching?"
+        ],
+        "missing": [
+          "I edited a widget and undo no longer works"
+        ]
+      },
+      "signals": [
+        [
+          "dashboard",
+          "layout",
+          "preset",
+          "presets"
+        ],
+        [
+          "undo",
+          "revert",
+          "go back",
+          "previous layout",
+          "old layout",
+          "switch back",
+          "previous preset",
+          "undo a switch",
+          "restore my old"
+        ]
+      ],
+      "route": "preset-undo"
+    },
+    {
+      "id": "preset-rename",
+      "entry": "action.dashboard-preset-rename",
+      "title": "Rename a dashboard preset",
+      "group": "Making the app yours",
+      "terms": [
+        "rename layout",
+        "change dashboard name",
+        "rename preset",
+        "change preset title"
+      ],
+      "contexts": [],
+      "missing": "Open the three dots beside a row. Tapping the row itself switches layouts. If the name is taken, enter a different one.",
+      "related": [
+        "preset-select",
+        "preset-undo"
+      ],
+      "examples": {
+        "meaning": [
+          "Will renaming a layout move my widgets?"
+        ],
+        "where": [
+          "Where can I edit a preset title?"
+        ],
+        "how": [
+          "How do I give a dashboard a different name?"
+        ],
+        "missing": [
+          "My preset name was rejected"
+        ]
+      },
+      "signals": [
+        [
+          "dashboard",
+          "preset",
+          "layout"
+        ],
+        [
+          "rename",
+          "renaming",
+          "new name",
+          "fix the name",
+          "edit the name",
+          "change the name",
+          "change its name",
+          "change name",
+          "wrong name",
+          "different name",
+          "called",
+          "change the title"
+        ]
+      ],
+      "route": "preset-rename",
+      "followups": [
+        {
+          "id": "preset-undo",
+          "facet": "how",
+          "cues": [
+            "switch back",
+            "previous layout"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-remove",
+      "entry": "needs.record-remove",
+      "title": "Remove a Record book entry",
+      "group": "Making the app yours",
+      "terms": [
+        "remove a tracked record",
+        "delete record book entry",
+        "clear a record slot",
+        "remove record from widget"
+      ],
+      "contexts": [],
+      "missing": "If the widget is missing, add Record book from the dashboard widget library. To change which performance is shown, use the entry’s edit control instead.",
+      "related": [
+        "record-book",
+        "add-widget"
+      ],
+      "examples": {
+        "meaning": [
+          "Does removing a record delete the training session?"
+        ],
+        "where": [
+          "Where can I take a lift off my Record book?"
+        ],
+        "how": [
+          "How do I stop displaying a tracked record?"
+        ],
+        "missing": [
+          "The record came back after I closed settings"
+        ]
+      },
+      "signals": [
+        [
+          "record book",
+          "tracked record",
+          "records widget",
+          "record widget"
+        ],
+        [
+          "remove",
+          "delete",
+          "clear",
+          "take off",
+          "stop displaying",
+          "untrack"
+        ]
+      ],
+      "route": "book-remove",
+      "followups": [
+        {
+          "id": "book-remove",
+          "facet": "meaning",
+          "cues": [
+            "delete my workouts",
+            "delete my sets",
+            "lose my history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-folder",
+      "entry": "action.new-folder",
+      "title": "Create a template folder",
+      "group": "Templates and plans",
+      "terms": [
+        "make a template folder",
+        "new routine folder",
+        "organise templates into folders"
+      ],
+      "contexts": [],
+      "missing": "Show My Templates on the Templates page. The folder icon is beside that heading. The plus beside Weekly plans opens the plan library instead.",
+      "related": [
+        "folder-rename",
+        "ungroup",
+        "pin-template"
+      ],
+      "examples": {
+        "meaning": [
+          "Can I make a folder without a template?"
+        ],
+        "where": [
+          "Where is the folder icon on Templates?"
+        ],
+        "how": [
+          "How do I create a group for saved routines?"
+        ],
+        "missing": [
+          "My new empty folder did not appear"
+        ]
+      },
+      "signals": [
+        [
+          "folder",
+          "folders"
+        ],
+        [
+          "new folder",
+          "create",
+          "set up",
+          "add a folder",
+          "make a folder",
+          "make a template folder",
+          "make a routine folder",
+          "make a new"
+        ]
+      ],
+      "route": "new-folder",
+      "followups": [
+        {
+          "id": "ungroup",
+          "facet": "how",
+          "cues": [
+            "ungroup",
+            "remove it",
+            "delete it",
+            "get rid of it",
+            "keep the templates",
+            "keep my templates"
+          ]
+        },
+        {
+          "id": "folder-rename",
+          "facet": "how",
+          "cues": [
+            "rename it",
+            "change its name",
+            "change the name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "folder-rename",
+      "entry": "action.rename-folder",
+      "title": "Rename a template folder",
+      "group": "Templates and plans",
+      "terms": [
+        "rename routine folder",
+        "edit template folder name",
+        "change folder title"
+      ],
+      "contexts": [],
+      "missing": "Choose the three dots beside the folder heading. The dots on an individual workout open Template options instead.",
+      "related": [
+        "new-folder",
+        "ungroup"
+      ],
+      "examples": {
+        "meaning": [
+          "Does renaming a folder affect my workout log?"
+        ],
+        "where": [
+          "Where can I change the title of a routine folder?"
+        ],
+        "how": [
+          "I want to give my template folder another name"
+        ],
+        "missing": [
+          "I see Edit Template but no rename folder command"
+        ]
+      },
+      "signals": [
+        [
+          "folder",
+          "folders"
+        ],
+        [
+          "rename",
+          "renaming",
+          "new name",
+          "change the name",
+          "change its name",
+          "another name",
+          "different name",
+          "edit the name",
+          "change name",
+          "fix the name",
+          "wrong name",
+          "change a folder name",
+          "change my folder name"
+        ]
+      ],
+      "route": "folder-rename",
+      "followups": [
+        {
+          "id": "ungroup",
+          "facet": "how",
+          "cues": [
+            "ungroup",
+            "remove it",
+            "delete it",
+            "get rid of it",
+            "keep the templates",
+            "keep my templates"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ungroup",
+      "entry": "action.ungroup-folder",
+      "title": "Remove a folder and keep its templates",
+      "group": "Templates and plans",
+      "terms": [
+        "ungroup templates",
+        "delete a template folder",
+        "remove routine folder",
+        "move templates out of folder"
+      ],
+      "contexts": [],
+      "missing": "Use Folder options on the heading. Delete Template on a workout card affects the individual template.",
+      "related": [
+        "folder-rename",
+        "new-folder",
+        "move-template"
+      ],
+      "examples": {
+        "meaning": [
+          "Will I lose my workouts if I ungroup a folder?"
+        ],
+        "where": [
+          "Where do I move everything out of a folder?"
+        ],
+        "how": [
+          "How do I dissolve a template folder safely?"
+        ],
+        "missing": [
+          "My menu only offers Delete Template"
+        ]
+      },
+      "signals": [
+        [
+          "folder",
+          "folders"
+        ],
+        [
+          "delete",
+          "remove",
+          "ungroup",
+          "dissolve",
+          "get rid",
+          "move out",
+          "take out",
+          "keep the workouts"
+        ]
+      ],
+      "route": "ungroup",
+      "followups": [
+        {
+          "id": "move-template",
+          "facet": "how",
+          "cues": [
+            "just one",
+            "only one",
+            "just this one"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "move-template",
+      "entry": "attribute.name.folder",
+      "title": "Move one template to another folder",
+      "group": "Templates and plans",
+      "terms": [
+        "move one template",
+        "change template folder",
+        "move a saved routine",
+        "take a template out of a folder"
+      ],
+      "contexts": [],
+      "missing": "Open the template card’s menu in My Templates. The folder heading edits the whole folder. A workout inside a weekly plan has no folder field.",
+      "related": [
+        "new-folder",
+        "folder-rename",
+        "ungroup"
+      ],
+      "examples": {
+        "meaning": [
+          "What does the folder field on my routine do?"
+        ],
+        "where": [
+          "Where can I file this saved workout?"
+        ],
+        "how": [
+          "How can I put a single template into a different folder?"
+        ],
+        "missing": [
+          "I cannot see a folder under the template title"
+        ]
+      },
+      "route": "template-save"
+    },
+    {
+      "id": "pin-template",
+      "entry": "action.pin-template",
+      "title": "Pin or unpin a template",
+      "group": "Templates and plans",
+      "terms": [
+        "pin a workout template",
+        "unpin routine",
+        "keep a template first",
+        "pin saved workout"
+      ],
+      "contexts": [],
+      "missing": "Use the three dots on a saved workout card. The menu on a folder heading controls the whole folder. A pinned template offers Unpin Template.",
+      "related": [
+        "choose-template",
+        "new-folder"
+      ],
+      "examples": {
+        "meaning": [
+          "Does pinning change my saved routine?"
+        ],
+        "where": [
+          "Where is the pin button on a template?"
+        ],
+        "how": [
+          "How can I keep a regular workout first in my list?"
+        ],
+        "missing": [
+          "Pin Template has changed to Unpin Template"
+        ]
+      },
+      "signals": [
+        [
+          "routine",
+          "routines",
+          "template",
+          "templates",
+          "saved workout"
+        ],
+        [
+          "pin",
+          "pinned",
+          "unpin",
+          "at the top",
+          "keep first",
+          "first in",
+          "near the top"
+        ]
+      ],
+      "route": "pin-template",
+      "followups": [
+        {
+          "id": "pin-template",
+          "facet": "how",
+          "cues": [
+            "unpin it",
+            "undo that",
+            "undo it"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "friend-search",
+      "entry": "attribute.friendsSearch",
+      "title": "Find a saved friend",
+      "group": "Sharing with friends",
+      "terms": [
+        "search contacts",
+        "find a friend by name",
+        "search friends",
+        "filter friends list",
+        "look up a training buddy"
+      ],
+      "contexts": [],
+      "missing": "If you have no saved friends, use Add friends first. Search friends only checks saved contacts. To connect a new person, use the plus beside All friends.",
+      "related": [
+        "save-contact",
+        "profile-name"
+      ],
+      "examples": {
+        "meaning": [
+          "Does searching my friends also change Training now?"
+        ],
+        "where": [
+          "Where is the box to filter my contacts?"
+        ],
+        "how": [
+          "How can I narrow down the list of people I train with?"
+        ],
+        "missing": [
+          "Why is there no search box on the empty Friends tab?"
+        ]
+      },
+      "signals": [
+        [
+          "friends",
+          "friends list",
+          "contacts",
+          "saved friend",
+          "training buddy",
+          "friend list",
+          "list of friends",
+          "friend directory",
+          "saved contacts",
+          "gym buddy",
+          "friends tab",
+          "list of names",
+          "a friend",
+          "my friend"
+        ],
+        [
+          "look up",
+          "by name",
+          "filter",
+          "search",
+          "find",
+          "type",
+          "narrow",
+          "locate",
+          "look for",
+          "by their name"
+        ]
+      ],
+      "route": "friend-search",
+      "followups": [
+        {
+          "id": "save-contact",
+          "facet": "how",
+          "cues": [
+            "their photo",
+            "their picture",
+            "a picture",
+            "a photo",
+            "their image"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "save-contact",
+      "entry": "action.groups-person-photo-save",
+      "title": "Save a contact photo",
+      "group": "Sharing with friends",
+      "terms": [
+        "friend photo",
+        "contact photo",
+        "picture for a friend",
+        "contact image",
+        "picture of my friend"
+      ],
+      "contexts": [],
+      "missing": "Open a saved friend first. For My image, choose a JPG, PNG or WebP up to 10 MB. Their image is available without an upload.",
+      "related": [
+        "friend-search",
+        "avatar-remove"
+      ],
+      "examples": {
+        "meaning": [
+          "Can my friend see the picture I chose for them?"
+        ],
+        "where": [
+          "Where do I attach a photo to my saved friend?"
+        ],
+        "how": [
+          "How can I use a private image for a contact?"
+        ],
+        "missing": [
+          "My image is greyed out for a friend"
+        ]
+      },
+      "signals": [
+        [
+          "contact",
+          "contacts",
+          "friend",
+          "friends",
+          "buddy",
+          "their profile"
+        ],
+        [
+          "photo",
+          "image",
+          "picture",
+          "avatar"
+        ]
+      ],
+      "route": "save-contact",
+      "followups": [
+        {
+          "id": "save-contact",
+          "facet": "meaning",
+          "cues": [
+            "will they see",
+            "can they see",
+            "is it private",
+            "who sees"
+          ]
+        },
+        {
+          "id": "save-contact",
+          "facet": "how",
+          "cues": [
+            "back to theirs",
+            "their original",
+            "restore their",
+            "change it back"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archived-groups",
+      "entry": "action.groups-archived",
+      "title": "Find archived groups",
+      "group": "Sharing with friends",
+      "terms": [
+        "archived groups",
+        "group archive",
+        "groups archive",
+        "groups we archived"
+      ],
+      "contexts": [],
+      "missing": "Check the current profile and device. If you see Back to active groups, you are already viewing the archive.",
+      "related": [
+        "groups-backup",
+        "vote"
+      ],
+      "examples": {
+        "meaning": [
+          "Is an archived group still saved?"
+        ],
+        "where": [
+          "Where are inactive social groups kept?"
+        ],
+        "how": [
+          "How can I see an archived training group?"
+        ],
+        "missing": [
+          "I cannot find my group in the active list"
+        ]
+      },
+      "signals": [
+        [
+          "group",
+          "groups"
+        ],
+        [
+          "archive",
+          "archived",
+          "inactive groups"
+        ]
+      ],
+      "route": "archived-groups"
+    },
+    {
+      "id": "vote",
+      "entry": "action.groups-vote",
+      "title": "Vote in a group poll",
+      "group": "Sharing with friends",
+      "terms": [
+        "cast a vote",
+        "vote in a poll",
+        "change my vote",
+        "choose a poll answer",
+        "vote again"
+      ],
+      "contexts": [],
+      "missing": "Look for a poll in the group’s feed. Check the filter in Feed options if you only see discussions or workout posts.",
+      "related": [
+        "poll-options",
+        "archived-groups"
+      ],
+      "examples": {
+        "meaning": [
+          "Can I vote more than once in the same poll?"
+        ],
+        "where": [
+          "Where is the control to vote on a poll?"
+        ],
+        "how": [
+          "How do I pick a different answer in a group vote?"
+        ],
+        "missing": [
+          "My group feed is missing the poll"
+        ]
+      },
+      "signals": [
+        [
+          "vote",
+          "voting",
+          "cast my vote",
+          "answer",
+          "respond",
+          "pick an option"
+        ],
+        [
+          "poll",
+          "group vote",
+          "my vote"
+        ]
+      ],
+      "route": "vote",
+      "followups": [
+        {
+          "id": "vote",
+          "facet": "how",
+          "cues": [
+            "change it",
+            "change my mind",
+            "another choice",
+            "different answer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poll-options",
+      "entry": "attribute.name.options",
+      "title": "Enter answers for a group poll",
+      "group": "Sharing with friends",
+      "terms": [
+        "poll choices",
+        "possible answers",
+        "poll options",
+        "add a poll answer"
+      ],
+      "contexts": [],
+      "missing": "Choose Poll in the new post sheet to reveal Options. Empty lines do not count. Answers must differ even when capitalisation is ignored.",
+      "related": [
+        "vote",
+        "archived-groups"
+      ],
+      "examples": {
+        "meaning": [
+          "How many choices can my poll have?"
+        ],
+        "where": [
+          "Where do I type the choices when making a group poll?"
+        ],
+        "how": [
+          "How can I give people three answers to choose from?"
+        ],
+        "missing": [
+          "Why are duplicate poll choices rejected?"
+        ]
+      },
+      "signals": [
+        [
+          "poll",
+          "polls"
+        ],
+        [
+          "choices",
+          "possible answers",
+          "answers",
+          "options",
+          "enter",
+          "add options",
+          "type",
+          "question",
+          "lines",
+          "add answers",
+          "option",
+          "answers go"
+        ]
+      ],
+      "route": "poll-options",
+      "followups": [
+        {
+          "id": "vote",
+          "facet": "how",
+          "cues": [
+            "vote",
+            "respond to it",
+            "pick one",
+            "how do they vote"
+          ]
+        },
+        {
+          "id": "poll-options",
+          "facet": "meaning",
+          "cues": [
+            "how many",
+            "one per line",
+            "how many answers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avatar-remove",
+      "entry": "action.profile-avatar-remove",
+      "title": "Remove your profile photo",
+      "group": "App settings",
+      "terms": [
+        "remove my avatar photo",
+        "clear profile picture",
+        "delete my profile image",
+        "restore my character"
+      ],
+      "contexts": [],
+      "missing": "If a character is already showing, there is no photo to remove. A private picture you chose for a friend is managed from their contact profile.",
+      "related": [
+        "profile-name",
+        "save-contact"
+      ],
+      "examples": {
+        "meaning": [
+          "What replaces my personal profile picture?"
+        ],
+        "where": [
+          "Where is Remove photo on my avatar screen?"
+        ],
+        "how": [
+          "How do I go back to using a character on my profile?"
+        ],
+        "missing": [
+          "I cannot see the remove button beside my avatar"
+        ]
+      },
+      "signals": [
+        [
+          "profile",
+          "avatar",
+          "my picture",
+          "my photo"
+        ],
+        [
+          "picture",
+          "photo",
+          "image",
+          "avatar"
+        ],
+        [
+          "get rid",
+          "remove",
+          "clear",
+          "delete",
+          "take off",
+          "take down",
+          "reset",
+          "back to"
+        ]
+      ],
+      "route": "avatar-remove"
+    },
+    {
+      "id": "profile-name",
+      "entry": "attribute.name.profile_name",
+      "title": "Find or change your profile name",
+      "group": "App settings",
+      "terms": [
+        "display name",
+        "my profile name",
+        "name people see",
+        "edit profile name",
+        "profile nickname"
+      ],
+      "contexts": [],
+      "missing": "Use the pencil on your own profile. A friend’s profile only offers controls for your view of that person.",
+      "related": [
+        "avatar-remove",
+        "friend-search"
+      ],
+      "examples": {
+        "meaning": [
+          "Do groups show my full name or my display name?"
+        ],
+        "where": [
+          "Where is my display name field?"
+        ],
+        "how": [
+          "How do I change the nickname on my profile?"
+        ],
+        "missing": [
+          "I cannot edit the name on a contact profile"
+        ]
+      },
+      "signals": [
+        [
+          "profile",
+          "display name",
+          "shown to friends"
+        ],
+        [
+          "name",
+          "nickname",
+          "called"
+        ]
+      ],
+      "route": "profile-name",
+      "followups": [
+        {
+          "id": "avatar-remove",
+          "facet": "how",
+          "cues": [
+            "remove my picture",
+            "delete my photo"
+          ]
+        }
+      ],
+      "shortAnswer": "{{label:profile-name}} is what appears on your profile and in local group activity. Name, optional is a separate field."
+    },
+    {
+      "id": "settings-search",
+      "entry": "topic.settings-search",
+      "title": "Search Settings",
+      "group": "App settings",
+      "terms": [
+        "settings search",
+        "search for a setting",
+        "find a setting",
+        "settings search bar"
+      ],
+      "contexts": [],
+      "missing": "Return to the main Settings page and scroll to the top. Try a short keyword such as units. The results are sections, so open the match to find its controls.",
+      "related": [
+        "navigation",
+        "measurement-units",
+        "text-size"
+      ],
+      "examples": {
+        "meaning": [
+          "Does the settings search change any preferences?"
+        ],
+        "where": [
+          "Where is the search field in Settings?"
+        ],
+        "how": [
+          "How do I locate a preference without browsing the menu?"
+        ],
+        "missing": [
+          "My search in Settings returned no sections"
+        ]
+      },
+      "signals": [
+        [
+          "settings",
+          "preferences",
+          "setting"
+        ],
+        [
+          "search",
+          "searching",
+          "filter",
+          "locate",
+          "look up"
+        ]
+      ],
+      "route": "settings-search"
+    },
+    {
+      "id": "my-profile",
+      "entry": "action.native-profile-switch",
+      "title": "Return to your Workout Local profile",
+      "group": "Data and devices",
+      "terms": [
+        "switch local profile",
+        "return from demo",
+        "leave a local demo",
+        "personal profile on workout local"
+      ],
+      "contexts": [],
+      "missing": "In Workout Local, look under Developer in Settings. In a web demo, use Return to my profile in the banner. Web sign-in cannot open a local device database.",
+      "related": [
+        "profile-name",
+        "transfer-device"
+      ],
+      "examples": {
+        "meaning": [
+          "Do my saved workouts follow me into a demo?"
+        ],
+        "where": [
+          "Where can I get out of the demo in Workout Local?"
+        ],
+        "how": [
+          "How do I open my personal local database again?"
+        ],
+        "missing": [
+          "I cannot find my Workout Local profiles in a browser"
+        ]
+      },
+      "signals": [
+        [
+          "local profile",
+          "demo profile",
+          "workout local",
+          "demo account",
+          "demo mode",
+          "demo profiles",
+          "local profiles",
+          "local account",
+          "demo"
+        ],
+        [
+          "swap",
+          "switch",
+          "return",
+          "leave",
+          "wrong",
+          "back to",
+          "my profile",
+          "exit"
+        ]
+      ],
+      "route": "my-profile"
+    },
+    {
+      "id": "collection-file",
+      "entry": "attribute.id.collection-file",
+      "title": "Choose a collection backup file",
+      "group": "Data and devices",
+      "terms": [
+        "select collection backup",
+        "exercise list backup file",
+        "choose collection json",
+        "collection file picker"
+      ],
+      "contexts": [],
+      "missing": "If no lists are offered, check that the file came from Export Backup and contains collections with new names and IDs.",
+      "related": [
+        "collection-restore",
+        "export-history"
+      ],
+      "examples": {
+        "meaning": [
+          "Can I use a Strong file for saved exercise lists?"
+        ],
+        "where": [
+          "Where is the file chooser for collection backups?"
+        ],
+        "how": [
+          "Which file should I select to bring over exercise lists?"
+        ],
+        "missing": [
+          "The file picker won’t let me select my collection backup"
+        ]
+      },
+      "signals": [
+        [
+          "collection",
+          "collections",
+          "exercise lists",
+          "exercise list"
+        ],
+        [
+          "file",
+          "json",
+          "file picker"
+        ],
+        [
+          "choose",
+          "pick",
+          "select",
+          "browse",
+          "picker"
+        ]
+      ],
+      "route": "collection-file"
+    },
+    {
+      "id": "poll",
+      "title": "Create a group poll",
+      "entry": "action.groups-compose",
+      "group": "Sharing with friends",
+      "route": "poll",
+      "terms": [
+        "make a poll",
+        "post a poll",
+        "start a poll",
+        "create a group poll"
+      ],
+      "contexts": [
+        "action.groups-compose-kind"
+      ],
+      "examples": {
+        "meaning": [
+          "What is a group poll for?"
+        ],
+        "where": [
+          "Where do I start a poll in Social?"
+        ],
+        "how": [
+          "Can I ask my group to vote on a date?"
+        ],
+        "missing": [
+          "Why is there no poll button on my activity page?"
+        ]
+      },
+      "missing": "Open a group you belong to. Feed options is inside the group. Choose Post, then Poll to show the answer fields.",
+      "related": [
+        "poll-options",
+        "vote"
+      ],
+      "followups": [
+        {
+          "id": "poll-options",
+          "facet": "how",
+          "cues": [
+            "add choices",
+            "choices",
+            "options",
+            "possible answers",
+            "answers",
+            "where do i enter them"
+          ]
+        },
+        {
+          "id": "vote",
+          "facet": "how",
+          "cues": [
+            "vote on it",
+            "vote in it"
+          ]
+        }
+      ],
+      "shortAnswer": "A poll lets people in your group vote on a question. Each person chooses one answer and can change their vote."
     }
   ],
   "tours": [

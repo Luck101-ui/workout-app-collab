@@ -3,8 +3,16 @@ id: "action.reorder-exercises"
 title: "Reorder exercises"
 category: "Workout logging"
 help: true
-location: "Workout editor → Edit"
+location: "{{path:reorder}}"
 ---
 # Reorder exercises
 
-Choose Edit → Reorder exercises to show drag handles. Drag a handle to move an exercise, or focus it and press Space, then arrow keys and Enter. Escape cancels the current move. Each completed move saves locally; Done hides the handles. Read-only workouts cannot be reordered.
+Reorder exercises changes the order of movements in the workout you are editing. Read-only summaries have no drag handles.
+
+## How to use it
+
+{{steps:reorder}}
+
+Drag the handle beside an exercise to its new position. Each move saves locally. Tap Done to hide the handles.
+
+With a keyboard, focus a handle, press Space, use the arrow keys and press Enter. Escape cancels the current move.

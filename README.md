@@ -12,6 +12,8 @@ Axo Quick Help gives task steps, locations, explanations and troubleshooting che
 
 When a control moves, update its [shared path for Quick Help and the manual](manual/README.md#when-a-button-moves-or-changes-name). The web checks follow those paths offline in a disposable profile.
 
+Quick Help can distinguish one change from a recurring setting. Ask “How do I extend this countdown?” and follow up with “What about every set?” For templates, ask “How do I remove a folder and keep the templates?” or “How do I move one template to a different folder?” You can also ask about dashboard presets, exercise filters, a saved friend’s photo and group polls. See the [offline evaluation](docs/axo-quick-help-evaluation.md#curated-task-coverage--30-december-2026).
+
 Axo can also walk you through correcting a finished workout, importing a Strong CSV, making a recurring training week, or saving a friend’s template. You can follow up in the same conversation. For example, after asking how to send a routine, ask “How do they open it?” for the recipient’s steps.
 
 Profile and Settings share a pill on the main tabs. Profile groups Edit and Settings in a pill with a separate Back arrow. In Exercise Library, open an exercise and tap Edit. Back returns to the exercise and prompts before discarding edits. When there are approved alternatives, use the arrow inside Name to choose one. Save Exercise applies it to this profile on this device. Choose Default to restore the library title. Entering an unlisted name renames the exercise itself. Review muscle mapping stays on the current exercise. Save Exercise stays visible while the fields scroll. Search for the exercise name. If there are no matches, Create exercise opens with the search text in the name field.

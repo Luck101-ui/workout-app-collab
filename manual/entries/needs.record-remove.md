@@ -2,9 +2,15 @@
 id: "needs.record-remove"
 title: "Remove a Record book entry"
 category: "Dashboard"
-location: "Training \u2192 Record book"
 help: true
+location: "{{path:book-remove}}"
 ---
 # Remove a Record book entry
 
-Remove this entry from the settings draft. Save settings commits the removal without deleting any workout.
+Removing a Record book entry takes it off this widget. Your workouts and personal records stay in History and Exercises.
+
+## How to use it
+
+{{steps:book-remove}}
+
+Review the remaining entries and tap Save settings. Closing without saving discards the removal.

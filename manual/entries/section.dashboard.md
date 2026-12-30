@@ -17,7 +17,9 @@ Add widgets from any source, including plugins that are off, then use arrows to 
 
 ## Save a dashboard
 
-Your changes save automatically on this device. To keep a separate copy, tap the sliders in Training, tap the current preset name and choose New preset. Name it, choose Copy, check the source and tap Create preset.
+Your changes save automatically on this device. To keep a separate copy, open the preset library.
+
+{{steps:presets}} Choose New preset. Name it, choose Copy, check the source and tap Create preset.
 
 ## Availability
 Selected widgets remain visible and usable when their source plugins are off. Adding a widget does not enable its plugin or change its source-page layout. Removing a Dashboard widget keeps its source data and its placement on the source page.

@@ -102,6 +102,10 @@ For a new edition, increment the edition in the catalogue, run `python3 -B build
 
 Keep independently phrased acceptance questions out of the catalogue. Check correct answers, choices for ambiguity, and ranked suggestions for unresolved questions with `node tests/test_axo_guide_retrieval_browser.cjs`. Review both incorrect direct answers and unexpected clarifications when widening a topic.
 
+When adding coverage from a failed question, check the first reply alongside the cited source. For example, test a running countdown, a saved rest interval and timer sound separately. For folders, check that moving one template never leads straight to moving the whole folder. Ask an ambiguous version, a follow-up and a request for Axo to perform the change. The last should point to Axo Pro. Include these cases in `tests/test_axo_guide_retrieval_browser.cjs` and check manual ranking with `node tests/test_manual_reader_browser.cjs`. Guide examples also contribute to manual search.
+
+To check a new route, set up the needed disposable data in `tests/test_navigation_routes_browser.cjs`. The timer cases start a countdown, the Seconds case adds a timed exercise and the preset case switches the layout before checking Undo. The local profile case uses a simulated profile list. Verify profile switching on the device as part of a requested Workout Local update.
+
 ### Metric coverage and calculation owners
 
 | Area | Questions and calculation sources |

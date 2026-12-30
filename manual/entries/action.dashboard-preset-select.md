@@ -3,8 +3,12 @@ id: "action.dashboard-preset-select"
 title: "Use dashboard preset"
 category: "Dashboard"
 help: true
-location: "Training \u2192 Edit \u2192 Presets"
+location: "{{path:preset-select}}"
 ---
 # Use dashboard preset
 
-Tap a preset row, or choose Use preset in its preview, to restore its widgets, order and chart settings. The library stays open and marks it Current. Undo restores the previous selection if no later layout or preset change has occurred. Storage failures leave the saved selection unchanged and allow retry.
+A saved preset restores its dashboard widgets, order and chart settings. Switching leaves your workout history intact.
+
+## How to use it
+
+{{steps:preset-select}} The library stays open. In a preview, tap Use preset to apply it.

@@ -3,10 +3,16 @@ id: "action.dashboard-preset-undo"
 title: "Undo preset switch"
 category: "Dashboard"
 help: true
-location: "Training \u2192 Edit \u2192 Presets"
+location: "{{path:preset-undo}}"
 ---
 # Undo preset switch
 
-Undo restores the selection and layout from immediately before the last successful switch in this library visit. It appears after switching, including from a preview. If any preset/layout has since changed, Undo refuses to overwrite that change; select the previous preset manually. Creating, renaming or deleting a preset clears the previous switch’s Undo. A storage failure allows retry.
+{{label:preset-undo}} restores the layout you had immediately before your last preset switch in this visit. If the library is closed, reopen Presets and choose the previous layout by name.
 
-Undo also restores a successful bulk modification or deletion while the complete preset collection still matches that action’s result. Later layout changes block Undo rather than overwrite newer edits.
+Undo can also reverse the most recent bulk change or deletion if the layout collection still matches that result.
+
+## How to use it
+
+{{steps:preset-undo}}
+
+If Undo has gone, select the previous preset manually. Creating, renaming or deleting a preset clears the switch history. Later layout edits can block Undo to protect newer changes. A failed save can be retried.

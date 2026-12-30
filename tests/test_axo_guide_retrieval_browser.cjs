@@ -24,6 +24,37 @@ const cases=[
  ['Can I buy a train ticket to Paris here?','referral'],
  ['What will the weather be tomorrow?','referral']
 ];
+// Independent paraphrases of the tasks added in edition 6, plus near misses.
+const coverage=[
+ ['How do I keep a saved routine near the top?', 'pin-template'],
+ ['How do I move the last lift up in my workout?', 'reorder'],
+ ['How do I reset the filters on my exercise list?', 'clear-library'],
+ ['How can I undo filters on my collection?', 'clear-collection'],
+ ['How can I pick a file for exercise collections?', 'collection-file'],
+ ['Can I get another name for this template folder?', 'folder-rename'],
+ ['How do I rename a preset?', 'preset-rename'],
+ ['How can I remove one template from its folder?', 'move-template'],
+ ['How do I delete a template from a folder?', 'clarify'],
+ ['How do I remove an exercise from a folder?', 'clarify'],
+ ['How do I turn off rest for one exercise?', 'rest','how'],
+ ['Can I search for a friend by name?', 'friend-search'],
+ ['How can I find friends?', 'clarify'],
+ ['How do I remove a tracked record from the record book?', 'book-remove'],
+ ['How do I see my archived training groups?', 'archived-groups'],
+ ['Which name on my profile is visible to a group?', 'profile-name','meaning'],
+ ['How do I look up a preference in Settings?', 'settings-search'],
+ ['Where can I leave demo mode?', 'my-profile'],
+ ['How do I make rest longer after each set?', 'rest','how'],
+ ['How do I silence that countdown?', 'rest-audio','how'],
+ ['How do I change the length of a break?', 'clarify'],
+ ['How can I reset my filters?', 'clarify'],
+ ['How do I remove the picture?', 'clarify'],
+ ['How can I find someone?', 'clarify'],
+ ['Can you delete my folder?', 'referral'],
+ ['Please pin my template', 'referral'],
+ ['Should I put curls before squats?', 'referral'],
+ ['Could you vote for me in a poll?', 'referral']
+];
 (async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'axo-guide-retrieval-'));
  const server=spawn('python3',['-B','server.py','--port','0','--db',path.join(dir,'qa.db')]);
@@ -35,7 +66,7 @@ const cases=[
   const page=await browser.newPage();
   await page.goto(url);
   const failures=[];
-  for(const [q,id,facet] of cases){
+  for(const [q,id,facet] of [...cases,...coverage]){
    const result=await page.evaluate(async q=>{
     const g=WorkoutAxoGuide;
     let node=g.resolve(q,null,true);
@@ -101,9 +132,29 @@ const cases=[
     ['How do they accept it?', 'Open and save a routine from a friend', /Add to My/],
     ['I forgot to press finish before bed.', 'Fix an overlong workout', /Duration/],
     ['I train with no reception. Can I log sets?', 'Log a workout offline', /private server|pending changes/i],
-    ['Where is the importer for the Strong app?', 'Import workout history from Strong', /Choose Strong CSV/]
+    ['Where is the importer for the Strong app?', 'Import workout history from Strong', /Choose Strong CSV/],
+    ['How can I record the duration of a plank?', 'Set duration', /Seconds.*45-second plank/s],
+    ['How can I extend the active countdown?', 'Extend a running rest timer', /\+15s/],
+    ['What about every set?', 'Rest interval', /Save Timer/],
+    ['How can I shorten the current break?', 'Shorten a running rest timer', /−15s/],
+    ['Can I stop it?', 'Stop a running rest timer', /×/],
+    ['How can I stop the timer permanently?', 'Rest timer', /Turn off Rest timer/],
+    ['How can I make a new template folder?', 'Create a template folder', /New folder/],
+    ['Can I rename it?', 'Rename a template folder', /Rename Folder/],
+    ['Can I remove it and keep the templates?', 'Remove a folder and keep its templates', /Move Templates to My Templates/],
+    ['What if I want to move just one?', 'Move one template to another folder', /erase the folder name/],
+    ['How can I filter my saved friends?', 'Find a saved friend', /Search friends/],
+    ['Can I give them a picture?', 'Save a contact photo', /Upload my image/],
+    ['Who sees it?', 'Save a contact photo', /private to this device/],
+    ['How can I remove my profile picture?', 'Remove your profile photo', /Save avatar/],
+    ['How do I make a poll?', 'Create a group poll', /Feed options/],
+    ['How many answers?', 'Enter answers for a group poll', /two to six.*one per line/],
+    ['How do they vote?', 'Vote in a group poll', /tap a different answer/],
+    ['How can I switch dashboard presets?', 'Switch dashboard presets', /saved layout/],
+    ['How do I switch back?', 'Undo a dashboard switch', /previous preset manually/]
   ]){
     await send(question);
+    await screen.locator('.ask-answer').getByText(question,{exact:true}).last().waitFor();
     await card.locator('[data-guide-prompt]').filter({hasText:title}).waitFor();
     assert.match(await card.innerText(),detail,question);
   }
@@ -125,6 +176,6 @@ const cases=[
     await card.getByRole('link',{name:'Read the manual entry'}).waitFor();
     assert.equal(await card.locator('[data-guide-prompt]').textContent(),'Understand pending sync changes');
   }
-  console.log('Passed',cases.length,'held-out guide questions including facets, ambiguity and unsupported questions.');
+  console.log('Passed',cases.length,'original questions,',coverage.length,'additional cases and offline follow-ups.');
  }finally{await browser?.close();server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1});

@@ -3,8 +3,12 @@ id: "action.groups-vote"
 title: "Poll vote"
 category: "Social"
 help: true
-location: "Social → Groups or Friends"
+location: "{{path:vote}}"
 ---
 # Poll vote
 
-Choose an option in this local group poll. You can change your choice.
+Tap an answer in the group poll to vote. A checkmark shows your current choice.
+
+## How to use it
+
+{{steps:vote}} To change your vote, tap a different answer. The checkmark moves to the new choice.

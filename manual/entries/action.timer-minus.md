@@ -3,8 +3,14 @@ id: "action.timer-minus"
 title: "Shorten rest timer"
 category: "Workout logging"
 help: false
-location: "Workout editor"
+location: "{{path:timer-less}}"
 ---
 # Shorten rest timer
 
-Subtract 15 seconds from the current countdown.
+Each tap of {{label:timer-less}} subtracts 15 seconds from this countdown. The saved rest interval stays the same.
+
+## How to use it
+
+{{steps:timer-less}}
+
+To end this break immediately, tap the × ({{label:timer-end}}).

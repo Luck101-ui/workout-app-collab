@@ -3,8 +3,12 @@ id: "action.collection-clear"
 title: "Clear collection filters"
 category: "Exercises"
 help: true
-location: "Exercises → Exercise Collections"
+location: "{{path:clear-collection}}"
 ---
 # Clear collection filters
 
-Clear the search, exercise role, body region, activity, equipment, movement, muscle group, specific muscle and sort choice for the open collection. Advanced search stays open if it was already open. Your Exercise Library search and filters remain separate.
+Clear collection filters resets the search text, filters and sort order for this collection. Your saved exercise list and Exercise Library settings stay intact.
+
+## How to use it
+
+{{steps:clear-collection}} Advanced search stays open if it was already expanded.

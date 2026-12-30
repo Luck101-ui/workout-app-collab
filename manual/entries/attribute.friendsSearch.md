@@ -3,8 +3,12 @@ id: "attribute.friendsSearch"
 title: "Search friends"
 category: "Social"
 help: false
-location: "Social → Groups or Friends"
+location: "{{path:friend-search}}"
 ---
 # Search friends
 
-Filter your saved friend contacts by their displayed names. The recent-activity strip is unchanged. Clearing the search restores the full alphabetical list.
+Search friends filters the All friends list by displayed name. The Training now strip stays the same.
+
+## How to use it
+
+{{steps:friend-search}} Clear the search text to see the full list again.

@@ -3,8 +3,12 @@ id: "action.rename-folder"
 title: "Rename template folder"
 category: "Templates and plans"
 help: true
-location: "Templates and weekly plans"
+location: "{{path:folder-rename}}"
 ---
 # Rename template folder
 
-Change the name used to group these templates. The templates and completed workouts remain saved.
+Rename Folder updates the grouping name for the templates inside. Your exercises and completed workouts stay saved.
+
+## How to use it
+
+{{steps:folder-rename}} Enter the new folder name and tap Save.

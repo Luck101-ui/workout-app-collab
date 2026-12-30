@@ -3,7 +3,14 @@ id: "topic.settings-search"
 title: "Search settings"
 category: "Settings"
 help: false
+location: "{{path:settings-search}}"
 ---
 # Search settings
 
-Type a setting or feature name to find matching settings sections. Clear the search to show all sections again.
+Search settings narrows the list of sections by feature name or keyword. Searching leaves settings unchanged.
+
+## How to use it
+
+{{steps:settings-search}}
+
+Tap a matching section. Clear the search field to restore the full list.

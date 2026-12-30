@@ -1,6 +1,6 @@
 ---
 id: "action.groups-photo-remove"
-title: "Remove workout photo"
+title: "Remove a photo from a workout post"
 category: "Social"
 help: true
 location: "Workout post"

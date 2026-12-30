@@ -3,8 +3,12 @@ id: "action.native-profile-switch"
 title: "Switch local profile"
 category: "Settings"
 help: true
-location: "Workout Local → Settings → Developer → Demo profiles"
+location: "{{path:my-profile}}"
 ---
 # Switch local profile
 
-Wait for current local saves, close the current database connection and reopen the app in the selected profile. Preferences, workouts and pending changes remain attached to their original profile.
+Workout Local keeps the workouts, preferences and pending changes of each profile separate. Switching returns you to the selected profile after local saves finish.
+
+## How to use it
+
+{{steps:my-profile}} Choose Open demo to switch to a demo later. Reset demo starts a fresh demo and is unnecessary for switching.

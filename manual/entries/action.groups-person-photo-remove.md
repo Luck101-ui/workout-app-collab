@@ -1,10 +1,10 @@
 ---
 id: "action.groups-person-photo-remove"
-title: "Remove your image"
+title: "Remove a private contact photo"
 category: "Social"
 help: true
-location: "Social → Groups or Friends"
+location: "{{path:contact-photo}}"
 ---
-# Remove your image
+# Remove a private contact photo
 
-Remove your personal image and return to their profile image after you save.
+Tap Remove my image, then {{label:save-contact}}. This removes your private copy from this contact and shows their own profile picture again.
