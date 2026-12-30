@@ -207,7 +207,14 @@
         "setting-toggle",
         "sync-center",
         "sync-heading",
-        "sync-totals"
+        "sync-totals",
+        "server-bar",
+        "server-filters",
+        "server-info",
+        "server-metrics",
+        "server-panel",
+        "server-person",
+        "server-result"
       ],
       "tests": [
         "tests/test_input_browser.cjs",
@@ -217,6 +224,7 @@
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs",
         "tests/test_sync_center_browser.cjs",
+        "tests/test_server_admin_browser.cjs",
         "tests/test_disciplines.cjs",
         "tests/test_disciplines_browser.cjs",
         "tests/test_exercise_alias_editor_browser.cjs",

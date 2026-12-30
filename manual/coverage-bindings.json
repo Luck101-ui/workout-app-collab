@@ -1,4 +1,19 @@
 {
+  "attribute.serverField.query": {
+    "entry": "action.server-refresh",
+    "disposition": "shared",
+    "reason": "Search by account name within the server dashboard."
+  },
+  "attribute.serverField.filter": {
+    "entry": "action.server-refresh",
+    "disposition": "shared",
+    "reason": "Narrow the server dashboard to a reported status."
+  },
+  "attribute.serverField.sort": {
+    "entry": "action.server-refresh",
+    "disposition": "shared",
+    "reason": "Sort the visible server accounts by name, data or workouts."
+  },
   "attribute.name.joint_share": {
     "entry": "topic.train-together",
     "disposition": "shared",

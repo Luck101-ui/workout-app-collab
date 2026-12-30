@@ -18,6 +18,7 @@ for command in [
     ('node', 'tests/test_axo_manual.cjs'),
     ('node', 'tests/test_navigation_routes_browser.cjs'),
     ('node', 'tests/test_sync_center_browser.cjs'),
+    ('node', 'tests/test_server_admin_browser.cjs'),
     (*python, 'build_group_proposals.py', '--check'),
     (*python, 'build_classification.py', '--check'),
     (*python, 'build_exercise_descriptions.py', '--check'),

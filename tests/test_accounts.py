@@ -15,6 +15,8 @@ class Alpha(unittest.TestCase):
    with urllib.request.urlopen(r) as response:return response.status,json.load(response)
   except urllib.error.HTTPError as e:return e.code,json.load(e)
  def test_authorization(self):
+  self.assertEqual(self.req('/api/server-admin',self.code)[0],403)
+  self.assertNotIn('server_admin',self.req('/api/accounts/context',self.code)[1])
   for path in ['/api/state','/api/export','/api/accounts/context']:
    self.assertEqual(self.req(path)[0],401);self.assertEqual(self.req(path,self.jess)[0],403);self.assertEqual(self.req(path,self.jess,'jess')[0],200)
   self.assertEqual(self.req('/api/accounts/admin',self.jess,'jess',data={'action':'list'})[0],403)

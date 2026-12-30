@@ -26,6 +26,7 @@ from urllib.parse import unquote, urlsplit
 from backup_report import backup_status, protection_status
 from database import APIError, Database, StorageUnavailable, encode
 import app_icons
+import server_admin
 
 MAX_BODY = 2 * 1024 * 1024
 STATIC = Path(__file__).with_name("static").resolve()
@@ -233,10 +234,19 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200,encode(manifest),'application/manifest+json');return
         if path == "/api/accounts/context":
             actor,row,db=self._account()
-            self._json(200,self.server.accounts.context(actor,row) if row else {'enabled':False})
+            context = self.server.accounts.context(actor,row) if row else {'enabled':False}
+            if server_admin.allowed(self.server.accounts, actor, row):
+                context['server_admin'] = True
+            self._json(200, context)
             return
         if path == "/api/health":
             self._json(200, {**self.server.db.health(), 'time_accounting': self.server.time_accounting.status if self.server.time_accounting else {'enabled':False}})
+        elif path == "/api/server-admin":
+            if not getattr(self.server.accounts, "postgres", False):
+                raise APIError(403, "admin", "Server administration requires PostgreSQL.")
+            actor, row, _ = self._account()
+            self._json(200, server_admin.overview(self.server.accounts, actor, row,
+                                                  self._release_version()))
         elif path == "/api/sync-status":
             actor, row, db = self._account()
             health = db.health()
@@ -249,6 +259,8 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/state":
             actor,row,db=self._account()
             data = db.state()
+            if self.headers.get("X-Workout-Workspace") and server_admin.allowed(self.server.accounts, actor, row):
+                data["server_admin"] = True
             if getattr(db, "postgres", False) and os.environ.get("WORKOUT_BACKUP_STATUS"):
                 data["protection"] = protection_status()
             self._json(200, data)

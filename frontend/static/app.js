@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261231-protection-2';
+const APP_RELEASE='20261231-server-admin-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -400,6 +400,7 @@ function settingsIndex(){
  ${featureList()}
  <section class="settings-index-group"><h3>System</h3><div class="settings-group">
  ${row('data',navLabels.data,'refresh','app & data sync center integrity protection pro across devices backup export retry update','settings-data')}
+ ${canViewServer()?row('server-admin','Server admin','cloud','postgresql storage users accounts backups reports monitor'):''}
  ${row('about','About & support','info','update version repair recovery installation add home screen')}
  </div></section>
  <section class="settings-index-group" data-search-only><h3>Matching pages</h3><div class="settings-group">
@@ -507,7 +508,9 @@ function compactSettingsBody(html){
  }
  return template.innerHTML;
 }
-function settingsMarkup(){const p=prefs(),section=state.modal.section||'main';let content='';const headings={subscriptions:'Plans & subscriptions','alpha-testers':window.WorkoutAccounts.title('real'),'demo-profiles':window.WorkoutNativeProfiles?'Local demo profiles':window.WorkoutAccounts.title('demo'),developer:'Flourish appearance','setup-launcher':'Setup Launcher',main:'Settings','core-features':'Core Features',privacy:'Privacy',accessibility:navLabels.accessibility,history:'History',exercises:'Exercises',groups:'Social Beta',goals:'Goals Alpha',features:'Features',style:navLabels.style,type:'Typography','app-icon':'App icon',about:'About & support',layout:navLabels.layout,display:navLabels.display,themes:'Themes',defaults:'General',tracking:navLabels.tracking,dashboard:'Edit dashboard',data:navLabels.data,'import-export':navLabels['import-export'],'import-source':window.WorkoutImportSources.get(state.modal.importSource)?.name||'Import source',install:'Add to Home Screen',...Object.fromEntries(settingsFeatures.map(f=>['feature-'+f[0],f[1]]))};
+function settingsMarkup(){const p=prefs(),section=state.modal.section||'main';let content='';const headings={'server-admin':'Server admin',subscriptions:'Plans & subscriptions','alpha-testers':window.WorkoutAccounts.title('real'),'demo-profiles':window.WorkoutNativeProfiles?'Local demo profiles':window.WorkoutAccounts.title('demo'),developer:'Flourish appearance','setup-launcher':'Setup Launcher',main:'Settings','core-features':'Core Features',privacy:'Privacy',accessibility:navLabels.accessibility,history:'History',exercises:'Exercises',groups:'Social Beta',goals:'Goals Alpha',features:'Features',style:navLabels.style,type:'Typography','app-icon':'App icon',about:'About & support',layout:navLabels.layout,display:navLabels.display,themes:'Themes',defaults:'General',tracking:navLabels.tracking,dashboard:'Edit dashboard',data:navLabels.data,'import-export':navLabels['import-export'],'import-source':window.WorkoutImportSources.get(state.modal.importSource)?.name||'Import source',install:'Add to Home Screen',...Object.fromEntries(settingsFeatures.map(f=>['feature-'+f[0],f[1]]))};
+ if(section==='server-admin')content=serverAdminMarkup(state.modal);
+ else if(state.modal.serverPanel){state.modal.serverPanel.controller?.abort();delete state.modal.serverPanel;}
  if(section==='main')content=settingsIndex();
  if(section==='subscriptions')content=window.WorkoutSubscriptions.catalogue();
  if(section==='developer')content=window.WorkoutFlourishStudio.settingsMarkup();
@@ -1939,6 +1942,143 @@ function workoutConflict(s){
  };
  return '<p>Phone · '+esc(describe(s.sessions.find(x=>x.id===conflict.id)))+'</p><p>Server · '+esc(describe(conflict.current))+'</p>';
 }
+// The local native account always looks like an owner. Only a bound server
+// sync can grant the menu entry. The endpoint checks access on every request.
+function canViewServer(){
+ if(window.WorkoutNative)return !window.WorkoutNativeProfile?.demo&&!!window.WorkoutNative.syncEnabled?.()&&!!store.canManageServer?.();
+ return window.WorkoutAccounts?.context?.server_admin===true;
+}
+function serverSize(bytes){
+ if(!Number.isFinite(bytes)||bytes<0)return 'Unknown';
+ const units=['B','KiB','MiB','GiB','TiB'];
+ let index=0;
+ while(bytes>=1024&&index<units.length-1){bytes/=1024;index++;}
+ return bytes.toLocaleString(undefined,{maximumFractionDigits:index?1:0})+' '+units[index];
+}
+function serverStamp(value){
+ return value?syncTime(Date.parse(value)):'Not reported';
+}
+function trackedBytes(account){
+ return account.training_bytes+account.sync_bytes+account.social_bytes+account.profile_bytes;
+}
+function serverFacts(rows){
+ return `<dl>${rows.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(String(value))}</dd></div>`).join('')}</dl>`;
+}
+function serverAccounts(panel){
+ const {data,query,filter,sort}=panel;
+ const needle=query.trim().toLocaleLowerCase();
+ const accounts=data.accounts.filter(a=>{
+  if(filter==='enabled'&&!a.active||filter==='suspended'&&a.active||filter==='pending'&&!(a.pending>0))return false;
+  return a.name.toLocaleLowerCase().includes(needle);
+ });
+ accounts.sort((a,b)=>(sort==='storage'?trackedBytes(b)-trackedBytes(a):sort==='workouts'?b.workouts-a.workouts:0)||a.name.localeCompare(b.name));
+ const roles={owner:'Owner',developer:'Developer',real:'Member',demo:'Demo'};
+ const peak=data.accounts.reduce((value,a)=>Math.max(value,trackedBytes(a)),1);
+ return `<div class="server-result" role="status">${accounts.length} of ${data.accounts.length} accounts</div>`+
+  accounts.map(a=>{
+   const bytes=trackedBytes(a);
+   return `<details class="server-person"><summary>
+    <span><strong>${esc(a.name)}</strong><small>${esc(roles[a.kind])} · ${a.active?'Enabled':'Suspended'}${a.pending>0?' · '+esc(String(a.pending))+' pending':''}</small></span>
+    <span><strong>${serverSize(bytes)}</strong><small>${esc(String(a.workouts))} workout${a.workouts===1?'':'s'}</small></span>
+    ${icon('chevron')}<i aria-hidden="true"><i style="width:${100*bytes/peak}%"></i></i>
+   </summary>${serverFacts([
+    ['Training & imports',serverSize(a.training_bytes)],['Sync & activity',serverSize(a.sync_bytes)],
+    ['Social',serverSize(a.social_bytes)],['Profile',serverSize(a.profile_bytes)],
+    ['Last saved change',serverStamp(a.last_change)],['Last device report',serverStamp(a.last_seen)],
+    ['Reported pending',a.pending??'Not reported']
+   ])}</details>`;
+  }).join('')+(accounts.length?'':'<p>No accounts match these filters.</p>');
+}
+function filterServerAccounts(event){
+ const m=state.modal,field=event.target.dataset?.serverField;
+ if(m?.section!=='server-admin'||!m.serverPanel?.data||!['query','filter','sort'].includes(field))return;
+ m.serverPanel[field]=event.target.value;
+ const results=$('[data-server-results]');
+ if(results)results.innerHTML=serverAccounts(m.serverPanel);
+}
+document.addEventListener('input',filterServerAccounts);
+document.addEventListener('change',filterServerAccounts);
+function hideServerPanel(message){
+ const m=state.modal;
+ if(m?.section!=='server-admin'||!m.serverPanel||m.serverPanel.error)return;
+ m.serverPanel.controller?.abort();
+ m.serverPanel={error:message};
+ renderModal();
+}
+window.addEventListener('offline',()=>hideServerPanel('Offline. Reconnect and refresh to check the server.'));
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden')hideServerPanel('Panel hidden for privacy. Refresh to view server data.');
+});
+function loadServerPanel(m,previous){
+ // Keep results only in the open settings sheet. Drop old rows on refresh,
+ // including on access errors, and ignore replies from an earlier opening.
+ const panel={query:previous?.query||'',filter:previous?.filter||'all',sort:previous?.sort||'storage',loading:true};
+ const current=()=>state.modal===m&&m.section==='server-admin'&&m.serverPanel===panel;
+ queueMicrotask(async()=>{
+  if(!current()||!canViewServer())return;
+  const controller=panel.controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+  try{
+   const response=await fetch('/api/server-admin',{cache:'no-store',signal:controller.signal});
+   if(!response.ok){
+    panel.error=[401,403,409].includes(response.status)?'Access denied. Open your own administrator profile.':
+     response.status===404?'Update the server to use this panel.':'Server unavailable. Check the database and try again.';
+   }else{
+    const data=await response.json();
+    if(!Array.isArray(data?.accounts)||!['owner','managed'].includes(data.scope)||
+       !data.accounts.every(a=>typeof a?.name==='string'&&Number.isSafeInteger(trackedBytes(a))))throw Error();
+    panel.data=data;
+   }
+  }catch{panel.error='Could not load server data. Check the connection and try again.';}
+  finally{clearTimeout(timer);delete panel.controller;panel.loading=false;}
+  if(current())renderModal();
+ });
+ return panel;
+}
+function serverAdminMarkup(m){
+ if(!canViewServer()){
+  delete m.serverPanel;
+  return '<p role="alert">Open your connected administrator profile.</p>';
+ }
+ const panel=m.serverPanel??=loadServerPanel(m);
+ if(panel.loading)return '<p role="status">Checking the server…</p>';
+ const refresh=button('server-refresh',icon('refresh')+' Refresh','text-button');
+ if(panel.error)return `<p role="alert">${esc(panel.error)}</p>${refresh}`;
+ const {data}=panel,accounts=data.accounts,owner=data.scope==='owner';
+ const bytes=accounts.reduce((total,a)=>total+trackedBytes(a),0);
+ const enabled=accounts.filter(a=>a.active).length;
+ const count=accounts.reduce((total,a)=>total+a.workouts,0);
+ const copy=(report,encrypted=false)=>{
+  if(report?.state==='verified'&&report.saved>0)return (encrypted?'Copied':'Verified')+' · '+syncTime(report.saved*1000);
+  return ({failed:'Failed',overdue:'Overdue',off:'Not set up'})[report?.state]||'Unknown';
+ };
+ const options=(values,current)=>values.map(([id,title])=>`<option value="${id}" ${id===current?'selected':''}>${title}</option>`).join('');
+ const warning=[data.backup,data.external].some(r=>['failed','overdue','unknown'].includes(r?.state));
+ return `<section class="server-panel">
+  <div class="server-bar"><div><strong>PostgreSQL · Online</strong><small>${esc(serverStamp(data.checked_at))}</small></div>${refresh}</div>
+  ${owner?'':'<p>Showing the member and demo accounts you manage.</p>'}
+  <div class="server-metrics">
+   <div><small>Accounts</small><strong>${accounts.length}</strong></div>
+   <div><small>Workouts</small><strong>${count}</strong></div>
+   <div><small>Tracked data</small><strong>${serverSize(bytes)}</strong></div>
+   ${owner?`<div><small>Database size</small><strong>${serverSize(data.database_bytes)}</strong></div>`:''}
+  </div>
+  ${serverFacts([['Access',`${enabled} enabled · ${accounts.length-enabled} suspended`],['Server backup',copy(data.backup)],['Encrypted copy',copy(data.external,true)]])}
+  ${warning?'<p class="notice" role="alert">Check the backup service and external drive on the Mac.</p>':''}
+  <details class="server-info"><summary>Server & storage details</summary>
+   ${serverFacts([['Server release',data.release],['Database schema',data.schema]])}
+   <p>Tracked data estimates the stored profile, training, sync and social data, including seeded exercises and earlier demo versions. Database size also includes indexes, shared tables and free space. Both exclude backup files.</p>
+   <p>Workout totals include completed workouts in current profiles. Pending changes reflect the last device report, which may be out of date.</p>
+  </details>
+  <h3>Account storage</h3>
+  <input type="search" aria-label="Find account" data-server-field="query" placeholder="Find account" autocomplete="off" value="${esc(panel.query)}">
+  <div class="server-filters">
+   <select aria-label="Account filter" data-server-field="filter">${options([['all','All accounts'],['enabled','Enabled'],['suspended','Suspended'],['pending','Pending edits']],panel.filter)}</select>
+   <select aria-label="Sort accounts" data-server-field="sort">${options([['storage','Most data'],['workouts','Most workouts'],['name','Name A–Z']],panel.sort)}</select>
+  </div>
+  <div data-server-results>${serverAccounts(panel)}</div>
+  ${window.WorkoutNative?'<p>Use the server web app to manage account access.</p>':`<h3>Manage access</h3><div class="settings-group">${row('alpha-testers','Alpha testers','groups')+row('demo-profiles','Demo profiles','profile')}</div>`}
+ </section>`;
+}
 function syncTime(ms){
  const date=new Date(ms);
  return ms>0&&Number.isFinite(date.getTime())?date.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'Not recorded';
@@ -2399,6 +2539,12 @@ async function doAction(action,el,beforeDismiss){
   });
   break;
  }
+ case 'server-refresh':
+  if(m?.section==='server-admin'&&canViewServer()){
+   m.serverPanel=loadServerPanel(m,m.serverPanel);
+   renderModal();
+  }
+  break;
  case 'settings-section':window.WorkoutAccounts.back();await navigateSettings(m,d.section);break;
  case 'settings-back':delete m.pendingComplexity;if(['alpha-testers','demo-profiles'].includes(m.section)&&window.WorkoutAccounts.back()){renderModal();break;}if(m.sectionTrail?.at(-1)?.to===m.section){const previous=m.sectionTrail.pop();m.section=previous.from;renderModal();const box=$('.settings-page .sheet-content');if(box){box.scrollTop=previous.scroll;box.querySelector(`[data-section="${CSS.escape(previous.to)}"]`)?.focus({preventScroll:true});}break;}if(m.section==='import-source'){m.section='import-export';delete m.importSource;renderModal();break;}if(m.libraryBrowserEntry){closeModal();break;}if(m.privacyDataEntry||m.section==='privacy'&&m.privacyEntry){closeModal();break;}if(m.dashboardEditor&&m.section.startsWith('feature-')){m.section=m.dashboardEditorReturn||'feature-coreDashboard';m.dashboardEditor=false;renderModal();break;}if(m.section==='dashboard'&&m.dashboardReturn==='home'){closeModal(true);break;}if(m.section==='main')closeModal();else{m.section=m.section==='dashboard'?'layout':m.section==='themes'?'display':m.section==='install'?'data':'main';renderModal();}break;
  case 'analytics-widget-settings':if(window.WorkoutDashboard.widgets('advanced').some(w=>w.id===d.widget))openModal({type:'analytics-widget-settings',widget:d.widget,dashboard:!!el.closest('.workout-dashboard')});break;
@@ -2761,7 +2907,7 @@ const setKeypad=window.WorkoutKeypad?.init({context:keypadContext,toast,position
 async function boot(){
  if(!window.WorkoutStartup){const launch=$('#app-launch');if(launch){launch.setAttribute('role','alert');launch.innerHTML='<div class="startup-error"><h1>Axo</h1><p>Part of the app could not load.</p><a href="/api/open-workout">Open latest app</a></div>';}return;}
  try{await window.WorkoutStartup.stylesReady;}catch{return;}
- try{if(document.querySelector('meta[name="workout-release"]')?.content!==APP_RELEASE||!window.WorkoutPlanner||!window.WorkoutPlanningUI||!window.WorkoutWeeklyUI||!window.WorkoutSplitLibrary||!window.WorkoutAskAxo||!window.WorkoutSubscriptions||!window.WorkoutUpdates||!window.WorkoutMapping||!window.WorkoutMappingUI||!T||!window.WorkoutFlourishes||!window.WorkoutAvatars||!window.WorkoutContactPhotos||!window.WorkoutFriendProfile||!window.WorkoutSocialDemo||!window.WorkoutProfile||!window.WorkoutProfileUI||!window.WorkoutGroupsUI||!window.WorkoutGroupsStore||!window.WorkoutGroups)throw new Error('Part of this app is out of date. Open the latest app to restore the planner.');if(!window.WorkoutStore)throw new Error('The local data store could not load. Reopen the app while connected.');window.WorkoutAnalyticsUI?.init({refresh:()=>['analytics-widget-settings','profile-widget-details'].includes(state.modal?.type)?refreshWidgetControls():render()});applyDisplaySettings();await window.WorkoutAccounts.ready();window.WorkoutSetupApplication.recover();const launchIcon=window.WorkoutAppIcons.launchChoice();if(launchIcon&&savePrefs({...prefs(),appIcon:launchIcon},false))window.WorkoutAppIcons.finishLaunchChoice();const initialPreferences=prefs();if(!Array.isArray(readLocal('workout.settings',{}).dashboard?.presets)||initialPreferences.dashboard.starterPresetsVersion!==1||initialPreferences.dashboard.focusPresetsVersion!==1){initialPreferences.dashboard=window.WorkoutDashboard.withStarterPresets(initialPreferences.dashboard,initialPreferences.analyticsArchive);savePrefs(initialPreferences,false);}prepareOpeningAnatomy();store=window.WorkoutStore;await store.init();window.WorkoutFocusWidgets.init({data:()=>dashboardSample?.data||store.getState(),prefs:()=>dashboardSample?.prefs||prefs(),save:(kind,value)=>store.save(kind,value),render,renderModal,toast,sheet,openModal,closeModal,getModal:()=>state.modal,startWeekly:(week,slot)=>exclusive(()=>beginWeeklyWorkout(week,slot)),openSession:session=>openEditor('session',session,true)});window.WorkoutAdaptiveUI.init({prefs,data:()=>store.getState(),modal:()=>state.modal,esc,button,sheet,formatSet,openModal,toast,render,save:(kind,value)=>store.save(kind,value),start:beginAdaptiveWorkout});await window.WorkoutSplitLibrary.init();if(!location.hash)state.tab=launchTab();state.store=store.getState();await window.WorkoutGroupsUI.init({exerciseTimer:()=>timer,joinPartnerWorkout,keepPartnerExercises,instanceFromExercise,renderExerciseCard,flushEditor,editorSession:()=>state.editor?.kind==='session'&&!state.editor.readonly&&state.editor.entity.status==='active'?state.editor.entity:null,resumePartner:()=>{if(active())openEditor('session',active());},workoutSetHeader,formatSet,historySummaryExercise,duration,navigatePage,activeSession:()=>active()?.id,getTraining:()=>state.editor?.kind==='session'&&!state.editor.readonly&&state.editor.entity.status==='active'?state.editor.entity.id:null,getTab:()=>state.tab,setTab:tab=>{state.tab=tab;},showGoals:openGoalManager,showGoalDashboard:openGoalDashboard,getData:()=>store.getState(),getModal:()=>state.modal,esc,button,icon,sheet,dismissModal,openModal,closeModal,renderModal,render,toast,leaveGroups:()=>{if(state.tab==='groups')state.tab='start';}});window.WorkoutProfileUI.init({completeWidgetAddition,getData:()=>store.getState(),getModal:()=>state.modal,esc,button,icon,sheet,historyCard,openModal,closeModal,renderModal,render,toast});window.WorkoutMappingUI.init({enabled:()=>prefs().muscleMapping,closePageOverlay:()=>closeModal(true),openWorkspace:async()=>{if(!prefs().muscleMapping){toast('Enable Muscle Mapping in Features.');return;}closeModal(true);state.tab='start';await window.WorkoutPlanningUI.setView('muscleMapping');window.scrollTo(0,0);},getData:()=>store.getState(),getModal:()=>state.modal,getEditor:()=>state.editor,esc,button,icon,sheet,libraryExerciseName,openModal,renderModal,close:()=>closeModal(),render,toast,flush:flushEditor,saveBatch:entries=>store.saveBatch(entries),resetMappings:expected=>store.resetMappings(expected),replaceEditor:entity=>{if(state.editor?.entity.id===entity.id){state.editor.entity=clone(entity);state.editor.dirty=false;}}});window.WorkoutImportUI.init({data:()=>state.store,sync:()=>store.sync(),open:openModal,renderModal,esc,sheet,toast});window.WorkoutSetup?.init({icon,getData:()=>store.getState(),editor:()=>state.editor,exercise:exerciseInEditor,esc,button,sheet,openModal,renderModal,close:()=>closeModal(true),render,persist:persistEditor,save:(kind,e)=>store.save(kind,e)});window.WorkoutPlanningUI.init({navigatePage,weekCard:(plan,heading)=>dashboardCard({...window.WorkoutDashboard.modules.find(m=>m.id==='training-week'),name:plan.name},false,[],{plan,heading}),openLibrary:openModal,initialView:location.hash.slice(1),openGoals:openGoalManager,getData:()=>store.getState(),save:(kind,entity)=>store.save(kind,entity),saveBatch:entries=>store.saveBatch(entries),refresh:render,toast,startPlan:plan=>exclusive(()=>beginPlannedWorkout(plan)),startWeekly:(week,slotId)=>exclusive(()=>beginWeeklyWorkout(week,slotId)),showWorkspace:()=>{state.editor=null;state.tab='start';},editTemplate:(template,weeklyContext)=>{return openEditor('template',template,false,weeklyContext?{weeklyContext:clone(weeklyContext),libraryReturn:null}:{});},openSession:session=>openEditor('session',session,session.status==='completed')});if(['goals','goal-manager'].includes(location.hash.slice(1)))await openGoalManager();state.store=store.getState();store.subscribe(()=>{state.store=store.getState();window.WorkoutGroupsUI?.reconcile();if(state.editor){const latest=entityById(state.editor.kind,state.editor.entity.id);if(!state.editor.weeklyContext&&latest&&sameEntityContent(latest,state.editor.entity)){state.editor.entity.version=latest.version;state.editor.entity.updated_at=latest.updated_at;}updateSync();updateEditorSaveState();}else if(!document.activeElement?.matches('input,textarea,select'))refreshStoreScreen();else updateSync();if(state.modal?.type==='settings'&&state.modal.section==='data'){const scroll=$('.settings-page .sheet-content')?.scrollTop||0;renderModal();if($('.settings-page .sheet-content'))$('.settings-page .sheet-content').scrollTop=scroll;}});render();window.WorkoutAnatomy?.boot();await window.WorkoutStartup?.ready();if(window.WorkoutUpdates)window.WorkoutUpdates.init({beforeReload:prepareForAppUpdate,onStatus:updateAppStatus,onReady:version=>{const notice=$('#app-update');if(notice)notice.hidden=!version;}}).catch(()=>toast('Offline setup is not ready. Reopen while connected.'));window.WorkoutAccounts.mounted();window.WorkoutAppIcons.apply(prefs().appIcon);setInterval(updateTimers,1000);}catch(err){window.WorkoutStartup?.dismiss();$('#app').innerHTML=`<main class="loading"><span class="loading-mark">W</span><h1>Workout</h1><p>${esc(err.message)}</p><p class="small">Your saved data has not been removed.</p><a class="primary" href="/api/open-workout#plan">Open latest app</a><button class="text-button" id="retry-boot">Try Again</button></main>`;$('#retry-boot')?.addEventListener('click',()=>location.reload());}
+ try{if(document.querySelector('meta[name="workout-release"]')?.content!==APP_RELEASE||!window.WorkoutPlanner||!window.WorkoutPlanningUI||!window.WorkoutWeeklyUI||!window.WorkoutSplitLibrary||!window.WorkoutAskAxo||!window.WorkoutSubscriptions||!window.WorkoutUpdates||!window.WorkoutMapping||!window.WorkoutMappingUI||!T||!window.WorkoutFlourishes||!window.WorkoutAvatars||!window.WorkoutContactPhotos||!window.WorkoutFriendProfile||!window.WorkoutSocialDemo||!window.WorkoutProfile||!window.WorkoutProfileUI||!window.WorkoutGroupsUI||!window.WorkoutGroupsStore||!window.WorkoutGroups)throw new Error('Part of this app is out of date. Open the latest app to restore the planner.');if(!window.WorkoutStore)throw new Error('The local data store could not load. Reopen the app while connected.');window.WorkoutAnalyticsUI?.init({refresh:()=>['analytics-widget-settings','profile-widget-details'].includes(state.modal?.type)?refreshWidgetControls():render()});applyDisplaySettings();await window.WorkoutAccounts.ready();window.WorkoutSetupApplication.recover();const launchIcon=window.WorkoutAppIcons.launchChoice();if(launchIcon&&savePrefs({...prefs(),appIcon:launchIcon},false))window.WorkoutAppIcons.finishLaunchChoice();const initialPreferences=prefs();if(!Array.isArray(readLocal('workout.settings',{}).dashboard?.presets)||initialPreferences.dashboard.starterPresetsVersion!==1||initialPreferences.dashboard.focusPresetsVersion!==1){initialPreferences.dashboard=window.WorkoutDashboard.withStarterPresets(initialPreferences.dashboard,initialPreferences.analyticsArchive);savePrefs(initialPreferences,false);}prepareOpeningAnatomy();store=window.WorkoutStore;await store.init();window.WorkoutFocusWidgets.init({data:()=>dashboardSample?.data||store.getState(),prefs:()=>dashboardSample?.prefs||prefs(),save:(kind,value)=>store.save(kind,value),render,renderModal,toast,sheet,openModal,closeModal,getModal:()=>state.modal,startWeekly:(week,slot)=>exclusive(()=>beginWeeklyWorkout(week,slot)),openSession:session=>openEditor('session',session,true)});window.WorkoutAdaptiveUI.init({prefs,data:()=>store.getState(),modal:()=>state.modal,esc,button,sheet,formatSet,openModal,toast,render,save:(kind,value)=>store.save(kind,value),start:beginAdaptiveWorkout});await window.WorkoutSplitLibrary.init();if(!location.hash)state.tab=launchTab();state.store=store.getState();await window.WorkoutGroupsUI.init({exerciseTimer:()=>timer,joinPartnerWorkout,keepPartnerExercises,instanceFromExercise,renderExerciseCard,flushEditor,editorSession:()=>state.editor?.kind==='session'&&!state.editor.readonly&&state.editor.entity.status==='active'?state.editor.entity:null,resumePartner:()=>{if(active())openEditor('session',active());},workoutSetHeader,formatSet,historySummaryExercise,duration,navigatePage,activeSession:()=>active()?.id,getTraining:()=>state.editor?.kind==='session'&&!state.editor.readonly&&state.editor.entity.status==='active'?state.editor.entity.id:null,getTab:()=>state.tab,setTab:tab=>{state.tab=tab;},showGoals:openGoalManager,showGoalDashboard:openGoalDashboard,getData:()=>store.getState(),getModal:()=>state.modal,esc,button,icon,sheet,dismissModal,openModal,closeModal,renderModal,render,toast,leaveGroups:()=>{if(state.tab==='groups')state.tab='start';}});window.WorkoutProfileUI.init({completeWidgetAddition,getData:()=>store.getState(),getModal:()=>state.modal,esc,button,icon,sheet,historyCard,openModal,closeModal,renderModal,render,toast});window.WorkoutMappingUI.init({enabled:()=>prefs().muscleMapping,closePageOverlay:()=>closeModal(true),openWorkspace:async()=>{if(!prefs().muscleMapping){toast('Enable Muscle Mapping in Features.');return;}closeModal(true);state.tab='start';await window.WorkoutPlanningUI.setView('muscleMapping');window.scrollTo(0,0);},getData:()=>store.getState(),getModal:()=>state.modal,getEditor:()=>state.editor,esc,button,icon,sheet,libraryExerciseName,openModal,renderModal,close:()=>closeModal(),render,toast,flush:flushEditor,saveBatch:entries=>store.saveBatch(entries),resetMappings:expected=>store.resetMappings(expected),replaceEditor:entity=>{if(state.editor?.entity.id===entity.id){state.editor.entity=clone(entity);state.editor.dirty=false;}}});window.WorkoutImportUI.init({data:()=>state.store,sync:()=>store.sync(),open:openModal,renderModal,esc,sheet,toast});window.WorkoutSetup?.init({icon,getData:()=>store.getState(),editor:()=>state.editor,exercise:exerciseInEditor,esc,button,sheet,openModal,renderModal,close:()=>closeModal(true),render,persist:persistEditor,save:(kind,e)=>store.save(kind,e)});window.WorkoutPlanningUI.init({navigatePage,weekCard:(plan,heading)=>dashboardCard({...window.WorkoutDashboard.modules.find(m=>m.id==='training-week'),name:plan.name},false,[],{plan,heading}),openLibrary:openModal,initialView:location.hash.slice(1),openGoals:openGoalManager,getData:()=>store.getState(),save:(kind,entity)=>store.save(kind,entity),saveBatch:entries=>store.saveBatch(entries),refresh:render,toast,startPlan:plan=>exclusive(()=>beginPlannedWorkout(plan)),startWeekly:(week,slotId)=>exclusive(()=>beginWeeklyWorkout(week,slotId)),showWorkspace:()=>{state.editor=null;state.tab='start';},editTemplate:(template,weeklyContext)=>{return openEditor('template',template,false,weeklyContext?{weeklyContext:clone(weeklyContext),libraryReturn:null}:{});},openSession:session=>openEditor('session',session,session.status==='completed')});if(['goals','goal-manager'].includes(location.hash.slice(1)))await openGoalManager();state.store=store.getState();store.subscribe(()=>{state.store=store.getState();window.WorkoutGroupsUI?.reconcile();if(state.editor){const latest=entityById(state.editor.kind,state.editor.entity.id);if(!state.editor.weeklyContext&&latest&&sameEntityContent(latest,state.editor.entity)){state.editor.entity.version=latest.version;state.editor.entity.updated_at=latest.updated_at;}updateSync();updateEditorSaveState();}else if(!document.activeElement?.matches('input,textarea,select'))refreshStoreScreen();else updateSync();if(state.modal?.section==='server-admin'&&(!canViewServer()||state.store.error||!state.store.online&&!state.store.syncing))hideServerPanel('Connection interrupted. Refresh to check access.');if(state.modal?.type==='settings'&&state.modal.section==='data'){const scroll=$('.settings-page .sheet-content')?.scrollTop||0;renderModal();if($('.settings-page .sheet-content'))$('.settings-page .sheet-content').scrollTop=scroll;}});render();window.WorkoutAnatomy?.boot();await window.WorkoutStartup?.ready();if(window.WorkoutUpdates)window.WorkoutUpdates.init({beforeReload:prepareForAppUpdate,onStatus:updateAppStatus,onReady:version=>{const notice=$('#app-update');if(notice)notice.hidden=!version;}}).catch(()=>toast('Offline setup is not ready. Reopen while connected.'));window.WorkoutAccounts.mounted();window.WorkoutAppIcons.apply(prefs().appIcon);setInterval(updateTimers,1000);}catch(err){window.WorkoutStartup?.dismiss();$('#app').innerHTML=`<main class="loading"><span class="loading-mark">W</span><h1>Workout</h1><p>${esc(err.message)}</p><p class="small">Your saved data has not been removed.</p><a class="primary" href="/api/open-workout#plan">Open latest app</a><button class="text-button" id="retry-boot">Try Again</button></main>`;$('#retry-boot')?.addEventListener('click',()=>location.reload());}
 }
 boot();
 })();

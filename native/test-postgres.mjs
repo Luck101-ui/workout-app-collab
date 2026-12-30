@@ -9,7 +9,7 @@ import {destination,verifyAccount,prepareInitialSync,uploadInitial} from './sync
 
 let input='';
 for await (const chunk of process.stdin) input+=chunk;
-const {url,token,session,filename,space}=JSON.parse(input);
+const {url,token,session,filename,space,owner}=JSON.parse(input);
 assert.match(url,/^http:\/\/127\.0\.0\.1:\d+$/);
 const headers={Authorization:'Bearer '+token,Origin:url,'X-Workout-Space':space,'X-Workout-Generation':'1'};
 const account=await (await fetch(url+'/api/accounts/context',{headers})).json();
@@ -194,6 +194,7 @@ assert.equal(report.sqlite,'ok');
 assert.equal(report.count,66);
 assert.equal(report.match,true);
 assert.equal(report.setsMatch,true);
+assert.equal(store.canManageServer(),false);
 assert.deepEqual(repo.state,beforeCheck);
 assert.equal(store.getState().lastSyncAt,syncedAt);
 enabled=false;
@@ -216,3 +217,25 @@ for(const copy of [combined,repo.state]){
 }
 assert.ok((await repo.integrity()).ok);
 driver.close();
+
+// Use a separate SQLite file to check that server privileges are granted
+// by a bound sync only and are cleared when the server rejects the binding.
+enabled=false;
+headers.Authorization='Bearer '+owner;
+headers['X-Workout-Space']='owner';
+delete headers['X-Workout-Workspace'];
+const admin=await (await fetch(url+'/api/accounts/context',{headers})).json();
+assert.equal(admin.server_admin,true);
+headers['X-Workout-Workspace']=admin.sync_id;
+const manager=await phone(filename+'.admin');
+assert.equal(manager.store.canManageServer(),false);
+await prepareInitialSync(manager.repo,admin.sync_id,admin.catalogue_ids);
+enabled=true;
+await manager.store.sync();
+assert.equal(manager.store.canManageServer(),true);
+assert.equal(JSON.stringify(manager.repo.state).includes('server_admin'),false);
+headers['X-Workout-Workspace']='invalid';
+await manager.store.sync();
+assert.equal(manager.store.canManageServer(),false);
+assert.ok((await manager.repo.integrity()).ok);
+manager.driver.close();

@@ -90,6 +90,94 @@ class PostgresAPI(unittest.TestCase):
                 self.assertNotIn('external', self.req('/api/health')[1])
         self.assertNotIn('probe-completed', str(self.req(path, self.code)[1]))
 
+    def test_server_admin_access_and_storage(self):
+        import json
+        import urllib.request
+        path = '/api/server-admin'
+        def create(name, kind):
+            record = self.a.admin(self.a.row('owner'),dict(action='create',name=name,kind=kind))
+            return record['code'],record['account']['id']
+        developer = create('Limited manager','developer')
+        other = create('Another manager','developer')
+        demo = create('Training demo','demo')
+        member = self.profile('Usage fixture')
+        self.assertEqual(self.req(path)[0],401)
+        for who in (member,demo,(self.code,demo[1]),(developer[0],demo[1])):
+            self.assertEqual(self.req(path,*who)[0],403)
+            self.assertNotIn('server_admin',self.req('/api/accounts/context',*who)[1])
+        self.assertEqual(self.req(path,*developer,gen=2)[0],409)
+        self.assertEqual(self.req(path,self.code,member[1])[0],403)
+        for who in [(self.code,'owner'), developer]:
+            self.assertTrue(self.req('/api/accounts/context',*who)[1]['server_admin'])
+        def read(*who):
+            status,report=self.req(path,*who)
+            self.assertEqual(status,200,report)
+            return report,{r['id']:r for r in report['accounts']}
+        owner,previous=read(self.code)
+        self.assertGreater(owner['database_bytes'],0)
+        self.assertEqual(owner['scope'],'owner')
+        self.assertEqual(owner['schema'],3)
+        self.assertTrue({'owner',developer[1],other[1],member[1],demo[1]} <= previous.keys())
+        limited,visible=read(*developer)
+        self.assertEqual(limited['scope'],'managed')
+        self.assertNotIn('database_bytes',limited)
+        self.assertEqual(set(visible),{k for k,v in previous.items() if v['kind'] in ('demo','real')})
+        self.assertIsNone(visible[member[1]]['pending'])
+        for idx,status in enumerate(('completed','active','discarded')):
+            record = dict(workout('sample-'+str(idx),status),notes='only visible in the workout')
+            self.assertEqual(self.req('/api/mutate',*member,data=mutation(record,'session',op='panel-'+str(idx)))[0],200)
+        self.assertEqual(self.req('/api/accounts/update',*member,data=dict(
+            action='activity',pending=3,profile={'value':'private snapshot'},events=[]))[0],200)
+        self.a.admin(self.a.row('owner'),dict(action='access',id=member[1],active=False))
+        report,accounts=read(*developer)
+        stats=accounts[member[1]]
+        self.assertEqual(set(stats),{'id','name','kind','active','workouts','pending','last_seen',
+                                    'last_change','training_bytes','profile_bytes','sync_bytes','social_bytes'})
+        self.assertFalse(stats['active'])
+        self.assertEqual(stats['workouts'],1)
+        self.assertEqual(stats['pending'],3)
+        self.assertTrue(stats['last_change'] and stats['last_seen'])
+        for metric in ('training_bytes','profile_bytes','sync_bytes'):
+            self.assertGreater(stats[metric],previous[member[1]][metric])
+        for sensitive in ('private snapshot','only visible in the workout','token_hash',
+                          'Another manager',developer[0],member[0],self.code):
+            self.assertNotIn(sensitive,json.dumps(report))
+        request = urllib.request.Request(self.url+path, headers={
+            'Authorization':'Bearer '+self.code,'X-Workout-Space':'owner'})
+        with urllib.request.urlopen(request) as response:
+            self.assertEqual(response.headers['Cache-Control'],'no-store')
+        # A local iPhone owner flag never grants permission. Only a bound
+        # administrator gets the server capability on its sync response.
+        for who,can_manage in [((self.code,'owner'),True),(developer,True),(other,True),(demo,False)]:
+            token,space=who
+            headers={'Authorization':'Bearer '+token,'X-Workout-Space':space,
+                     'X-Workout-Workspace':self.a.sync_id(self.a.row(space))}
+            with urllib.request.urlopen(urllib.request.Request(self.url+'/api/state',headers=headers)) as response:
+                self.assertEqual(json.load(response).get('server_admin',False),can_manage)
+            headers['X-Workout-Workspace']='wrong'
+            with self.assertRaises(urllib.error.HTTPError) as denied:
+                urllib.request.urlopen(urllib.request.Request(self.url+path,headers=headers))
+            self.assertEqual(denied.exception.code,403)
+        self.a.admin(self.a.row('owner'),dict(action='access',id=developer[1],active=False))
+        self.assertEqual(self.req(path,*developer)[0],401)
+
+    def test_server_admin_retains_storage_but_resets_demo_counts(self):
+        demo = self.a.admin(self.a.row('owner'),dict(action='create',name='Archive demo',kind='demo'))
+        space=demo['account']['id']
+        def read():
+            status,data=self.req('/api/server-admin',self.code)
+            self.assertEqual(status,200)
+            return next(r for r in data['accounts'] if r['id']==space)
+        self.a.database(self.a.row(space)).mutate(mutation(workout(),'session'))
+        before=read()
+        self.assertEqual(before['workouts'],1)
+        self.a.reset_demo(space)
+        after=read()
+        self.assertEqual(after['workouts'],0)
+        self.assertIsNone(after['last_change'])
+        self.assertGreater(after['training_bytes'],before['training_bytes'])
+        self.assertEqual(after['sync_bytes'],before['sync_bytes'])
+
     def test_catalogue_matches_web(self):
         import json
         from pathlib import Path
@@ -193,7 +281,7 @@ class PostgresAPI(unittest.TestCase):
         token, space = self.profile('Phone')
         with tempfile.TemporaryDirectory() as folder:
             subprocess.run(['node','native/test-postgres.mjs'], text=True, timeout=75,
-                input=json.dumps(dict(url=self.url,token=token,space=space,
+                input=json.dumps(dict(url=self.url,token=token,space=space,owner=self.code,
                                       session=workout('old-session'),filename=folder+'/phone.sqlite3')),check=True)
 
     def test_group_permissions_and_posts(self):
@@ -210,6 +298,12 @@ class PostgresAPI(unittest.TestCase):
             invitation=request(actor,'accounts/presence',dict(action='invite'))
             request(other,'accounts/presence',dict(action='connect',name='Friend',code=invitation['invite']))
         identity=social(peer,'state')['state']['actorId']
+        def usage():
+            status,report=self.req('/api/server-admin', self.code)
+            self.assertEqual(status,200)
+            self.assertNotIn('Our group',str(report))
+            return {a['id']:a['social_bytes'] for a in report['accounts']}
+        baseline=usage()
         gid=social(user,'group-save',dict(title='Our group'))['result']
         social(user,'member-add',dict(id=gid,userId=identity))
         self.assertEqual(social(outsider,'state')['state']['groups'],[])
@@ -222,6 +316,10 @@ class PostgresAPI(unittest.TestCase):
         social(peer,'vote',dict(id=pid,option=1))
         social(peer,'react',dict(id=pid))
         social(peer,'reply',dict(id=pid,body='Yes'))
+        current=usage()
+        for actor in (user,peer):
+            self.assertGreater(current[actor[1]],baseline[actor[1]])
+        self.assertEqual(current[outsider[1]],baseline[outsider[1]])
         post=social(user,'state')['state']['posts'][0]
         self.assertEqual(post['votes'][identity],1)
         self.assertEqual(post['reactions'],[identity])

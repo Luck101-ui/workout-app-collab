@@ -14563,6 +14563,76 @@
         "static/weekly-ui.js"
       ]
     },
+    "server-bar": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "server-filters": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "server-info": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "server-metrics": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "server-panel": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "server-person": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "server-result": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "set-check": {
       "definitions": [
         "static/effort.css",
@@ -19508,7 +19578,7 @@
       ]
     },
     "ui.field": {
-      "classCount": 32,
+      "classCount": 39,
       "classes": [
         "field",
         "search",
@@ -19516,7 +19586,14 @@
         "setting-toggle",
         "sync-center",
         "sync-heading",
-        "sync-totals"
+        "sync-totals",
+        "server-bar",
+        "server-filters",
+        "server-info",
+        "server-metrics",
+        "server-panel",
+        "server-person",
+        "server-result"
       ],
       "consumers": [
         "static/accounts.js",
@@ -19610,6 +19687,7 @@
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs",
         "tests/test_sync_center_browser.cjs",
+        "tests/test_server_admin_browser.cjs",
         "tests/test_disciplines.cjs",
         "tests/test_disciplines_browser.cjs",
         "tests/test_exercise_alias_editor_browser.cjs",

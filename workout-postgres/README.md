@@ -5,7 +5,7 @@ El instalador levanta **la web, la API de Python y PostgreSQL 17**. La API guard
 ## Primera instalación
 
 1. Instala [Docker Desktop para Mac](https://docs.docker.com/desktop/setup/install/mac-install/) y ábrelo. Espera a que el motor esté activo.
-2. [Descarga el proyecto completo en ZIP](https://github.com/Luck101-ui/workout-app-collab/archive/refs/tags/v419.zip). Descomprímelo y guarda la carpeta en una ubicación privada y permanente. Deja `workout-postgres`, `backend` y `frontend` juntas en la raíz del proyecto.
+2. [Descarga el proyecto completo en ZIP](https://github.com/Luck101-ui/workout-app-collab/archive/refs/tags/v420.zip). Descomprímelo y guarda la carpeta en una ubicación privada y permanente. Deja `workout-postgres`, `backend` y `frontend` juntas en la raíz del proyecto.
 3. Abre Terminal, escribe `cd ` con un espacio al final, arrastra **la carpeta descomprimida del proyecto** a Terminal y pulsa Enter. Ejecuta este comando.
 
    ```sh
@@ -23,6 +23,18 @@ Para dar acceso a otra persona, usa **Settings → Alpha testers → Add alpha t
 - **PostgreSQL de una versión anterior**. Conserva la instalación original. En la carpeta antigua `workout-postgres`, ejecuta `sh backup.sh` y comprueba la copia con `sh verify-backup.sh backups/NOMBRE.dump`. Si ya usas el servicio de copias, detenlo con `docker compose stop backups` antes de cambiar de carpeta y conserva también `backups/`. Copia el archivo oculto `.env` y, si existe, `private/` a la nueva carpeta `workout-postgres` antes de ejecutar el instalador. En Finder puedes ver archivos ocultos con ⌘⇧. El instalador reutiliza el volumen, guarda otro respaldo antes de actualizar el esquema 1 o 2 al 3 y conserva los datos. Solo debe funcionar una instalación de este proyecto Compose por Mac.
 - **Servicio web con SQLite**. El puerto nuevo es 8517. El instalador deja intactos el servicio anterior y sus archivos. No transfiere cuentas, datos ni cambios pendientes automáticamente. Sigue la sección de importación si necesitas historial. Mantén el servicio anterior y sus respaldos hasta comparar los resultados.
 - **Nueva descarga del mismo proyecto**. Conserva `.env`, `private/` y las copias. Repetir el instalador respeta la base y el código existente. Si falta `.env` y ya existe el volumen, el instalador se detiene para que recuperes el archivo original.
+
+## Panel de administración del servidor
+
+Con la web actualizada, entra en tu propio perfil y abre **Settings → Server admin**. El panel consulta PostgreSQL al abrirse y al pulsar **Refresh**. Revisa la hora de la consulta y las fechas de **Server backup** y **Encrypted copy**. Si una copia falló o está atrasada, sigue la [guía de protección](PROTECCION.md). Cuando dejas la app en segundo plano o pierdes la conexión, vuelve a pulsar **Refresh** para consultar los datos.
+
+- El propietario ve todas las cuentas y el tamaño de la base completa. Los desarrolladores ven los totales de las cuentas de miembros y demos que administran. Los perfiles de miembro, las demos y el servidor local SQLite carecen de acceso.
+- En **Account storage**, busca por nombre, filtra por acceso o cambios pendientes y ordena por uso, entrenamientos o nombre. Toca una cuenta para ver el desglose. **Reported pending** corresponde al último informe que envió un dispositivo. **Not reported** significa que falta ese dato. Para comprobar la cola actual, abre **Sync center** en el dispositivo.
+- **Workouts** cuenta las sesiones completadas de la versión actual de cada perfil. **Tracked data** estima los bytes de entrenamientos e importaciones, sincronización y actividad, contenido social y perfil. Incluye ejercicios iniciales y datos que PostgreSQL conserva de versiones anteriores de las demos. Se mide con `pg_column_size` sobre los campos principales. Sirve para comparar cuentas.
+- **Database size** usa `pg_database_size` e incluye también índices, tablas compartidas y espacio reservado. Por eso puede ser mayor que la suma por cuenta. Las dos cifras excluyen los archivos de respaldo. Comprueba por separado el espacio libre del Mac.
+- En la web, **Manage access** lleva a las herramientas existentes de **Alpha testers** y **Demo profiles**. En el iPhone actualizado, el panel es de consulta y aparece tras sincronizar correctamente el perfil personal vinculado a una cuenta administradora. Mantén la sincronización activa. Usa la web del Mac para administrar cuentas sin vincular un teléfono.
+
+La consulta `GET /api/server-admin` comprueba los permisos en el servidor. La respuesta incluye nombres, métricas y estados. Omite notas de entrenamiento, mensajes y códigos de acceso. La consulta no modifica cuentas, entrenamientos ni copias. La v420 conserva el esquema 3 de PostgreSQL y no requiere volver a importar el historial.
 
 ## Uso diario y respaldos
 
@@ -63,7 +75,7 @@ La comprobación no sustituye la base en uso. Requiere espacio libre y los roles
 
 ## Centro de sincronización y protección de datos
 
-Para actualizar a **v419**, sigue los pasos de [actualización](#si-ya-instalaste-la-versión-anterior) y ejecuta `sh workout-postgres/setup.sh` desde la raíz de la nueva descarga. Se reconstruyen la API y el servicio de copias. Se conserva el esquema 3 de PostgreSQL. En la web pulsa **Update App**. Para la app nativa hay que actualizar también el paquete iOS sobre la instalación que ya tiene los entrenamientos. Exporta una copia antes y conserva la app instalada.
+Para actualizar a **v420**, sigue los pasos de [actualización](#si-ya-instalaste-la-versión-anterior) y ejecuta `sh workout-postgres/setup.sh` desde la raíz de la nueva descarga. Se reconstruyen la API y el servicio de copias. Se conserva el esquema 3 de PostgreSQL. En la web pulsa **Update App**. Para la app nativa hay que actualizar también el paquete iOS sobre la instalación que ya tiene los entrenamientos. Exporta una copia antes y conserva la app instalada.
 
 Entra en **Settings → Data & sync → Sync center** con tu perfil. Los contadores incluyen los entrenamientos terminados. Excluyen el activo y los eliminados. Una raya indica que falta el dato del servidor. La fecha de la última sincronización correcta empieza a registrarse con esta versión y usa la hora local del dispositivo.
 

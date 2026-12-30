@@ -43,7 +43,13 @@ const bridge=`(()=>{
   page.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/'))requests.push(r.url());});
   const ready=()=>page.waitForFunction(()=>window.WorkoutStore?.getState().initialized&&document.querySelector('[data-action="settings"]'));
   const settled=()=>page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})));await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
-  const settings=async()=>{await page.getByRole('button',{name:'Settings',exact:true}).click();await page.locator('[data-action="settings-data"]').click();await settled();};
+  const settings=async()=>{
+    await page.getByRole('button',{name:'Settings',exact:true}).click();
+    await page.locator('[data-action="settings-data"]').waitFor();
+    assert.equal(await page.locator('[data-section=server-admin]').count(),0);
+    await page.locator('[data-action="settings-data"]').click();
+    await settled();
+  };
   const toggle=()=>page.getByRole('switch',{name:'Sync · Pro',exact:true});
   const persisted=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('qa.native.state')));
   await page.goto('http://127.0.0.1:18613/');await ready();await page.getByRole('button',{name:'History',exact:true}).click();

@@ -9,7 +9,7 @@
   let db, state = empty(), initialized = false, syncing = false, reachable = false, error = '', saveError = '', serial = Promise.resolve();
   // accounts.js scopes storage to the profile and generation. Never add
   // diagnostic metadata to workout snapshots, exports or the mutation queue.
-  let lastSyncAt = null, protectionAlert = '', divergent = [];
+  let lastSyncAt = null, protectionAlert = '', divergent = [], serverAdmin = false;
   const syncStampKey = () => 'workout.sync.last.' + (window.WorkoutNative ? window.WorkoutNative.workspace?.() || 'local' : 'web');
   const listeners = new Set();
   const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('workout-data') : null;
@@ -359,6 +359,7 @@
           s.history_imports=[...batches.values()];
           s.initialized=true;
         });
+        serverAdmin=remote.server_admin===true;
         divergent=differences;
         protectionAlert=backupWarning(remote.protection);
         if(!state.conflict && !state.outbox.length && !saveError && !divergent.length) {
@@ -368,6 +369,7 @@
         window.dispatchEvent?.(new Event('workout-synced'));
       });
     } catch(e) {
+      if([401,403,409].includes(e.status))serverAdmin=false;
       if(!e.status) {reachable=false;error=state.initialized?'Saved on this phone. Waiting for your Mac.':'Connect to your Mac once to load the exercise library.';}
       else error=`Sync paused: ${e.message}. Your changes remain on this phone.`;
     } finally {syncing=false;emit();}
@@ -542,5 +544,5 @@
     return data;
   }
   async function flushLocal(){await lock(async()=>{});if(saveError)throw Error(saveError);}
-  window.WorkoutStore={init,getState,inspectSync,deletedWorkouts,restoreWorkout,exerciseName,preferredLabel,setPreferredLabel,saveExerciseCollection,deleteExerciseCollection,collectionRestorePreview,restoreExerciseCollections,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
+  window.WorkoutStore={init,getState,inspectSync,canManageServer:()=>serverAdmin,deletedWorkouts,restoreWorkout,exerciseName,preferredLabel,setPreferredLabel,saveExerciseCollection,deleteExerciseCollection,collectionRestorePreview,restoreExerciseCollections,flushLocal,saveJournalRecord,removeJournalRecord,restoreJournal,saveNutritionEntry,removeNutritionEntry,setNutritionTargets,applyNutritionSnapshot,save,saveBatch,resetMappings,sync,resolveConflict,exportData,subscribe(cb){listeners.add(cb);return()=>listeners.delete(cb);}};
 })();
