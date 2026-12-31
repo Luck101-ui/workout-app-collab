@@ -84,7 +84,7 @@ const { chromium } = require('playwright');
           const {x,y,width,height}=button.getBoundingClientRect();return {x,y,width,height};
         })
       }));
-      assert.equal(buttons.length,5);
+      assert.equal(buttons.length,6);
       for(const button of buttons){
         assert(button.y>=fieldBottom-1);
         assert(button.x>=0 && button.x+button.width<=width+1 && button.height>=44);
@@ -98,11 +98,15 @@ const { chromium } = require('playwright');
     }
     await page.setViewportSize({width:390,height:844});
     await mode.click();
-    await menu.getByRole('button',{name:/^Assistant/}).click();
-    assert.equal(await mode.innerText(),'Axo Pro · Assistant');
+    await menu.getByRole('button',{name:/^Axo Pro/}).click();
+    assert.equal(await mode.innerText(),'Axo Pro');
     assert(await send.isDisabled());
     await mode.click();
-    await menu.getByRole('button',{name:/^Coach/}).click();
+    await menu.getByRole('button',{name:/Model information/}).click();
+    assert.equal(await menu.getByRole('button',{name:/^GPT-6.1 Terra/}).getAttribute('aria-pressed'),'true');
+    await menu.getByRole('button',{name:/^GPT-6.3 Astra/}).click();
+    const info=page.locator('.ask-composer [data-kind=model]');
+    assert.match(await info.getAttribute('aria-label'),/Astra/);
     await field.press('Enter');
     assert.equal(await field.inputValue(),draft);
     assert.equal(await page.locator('.ask-turn').count(),0);
@@ -112,9 +116,15 @@ const { chromium } = require('playwright');
     await privacy.click();
     await menu.getByRole('button',{name:/^Never share/}).click();
     assert.equal(requests.filter(req=>req.method()==='POST'||!req.url().startsWith(url+'/')).length,0);
+    await page.evaluate(()=>{
+      const saved=JSON.parse(localStorage.getItem('workout.askAxo.v1'));
+      saved.composer.mode='coach';
+      localStorage.setItem('workout.askAxo.v1',JSON.stringify(saved));
+    });
     await page.reload();
     await open();
-    assert.equal(await mode.innerText(),'Axo Pro · Coach');
+    assert.match(await info.getAttribute('aria-label'),/Astra/);
+    assert.equal(await mode.innerText(),'Axo Pro');
     assert.match(await privacy.getAttribute('aria-label'),/Never share/);
     assert.equal(await field.inputValue(),draft);
     await page.getByRole('button',{name:'More questions'}).click();
@@ -129,6 +139,66 @@ const { chromium } = require('playwright');
     await field.fill('Where do I start?');
     await send.click();
     await page.locator('[data-axo-guide]').waitFor();
+    await ctx.setOffline(false);
+    // Keep all accounts and API replies synthetic, including the follow-up history.
+    await page.evaluate(()=>{
+      Object.defineProperty(WorkoutAccounts,'context',{value:{account:{kind:'owner'}}});
+      window.chatRequests=[];
+      const original=window.fetch;
+      window.fetch=(path,options)=>{
+        if(path!=='/api/axo/chat')return original(path,options);
+        chatRequests.push(JSON.parse(options.body));
+        if(chatRequests.length===1){
+          const bytes=new TextEncoder();
+          const stream=new ReadableStream({start(controller){
+            const emit=value=>controller.enqueue(bytes.encode('data: '+JSON.stringify(value)+'\n\n'));
+            emit({delta:'Synthetic'});
+            window.finishReply=()=>{
+              emit({delta:' reply <b>plain text</b>'});
+              emit({reply:'Synthetic reply <b>plain text</b>'});
+              controller.close();
+            };
+          }});
+          return Promise.resolve(new Response(stream,{headers:{'Content-Type':'text/event-stream'}}));
+        }
+        if(chatRequests.length===4){
+          return Promise.resolve(new Response('data: {"delta":"unfinished"}\n\n',
+            {headers:{'Content-Type':'text/event-stream'}}));
+        }
+        return Promise.resolve(Response.json(chatRequests.length===3?
+          {message:'OpenAI reached a usage limit.'}:{reply:'Synthetic reply <b>plain text</b>'},
+          {status:chatRequests.length===3?429:200}));
+      };
+    });
+    await mode.click();
+    await menu.getByRole('button',{name:/^Axo Pro/}).click();
+    await field.fill('First sample');
+    await send.click();
+    await page.locator('[data-live-reply]').filter({hasText:/^Synthetic$/}).waitFor();
+    await page.evaluate(()=>window.finishReply());
+    await page.getByText('Synthetic reply <b>plain text</b>',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(()=>chatRequests[0].model),'gpt-6.3-astra');
+    await info.click();
+    await menu.getByRole('button',{name:/^GPT-6.1 Terra/}).click();
+    await field.fill('Another question');
+    await send.click();
+    await page.waitForFunction(()=>window.chatRequests.length===2);
+    assert.equal(await page.evaluate(()=>chatRequests[1].model),'gpt-6.1-terra');
+    const turns=await page.evaluate(()=>chatRequests[1].messages);
+    assert.deepEqual(turns,[
+      {role:'user',content:'First sample'},
+      {role:'assistant',content:'Synthetic reply <b>plain text</b>'},
+      {role:'user',content:'Another question'}
+    ]);
+    await field.fill('Keep on failure');
+    await send.click();
+    await page.getByText('OpenAI reached a usage limit.',{exact:true}).waitFor();
+    assert.equal(await field.inputValue(),'Keep on failure');
+    await send.click();
+    await page.getByText('The reply was interrupted. Your draft is saved.',{exact:true}).waitFor();
+    assert.equal(await field.inputValue(),'Keep on failure');
+    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('workout.askAxo.v1')));
+    assert.equal(saved.threads.find(t=>t.topic==='chat').messages.length,4);
     assert.deepEqual(errors,[]);
     console.log('Passed two-row layout, menu placement, modes, permissions, offline persistence, legacy draft, private preview and Simple send.');
   } finally {

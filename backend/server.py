@@ -27,6 +27,7 @@ from backup_report import backup_status, protection_status
 from database import APIError, Database, StorageUnavailable, encode
 import app_icons
 import server_admin
+import device_sessions
 
 MAX_BODY = 2 * 1024 * 1024
 STATIC = Path(__file__).with_name("static").resolve()
@@ -206,10 +207,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_HEAD(self):
         self._run(self._get)
 
-    def _account(self):
+    def _account(self, *, pairing=False):
         if not self.server.accounts:
             return None, None, self.server.db
-        actor, row = self.server.accounts.authenticate(self.headers)
+        actor, row = self.server.accounts.authenticate(self.headers, pairing=pairing)
         binding=self.headers.get("X-Workout-Workspace")
         if binding and (not self.server.accounts.postgres or binding!=self.server.accounts.sync_id(row)):
             raise APIError(403,"workspace","Reconnect to the original Workout profile.")
@@ -232,8 +233,12 @@ class Handler(BaseHTTPRequestHandler):
             manifest=json.loads((self.server.static_root/'manifest.webmanifest').read_text())
             manifest.update(id=base,start_url=base,scope=base)
             self._send(200,encode(manifest),'application/manifest+json');return
+        if path == "/api/accounts/devices":
+            actor,row,_=self._account()
+            self._json(200, device_sessions.handle(self.server.accounts, actor, row, self.headers))
+            return
         if path == "/api/accounts/context":
-            actor,row,db=self._account()
+            actor,row,db=self._account(pairing=True)
             context = self.server.accounts.context(actor,row) if row else {'enabled':False}
             if server_admin.allowed(self.server.accounts, actor, row):
                 context['server_admin'] = True
@@ -320,15 +325,41 @@ class Handler(BaseHTTPRequestHandler):
             raise APIError(503, "update_unavailable", "The app update is not ready")
         return release.group(1)
 
+    def _stream_chat(self, payload, reply):
+        started = False
+
+        def send(event):
+            nonlocal started
+            if not started:
+                self.close_connection = True
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                self.send_header("Cache-Control", "no-store, no-transform")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("Connection", "close")
+                self.end_headers()
+                started = True
+            self.wfile.write(b"data: " + encode(event).encode("utf-8") + b"\n\n")
+            self.wfile.flush()
+
+        try:
+            result = reply(payload, lambda delta: send({"delta": delta}))
+        except APIError as error:
+            if not started:
+                raise
+            send({"error": str(error)})
+        else:
+            send(result)
+
     def do_POST(self):
         self._run(self._post)
 
     def _post(self):
         self._guard(write=True)
         path=urlsplit(self.path).path
-        account_request=path in ("/api/accounts/admin","/api/accounts/update","/api/accounts/presence")
+        account_request=path in ("/api/accounts/devices","/api/accounts/admin","/api/accounts/update","/api/accounts/presence")
         import_request = path == "/api/history-import"
-        if not account_request and not import_request and path not in ("/api/mutate","/api/native-import","/api/community"):
+        if not account_request and not import_request and path not in ("/api/mutate","/api/native-import","/api/community","/api/axo/chat"):
             raise APIError(404, "not_found", "Unknown API endpoint")
         if self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
             raise APIError(415, "content_type", "Send application/json")
@@ -352,7 +383,18 @@ class Handler(BaseHTTPRequestHandler):
             payload = strict_json(raw.decode("utf-8"))
         except (ValueError, UnicodeError, RecursionError):
             raise APIError(400, "json", "Send a valid JSON object with finite numbers and unique fields")
+        if path == "/api/accounts/devices":
+            actor,row,_=self._account(pairing=isinstance(payload,dict) and payload.get('action')=='register')
+            self._json(200, device_sessions.handle(self.server.accounts,actor,row,self.headers,payload,write=True))
+            return
         actor,row,db=self._account()
+        if path == "/api/axo/chat":
+            if not row or row['id'] != 'owner' or actor['id'] != 'owner':
+                raise APIError(403, "owner", "Axo chat requires the owner account.")
+            from axo_chat import reply
+            if self.headers.get("Accept") == "text/event-stream":
+                return self._stream_chat(payload, reply)
+            return self._json(200, reply(payload))
         if account_request:
             if not self.server.accounts: raise APIError(404,'accounts','Accounts are not enabled on this test server.')
             result=self.server.presence.handle(actor,row,payload) if path.endswith('/presence') else self.server.accounts.admin(actor,payload) if path.endswith('/admin') else self.server.accounts.update(actor,row,payload)

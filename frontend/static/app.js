@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261231-workout-review-4';
+const APP_RELEASE='20261231-device-sessions-3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -400,6 +400,7 @@ function settingsIndex(){
  ${featureList()}
  <section class="settings-index-group"><h3>System</h3><div class="settings-group">
  ${row('data',navLabels.data,'refresh','app & data sync center integrity protection pro across devices backup export retry update','settings-data')}
+ ${deviceAccess()||deviceEnded()?row('devices','Devices & sessions','cloud','devices sessions signed in active browser phone access logout revoke'):''}
  ${canViewServer()?row('server-admin','Server admin','cloud','postgresql storage users accounts backups reports monitor'):''}
  ${row('about','About & support','info','update version repair recovery installation add home screen')}
  </div></section>
@@ -508,7 +509,9 @@ function compactSettingsBody(html){
  }
  return template.innerHTML;
 }
-function settingsMarkup(){const p=prefs(),section=state.modal.section||'main';let content='';const headings={'server-admin':'Server admin',subscriptions:'Plans & subscriptions','alpha-testers':window.WorkoutAccounts.title('real'),'demo-profiles':window.WorkoutNativeProfiles?'Local demo profiles':window.WorkoutAccounts.title('demo'),developer:'Flourish appearance','setup-launcher':'Setup Launcher',main:'Settings','core-features':'Core Features',privacy:'Privacy',accessibility:navLabels.accessibility,history:'History',exercises:'Exercises',groups:'Social Beta',goals:'Goals Alpha',features:'Features',style:navLabels.style,type:'Typography','app-icon':'App icon',about:'About & support',layout:navLabels.layout,display:navLabels.display,themes:'Themes',defaults:'General',tracking:navLabels.tracking,dashboard:'Edit dashboard',data:navLabels.data,'import-export':navLabels['import-export'],'import-source':window.WorkoutImportSources.get(state.modal.importSource)?.name||'Import source',install:'Add to Home Screen',...Object.fromEntries(settingsFeatures.map(f=>['feature-'+f[0],f[1]]))};
+function settingsMarkup(){const p=prefs(),section=state.modal.section||'main';let content='';const headings={devices:'Devices & sessions','server-admin':'Server admin',subscriptions:'Plans & subscriptions','alpha-testers':window.WorkoutAccounts.title('real'),'demo-profiles':window.WorkoutNativeProfiles?'Local demo profiles':window.WorkoutAccounts.title('demo'),developer:'Flourish appearance','setup-launcher':'Setup Launcher',main:'Settings','core-features':'Core Features',privacy:'Privacy',accessibility:navLabels.accessibility,history:'History',exercises:'Exercises',groups:'Social Beta',goals:'Goals Alpha',features:'Features',style:navLabels.style,type:'Typography','app-icon':'App icon',about:'About & support',layout:navLabels.layout,display:navLabels.display,themes:'Themes',defaults:'General',tracking:navLabels.tracking,dashboard:'Edit dashboard',data:navLabels.data,'import-export':navLabels['import-export'],'import-source':window.WorkoutImportSources.get(state.modal.importSource)?.name||'Import source',install:'Add to Home Screen',...Object.fromEntries(settingsFeatures.map(f=>['feature-'+f[0],f[1]]))};
+ if(section==='devices')content=devicesMarkup(state.modal);
+ else if(state.modal.devicePanel){state.modal.devicePanel.controller?.abort();delete state.modal.devicePanel;}
  if(section==='server-admin')content=serverAdminMarkup(state.modal);
  else if(state.modal.serverPanel){state.modal.serverPanel.controller?.abort();delete state.modal.serverPanel;}
  if(section==='main')content=settingsIndex();
@@ -2090,6 +2093,141 @@ function workoutConflict(s){
  };
  return '<p>Phone · '+esc(describe(s.sessions.find(x=>x.id===conflict.id)))+'</p><p>Server · '+esc(describe(conflict.current))+'</p>';
 }
+function deviceAccess(){
+ const native=window.WorkoutNative;
+ if(native)return !window.WorkoutNativeProfile?.demo&&native.deviceSession?.()&&native.syncEnabled?.();
+ return window.WorkoutAccounts?.deviceSession?.()&&!window.WorkoutAccounts.sessionEnded;
+}
+function deviceEnded(){
+ return (window.WorkoutNative||window.WorkoutAccounts)?.sessionEnded===true;
+}
+function deviceButton(command,text,cls='text-button',id=''){
+ return button('device-session',text,cls,`data-device-command="${command}" data-id="${esc(id)}"`);
+}
+function hideDevices(message){
+ const m=state.modal;
+ if(m?.section!=='devices'||!m.devicePanel)return;
+ m.devicePanel.controller?.abort();
+ m.devicePanel={error:message};renderModal();
+}
+window.addEventListener('offline',()=>hideDevices('Offline. Reconnect to check devices.'));
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden')hideDevices('Refresh to view private device details.');
+});
+window.addEventListener('workout-session-ended',()=>{
+ hideDevices('Session ended.');
+ hideServerPanel('Session ended.');
+ if(state.modal?.section==='data')renderModal();
+});
+function loadDevices(m,payload=null){
+ m.devicePanel?.controller?.abort();
+ const controller=new AbortController();
+ const panel=m.devicePanel={controller,loading:true};
+ const current=()=>state.modal===m&&m.section==='devices'&&m.devicePanel===panel;
+ queueMicrotask(async()=>{
+  const timer=setTimeout(()=>controller.abort(),15000);
+  try{
+   if(!current()||!deviceAccess())return;
+   const response=await fetch('/api/accounts/devices',{cache:'no-store',signal:controller.signal,
+    method:payload?'POST':'GET',headers:payload?{'Content-Type':'application/json','X-Workout-Client':'workout-web'}:{},
+    body:payload?JSON.stringify(payload):undefined});
+   const data=await response.json();
+   if(!response.ok){
+    panel.error=response.status===401?'Session ended. Reconnect your account.':
+     response.status===404?'Refresh to check whether this session still exists.':'Could not update devices. Check your connection and access.';
+   }else if(payload?.action==='logout'&&data.ok){
+    await (window.WorkoutNative||window.WorkoutAccounts).endSession();
+    if(!window.WorkoutNative)location.reload();
+    return;
+   }else{
+    if(!Array.isArray(data.devices)||data.devices.filter(d=>d.is_current).length!==1)throw Error();
+    panel.devices=data.devices;
+    panel.checked=data.checked_at;
+    if(payload)panel.status=payload.action==='rename'?'Name saved.':'Session ended. Other devices stay connected.';
+   }
+  }catch{
+   panel.error=payload?'Could not confirm the change. Refresh to check before retrying.':'Cannot reach the server. Check your connection.';
+  }finally{
+   clearTimeout(timer);panel.loading=false;delete panel.controller;
+   if(current())renderModal();
+  }
+ });
+ return panel;
+}
+function devicesMarkup(m){
+ if(deviceEnded())return '<p role="alert">Session ended. Your local workouts are still on this device.</p>'+
+  (window.WorkoutNative?'<p>Open Data & sync and reconnect to the same account.</p>':deviceButton('login','Sign in again','primary full'));
+ if(!deviceAccess())return '<p>Enable sync and connect your personal profile to see devices.</p>';
+ const panel=m.devicePanel||loadDevices(m);
+ if(panel.loading)return '<p role="status">Checking sessions…</p>';
+ const refresh=deviceButton('refresh',icon('refresh')+' Refresh');
+ if(panel.error)return `<p role="alert">${esc(panel.error)}</p>${refresh}`;
+ const list=panel.devices,here=list.find(d=>d.is_current),others=list.filter(d=>!d.is_current);
+ const selected=list.find(d=>d.id===panel.target);
+ if(selected){
+  const name=esc(selected.label);
+  const cancel=deviceButton('cancel','Cancel','secondary full');
+  if(panel.edit)return `<div class="device-panel"><h3>Rename device</h3>
+    <label class="field">Device name<input id="session-name" maxlength="60" autocomplete="off" value="${name}"></label>
+    <p>Choose a name you recognise, such as “Home Mac”.</p>
+    <div class="device-actions">${cancel}${deviceButton('save','Save name','primary full')}</div></div>`;
+  const own=selected.is_current;
+  const blocked=own&&(state.store.syncing||state.store.pending||state.store.saveError||state.store.conflict||state.editor);
+  return `<div class="device-panel"><h3>${own?'Sign out of':'End session on'} ${name}?</h3>
+   <p>This stops future server access for this session. Local workouts and pending edits stay on the device. Reconnect to the same account to resume syncing.</p>
+   <p>Other devices stay signed in. Anyone with the original private code can sign in again.</p>
+   ${blocked?'<p class="notice" role="alert">Close the editor and wait for sync to finish before signing out.</p>':''}
+   <div class="device-actions">${cancel}${blocked?'':deviceButton('confirm',own?'Sign out':'End session','primary full')}</div></div>`;
+ }
+ const stamp=value=>value?syncTime(Date.parse(value)):'Not reported';
+ const card=d=>`<section class="device-card">
+  <div class="device-top"><strong>${esc(d.label)}</strong><small class="${d.recent?'device-recent':''}">${d.recent?'Recent':'Inactive'}</small></div>
+  <small>${d.client==='ios'?'iOS app':'Web browser'} · ${esc(d.id.slice(0,8))}</small>
+  ${serverFacts([['Last contact',stamp(d.seen_at)],['Last sync',stamp(d.synced_at)],['Signed in',stamp(d.signed_in_at)]])}
+  <div class="device-actions">${deviceButton('rename','Rename','text-button',d.id)}
+  ${deviceButton('end',d.is_current?'Sign out':'End session','text-button',d.id)}</div></section>`;
+ return `<div class="device-panel">
+  <div class="device-top"><strong>${list.length} signed in</strong>${refresh}</div>
+  <p>Recent means the server heard from this session in the last two minutes. Last sync shows the last successful sync reported by this device.</p>
+  ${panel.status?`<p role="status">${esc(panel.status)}</p>`:''}
+  <h3>This device</h3>${card(here)}
+  <h3>Other devices · ${others.length}</h3>
+  ${others.map(card).join('')||'<p>No other registered sessions.</p>'}
+  <p>Updated ${esc(stamp(panel.checked))}. One device can have several browser or app sessions. Older clients appear after updating and connecting.</p></div>`;
+}
+function deviceAction(m,d){
+ if(m?.section!=='devices')return;
+ const cmd=d.deviceCommand,panel=m.devicePanel;
+ if(cmd==='login'&&!window.WorkoutNative){
+  if(state.editor||state.store.saveError){toast('Finish saving your workout before signing in.');return;}
+  location.reload();return;
+ }
+ if(!deviceAccess()||panel?.loading)return;
+ if(cmd==='refresh')loadDevices(m);
+ else if(cmd==='cancel'){delete panel.target;delete panel.edit;}
+ else if(cmd==='rename'||cmd==='end'){
+  panel.target=d.id;panel.edit=cmd==='rename';
+ }else{
+  const target=panel.devices?.find(x=>x.id===panel.target);
+  if(!target)return;
+  if(cmd==='save'&&panel.edit){
+   const input=$('#session-name'),name=input.value.trim();
+   if(!name||name.length>60||/[\u0000-\u001f\u007f]/.test(name)){
+    input.focus();toast('Enter a device name with 1 to 60 characters.');return;
+   }
+   loadDevices(m,{action:'rename',id:target.id,name});
+  }else if(cmd==='confirm'&&!panel.edit){
+   if(target.is_current&&(state.store.syncing||state.store.pending||state.store.saveError||state.store.conflict||state.editor)){
+    renderModal();return;
+   }
+   loadDevices(m,{action:target.is_current?'logout':'revoke',id:target.id});
+  }
+ }
+ renderModal();
+ const box=$('.settings-page .sheet-content');if(box)box.scrollTop=0;
+ if(cmd==='rename')$('#session-name')?.select();
+}
+
 // The local native account always looks like an owner. Only a bound server
 // sync can grant the menu entry. The endpoint checks access on every request.
 function canViewServer(){
@@ -2328,7 +2466,7 @@ function appDataMarkup(about=false){
  const warning=!s.saveError&&enabled&&s.online?s.error:'',center=syncCenterMarkup();
  const conflict=s.conflict?.kind==='session'&&s.conflict.current?.id&&s.sessions.some(x=>x.id===s.conflict.id);
  const review=reviewButton('open',icon('history')+' Review workouts'+icon('chevron'),'settings-link');
- return `${conflict?`<div class="notice"><strong>${s.conflict.id===s.conflict.current.id?'Workout changed on another device':'Possible duplicate workout'}</strong><p>Compare both copies to resume syncing.</p></div>`:s.conflict?`<div class="notice"><strong>This record changed on another device.</strong>${workoutConflict(s)}<p style="margin:8px 0">Choose which version to keep. Export a backup first if you want to retain both.</p><div class="stack">${button('conflict-local','Keep This Phone’s Version','secondary full')}${button('conflict-server','Use Server Version','secondary full')}</div></div>`:''}${native?`<div class="settings-group">${settingToggle('syncEnabled','Sync · Pro',enabled,'Sync workouts with your private server.')}</div>`:''}<div class="sync-heading"><h3>Sync center</h3><span data-sync-settings-status role="status">${esc(syncCenterStatus())}</span></div><section class="sync-center" aria-label="Sync center"><h4>Completed workouts</h4><div data-sync-center aria-live="polite">${center}</div><div class="settings-group">${review}</div></section>${native?`<p class="sheet-note" data-sync-preview-note data-settings-note ${enabled?'':'hidden'}>Connect your personal profile to sync existing workouts and future edits.</p>`:''}<p class="small muted" data-sync-settings-error data-settings-note role="alert" ${warning?'':'hidden'}>${esc(warning||s.error||'')}</p><div class="settings-group">${row('sync-check','Check integrity','check',s.syncing||state.modal.syncProbe?.verify&&state.modal.syncProbe.busy?'disabled':'')}${row('sync-now','Sync Now','refresh',`${enabled?'':'hidden'} ${configured?'':'disabled aria-disabled="true" title="Sync is not connected yet"'}`)}${native&&!window.WorkoutNativeProfile?.demo?row('sync-connect',configured?'Reconnect account':'Connect account','cloud',enabled?'':'hidden'):''}${native&&window.WorkoutNative.hasRecovery?.()?row('sync-recovery','Export pre-sync backup','export'):''}${updateRow}</div>${updateStatus}<h3 class="appearance-heading">Backup & transfer</h3><div class="settings-group">${row('export-data','Export Backup','export')}${row('history-recovery','Deleted workouts','trash')}${row('groups-settings','Groups & goals backup','groups')}${row('settings-section','Import data','sort','data-section="import-export"')}</div><p class="sheet-note" style="margin:20px 0 0">${native?'Workouts save on this phone. Export a backup to keep a separate copy.':'Workouts save on this phone first. Open the app when your private server is reachable to sync. Unsynced entries are only on this device.'}</p>`;
+ return `${conflict?`<div class="notice"><strong>${s.conflict.id===s.conflict.current.id?'Workout changed on another device':'Possible duplicate workout'}</strong><p>Compare both copies to resume syncing.</p></div>`:s.conflict?`<div class="notice"><strong>This record changed on another device.</strong>${workoutConflict(s)}<p style="margin:8px 0">Choose which version to keep. Export a backup first if you want to retain both.</p><div class="stack">${button('conflict-local','Keep This Phone’s Version','secondary full')}${button('conflict-server','Use Server Version','secondary full')}</div></div>`:''}${native?`<div class="settings-group">${settingToggle('syncEnabled','Sync · Pro',enabled,'Sync workouts with your private server.')}</div>`:''}<div class="sync-heading"><h3>Sync center</h3><span data-sync-settings-status role="status">${esc(syncCenterStatus())}</span></div><section class="sync-center" aria-label="Sync center"><h4>Completed workouts</h4><div data-sync-center aria-live="polite">${center}</div><div class="settings-group">${review}${deviceAccess()||deviceEnded()?button('settings-section',icon('cloud')+' Devices & sessions'+icon('chevron'),'settings-link','data-section="devices"'):''}</div></section>${native?`<p class="sheet-note" data-sync-preview-note data-settings-note ${enabled?'':'hidden'}>Connect your personal profile to sync existing workouts and future edits.</p>`:''}<p class="small muted" data-sync-settings-error data-settings-note role="alert" ${warning?'':'hidden'}>${esc(warning||s.error||'')}</p><div class="settings-group">${row('sync-check','Check integrity','check',s.syncing||state.modal.syncProbe?.verify&&state.modal.syncProbe.busy?'disabled':'')}${row('sync-now','Sync Now','refresh',`${enabled?'':'hidden'} ${configured?'':'disabled aria-disabled="true" title="Sync is not connected yet"'}`)}${native&&!window.WorkoutNativeProfile?.demo?row('sync-connect',configured?'Reconnect account':'Connect account','cloud',enabled?'':'hidden'):''}${native&&window.WorkoutNative.hasRecovery?.()?row('sync-recovery','Export pre-sync backup','export'):''}${updateRow}</div>${updateStatus}<h3 class="appearance-heading">Backup & transfer</h3><div class="settings-group">${row('export-data','Export Backup','export')}${row('history-recovery','Deleted workouts','trash')}${row('groups-settings','Groups & goals backup','groups')}${row('settings-section','Import data','sort','data-section="import-export"')}</div><p class="sheet-note" style="margin:20px 0 0">${native?'Workouts save on this phone. Export a backup to keep a separate copy.':'Workouts save on this phone first. Open the app when your private server is reachable to sync. Unsynced entries are only on this device.'}</p>`;
 }
 function installMarkup(){return `<p class="sheet-note">Open this private address in Safari on your iPhone.</p><ol class="install-steps"><li>Tap Safari’s Share button.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Keep <strong>Open as Web App</strong> enabled, then tap Add.</li><li>Open Workout while connected once so it can save the app and exercise library.</li></ol><p class="sheet-note">After that, logging works offline. Reopen the app when your Mac and Tailscale are reachable to sync.</p>`;}
 function exerciseChoices(name,label,options,selected){
@@ -2689,6 +2827,7 @@ async function doAction(action,el,beforeDismiss){
   });
   break;
  }
+ case 'device-session':deviceAction(m,d);break;
  case 'server-refresh':
   if(m?.section==='server-admin'&&canViewServer()){
    m.serverPanel=loadServerPanel(m,m.serverPanel);

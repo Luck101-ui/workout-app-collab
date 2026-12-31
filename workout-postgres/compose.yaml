@@ -17,6 +17,7 @@ services:
       - ./sql/03-app-role.sql:/docker-entrypoint-initdb.d/03-app-role.sql:ro
       - ./sql/04-backend.sql:/docker-entrypoint-initdb.d/04-backend.sql:ro
       - ./sql/05-sync-social.sql:/docker-entrypoint-initdb.d/05-sync-social.sql:ro
+      - ./sql/06-device-sessions.sql:/docker-entrypoint-initdb.d/06-device-sessions.sql:ro
       - ./sql/90-verify.sql:/docker-entrypoint-initdb.d/90-verify.sql:ro
     healthcheck:
       # Only the final server listens on TCP during first-time initialization.

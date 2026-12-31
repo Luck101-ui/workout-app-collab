@@ -31,6 +31,8 @@ class AutomaticBackup(unittest.TestCase):
         def run(args, **options):
             self.assertTrue(options['check'])
             if args[0] == 'pg_dump':
+                self.assertIn('--exclude-table-data=workout.device_sessions', args)
+                self.assertIn('--exclude-table-data=workout.device_links', args)
                 self.dumps += 1
                 Path(args[args.index('--file')+1]).write_bytes(b'dump ' + str(self.dumps).encode())
             else:

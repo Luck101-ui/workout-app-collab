@@ -116,7 +116,7 @@ class PostgresAPI(unittest.TestCase):
         owner,previous=read(self.code)
         self.assertGreater(owner['database_bytes'],0)
         self.assertEqual(owner['scope'],'owner')
-        self.assertEqual(owner['schema'],3)
+        self.assertEqual(owner['schema'],4)
         self.assertTrue({'owner',developer[1],other[1],member[1],demo[1]} <= previous.keys())
         limited,visible=read(*developer)
         self.assertEqual(limited['scope'],'managed')
@@ -273,6 +273,107 @@ class PostgresAPI(unittest.TestCase):
         row = self.a.row(created['account']['id'])
         self.a.update(row,row,{'action':'setup','draft':{'name':name},'consent':CONSENT})
         return (created['code'],row['id'])
+
+    def register_device(self, account, name, client='web'):
+        status, data = self.req('/api/accounts/devices', *account,
+            data={'action':'register','name':name,'client':client})
+        self.assertEqual(status, 200)
+        self.assertTrue(data['credential'].startswith('ws1.'))
+        return (data['credential'],account[1])
+
+    def test_devices_scoped_revocation_and_pending_changes(self):
+        path = '/api/accounts/devices'
+        first, other = self.profile('Session owner'), self.profile('Another user')
+        self.assertEqual(self.req(path)[0],401)
+        self.assertEqual(self.req(path, *first)[0],403)
+        self.assertTrue(self.req('/api/accounts/context',*first)[1]['device_sessions'])
+        a = self.register_device(first,'Laptop')
+        b = self.register_device(first,'Phone','ios')
+        c = self.register_device(other,'Tablet')
+        def act(who, action, **args):
+            return self.req(path,*who,data=dict(action=action,**args))
+        self.assertNotEqual(a[0],b[0])
+        self.assertEqual(act(a,'register',client='web',name='Clone')[0],403)
+        self.assertEqual(act(b,'pair')[0],400)
+        self.assertEqual(self.req('/api/state',a[0],other[1])[0],403)
+        rows = self.req(path,*a)[1]['devices']
+        self.assertEqual(len(rows),2)
+        self.assertEqual(set(rows[0]),{'id','label','client','signed_in_at','seen_at','synced_at','is_current','recent'})
+        self.assertTrue(rows[0]['is_current'] and rows[0]['recent'])
+        self.assertIsNone(rows[1]['synced_at'])
+        self.assertEqual(act(b,'synced')[0],200)
+        target = rows[1]['id']
+        for action in ('rename','revoke'):
+            self.assertEqual(act(c,action,id=target,name='Other')[0],404)
+        self.assertEqual(act(a,'revoke',id=rows[0]['id'])[0],403)
+        self.assertEqual(act(a,'logout',id=target)[0],403)
+        self.assertEqual(act(a,'rename',id=target,name=' ')[0],400)
+        changed = act(a,'rename',id=target,name=' Personal phone ')[1]['devices'][1]
+        self.assertEqual(changed['label'],'Personal phone')
+        self.assertTrue(changed['synced_at'])
+        op=mutation(workout("saved"),"session")
+        self.assertEqual(self.req('/api/mutate',*b,data=op)[0],200)
+        self.assertEqual(act(a,'revoke',id=target)[0],200)
+        self.assertEqual(act(a,'revoke',id=target)[0],404)
+        for url in (path,'/api/state','/api/export','/api/sync-status','/api/accounts/context'):
+            self.assertEqual(self.req(url,*b)[0],401)
+        later=mutation(workout('queued'),'session',op='queued-edit')
+        self.assertEqual(self.req('/api/mutate',*b,data=later)[0],401)
+        self.assertEqual(len(self.req('/api/state',*a)[1]['sessions']),1)
+        self.assertEqual(len(self.req('/api/state',*c)[1]['sessions']),0)
+        replacement = self.register_device(first,'Replacement','ios')
+        for _ in range(2):
+            self.assertEqual(self.req('/api/mutate',*replacement,data=later)[0],200)
+        self.assertEqual(len(self.req('/api/state',*a)[1]['sessions']),2)
+        self.assertEqual(act(a,'logout',id=rows[0]['id'])[0],200)
+        self.assertEqual(self.req(path,*a)[0],401)
+        self.assertEqual(len(self.req(path,*replacement)[1]['devices']),1)
+
+    def test_device_rotation_and_suspension(self):
+        for action in ('access','rotate-code'):
+            account = self.profile('Rotate '+action)
+            token = self.register_device(account,'Old browser')
+            self.a.admin(self.a.row('owner'),dict(action=action,id=account[1],active=False))
+            if action=='access':
+                self.a.admin(self.a.row('owner'),dict(action=action,id=account[1],active=True))
+            self.assertEqual(self.req('/api/state',*token)[0],401)
+
+    def test_pair_link_once_only_and_revocation(self):
+        path='/api/accounts/devices'
+        own=(self.code,'owner')
+        issuer=self.register_device(own,'Main')
+        control=self.register_device(own,'Other')
+        self.assertEqual(self.req('/api/server-admin',*issuer)[0],200)
+        demo=self.a.admin(self.a.row('owner'),dict(action='create',kind='demo',name='Session demo'))['account']['id']
+        self.assertEqual(self.req(path,issuer[0],demo)[0],403)
+        self.assertNotIn('device_sessions',self.req('/api/accounts/context',issuer[0],demo)[1])
+        def issue():
+            return self.req(path,*issuer,data={'action':'pair'})[1]['link']
+        stale=issue()
+        link=issue()
+        self.assertEqual(self.req('/api/state',link)[0],401)
+        self.assertEqual(self.req('/api/accounts/context',stale)[0],401)
+        self.assertEqual(self.req('/api/accounts/context',link)[0],200)
+        def redeem(_):
+            return self.req(path,link,data={'action':'register','name':'New','client':'web'})[0]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(sorted(pool.map(redeem,range(2))),[200,401])
+        expired=issue()
+        with self.a.connect() as con:
+            con.execute("UPDATE workout.device_links SET expires_at=now()-interval '1 minute' WHERE credential_hash=?",
+                        (self.a.digest(expired),))
+        self.assertEqual(self.req('/api/accounts/context',expired)[0],401)
+        pending=issue()
+        target=self.req(path,*issuer)[1]['devices'][0]['id']
+        self.assertEqual(self.req(path,*control,data={'action':'revoke','id':target})[0],200)
+        self.assertEqual(self.req('/api/accounts/context',pending)[0],401)
+        self.assertEqual(self.req('/api/server-admin',*issuer)[0],401)
+        from unittest.mock import patch
+        question={'messages':[{'role':'user','content':'Example'}]}
+        with patch('axo_chat._request',return_value={'reply':'Test'}) as provider:
+            self.assertEqual(self.req('/api/axo/chat',*issuer,data=question)[0],401)
+            self.assertEqual(self.req('/api/axo/chat',*control,data=question)[0],200)
+            provider.assert_called_once()
 
     def test_opposite_duplicate_decisions_are_serialized(self):
         account = self.profile("Concurrent review")

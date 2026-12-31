@@ -9,7 +9,7 @@ location: "Axo"
 
 Help Search is an on-device guide to using the app. Ask where a control is, how to use it, or what a recorded metric means. Help Search does not choose your training, analyse your records or make changes. Personal training advice belongs to Axo Pro. Explore Axo Pro shows its current availability. Coming soon means the feature is still in preview. Your question stays in this conversation.
 
-Use the selector below the Axo message field to switch between Help Search and the Axo Pro preview. Under Axo Pro, choose Assistant for app guidance or Coach for training. You can draft or dictate in either preview. Switch to Help Search to send a guide question. The shield opens sharing preferences for saved workout data. Choices stay with this profile on this device. The preview sends no messages or workout data to a Pro service.
+Choose Help Search for the local guide or Axo Pro for training and app questions. Tap the information icon beside the selector to see the selected model. GPT-6.1 Terra is the default. Select GPT-6.3 Astra for detailed reasoning. This profile remembers the choice for subsequent messages. In the private web app, owner chats stream from OpenAI. Each request includes the question and up to seven previous exchanges. The shield stores the saved-data preference on this device.
 
 Tap the Axo Pro row above the message field to view the plan and keep your draft. Ask “Which Pro plan fits me?” or find it under +. Tap the conversation background or swipe down to dismiss the keyboard.
 

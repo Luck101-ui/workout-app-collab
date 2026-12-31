@@ -21,6 +21,15 @@ BEGIN
   END IF;
   INSERT INTO workout.accounts(id,name,kind) VALUES(a,'Disposable verification','demo'),(b,'Other','real');
   INSERT INTO workout.workspaces(account_id,generation) VALUES(a,1),(a,2),(b,1);
+  IF (SELECT max(version) FROM workout.schema_migrations)>=4 THEN
+    INSERT INTO workout.device_sessions(account_id,generation,credential_hash,label,client)
+        VALUES(b,1,b,'Verification','web');
+    UPDATE workout.accounts SET active=false WHERE id=b;
+    IF EXISTS(SELECT FROM workout.device_sessions WHERE account_id=b) THEN
+      RAISE EXCEPTION 'Account suspension did not invalidate device access';
+    END IF;
+    UPDATE workout.accounts SET active=true WHERE id=b;
+  END IF;
   PERFORM workout.seed_workspace(a,1);
   PERFORM workout.seed_workspace(a,1);
   IF (SELECT count(*) FROM workout.entities WHERE account_id=a AND kind='exercise') <> expected THEN

@@ -2092,8 +2092,7 @@
       ],
       "owner": "ui.page",
       "references": [
-        "static/ask-axo.css",
-        "static/ask-axo.js"
+        "static/ask-axo.css"
       ]
     },
     "ask-picker-note": {
@@ -3321,6 +3320,7 @@
       "owner": "ui.utility",
       "references": [
         "static/app.js",
+        "static/ask-axo.js",
         "static/axo-bank.js",
         "static/axo-dictation.js",
         "static/axo-guide.js",
@@ -3353,6 +3353,7 @@
         "static/analytics/basic-ui.js",
         "static/anatomy/viewer.js",
         "static/app.js",
+        "static/ask-axo.js",
         "static/axo-bank.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
@@ -4332,6 +4333,56 @@
         "static/style.css"
       ]
     },
+    "device-actions": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "device-card": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "device-panel": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "device-recent": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "device-top": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "discipline-choice": {
       "definitions": [
         "static/style.css"
@@ -4840,6 +4891,7 @@
         "static/anatomy/viewer.js",
         "static/app-update.js",
         "static/app.js",
+        "static/ask-axo.js",
         "static/axo-dictation.js",
         "static/axo-guide.js",
         "static/axo-search/engine-v1/search.js",
@@ -11461,6 +11513,7 @@
       "owner": "ui.utility",
       "references": [
         "static/anatomy/viewer.js",
+        "static/ask-axo.js",
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/axo-language.js",
@@ -16094,6 +16147,7 @@
       "references": [
         "static/app.js",
         "static/ask-axo.css",
+        "static/ask-axo.js",
         "static/axo-drawer.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
@@ -19641,7 +19695,7 @@
       ]
     },
     "ui.field": {
-      "classCount": 45,
+      "classCount": 50,
       "classes": [
         "field",
         "search",
@@ -19654,6 +19708,11 @@
         "server-filters",
         "server-info",
         "server-metrics",
+        "device-actions",
+        "device-card",
+        "device-panel",
+        "device-recent",
+        "device-top",
         "server-panel",
         "server-person",
         "server-result",
@@ -19756,6 +19815,7 @@
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs",
         "tests/test_sync_center_browser.cjs",
+        "tests/test_device_sessions_browser.cjs",
         "tests/test_server_admin_browser.cjs",
         "tests/test_workout_review_browser.cjs",
         "tests/test_disciplines.cjs",
@@ -20702,6 +20762,9 @@
       "static/planner.css",
       "static/style.css",
       "static/themes.css"
+    ],
+    "--danger": [
+      "static/style.css"
     ],
     "--dashboard-": [
       "static/app.js",

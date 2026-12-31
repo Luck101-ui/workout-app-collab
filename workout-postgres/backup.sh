@@ -7,7 +7,8 @@ mkdir -p backups
 file="backups/workout-$(date -u +%Y%m%dT%H%M%SZ)-$$.dump"
 tmp="$file.partial"
 trap 'rm -f "$tmp"' EXIT HUP INT TERM
-docker compose exec -T postgres pg_dump -U workout_owner -d workout -Fc > "$tmp"
+docker compose exec -T postgres pg_dump -U workout_owner -d workout -Fc \
+  --exclude-table-data=workout.device_sessions --exclude-table-data=workout.device_links > "$tmp"
 docker compose exec -T postgres pg_restore --list < "$tmp" >/dev/null
 mv "$tmp" "$file"
 trap - EXIT HUP INT TERM

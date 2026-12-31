@@ -76,7 +76,7 @@ def overview(accounts, actor, row, release):
                 (actor["id"], actor["kind"], actor["token_hash"], row["generation"])).fetchone():
             raise APIError(403, "admin", "Administrator access changed.")
         version = con.execute("SELECT max(version) FROM workout.schema_migrations").fetchone()[0]
-        if version != 3:
+        if version != 4:
             raise StorageUnavailable()
         result = {"scope": "owner" if owner else "managed", "schema": version,
                   "release": release, "accounts": list(con.execute(USAGE, (owner,)))}

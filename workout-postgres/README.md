@@ -5,7 +5,7 @@ El instalador levanta **la web, la API de Python y PostgreSQL 17**. La API guard
 ## Primera instalación
 
 1. Instala [Docker Desktop para Mac](https://docs.docker.com/desktop/setup/install/mac-install/) y ábrelo. Espera a que el motor esté activo.
-2. [Descarga el proyecto completo en ZIP](https://github.com/Luck101-ui/workout-app-collab/archive/refs/tags/v421.zip). Descomprímelo y guarda la carpeta en una ubicación privada y permanente. Deja `workout-postgres`, `backend` y `frontend` juntas en la raíz del proyecto.
+2. [Descarga el proyecto completo en ZIP](https://github.com/Luck101-ui/workout-app-collab/archive/refs/heads/codex/device-sessions.zip). Descomprímelo y guarda la carpeta en una ubicación privada y permanente. Deja `workout-postgres`, `backend` y `frontend` juntas en la raíz del proyecto.
 3. Abre Terminal, escribe `cd ` con un espacio al final, arrastra **la carpeta descomprimida del proyecto** a Terminal y pulsa Enter. Ejecuta este comando.
 
    ```sh
@@ -14,15 +14,28 @@ El instalador levanta **la web, la API de Python y PostgreSQL 17**. La API guard
 
 4. Cuando veas **Workout listo**, abre [Workout en el Mac mini](http://127.0.0.1:8517). En Finder abre `workout-postgres/private/owner-code.txt` y pega el código en **Access code**. Este primer perfil administra las demás cuentas. Guarda su código en privado.
 
-La primera vez se descargan las imágenes y se construye la web. El instalador genera contraseñas locales, prepara la base, comprueba el catálogo y espera a que la API y la web respondan. Para comprobar la conexión, abre [el estado de la API](http://127.0.0.1:8517/api/health). Debe indicar `"ok":true`, `"storage":"postgresql"` y `"storage_version":3`.
+La primera vez se descargan las imágenes y se construye la web. El instalador genera contraseñas locales, prepara la base, comprueba el catálogo y espera a que la API y la web respondan. Para comprobar la conexión, abre [el estado de la API](http://127.0.0.1:8517/api/health). Debe indicar `"ok":true`, `"storage":"postgresql"` y `"storage_version":4`.
 
-Para dar acceso a otra persona, usa **Settings → Alpha testers → Add alpha tester** y entrégale únicamente su enlace privado. Si va a conectarse desde otro equipo, configura primero el acceso remoto y crea el enlace desde esa dirección HTTPS. Un enlace con `127.0.0.1` siempre apunta al propio dispositivo.
+Para dar acceso a otra persona, usa **Settings → Alpha testers → Add alpha tester** y entrégale por un canal privado el enlace y el código de su propia cuenta. Si va a conectarse desde otro equipo, configura primero el acceso remoto y crea el enlace desde esa dirección HTTPS. Un enlace con `127.0.0.1` siempre apunta al propio dispositivo.
 
 ## Si ya instalaste la versión anterior
 
-- **PostgreSQL de una versión anterior**. Conserva la instalación original. En la carpeta antigua `workout-postgres`, ejecuta `sh backup.sh` y comprueba la copia con `sh verify-backup.sh backups/NOMBRE.dump`. Si ya usas el servicio de copias, detenlo con `docker compose stop backups` antes de cambiar de carpeta y conserva también `backups/`. Copia el archivo oculto `.env` y, si existe, `private/` a la nueva carpeta `workout-postgres` antes de ejecutar el instalador. En Finder puedes ver archivos ocultos con ⌘⇧. El instalador reutiliza el volumen, guarda otro respaldo antes de actualizar el esquema 1 o 2 al 3 y conserva los datos. Solo debe funcionar una instalación de este proyecto Compose por Mac.
+- **PostgreSQL de una versión anterior**. Conserva la instalación original. En la carpeta antigua `workout-postgres`, ejecuta `sh backup.sh` y comprueba la copia con `sh verify-backup.sh backups/NOMBRE.dump`. Si ya usas el servicio de copias, detenlo con `docker compose stop backups` antes de cambiar de carpeta y conserva también `backups/`. Copia el archivo oculto `.env` y, si existe, `private/` a la nueva carpeta `workout-postgres` antes de ejecutar el instalador. En Finder puedes ver archivos ocultos con ⌘⇧. El instalador reutiliza el volumen, guarda otro respaldo antes de actualizar los esquemas 1, 2 o 3 al 4 y conserva los datos. Solo debe funcionar una instalación de este proyecto Compose por Mac.
 - **Servicio web con SQLite**. El puerto nuevo es 8517. El instalador deja intactos el servicio anterior y sus archivos. No transfiere cuentas, datos ni cambios pendientes automáticamente. Sigue la sección de importación si necesitas historial. Mantén el servicio anterior y sus respaldos hasta comparar los resultados.
 - **Nueva descarga del mismo proyecto**. Conserva `.env`, `private/` y las copias. Repetir el instalador respeta la base y el código existente. Si falta `.env` y ya existe el volumen, el instalador se detiene para que recuperes el archivo original.
+
+## Dispositivos y sesiones
+
+Abre **Settings → Devices & sessions** en tu perfil personal de PostgreSQL. En el iPhone necesitas la app actualizada, una cuenta vinculada y la sincronización activa. Las demos y el servidor SQLite local quedan fuera. Cada perfil de navegador y cada instalación de la app tiene su propia sesión. Safari y la app del mismo teléfono pueden aparecer por separado.
+
+- **Refresh** actualiza la lista. **This device** identifica la sesión actual. El sufijo corto distingue dos equipos con el mismo nombre. **Rename** cambia su etiqueta para esta cuenta.
+- **Recent** indica que el servidor recibió una petición en los dos minutos anteriores a la consulta. **Inactive** significa que pasó más tiempo. Ambas sesiones conservan acceso. **Last sync** muestra la última sincronización completada que el cliente pudo comunicar. **Not reported** indica que falta un informe. Para ver si quedan cambios pendientes, revisa **Sync center** en ese equipo.
+- Para desconectar un equipo perdido, verifica el nombre y la fecha, pulsa **End session** y confirma. El servidor rechazará las siguientes peticiones de esa sesión. Las demás seguirán abiertas. Para salir de este equipo, guarda y sincroniza los cambios antes de elegir **Sign out**.
+- Cerrar una sesión conserva los datos locales, incluidos los cambios pendientes. Para volver a sincronizar, inicia sesión en la misma cuenta y dirección. En la app nativa usa **Connect account**. Evita desinstalar, borrar la caché o repetir la importación.
+- Los clientes antiguos con el código privado siguen funcionando y aparecen cuando se actualizan y conectan. Quien conozca ese código puede iniciar otra sesión. Si se ha expuesto, solicita un código nuevo al administrador. Para el propietario ejecuta `sh access.sh rotate` desde `workout-postgres`. El cambio de código y la suspensión cierran todas las sesiones de esa cuenta.
+- Para conectar otro dispositivo como administrador, genera un enlace personal desde tu propio perfil web. Sirve una vez durante diez minutos. Otro enlace desde esa sesión reemplaza al anterior. Para dar acceso a otra persona, crea una cuenta independiente.
+
+Las copias manuales y automáticas creadas con esta versión conservan la estructura de las tablas de acceso y omiten sus sesiones y enlaces temporales. Después de restaurar una copia completa hay que iniciar sesión de nuevo. Antes de reabrir el servicio, revisa las cuentas y los códigos que hayan cambiado desde la fecha de la copia.
 
 ## Panel de administración del servidor
 
@@ -75,7 +88,7 @@ La comprobación no sustituye la base en uso. Requiere espacio libre y los roles
 
 ## Centro de sincronización y protección de datos
 
-Para actualizar a **v421**, sigue los pasos de [actualización](#si-ya-instalaste-la-versión-anterior) y ejecuta `sh workout-postgres/setup.sh` desde la raíz de la nueva descarga. Se reconstruyen la API y el servicio de copias. Se conserva el esquema 3 de PostgreSQL. En la web pulsa **Update App**. Para la app nativa hay que actualizar también el paquete iOS sobre la instalación que ya tiene los entrenamientos. Exporta una copia antes y conserva la app instalada.
+Para actualizar, sigue los pasos de [actualización](#si-ya-instalaste-la-versión-anterior) y ejecuta `sh workout-postgres/setup.sh` desde la raíz de la nueva descarga. Se reconstruyen la API y el servicio de copias. El instalador actualiza PostgreSQL al esquema 4. SQLite y la identidad de sincronización se conservan. En la web pulsa **Update App**. Para la app nativa hay que actualizar también el paquete iOS sobre la instalación que ya tiene los entrenamientos. Exporta una copia antes y conserva la app instalada.
 
 Entra en **Settings → Data & sync → Sync center** con tu perfil. Los contadores incluyen los entrenamientos terminados. Excluyen el activo y los eliminados. Una raya indica que falta el dato del servidor. La fecha de la última sincronización correcta empieza a registrarse con esta versión y usa la hora local del dispositivo.
 
@@ -164,6 +177,6 @@ Se incluyen ejercicios, rutinas, entrenamientos con series, planes, fases, equip
 
 ## Referencia para desarrollo
 
-La [API Python](../backend/server.py) se inicia con `--postgres` y usa [psycopg](../backend/postgres.py) con el rol limitado `workout_app`. El rol `workout_owner` se reserva para administración. El [esquema inicial](sql/01-schema.sql) guarda los registros en JSONB. La [migración 2](sql/04-backend.sql) añade vistas por perfil y generación. La [migración 3](sql/05-sync-social.sql) asigna la identidad de sincronización y añade las tablas de Social. La imagen incluye Node 24 para ejecutar las mismas reglas de grupos y retos que la app. Las escrituras validan versiones y registran cada operación en la misma transacción para admitir reintentos. Sin `--postgres`, el servidor de desarrollo conserva SQLite.
+La [API Python](../backend/server.py) se inicia con `--postgres` y usa [psycopg](../backend/postgres.py) con el rol limitado `workout_app`. El rol `workout_owner` se reserva para administración. El [esquema inicial](sql/01-schema.sql) guarda los registros en JSONB. La [migración 2](sql/04-backend.sql) añade vistas por perfil y generación. La [migración 3](sql/05-sync-social.sql) asigna la identidad de sincronización y añade las tablas de Social. La [migración 4](sql/06-device-sessions.sql) añade sesiones por dispositivo y enlaces de uso único. La imagen incluye Node 24 para ejecutar las mismas reglas de grupos y retos que la app. Las escrituras validan versiones y registran cada operación en la misma transacción para admitir reintentos. Sin `--postgres`, el servidor de desarrollo conserva SQLite.
 
-Para las [pruebas de integración](../tests/test_postgres.py), prepara el cliente con `npm ci && npm run build` y usa un servidor de pruebas aislado con el esquema 3, el catálogo, permisos equivalentes y **sin cuentas**. Configura las variables de libpq `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` y `PGDATABASE` para una base desechable cuyo nombre empiece por `workout_test_`. Con las dependencias de `requirements.txt` instaladas, desde la raíz ejecuta `WORKOUT_TEST_PG=1 PYTHONPATH=.:backend:tests python3 -B -m unittest -v test_postgres`. Las pruebas dejan datos sintéticos en esa base. Nunca uses la base de servicio.
+Para las [pruebas de integración](../tests/test_postgres.py), prepara el cliente con `npm ci && npm run build` y usa un servidor de pruebas aislado con el esquema 4, el catálogo, permisos equivalentes y **sin cuentas**. Configura las variables de libpq `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` y `PGDATABASE` para una base desechable cuyo nombre empiece por `workout_test_`. Con las dependencias de `requirements.txt` instaladas, desde la raíz ejecuta `WORKOUT_TEST_PG=1 PYTHONPATH=.:backend:tests python3 -B -m unittest -v test_postgres`. Las pruebas dejan datos sintéticos en esa base. Nunca uses la base de servicio.

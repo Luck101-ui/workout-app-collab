@@ -52,11 +52,13 @@ class Accounts:
         if not r:raise APIError(404,'account','Account not found')
         return dict(r)
     def public(self,r):return {k:v for k,v in r.items() if k!='token_hash'}|{'url':'/' if r['id']=='owner' else f"/space/{r['id']}/{r['generation']}/"}
-    def authenticate(self,headers):
+    def lookup_access(self,token,pairing):
+        with self.connect() as c:
+            return c.execute('SELECT * FROM spaces WHERE token_hash=? AND active',(self.digest(token),)).fetchone()
+    def authenticate(self,headers,*,pairing=False):
         auth=headers.get('Authorization','')
         if not auth.startswith('Bearer ') or len(auth)>200:raise APIError(401,'access','Enter this account’s private access code.')
-        digest=self.digest(auth[7:])
-        with self.connect() as c:r=c.execute('SELECT * FROM spaces WHERE token_hash=? AND active',(digest,)).fetchone()
+        r=self.lookup_access(auth[7:],pairing)
         if not r:raise APIError(401,'access','Access code is invalid or access has been suspended.')
         target=headers.get('X-Workout-Space','owner'); row=self.row(target)
         if not row['active']:raise APIError(403,'suspended','This account is suspended.')

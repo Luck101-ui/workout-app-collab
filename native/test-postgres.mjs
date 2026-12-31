@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
+import {enrollDevice} from './device-session.mjs';
 import {NodeDriver} from './database/node-driver.mjs';
 import {Repository,migrate} from './database/repository.mjs';
 import {readMigrations} from './database/files.mjs';
@@ -18,6 +19,14 @@ verifyAccount(account,link,'');
 assert.throws(()=>verifyAccount(account,link,'different'));
 assert.throws(()=>destination({url:'http://example.test',token:'sample'}));
 headers['X-Workout-Workspace']=account.sync_id;
+// Exercise native transfer, retries and conflict handling through an enrolled session.
+const http={request:async({url,headers,method,data})=>{
+  const r=await fetch(url,{headers,method,body:JSON.stringify(data),redirect:'error'});
+  return {status:r.status,data:await r.json()};
+}};
+const phoneKey=await enrollDevice(http,{base:url,code:token,space,generation:'1'},account.sync_id,account);
+assert.ok(phoneKey.startsWith('ws1.'));
+headers.Authorization='Bearer '+phoneKey;
 const getRemote=async()=> (await fetch(url+'/api/state',{headers})).json();
 let enabled=false,loseReply=true;
 const program=await readFile('native/dist/native/store.js','utf8');

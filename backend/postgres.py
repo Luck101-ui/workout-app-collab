@@ -13,6 +13,7 @@ import threading
 import psycopg
 from psycopg.types.json import Jsonb
 
+import device_sessions
 from accounts import Accounts
 from database import APIError, Database, SCHEMA_VERSION, StorageUnavailable, encode, now_iso
 
@@ -111,7 +112,7 @@ class PostgresDatabase(Database):
     def health(self):
         with self.transaction() as con:
             version = con.execute("SELECT max(version) FROM workout.schema_migrations").fetchone()[0]
-            if version != 3 or not con.execute("SELECT 1 FROM exercises LIMIT 1").fetchone():
+            if version != 4 or not con.execute("SELECT 1 FROM exercises LIMIT 1").fetchone():
                 raise StorageUnavailable()
             return {"ok": True, "storage": "postgresql", "storage_version": version,
                     "schema_version": SCHEMA_VERSION}
@@ -143,7 +144,7 @@ class PostgresAccounts(Accounts):
         self.owner_db = PostgresDatabase("owner", 1)
         with self.connect() as con:
             version = con.execute("SELECT max(version) FROM workout.schema_migrations").fetchone()[0]
-            if version != 3:
+            if version != 4:
                 raise RuntimeError("Run the PostgreSQL setup script before starting Workout.")
             # No default password. Only the local setup command can issue a code.
             created = con.execute("""INSERT INTO workout.accounts(id,name,kind)
@@ -158,6 +159,11 @@ class PostgresAccounts(Accounts):
         with connection() as con:
             yield con
 
+    def lookup_access(self, token, pairing):
+        if token.startswith((device_sessions.SESSION, device_sessions.PAIR)):
+            return device_sessions.resolve(self, token, pairing)
+        return super().lookup_access(token, pairing)
+
     def sync_id(self, row):
         with self.connect() as con:
             found = con.execute("SELECT sync_id::text FROM workout.workspaces WHERE account_id=? AND generation=?",
@@ -170,6 +176,7 @@ class PostgresAccounts(Accounts):
         result = super().context(actor,row)
         if actor["id"] == row["id"] and row["kind"] != "demo":
             result["sync_id"] = self.sync_id(row)
+            result["device_sessions"] = True
             result["community"] = row["kind"]=="owner" or bool(row["consent"])
             with self.connect() as con:
                 # An upgraded profile may not yet have all new catalogue rows.

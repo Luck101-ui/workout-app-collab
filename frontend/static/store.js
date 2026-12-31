@@ -365,6 +365,7 @@
         if(!state.conflict && !state.outbox.length && !saveError && !divergent.length) {
           lastSyncAt=Date.now();
           try { localStorage.setItem(syncStampKey(),String(lastSyncAt)); } catch {}
+          window.dispatchEvent?.(new Event('workout-sync-complete'));
         }
         window.dispatchEvent?.(new Event('workout-synced'));
       });

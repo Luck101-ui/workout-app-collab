@@ -81,6 +81,9 @@ def capture(root, now, env):
         work = Path(tmp)
         archive = work / DUMP
         subprocess.run(['pg_dump', '--no-password', '--format=custom',
+                        # A restored archive must never reactivate a revoked session.
+                        '--exclude-table-data=workout.device_sessions',
+                        '--exclude-table-data=workout.device_links',
                         '--lock-wait-timeout=30s', '--file', str(archive)],
                        check=True, env=env, timeout=4 * 3600)
         subprocess.run(['pg_restore', '--exit-on-error', '--file', os.devnull,

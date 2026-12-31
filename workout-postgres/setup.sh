@@ -44,12 +44,15 @@ version=$(docker compose exec -T postgres psql -XAt -v ON_ERROR_STOP=1 -U workou
 case "$version" in
   1) sh backup.sh
      docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U workout_owner -d workout < sql/04-backend.sql ;;
-  2) sh backup.sh ;;
-  3) ;;
+  2|3) sh backup.sh ;;
+  4) ;;
   *) echo "Versión de PostgreSQL de Workout inesperada. Revisa el volumen antes de continuar." >&2; exit 1 ;;
 esac
-if [ "$version" != 3 ]; then
+if [ "$version" -lt 3 ]; then
   docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U workout_owner -d workout < sql/05-sync-social.sql
+fi
+if [ "$version" -lt 4 ]; then
+  docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U workout_owner -d workout < sql/06-device-sessions.sql
 fi
 docker compose exec -T postgres sh -ec '
   export PGPASSWORD="$POSTGRES_PASSWORD"

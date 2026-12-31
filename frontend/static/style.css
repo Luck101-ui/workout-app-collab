@@ -2063,3 +2063,23 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
 .review-list .settings-link>span{flex:1;min-width:0;white-space:normal}
 .review-list .settings-link small:first-child{color:var(--blue)}
 @media(max-width:360px){.review-columns>div,.review-option{padding:9px;font-size:.9rem}}
+
+/* Signed-in browser profiles and native installations. */
+.device-panel{line-height:1.4;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.device-panel p,.device-panel small,.device-card dt{color:var(--muted);font-size:.875rem}
+.device-panel p{margin:8px 0 15px}
+.device-panel h3{font-size:1.04rem;margin:20px 0 9px}
+.device-panel [role=status]{color:var(--blue)}
+.device-card{padding:14px 16px 4px;background:var(--deep);border-radius:var(--control-radius,12px);margin:8px 0}
+.device-top,.device-card dl>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.device-top strong{min-width:0;font-size:1.06rem}
+.device-top small,.device-top button{flex-shrink:0}
+.device-recent:before{content:"";display:inline-block;background:#34c976;border-radius:50%;width:8px;height:8px;margin:0 6px 1px 0}
+.device-card dl{margin:14px 0 8px}
+.device-card dl>div{margin:6px 0;align-items:baseline}
+.device-card dd{font-size:.875rem;text-align:right;margin:0}
+.device-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.device-actions button{white-space:normal;min-height:44px}
+.device-card .device-actions{border-top:1px solid var(--line);gap:0}
+.device-card [data-device-command=end]{color:var(--danger,#ef6158)}
+@media(max-width:360px){.device-card{padding:12px 10px 4px}.device-card dd{max-width:60%}}

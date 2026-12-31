@@ -16,12 +16,28 @@ class Alpha(unittest.TestCase):
   except urllib.error.HTTPError as e:return e.code,json.load(e)
  def test_authorization(self):
   self.assertEqual(self.req('/api/server-admin',self.code)[0],403)
+  self.assertEqual(self.req('/api/accounts/devices',self.code)[0],403)
   self.assertNotIn('server_admin',self.req('/api/accounts/context',self.code)[1])
   for path in ['/api/state','/api/export','/api/accounts/context']:
    self.assertEqual(self.req(path)[0],401);self.assertEqual(self.req(path,self.jess)[0],403);self.assertEqual(self.req(path,self.jess,'jess')[0],200)
   self.assertEqual(self.req('/api/accounts/admin',self.jess,'jess',data={'action':'list'})[0],403)
   self.assertEqual(self.req('/api/state',self.code,'jess')[0],403)
   self.assertEqual(self.req('/api/accounts/bootstrap',data={})[0],404)
+ def test_owner_plain_chat(self):
+  from unittest.mock import patch
+  path='/api/axo/chat'
+  messages=[{'role':'user','content':'Sample question'}]
+  with patch('axo_chat._request',return_value={'reply':'Sample answer'}) as provider:
+   self.assertEqual(self.req(path,data={'messages':messages})[0],401)
+   self.assertEqual(self.req(path,self.jess,'jess',data={'messages':messages})[0],403)
+   self.assertEqual(self.req(path,self.code,'demo-fresh',data={'messages':messages})[0],403)
+   self.assertEqual(self.req(path,self.code,data={'messages':[{'role':'system','content':'sample'}]})[0],400)
+   provider.assert_not_called()
+   self.assertEqual(self.req(path,self.code,data={'messages':messages}),(200,{'reply':'Sample answer'}))
+   provider.assert_called_once_with(messages, None, 'gpt-6.1-terra')
+   self.assertEqual(self.req(path,self.code,data={'messages':messages,'model':'other'})[0],400)
+   self.assertEqual(self.req(path,self.code,data={'messages':messages,'model':'gpt-6.3-astra'})[0],200)
+   provider.assert_called_with(messages, None, 'gpt-6.3-astra')
  def test_setup_and_isolation(self):
   self.assertEqual(self.req('/api/mutate',self.jess,'jess',data={})[0],403)
   self.assertEqual(self.req('/api/accounts/update',self.jess,'jess',data={'action':'setup','draft':{'name':'Jess'},'consent':CONSENT})[0],200)

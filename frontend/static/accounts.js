@@ -19,7 +19,31 @@ window.addEventListener('storage',e=>{if(e.key&&(prefix?!e.key.startsWith(prefix
 let context=null,host=null,adminData=null,lastError='',busy=false,selected=null;
 let code=localStorage.getItem('workout.alpha.code')||'';
 const fragment=new URLSearchParams(location.hash.slice(1));
-if(fragment.has('access')){code=fragment.get('access');localStorage.setItem('workout.alpha.code',code);history.replaceState(null,'',location.pathname+location.search);}
+let invitation=fragment.get('access')||'';
+if(fragment.has('access')){
+ fragment.delete('access');
+ history.replaceState(null,'',location.pathname+location.search);
+ // Reopening the same private link in this profile should reuse the browser session.
+ if(!code.startsWith('ws1.'))code=invitation;
+}
+let ended=false;
+function deviceSession(){return !window.WorkoutNative&&context?.device_sessions===true&&code.startsWith('ws1.');}
+function clearSessionCache(value){
+ // A demo opened by an administrator uses that browser's session.
+ for(const key of Object.keys(rawLocal)){
+  if(/^(?:alpha-space:[a-z0-9-]+:\d+:)?workout\.alpha\.code$/.test(key)&&rawLocal.getItem(key)===value){
+   rawLocal.removeItem(key);
+   rawLocal.removeItem(key.replace(/code$/,'context'));
+  }
+ }
+}
+function endSession(){
+ if(ended)return;
+ ended=true;
+ clearSessionCache(code);
+ if(context)delete context.server_admin;
+ window.dispatchEvent(new Event('workout-session-ended'));
+}
 const nativeFetch=window.fetch.bind(window);
 window.fetch=(input,options={})=>{
  const url=new URL(typeof input==='string'?input:input.url,location.href);
@@ -27,6 +51,13 @@ window.fetch=(input,options={})=>{
   const headers=new Headers(input instanceof Request?input.headers:undefined);new Headers(options.headers).forEach((v,k)=>headers.set(k,v));
   if(code)headers.set('Authorization','Bearer '+code);headers.set('X-Workout-Space',space);headers.set('X-Workout-Generation',generation);
   options={...options,headers};
+  if(!window.WorkoutNative&&code.startsWith('ws1.')){
+   const sent=code;
+   return nativeFetch(input,options).then(r=>{
+    if(r.status===401&&sent===code&&context)endSession();
+    return r;
+   });
+  }
  }
  return nativeFetch(input,options);
 };
@@ -35,19 +66,61 @@ async function api(path,payload){
  const r=await fetch('/api/accounts/'+path,{method:payload?'POST':'GET',headers:payload?{'Content-Type':'application/json','X-Workout-Client':'workout-web'}:{},body:payload?JSON.stringify(payload):undefined,cache:'no-store',signal:AbortSignal.timeout(10000)});
  const d=await r.json();if(!r.ok){const e=Error(d.message||'Account request failed');e.status=r.status;throw e;}return d;
 }
+function browserName(){
+ const ua=navigator.userAgent;
+ const device=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'iPad':
+  /Macintosh/.test(ua)?'Mac':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':'Computer';
+ const browser=/Edg/.test(ua)?'Edge':/Chrome|CriOS/.test(ua)?'Chrome':/Firefox|FxiOS/.test(ua)?'Firefox':/Safari/.test(ua)?'Safari':'Browser';
+ return device+' · '+browser;
+}
+async function authorize(){
+ const open=async()=>{
+  const cached=localStorage.getItem('workout.alpha.code');
+  if(cached?.startsWith('ws1.')&&cached!==code&&!ended)code=cached;
+  let profile;
+  try{profile=await api('context');}
+  catch(e){
+   if(e.status===401&&code.startsWith('ws1.'))clearSessionCache(code);
+   if(e.status!==401||!invitation||invitation===code)throw e;
+   code=invitation;profile=await api('context');
+  }
+  if(profile.device_sessions&&profile.account?.id===space&&!window.WorkoutNative&&!code.startsWith('ws1.')){
+   const result=await api('devices',{action:'register',client:'web',name:browserName()});
+   if(!result.credential?.startsWith('ws1.'))throw Error('Device registration failed.');
+   // Replace legacy copies of this same administrator code in scoped demos.
+   const original=code;
+   code=result.credential;
+   if(profile.admin)for(const key of Object.keys(rawLocal)){
+    if(/^alpha-space:[a-z0-9-]+:\d+:workout\.alpha\.code$/.test(key)&&rawLocal.getItem(key)===original)
+     rawLocal.setItem(key,code);
+   }
+  }
+  if(code&&!window.WorkoutNative)localStorage.setItem('workout.alpha.code',code);
+  invitation='';ended=false;
+  localStorage.setItem('workout.alpha.context',JSON.stringify(profile));
+  context=profile;
+  return profile;
+ };
+ return navigator.locks?.request?navigator.locks.request('workout-login:'+prefix,open):open();
+}
 function login(message){return new Promise(resolve=>{
  document.querySelector('#app').innerHTML=`<main class="loading"><h1>${space==='owner'?'Workout':'Welcome to Workout'}</h1><p>${esc(message||'Enter your private account access code. Tailscale must be connected.')}</p><form id="alpha-login"><label>Access code<input id="alpha-code" type="password" autocomplete="off" required></label><button class="primary">Open my account</button></form>${['127.0.0.1','localhost'].includes(location.hostname)?'<a href="http://127.0.0.1:8506/">Set up / recover my administrator access on this Mac</a>':''}<p id="alpha-login-error" role="alert"></p></main>`;
  window.WorkoutStartup?.dismiss();
- document.querySelector('#alpha-login').onsubmit=async e=>{e.preventDefault();code=document.querySelector('#alpha-code').value.trim();try{context=await api('context');localStorage.setItem('workout.alpha.code',code);localStorage.setItem('workout.alpha.context',JSON.stringify(context));resolve(context);}catch(e){document.querySelector('#alpha-login-error').textContent=e.message;}};
+ document.querySelector('#alpha-login').onsubmit=async e=>{e.preventDefault();code=document.querySelector('#alpha-code').value.trim();invitation=code;try{resolve(await authorize());}catch(e){document.querySelector('#alpha-login-error').textContent=e.message;}};
 });}
 async function ready(){
- try{context=await api('context');localStorage.setItem('workout.alpha.context',JSON.stringify(context));return context;}
+ try{return await authorize();}
  catch(e){if(!e.status){try{context=JSON.parse(localStorage.getItem('workout.alpha.context'));if(context&&(code||context.enabled===false))return context;}catch{}}
  return login(e.message);}
 }
 function queue(kind,detail={}){if(!context?.account||['real','developer'].includes(context.account.kind)&&!context.account.consent)return;const items=JSON.parse(localStorage.getItem('workout.alpha.events')||'[]');items.push({id:crypto.randomUUID(),kind,detail,occurred:new Date().toISOString()});localStorage.setItem('workout.alpha.events',JSON.stringify(items.slice(-500)));}
 let flushing=false;
 async function flush(){if(window.WorkoutNativeProfiles)return;if(flushing||!context?.account)return;flushing=true;try{await saveSetup();const items=JSON.parse(localStorage.getItem('workout.alpha.events')||'[]'),batch=items.slice(0,50);await api('update',{action:'activity',events:batch,release:document.querySelector('meta[name="workout-release"]').content,pending:window.WorkoutStore?.getState().pending??0,profile:window.WorkoutProfile?.read()||{},preferences:host?.preferences()||{}});const sent=new Set(batch.map(x=>x.id));localStorage.setItem('workout.alpha.events',JSON.stringify(JSON.parse(localStorage.getItem('workout.alpha.events')||'[]').filter(x=>!sent.has(x.id))));}catch{}finally{flushing=false;}}
+// The store signals this only after committing a clean local sync.
+window.addEventListener('workout-sync-complete',()=>{
+ if(!ended&&(deviceSession()||window.WorkoutNative?.deviceSession?.()))
+  api('devices',{action:'synced'}).catch(()=>{});
+});
 function init(h){host=h;}
 function mounted(){
  if(window.WorkoutNativeProfiles){window.WorkoutNativeProfiles.mounted();return;}
@@ -75,11 +148,16 @@ async function finishSetup(d){
  window.WorkoutStore?.sync();
 }
 async function saveSetup(){const d=JSON.parse(localStorage.getItem('workout.alpha.setup-pending')||'null');if(!d)return;await api('update',{action:'setup',draft:d,consent:context.consent_version});context=await api('context');localStorage.setItem('workout.alpha.context',JSON.stringify(context));localStorage.removeItem('workout.alpha.setup-pending');localStorage.removeItem('workout.alpha.setup-draft');}
-window.addEventListener('online',()=>saveSetup().catch(()=>{}));
+window.addEventListener('online',async()=>{
+ if(!window.WorkoutNative&&!ended&&context?.account&&code&&!code.startsWith('ws1.')){
+  try{await authorize();}catch{return;}
+ }
+ await saveSetup().catch(()=>{});
+});
 function actionButton(action,label,row,cls=''){return `<button type="button" class="${cls}" data-alpha="${action}" data-id="${esc(row.id)}" ${action==='access'?`data-active="${row.active?'false':'true'}"`:''}>${label}</button>`;}
 function timeLabel(value){if(!value)return 'Not connected yet';const date=new Date(value);return Number.isNaN(date.getTime())?'Not available':date.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
 function inList(row,kind){return row.kind===kind||(kind==='real'&&row.kind==='developer');}
-function profileLink(){const path=context?.administrator?.url||'/';return '/api/open-workout'+(path==='/'?'':'?space='+encodeURIComponent(path))+'#access='+encodeURIComponent(code);}
+function profileLink(access=code.startsWith('ws1.')?'':code){const path=context?.administrator?.url||'/';return '/api/open-workout'+(path==='/'?'':'?space='+encodeURIComponent(path))+(access?'#access='+encodeURIComponent(access):'');}
 function selectedRow(kind){return adminData?.accounts.find(r=>r.id===selected&&inList(r,kind));}
 function title(kind){return selectedRow(kind)?.name||(kind==='demo'?'Demo profiles':'Alpha testers');}
 function back(){const had=!!selected;selected=null;lastError='';return had;}
@@ -104,9 +182,15 @@ function dialog(title,build){const d=document.createElement('dialog');d.classNam
 async function act(el){
  const action=el.dataset.alpha,id=el.dataset.id,row=adminData?.accounts.find(r=>r.id===id);
  if(action==='manage'){selected=id;lastError='';host.render();return;}
- if(action==='my-access'){dialog('Your administrator access',d=>{const p=document.createElement('p');p.textContent='Open this private link only on your own devices. It grants your administrator access; each collaborator needs a separate profile.';const input=document.createElement('input');input.readOnly=true;input.setAttribute('aria-label','Private administrator link');input.value=location.origin+profileLink();d.append(p,input);});return;}
+ if(action==='my-access'){
+  if(ended||code.startsWith('ws1.')&&!deviceSession())throw Error('Open your own active administrator profile first.');
+  const access=deviceSession()?(await api('devices',{action:'pair'})).link:code;
+  dialog('Your administrator access',d=>{const p=document.createElement('p');p.textContent=access.startsWith('pair1.')?'This private administrator link works once for 10 minutes. Creating a new link replaces it.':'Use this private administrator link only on your devices. Each collaborator needs a separate profile.';const input=document.createElement('input');input.readOnly=true;input.setAttribute('aria-label','Private administrator link');input.value=location.origin+profileLink(access);d.append(p,input);});return;}
  if(action==='refresh'){adminData=null;lastError='';host.render();return;}
- if(action==='open'){location.assign('/api/open-workout?space='+encodeURIComponent(row.url)+'#access='+encodeURIComponent(code));return;}
+ if(action==='open'){
+  if(code.startsWith('ws1.'))rawLocal.setItem('alpha-space:'+row.id+':'+row.generation+':workout.alpha.code',code);
+  location.assign('/api/open-workout?space='+encodeURIComponent(row.url)+(code.startsWith('ws1.')?'':'#access='+encodeURIComponent(code)));return;
+ }
  if(action==='create'){
   dialog(el.dataset.kind==='developer'?'Add developer profile':el.dataset.kind==='real'?'Add alpha tester':'Add demo profile',d=>{const f=document.createElement('form');f.innerHTML='<label>Name<input name="name" required maxlength="60"></label><button class="primary">Create account</button>';f.onsubmit=async e=>{e.preventDefault();f.querySelector('button').disabled=true;try{const result=await api('admin',{action:'create',kind:el.dataset.kind,name:f.elements.name.value});d.close();adminData=null;lastError='';host.render();if(el.dataset.kind!=='demo')await showResult(result);}catch(err){let note=f.querySelector('[role=alert]');if(!note){note=document.createElement('p');note.setAttribute('role','alert');f.append(note);}note.textContent=err.message;}finally{f.querySelector('button').disabled=false;}};if(el.dataset.kind==='developer'){const note=document.createElement('p');note.textContent='Developer access includes managing testers, reading their support data and using demo profiles. Personal workouts stay separate. Only the owner can manage developer access.';d.append(note);}d.append(f);});return;
  }
@@ -129,5 +213,5 @@ async function act(el){
 }
 async function showResult(result){if(result.code)dialog('Private account access',d=>{const p=document.createElement('p');p.textContent='Give this link and code privately to the account holder. The code is shown only now; you can issue a replacement later.';d.append(p);const a=document.createElement('input');a.readOnly=true;a.setAttribute('aria-label','Account link');a.value=location.origin+'/api/open-workout?space='+encodeURIComponent(result.account.url);const b=document.createElement('input');b.readOnly=true;b.setAttribute('aria-label','Private access code');b.value=result.code;d.append(a,b);});else if(result.message)lastError=result.message;}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-alpha]');if(!el)return;e.preventDefault();e.stopImmediatePropagation();if(!context?.admin)return;el.disabled=true;act(el).catch(err=>{lastError=err.message;host.render();}).finally(()=>el.disabled=false);},true);
-window.WorkoutAccounts={ready,init,mounted,markup,title,back,hasSelection:()=>!!selected,finishSetup,queue,get context(){return context;},get space(){return space;},get path(){return match?location.pathname:'/';}};
+window.WorkoutAccounts={ready,init,mounted,markup,title,back,deviceSession,endSession,get sessionEnded(){return ended;},hasSelection:()=>!!selected,finishSetup,queue,get context(){return context;},get space(){return space;},get path(){return match?location.pathname:'/';}};
 })();

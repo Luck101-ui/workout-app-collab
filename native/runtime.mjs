@@ -1,3 +1,4 @@
+import { enrollDevice } from './device-session.mjs';
 import { destination, verifyAccount, prepareInitialSync, uploadInitial } from './sync.mjs';
 import { createProfileRegistry, describeProfile, openProfileDatabase } from './profiles.mjs';
 import { NativeDriver } from './database/capacitor-driver.mjs';
@@ -49,6 +50,26 @@ async function open(){
   })();
   opening.catch(()=>{opening=null;});return opening;
 }
+let registration=null,checkedCredential=false,ended=false;
+function sessionEnded(){
+  if(ended)return;
+  ended=true;
+  window.dispatchEvent(new Event('workout-session-ended'));
+}
+async function upgradeSession(){
+  if(checkedCredential||credential.startsWith('ws1.'))return;
+  if(!registration)registration=(async()=>{
+    const previous=credential;
+    const next=await enrollDevice(CapacitorHttp,{base:serverURL,space:syncSpace,generation,code:previous},binding);
+    if(credential!==previous||connecting||switching)throw Error('Device connection changed.');
+    if(next!==previous){
+      await Secrets.set({key:'sync-token',value:next});
+      credential=next;
+    }
+    checkedCredential=true;
+  })().finally(()=>{registration=null;});
+  await registration;
+}
 async function connect(input){
   await open();
   if(currentProfile.demo || testMode)throw Error('Use a personal profile for sync.');
@@ -66,6 +87,7 @@ async function connect(input){
   verifyAccount(context,target,binding);
   if(!binding && !window.confirm('Link this phone to '+context.account.name+' ('+space+') at '+base+
       '? Sync '+repository.state.sessions.length+' workouts, routines, exercises, equipment, plans and body weight. A recovery copy will stay on this phone.')) return false;
+  const session=await enrollDevice(CapacitorHttp,target,context.sync_id,context);
   await prepareInitialSync(repository,context.sync_id,context.catalogue_ids);
   binding=context.sync_id;
   await repository.serial(async()=>{
@@ -79,8 +101,9 @@ async function connect(input){
       await driver.execute('COMMIT;');
     }catch(error){await driver.execute('ROLLBACK;');throw error;}
   });
-  await Secrets.set({key:'sync-token',value:code});
-  serverURL=base;credential=code;syncSpace=space;generation=gen;
+  await Secrets.set({key:'sync-token',value:session});
+  ended=false;checkedCredential=true;
+  serverURL=base;credential=session;syncSpace=space;generation=gen;
   return true;
 }
 window.fetch=async(input,options={})=>{
@@ -91,6 +114,13 @@ window.fetch=async(input,options={})=>{
   if(url.origin===location.origin&&url.pathname.startsWith('/api/')){
     if(currentProfile.demo)throw Error('Demo profiles are local-only. No server request was sent.');
     await open();if(!window.WorkoutNative?.syncEnabled())throw Error('This feature needs a configured server connection. Your workouts are saved locally.');
+    try{await upgradeSession();}
+    catch(e){
+      if(e.status===401){sessionEnded();return Response.json({error:'access',message:'Reconnect your account.'},{status:401});}
+      throw e;
+    }
+    if(!window.WorkoutNative.syncEnabled())throw Error('Server connection interrupted.');
+    const sent=credential;
     const headers=new Headers(options.headers);
     headers.set('Authorization','Bearer '+credential);
     headers.set('X-Workout-Space',syncSpace);
@@ -102,6 +132,7 @@ window.fetch=async(input,options={})=>{
       headers:Object.fromEntries(headers.entries()),disableRedirects:true,
       data:options.body?JSON.parse(options.body):undefined,connectTimeout:10000,readTimeout:30000
     });
+    if(sent===credential&&response.status===401)sessionEnded();
     return new Response(typeof response.data==='string'?response.data:JSON.stringify(response.data),{status:response.status,headers:{'Content-Type':'application/json'}});
   }
   return originalFetch(input,options);
@@ -111,7 +142,15 @@ async function exportData(data){
   const saved=await Filesystem.writeFile({directory:Directory.Documents,path,data:JSON.stringify(data,null,2),encoding:Encoding.UTF8});
   await Share.share({title:'Workout backup',url:saved.uri,dialogTitle:'Save your workout backup'});return data;
 }
-window.WorkoutNative={open,uploadInitial,workspace:()=>binding,hasRecovery:()=>!!binding,transaction:async change=>(await open()).transact(change),load:async()=>structuredClone((await open()).state),syncEnabled:()=>!currentProfile.demo&&!switching&&!connecting&&window.WorkoutPreferences?.get().syncEnabled===true&&!!(binding&&serverURL&&credential),syncConfigured:()=>!currentProfile.demo&&!!(binding&&serverURL&&credential),connect,exportData,get stage(){return stage;},get repository(){return repository;}};
+window.WorkoutNative={open,uploadInitial,
+  deviceSession:()=>!currentProfile.demo&&credential.startsWith('ws1.'),
+  get sessionEnded(){return ended;},
+  async endSession(){
+    sessionEnded();
+    credential='';
+    await Secrets.set({key:'sync-token',value:''});
+  },
+  workspace:()=>binding,hasRecovery:()=>!!binding,transaction:async change=>(await open()).transact(change),load:async()=>structuredClone((await open()).state),syncEnabled:()=>!ended&&!currentProfile.demo&&!switching&&!connecting&&window.WorkoutPreferences?.get().syncEnabled===true&&!!(binding&&serverURL&&credential),syncConfigured:()=>!currentProfile.demo&&!!(binding&&serverURL&&credential),connect,exportData,get stage(){return stage;},get repository(){return repository;}};
 async function changeProfile(next){
  if(switching||connecting)throw Error('A profile switch is already in progress.');
  if(testMode)throw Error('Profile switching is unavailable during a native storage test.');
@@ -154,7 +193,7 @@ document.addEventListener('click',async event=>{
   const backup=event.target.closest('[data-action="sync-recovery"]');
   if(!backup&&!event.target.closest('[data-action="sync-connect"]'))return;
   event.preventDefault();event.stopImmediatePropagation();
-  if(connecting||switching||window.WorkoutStore?.getState().syncing)return;
+  if(connecting||switching||registration||window.WorkoutStore?.getState().syncing)return;
   try{
     if(currentProfile.demo)throw Error('Demo profiles stay offline.');
     connecting=true;
