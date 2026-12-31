@@ -159,7 +159,7 @@
     if(current?.topic==='chat'){
       const transcript=current.messages.map(message=>message.role==='user'?user(message.content):
         '<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>').join('');
-      return transcript+(pendingChat?.thread===current?user(pendingChat.text)+'<p role="status">Waiting for OpenAI…</p>':'');
+      return transcript+(pendingChat?.thread===current?user(pendingChat.text)+'<p data-live-reply aria-live="off">'+host.esc(pendingChat.partial||'Waiting for OpenAI…')+'</p>':'');
     }
     if(preview()&&(!current||current.topic==='draft'))return `<div class="ask-welcome">${axoFace}<h2>Axo Pro · ${modes[mode]}</h2><p>${mode==='coach'?'Goals, programs and workout adjustments.':'App guidance and settings.'}</p></div>`;
     if(!current||current.topic==='draft')return `<div class="ask-welcome">${axoFace}<h2>Help Search</h2><p>Find instructions and explanations in the app guide.</p>${more?'':questionList()}</div>`;
@@ -327,6 +327,40 @@
     if(intent.topic==='pro')next.proPlan=intent.plan;
     current=next;
   }
+  async function readChat(response, thread){
+    if(!response.headers.get('Content-Type')?.startsWith('text/event-stream')){
+      const result=await response.json();
+      if(!response.ok||typeof result.reply!=='string')throw Error(result.message||'No answer received.');
+      return result.reply;
+    }
+    const reader=response.body.getReader();
+    const decoder=new TextDecoder();
+    let buffer='';
+    try{
+      while(true){
+        const {value,done}=await reader.read();
+        if(done)throw Error('The reply was interrupted. Your draft is saved.');
+        buffer+=decoder.decode(value,{stream:true});
+        let boundary;
+        while((boundary=buffer.indexOf('\n'))>=0){
+          const line=buffer.slice(0,boundary);
+          buffer=buffer.slice(boundary+1);
+          if(!line.startsWith('data:'))continue;
+          const event=JSON.parse(line.slice(5));
+          if(event.error)throw Error(event.error);
+          if(typeof event.reply==='string')return event.reply;
+          if(typeof event.delta==='string'){
+            pendingChat.partial+=event.delta;
+            const output=current===thread && live()?.querySelector('[data-live-reply]');
+            if(output)output.textContent=pendingChat.partial;
+          }
+        }
+      }
+    }finally{
+      await reader.cancel().catch(()=>{});
+      reader.releaseLock();
+    }
+  }
   async function sendChat(text){
     if(pendingChat)return;
     if(current?.topic!=='chat'){
@@ -342,18 +376,17 @@
     }
     const thread=current;
     const question={role:'user',content:text};
-    pendingChat={thread,text};
+    pendingChat={thread,text,partial:''};
     remember();
     redraw('send');
     try{
       const response=await fetch('/api/axo/chat',{method:'POST',cache:'no-store',
-        headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},
+        headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web','Accept':'text/event-stream'},
         body:JSON.stringify({messages:[...thread.messages.slice(-14),question]}),
         signal:AbortSignal.timeout(95000)});
-      const result=await response.json();
-      if(!response.ok||typeof result.reply!=='string')throw Error(result.message||'No answer received.');
+      const answer=await readChat(response,thread);
       if(history.includes(thread)){
-        thread.messages.push(question,{role:'assistant',content:result.reply});
+        thread.messages.push(question,{role:'assistant',content:answer});
         if(thread.draft===text)thread.draft='';
         persist();
       }

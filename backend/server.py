@@ -288,6 +288,32 @@ class Handler(BaseHTTPRequestHandler):
             raise APIError(503, "update_unavailable", "The app update is not ready")
         return release.group(1)
 
+    def _stream_chat(self, payload, reply):
+        started = False
+
+        def send(event):
+            nonlocal started
+            if not started:
+                self.close_connection = True
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                self.send_header("Cache-Control", "no-store, no-transform")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("Connection", "close")
+                self.end_headers()
+                started = True
+            self.wfile.write(b"data: " + encode(event).encode("utf-8") + b"\n\n")
+            self.wfile.flush()
+
+        try:
+            result = reply(payload, lambda delta: send({"delta": delta}))
+        except APIError as error:
+            if not started:
+                raise
+            send({"error": str(error)})
+        else:
+            send(result)
+
     def do_POST(self):
         self._run(self._post)
 
@@ -325,6 +351,8 @@ class Handler(BaseHTTPRequestHandler):
             if not row or row['id'] != 'owner' or actor['id'] != 'owner':
                 raise APIError(403, "owner", "Axo chat requires the owner account.")
             from axo_chat import reply
+            if self.headers.get("Accept") == "text/event-stream":
+                return self._stream_chat(payload, reply)
             return self._json(200, reply(payload))
         if account_request:
             if not self.server.accounts: raise APIError(404,'accounts','Accounts are not enabled on this test server.')

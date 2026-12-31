@@ -11,7 +11,7 @@ from database import APIError
 _slot = threading.BoundedSemaphore(1)
 
 
-def reply(payload):
+def reply(payload, on_delta=None):
     messages = payload.get("messages") if isinstance(payload, dict) else None
     if not isinstance(messages, list) or not 1 <= len(messages) <= 15 or len(messages) % 2 != 1:
         raise APIError(400, "messages", "Send a question with up to seven previous replies.")
@@ -24,7 +24,7 @@ def reply(payload):
     if not _slot.acquire(blocking=False):
         raise APIError(429, "busy", "Another answer is in progress. Try again shortly.")
     try:
-        return _request(messages)
+        return _request(messages, on_delta)
     finally:
         _slot.release()
 
@@ -43,13 +43,13 @@ def _api_key():
     return key
 
 
-def _request(messages):
+def _request(messages, on_delta):
     key = _api_key()
     connection = http.client.HTTPSConnection("api.openai.com", timeout=60)
     try:
         connection.request("POST", "/v1/responses", json.dumps({
             "model": "gpt-6.3-astra", "input": messages, "store": False,
-            "max_output_tokens": 2200,
+            "max_output_tokens": 2200, "stream": on_delta is not None,
         }), {"Authorization": b"Bearer " + key, "Content-Type": "application/json"})
         response = connection.getresponse()
         if response.status != 200:
@@ -58,7 +58,7 @@ def _request(messages):
             if response.status == 429:
                 raise APIError(429, "provider_limit", "OpenAI reached a usage limit. Check API credits or try later.")
             raise APIError(502, "provider", "OpenAI could not complete this request.")
-        data = json.load(response)
+        data = _stream(response, on_delta) if on_delta is not None else json.load(response)
     except (OSError, http.client.HTTPException, ValueError):
         raise APIError(502, "provider", "Could not read a reply from OpenAI.")
     finally:
@@ -69,3 +69,25 @@ def _request(messages):
     if not text or len(text) > 16000 or data.get("status") != "completed":
         raise APIError(502, "incomplete", "OpenAI did not finish a reply. Try a shorter question.")
     return {"reply": text}
+
+def _stream(response, on_delta):
+    length = 0
+    for line in response:
+        if not line.startswith(b"data:"):
+            continue
+        raw = line[5:].strip()
+        if raw == b"[DONE]":
+            break
+        event = json.loads(raw)
+        kind = event.get("type")
+        if kind in ("response.output_text.delta", "response.refusal.delta"):
+            delta = event["delta"]
+            length += len(delta)
+            if length > 16000:
+                break
+            on_delta(delta)
+        elif kind == "response.completed":
+            return event["response"]
+        elif kind in ("response.failed", "response.incomplete", "error"):
+            break
+    raise APIError(502, "interrupted", "The reply was interrupted. Your draft is saved.")

@@ -31,7 +31,7 @@ class Alpha(unittest.TestCase):
    self.assertEqual(self.req(path,self.code,data={'messages':[{'role':'system','content':'sample'}]})[0],400)
    provider.assert_not_called()
    self.assertEqual(self.req(path,self.code,data={'messages':messages}),(200,{'reply':'Sample answer'}))
-   provider.assert_called_once_with(messages)
+   provider.assert_called_once_with(messages, None)
  def test_setup_and_isolation(self):
   self.assertEqual(self.req('/api/mutate',self.jess,'jess',data={})[0],403)
   self.assertEqual(self.req('/api/accounts/update',self.jess,'jess',data={'action':'setup','draft':{'name':'Jess'},'consent':CONSENT})[0],200)

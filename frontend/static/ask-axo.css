@@ -390,3 +390,5 @@ html[data-appearance-theme=typewriter] .ask-footer > [data-plan=axo] strong {col
 [data-guide-log] li+li{margin-top:.35em}
 [data-guide-actions]>.primary{margin-bottom:.45rem;min-height:44px}
 [data-guide-actions] nav button.secondary{background:transparent;color:var(--muted);padding-inline:6px}
+
+.ask-thread [data-live-reply]{white-space:pre-wrap}

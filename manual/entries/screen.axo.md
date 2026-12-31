@@ -9,7 +9,7 @@ location: "Axo"
 
 Help Search is an on-device guide to using the app. Ask where a control is, how to use it, or what a recorded metric means. Help Search does not choose your training, analyse your records or make changes. Personal training advice belongs to Axo Pro. Explore Axo Pro shows its current availability. Coming soon means the feature is still in preview. Your question stays in this conversation.
 
-Use the selector below the message field to choose Help Search, Assistant or Coach. In the private web app, the owner can send Assistant messages to OpenAI. Each request includes the question and up to seven previous exchanges from that Assistant chat. Saved workout records stay separate. Coach and other profiles retain draft previews. The shield stores the saved-data preference on this device.
+Use the selector below the message field to choose Help Search, Assistant or Coach. In the private web app, the owner can send Assistant messages to OpenAI. Replies appear as the words arrive. Each request includes the question and up to seven previous exchanges from that Assistant chat. Saved workout records stay separate. Coach and other profiles retain draft previews. The shield stores the saved-data preference on this device.
 
 Tap the Axo Pro row above the message field to view the plan and keep your draft. Ask “Which Pro plan fits me?” or find it under +. Tap the conversation background or swipe down to dismiss the keyboard.
 

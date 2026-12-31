@@ -138,6 +138,23 @@ const { chromium } = require('playwright');
       window.fetch=(path,options)=>{
         if(path!=='/api/axo/chat')return original(path,options);
         chatRequests.push(JSON.parse(options.body));
+        if(chatRequests.length===1){
+          const bytes=new TextEncoder();
+          const stream=new ReadableStream({start(controller){
+            const emit=value=>controller.enqueue(bytes.encode('data: '+JSON.stringify(value)+'\n\n'));
+            emit({delta:'Synthetic'});
+            window.finishReply=()=>{
+              emit({delta:' reply <b>plain text</b>'});
+              emit({reply:'Synthetic reply <b>plain text</b>'});
+              controller.close();
+            };
+          }});
+          return Promise.resolve(new Response(stream,{headers:{'Content-Type':'text/event-stream'}}));
+        }
+        if(chatRequests.length===4){
+          return Promise.resolve(new Response('data: {"delta":"unfinished"}\n\n',
+            {headers:{'Content-Type':'text/event-stream'}}));
+        }
         return Promise.resolve(Response.json(chatRequests.length===3?
           {message:'OpenAI reached a usage limit.'}:{reply:'Synthetic reply <b>plain text</b>'},
           {status:chatRequests.length===3?429:200}));
@@ -147,6 +164,8 @@ const { chromium } = require('playwright');
     await menu.getByRole('button',{name:/^Assistant/}).click();
     await field.fill('First sample');
     await send.click();
+    await page.locator('[data-live-reply]').filter({hasText:/^Synthetic$/}).waitFor();
+    await page.evaluate(()=>window.finishReply());
     await page.getByText('Synthetic reply <b>plain text</b>',{exact:true}).waitFor();
     await field.fill('Another question');
     await send.click();
@@ -161,6 +180,11 @@ const { chromium } = require('playwright');
     await send.click();
     await page.getByText('OpenAI reached a usage limit.',{exact:true}).waitFor();
     assert.equal(await field.inputValue(),'Keep on failure');
+    await send.click();
+    await page.getByText('The reply was interrupted. Your draft is saved.',{exact:true}).waitFor();
+    assert.equal(await field.inputValue(),'Keep on failure');
+    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('workout.askAxo.v1')));
+    assert.equal(saved.threads.find(t=>t.topic==='chat').messages.length,4);
     assert.deepEqual(errors,[]);
     console.log('Passed two-row layout, menu placement, modes, permissions, offline persistence, legacy draft, private preview and Simple send.');
   } finally {
