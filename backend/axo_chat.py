@@ -21,10 +21,13 @@ def reply(payload, on_delta=None):
                 or message["role"] != role or not isinstance(message["content"], str)
                 or not message["content"].strip() or len(message["content"]) > (600 if role == "user" else 16000)):
             raise APIError(400, "message", "Invalid chat message.")
+    model = payload.get("model", "gpt-6.1-terra")
+    if model not in ("gpt-6.1-terra", "gpt-6.3-astra"):
+        raise APIError(400, "model", "Choose Terra or Astra for Axo Pro.")
     if not _slot.acquire(blocking=False):
         raise APIError(429, "busy", "Another answer is in progress. Try again shortly.")
     try:
-        return _request(messages, on_delta)
+        return _request(messages, on_delta, model)
     finally:
         _slot.release()
 
@@ -43,12 +46,12 @@ def _api_key():
     return key
 
 
-def _request(messages, on_delta):
+def _request(messages, on_delta, model):
     key = _api_key()
     connection = http.client.HTTPSConnection("api.openai.com", timeout=60)
     try:
         connection.request("POST", "/v1/responses", json.dumps({
-            "model": "gpt-6.3-astra", "input": messages, "store": False,
+            "model": model, "input": messages, "store": False,
             "max_output_tokens": 2200, "stream": on_delta is not None,
         }), {"Authorization": b"Bearer " + key, "Content-Type": "application/json"})
         response = connection.getresponse()

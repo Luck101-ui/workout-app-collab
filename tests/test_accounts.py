@@ -31,7 +31,10 @@ class Alpha(unittest.TestCase):
    self.assertEqual(self.req(path,self.code,data={'messages':[{'role':'system','content':'sample'}]})[0],400)
    provider.assert_not_called()
    self.assertEqual(self.req(path,self.code,data={'messages':messages}),(200,{'reply':'Sample answer'}))
-   provider.assert_called_once_with(messages, None)
+   provider.assert_called_once_with(messages, None, 'gpt-6.1-terra')
+   self.assertEqual(self.req(path,self.code,data={'messages':messages,'model':'other'})[0],400)
+   self.assertEqual(self.req(path,self.code,data={'messages':messages,'model':'gpt-6.3-astra'})[0],200)
+   provider.assert_called_with(messages, None, 'gpt-6.3-astra')
  def test_setup_and_isolation(self):
   self.assertEqual(self.req('/api/mutate',self.jess,'jess',data={})[0],403)
   self.assertEqual(self.req('/api/accounts/update',self.jess,'jess',data={'action':'setup','draft':{'name':'Jess'},'consent':CONSENT})[0],200)

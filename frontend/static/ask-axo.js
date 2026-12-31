@@ -9,7 +9,7 @@
     today: 'What should I do today?',
     exercise: 'Explain an exercise',
     sets: 'What are sets and reps?',
-    chat:'Assistant chat',pro:'Which Pro plan fits me?',draft:'Draft',term:'Training terms',recap:'Last workout',clarify:'Training question'
+    chat:'Axo Pro chat',pro:'Which Pro plan fits me?',draft:'Draft',term:'Training terms',recap:'Last workout',clarify:'Training question'
   };
   const goals = {
     consistency: 'Build a habit',
@@ -22,14 +22,17 @@
   const guide=window.WorkoutAxoGuide;
   let host, current, history = [], more = false, blankDraft='', draftTimer;
   let lastSaved, searchTurn=0;
-  const modes={simple:'Help Search',assistant:'Assistant',coach:'Coach'};
+  const modes={simple:'Help Search',pro:'Axo Pro'};
+  const models={'gpt-6.1-terra':'GPT-6.1 Terra','gpt-6.3-astra':'GPT-6.3 Astra'};
+  const modelDetails={'gpt-6.1-terra':'Everyday questions and quick explanations.','gpt-6.3-astra':'Detailed reasoning for more complex questions.'};
+  let model='gpt-6.1-terra';
   const permissions={ask:'Ask each time',never:'Never share',allow:'Allow relevant data'};
   let mode='simple', permission='ask';
   const preview=()=>mode!=='simple';
   let pendingChat=null;
-  const chatEnabled=()=>mode==='assistant'&&!window.WorkoutNative&&window.WorkoutAccounts?.context?.account?.kind==='owner';
+  const chatEnabled=()=>mode==='pro'&&!window.WorkoutNative&&window.WorkoutAccounts?.context?.account?.kind==='owner';
   const sendBlocked=()=>preview()&&(!chatEnabled()||!!pendingChat);
-  const modeLabel=()=>preview()?'Axo Pro · '+modes[mode]:modes.simple;
+  const modeLabel=()=>modes[mode];
   const placeholder=()=>chatEnabled()?'Message Axo…':preview()?'Draft for '+modes[mode]+'…':'Search the app guide…';
   const draft=()=>current?.draft||(!current?blankDraft:'');
   function init(adapter) {
@@ -40,6 +43,8 @@
       saved=JSON.parse(lastSaved);
     }catch{saved=null;}
     if(Object.hasOwn(modes,saved?.composer?.mode))mode=saved.composer.mode;
+    if(['assistant','coach'].includes(saved?.composer?.mode))mode='pro';
+    if(Object.hasOwn(models,saved?.composer?.model))model=saved.composer.model;
     if(Object.hasOwn(permissions,saved?.composer?.permission))permission=saved.composer.permission;
     blankDraft=typeof saved?.draft==='string'?saved.draft:'';
     if (Array.isArray(saved?.threads)) {
@@ -58,7 +63,7 @@
         host.toast('Conversations changed in another tab. Reload to see the latest chats.');
         return false;
       }
-      const value=JSON.stringify({threads,open,draft:blankDraft,composer:{mode,permission}});
+      const value=JSON.stringify({threads,open,draft:blankDraft,composer:{mode,permission,model}});
       localStorage.setItem(key,value);
       lastSaved=value;
       clearTimeout(draftTimer);
@@ -140,7 +145,7 @@
   };
   function questionList(all=false) {
     if(preview()){
-      const examples=mode==='coach'?['Plan my training week','Adjust a workout']:['Explain a feature','Find a setting'];
+      const examples=['Plan my training week','Explain a feature','Find a setting'];
       return '<div class="ask-prompts" role="group" aria-label="Suggested drafts">'+examples.map(text=>control('suggest-draft',text,text)).join('')+'</div>';
     }
     const shown=all?Object.entries(prompts):Object.entries(prompts).slice(0,3);
@@ -161,7 +166,7 @@
         '<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>').join('');
       return transcript+(pendingChat?.thread===current?user(pendingChat.text)+'<p data-live-reply aria-live="off">'+host.esc(pendingChat.partial||'Waiting for OpenAI…')+'</p>':'');
     }
-    if(preview()&&(!current||current.topic==='draft'))return `<div class="ask-welcome">${axoFace}<h2>Axo Pro · ${modes[mode]}</h2><p>${mode==='coach'?'Goals, programs and workout adjustments.':'App guidance and settings.'}</p></div>`;
+    if(preview()&&(!current||current.topic==='draft'))return `<div class="ask-welcome">${axoFace}<h2>Axo Pro</h2><p>Ask about training or using the app.</p></div>`;
     if(!current||current.topic==='draft')return `<div class="ask-welcome">${axoFace}<h2>Help Search</h2><p>Find instructions and explanations in the app guide.</p>${more?'':questionList()}</div>`;
     const past=(current.past||[]).map(item=>user(item.question)+(item.answer?`<p>${host.esc(item.answer)}</p>`:'')).join('');
     let body;
@@ -180,6 +185,8 @@
     const microphone=control('voice','<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg>','','icon','aria-label="Dictate a question" title="Dictate a question" aria-pressed="false"');
     const picker=control('mode','<span>'+modeLabel()+'</span>'+host.icon('chevron'),'','text',
       `aria-label="Choose Axo mode, current mode ${modeLabel()}" aria-haspopup="dialog" aria-expanded="false"`);
+    const info=control('model',host.icon('info'),'','icon',
+      `aria-label="Axo Pro model information, ${models[model]}" aria-haspopup="dialog" aria-expanded="false"`);
     const shield='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.8 20 6v5.3c0 4.5-2.9 7.8-8 10-5.1-2.2-8-5.5-8-10V6Z"/><path d="m8.8 11.7 2.1 2.1 4.3-4.4"/></svg>';
     const privacy=control('privacy',shield,'','icon',`aria-label="Axo data permissions, ${permissions[permission]}" aria-haspopup="dialog" aria-expanded="false"`);
     const send=control('send',host.icon(preview()?'up':'search'),'','icon',`aria-label="${preview()?'Send message':'Search guide'}" ${draft().trim()&&!sendBlocked()?'':'disabled'}`);
@@ -192,7 +199,7 @@
       <div class="ask-composer">
         <textarea rows="1" maxlength="600" enterkeyhint="${preview()?'send':'search'}" aria-label="${preview()?'Ask Axo':'Search the app guide'}" data-focus="axo-input" placeholder="${placeholder()}">${host.esc(draft())}</textarea>
         ${preview()?'<small data-pro-preview role="status">'+(chatEnabled()?'Sends this chat to OpenAI. Saved workout records stay on this device.':'Pro preview · Sending is unavailable')+'</small>':''}
-        <div class="ask-composer-tools">${toggle}${picker}${privacy}${microphone}${send}</div>
+        <div class="ask-composer-tools">${toggle}${picker}${info}${privacy}${microphone}${send}</div>
       </div>
     </div>`;
   }
@@ -269,7 +276,7 @@
     const next=document.createElement('template');
     next.innerHTML=footer();
     const replacement=next.content.firstElementChild;
-    for(const name of ['more','mode','privacy','send']){
+    for(const name of ['more','mode','model','privacy','send']){
       box.querySelector(`[data-kind="${name}"]`).replaceWith(replacement.querySelector(`[data-kind="${name}"]`));
     }
     box.querySelector('[data-pro-preview]')?.remove();
@@ -382,7 +389,7 @@
     try{
       const response=await fetch('/api/axo/chat',{method:'POST',cache:'no-store',
         headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web','Accept':'text/event-stream'},
-        body:JSON.stringify({messages:[...thread.messages.slice(-14),question]}),
+        body:JSON.stringify({model,messages:[...thread.messages.slice(-14),question]}),
         signal:AbortSignal.timeout(95000)});
       const answer=await readChat(response,thread);
       if(history.includes(thread)){
@@ -438,19 +445,26 @@
   function openPicker(kind){
     const screen=live(),trigger=screen?.querySelector(`.ask-composer [data-kind="${kind}"]`);
     if(!trigger||screen.querySelector('.ask-composer-picker[open]'))return;
-    const choosingMode=kind==='mode',selected=choosingMode?mode:permission;
-    const options=choosingMode?modes:permissions;
-    const details=choosingMode
-      ?{simple:'Search the app guide on this device',assistant:'App guidance and settings',coach:'Goals and training programs'}
-      :{ask:'Choose what to share for each request',never:'Exclude saved workout data from Pro requests',allow:'Share relevant workout data without asking'};
-    const rows=Object.entries(options).map(([value,label])=>{
-      const group=choosingMode&&value==='assistant'?'<p class="ask-picker-group">Axo Pro · Preview</p>':'';
-      const html=`<span><strong>${label}</strong><small>${details[value]}</small></span>${selected===value?host.icon('check'):''}`;
-      return group+control('pick',html,value,'text',`aria-pressed="${value===selected}"`);
-    }).join('');
-    const note=choosingMode?'':'<p class="ask-picker-note">Saved workout data for Axo Pro. This preview stores your choice on this device.</p>';
+    let page=kind;
+    const labels={mode:'Axo mode',model:'Axo Pro model',privacy:'Data permissions'};
+    const choices={mode:modes,model:models,privacy:permissions};
+    function selection(){return page==='model'?model:page==='mode'?mode:permission;}
+    function content(){
+      const details=page==='model'?modelDetails:page==='mode'
+        ?{simple:'Search the app guide on this device',pro:'Chat about training and app guidance'}
+        :{ask:'Choose what to share for each request',never:'Exclude saved workout data from Pro requests',allow:'Share relevant workout data without asking'};
+      const rows=Object.entries(choices[page]).map(([value,label])=>{
+        const checked=value===selection();
+        const html=`<span><strong>${label}</strong><small>${details[value]}</small></span>${checked?host.icon('check'):''}`;
+        return control('pick',html,value,'text',`aria-pressed="${checked}"`);
+      }).join('');
+      if(page==='mode')return rows+control('model-details',host.icon('info')+' Model information','','text');
+      if(page==='model')return '<p class="ask-picker-note">Selected: '+models[model]+'. Your choice applies to the next Pro message.</p>'+rows+
+        control('model-back','Back to modes','','text');
+      return '<p class="ask-picker-note">Saved workout data preferences for this device.</p>'+rows;
+    }
     screen.insertAdjacentHTML('beforeend',window.WorkoutUI.sheet({variant:'quick',nativeDialog:true,
-      className:'ask-composer-picker',title:choosingMode?'Axo mode':'Data permissions',body:note+rows}));
+      className:'ask-composer-picker',title:labels[page],body:content()}));
     const menu=screen.lastElementChild,viewport=window.visualViewport,events=new AbortController();
     const restore=()=>live()?.querySelector(`.ask-composer [data-kind="${kind}"]`);
     function position(){
@@ -469,15 +483,29 @@
       events.abort();observer.disconnect();menu.remove();trigger.setAttribute('aria-expanded','false');
     }
     menu.addEventListener('close',()=>{clean();restore()?.focus({preventScroll:true});},{once:true});
+    function showPage(next){
+      page=next;
+      menu.setAttribute('aria-label',labels[page]);
+      menu.querySelector('h2').textContent=labels[page];
+      menu.querySelector('.sheet-content').innerHTML=content();
+      if(!window.WorkoutMotion.reduced())menu.animate([{opacity:0},{opacity:1}],{duration:160});
+      position();
+      menu.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    }
     menu.onclick=event=>{
       event.stopPropagation();
+      if(event.target.closest('[data-kind=model-details]'))return showPage('model');
+      if(event.target.closest('[data-kind=model-back]'))return showPage('mode');
       const option=event.target.closest('[data-kind=pick]');
       if(option){
         const value=option.dataset.value;
-        if(Object.hasOwn(options,value)&&value!==selected){
-          if(choosingMode){mode=value;more=false;}else permission=value;
-          if(!persist()){if(choosingMode)mode=selected;else permission=selected;}
-          redraw(kind);
+        const selected=selection();
+        if(Object.hasOwn(choices[page],value)&&value!==selected){
+          if(page==='mode'){mode=value;more=false;}else if(page==='model')model=value;else permission=value;
+          if(!persist()){
+            if(page==='mode')mode=selected;else if(page==='model')model=selected;else permission=selected;
+          }
+          redraw(page==='model'?'mode':page);
         }
         menu.close();
       }else if(event.target===menu){
@@ -487,6 +515,7 @@
     };
     trigger.focus({preventScroll:true});trigger.setAttribute('aria-expanded','true');
     menu.showModal();position();
+    if(kind==='model'&&!window.WorkoutMotion.reduced())menu.animate([{opacity:0},{opacity:1}],{duration:160});
     menu.querySelector('[aria-pressed=true]').focus({preventScroll:true});
     observer.observe(trigger);observer.observe(menu);
     window.addEventListener('resize',position,{signal:events.signal});
@@ -501,7 +530,7 @@
     searchTurn++;
     const status=live()?.querySelector('[data-guide-status]');
     if(status)status.textContent='';
-    if(kind==='mode'||kind==='privacy')return openPicker(kind);
+    if(kind==='mode'||kind==='model'||kind==='privacy')return openPicker(kind);
     if(kind==='suggest-draft'&&preview()){
       const area=live().querySelector('.ask-composer textarea');
       area.setRangeText(value,area.selectionStart,area.selectionEnd,'end');
@@ -566,7 +595,7 @@
       current=null;
     }else if(kind==='open'){
       current=history.find(t=>t.id===value);
-      if(current?.topic==='chat')mode='assistant';
+      if(current?.topic==='chat')mode='pro';
       if(current?.topic==='guide')guide.refresh();
     }else if(kind==='topic'&&Object.hasOwn(prompts,value)){
       return submit(prompts[value]);

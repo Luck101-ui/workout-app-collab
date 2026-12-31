@@ -84,7 +84,7 @@ const { chromium } = require('playwright');
           const {x,y,width,height}=button.getBoundingClientRect();return {x,y,width,height};
         })
       }));
-      assert.equal(buttons.length,5);
+      assert.equal(buttons.length,6);
       for(const button of buttons){
         assert(button.y>=fieldBottom-1);
         assert(button.x>=0 && button.x+button.width<=width+1 && button.height>=44);
@@ -98,11 +98,15 @@ const { chromium } = require('playwright');
     }
     await page.setViewportSize({width:390,height:844});
     await mode.click();
-    await menu.getByRole('button',{name:/^Assistant/}).click();
-    assert.equal(await mode.innerText(),'Axo Pro · Assistant');
+    await menu.getByRole('button',{name:/^Axo Pro/}).click();
+    assert.equal(await mode.innerText(),'Axo Pro');
     assert(await send.isDisabled());
     await mode.click();
-    await menu.getByRole('button',{name:/^Coach/}).click();
+    await menu.getByRole('button',{name:/Model information/}).click();
+    assert.equal(await menu.getByRole('button',{name:/^GPT-6.1 Terra/}).getAttribute('aria-pressed'),'true');
+    await menu.getByRole('button',{name:/^GPT-6.3 Astra/}).click();
+    const info=page.locator('.ask-composer [data-kind=model]');
+    assert.match(await info.getAttribute('aria-label'),/Astra/);
     await field.press('Enter');
     assert.equal(await field.inputValue(),draft);
     assert.equal(await page.locator('.ask-turn').count(),0);
@@ -112,9 +116,15 @@ const { chromium } = require('playwright');
     await privacy.click();
     await menu.getByRole('button',{name:/^Never share/}).click();
     assert.equal(requests.filter(req=>req.method()==='POST'||!req.url().startsWith(url+'/')).length,0);
+    await page.evaluate(()=>{
+      const saved=JSON.parse(localStorage.getItem('workout.askAxo.v1'));
+      saved.composer.mode='coach';
+      localStorage.setItem('workout.askAxo.v1',JSON.stringify(saved));
+    });
     await page.reload();
     await open();
-    assert.equal(await mode.innerText(),'Axo Pro · Coach');
+    assert.match(await info.getAttribute('aria-label'),/Astra/);
+    assert.equal(await mode.innerText(),'Axo Pro');
     assert.match(await privacy.getAttribute('aria-label'),/Never share/);
     assert.equal(await field.inputValue(),draft);
     await page.getByRole('button',{name:'More questions'}).click();
@@ -161,15 +171,19 @@ const { chromium } = require('playwright');
       };
     });
     await mode.click();
-    await menu.getByRole('button',{name:/^Assistant/}).click();
+    await menu.getByRole('button',{name:/^Axo Pro/}).click();
     await field.fill('First sample');
     await send.click();
     await page.locator('[data-live-reply]').filter({hasText:/^Synthetic$/}).waitFor();
     await page.evaluate(()=>window.finishReply());
     await page.getByText('Synthetic reply <b>plain text</b>',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(()=>chatRequests[0].model),'gpt-6.3-astra');
+    await info.click();
+    await menu.getByRole('button',{name:/^GPT-6.1 Terra/}).click();
     await field.fill('Another question');
     await send.click();
     await page.waitForFunction(()=>window.chatRequests.length===2);
+    assert.equal(await page.evaluate(()=>chatRequests[1].model),'gpt-6.1-terra');
     const turns=await page.evaluate(()=>chatRequests[1].messages);
     assert.deepEqual(turns,[
       {role:'user',content:'First sample'},

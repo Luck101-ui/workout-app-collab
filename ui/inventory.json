@@ -2091,8 +2091,7 @@
       ],
       "owner": "ui.page",
       "references": [
-        "static/ask-axo.css",
-        "static/ask-axo.js"
+        "static/ask-axo.css"
       ]
     },
     "ask-picker-note": {
@@ -3353,6 +3352,7 @@
         "static/analytics/basic-ui.js",
         "static/anatomy/viewer.js",
         "static/app.js",
+        "static/ask-axo.js",
         "static/axo-bank.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
@@ -15968,6 +15968,7 @@
       "references": [
         "static/app.js",
         "static/ask-axo.css",
+        "static/ask-axo.js",
         "static/axo-drawer.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
