@@ -53,7 +53,7 @@ async function request(payload){
   payload.exercise_rest={token:snapshot.together.token,enabled,
    slot:enabled?timer?.exId:null,seconds:enabled&&timer?Math.ceil((timer.until-Date.now())/1000):0};
  }
- const r=await fetch('/api/accounts/presence',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify({...payload,messages:true,together_client:true,joint_client:true,partner_view:payload.partner_view||(api.getModal()?.type==='share-live-workout'?api.getModal().id.replace(/^presence:/,''):undefined)}),cache:'no-store',signal:AbortSignal.timeout(10000)});
+ const r=await fetch(window.WorkoutAccounts?.context?.social_bridge&&window.WorkoutGroupsStore?.connected()?'/api/shared-presence':'/api/accounts/presence',{method:'POST',headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},body:JSON.stringify({...payload,messages:true,together_client:true,joint_client:true,partner_view:payload.partner_view||(api.getModal()?.type==='share-live-workout'?api.getModal().id.replace(/^presence:/,''):undefined)}),cache:'no-store',signal:AbortSignal.timeout(10000)});
  const d=await r.json();if(!r.ok)throw Error(d.message||'Activity is unavailable. Try again online.');return {...d,seq};
 }
 function accept(d){if(d.seq<(snapshot?.seq||0))return;

@@ -416,6 +416,7 @@
         "static/sharing.js",
         "static/friend-profile.js",
         "static/friend-presence.js",
+        "static/friend-invites.js",
         "static/social-demo.js",
         "static/workout-jam.js",
         "static/train-together.js",

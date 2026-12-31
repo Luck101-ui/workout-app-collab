@@ -433,5 +433,15 @@
     "entry": "action.groups-page",
     "disposition": "shared",
     "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
+  },
+  "attribute.friendUrl": {
+    "entry": "action.groups-find-friends",
+    "disposition": "shared",
+    "reason": "The invitation field opens the friend preview."
+  },
+  "action.groups-switch-social": {
+    "entry": "action.groups-find-friends",
+    "disposition": "shared",
+    "reason": "Switch between shared Social and earlier device connections."
   }
 }

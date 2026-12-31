@@ -1,4 +1,4 @@
-/* Groups domain rules. Device-local today; identities and relations are explicit for a future service. */
+/* Shared group rules for local profiles and authenticated server commands. */
 (function(root,factory){const value=factory();if(typeof module==='object'&&module.exports)module.exports=value;else root.WorkoutGroups=value;})(typeof window==='object'?window:globalThis,()=>{
 'use strict';
 const uuid=()=>crypto.randomUUID(),iso=()=>new Date().toISOString(),copy=v=>JSON.parse(JSON.stringify(v));
@@ -159,13 +159,13 @@ function reconcile(s,rows,scoreModules=true){
  }
  // Opt-in only. A stable origin prevents duplicate shares after reloads, retries and multi-tab writes.
  for(const g of s.groups.filter(g=>g.autoSince&&!g.archived&&!g.demo&&membership(s,g.id)))for(const session of completed(rows)){
-  const choice=(s.workoutAudiences||[]).find(v=>v.sessionId===session.id);if(session.import_source||choice&&!choice.groupIds.includes(g.id))continue;
+  const choice=(s.workoutAudiences||[]).find(v=>v.sessionId===session.id);if(session.import_source||(s.connected&&!choice)||choice&&!choice.groupIds.includes(g.id))continue;
   const origin=`workout:${session.id}:${g.id}:${s.actorId}`;
   if(Date.parse(session.ended_at)<=Date.now()&&Date.parse(session.ended_at)>=Date.parse(g.autoSince)&&!s.posts.some(p=>p.origin===origin)&&!s.suppressed.includes(origin))share(s,g,session,rows);
  }
  for(const session of completed(rows)){
   const choice=(s.workoutAudiences||[]).find(v=>v.sessionId===session.id),origin=`workout:${session.id}:friends:${s.actorId}`;
-  const automatic=!session.import_source&&s.autoFriendsSince&&Date.parse(session.ended_at)>=Date.parse(s.autoFriendsSince)&&Date.parse(session.ended_at)<=Date.now();
+  const automatic=!s.connected&&!session.import_source&&s.autoFriendsSince&&Date.parse(session.ended_at)>=Date.parse(s.autoFriendsSince)&&Date.parse(session.ended_at)<=Date.now();
   if((choice?choice.friends:automatic)&&!s.posts.some(p=>p.origin===origin)&&!s.suppressed.includes(origin))shareFriends(s,session,rows);
  }
 }

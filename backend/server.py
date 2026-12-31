@@ -78,9 +78,13 @@ class WorkoutServer(ThreadingHTTPServer):
     def __init__(self, address, db, allowed_hosts=None, static_root=STATIC, time_db=None, accounts_root=None):
         self.db = db
         self.accounts = None
+        self.social_secret = None
         if accounts_root:
             from accounts import Accounts
             self.accounts = Accounts(accounts_root, db)
+            secret=Path(accounts_root)/'social-bridge.token'
+            if secret.is_file():
+                self.social_secret=secret
             from presence import Presence
             self.presence = Presence(self.accounts)
         self.time_accounting = None
@@ -133,7 +137,7 @@ class Handler(BaseHTTPRequestHandler):
                 policy = policy.replace("script-src 'self' 'wasm-unsafe-eval'", "script-src 'self' 'wasm-unsafe-eval' 'sha256-" + digest + "'")
         self.send_header("Content-Security-Policy", policy)
         self.send_header("Cross-Origin-Resource-Policy", "same-origin")
-        self.send_header("Permissions-Policy", "camera=(), microphone=(self), geolocation=()")
+        self.send_header("Permissions-Policy", "camera=(self), microphone=(self), geolocation=()")
         for key, value in (extra or {}).items():
             self.send_header(key, value)
         self.end_headers()
@@ -225,7 +229,16 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200,encode(manifest),'application/manifest+json');return
         if path == "/api/accounts/context":
             actor,row,db=self._account()
-            self._json(200,self.server.accounts.context(actor,row) if row else {'enabled':False})
+            result=self.server.accounts.context(actor,row) if row else {'enabled':False}
+            if self.server.social_secret and row and actor['id']==row['id'] and row['kind']!='demo':
+                from social_bridge import scope
+                origin_file=self.server.social_secret.with_name('friend-origin')
+                if origin_file.is_file():
+                    origin=origin_file.read_text().strip()
+                    if re.fullmatch(r'https://[a-zA-Z0-9.-]+(?::[0-9]+)?',origin):
+                        result['friend_origin']=origin
+                result.update(social_bridge=True,sync_id=scope(row),community=row['kind']=='owner' or bool(row['consent']))
+            self._json(200,result)
             return
         if path == "/api/health":
             self._json(200, {**self.server.db.health(), 'time_accounting': self.server.time_accounting.status if self.server.time_accounting else {'enabled':False}})
@@ -322,7 +335,7 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         account_request=path in ("/api/accounts/admin","/api/accounts/update","/api/accounts/presence")
         import_request = path == "/api/history-import"
-        if not account_request and not import_request and path not in ("/api/mutate", "/api/axo/chat"):
+        if not account_request and not import_request and path not in ("/api/mutate", "/api/axo/chat", "/api/community", "/api/friends", "/api/shared-presence"):
             raise APIError(404, "not_found", "Unknown API endpoint")
         if self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
             raise APIError(415, "content_type", "Send application/json")
@@ -337,7 +350,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError()
         except ValueError:
             raise APIError(400, "request", "A valid Content-Length is required")
-        if length > (8 * 1024 * 1024 if import_request else MAX_BODY):
+        if length > (8 * 1024 * 1024 if import_request or path=="/api/community" else MAX_BODY):
             raise APIError(413, "too_large", "Import requests must be smaller than 8 MB" if import_request else "Workout changes must be smaller than 2 MB")
         raw = self.rfile.read(length)
         if len(raw) != length:
@@ -347,6 +360,11 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, UnicodeError, RecursionError):
             raise APIError(400, "json", "Send a valid JSON object with finite numbers and unique fields")
         actor,row,db=self._account()
+        if path in ("/api/community","/api/friends") or path=="/api/shared-presence":
+            if not self.server.social_secret:
+                raise APIError(503,'social','Shared Social is unavailable.')
+            from social_bridge import forward
+            return self._json(200,forward(self.server.social_secret,actor,row,db,'presence' if path=='/api/shared-presence' else path.rsplit('/',1)[1],payload))
         if path == "/api/axo/chat":
             if not row or row['id'] != 'owner' or actor['id'] != 'owner':
                 raise APIError(403, "owner", "Axo chat requires the owner account.")
