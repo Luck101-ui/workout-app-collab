@@ -404,6 +404,8 @@ def main():
     if args.accounts_root and args.allowed_host:
         from owner_access import start
         owner_access = start(server.accounts, 'https://'+args.allowed_host[0])
+        from axo_chat import warm_keychain
+        warm_keychain()
     print(f"Workout ready at http://{args.host}:{server.server_port}", flush=True)
     try:
         server.serve_forever()

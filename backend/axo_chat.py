@@ -1,14 +1,17 @@
 """Plain text chat for the authenticated owner of the private web app."""
-from functools import lru_cache
+from concurrent.futures import Future
 import http.client
 import json
 from pathlib import Path
 import subprocess
+import sys
 import threading
 
 from database import APIError
 
 _slot = threading.BoundedSemaphore(1)
+_key_lock = threading.Lock()
+_key_lookup = None
 
 
 def reply(payload, on_delta=None):
@@ -32,8 +35,7 @@ def reply(payload, on_delta=None):
         _slot.release()
 
 
-@lru_cache(maxsize=1)
-def _api_key():
+def _read_keychain():
     try:
         key = subprocess.check_output(
             ["/usr/bin/security", "find-generic-password", "-s", "axo-development-openai",
@@ -44,6 +46,44 @@ def _api_key():
     if not key:
         raise APIError(503, "credential", "The Axo API key is empty.")
     return key
+
+
+def _forget_key():
+    global _key_lookup
+    with _key_lock:
+        _key_lookup = None
+
+
+def _api_key():
+    global _key_lookup
+    with _key_lock:
+        lookup = _key_lookup
+        if lookup is None:
+            lookup = _key_lookup = Future()
+            load = True
+        else:
+            load = False
+    if load:
+        try:
+            lookup.set_result(_read_keychain())
+        except Exception as error:
+            lookup.set_exception(error)
+            _forget_key()
+    return lookup.result()
+
+
+def warm_keychain():
+    def warm():
+        try:
+            _api_key()
+        except APIError:
+            print("Axo Keychain warm-up unavailable; chat will retry.", file=sys.stderr, flush=True)
+        else:
+            print("Axo Keychain warm-up complete.", file=sys.stderr, flush=True)
+
+    worker = threading.Thread(target=warm, name="axo-keychain-warmup", daemon=True)
+    worker.start()
+    return worker
 
 
 def _request(messages, on_delta, model):
@@ -57,7 +97,7 @@ def _request(messages, on_delta, model):
         response = connection.getresponse()
         if response.status != 200:
             if response.status == 401:
-                _api_key.cache_clear()
+                _forget_key()
             if response.status == 429:
                 raise APIError(429, "provider_limit", "OpenAI reached a usage limit. Check API credits or try later.")
             raise APIError(502, "provider", "OpenAI could not complete this request.")
