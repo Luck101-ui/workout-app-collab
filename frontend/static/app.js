@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20261231-axo-rest-height-1';
+const APP_RELEASE='20261231-onboarding-handoff-2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -105,10 +105,13 @@ window.WorkoutDashboardBrowser.init({previewFocusChart,getModal:()=>state.modal,
 });
 window.WorkoutAccounts.init({render:renderModal,preferences:prefs,applyPreferences:d=>{if(d.setupVersion===2){window.WorkoutSetupApplication.apply(d.application,prefs());document.dispatchEvent(new Event('workout-preferences-changed'));applyDisplaySettings();render();return;}if(!savePrefs({...prefs(),...d.appearance,unitSystem:d.units==='imperial'?'imperial':'metric'}))throw Error('Could not save setup settings.');}});
 let setupTourSnapshot=null;
-window.WorkoutOnboarding.init({getModal:()=>state.modal,open:openModal,close:closeModal,render:renderModal,icon,getAppearance:prefs,
+window.WorkoutOnboarding.init({getModal:()=>state.modal,open:openModal,close:closeModal,render:renderModal,icon,getAppearance:prefs,editorOpen:()=>!!state.editor,
  applySetup:async d=>{if(window.WorkoutAccounts.context?.account?.kind&&window.WorkoutAccounts.context.account.kind!=='owner')await window.WorkoutAccounts.finishSetup(d);else window.WorkoutSetupApplication.apply(d.application,prefs());document.dispatchEvent(new Event('workout-preferences-changed'));applyDisplaySettings();},
- setupApplied:(application,askAxo)=>{if(window.WorkoutNativeProfile?.demo)localStorage.removeItem('workout.demo.restart-setup');closeModal(true);if(!state.editor){state.tab='start';window.WorkoutPlanningUI.setView('dashboard');}render();toast('Your setup has been applied');
-  if(window.WorkoutSetupApplication.focused(prefs()))return;
+ setupApplied:(application,askAxo,destination)=>{if(window.WorkoutNativeProfile?.demo)localStorage.removeItem('workout.demo.restart-setup');closeModal(true);if(!state.editor){state.tab='start';window.WorkoutPlanningUI.setView('dashboard');}render();toast('Your setup has been applied');
+  if(window.WorkoutSetupApplication.focused(prefs())){
+   if(destination==='weekly-library'&&!state.editor)window.WorkoutLibraryBrowser.open('weekly','browse',null,'[data-focus-action="settings"]',prefs().dashboard.activePresetId);
+   return;
+  }
   if(askAxo && prefs().axoEnabled && !state.editor){
    window.WorkoutAskAxo.begin();
    switchTab('axo');

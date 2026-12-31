@@ -15,6 +15,7 @@ function saveSettings(id,patch,preset){const saved=window.WorkoutPreferences.sav
 function title(name,options=false,optionsLabel=name+' settings',selectable=false){return `<header class="focus-heading ${options?'has-options':''}"><h2>${selectable?action('choose-lift',`<span>${esc(name)}</span>${liftChevron()}`,`aria-label="${esc(name)} — choose exercise" aria-haspopup="dialog"`,'focus-lift-title'):esc(name)}</h2>${options?action('settings','<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',`aria-label="${esc(optionsLabel)}" aria-haspopup="dialog"`,'icon-button focus-options'):''}</header>`;}
 function plans(){return (data().weekly_plans||[]).filter(p=>!p.archived&&!p.deleted).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||a.name.localeCompare(b.name));}
 function selectedPlan(opts){const available=plans();return opts.planId?available.find(p=>p.id===opts.planId):available[0];}
+function todayPlan(planId){const available=plans();return available.find(plan=>plan.id===planId)||available[0];}
 function selectedDay(opts){return opts.day===null?null:Number.isInteger(opts.day)&&opts.day>=0&&opts.day<7?opts.day:(new Date().getDay()+6)%7;}
 function setTargets(set,measurement){
  const targets=[];
@@ -67,7 +68,7 @@ function plannedWorkout(entry,plan,active,hasResumeShortcut){
 const libraryDays=new Map();
 let todaySelection=null;
 function trainingWeek(options={}){
- const opts=settings('training-week'),today=options.today===true,plan=options.plan||selectedPlan(opts)||(today?plans()[0]:null),compact=options.size==='small';
+ const opts=settings('training-week'),today=options.today===true,plan=options.plan||(today?todayPlan(opts.planId):selectedPlan(opts)),compact=options.size==='small';
  const date=new Date().toDateString(),activeWeek=today&&data().sessions.find(s=>s.status==='active')?.plan_snapshot?.weekly_plan;
  const openingDay=activeWeek&&activeWeek.id===plan?.id?activeWeek.weekday:selectedDay({});
  const day=today?(todaySelection?.plan===plan?.id&&todaySelection?.date===date?todaySelection.day:openingDay):options.plan?(libraryDays.get(plan.id)??null):selectedDay(opts);
@@ -247,5 +248,5 @@ function init(value){host=value;if(ready)return;ready=true;window.WorkoutNutriti
  document.addEventListener('change',event=>{const el=event.target,widget=el.closest?.('[data-focus-widget]');if(!widget)return;const key=el.dataset.focusSetting||el.dataset.exchartFilter;if(!key)return;event.stopImmediatePropagation();if(key==='logTime'&&!el.validity.valid)return;const value=key==='interval'?Number(el.value):el.value,patch={[key]:value};if(key==='exerciseId')patch.setup=null;const selector=el.dataset.focusSetting?`[data-focus-setting="${key}"]`:`[data-exchart-filter="${key}"]`;saveSettings(widget.dataset.focusWidget,patch,widget.dataset.presetId);document.querySelector(`[data-focus-widget="${widget.dataset.focusWidget}"] ${selector}`)?.focus({preventScroll:true});},true);
  document.addEventListener('submit',event=>{if(event.target.id!=='focus-weight-form')return;event.preventDefault();event.stopImmediatePropagation();submitWeight(event.target).catch(e=>host.toast(e.message));},true);
 }
-window.WorkoutFocusWidgets={init,render,modal};
+window.WorkoutFocusWidgets={init,render,modal,todayPlan};
 })();

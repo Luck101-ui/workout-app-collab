@@ -4427,6 +4427,7 @@
         "static/planner-ui.js",
         "static/set-keypad.css",
         "static/set-keypad.js",
+        "static/setup-preview.js",
         "static/setup.js",
         "static/store.js",
         "static/style.css",
@@ -15469,6 +15470,16 @@
         "static/setup-preview.js"
       ]
     },
+    "setup-layout-preview": {
+      "definitions": [
+        "static/onboarding.css"
+      ],
+      "owner": "ui.help",
+      "references": [
+        "static/onboarding.css",
+        "static/setup-preview.js"
+      ]
+    },
     "setup-learning-topic": {
       "definitions": [
         "static/onboarding.css"
@@ -15686,6 +15697,16 @@
       "references": [
         "static/setup.js",
         "static/style.css"
+      ]
+    },
+    "setup-stage": {
+      "definitions": [
+        "static/onboarding.css"
+      ],
+      "owner": "ui.help",
+      "references": [
+        "static/onboarding.css",
+        "static/setup-preview.js"
       ]
     },
     "setup-starting-guide": {
@@ -19587,7 +19608,7 @@
       ]
     },
     "ui.help": {
-      "classCount": 48,
+      "classCount": 50,
       "classes": [],
       "consumers": [
         "static/accounts.css",

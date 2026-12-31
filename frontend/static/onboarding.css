@@ -254,3 +254,20 @@ body:has(.onboarding-account)>.alpha-space-banner{display:none}
 .setup-v2 .onboarding-content > details { border-top: 1px solid var(--line); }
 .setup-v2 .onboarding-content > details > summary { padding: 14px 0; min-height: 44px; cursor: pointer; }
 .setup-v2 .setup-footer { background: var(--bg); border-top: 1px solid var(--line); }
+
+
+.setup-layout-preview {
+ margin: 12px 0;
+ padding: 14px 16px;
+ border-radius: var(--theme-card-radius,16px);
+ background: var(--deep);
+}
+.setup-layout-preview figcaption { color: var(--muted); font-size: .8rem; }
+.setup-layout-preview > strong { display: block; font-size: 1.2rem; margin: 6px 0 10px; }
+.setup-layout-preview > div { padding: 12px; border-radius: var(--theme-radius,12px); background: var(--raised); }
+.setup-layout-preview p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 8px 0 0; font-size: .85rem; }
+.setup-layout-preview p span:last-child { color: var(--muted); }
+
+.setup-stage { margin: 0 0 12px; font-size: .8rem; color: var(--muted); }
+.setup-stage strong { color: var(--text); }
+.setup-stage span { padding: 0 .25em; }
