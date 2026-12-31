@@ -19,10 +19,13 @@
 /* A Pro transcript scrolls inside the screen. Keyboard panning must not
    leave the document scrolled past its bottom after the field blurs. */
 html:has(#app > .ask-screen > [data-pro-chat]) {overflow:hidden}
+#app:has(> .ask-screen > [data-pro-chat]) {position:relative}
+#app:has(> .ask-screen > [data-pro-chat]) > :is(.bottom-nav,.active-bar,.resume-dock) {position:absolute}
 .screen.ask-screen:has(> [data-pro-chat]) {
   height:100dvh;min-height:0;overflow:clip;
   padding-top:calc(var(--safe-top) + var(--chat-pan,0px));
 }
+.screen.ask-screen:has(> [data-pro-chat]):not([data-chat-typing]) {height:var(--chat-rest-height,100dvh)}
 .ask-screen:has(> [data-pro-chat]) > :is(.page-top,.ask-footer) {position:relative;inset:auto;flex:none}
 .ask-thread[data-pro-chat] {min-height:0;overflow:auto;overscroll-behavior-y:contain}
 .ask-thread[data-pro-chat] > * {flex-shrink:0}

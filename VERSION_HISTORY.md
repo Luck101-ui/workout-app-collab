@@ -974,3 +974,9 @@ Active Axo chats expose model information through the mode menu. The transcript 
 ## v430 · 31 December 2026 · Axo reply loading line
 
 A short line marks the reply position while Axo waits. Text replaces it in place and appears progressively as it arrives. Reduce Motion uses a steady line and displays arriving chunks immediately. Core, worker and manual use `20261231-axo-reply-line-1`, optional viewer `20261230-retire-context-viewer-1`. The web gate, UI checks and phone-sized composer regression passed, including partial text, reduced motion, draft recovery and interrupted streams. A disposable v429 upgrade preserved an active workout, draft and queued edit through sync. Web schema 8, native schema 6 and API contracts remain compatible. Source tag v430 precedes web publication. See the operations guide for backup and deployment verification.
+
+## v431 · 31 December 2026 · Restore the Axo screen after keyboard dismissal
+
+Active Axo conversations remember the touch screen’s resting height before keyboard focus. The composer, tabs and active-workout control share a bottom edge when the keyboard closes. Rotation clears the saved measurement. The phone recording showed a strip about 47 CSS pixels tall. A regression that kept the viewport short after dismissal failed on v430 and passed on v431 across two focus cycles and rotation. The web suite, UI checks, Axo and Messages keyboard tests and disposable v430 upgrade passed. The upgrade preserved the chat draft, active workout and queued offline edit. Safari WebDriver could not establish an iOS simulator session. Physical iPhone confirmation is pending.
+
+Core, worker and manual use `20261231-axo-rest-height-1`. Optional viewer `20261230-retire-context-viewer-1`, web schema 8, native schema 6 and API contracts remain compatible. Source tag v431 precedes web publication. See the operations guide for deployment and backup verification.

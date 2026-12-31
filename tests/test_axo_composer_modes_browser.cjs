@@ -204,6 +204,8 @@ const { chromium } = require('playwright');
     assert.equal(await page.evaluate(()=>chatRequests[0].model),'gpt-6.3-astra');
     assert.equal(await info.count(),0);
     await page.evaluate(()=>document.documentElement.style.setProperty('--safe-bottom','34px'));
+    await field.evaluate(el=>el.blur());
+    const restingBottom=await page.locator('.bottom-nav').evaluate(el=>el.getBoundingClientRect().bottom);
     await field.focus();
     await page.evaluate(()=>{
       for(const [key,value] of Object.entries({height:480,offsetTop:100}))
@@ -212,6 +214,9 @@ const { chromium } = require('playwright');
     });
     await page.waitForSelector('[data-chat-typing]');
     await page.locator('.ask-thread p').last().tap();
+    // Model the recording: the keyboard closes but its accessory-height
+    // strip remains excluded from the reported layout viewport.
+    await page.setViewportSize({width:390,height:restingBottom-47});
     await page.evaluate(()=>{
       delete visualViewport.height;
       delete visualViewport.offsetTop;
@@ -222,9 +227,23 @@ const { chromium } = require('playwright');
       nav:document.querySelector('.bottom-nav').getBoundingClientRect().bottom,
       footer:document.querySelector('.ask-footer').getBoundingClientRect().bottom,
       navTop:document.querySelector('.bottom-nav').getBoundingClientRect().top,
-      height:innerHeight,overflow:document.scrollingElement.scrollHeight-innerHeight
+      height:innerHeight
     }));
-    assert(Math.abs(dock.nav-dock.height)<2 && Math.abs(dock.footer-dock.navTop)<2 && dock.overflow<2,JSON.stringify(dock));
+    assert(dock.height===restingBottom-47 && Math.abs(dock.nav-restingBottom)<2 && Math.abs(dock.footer-dock.navTop)<2,JSON.stringify(dock));
+    // A second focus starts while the reported height is still short.
+    await field.focus();
+    await page.evaluate(()=>{
+      Object.defineProperty(visualViewport,'height',{configurable:true,value:480});
+      visualViewport.dispatchEvent(new Event('resize'));
+    });
+    await page.waitForSelector('[data-chat-typing]');
+    await field.press('Escape');
+    await page.evaluate(()=>{delete visualViewport.height;visualViewport.dispatchEvent(new Event('resize'));});
+    await page.waitForFunction(()=>!document.querySelector('[data-chat-typing]'));
+    assert.equal(await page.locator('.bottom-nav').evaluate(el=>el.getBoundingClientRect().bottom),restingBottom);
+    await page.setViewportSize({width:844,height:390});
+    await page.waitForFunction(()=>Math.abs(document.querySelector('.bottom-nav').getBoundingClientRect().bottom-390)<2);
+    await page.setViewportSize({width:390,height:844});
     await mode.click();
     await menu.getByRole('button',{name:/Model information/}).click();
     await menu.getByRole('button',{name:/^GPT-6.1 Terra/}).click();

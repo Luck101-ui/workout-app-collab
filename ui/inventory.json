@@ -94,6 +94,7 @@
     },
     "active-bar": {
       "definitions": [
+        "static/ask-axo.css",
         "static/motion.css",
         "static/style.css",
         "static/themes.css"
@@ -101,6 +102,7 @@
       "owner": "ui.page",
       "references": [
         "static/app.js",
+        "static/ask-axo.css",
         "static/ask-axo.js",
         "static/gestures.js",
         "static/motion.css",
@@ -3262,6 +3264,7 @@
     },
     "bottom-nav": {
       "definitions": [
+        "static/ask-axo.css",
         "static/groups.css",
         "static/motion.css",
         "static/style.css",
@@ -3272,6 +3275,7 @@
         "static/activity-feed.js",
         "static/anatomy/group-inspection.js",
         "static/app.js",
+        "static/ask-axo.css",
         "static/gestures.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -14188,11 +14192,13 @@
     },
     "resume-dock": {
       "definitions": [
+        "static/ask-axo.css",
         "static/style.css"
       ],
       "owner": "ui.page",
       "references": [
         "static/app.js",
+        "static/ask-axo.css",
         "static/style.css"
       ]
     },
@@ -20501,6 +20507,10 @@
       "static/ask-axo.css",
       "static/chat-viewport.js",
       "static/groups.css"
+    ],
+    "--chat-rest-height": [
+      "static/ask-axo.css",
+      "static/chat-viewport.js"
     ],
     "--chip-radius": [
       "static/ask-axo.css"

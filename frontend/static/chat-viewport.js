@@ -6,8 +6,20 @@
   const fields = '.ask-composer textarea, #friend-message-draft';
   const liveField = () => document.activeElement?.matches(fields) ? document.activeElement : null;
   let active, frame, release, swipe, initial;
+  let restingChat;
+  function forgetRestingChat(){
+    restingChat?.host.style.removeProperty('--chat-rest-height');
+    restingChat=null;
+  }
   function measure(field) {
     const sheet = field.closest('.message-sheet');
+    const host=field.closest('.ask-screen');
+    if(host?.querySelector(':scope > [data-pro-chat]') && matchMedia('(pointer: coarse)').matches && viewport?.scale===1){
+      // Capture the actual resting screen before WebKit reserves space for
+      // its keyboard accessory bar. A second focus may still report less.
+      restingChat={host,width:innerWidth,height:host.getBoundingClientRect().height};
+      host.style.setProperty('--chat-rest-height',restingChat.height+'px');
+    }
     initial = {width:innerWidth, height:innerHeight, top:sheet?.getBoundingClientRect().top};
   }
 
@@ -75,8 +87,14 @@
   }
   viewport?.addEventListener('resize',schedule);
   viewport?.addEventListener('scroll',schedule);
-  window.addEventListener('resize',schedule);
-  window.addEventListener('pagehide',reset);
+  window.addEventListener('resize',()=>{
+    if(restingChat && (!restingChat.host.isConnected || restingChat.width!==innerWidth ||
+      innerHeight>restingChat.height+1 || (!active && !liveField() && restingChat.height-innerHeight>=90))){
+      forgetRestingChat();
+    }
+    schedule();
+  });
+  window.addEventListener('pagehide',()=>{reset();forgetRestingChat();});
   window.addEventListener('pageshow',schedule);
   document.addEventListener('focusin',event=>{
     if (!event.target.matches?.(fields)) return;
