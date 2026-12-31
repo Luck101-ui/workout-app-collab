@@ -11377,6 +11377,7 @@
         "static/app.js",
         "static/axo-bank.js",
         "static/axo-guide.js",
+        "static/chat-viewport.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/dashboard.js",
@@ -19932,6 +19933,7 @@
         "static/groups.css",
         "static/gestures.js",
         "static/ask-axo.js",
+        "static/chat-viewport.js",
         "static/ask-axo.css"
       ],
       "status": "catalogued",

@@ -269,6 +269,7 @@
         "static/groups.css",
         "static/gestures.js",
         "static/ask-axo.js",
+        "static/chat-viewport.js",
         "static/ask-axo.css"
       ],
       "classes": [

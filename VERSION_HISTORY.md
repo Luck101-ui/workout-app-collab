@@ -994,3 +994,11 @@ The private v432 web app and v420 PostgreSQL service share friendships, groups a
 Source tag v433 is paired with PostgreSQL commit `ac87ee94ddbba95244d715abc777b1faf789cb6b` on codex/server-admin. Private core, manual and worker use `20261231-social-invites-private-3`; hosted core, manual and worker use `20261231-social-invites-shared-4`. Both retain optional viewer `20261230-retire-context-viewer-1`. Workout SQLite schema 8 and the native migrations are unchanged. The private account registry gains a retry table for access changes. PostgreSQL migration 06 is additive to schema 3.
 
 Tests covered reciprocal friends, consent, duplicate acceptance, independent invites, denied outsider access, a private workout shared to the hosted feed, replies, audience removal, the reverse direction and suspension. Phone-sized Chrome checked the invite card and decoded its QR with a simulated camera. A disposable v432 upgrade retained an active workout and replayed an offline edit. The earlier community/avatar script still stops on its profile form selector on v432 and on this checkpoint. The operations guide records the verified publication and recovery status. Physical-device verification is pending.
+
+## v435 · 31 December 2026 · Follow the latest Axo reply
+
+Sending from anywhere in an Axo Pro conversation scrolls to the loading line. The transcript follows incoming text through keyboard dismissal and reopening. Scrolling up pauses following until the reader returns to the bottom or sends another message.
+
+Private web core, manual and worker use `20261231-axo-follow-2`, with optional viewer `20261230-retire-context-viewer-1`. This frontend change is compatible with the existing web schema 8, native storage, APIs and offline queues. The previous private web release was v433. The separate hosted PostgreSQL checkpoint uses v434.
+
+Phone-sized Chrome reproduced the send regression on v433. The web suite, UI checks and composer, keyboard and conversation drawer regressions passed on this release. A disposable upgrade from v433 retained the Axo draft and active workout and replayed a queued edit. Source tag v435 precedes private web publication. The owner operations guide records deployment and backup verification. Physical iPhone confirmation is pending.

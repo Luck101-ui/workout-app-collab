@@ -266,8 +266,76 @@ const { chromium } = require('playwright');
     assert.equal(await field.inputValue(),'Keep on failure');
     const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('workout.askAxo.v1')));
     assert.equal(saved.threads.find(t=>t.topic==='chat').messages.length,4);
+    // Send from older history, then change keyboard height under a long live reply.
+    await page.evaluate(()=>{
+      const saved=JSON.parse(localStorage.getItem('workout.askAxo.v1'));
+      const chat=saved.threads.find(thread=>thread.topic==='chat');
+      chat.messages=Array.from({length:60},(_,i)=>({
+        role:i%2?'assistant':'user',content:'Earlier message '+i
+      }));
+      localStorage.setItem('workout.askAxo.v1',JSON.stringify(saved));
+    });
+    await page.reload();
+    await open();
+    await page.evaluate(()=>{
+      Object.defineProperty(WorkoutAccounts,'context',{value:{account:{kind:'owner'}}});
+      const original=window.fetch;
+      window.fetch=(path,options)=>{
+        if(path!=='/api/axo/chat')return original(path,options);
+        const stream=new ReadableStream({start(controller){
+          window.writeReply=event=>controller.enqueue(new TextEncoder().encode('data: '+JSON.stringify(event)+'\n\n'));
+        }});
+        return Promise.resolve(new Response(stream,{headers:{'Content-Type':'text/event-stream'}}));
+      };
+    });
+    const transcript=page.locator('.ask-thread');
+    const atBottom=()=>page.waitForFunction(()=>{
+      const el=document.querySelector('.ask-thread');
+      return el.scrollHeight-el.clientHeight-el.scrollTop<2;
+    },null,{timeout:3000});
+    await field.fill('Follow this reply');
+    await transcript.evaluate(el=>{el.scrollTop=0;});
+    assert(await transcript.evaluate(el=>el.scrollHeight-el.clientHeight>300));
+    await field.press('Enter');
+    await loadingLine.waitFor();
+    await atBottom();
+    const keyboardHeight=height=>page.evaluate(height=>{
+      if(height)Object.defineProperty(visualViewport,'height',{configurable:true,value:height});
+      else delete visualViewport.height;
+      visualViewport.dispatchEvent(new Event('resize'));
+    },height);
+    await keyboardHeight(440);
+    await page.waitForSelector('[data-chat-typing]');
+    await atBottom();
+    const paragraph='A synthetic line of the reply.\n'.repeat(40);
+    await page.evaluate(delta=>writeReply({delta}),paragraph);
+    await page.waitForFunction(text=>document.querySelector('[data-live-reply]').textContent===text,paragraph);
+    await atBottom();
+    await field.press('Escape');
+    await keyboardHeight(null);
+    await page.waitForFunction(()=>!document.querySelector('[data-chat-typing]'));
+    await atBottom();
+    await field.focus();
+    await keyboardHeight(440);
+    await page.waitForSelector('[data-chat-typing]');
+    await atBottom();
+    await transcript.evaluate(el=>{el.scrollTop=80;});
+    await page.evaluate(()=>writeReply({delta:'Still generating.\n'}));
+    await page.waitForFunction(()=>document.querySelector('[data-live-reply]').textContent.includes('Still generating.'));
+    assert(Math.abs(await transcript.evaluate(el=>el.scrollTop)-80)<2,'streaming pulled the reader out of history');
+    await transcript.evaluate(el=>{el.scrollTop=el.scrollHeight;});
+    await page.evaluate(delta=>writeReply({delta}),paragraph);
+    await page.waitForFunction(text=>document.querySelector('[data-live-reply]').textContent.endsWith(text),paragraph);
+    await atBottom();
+    await transcript.evaluate(el=>{el.scrollTop=80;});
+    await page.evaluate(reply=>{
+      writeReply({delta:'Last line.'});
+      writeReply({reply});
+    },paragraph+'Still generating.\n'+paragraph+'Last line.');
+    await page.waitForFunction(()=>!document.querySelector('[data-live-reply]'));
+    assert(Math.abs(await transcript.evaluate(el=>el.scrollTop)-80)<2,'finishing pulled the reader out of history');
     assert.deepEqual(errors,[]);
-    console.log('Passed two-row layout, menu placement, modes, permissions, offline persistence, legacy draft, private preview and Simple send.');
+    console.log('Passed two-row layout, menu placement, modes, permissions, offline persistence, legacy draft, private preview, send, streaming and keyboard scroll anchoring.');
   } finally {
     await browser?.close();
     server.kill();

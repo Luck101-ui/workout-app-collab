@@ -224,12 +224,48 @@
     el.style.height='auto';
     el.style.height=el.scrollHeight+'px';
   }
+  // Remember the reader's position across keyboard resizes and screen remounts.
+  let transcript, transcriptObserver, transcriptThread, followLatest=true, readingTop=0;
+  function positionTranscript(){
+    if(!transcript)return;
+    transcript.scrollTop=followLatest?transcript.scrollHeight:readingTop;
+    readingTop=transcript.scrollTop;
+  }
+  function trackTranscript(section, jump=false){
+    const next=section?.matches('[data-pro-chat]')?section:null;
+    if(jump || transcriptThread!==current){
+      followLatest=true;
+      readingTop=0;
+    }
+    transcriptThread=current;
+    if(next!==transcript){
+      transcriptObserver?.disconnect();
+      transcript?.removeEventListener('scroll',rememberPosition);
+      transcript=next;
+      if(next){
+        next.addEventListener('scroll',rememberPosition,{passive:true});
+        transcriptObserver=new ResizeObserver(()=>{
+          rememberPosition();
+          positionTranscript();
+        });
+        transcriptObserver.observe(next);
+      }
+    }
+    positionTranscript();
+  }
+  function rememberPosition(){
+    // A scroll event can arrive after a token or a keyboard layout change.
+    if(!transcript || transcript.scrollTop===readingTop)return;
+    readingTop=transcript.scrollTop;
+    followLatest=transcript.scrollHeight-transcript.clientHeight-readingTop<24;
+  }
   let resumeObserver;
   function mounted(){
     window.WorkoutAxoDictation.mounted();
     resumeObserver?.disconnect();
     resumeObserver=null;
     const screen=live();
+    trackTranscript(screen?.querySelector('.ask-thread'));
     if(!screen)return;
     if(current?.topic==='guide' && !screen.dataset.guideChecked){screen.dataset.guideChecked='1';guide.refresh();}
     resize(screen.querySelector('textarea'));
@@ -273,7 +309,7 @@
     if(!old)return;
     // Replace only the thread and replies. Keep the live keyboard, header and tab bar mounted.
     const section=old.querySelector('.ask-thread');
-    const atEnd=section.scrollHeight-section.clientHeight-section.scrollTop<24;
+    rememberPosition();
     section.toggleAttribute('data-pro-chat',chatView());
     const controlsOnly=['mode','privacy'].includes(kind);
     if(!controlsOnly)window.WorkoutAxoReplies.finish(section);
@@ -302,7 +338,7 @@
     if(area.value!==draft())area.value=draft();
     area.enterKeyHint=preview()?'send':'search';
     resize(area);
-    if(chatView() && (kind==='open'||kind==='send'&&atEnd))section.scrollTop=section.scrollHeight;
+    trackTranscript(section,kind==='open'||kind==='send');
     if(controlsOnly)return;
     if(kind==='more'){
       if(more)transition(previous.querySelector('.ask-prompts'));
@@ -357,13 +393,12 @@
       while(pendingChat===chat && chat.visible!==chat.received){
         const output=current===chat.thread && live()?.querySelector('[data-live-reply]');
         if(!output || document.hidden){chat.visible=chat.received;break;}
-        const view=output.closest('.ask-thread');
-        const follow=view.scrollHeight-view.clientHeight-view.scrollTop<24;
+        rememberPosition();
         const rest=Array.from(chat.received.slice(chat.visible.length));
         chat.visible=window.WorkoutMotion.reduced() || !chat.received.startsWith(chat.visible)
           ?chat.received:chat.visible+rest.slice(0,Math.ceil(rest.length/8)).join('');
         output.textContent=chat.visible;
-        if(follow)view.scrollTop=view.scrollHeight;
+        if(followLatest)positionTranscript();
         if(chat.visible!==chat.received)await new Promise(resolve=>setTimeout(resolve,22));
       }
       chat.reveal=null;
@@ -433,7 +468,7 @@
         await revealReply(chat,answer);
       }
     }catch(error){host.toast(error.message||'Could not reach Axo. Your draft is saved.');}
-    finally{pendingChat=null;redraw('send');}
+    finally{pendingChat=null;redraw('settled');}
   }
   async function submit(text){
     if(chatEnabled())return sendChat(text);

@@ -47,6 +47,8 @@
     let previous = height();
     // Follow the newest message only if the reader was already at the end.
     const observer = new ResizeObserver(() => {
+      // Pro chats follow their own scrolling transcript as the keyboard resizes it.
+      if (host.querySelector(':scope > [data-pro-chat]')) return;
       const oldEnd = sheet ? scroll.scrollHeight - previous : previous - scroll.clientHeight;
       if (scroll.scrollTop >= oldEnd - 24 && !host.querySelector('.ask-welcome')) {
         scroll.scrollTop = scroll.scrollHeight;
