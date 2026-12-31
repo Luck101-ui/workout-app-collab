@@ -962,3 +962,7 @@ The private web service starts one background Keychain lookup during startup. A 
 ## v427 · 31 December 2026 · Remove the Axo Pro composer caption
 
 The available Axo Pro composer places its toolbar directly below the message field. Preview-only accounts still see the sending-unavailable status. Core, manual and worker use `20261231-axo-composer-1`, with optional viewer `20261230-retire-context-viewer-1`. The web suite, UI contract checks and phone-sized composer regression passed. A disposable upgrade from the previous web release preserved an active workout, a chat draft and a queued offline edit through sync. Web schema 8, native schema 6 and API contracts remain compatible. Source tag v427 precedes private web publication. The owner operations guide records deployment and backup verification.
+
+## v428 · 31 December 2026 · Axo Pro send feedback
+
+The Axo Pro field clears on send and shows progress beside the conversation. A new draft survives completion, and an untouched submitted message is available for retry after an error. Core, manual and worker use `20261231-axo-send-1`, optional viewer `20261230-retire-context-viewer-1`. The web gate, UI checks and phone-sized composer test passed. A disposable v427 upgrade preserved an active workout, chat draft and offline edit through sync. Web schema 8, native schema 6 and API contracts remain compatible. Source tag v428 precedes private web publication. The owner operations guide records deployment and backup verification.

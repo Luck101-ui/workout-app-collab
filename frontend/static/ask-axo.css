@@ -368,7 +368,8 @@ html[data-appearance-theme=typewriter] .ask-footer > [data-plan=axo] strong {col
 [data-guide-log] [data-guide-history] p {margin:.4rem 0;line-height:1.5}
 [data-guide-log] [hidden],.ask-thread [hidden] {display:none!important}
 
-.ask-footer [data-guide-status]:empty{display:none}
+.ask-footer [data-chat-status]{color:var(--muted);padding-inline:12px}
+.ask-footer [data-chat-status]:empty,.ask-footer [data-guide-status]:empty{display:none}
 
 .ask-footer [data-voice-status]:empty{display:none}
 .ask-composer [data-kind=voice][aria-pressed=true]{color:var(--blue);background:var(--blue-soft)}

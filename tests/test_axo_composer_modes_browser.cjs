@@ -152,7 +152,7 @@ const { chromium } = require('playwright');
           const bytes=new TextEncoder();
           const stream=new ReadableStream({start(controller){
             const emit=value=>controller.enqueue(bytes.encode('data: '+JSON.stringify(value)+'\n\n'));
-            emit({delta:'Synthetic'});
+            window.beginReply=()=>emit({delta:'Synthetic'});
             window.finishReply=()=>{
               emit({delta:' reply <b>plain text</b>'});
               emit({reply:'Synthetic reply <b>plain text</b>'});
@@ -175,9 +175,17 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.ask-composer [data-pro-preview]').count(),0);
     await field.fill('First sample');
     await send.click();
+    await page.getByText('Sending…',{exact:true}).waitFor();
+    assert.equal(await field.inputValue(),'');
+    assert(await send.isDisabled());
+    await page.evaluate(()=>window.beginReply());
+    await page.getByText('Axo is replying…',{exact:true}).waitFor();
+    await field.fill('First sample');
     await page.locator('[data-live-reply]').filter({hasText:/^Synthetic$/}).waitFor();
     await page.evaluate(()=>window.finishReply());
     await page.getByText('Synthetic reply <b>plain text</b>',{exact:true}).waitFor();
+    assert.equal(await field.inputValue(),'First sample');
+    assert.equal(await page.locator('[data-chat-status]').innerText(),'');
     assert.equal(await page.evaluate(()=>chatRequests[0].model),'gpt-6.3-astra');
     await info.click();
     await menu.getByRole('button',{name:/^GPT-6.1 Terra/}).click();

@@ -34,7 +34,10 @@
   const sendBlocked=()=>preview()&&(!chatEnabled()||!!pendingChat);
   const modeLabel=()=>modes[mode];
   const placeholder=()=>chatEnabled()?'Message Axo…':preview()?'Draft for '+modes[mode]+'…':'Search the app guide…';
-  const draft=()=>current?.draft||(!current?blankDraft:'');
+  const sendingHere=()=>pendingChat && pendingChat.thread===current;
+  // Keep the submitted draft recoverable on reload until the user starts another.
+  const draft=()=>sendingHere()&&!pendingChat.edited?'':current?.draft||(!current?blankDraft:'');
+  const chatStatus=()=>pendingChat.partial?'Axo is replying…':'Sending…';
   function init(adapter) {
     host = adapter;
     let saved;
@@ -195,6 +198,7 @@
       <div class="ask-completions" aria-live="polite">${draft()&&!more&&!preview()?completions(draft()):''}</div>
       <small role="status" data-voice-status></small>
       <small role="status" data-guide-status></small>
+      <small role="status" data-chat-status>${preview()&&sendingHere()?chatStatus():''}</small>
       ${!current||current.topic==='draft'?window.WorkoutSubscriptions.feature('axo'):''}
       <div class="ask-composer">
         <textarea rows="1" maxlength="600" enterkeyhint="${preview()?'send':'search'}" aria-label="${preview()?'Ask Axo':'Search the app guide'}" data-focus="axo-input" placeholder="${placeholder()}">${host.esc(draft())}</textarea>
@@ -239,6 +243,7 @@
     searchTurn++;
     el.closest('.ask-footer').querySelector('[data-guide-status]').textContent='';
     const footer=el.closest('.ask-footer');
+    if(sendingHere())pendingChat.edited=true;
     if(current)current.draft=el.value;else blankDraft=el.value;
     clearTimeout(draftTimer);
     draftTimer=setTimeout(persist,250);
@@ -357,7 +362,10 @@
           if(event.error)throw Error(event.error);
           if(typeof event.reply==='string')return event.reply;
           if(typeof event.delta==='string'){
+            const firstChunk=!pendingChat.partial;
             pendingChat.partial+=event.delta;
+            const status=firstChunk && preview() && current===thread && live()?.querySelector('[data-chat-status]');
+            if(status)status.textContent=chatStatus();
             const output=current===thread && live()?.querySelector('[data-live-reply]');
             if(output)output.textContent=pendingChat.partial;
           }
@@ -378,12 +386,12 @@
       }
       current.prompt=text;
       current.messages=[];
-      current.draft=text;
       blankDraft='';
     }
     const thread=current;
     const question={role:'user',content:text};
-    pendingChat={thread,text,partial:''};
+    thread.draft=text;
+    pendingChat={thread,text,partial:'',edited:false};
     remember();
     redraw('send');
     try{
@@ -394,7 +402,7 @@
       const answer=await readChat(response,thread);
       if(history.includes(thread)){
         thread.messages.push(question,{role:'assistant',content:answer});
-        if(thread.draft===text)thread.draft='';
+        if(!pendingChat.edited)thread.draft='';
         persist();
       }
     }catch(error){host.toast(error.message||'Could not reach Axo. Your draft is saved.');}
