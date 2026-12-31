@@ -296,7 +296,7 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         account_request=path in ("/api/accounts/admin","/api/accounts/update","/api/accounts/presence")
         import_request = path == "/api/history-import"
-        if not account_request and not import_request and path != "/api/mutate":
+        if not account_request and not import_request and path not in ("/api/mutate", "/api/axo/chat"):
             raise APIError(404, "not_found", "Unknown API endpoint")
         if self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
             raise APIError(415, "content_type", "Send application/json")
@@ -321,6 +321,11 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, UnicodeError, RecursionError):
             raise APIError(400, "json", "Send a valid JSON object with finite numbers and unique fields")
         actor,row,db=self._account()
+        if path == "/api/axo/chat":
+            if not row or row['id'] != 'owner' or actor['id'] != 'owner':
+                raise APIError(403, "owner", "Axo chat requires the owner account.")
+            from axo_chat import reply
+            return self._json(200, reply(payload))
         if account_request:
             if not self.server.accounts: raise APIError(404,'accounts','Accounts are not enabled on this test server.')
             result=self.server.presence.handle(actor,row,payload) if path.endswith('/presence') else self.server.accounts.admin(actor,payload) if path.endswith('/admin') else self.server.accounts.update(actor,row,payload)

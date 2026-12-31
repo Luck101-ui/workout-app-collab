@@ -3320,6 +3320,7 @@
       "owner": "ui.utility",
       "references": [
         "static/app.js",
+        "static/ask-axo.js",
         "static/axo-bank.js",
         "static/axo-dictation.js",
         "static/axo-guide.js",
@@ -4836,6 +4837,7 @@
         "static/anatomy/viewer.js",
         "static/app-update.js",
         "static/app.js",
+        "static/ask-axo.js",
         "static/axo-dictation.js",
         "static/axo-guide.js",
         "static/axo-search/engine-v1/search.js",

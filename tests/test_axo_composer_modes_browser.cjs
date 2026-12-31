@@ -129,6 +129,38 @@ const { chromium } = require('playwright');
     await field.fill('Where do I start?');
     await send.click();
     await page.locator('[data-axo-guide]').waitFor();
+    await ctx.setOffline(false);
+    // Keep all accounts and API replies synthetic, including the follow-up history.
+    await page.evaluate(()=>{
+      Object.defineProperty(WorkoutAccounts,'context',{value:{account:{kind:'owner'}}});
+      window.chatRequests=[];
+      const original=window.fetch;
+      window.fetch=(path,options)=>{
+        if(path!=='/api/axo/chat')return original(path,options);
+        chatRequests.push(JSON.parse(options.body));
+        return Promise.resolve(Response.json(chatRequests.length===3?
+          {message:'OpenAI reached a usage limit.'}:{reply:'Synthetic reply <b>plain text</b>'},
+          {status:chatRequests.length===3?429:200}));
+      };
+    });
+    await mode.click();
+    await menu.getByRole('button',{name:/^Assistant/}).click();
+    await field.fill('First sample');
+    await send.click();
+    await page.getByText('Synthetic reply <b>plain text</b>',{exact:true}).waitFor();
+    await field.fill('Another question');
+    await send.click();
+    await page.waitForFunction(()=>window.chatRequests.length===2);
+    const turns=await page.evaluate(()=>chatRequests[1].messages);
+    assert.deepEqual(turns,[
+      {role:'user',content:'First sample'},
+      {role:'assistant',content:'Synthetic reply <b>plain text</b>'},
+      {role:'user',content:'Another question'}
+    ]);
+    await field.fill('Keep on failure');
+    await send.click();
+    await page.getByText('OpenAI reached a usage limit.',{exact:true}).waitFor();
+    assert.equal(await field.inputValue(),'Keep on failure');
     assert.deepEqual(errors,[]);
     console.log('Passed two-row layout, menu placement, modes, permissions, offline persistence, legacy draft, private preview and Simple send.');
   } finally {

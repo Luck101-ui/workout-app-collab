@@ -9,7 +9,7 @@
     today: 'What should I do today?',
     exercise: 'Explain an exercise',
     sets: 'What are sets and reps?',
-    pro:'Which Pro plan fits me?',draft:'Draft',term:'Training terms',recap:'Last workout',clarify:'Training question'
+    chat:'Assistant chat',pro:'Which Pro plan fits me?',draft:'Draft',term:'Training terms',recap:'Last workout',clarify:'Training question'
   };
   const goals = {
     consistency: 'Build a habit',
@@ -26,8 +26,11 @@
   const permissions={ask:'Ask each time',never:'Never share',allow:'Allow relevant data'};
   let mode='simple', permission='ask';
   const preview=()=>mode!=='simple';
+  let pendingChat=null;
+  const chatEnabled=()=>mode==='assistant'&&!window.WorkoutNative&&window.WorkoutAccounts?.context?.account?.kind==='owner';
+  const sendBlocked=()=>preview()&&(!chatEnabled()||!!pendingChat);
   const modeLabel=()=>preview()?'Axo Pro · '+modes[mode]:modes.simple;
-  const placeholder=()=>preview()?'Draft for '+modes[mode]+'…':'Search the app guide…';
+  const placeholder=()=>chatEnabled()?'Message Axo…':preview()?'Draft for '+modes[mode]+'…':'Search the app guide…';
   const draft=()=>current?.draft||(!current?blankDraft:'');
   function init(adapter) {
     host = adapter;
@@ -153,6 +156,11 @@
       '<p>This is an earlier conversation. Help Search finds instructions in the app guide. Personal training guidance belongs to Axo Pro.</p>';
   }
   function conversation() {
+    if(current?.topic==='chat'){
+      const transcript=current.messages.map(message=>message.role==='user'?user(message.content):
+        '<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>').join('');
+      return transcript+(pendingChat?.thread===current?user(pendingChat.text)+'<p role="status">Waiting for OpenAI…</p>':'');
+    }
     if(preview()&&(!current||current.topic==='draft'))return `<div class="ask-welcome">${axoFace}<h2>Axo Pro · ${modes[mode]}</h2><p>${mode==='coach'?'Goals, programs and workout adjustments.':'App guidance and settings.'}</p></div>`;
     if(!current||current.topic==='draft')return `<div class="ask-welcome">${axoFace}<h2>Help Search</h2><p>Find instructions and explanations in the app guide.</p>${more?'':questionList()}</div>`;
     const past=(current.past||[]).map(item=>user(item.question)+(item.answer?`<p>${host.esc(item.answer)}</p>`:'')).join('');
@@ -174,7 +182,7 @@
       `aria-label="Choose Axo mode, current mode ${modeLabel()}" aria-haspopup="dialog" aria-expanded="false"`);
     const shield='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.8 20 6v5.3c0 4.5-2.9 7.8-8 10-5.1-2.2-8-5.5-8-10V6Z"/><path d="m8.8 11.7 2.1 2.1 4.3-4.4"/></svg>';
     const privacy=control('privacy',shield,'','icon',`aria-label="Axo data permissions, ${permissions[permission]}" aria-haspopup="dialog" aria-expanded="false"`);
-    const send=control('send',host.icon(preview()?'up':'search'),'','icon',`aria-label="${preview()?'Send message':'Search guide'}" ${draft().trim()&&!preview()?'':'disabled'}`);
+    const send=control('send',host.icon(preview()?'up':'search'),'','icon',`aria-label="${preview()?'Send message':'Search guide'}" ${draft().trim()&&!sendBlocked()?'':'disabled'}`);
     return `<div class="ask-footer">
       ${more?questionList(true):''}
       <div class="ask-completions" aria-live="polite">${draft()&&!more&&!preview()?completions(draft()):''}</div>
@@ -183,7 +191,7 @@
       ${!current||current.topic==='draft'?window.WorkoutSubscriptions.feature('axo'):''}
       <div class="ask-composer">
         <textarea rows="1" maxlength="600" enterkeyhint="${preview()?'send':'search'}" aria-label="${preview()?'Ask Axo':'Search the app guide'}" data-focus="axo-input" placeholder="${placeholder()}">${host.esc(draft())}</textarea>
-        ${preview()?'<small data-pro-preview role="status">Pro preview · Sending is unavailable</small>':''}
+        ${preview()?'<small data-pro-preview role="status">'+(chatEnabled()?'Sends this chat to OpenAI. Saved workout records stay on this device.':'Pro preview · Sending is unavailable')+'</small>':''}
         <div class="ask-composer-tools">${toggle}${picker}${privacy}${microphone}${send}</div>
       </div>
     </div>`;
@@ -228,7 +236,7 @@
     clearTimeout(draftTimer);
     draftTimer=setTimeout(persist,250);
     resize(el);
-    footer.querySelector('[data-kind=send]').disabled=preview()||!el.value.trim();
+    footer.querySelector('[data-kind=send]').disabled=sendBlocked()||!el.value.trim();
     footer.querySelector('.ask-completions').innerHTML=more||preview()?'':completions(el.value);
   }
   function keyboard(event){
@@ -319,8 +327,43 @@
     if(intent.topic==='pro')next.proPlan=intent.plan;
     current=next;
   }
+  async function sendChat(text){
+    if(pendingChat)return;
+    if(current?.topic!=='chat'){
+      if(current?.topic==='draft'){
+        current.topic='chat';
+      }else{
+        current=fresh('chat');
+      }
+      current.prompt=text;
+      current.messages=[];
+      current.draft=text;
+      blankDraft='';
+    }
+    const thread=current;
+    const question={role:'user',content:text};
+    pendingChat={thread,text};
+    remember();
+    redraw('send');
+    try{
+      const response=await fetch('/api/axo/chat',{method:'POST',cache:'no-store',
+        headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},
+        body:JSON.stringify({messages:[...thread.messages.slice(-14),question]}),
+        signal:AbortSignal.timeout(95000)});
+      const result=await response.json();
+      if(!response.ok||typeof result.reply!=='string')throw Error(result.message||'No answer received.');
+      if(history.includes(thread)){
+        thread.messages.push(question,{role:'assistant',content:result.reply});
+        if(thread.draft===text)thread.draft='';
+        persist();
+      }
+    }catch(error){host.toast(error.message||'Could not reach Axo. Your draft is saved.');}
+    finally{pendingChat=null;redraw('send');}
+  }
   async function submit(text){
+    if(chatEnabled())return sendChat(text);
     if(preview())return;
+    if(current?.topic==='chat'){blankDraft=text;current=null;}
     const plan=language.subscription(text);
     if(plan){
       if(current)current.draft='';else blankDraft='';
@@ -490,6 +533,7 @@
       current=null;
     }else if(kind==='open'){
       current=history.find(t=>t.id===value);
+      if(current?.topic==='chat')mode='assistant';
       if(current?.topic==='guide')guide.refresh();
     }else if(kind==='topic'&&Object.hasOwn(prompts,value)){
       return submit(prompts[value]);

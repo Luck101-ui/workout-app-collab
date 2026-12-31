@@ -20,6 +20,18 @@ class Alpha(unittest.TestCase):
   self.assertEqual(self.req('/api/accounts/admin',self.jess,'jess',data={'action':'list'})[0],403)
   self.assertEqual(self.req('/api/state',self.code,'jess')[0],403)
   self.assertEqual(self.req('/api/accounts/bootstrap',data={})[0],404)
+ def test_owner_plain_chat(self):
+  from unittest.mock import patch
+  path='/api/axo/chat'
+  messages=[{'role':'user','content':'Sample question'}]
+  with patch('axo_chat._request',return_value={'reply':'Sample answer'}) as provider:
+   self.assertEqual(self.req(path,data={'messages':messages})[0],401)
+   self.assertEqual(self.req(path,self.jess,'jess',data={'messages':messages})[0],403)
+   self.assertEqual(self.req(path,self.code,'demo-fresh',data={'messages':messages})[0],403)
+   self.assertEqual(self.req(path,self.code,data={'messages':[{'role':'system','content':'sample'}]})[0],400)
+   provider.assert_not_called()
+   self.assertEqual(self.req(path,self.code,data={'messages':messages}),(200,{'reply':'Sample answer'}))
+   provider.assert_called_once_with(messages)
  def test_setup_and_isolation(self):
   self.assertEqual(self.req('/api/mutate',self.jess,'jess',data={})[0],403)
   self.assertEqual(self.req('/api/accounts/update',self.jess,'jess',data={'action':'setup','draft':{'name':'Jess'},'consent':CONSENT})[0],200)

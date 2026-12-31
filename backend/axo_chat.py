@@ -1,0 +1,60 @@
+"""Plain text chat for the authenticated owner of the private web app."""
+import http.client
+import json
+from pathlib import Path
+import subprocess
+import threading
+
+from database import APIError
+
+_slot = threading.BoundedSemaphore(1)
+
+
+def reply(payload):
+    messages = payload.get("messages") if isinstance(payload, dict) else None
+    if not isinstance(messages, list) or not 1 <= len(messages) <= 15 or len(messages) % 2 != 1:
+        raise APIError(400, "messages", "Send a question with up to seven previous replies.")
+    for index, message in enumerate(messages):
+        role = "assistant" if index % 2 else "user"
+        if (not isinstance(message, dict) or set(message) != {"role", "content"}
+                or message["role"] != role or not isinstance(message["content"], str)
+                or not message["content"].strip() or len(message["content"]) > (600 if role == "user" else 16000)):
+            raise APIError(400, "message", "Invalid chat message.")
+    if not _slot.acquire(blocking=False):
+        raise APIError(429, "busy", "Another answer is in progress. Try again shortly.")
+    try:
+        return _request(messages)
+    finally:
+        _slot.release()
+
+
+def _request(messages):
+    try:
+        key = subprocess.check_output(
+            ["/usr/bin/security", "find-generic-password", "-s", "axo-development-openai",
+             "-a", "axo-harness", "-w", str(Path.home() / "Library/Keychains/login.keychain-db")],
+            timeout=25, stderr=subprocess.DEVNULL).strip()
+    except (OSError, subprocess.SubprocessError):
+        raise APIError(503, "credential", "The Mac could not access the Axo API key.")
+    connection = http.client.HTTPSConnection("api.openai.com", timeout=60)
+    try:
+        connection.request("POST", "/v1/responses", json.dumps({
+            "model": "gpt-6.3-astra", "input": messages, "store": False,
+            "max_output_tokens": 2200,
+        }), {"Authorization": b"Bearer " + key, "Content-Type": "application/json"})
+        response = connection.getresponse()
+        if response.status != 200:
+            if response.status == 429:
+                raise APIError(429, "provider_limit", "OpenAI reached a usage limit. Check API credits or try later.")
+            raise APIError(502, "provider", "OpenAI could not complete this request.")
+        data = json.load(response)
+    except (OSError, http.client.HTTPException, ValueError):
+        raise APIError(502, "provider", "Could not read a reply from OpenAI.")
+    finally:
+        connection.close()
+    text = "\n".join(part.get("text") or part.get("refusal") or ""
+                     for item in data.get("output", []) if item.get("type") == "message"
+                     for part in item.get("content", [])).strip()
+    if not text or len(text) > 16000 or data.get("status") != "completed":
+        raise APIError(502, "incomplete", "OpenAI did not finish a reply. Try a shorter question.")
+    return {"reply": text}
