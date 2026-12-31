@@ -41,7 +41,9 @@ const {chromium}=require('playwright');
   for(const width of [320,390,960]){await p.setViewportSize({width,height:844});assert(await p.locator('.sheet-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1));}
   await p.setViewportSize({width:390,height:844});await p.screenshot({path:dir+'/owner-developer-list.png'});
   const ctx=await browser.newContext({viewport:{width:390,height:844}}),d=await ctx.newPage();d.setDefaultTimeout(15000);d.on('pageerror',e=>errors.push(e.message));d.on('dialog',dialog=>dialog.accept());
-  await d.goto(url+'#access='+code);await boot(d);
+  assert.equal(new URLSearchParams(new URL(url).hash.slice(1)).get('access'),code);
+  await d.goto(url);await boot(d);
+  assert.equal(new URL(d.url()).hash,'');
   await d.locator('[data-setup-step="profile"]').waitFor();assert.equal(await d.locator('[data-setup-field="name"]').inputValue(),'Dimas');
   assert.match(await d.locator('.onboarding-account details').textContent(),/account administrators/i);
   assert.equal(await d.locator('.onboarding-account details').evaluate(e=>e.open),false);

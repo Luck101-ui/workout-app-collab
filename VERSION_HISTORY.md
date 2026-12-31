@@ -1022,3 +1022,19 @@ Axo Assistant displays text as OpenAI produces it and saves a turn after confirm
 ## v425 · 31 December 2026 · Axo Pro and model selection
 
 Assistant and Coach become Axo Pro. Their saved modes open in Pro, preserving profile drafts and conversations. The information button beside the composer mode selector opens model details. Terra is the default on the client and server. Selecting Astra applies to subsequent Pro messages and persists with the profile on this device. The authenticated endpoint accepts either model and streams replies with existing client and storage contracts. Both models returned real replies with synthetic prompts. The phone-sized browser regression covers model selection, saved mode migration, follow-ups, streaming and reduced-motion interaction. Core, manual and worker use `20261231-axo-pro-model-1`, viewer `20261230-retire-context-viewer-1`. No database migration. Source checkpoint precedes private web publication. See the operations guide for deployment and backup verification.
+
+## Shared Social service companion to v433 · 31 December 2026
+
+This checkpoint builds on the v420 PostgreSQL branch. Core, worker and manual use `20261231-social-invites-shared-4`, with existing optional viewer `20261230-retire-context-viewer-1`. The private web checkpoint records this companion commit. Migration 06 adds expiring friend invitations and verified private-profile mappings alongside PostgreSQL schema 3. Existing clients keep their API and database contracts.
+
+Disposable HTTP checks exercised two independent services, one normal onboarding, reciprocal invitations, repeat acceptance, outsider isolation, posts and replies in both directions, audience removal and suspended access. Phone-sized Chrome decoded the displayed QR, verified the copied URL and released the simulated camera after scanning. See the Mac operations guide for the verified deployment and backup status.
+
+## v434 · 31 December 2026 · Devices and active sessions
+
+The hosted PostgreSQL release integrates the v421 workout review branch, Axo changes through v425 and the PostgreSQL companion to v433 (`ac87ee9`). The private web application remains a separate service. Core, worker and manual use `20261231-device-sessions-4`. Guide contract 2 edition 8 and optional viewer `20261230-retire-context-viewer-1` continue. Web SQLite schema 8 and native migrations through 008 are unchanged. PostgreSQL schema 4 adds device sessions after the additive Social migration.
+
+Settings → Devices & sessions lists personal browser and iPhone sign-ins with last contact, last reported successful sync, rename and confirmed sign-out. Recent means contact within two minutes of refresh. Account code replacement and suspension invalidate all sessions. Administrator links are single-use for ten minutes. Older clients using account codes remain compatible. Ending a session preserves local workouts and queues. New server backups exclude session and pairing records.
+
+Passed 636 JavaScript, 43 native and 360 Python tests without skips using PostgreSQL 17.12, isolated SQLite data and a synthetic reference-size CSV. Verified repeated migrations, automatic backup and restore, cross-service invitations and activity with a v433 private web fixture, independent revocation, recovery of a queued offline edit exactly once, and native SQLite transfer. Web checks covered 135 controls and 80 offline paths. Browser checks included account roles, QR invitations, session UI at 320–1000 px, recovery, conflicts and protected administrator access. Verified packaged iOS resources with Capacitor.
+
+Source checkpoint only. No production data, deployment, signed build, device installation or Apple distribution. Docker Engine, the Mac mini and a physical iPhone were unavailable for verification. Provider replies and camera input were simulated.

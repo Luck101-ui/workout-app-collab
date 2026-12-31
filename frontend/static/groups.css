@@ -767,3 +767,13 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 .module-library .icon{color:var(--blue);width:22px}
 .module-result{display:flex;align-items:baseline;gap:10px}
 .module-player{display:block;width:100%;max-height:60vh;background:var(--deep)}
+
+/* The four-module quiet zone is part of the QR artwork in both themes. */
+[data-friend-pass], [data-friend-actions] { display: grid; gap: .75rem; }
+[data-friend-actions] { width: 100%; }
+[data-friend-card], [data-friend-person] { display: grid; justify-items: center; gap: .75rem; text-align: center; padding: .75rem .5rem; }
+[data-friend-card] strong, [data-friend-person] strong { font-size: 1.25rem; overflow-wrap: anywhere; }
+[data-friend-card] small { color: var(--muted); }
+[data-friend-qr] { width: min(100%, 13.5rem, 35dvh); height: auto; border-radius: .75rem; background: white; }
+[data-friend-camera] { display: block; width: 100%; aspect-ratio: 1.3; object-fit: cover; border-radius: 1rem; background: #151617; }
+[data-friend-pass] .sheet-note { margin: 0; }

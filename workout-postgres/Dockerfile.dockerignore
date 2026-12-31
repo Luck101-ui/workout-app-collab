@@ -23,6 +23,7 @@
 !startup_images.py
 !workout-postgres/requirements.txt
 !workout-postgres/automatic_backup.py
+!workout-postgres/link-social-profile.py
 backend/disciplines.py
 **/.env*
 **/private

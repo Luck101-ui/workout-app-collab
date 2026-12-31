@@ -9,7 +9,8 @@ private/
 !/sql/03-app-role.sql
 !/sql/04-backend.sql
 !/sql/05-sync-social.sql
-!/sql/06-device-sessions.sql
+!/sql/06-social-bridge.sql
+!/sql/07-device-sessions.sql
 !/sql/90-verify.sql
 *.sqlite*
 *.db*

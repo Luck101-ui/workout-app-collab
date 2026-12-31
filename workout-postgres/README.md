@@ -5,7 +5,7 @@ El instalador levanta **la web, la API de Python y PostgreSQL 17**. La API guard
 ## Primera instalación
 
 1. Instala [Docker Desktop para Mac](https://docs.docker.com/desktop/setup/install/mac-install/) y ábrelo. Espera a que el motor esté activo.
-2. [Descarga el proyecto completo en ZIP](https://github.com/Luck101-ui/workout-app-collab/archive/refs/heads/codex/device-sessions.zip). Descomprímelo y guarda la carpeta en una ubicación privada y permanente. Deja `workout-postgres`, `backend` y `frontend` juntas en la raíz del proyecto.
+2. [Descarga el proyecto completo en ZIP](https://github.com/Luck101-ui/workout-app-collab/archive/refs/tags/v434.zip). Descomprímelo y guarda la carpeta en una ubicación privada y permanente. Deja `workout-postgres`, `backend` y `frontend` juntas en la raíz del proyecto.
 3. Abre Terminal, escribe `cd ` con un espacio al final, arrastra **la carpeta descomprimida del proyecto** a Terminal y pulsa Enter. Ejecuta este comando.
 
    ```sh
@@ -26,12 +26,12 @@ Para dar acceso a otra persona, usa **Settings → Alpha testers → Add alpha t
 
 ## Dispositivos y sesiones
 
-Abre **Settings → Devices & sessions** en tu perfil personal de PostgreSQL. En el iPhone necesitas la app actualizada, una cuenta vinculada y la sincronización activa. Las demos y el servidor SQLite local quedan fuera. Cada perfil de navegador y cada instalación de la app tiene su propia sesión. Safari y la app del mismo teléfono pueden aparecer por separado.
+En la v434 abre **Settings → Devices & sessions** en tu perfil personal de PostgreSQL. En el iPhone necesitas la app actualizada, una cuenta vinculada y la sincronización activa. Las demos y las sesiones de la web privada con SQLite quedan fuera. Esta descarga corresponde al servidor PostgreSQL y su app. Si también usas la web privada v433 conectada a Social, conserva su instalación, su dirección y la configuración de enlace entre los servicios. Cada perfil de navegador y cada instalación de la app tiene su propia sesión. Safari y la app del mismo teléfono pueden aparecer por separado.
 
 - **Refresh** actualiza la lista. **This device** identifica la sesión actual. El sufijo corto distingue dos equipos con el mismo nombre. **Rename** cambia su etiqueta para esta cuenta.
 - **Recent** indica que el servidor recibió una petición en los dos minutos anteriores a la consulta. **Inactive** significa que pasó más tiempo. Ambas sesiones conservan acceso. **Last sync** muestra la última sincronización completada que el cliente pudo comunicar. **Not reported** indica que falta un informe. Para ver si quedan cambios pendientes, revisa **Sync center** en ese equipo.
 - Para desconectar un equipo perdido, verifica el nombre y la fecha, pulsa **End session** y confirma. El servidor rechazará las siguientes peticiones de esa sesión. Las demás seguirán abiertas. Para salir de este equipo, guarda y sincroniza los cambios antes de elegir **Sign out**.
-- Cerrar una sesión conserva los datos locales, incluidos los cambios pendientes. Para volver a sincronizar, inicia sesión en la misma cuenta y dirección. En la app nativa usa **Connect account**. Evita desinstalar, borrar la caché o repetir la importación.
+- Cerrar una sesión conserva los datos locales, incluidos los cambios pendientes. Para volver a sincronizar, inicia sesión en la misma cuenta y dirección. En la app nativa usa **Connect account** o **Reconnect account**. Evita desinstalar, borrar la caché o repetir la importación.
 - Los clientes antiguos con el código privado siguen funcionando y aparecen cuando se actualizan y conectan. Quien conozca ese código puede iniciar otra sesión. Si se ha expuesto, solicita un código nuevo al administrador. Para el propietario ejecuta `sh access.sh rotate` desde `workout-postgres`. El cambio de código y la suspensión cierran todas las sesiones de esa cuenta.
 - Para conectar otro dispositivo como administrador, genera un enlace personal desde tu propio perfil web. Sirve una vez durante diez minutos. Otro enlace desde esa sesión reemplaza al anterior. Para dar acceso a otra persona, crea una cuenta independiente.
 
@@ -88,7 +88,7 @@ La comprobación no sustituye la base en uso. Requiere espacio libre y los roles
 
 ## Centro de sincronización y protección de datos
 
-Para actualizar, sigue los pasos de [actualización](#si-ya-instalaste-la-versión-anterior) y ejecuta `sh workout-postgres/setup.sh` desde la raíz de la nueva descarga. Se reconstruyen la API y el servicio de copias. El instalador actualiza PostgreSQL al esquema 4. SQLite y la identidad de sincronización se conservan. En la web pulsa **Update App**. Para la app nativa hay que actualizar también el paquete iOS sobre la instalación que ya tiene los entrenamientos. Exporta una copia antes y conserva la app instalada.
+Para actualizar a **v434**, sigue los pasos de [actualización](#si-ya-instalaste-la-versión-anterior) y ejecuta `sh workout-postgres/setup.sh` desde la raíz de la nueva descarga. Se reconstruyen la API y el servicio de copias. El instalador actualiza PostgreSQL al esquema 4. SQLite y la identidad de sincronización se conservan. En la web pulsa **Update App**. Para la app nativa hay que actualizar también el paquete iOS sobre la instalación que ya tiene los entrenamientos. Exporta una copia antes y conserva la app instalada.
 
 Entra en **Settings → Data & sync → Sync center** con tu perfil. Los contadores incluyen los entrenamientos terminados. Excluyen el activo y los eliminados. Una raya indica que falta el dato del servidor. La fecha de la última sincronización correcta empieza a registrarse con esta versión y usa la hora local del dispositivo.
 
@@ -177,6 +177,15 @@ Se incluyen ejercicios, rutinas, entrenamientos con series, planes, fases, equip
 
 ## Referencia para desarrollo
 
-La [API Python](../backend/server.py) se inicia con `--postgres` y usa [psycopg](../backend/postgres.py) con el rol limitado `workout_app`. El rol `workout_owner` se reserva para administración. El [esquema inicial](sql/01-schema.sql) guarda los registros en JSONB. La [migración 2](sql/04-backend.sql) añade vistas por perfil y generación. La [migración 3](sql/05-sync-social.sql) asigna la identidad de sincronización y añade las tablas de Social. La [migración 4](sql/06-device-sessions.sql) añade sesiones por dispositivo y enlaces de uso único. La imagen incluye Node 24 para ejecutar las mismas reglas de grupos y retos que la app. Las escrituras validan versiones y registran cada operación en la misma transacción para admitir reintentos. Sin `--postgres`, el servidor de desarrollo conserva SQLite.
+La [API Python](../backend/server.py) se inicia con `--postgres` y usa [psycopg](../backend/postgres.py) con el rol limitado `workout_app`. El rol `workout_owner` se reserva para administración. El [esquema inicial](sql/01-schema.sql) guarda los registros en JSONB. La [migración 2](sql/04-backend.sql) añade vistas por perfil y generación. La [migración 3](sql/05-sync-social.sql) asigna la identidad de sincronización y añade las tablas de Social. La [migración 4](sql/07-device-sessions.sql) añade sesiones por dispositivo y enlaces de uso único. La imagen incluye Node 24 para ejecutar las mismas reglas de grupos y retos que la app. Las escrituras validan versiones y registran cada operación en la misma transacción para admitir reintentos. Sin `--postgres`, el servidor de desarrollo conserva SQLite.
 
-Para las [pruebas de integración](../tests/test_postgres.py), prepara el cliente con `npm ci && npm run build` y usa un servidor de pruebas aislado con el esquema 4, el catálogo, permisos equivalentes y **sin cuentas**. Configura las variables de libpq `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` y `PGDATABASE` para una base desechable cuyo nombre empiece por `workout_test_`. Con las dependencias de `requirements.txt` instaladas, desde la raíz ejecuta `WORKOUT_TEST_PG=1 PYTHONPATH=.:backend:tests python3 -B -m unittest -v test_postgres`. Las pruebas dejan datos sintéticos en esa base. Nunca uses la base de servicio.
+Para las [pruebas de integración](../tests/test_postgres.py), prepara el cliente con `npm ci && npm run build` y usa un servidor de pruebas aislado con el esquema 4, el catálogo, permisos equivalentes y **sin cuentas**. Configura las variables de libpq `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` y `PGDATABASE` para una base desechable cuyo nombre empiece por `workout_test_`. Con las dependencias de `requirements.txt` instaladas, desde la raíz ejecuta `WORKOUT_TEST_PG=1 PYTHONPATH=.:backend:tests python3 -B -m unittest -v test_postgres`. Para incluir la prueba entre servicios, apunta `WORKOUT_PRIVATE_TEST_SOURCE` a una copia del código fuente de la web privada v433. Las pruebas dejan datos sintéticos en esa base. Nunca uses la base de servicio.
+
+
+## Shared Social for the private web app
+
+The private web service calls the PostgreSQL API on loopback. Set WORKOUT_SOCIAL_BRIDGE_SECRET_FILE on the API to a read-only file shared with the private service. The private service reads Accounts/social-bridge.token. PostgreSQL accepts Social, invitations and account-access updates on this channel. Personal workout storage stays on the service where the person logs in.
+
+Run `setup.sh` for new installations and upgrades. It applies `sql/06-social-bridge.sql` before `sql/07-device-sessions.sql` and updates the backup role. Verify a separate backup before upgrading and check both services afterwards. Earlier clients can still use their account codes. Keep any private bridge configuration outside source control.
+
+New profiles get a private-to-hosted identity mapping after setup. To retain an existing hosted identity, the owner can pair the exact private profile from the new account invitation before its first Social connection. Run python /app/workout-postgres/link-social-profile.py --private-space ID --generation N inside the API container. The hosted account holder supplies the existing hosted sign-in code at the hidden prompt. A conflicting mapping stops the operation. Friend invitations carry their own short-lived token and cannot be used for pairing accounts.

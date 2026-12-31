@@ -148,11 +148,12 @@ function removeGroup(s,g,keepFriends=true){
 function memberName(s,userId,name){return userId===s.actorId?(name||'You'):s.members.find(m=>m.userId===userId)?.name||(s.contacts||[]).find(p=>p.id===userId)?.name||'Member';}
 function addPost(s,g,fields){const p={id:uuid(),groupId:g?.id||null,authorId:s.actorId,createdAt:iso(),reactions:[],replies:[],...fields};s.posts.push(p);return p;}
 function share(s,g,session,rows){if(g.demo)throw Error('Real workouts are kept out of the demo group');const origin=`workout:${session.id}:${g.id}:${s.actorId}`,data=snapshot(session,rows),existing=s.posts.find(p=>p.origin===origin);s.suppressed=s.suppressed.filter(k=>k!==origin);if(existing){existing.snapshot=data;existing.title=data.name;existing.updatedAt=iso();return existing;}return addPost(s,g,{kind:'workout',title:data.name,body:'',origin,snapshot:data});}
-function reconcile(s,rows,scoreModules=true){
+function reconcile(s,rows,scoreModules=true,fullHistory=true){
  const challenges=s.groups.filter(g=>g.challenge&&!g.archived&&membership(s,g.id));
- if(scoreModules&&challenges.length){const finished=completed(rows);for(const g of challenges)Modules.reconcile(s,g,finished,estimate,addPost);}
+ if(fullHistory&&scoreModules&&challenges.length){const finished=completed(rows);for(const g of challenges)Modules.reconcile(s,g,finished,estimate,addPost);}
  for(const part of s.participations.filter(p=>p.userId===s.actorId)){
   const goal=s.goals.find(g=>g.id===part.goalId);if(!goal||goal.archived||(goal.demo&&goal.kind!=='manual'))continue;
+  if(!fullHistory&&goal.kind!=='manual')continue;
   const result=progress(goal,part,rows);part.value=result.value;part.met=result.met;
   if(result.met&&!part.achievedAt)part.achievedAt=iso();if(!result.met)part.achievedAt=null;
   if(goal.groupId){const g=s.groups.find(g=>g.id===goal.groupId&&!g.archived);if(!g||!membership(s,g.id))continue;const origin=`goal:${goal.id}:${part.userId}`,post=s.posts.find(p=>p.origin===origin);if(!result.met)s.posts=s.posts.filter(p=>p.origin!==origin);else if(post)post.title=goal.title;else if(!s.suppressed.includes(origin))addPost(s,g,{kind:'achievement',title:goal.title,body:'Goal achieved',origin,goalId:goal.id,createdAt:part.achievedAt});}
@@ -169,7 +170,7 @@ function reconcile(s,rows,scoreModules=true){
   if((choice?choice.friends:automatic)&&!s.posts.some(p=>p.origin===origin)&&!s.suppressed.includes(origin))shareFriends(s,session,rows);
  }
 }
-function apply(s,command,args={},rows=[]){
+function apply(s,command,args={},rows=[],fullHistory=true){
  migrate(s);const a=args;let result=null;
  if(command==='module-save'){
   const g=groupFor(s,a.id);manager(s,g);
@@ -292,7 +293,7 @@ function apply(s,command,args={},rows=[]){
   const g=s.groups.find(g=>g.id===a.id&&g.demo);if(!g)throw Error('Demo group unavailable');owner(s,g);removeGroup(s,g,false);
  }else if(command==='demo'){const old=s.groups.find(g=>g.demo);if(old){old.archived=false;return old.id;}result=seedDemo(s);
  }else if(command!=='reconcile')throw Error('Unknown Groups action');
- reconcile(s,rows,command==='reconcile');return result;
+ reconcile(s,rows,command==='reconcile',fullHistory);return result;
 }
 function seedDemo(s){
  const g={id:uuid(),ownerId:s.actorId,title:'2026 Hike Everest',description:'Training together for the trail. Small steps, stronger legs and a little encouragement.',theme:'mountains',createdAt:iso(),demo:true,archived:false,autoSince:null};s.groups.push(g);
