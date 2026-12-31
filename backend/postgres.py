@@ -203,6 +203,14 @@ class PostgresAccounts(Accounts):
     def database(self, row, *, admin_read=False):
         return PostgresDatabase(row["id"], row["generation"], admin_read=admin_read)
 
+    def admin(self,actor,payload):
+        if any(str(payload.get(k,'')).startswith('social-') for k in ('id','source')):
+            raise APIError(403,'bridge','Manage this profile in the private Workout app.')
+        result=super().admin(actor,payload)
+        if payload.get('action')=='list':
+            result['accounts']=[row for row in result['accounts'] if not row['id'].startswith('social-')]
+        return result
+
     def reset_demo(self, id):
         with self.connect() as con:
             row = con.execute("""UPDATE spaces SET generation=generation+1,setup=NULL,consent=NULL,

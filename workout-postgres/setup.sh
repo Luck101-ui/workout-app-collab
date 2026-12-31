@@ -51,6 +51,7 @@ esac
 if [ "$version" != 3 ]; then
   docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U workout_owner -d workout < sql/05-sync-social.sql
 fi
+docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U workout_owner -d workout < sql/06-social-bridge.sql
 docker compose exec -T postgres sh -ec '
   export PGPASSWORD="$POSTGRES_PASSWORD"
   psql -X -h 127.0.0.1 -U workout_owner -d workout -c "SELECT 1" >/dev/null

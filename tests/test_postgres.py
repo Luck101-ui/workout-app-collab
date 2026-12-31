@@ -274,6 +274,24 @@ class PostgresAPI(unittest.TestCase):
         self.a.update(row,row,{'action':'setup','draft':{'name':name},'consent':CONSENT})
         return (created['code'],row['id'])
 
+    def test_shared_social_web(self):
+        import json, secrets, subprocess, sys, tempfile
+        from pathlib import Path
+        private=Path(os.environ.get('WORKOUT_PRIVATE_TEST_SOURCE','/private-app'))
+        if not (private/'backend/social_bridge.py').is_file():
+            self.skipTest('Supply the private app checkout for cross-service tests.')
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'bridge'
+            secret=secrets.token_urlsafe(40)
+            path.write_text(secret)
+            with patch.dict(os.environ,{'WORKOUT_SOCIAL_BRIDGE_SECRET_FILE':str(path)}):
+                child=subprocess.run([sys.executable,'-B',str(Path(__file__).with_name('shared_social_private.py'))],
+                    input=json.dumps(dict(url=self.url,port=self.server.server_port,secret=secret,
+                        public=self.profile('Public friend'),outsider=self.profile('Other friend'))),
+                    text=True,cwd=private,env=dict(os.environ,PYTHONPATH=os.pathsep.join(str(private/d) for d in ('backend','tests','.'))),
+                    timeout=90,check=False)
+                self.assertEqual(child.returncode,0)
+
     def test_native_transfer(self):
         import json
         import subprocess

@@ -39,6 +39,7 @@ COPY --from=assets /app/database/seeds/seed_exercises.json /app/seed_exercises.j
 COPY database/seeds/exercise_additions.json database/seeds/
 COPY backend/*.py backend/community.cjs backend/
 COPY server.py disciplines.py startup_images.py ./
+COPY workout-postgres/link-social-profile.py workout-postgres/
 RUN ln -s ../static backend/static && ln -s ../attribution backend/attribution \
     && ln -s ../seed_exercises.json backend/seed_exercises.json \
     && chmod -R a+rX /app

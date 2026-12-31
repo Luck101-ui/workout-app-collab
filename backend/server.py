@@ -136,7 +136,7 @@ class Handler(BaseHTTPRequestHandler):
                 policy = policy.replace("script-src 'self' 'wasm-unsafe-eval'", "script-src 'self' 'wasm-unsafe-eval' 'sha256-" + digest + "'")
         self.send_header("Content-Security-Policy", policy)
         self.send_header("Cross-Origin-Resource-Policy", "same-origin")
-        self.send_header("Permissions-Policy", "camera=(), microphone=(self), geolocation=()")
+        self.send_header("Permissions-Policy", "camera=(self), microphone=(self), geolocation=()")
         for key, value in (extra or {}).items():
             self.send_header(key, value)
         self.end_headers()
@@ -232,12 +232,26 @@ class Handler(BaseHTTPRequestHandler):
             manifest=json.loads((self.server.static_root/'manifest.webmanifest').read_text())
             manifest.update(id=base,start_url=base,scope=base)
             self._send(200,encode(manifest),'application/manifest+json');return
+        if path == "/api/accounts/home":
+            auth=self.headers.get('Authorization','')
+            if not self.server.accounts or not auth.startswith('Bearer ') or not 7<len(auth)<=207:
+                raise APIError(401,'access','Enter your personal access code.')
+            with self.server.accounts.connect() as c:
+                row=c.execute('SELECT * FROM spaces WHERE token_hash=? AND active AND kind<>?',(self.server.accounts.digest(auth[7:]),'demo')).fetchone()
+            if not row:
+                raise APIError(401,'access','This account code is unavailable.')
+            self._json(200,{'url':self.server.accounts.public(row)['url']})
+            return
         if path == "/api/accounts/context":
             actor,row,db=self._account()
             context = self.server.accounts.context(actor,row) if row else {'enabled':False}
             if server_admin.allowed(self.server.accounts, actor, row):
                 context['server_admin'] = True
             self._json(200, context)
+            return
+        if path == "/api/friend-site":
+            private=os.environ.get('WORKOUT_PRIVATE_FRIEND_ORIGIN','')
+            self._json(200,{'origin':private if re.fullmatch(r'https://[a-zA-Z0-9.-]+(?::[0-9]+)?',private) else ''})
             return
         if path == "/api/health":
             self._json(200, {**self.server.db.health(), 'time_accounting': self.server.time_accounting.status if self.server.time_accounting else {'enabled':False}})
@@ -328,7 +342,7 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         account_request=path in ("/api/accounts/admin","/api/accounts/update","/api/accounts/presence")
         import_request = path == "/api/history-import"
-        if not account_request and not import_request and path not in ("/api/mutate","/api/native-import","/api/community"):
+        if not account_request and not import_request and path not in ("/api/mutate","/api/native-import","/api/community","/api/friends","/api/social-bridge"):
             raise APIError(404, "not_found", "Unknown API endpoint")
         if self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
             raise APIError(415, "content_type", "Send application/json")
@@ -343,7 +357,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError()
         except ValueError:
             raise APIError(400, "request", "A valid Content-Length is required")
-        if length > (8 * 1024 * 1024 if import_request or path=="/api/community" else MAX_BODY):
+        if length > (8 * 1024 * 1024 if import_request or path in ("/api/community","/api/social-bridge") else MAX_BODY):
             raise APIError(413, "too_large", "Import requests must be smaller than 8 MB" if import_request else "Workout changes must be smaller than 2 MB")
         raw = self.rfile.read(length)
         if len(raw) != length:
@@ -352,6 +366,11 @@ class Handler(BaseHTTPRequestHandler):
             payload = strict_json(raw.decode("utf-8"))
         except (ValueError, UnicodeError, RecursionError):
             raise APIError(400, "json", "Send a valid JSON object with finite numbers and unique fields")
+        if path=="/api/social-bridge":
+            from social_bridge import authorized,serve
+            if not getattr(self.server.accounts,'postgres',False) or not authorized(self.headers):
+                raise APIError(403,'access','Private social service required.')
+            return self._json(200,serve(self.server,payload))
         actor,row,db=self._account()
         if account_request:
             if not self.server.accounts: raise APIError(404,'accounts','Accounts are not enabled on this test server.')
@@ -359,9 +378,12 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200,result);return
         if row and row['kind'] in ('real','developer') and not row['consent']:
             raise APIError(403,'setup','Finish alpha setup before syncing changes.')
-        if path in ("/api/native-import","/api/community"):
+        if path in ("/api/native-import","/api/community","/api/friends","/api/social-bridge"):
             if not row or not db.postgres or actor['id']!=row['id'] or row['kind']=='demo':
                 raise APIError(403,'account','Use your own PostgreSQL account.')
+            if path == "/api/friends":
+                from friend_invites import handle
+                return self._json(200,handle(self.server.accounts,row,payload))
             if path == "/api/community":
                 from community import handle
                 self._json(200,handle(self.server.accounts,row,payload))

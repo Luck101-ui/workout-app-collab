@@ -3,6 +3,20 @@
 (()=>{
 'use strict';
 if(location.pathname==='/api/open-workout'&&new URLSearchParams(location.search).get('space')?.startsWith('/space/'))history.replaceState(null,'',new URLSearchParams(location.search).get('space')+location.hash);
+const friendPattern=/^[A-Za-z0-9_-]{32}$/;
+const profileKey='workout.last-social-profile';
+const inviteArrival=location.pathname==='/api/open-workout'&&new URLSearchParams(location.search).get('friend')==='1';
+if(inviteArrival){
+ let path=window.localStorage.getItem(profileKey);
+ if(!path){
+  const candidates=Object.keys(window.localStorage).filter(k=>k.endsWith('workout.alpha.context')).flatMap(k=>{
+   try{const a=JSON.parse(window.localStorage.getItem(k)).account,prefix=k.slice(0,-'workout.alpha.context'.length);
+    return a&&a.kind!=='demo'&&window.localStorage.getItem(prefix+'workout.alpha.code')?[a.url]:[];}catch{return [];}
+  });
+  if(candidates.length===1)path=candidates[0];
+ }
+ if(path==='/'||/^\/space\/[a-z0-9-]+\/\d+\/$/.test(path))history.replaceState(null,'',path+location.hash);
+}
 const match=location.pathname.match(/^\/space\/([a-z0-9-]+)\/(\d+)\/$/),space=match?match[1]:'owner',generation=match?match[2]:'1',prefix=window.WorkoutNativeProfile?.prefix||(space==='owner'?'':`alpha-space:${space}:${generation}:`);
 const rawLocal=window.localStorage,rawSession=window.sessionStorage;
 function scoped(raw){
@@ -19,7 +33,20 @@ window.addEventListener('storage',e=>{if(e.key&&(prefix?!e.key.startsWith(prefix
 let context=null,host=null,adminData=null,lastError='',busy=false,selected=null;
 let code=localStorage.getItem('workout.alpha.code')||'';
 const fragment=new URLSearchParams(location.hash.slice(1));
+if(friendPattern.test(fragment.get('friend'))){
+ localStorage.setItem('workout.friend.pending',fragment.get('friend'));
+ if(!fragment.has('access'))history.replaceState(null,'',location.pathname+location.search);
+}
 if(fragment.has('access')){code=fragment.get('access');localStorage.setItem('workout.alpha.code',code);history.replaceState(null,'',location.pathname+location.search);}
+window.addEventListener('hashchange',()=>{
+ const incoming=new URLSearchParams(location.hash.slice(1));
+ if(incoming.has('access')){location.reload();return;}
+ if(friendPattern.test(incoming.get('friend'))){
+  localStorage.setItem('workout.friend.pending',incoming.get('friend'));
+  history.replaceState(null,'',location.pathname+location.search);
+  window.WorkoutFriendInvites?.incoming();
+ }
+});
 const nativeFetch=window.fetch.bind(window);
 window.fetch=(input,options={})=>{
  const url=new URL(typeof input==='string'?input:input.url,location.href);
@@ -37,13 +64,30 @@ async function api(path,payload){
 }
 function login(message){return new Promise(resolve=>{
  document.querySelector('#app').innerHTML=`<main class="loading"><h1>${space==='owner'?'Workout':'Welcome to Workout'}</h1><p>${esc(message||'Enter your private account access code. Tailscale must be connected.')}</p><form id="alpha-login"><label>Access code<input id="alpha-code" type="password" autocomplete="off" required></label><button class="primary">Open my account</button></form>${['127.0.0.1','localhost'].includes(location.hostname)?'<a href="http://127.0.0.1:8506/">Set up / recover my administrator access on this Mac</a>':''}<p id="alpha-login-error" role="alert"></p></main>`;
+ if(inviteArrival&&friendPattern.test(localStorage.getItem('workout.friend.pending'))){
+  fetch('/api/friend-site',{cache:'no-store'}).then(r=>r.json()).then(({origin})=>{
+   if(!origin||new URL(origin).protocol!=='https:')return;
+   const a=document.createElement('a');a.href=origin+'/api/open-workout?friend=1#friend='+localStorage.getItem('workout.friend.pending');
+   if(new URLSearchParams(location.search).get('from')==='private'){location.replace(a.href);return;}
+   a.textContent='Open invitation in my Tailscale app';document.querySelector('#alpha-login')?.before(a);
+  }).catch(()=>{});
+ }
  window.WorkoutStartup?.dismiss();
- document.querySelector('#alpha-login').onsubmit=async e=>{e.preventDefault();code=document.querySelector('#alpha-code').value.trim();try{context=await api('context');localStorage.setItem('workout.alpha.code',code);localStorage.setItem('workout.alpha.context',JSON.stringify(context));resolve(context);}catch(e){document.querySelector('#alpha-login-error').textContent=e.message;}};
+ document.querySelector('#alpha-login').onsubmit=async e=>{e.preventDefault();code=document.querySelector('#alpha-code').value.trim();try{
+ if(inviteArrival){
+  const target=await api('home'),token=localStorage.getItem('workout.friend.pending');
+  if(target.url!=='/'&&!/^\/space\/[a-z0-9-]+\/\d+\/$/.test(target.url))throw Error('Open your personal account link.');
+  if(target.url!==location.pathname){
+   const params=new URLSearchParams({access:code});if(friendPattern.test(token))params.set('friend',token);
+   localStorage.removeItem('workout.friend.pending');location.replace(target.url+'#'+params);return;
+  }
+ }
+ context=await api('context');localStorage.setItem('workout.alpha.code',code);localStorage.setItem('workout.alpha.context',JSON.stringify(context));resolve(context);}catch(e){document.querySelector('#alpha-login-error').textContent=e.message;}};
 });}
 async function ready(){
  try{context=await api('context');localStorage.setItem('workout.alpha.context',JSON.stringify(context));return context;}
  catch(e){if(!e.status){try{context=JSON.parse(localStorage.getItem('workout.alpha.context'));if(context&&(code||context.enabled===false))return context;}catch{}}
- return login(e.message);}
+ return login(inviteArrival?'Open your personal Workout profile to accept this invitation. You can also paste the link in Social → Friends → Add friends on your usual Workout app.':e.message);}
 }
 function queue(kind,detail={}){if(!context?.account||['real','developer'].includes(context.account.kind)&&!context.account.consent)return;const items=JSON.parse(localStorage.getItem('workout.alpha.events')||'[]');items.push({id:crypto.randomUUID(),kind,detail,occurred:new Date().toISOString()});localStorage.setItem('workout.alpha.events',JSON.stringify(items.slice(-500)));}
 let flushing=false;
@@ -52,6 +96,8 @@ function init(h){host=h;}
 function mounted(){
  if(window.WorkoutNativeProfiles){window.WorkoutNativeProfiles.mounted();return;}
  if(!context?.account)return;
+ if(context.account.kind!=='demo'&&code)rawLocal.setItem(profileKey,match?location.pathname:'/');
+ if(!localStorage.getItem('workout.alpha.setup-pending')&&(context.account.setup||context.account.kind==='owner'))window.WorkoutFriendInvites?.incoming();
  if(match){const manifest=document.querySelector('link[rel="manifest"]');if(manifest)manifest.href=location.pathname+'manifest.webmanifest';}
  if(space!=='owner'){
   const bar=document.createElement('div');bar.id='alpha-space-banner';bar.className='alpha-space-banner';bar.textContent=(context.account.kind==='demo'?'Demo · ':'')+context.account.name;
@@ -74,7 +120,7 @@ async function finishSetup(d){
  await saveSetup().catch(()=>{});
  window.WorkoutStore?.sync();
 }
-async function saveSetup(){const d=JSON.parse(localStorage.getItem('workout.alpha.setup-pending')||'null');if(!d)return;await api('update',{action:'setup',draft:d,consent:context.consent_version});context=await api('context');localStorage.setItem('workout.alpha.context',JSON.stringify(context));localStorage.removeItem('workout.alpha.setup-pending');localStorage.removeItem('workout.alpha.setup-draft');}
+async function saveSetup(){const d=JSON.parse(localStorage.getItem('workout.alpha.setup-pending')||'null');if(!d)return;await api('update',{action:'setup',draft:d,consent:context.consent_version});context=await api('context');localStorage.setItem('workout.alpha.context',JSON.stringify(context));localStorage.removeItem('workout.alpha.setup-pending');localStorage.removeItem('workout.alpha.setup-draft');setTimeout(()=>window.dispatchEvent(new Event('workout-social-ready')),0);}
 window.addEventListener('online',()=>saveSetup().catch(()=>{}));
 function actionButton(action,label,row,cls=''){return `<button type="button" class="${cls}" data-alpha="${action}" data-id="${esc(row.id)}" ${action==='access'?`data-active="${row.active?'false':'true'}"`:''}>${label}</button>`;}
 function timeLabel(value){if(!value)return 'Not connected yet';const date=new Date(value);return Number.isNaN(date.getTime())?'Not available':date.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
@@ -127,7 +173,21 @@ async function act(el){
  else await showResult(result);
  adminData=null;host.render();
 }
-async function showResult(result){if(result.code)dialog('Private account access',d=>{const p=document.createElement('p');p.textContent='Give this link and code privately to the account holder. The code is shown only now; you can issue a replacement later.';d.append(p);const a=document.createElement('input');a.readOnly=true;a.setAttribute('aria-label','Account link');a.value=location.origin+'/api/open-workout?space='+encodeURIComponent(result.account.url);const b=document.createElement('input');b.readOnly=true;b.setAttribute('aria-label','Private access code');b.value=result.code;d.append(a,b);});else if(result.message)lastError=result.message;}
+async function showResult(result){if(result.code)dialog('Private account access',d=>{const p=document.createElement('p');p.textContent='Send this personal sign-in link privately to the account holder. It opens their profile and starts setup.';d.append(p);const a=document.createElement('input');a.readOnly=true;a.setAttribute('aria-label','Account link');a.value=location.origin+'/api/open-workout?space='+encodeURIComponent(result.account.url)+'#access='+encodeURIComponent(result.code);const b=document.createElement('input');b.readOnly=true;b.setAttribute('aria-label','Private access code');b.value=result.code;d.append(a);
+const copy=document.createElement('div');
+copy.innerHTML=WorkoutUI.button({action:'copy-personal-invite',html:'Copy personal link',variant:'primary'});
+copy.firstElementChild.onclick=async event=>{event.stopPropagation();try{await navigator.clipboard.writeText(a.value);event.currentTarget?.blur();host.toast?.('Link copied');}catch{a.select();}};
+d.append(copy);
+if(WorkoutGroupsStore.connected()&&result.account.kind==='real'){
+ const invite=document.createElement('div');
+ invite.innerHTML=WorkoutUI.button({action:'include-friend-invite',html:'Include a friend invitation from me',variant:'secondary'});
+ invite.firstElementChild.onclick=async event=>{
+  event.stopPropagation();const control=invite.firstElementChild;control.disabled=true;
+  try{const pass=await WorkoutFriendInvites.request('create');a.value+='&friend='+encodeURIComponent(pass.token);control.textContent='Friend invitation included';}
+  catch(e){control.disabled=false;control.textContent='Retry friend invitation';}
+ };d.append(invite);
+}
+const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Manual access code';details.append(summary,b);d.append(details);});else if(result.message)lastError=result.message;}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-alpha]');if(!el)return;e.preventDefault();e.stopImmediatePropagation();if(!context?.admin)return;el.disabled=true;act(el).catch(err=>{lastError=err.message;host.render();}).finally(()=>el.disabled=false);},true);
 window.WorkoutAccounts={ready,init,mounted,markup,title,back,hasSelection:()=>!!selected,finishSetup,queue,get context(){return context;},get space(){return space;},get path(){return match?location.pathname:'/';}};
 })();

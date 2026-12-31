@@ -138,14 +138,14 @@ def persist(c, before, after):
                 c.execute(f"INSERT INTO {name}({','.join(columns)}) VALUES({placeholders})",(*keys,*values))
 
 
-def apply(state, command, args, sessions):
+def apply(state, command, args, sessions,full_history=True):
     if command=='goal-save' and not args.get('id'):
         require(args.get('groupId'),'Personal goals stay on this device.',400)
     if command=='member-add':
         require(args.get('userId') in state['friends'],'Connect in both directions first.')
     try:
         proc = subprocess.run(['node','--max-old-space-size=256',str(Path(__file__).with_suffix('.cjs'))],
-            input=encode(dict(state=state,command=command,args=args,sessions=sessions)),
+            input=encode(dict(state=state,command=command,args=args,sessions=sessions,fullHistory=full_history)),
             capture_output=True,text=True,check=True,timeout=10,env={'PATH':os.environ['PATH']})
         response = json.loads(proc.stdout)
     except (OSError,subprocess.SubprocessError,ValueError) as exc:
@@ -155,7 +155,7 @@ def apply(state, command, args, sessions):
     return response['state'],response.get('result')
 
 
-def handle(accounts,row,payload):
+def handle(accounts,row,payload,*,shared_sessions=None):
     if not isinstance(payload,dict) or not isinstance(payload.get('command'),str):
         raise APIError(400,'community','Choose a group action.')
     command = payload['command']
@@ -181,8 +181,11 @@ def handle(accounts,row,payload):
                 return {'state':projection(c,me),'result':json.loads(prior['result'])['value']}
         if command!='state':
             state = projection(c,me,for_write=True)
-            sessions = [json.loads(r[0]) for r in c.execute("SELECT snapshot FROM sessions WHERE status='completed'")]
-            updated,result = apply(state,command,args,sessions)
+            sessions = shared_sessions if shared_sessions is not None else [json.loads(r[0]) for r in c.execute("SELECT snapshot FROM sessions WHERE status='completed'")]
+            if shared_sessions is not None and command=='workout-post' and not args.get('groupIds') and args.get('friends') is False:
+                updated,result=apply(state,'workout-audience',args,[],False)
+            else:
+                updated,result=apply(state,command,args,sessions,shared_sessions is None)
             persist(c,state,updated)
             if nonce:
                 c.execute("""INSERT INTO workout.community_operations(person,op_id,fingerprint,result)

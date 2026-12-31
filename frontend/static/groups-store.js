@@ -80,9 +80,10 @@ function refreshOnline(){
 }
 async function init(){
  if(!await initDevice())return false;
- if(connected())await serial(()=>send('state')).catch(onlineError);
+ if(connected())serial(()=>send('state')).catch(onlineError);
  if(!window.addEventListener||typeof setInterval==='undefined')return true;
  window.addEventListener('workout-linked',refreshOnline);
+ window.addEventListener('workout-social-ready',refreshOnline);
  window.addEventListener('workout-synced',()=>{if(connected()&&(state.pendingAudiences?.length||Date.now()-lastRead>15000))refreshOnline();});
  window.addEventListener('online',refreshOnline);
  setInterval(()=>{
@@ -136,7 +137,7 @@ function backup(){
  return {format:'workout-groups-backup',exportedAt:new Date().toISOString(),data};
 }
 window.WorkoutGroupsStore={
- init,command,restore,connected,backup,get:()=>state?clone(view(onlineView())):null,
+ init,command,restore,connected,refreshSocial:()=>serial(()=>send('state')),backup,get:()=>state?clone(view(onlineView())):null,
  video:id=>{const data=connected()?remote:state;return data?.posts.find(p=>p.id===id&&D.canViewPost(data,p))?.moduleVideo||null;},
  error:()=>error,subscribe:fn=>{listeners.add(fn);return()=>listeners.delete(fn);}
 };
