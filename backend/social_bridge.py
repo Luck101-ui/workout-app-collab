@@ -60,6 +60,11 @@ def sync_access(accounts,changes):
 
 
 def serve(server, payload):
+    if isinstance(payload,dict) and payload.get('route')=='health':
+        with server.accounts.connect() as c:
+            c.execute('SELECT digest FROM workout.friend_invitations LIMIT 0')
+            c.execute('SELECT source_space FROM workout.social_account_links LIMIT 0')
+        return {'shared_social':True}
     if isinstance(payload,dict) and payload.get('route')=='access':
         return sync_access(server.accounts,payload.get('changes'))
     require(isinstance(payload,dict) and payload.get('route') in ('friends','community','presence')

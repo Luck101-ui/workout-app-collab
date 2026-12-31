@@ -68,7 +68,7 @@ function login(message){return new Promise(resolve=>{
   fetch('/api/friend-site',{cache:'no-store'}).then(r=>r.json()).then(({origin})=>{
    if(!origin||new URL(origin).protocol!=='https:')return;
    const a=document.createElement('a');a.href=origin+'/api/open-workout?friend=1#friend='+localStorage.getItem('workout.friend.pending');
-   if(new URLSearchParams(location.search).get('from')==='private'){location.replace(a.href);return;}
+   a.className='primary full';
    a.textContent='Open invitation in my Tailscale app';document.querySelector('#alpha-login')?.before(a);
   }).catch(()=>{});
  }

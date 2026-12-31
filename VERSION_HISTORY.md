@@ -992,3 +992,9 @@ Settings → Server admin shows a snapshot of PostgreSQL account access, complet
 Passed 631 JavaScript, 40 native and 348 Python tests without skips using isolated PostgreSQL 17.12 and a synthetic reference-size CSV. Web checks covered 135 controls and 80 offline paths. Browser checks covered search, sorting, filters, loss of access, offline behaviour, profile isolation, setup, recovery and the native sync interface. Two account tests now follow the current profile-first setup. SQL tests checked role boundaries, social storage, demo resets and native permission changes. Chrome showed six disposable accounts with 121 completed workouts. Restoring the encrypted archive to another database reproduced all stored entities exactly. UI checks and Capacitor iOS asset preparation passed.
 
 Source checkpoint only. No personal records, deployment, signed build, device installation or Apple distribution. The external drive was simulated. Docker Engine, a physical drive, the Mac mini and an iPhone were unavailable for verification.
+
+## Shared Social service companion to v433 · 31 December 2026
+
+This checkpoint builds on the v420 PostgreSQL branch. Core, worker and manual use `20261231-social-invites-shared-4`, with existing optional viewer `20261230-retire-context-viewer-1`. The private web checkpoint records this companion commit. Migration 06 adds expiring friend invitations and verified private-profile mappings alongside PostgreSQL schema 3. Existing clients keep their API and database contracts.
+
+Disposable HTTP checks exercised two independent services, one normal onboarding, reciprocal invitations, repeat acceptance, outsider isolation, posts and replies in both directions, audience removal and suspended access. Phone-sized Chrome decoded the displayed QR, verified the copied URL and released the simulated camera after scanning. See the Mac operations guide for the verified deployment and backup status.
