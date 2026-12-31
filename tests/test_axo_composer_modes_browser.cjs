@@ -172,6 +172,7 @@ const { chromium } = require('playwright');
     });
     await mode.click();
     await menu.getByRole('button',{name:/^Axo Pro/}).click();
+    assert.equal(await page.locator('.ask-composer [data-pro-preview]').count(),0);
     await field.fill('First sample');
     await send.click();
     await page.locator('[data-live-reply]').filter({hasText:/^Synthetic$/}).waitFor();

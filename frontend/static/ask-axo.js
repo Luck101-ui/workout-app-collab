@@ -198,7 +198,7 @@
       ${!current||current.topic==='draft'?window.WorkoutSubscriptions.feature('axo'):''}
       <div class="ask-composer">
         <textarea rows="1" maxlength="600" enterkeyhint="${preview()?'send':'search'}" aria-label="${preview()?'Ask Axo':'Search the app guide'}" data-focus="axo-input" placeholder="${placeholder()}">${host.esc(draft())}</textarea>
-        ${preview()?'<small data-pro-preview role="status">'+(chatEnabled()?'Sends this chat to OpenAI. Saved workout records stay on this device.':'Pro preview · Sending is unavailable')+'</small>':''}
+        ${preview()&&!chatEnabled()?'<small data-pro-preview role="status">Pro preview · Sending is unavailable</small>':''}
         <div class="ask-composer-tools">${toggle}${picker}${info}${privacy}${microphone}${send}</div>
       </div>
     </div>`;

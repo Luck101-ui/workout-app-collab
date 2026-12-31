@@ -958,3 +958,7 @@ Assistant and Coach become Axo Pro. Their saved modes open in Pro, preserving pr
 ## v426 · 31 December 2026 · Prepare Axo credentials at service startup
 
 The private web service starts one background Keychain lookup during startup. A first chat arriving during that lookup shares its result. A successful key stays in process memory. Startup failures remain retryable and provider authentication rejection invalidates the cached key. Warm-up makes no provider request. Focused tests cover an overlapping request, warm-up failure, retry and invalidation. Backend-only release. Core, worker and manual retain `20261231-axo-pro-model-1`, optional viewer `20261230-retire-context-viewer-1`, web schema 8 and native schema 6. Source checkpoint precedes service deployment. The owner operations guide records observed warm-up and backup verification.
+
+## v427 · 31 December 2026 · Remove the Axo Pro composer caption
+
+The available Axo Pro composer places its toolbar directly below the message field. Preview-only accounts still see the sending-unavailable status. Core, manual and worker use `20261231-axo-composer-1`, with optional viewer `20261230-retire-context-viewer-1`. The web suite, UI contract checks and phone-sized composer regression passed. A disposable upgrade from the previous web release preserved an active workout, a chat draft and a queued offline edit through sync. Web schema 8, native schema 6 and API contracts remain compatible. Source tag v427 precedes private web publication. The owner operations guide records deployment and backup verification.
