@@ -11456,7 +11456,6 @@
       "owner": "ui.utility",
       "references": [
         "static/anatomy/viewer.js",
-        "static/ask-axo.js",
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/axo-language.js",
@@ -11488,6 +11487,7 @@
         "static/activity-feed.js",
         "static/anatomy/resources.js",
         "static/app.js",
+        "static/ask-axo.js",
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/dashboard-presets.js",
@@ -17267,6 +17267,7 @@
         "static/anatomy/viewer.js",
         "static/app.js",
         "static/ask-axo.css",
+        "static/ask-axo.js",
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/dashboard-browser.js",

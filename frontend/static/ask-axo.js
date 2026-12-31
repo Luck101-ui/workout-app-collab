@@ -37,7 +37,6 @@
   const sendingHere=()=>pendingChat && pendingChat.thread===current;
   // Keep the submitted draft recoverable on reload until the user starts another.
   const draft=()=>sendingHere()&&!pendingChat.edited?'':current?.draft||(!current?blankDraft:'');
-  const chatStatus=()=>pendingChat.partial?'Axo is replying…':'Sending…';
   function init(adapter) {
     host = adapter;
     let saved;
@@ -165,9 +164,13 @@
   }
   function conversation() {
     if(current?.topic==='chat'){
-      const transcript=current.messages.map(message=>message.role==='user'?user(message.content):
+      const pending=sendingHere()?pendingChat:null;
+      const messages=pending?.confirmed?current.messages.slice(0,-2):current.messages;
+      const transcript=messages.map(message=>message.role==='user'?user(message.content):
         '<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>').join('');
-      return transcript+(pendingChat?.thread===current?user(pendingChat.text)+'<p data-live-reply aria-live="off">'+host.esc(pendingChat.partial||'Waiting for OpenAI…')+'</p>':'');
+      if(!pending)return transcript;
+      return transcript+user(pending.text)+'<p data-live-reply aria-live="off">'+
+        (pending.visible?host.esc(pending.visible):'<span data-reply-line role="status" aria-label="Waiting for reply"></span>')+'</p>';
     }
     if(preview()&&(!current||current.topic==='draft'))return `<div class="ask-welcome">${axoFace}<h2>Axo Pro</h2><p>Ask about training or using the app.</p></div>`;
     if(!current||current.topic==='draft')return `<div class="ask-welcome">${axoFace}<h2>Help Search</h2><p>Find instructions and explanations in the app guide.</p>${more?'':questionList()}</div>`;
@@ -199,7 +202,6 @@
       <div class="ask-completions" aria-live="polite">${draft()&&!more&&!preview()?completions(draft()):''}</div>
       <small role="status" data-voice-status></small>
       <small role="status" data-guide-status></small>
-      <small role="status" data-chat-status>${preview()&&sendingHere()?chatStatus():''}</small>
       ${!current||current.topic==='draft'?window.WorkoutSubscriptions.feature('axo'):''}
       <div class="ask-composer">
         <textarea rows="1" maxlength="600" enterkeyhint="${preview()?'send':'search'}" aria-label="${preview()?'Ask Axo':'Search the app guide'}" data-focus="axo-input" placeholder="${placeholder()}">${host.esc(draft())}</textarea>
@@ -346,7 +348,29 @@
     if(intent.topic==='pro')next.proPlan=intent.plan;
     current=next;
   }
-  async function readChat(response, thread){
+  // Read the network independently of the type-on effect so a burst of
+  // tokens never holds up receipt or storage of the confirmed answer.
+  function revealReply(chat, text){
+    chat.received=text;
+    if(chat.reveal)return chat.reveal;
+    chat.reveal=Promise.resolve().then(async()=>{
+      while(pendingChat===chat && chat.visible!==chat.received){
+        const output=current===chat.thread && live()?.querySelector('[data-live-reply]');
+        if(!output || document.hidden){chat.visible=chat.received;break;}
+        const view=output.closest('.ask-thread');
+        const follow=view.scrollHeight-view.clientHeight-view.scrollTop<24;
+        const rest=Array.from(chat.received.slice(chat.visible.length));
+        chat.visible=window.WorkoutMotion.reduced() || !chat.received.startsWith(chat.visible)
+          ?chat.received:chat.visible+rest.slice(0,Math.ceil(rest.length/8)).join('');
+        output.textContent=chat.visible;
+        if(follow)view.scrollTop=view.scrollHeight;
+        if(chat.visible!==chat.received)await new Promise(resolve=>setTimeout(resolve,22));
+      }
+      chat.reveal=null;
+    });
+    return chat.reveal;
+  }
+  async function readChat(response, chat){
     if(!response.headers.get('Content-Type')?.startsWith('text/event-stream')){
       const result=await response.json();
       if(!response.ok||typeof result.reply!=='string')throw Error(result.message||'No answer received.');
@@ -368,19 +392,7 @@
           const event=JSON.parse(line.slice(5));
           if(event.error)throw Error(event.error);
           if(typeof event.reply==='string')return event.reply;
-          if(typeof event.delta==='string'){
-            const firstChunk=!pendingChat.partial;
-            pendingChat.partial+=event.delta;
-            const status=firstChunk && preview() && current===thread && live()?.querySelector('[data-chat-status]');
-            if(status)status.textContent=chatStatus();
-            const output=current===thread && live()?.querySelector('[data-live-reply]');
-            if(output){
-              const threadView=output.closest('.ask-thread');
-              const follow=threadView.scrollHeight-threadView.clientHeight-threadView.scrollTop<24;
-              output.textContent=pendingChat.partial;
-              if(follow)threadView.scrollTop=threadView.scrollHeight;
-            }
-          }
+          if(event.delta && typeof event.delta==='string')revealReply(chat,chat.received+event.delta);
         }
       }
     }finally{
@@ -403,7 +415,8 @@
     const thread=current;
     const question={role:'user',content:text};
     thread.draft=text;
-    pendingChat={thread,text,partial:'',edited:false};
+    const chat={thread,text,received:'',visible:'',edited:false,confirmed:false,reveal:null};
+    pendingChat=chat;
     remember();
     redraw('send');
     try{
@@ -411,11 +424,13 @@
         headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web','Accept':'text/event-stream'},
         body:JSON.stringify({model,messages:[...thread.messages.slice(-14),question]}),
         signal:AbortSignal.timeout(95000)});
-      const answer=await readChat(response,thread);
+      const answer=await readChat(response,chat);
       if(history.includes(thread)){
         thread.messages.push(question,{role:'assistant',content:answer});
-        if(!pendingChat.edited)thread.draft='';
+        if(!chat.edited)thread.draft='';
+        chat.confirmed=true;
         persist();
+        await revealReply(chat,answer);
       }
     }catch(error){host.toast(error.message||'Could not reach Axo. Your draft is saved.');}
     finally{pendingChat=null;redraw('send');}
