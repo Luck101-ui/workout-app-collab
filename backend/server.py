@@ -227,6 +227,16 @@ class Handler(BaseHTTPRequestHandler):
             manifest=json.loads((self.server.static_root/'manifest.webmanifest').read_text())
             manifest.update(id=base,start_url=base,scope=base)
             self._send(200,encode(manifest),'application/manifest+json');return
+        if path == "/api/accounts/home":
+            auth=self.headers.get('Authorization','')
+            if not self.server.accounts or not auth.startswith('Bearer ') or not 7<len(auth)<=207:
+                raise APIError(401,'access','Enter your personal access code.')
+            with self.server.accounts.connect() as c:
+                row=c.execute('SELECT * FROM spaces WHERE token_hash=? AND active AND kind<>?',(self.server.accounts.digest(auth[7:]),'demo')).fetchone()
+            if not row:
+                raise APIError(401,'access','This account code is unavailable.')
+            self._json(200,{'url':self.server.accounts.public(row)['url']})
+            return
         if path == "/api/accounts/context":
             actor,row,db=self._account()
             result=self.server.accounts.context(actor,row) if row else {'enabled':False}
@@ -375,6 +385,9 @@ class Handler(BaseHTTPRequestHandler):
         if account_request:
             if not self.server.accounts: raise APIError(404,'accounts','Accounts are not enabled on this test server.')
             result=self.server.presence.handle(actor,row,payload) if path.endswith('/presence') else self.server.accounts.admin(actor,payload) if path.endswith('/admin') else self.server.accounts.update(actor,row,payload)
+            if self.server.social_secret and payload.get('action') in ('access','activity'):
+                from social_bridge import flush_access
+                flush_access(self.server.social_secret,self.server.accounts)
             self._json(200,result);return
         if row and row['kind'] in ('real','developer') and not row['consent']:
             raise APIError(403,'setup','Finish alpha setup before syncing changes.')

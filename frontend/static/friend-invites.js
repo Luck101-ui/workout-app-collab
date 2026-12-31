@@ -15,7 +15,10 @@ async function request(action,token){
  if(!response.ok)throw Error(data.message||'Could not connect. Try again.');
  return data;
 }
-function link(token){return (WorkoutAccounts.context?.friend_origin||location.origin)+'/api/open-workout?friend=1#friend='+token;}
+function link(token){
+ const site=WorkoutAccounts.context?.friend_origin||location.origin;
+ return site+'/api/open-workout?friend=1'+(site!==location.origin?'&from=private':'')+'#friend='+token;
+}
 function parse(text){
  let url;
  try{url=new URL(text);}catch{return null;}
@@ -50,6 +53,7 @@ function markup(m){
  }else if(m.view==='show'){
   title='Your friend invite';
   body=pass?'<div data-friend-card><strong>'+esc(personalName())+'</strong>'+qr(link(pass.token))+'<small>One person · Expires '+esc(new Date(pass.expires).toLocaleDateString(undefined,{month:'short',day:'numeric'}))+'</small></div>':note('Creating invitation…');
+  if(m.error&&!pass)footer=inviteControl('friend-pass-show','Try again','primary');
   if(pass)footer=inviteControl('friend-pass-share','Share link','primary')+inviteControl('friend-pass-copy','Copy link')+inviteControl('friend-pass-new','Create another invite','text');
  }else if(m.view==='scan'){
   title='Scan a friend’s code';
@@ -63,7 +67,6 @@ function markup(m){
   title=m.connected?'Already friends':'Friend invitation';
   body=m.name?'<div data-friend-person><strong>'+esc(m.name)+'</strong>'+note(m.connected?'You’re already connected.':'Add each other to Friends and see workouts you choose to share.')+'</div>':note('Checking invitation…');
   if(m.name)footer=inviteControl(m.connected?'friend-pass-done':'friend-pass-accept',m.connected?'Done':'Add friend','primary');
-  if(!m.name&&!m.error)footer='';
   if(!m.connected)footer+=inviteControl('friend-pass-done','Dismiss','text');
  }
  if(m.error)body+='<p role="alert" class="sheet-note">'+esc(m.error)+'</p>';
@@ -107,9 +110,9 @@ async function handle(action){
  const kind=action.slice(12),m=host.getModal();
  try{
   if(kind==='show'){
-   if(pass&&Date.parse(pass.expires)<=Date.now())pass=null;
+   pass=null;
    open('show');const current=host.getModal();
-   if(!pass){try{pass=await request('create');if(host.getModal()===current)host.renderModal();}catch(e){error(current,e);}}
+   try{const next=await request('create');if(host.getModal()===current){pass=next;host.renderModal();}}catch(e){error(current,e);}
   }else if(kind==='scan')await scan();
   else if(kind==='paste')open('paste');
   else if(kind==='read')await preview(parse(document.querySelector('[data-friend-url]').value.trim())||'');
@@ -131,7 +134,9 @@ function incoming(){
 }
 function init(api){
  host=api;
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera();});
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){const modal=host.getModal();stopCamera();if(modal?.view==='scan')error(modal,Error('Camera paused. Open the scanner again or paste a link.'));}
+ });
  window.addEventListener('pagehide',stopCamera);
  new MutationObserver(()=>{if(camera&&!document.querySelector('[data-friend-camera]'))stopCamera();}).observe(document.querySelector('#modal-root'),{childList:true,subtree:true});
  window.addEventListener('workout-social-ready',incoming);

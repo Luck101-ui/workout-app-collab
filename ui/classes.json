@@ -1340,6 +1340,8 @@
   "setup-full-summary": "ui.planning",
   "setup-goals": "ui.planning",
   "setup-guide-sheet": "ui.planning",
+  "setup-layout-preview": "ui.help",
+  "setup-stage": "ui.help",
   "setup-learning-topic": "ui.planning",
   "setup-mini-line": "ui.planning",
   "setup-outline": "ui.planning",

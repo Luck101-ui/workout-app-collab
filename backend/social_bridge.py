@@ -47,6 +47,24 @@ def forward(secret_path, actor, row, db, route, data):
     payload={'source':{k:row[k] for k in ('id','name','generation')},'route':route,'data':data}
     if route=='community':
         payload['sessions']=shared_session(db,data)
+    return send(secret_path,payload)
+
+
+def flush_access(secret_path, accounts):
+    with accounts.connect() as c:
+        changes=[dict(r) for r in c.execute('SELECT * FROM social_access_changes WHERE pending=1 LIMIT 25')]
+    if not changes:
+        return
+    try:
+        send(secret_path,{'route':'access','changes':changes})
+    except APIError:
+        return  # The next authenticated app activity retries the durable outbox.
+    with accounts.connect() as c:
+        c.executemany('UPDATE social_access_changes SET pending=0 WHERE space=? AND revision=?',
+                      [(r['space'],r['revision']) for r in changes])
+
+
+def send(secret_path,payload):
     port=int(os.environ.get('WORKOUT_SOCIAL_BRIDGE_PORT','8517'))
     client=http.client.HTTPConnection('127.0.0.1',port,timeout=12)
     try:

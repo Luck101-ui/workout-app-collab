@@ -33,6 +33,12 @@ class Accounts:
                 self._insert(c,'jess','Jess','real')
                 self._insert(c,'demo-fresh','Fresh user','demo')
                 self._insert(c,'demo-import','Import and export','demo')
+        self.shared_social=(self.root/'social-bridge.token').is_file()
+        if self.shared_social:
+            with self.connect() as c:
+                c.execute('''CREATE TABLE IF NOT EXISTS social_access_changes(
+                    space TEXT PRIMARY KEY,generation INTEGER NOT NULL, revision INTEGER NOT NULL,
+                    active INTEGER NOT NULL,pending INTEGER NOT NULL)''')
         os.chmod(self.path,0o600)
     @contextmanager
     def connect(self):
@@ -110,7 +116,13 @@ class Accounts:
                     result={'code':token,'account':self.public(row)}
                 elif action=='access':
                     if type(payload.get('active')) is not bool:raise APIError(400,'input','Choose active or suspended.')
-                    with self.connect() as c:c.execute('UPDATE spaces SET active=? WHERE id=?',(int(payload['active']),id))
+                    with self.connect() as c:
+                        c.execute('UPDATE spaces SET active=? WHERE id=?',(int(payload['active']),id))
+                        if self.shared_social and row['kind']!='demo':
+                            c.execute('''INSERT INTO social_access_changes VALUES(?,?,1,?,1)
+                                ON CONFLICT(space) DO UPDATE SET active=excluded.active,
+                                generation=excluded.generation,revision=revision+1,pending=1''',
+                                (id,row['generation'],int(payload['active'])))
                 elif action=='reset':
                     if row['kind']!='demo':raise APIError(400,'demo','Only demo accounts can be reset.')
                     with self.connect() as c:c.execute('UPDATE spaces SET generation=generation+1,setup=NULL,consent=NULL,last_seen=NULL,release=NULL,pending=NULL WHERE id=?',(id,))

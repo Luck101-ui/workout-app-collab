@@ -6,14 +6,18 @@ server.stderr.on('data',()=>{});const timeout=setTimeout(()=>{console.error('Bro
 try{await new Promise((ok,no)=>{server.stdout.once('data',ok);server.once('exit',c=>no(Error('server '+c)));});browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--disable-gpu']});const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));if(native){await ctx.addInitScript(seed=>window.__nativeSeed=seed,nativeSeed);const bridge=fs.readFileSync(require('node:path').resolve(__dirname,'..')+'/tests/test_native_sync_settings_browser.cjs','utf8').match(/const bridge=`([\s\S]*?)`;/)[1];await ctx.route('**/native/runtime.js',route=>route.fulfill({contentType:'application/javascript',body:bridge}));}p.setDefaultTimeout(10000);p.setDefaultNavigationTimeout(15000);await p.goto(base);await p.waitForFunction(()=>WorkoutStore.getState().initialized,{},{timeout:20000});console.log('App ready');
 await p.evaluate(async()=>{await WorkoutStore.save('template',{id:'qa-preserved-template',name:'My existing workout',notes:'Keep this',archived:false,exercises:[]});});
 if(!native){await p.evaluate(()=>WorkoutStore.sync());await p.waitForFunction(()=>!WorkoutStore.getState().pending);}
+// Previous releases saved a standalone nutrition step. Resume its choice on Review.
+await p.evaluate(()=>WorkoutSetupPreview.startAccount({stepKey:'nutrition',draft:{name:'Draft',setupModel:3,familiarity:'some',trackFood:true}}));
+await p.locator('[data-setup-step=ready]').waitFor();
+assert(await p.locator('[data-setup-field=trackFood]').isChecked());
 const baseline=await p.evaluate(()=>JSON.stringify({sessions:WorkoutStore.getState().sessions,templates:WorkoutStore.getState().templates,plans:WorkoutStore.getState().weekly_plans}));
 await p.evaluate(()=>WorkoutSetupPreview.startAccount(null));console.log('Setup opened');
 const next=()=>p.locator('[data-action=onboarding-v2-next]').click(),field=(k,v)=>p.locator(`[data-setup-field="${k}"]${v?`[value="${v}"]`:''}`);
 await p.locator('[data-setup-step=profile]').waitFor();assert.equal(await p.getByText('More setup options',{exact:true}).count(),0);await field('name').fill('Avery');await next();await field('experience','experienced').check();await field('returning').check();await next();
-assert(await field('familiarity','detailed').isChecked());await p.screenshot({path:dir+'/layout.png'});await field('familiarity','some').check();await p.locator('[data-action=onboarding-v2-quiz-toggle]').click();for(let i=0;i<10;i++){await field('quiz-'+i,'3').check();await p.locator(`[data-action=onboarding-v2-${i===9?'quiz-review':'quiz-next'}]`).click();}await p.getByRole('button',{name:'Keep my choice',exact:true}).click();assert(await field('familiarity','some').isChecked());
+assert(await field('familiarity','detailed').isChecked());assert.match(await p.locator('.setup-layout-preview').innerText(),/Set editor/);await p.screenshot({path:dir+'/layout.png'});await p.getByText('Help me choose a layout',{exact:true}).click();await field('layoutAnswer','some').check();assert(await field('familiarity','some').isChecked());assert.match(await p.locator('.setup-layout-preview').innerText(),/My templates/);await p.locator('[data-action=onboarding-v2-quiz-toggle]').click();for(let i=0;i<10;i++){await field('quiz-'+i,'3').check();await p.locator(`[data-action=onboarding-v2-${i===9?'quiz-review':'quiz-next'}]`).click();}await p.getByRole('button',{name:'Keep my choice',exact:true}).click();assert(await field('familiarity','some').isChecked());
 await next();await field('selectedGoal','strength').check();await field('selectedGoal','hypertrophy').check();assert(await field('selectedGoal','health').isDisabled());await p.getByText('Optional muscle focus',{exact:true}).click();await field('muscleFocus','Glutes').check();await field('muscleFocus','Back').check();assert(await field('muscleFocus','Arms').isDisabled());await next();
-await field('structure','weekly').check();await field('starterRoute','beginner').check();assert(await p.getByText('Beginner training foundations',{exact:true}).isVisible());assert.equal(await field('starterId').count(),3);await field('starterRoute','own').check();await next();await field('foodChoice','yes').check();await next();await p.locator('[data-setup-step=ready]').waitFor();console.log('Review reached');assert.equal(await field('support').inputValue(),'minimal');assert(await field('previewWidget','training-week').isChecked());assert(await field('previewWidget','macros').isChecked());
-await p.getByText('Customise tools',{exact:true}).click();assert(await p.getByRole('switch',{name:'Perceived exertion (RPE)',exact:true}).isChecked());assert.equal(await p.getByRole('switch',{name:'Muscle Visualizer',exact:true}).isChecked(),false);await p.getByRole('switch',{name:'Perceived exertion (RPE)',exact:true}).uncheck();await field('previewWidget','muscle-volume-bars').click();assert.equal(await field('previewWidget','muscle-volume-bars').count(),0);
+await field('structure','weekly').check();await field('starterRoute','beginner').check();assert(await p.getByText('Beginner training foundations',{exact:true}).isVisible());assert.equal(await field('starterId').count(),3);await field('starterRoute','own').check();await next();await p.getByText('Optional extras',{exact:true}).click();await field('trackFood').check();await p.locator('[data-setup-step=ready]').waitFor();console.log('Review reached');assert.equal(await field('support').inputValue(),'minimal');assert(await field('previewWidget','training-week').isChecked());assert(await field('previewWidget','macros').isChecked());
+await p.getByText('Customise tools',{exact:true}).click();assert(await p.getByRole('switch',{name:'Perceived exertion (RPE)',exact:true}).isChecked());assert.equal(await p.getByRole('switch',{name:'Muscle Visualizer',exact:true}).isChecked(),false);await p.getByRole('switch',{name:'Perceived exertion (RPE)',exact:true}).uncheck();await p.getByText('Edit dashboard cards',{exact:true}).click();await field('previewWidget','muscle-volume-bars').click();assert.equal(await field('previewWidget','muscle-volume-bars').count(),0);
 for(const size of [{width:320,height:568},{width:844,height:390},{width:390,height:844}]){await p.setViewportSize(size);assert(await p.locator('.onboarding-preview').evaluate(e=>e.scrollWidth<=e.clientWidth+1));const rect=await p.locator('.setup-footer').boundingBox();assert(rect.y>=0&&rect.y+rect.height<=size.height+1);}
 await p.screenshot({path:dir+'/review.png',fullPage:true});await p.locator('[data-action=onboarding-v2-apply]').click();await p.waitForFunction(()=>!document.querySelector('.onboarding-preview'),{},{timeout:15000});console.log('Applied');
 const prefs=await p.evaluate(()=>WorkoutPreferences.get());assert.equal(prefs.rpeEnabled,false);assert.equal(prefs.rirEnabled,true);assert.equal(prefs.anatomy,false);assert.equal(prefs.executionEnabled,false);assert.equal(prefs.introSetup.support,'minimal');assert.deepEqual(prefs.introSetup.configuration.muscleFocus,['Glutes','Back']);assert(!prefs.dashboard.modules.includes('muscle-volume-bars'));assert(prefs.dashboard.modules.includes('training-week'));assert.equal(prefs.dashboard.presets.filter(x=>x.name==='My starting dashboard').length,1);assert(!prefs.dashboard.presets.some(x=>x.name==='Training review'));
@@ -23,15 +27,29 @@ if(!native)await ctx.setOffline(true);await p.reload();await p.waitForFunction((
 await p.evaluate(()=>WorkoutSetupPreview.startAccount(null));await field('name').fill('Draft name');await next();await field('experience','new').check();await next();await field('familiarity','detailed').check();const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('workout.alpha.setup-draft')));assert.equal(saved.stepKey,'familiarity');await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await p.evaluate(d=>WorkoutSetupPreview.startAccount(d),saved);assert(await field('familiarity','detailed').isChecked());await field('familiarity','simple').check();await p.locator('[data-action=onboarding-v2-quiz-toggle]').click();const correct=[0,1,2,1,0,2,1,0,2,1];for(let i=0;i<10;i++){await field('quiz-'+i,String(correct[i])).check();await p.locator(`[data-action=onboarding-v2-${i===9?'quiz-review':'quiz-next'}]`).click();}await p.getByRole('button',{name:'Use this suggestion',exact:true}).click();assert(await field('familiarity','detailed').isChecked());
 // Switch a resumed draft to Focused and take the short path through review.
 await field('familiarity','simple').check();
-await field('support').selectOption('guided');
+assert.equal(await field('support').count(),0);assert.equal(await p.locator('.setup-stage').innerText(),'Profile › Layout › Review');
+assert.match(await p.locator('.setup-layout-preview').innerText(),/Today/);
 await next();
 await p.locator('[data-setup-step=ready]').waitFor();
 await p.screenshot({path:dir+'/focused-review.png'});
 await p.getByText('See everything',{exact:true}).click();
-await p.locator('[data-action=onboarding-v2-apply]').click();
+await p.getByRole('button',{name:'Choose my first plan'}).click();
+await p.getByRole('dialog').getByRole('button',{name:/Add and use/}).first().waitFor();
+await p.locator('.sheet-grabber').last().click();
 await p.getByRole('heading',{name:'Today',exact:true}).waitFor();
 assert.deepEqual(await p.locator('.nav-item .nav-label').allTextContents(),['Today','History','Axo','Social']);
 assert.equal(await p.getByRole('heading',{name:'Your starting guide'}).count(),0);
+async function reviewFocused(){
+ await p.evaluate(()=>WorkoutSetupPreview.startAccount(null));
+ await next();
+ await field('experience','new').check();
+ await next();
+ await next();
+}
+await reviewFocused();
+await p.getByRole('button',{name:'Explore Today'}).click();
+await p.locator('[data-setup-step=ready]').waitFor({state:'hidden'});
+assert.equal(await p.getByRole('dialog').count(),0);
 const headerActions=p.locator('#app>.screen>.page-top>.header-actions');
 let socialGear;
 const gearStyle=()=>headerActions.locator('[data-action=settings]').evaluate(el=>({
@@ -64,6 +82,11 @@ await p.getByRole('dialog').waitFor({state:'hidden'});
 await p.getByRole('button',{name:'Choose weekly plan',exact:true}).click();
 assert(await p.getByRole('dialog').getByRole('button',{pressed:true}).filter({hasText:'Repeating week'}).isVisible());
 await p.locator('.sheet-grabber').last().click();
+const planName=await p.evaluate(()=>WorkoutStore.getState().weekly_plans.find(plan=>!plan.archived).name);
+await reviewFocused();
+assert((await p.locator('.onboarding-intro').innerText()).includes(planName));
+await p.getByRole('button',{name:'Open my training week'}).click();
+await p.locator('[data-setup-step=ready]').waitFor({state:'hidden'});
 const week=p.locator('.dashboard-modules .dashboard-size-small [data-widget-size=small]');
 const scheduled=week.locator('.focus-day').filter({hasText:'●'}).first();
 await scheduled.click();
@@ -88,5 +111,25 @@ for(const layout of ['pill','bar']){
 await p.reload();
 await week.getByRole('button',{name:'Resume workout'}).click();
 await p.locator('.active-workout').waitFor();
+// Finish both types of starter review without adding any records.
+await p.reload();
+await p.waitForFunction(()=>WorkoutStore.getState().initialized);
+const counts=()=>p.evaluate(()=>[WorkoutStore.getState().weekly_plans.length,WorkoutStore.getState().templates.length]);
+const beforeStarters=await counts();
+for(const [structure,button] of [['weekly','Save setup & preview plan'],['template','Save setup & preview workout']]){
+ await p.evaluate(structure=>WorkoutSetupPreview.startAccount({stepKey:'dashboard',draft:{
+  setupModel:3,name:'Starter preview',familiarity:'some',structure,starterRoute:'beginner'
+ }}),structure);
+ const starter=field('starterId').nth(1);
+ const id=await starter.inputValue();
+ await starter.check();
+ await next();
+ const pack=await p.evaluate(id=>WorkoutPresetCatalogue.packs.find(pack=>pack.id===id),id);
+ assert((await p.locator('.onboarding-intro').innerText()).includes(pack.name));
+ await p.getByRole('button',{name:button,exact:true}).click();
+ const expected=structure==='weekly'?pack.name:pack.days[0].name;
+ await p.getByRole('dialog').getByRole('heading',{name:expected,exact:true}).first().waitFor();
+ assert.deepEqual(await counts(),beforeStarters);
+}
 assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,native,evidence:dir,checks:'single flow, quiz keep choice, goals/focus caps, starters, tool override, removal, responsive geometry, apply, record preservation, offline, draft resume'}));
 }finally{clearTimeout(timeout);if(browser)await browser.close();server.kill();}})().catch(e=>{console.error(e);process.exitCode=1;});

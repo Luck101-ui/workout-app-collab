@@ -38,6 +38,15 @@ if(friendPattern.test(fragment.get('friend'))){
  if(!fragment.has('access'))history.replaceState(null,'',location.pathname+location.search);
 }
 if(fragment.has('access')){code=fragment.get('access');localStorage.setItem('workout.alpha.code',code);history.replaceState(null,'',location.pathname+location.search);}
+window.addEventListener('hashchange',()=>{
+ const incoming=new URLSearchParams(location.hash.slice(1));
+ if(incoming.has('access')){location.reload();return;}
+ if(friendPattern.test(incoming.get('friend'))){
+  localStorage.setItem('workout.friend.pending',incoming.get('friend'));
+  history.replaceState(null,'',location.pathname+location.search);
+  window.WorkoutFriendInvites?.incoming();
+ }
+});
 const nativeFetch=window.fetch.bind(window);
 window.fetch=(input,options={})=>{
  const url=new URL(typeof input==='string'?input:input.url,location.href);
@@ -56,7 +65,16 @@ async function api(path,payload){
 function login(message){return new Promise(resolve=>{
  document.querySelector('#app').innerHTML=`<main class="loading"><h1>${space==='owner'?'Workout':'Welcome to Workout'}</h1><p>${esc(message||'Enter your private account access code. Tailscale must be connected.')}</p><form id="alpha-login"><label>Access code<input id="alpha-code" type="password" autocomplete="off" required></label><button class="primary">Open my account</button></form>${['127.0.0.1','localhost'].includes(location.hostname)?'<a href="http://127.0.0.1:8506/">Set up / recover my administrator access on this Mac</a>':''}<p id="alpha-login-error" role="alert"></p></main>`;
  window.WorkoutStartup?.dismiss();
- document.querySelector('#alpha-login').onsubmit=async e=>{e.preventDefault();code=document.querySelector('#alpha-code').value.trim();try{context=await api('context');localStorage.setItem('workout.alpha.code',code);localStorage.setItem('workout.alpha.context',JSON.stringify(context));resolve(context);}catch(e){document.querySelector('#alpha-login-error').textContent=e.message;}};
+ document.querySelector('#alpha-login').onsubmit=async e=>{e.preventDefault();code=document.querySelector('#alpha-code').value.trim();try{
+ if(inviteArrival){
+  const target=await api('home'),token=localStorage.getItem('workout.friend.pending');
+  if(target.url!=='/'&&!/^\/space\/[a-z0-9-]+\/\d+\/$/.test(target.url))throw Error('Open your personal account link.');
+  if(target.url!==location.pathname){
+   const params=new URLSearchParams({access:code});if(friendPattern.test(token))params.set('friend',token);
+   localStorage.removeItem('workout.friend.pending');location.replace(target.url+'#'+params);return;
+  }
+ }
+ context=await api('context');localStorage.setItem('workout.alpha.code',code);localStorage.setItem('workout.alpha.context',JSON.stringify(context));resolve(context);}catch(e){document.querySelector('#alpha-login-error').textContent=e.message;}};
 });}
 async function ready(){
  try{context=await api('context');localStorage.setItem('workout.alpha.context',JSON.stringify(context));return context;}
