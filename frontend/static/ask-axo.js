@@ -183,12 +183,13 @@
   function completions(value) {
     return language.complete(value,[],Object.values(prompts)).map(s=>control('complete',host.esc(s),s)).join('');
   }
+  const chatView=()=>current?.topic==='chat';
   function footer() {
     const toggle=control('more',host.icon(more?'close':'plus'),'','icon',`aria-label="More questions" aria-expanded="${more}"`);
     const microphone=control('voice','<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg>','','icon','aria-label="Dictate a question" title="Dictate a question" aria-pressed="false"');
     const picker=control('mode','<span>'+modeLabel()+'</span>'+host.icon('chevron'),'','text',
       `aria-label="Choose Axo mode, current mode ${modeLabel()}" aria-haspopup="dialog" aria-expanded="false"`);
-    const info=control('model',host.icon('info'),'','icon',
+    const info=chatView()?'':control('model',host.icon('info'),'','icon',
       `aria-label="Axo Pro model information, ${models[model]}" aria-haspopup="dialog" aria-expanded="false"`);
     const shield='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.8 20 6v5.3c0 4.5-2.9 7.8-8 10-5.1-2.2-8-5.5-8-10V6Z"/><path d="m8.8 11.7 2.1 2.1 4.3-4.4"/></svg>';
     const privacy=control('privacy',shield,'','icon',`aria-label="Axo data permissions, ${permissions[permission]}" aria-haspopup="dialog" aria-expanded="false"`);
@@ -213,7 +214,7 @@
     return `<header class="page-top training-header" data-header-state="fixed">
       <div class="header-leading">${left}</div><h1 class="visually-hidden">Axo</h1>
       <div class="header-actions">${host.mainHeaderActions()}</div></header>
-      <section class="ask-thread" aria-label="Conversation" aria-live="polite">${text}</section>
+      <section class="ask-thread" ${chatView()?'data-pro-chat':''} aria-label="Conversation" aria-live="polite">${text}</section>
       ${footer()}`;
   }
   const live=()=>document.querySelector('#app > .ask-screen');
@@ -270,6 +271,8 @@
     if(!old)return;
     // Replace only the thread and replies. Keep the live keyboard, header and tab bar mounted.
     const section=old.querySelector('.ask-thread');
+    const atEnd=section.scrollHeight-section.clientHeight-section.scrollTop<24;
+    section.toggleAttribute('data-pro-chat',chatView());
     const controlsOnly=['mode','privacy'].includes(kind);
     if(!controlsOnly)window.WorkoutAxoReplies.finish(section);
     const log=section.querySelector('[data-guide-log]');
@@ -281,9 +284,12 @@
     const next=document.createElement('template');
     next.innerHTML=footer();
     const replacement=next.content.firstElementChild;
-    for(const name of ['more','mode','model','privacy','send']){
+    for(const name of ['more','mode','privacy','send']){
       box.querySelector(`[data-kind="${name}"]`).replaceWith(replacement.querySelector(`[data-kind="${name}"]`));
     }
+    box.querySelector('[data-kind=model]')?.remove();
+    const modelButton=replacement.querySelector('[data-kind=model]');
+    if(modelButton)box.querySelector('[data-kind=mode]').after(modelButton);
     box.querySelector('[data-pro-preview]')?.remove();
     const note=replacement.querySelector('[data-pro-preview]');
     if(note)area.after(note);
@@ -294,6 +300,7 @@
     if(area.value!==draft())area.value=draft();
     area.enterKeyHint=preview()?'send':'search';
     resize(area);
+    if(chatView() && (kind==='open'||kind==='send'&&atEnd))section.scrollTop=section.scrollHeight;
     if(controlsOnly)return;
     if(kind==='more'){
       if(more)transition(previous.querySelector('.ask-prompts'));
@@ -367,7 +374,12 @@
             const status=firstChunk && preview() && current===thread && live()?.querySelector('[data-chat-status]');
             if(status)status.textContent=chatStatus();
             const output=current===thread && live()?.querySelector('[data-live-reply]');
-            if(output)output.textContent=pendingChat.partial;
+            if(output){
+              const threadView=output.closest('.ask-thread');
+              const follow=threadView.scrollHeight-threadView.clientHeight-threadView.scrollTop<24;
+              output.textContent=pendingChat.partial;
+              if(follow)threadView.scrollTop=threadView.scrollHeight;
+            }
           }
         }
       }

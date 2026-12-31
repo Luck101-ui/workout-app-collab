@@ -5560,6 +5560,7 @@
         "static/anatomy/viewer.js",
         "static/app-icons.js",
         "static/app.js",
+        "static/ask-axo.css",
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/axo-language.js",

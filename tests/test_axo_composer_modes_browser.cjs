@@ -78,6 +78,7 @@ const { chromium } = require('playwright');
     await ctx.setOffline(true);
     for(const width of [320,390,768]){
       await page.setViewportSize({width,height:844});
+      await page.waitForFunction(width=>innerWidth===width,width);
       const {fieldBottom,buttons}=await page.locator('.ask-composer').evaluate(composer=>({
         fieldBottom:composer.querySelector('textarea').getBoundingClientRect().bottom,
         buttons:[...composer.querySelectorAll('.ask-composer-tools button')].map(button=>{
@@ -87,7 +88,7 @@ const { chromium } = require('playwright');
       assert.equal(buttons.length,6);
       for(const button of buttons){
         assert(button.y>=fieldBottom-1);
-        assert(button.x>=0 && button.x+button.width<=width+1 && button.height>=44);
+        assert(button.x>=0 && button.x+button.width<=width+1 && button.height>=44,JSON.stringify({width,buttons}));
       }
       await mode.click();
       const rect=await menu.boundingBox();
@@ -187,7 +188,31 @@ const { chromium } = require('playwright');
     assert.equal(await field.inputValue(),'First sample');
     assert.equal(await page.locator('[data-chat-status]').innerText(),'');
     assert.equal(await page.evaluate(()=>chatRequests[0].model),'gpt-6.3-astra');
-    await info.click();
+    assert.equal(await info.count(),0);
+    await page.evaluate(()=>document.documentElement.style.setProperty('--safe-bottom','34px'));
+    await field.focus();
+    await page.evaluate(()=>{
+      for(const [key,value] of Object.entries({height:480,offsetTop:100}))
+        Object.defineProperty(visualViewport,key,{configurable:true,value});
+      visualViewport.dispatchEvent(new Event('resize'));
+    });
+    await page.waitForSelector('[data-chat-typing]');
+    await page.locator('.ask-thread p').last().tap();
+    await page.evaluate(()=>{
+      delete visualViewport.height;
+      delete visualViewport.offsetTop;
+      visualViewport.dispatchEvent(new Event('resize'));
+    });
+    await page.waitForFunction(()=>!document.querySelector('[data-chat-typing]'));
+    const dock=await page.evaluate(()=>({
+      nav:document.querySelector('.bottom-nav').getBoundingClientRect().bottom,
+      footer:document.querySelector('.ask-footer').getBoundingClientRect().bottom,
+      navTop:document.querySelector('.bottom-nav').getBoundingClientRect().top,
+      height:innerHeight,overflow:document.scrollingElement.scrollHeight-innerHeight
+    }));
+    assert(Math.abs(dock.nav-dock.height)<2 && Math.abs(dock.footer-dock.navTop)<2 && dock.overflow<2,JSON.stringify(dock));
+    await mode.click();
+    await menu.getByRole('button',{name:/Model information/}).click();
     await menu.getByRole('button',{name:/^GPT-6.1 Terra/}).click();
     await field.fill('Another question');
     await send.click();

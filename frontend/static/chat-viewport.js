@@ -20,6 +20,9 @@
     host.style.removeProperty('--chat-pan');
     host.style.removeProperty('--chat-inset');
     active = null;
+    if (host.querySelector(':scope > [data-pro-chat]') && host.isConnected && window.scrollY) {
+      window.scrollTo({top:0,behavior:'instant'});
+    }
   }
 
   function begin(field) {
