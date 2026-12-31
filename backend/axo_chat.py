@@ -1,4 +1,5 @@
 """Plain text chat for the authenticated owner of the private web app."""
+from functools import lru_cache
 import http.client
 import json
 from pathlib import Path
@@ -28,7 +29,8 @@ def reply(payload):
         _slot.release()
 
 
-def _request(messages):
+@lru_cache(maxsize=1)
+def _api_key():
     try:
         key = subprocess.check_output(
             ["/usr/bin/security", "find-generic-password", "-s", "axo-development-openai",
@@ -36,6 +38,13 @@ def _request(messages):
             timeout=25, stderr=subprocess.DEVNULL).strip()
     except (OSError, subprocess.SubprocessError):
         raise APIError(503, "credential", "The Mac could not access the Axo API key.")
+    if not key:
+        raise APIError(503, "credential", "The Axo API key is empty.")
+    return key
+
+
+def _request(messages):
+    key = _api_key()
     connection = http.client.HTTPSConnection("api.openai.com", timeout=60)
     try:
         connection.request("POST", "/v1/responses", json.dumps({
@@ -44,6 +53,8 @@ def _request(messages):
         }), {"Authorization": b"Bearer " + key, "Content-Type": "application/json"})
         response = connection.getresponse()
         if response.status != 200:
+            if response.status == 401:
+                _api_key.cache_clear()
             if response.status == 429:
                 raise APIError(429, "provider_limit", "OpenAI reached a usage limit. Check API credits or try later.")
             raise APIError(502, "provider", "OpenAI could not complete this request.")

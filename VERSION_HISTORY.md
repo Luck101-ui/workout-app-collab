@@ -942,3 +942,7 @@ Branch `feature/axo-api-chat` adds authenticated owner-only plain text chat in t
 ## v422 · 31 December 2026 · Plain chat in Axo Assistant
 
 The private web owner can chat with OpenAI from Axo → Assistant. The Mac sends the current message and up to seven preceding exchanges using its login Keychain credential. Core, worker and manual `20261231-axo-chat-1`. Optional viewer `20261230-retire-context-viewer-1`. Web schema 8, native schema 6 and existing sync queues remain compatible. The web gate, phone-sized composer regression and disposable account authorization tests passed. After funding, a synthetic request through the authenticated app endpoint returned the expected real model reply. Source tag v422 precedes the private web publication. Deployment evidence and backup verification belong to the owner operations guide. No native build or device installation.
+
+## v423 · 31 December 2026 · Reuse the Axo Keychain credential
+
+The Mac keeps the first successful Axo key lookup in process memory. A service restart or an OpenAI HTTP 401 makes the next message read Keychain again. Failed lookups can be retried. Two short real replies through a disposable owner took 12.62 and 1.65 seconds with one Keychain read total. Focused tests cover lookup failures, throttling and rejected credentials. Backend-only change. Core, worker and manual retain `20261231-axo-chat-1`, optional viewer `20261230-retire-context-viewer-1`, web schema 8 and native schema 6. The source tag precedes service publication. See the operations guide for deployment and backup evidence.
