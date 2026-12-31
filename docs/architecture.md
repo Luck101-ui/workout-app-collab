@@ -14,9 +14,17 @@ The repository root remains the npm and Capacitor working directory. Xcode and G
 
 The existing web service has its own controller and data. This project does not operate it. Do not import its control scripts or credentials.
 
+## Shared web Social
+
+On account-enabled installations, the private service reads its bridge credential from the protected Accounts directory. It authenticates the current personal profile, checks onboarding consent, and forwards scoped invitations, community and presence commands to the PostgreSQL web service on loopback. PostgreSQL maps the private account ID and generation to a stable social identity. Standalone installations and demo spaces keep device storage. Earlier groups and connections remain available through the Social settings on the private app.
+
+Single-use friend invites expire after seven days. The QR contains the same URL as the share action. The browser generates and reads the QR locally. The service stores the token digest, issuer, expiry and eventual recipient. Preview reads the inviter’s display name. Acceptance creates both relationship directions in one transaction. The public web app can pass the invitation to the recipient’s Tailscale app. Personal access URLs and friendship tokens are issued separately.
+
+The private app keeps each workout in its own SQLite space. It forwards the selected completed workout’s display fields and working sets when sharing. The PostgreSQL service applies audience checks for feeds and replies. Finishing offline queues an account-scoped audience update until workout sync succeeds. Private suspension changes are recorded alongside the local access change and retried on account activity. Each revision is applied at most once by the social service.
+
 ## Private web sharing
 
-Only the existing private web service with accounts enabled supports online exchange. The browser uses `frontend/static/sharing.js` and `friend-presence.js`. The server routes POST `/api/accounts/presence` through `backend/presence.py` and `social_sharing.py`. Signed-in personal accounts must complete setup. One-use activity codes link each direction separately. Mutual links permit plan exchange, counts and individual check-in invitations. Disabling activity status is independent of these controls. Local previews, demo people, group posts, goals and profile widgets remain separate.
+The account-enabled private web service supports earlier local connections. The browser uses `frontend/static/sharing.js` and `friend-presence.js`. The server routes POST `/api/accounts/presence` through `backend/presence.py` and `social_sharing.py`. Signed-in personal accounts must complete setup. One-use activity codes link each direction separately. Mutual links permit plan exchange, counts and individual check-in invitations. Disabling activity status is independent of these controls. Local previews, demo people, group posts, goals and profile widgets remain separate.
 
 When two mutual contacts select each other as training partners, the live viewer requests set details for one partner. The server checks active sharing, a fresh workout pulse and the reciprocal choice on each request. It returns ordered set types, measurement values, recorded effort, completion flags and the previous comparable performance for each current set. Exercise notes, equipment setup and history identifiers stay private. Older clients can still read the planned and completed totals.
 

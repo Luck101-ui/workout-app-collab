@@ -4,6 +4,8 @@ Dashboard and Profile show one card per widget. Previously paired widgets keep t
 
 An offline-first workout logger. Start with a disposable browser profile, or run the packaged interface in Xcode. The two clients share screens and use different storage adapters.
 
+Private web profiles get shared Social during normal setup. Open Social → Friends → Add friends to share an invite link, display your QR, scan another person's code or paste their link. Workouts shared with Friends or a joined group appear in Activity across both web apps.
+
 Open Axo beside Training or select “Browse workout help” during setup. Help Search explains app controls, logging and metrics on this device. It cannot choose, save or start training. Personal advice and requests to make changes point to Axo Pro and show its availability. A related “Show me how” button opens instructions you can follow yourself. Existing chats keep their stored questions, selections and drafts. Older workout cards are read-only summaries.
 
 Guide choices reveal complete paragraphs and steps in sequence. Reduce Motion shows them immediately. Open **Read the manual entry** for the full article, or browse the manual by section. Opening it from Axo carries your theme and text size into the reader.
