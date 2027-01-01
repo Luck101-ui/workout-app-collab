@@ -21,10 +21,13 @@ const {chromium}=require('playwright');
   assert.equal(await page.evaluate(()=>WorkoutPreferences.get().appIcon),'muscle');
   await page.reload();await ready();await open();assert.equal(await selected(),'muscle');
   await page.locator('[data-setting=theme]').selectOption('typewriter');assert.equal(await selected(),'muscle');
-  await page.locator('[data-reset-section=display]').click();assert.equal(await selected(),'muscle');
+  await page.locator('[data-reset-section=style]').click();assert.equal(await selected(),'muscle');
+  const index=()=>page.locator('.settings-page [data-action=settings-back]').click();
+  await index();await page.locator('[data-section=accessibility]').click();
   await setSize(page.locator('[data-setting=textSize]'),120);
+  await index();await page.locator('[data-section=display]').click();
   for(const width of [320,390,430,960]){
-   await page.setViewportSize({width,height:900});if(await page.locator('[data-settings-target=app-icon]').getAttribute('aria-pressed')!=='true')await page.locator('[data-settings-target=app-icon]').click();
+   await page.setViewportSize({width,height:900});await page.locator('.app-icon-gallery').scrollIntoViewIfNeeded();
    const bounds=await page.locator('.app-icon-gallery').evaluate(element=>{const r=element.getBoundingClientRect();return {left:r.left,right:r.right,width:innerWidth};});
    assert(bounds.left>=0&&bounds.right<=bounds.width+1);
    for(const card of await page.locator('.app-icon-card').all()){const box=await card.boundingBox();assert(box.width>=44&&box.height>=44);}

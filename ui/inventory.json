@@ -1747,13 +1747,22 @@
         "static/style.css"
       ]
     },
+    "appearance-card-actions": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "appearance-current-description": {
       "definitions": [
         "static/themes.css"
       ],
       "owner": "ui.appearance",
       "references": [
-        "static/app.js",
         "static/themes.css"
       ]
     },
@@ -1881,6 +1890,16 @@
         "static/style.css"
       ]
     },
+    "appearance-settings-card": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "appearance-swatches": {
       "definitions": [
         "static/style.css"
@@ -1897,7 +1916,6 @@
       ],
       "owner": "ui.appearance",
       "references": [
-        "static/app.js",
         "static/style.css",
         "static/themes.css"
       ]
@@ -19632,10 +19650,12 @@
       ]
     },
     "ui.field": {
-      "classCount": 34,
+      "classCount": 36,
       "classes": [
         "size-control",
         "settings-choice",
+        "appearance-settings-card",
+        "appearance-card-actions",
         "field",
         "search",
         "filters",

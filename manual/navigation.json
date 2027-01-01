@@ -25,7 +25,8 @@
   },
   "style": {
     "label": "Visual style",
-    "selector": "#modal-root [data-section=style]",
+    "selector": "#settings-group-style",
+    "step": "Find {label} at the top of the page.",
     "parent": "display",
     "shortcut": "style"
   },
@@ -796,7 +797,8 @@
   },
   "typography": {
     "label": "Typography",
-    "selector": "#modal-root [data-section=type]",
+    "selector": "#settings-group-type",
+    "step": "Scroll to {label}.",
     "parent": "display"
   },
   "font-style": {

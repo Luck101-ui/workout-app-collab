@@ -209,6 +209,8 @@
       "classes": [
         "size-control",
         "settings-choice",
+        "appearance-settings-card",
+        "appearance-card-actions",
         "field",
         "search",
         "filters",
