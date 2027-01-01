@@ -19,7 +19,7 @@ On Finish Workout, choose Only me, Friends, or your configured automatic audienc
 
 ## Activity settings
 
-Settings → Features → Social → Workout posts & Activity settings. Friends is the default for newly finished workouts; imported history is excluded. A per-workout Only me choice overrides both Friends and group auto-sharing. Turn a group’s Show in Activity switch off to hide it from Activity without leaving it or hiding its own feed. This switch is also in the group’s feed options and card options.
+Settings → Features → Social Beta → Training & sharing → Workout posts & Activity. Friends is the default for newly finished workouts; imported history is excluded. A per-workout Only me choice overrides both Friends and group auto-sharing. Turn a group’s Show in Activity switch off to hide it from Activity without leaving it or hiding its own feed. This switch is also in the group’s feed options and card options.
 
 ## Friends and Groups
 

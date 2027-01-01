@@ -485,7 +485,13 @@ function tabToggle(){return `<label class="setting-toggle"><span>Show Social in 
 function settingsContent(section){
  if(!data())return empty('Storage unavailable',S.error());
  if(section==='goals')return `<p class="sheet-note">Manage targets, priorities, linked templates and review dates in Goal Manager. Keep progress and training tools on Dashboard.</p><div class="settings-group">${b('groups-goal-workspace',`${api.icon('trophy')}<span>Open Goal Manager</span>${api.icon('chevron')}`,'settings-link')}${b('groups-goal-create',`${api.icon('plus')}<span>Add a goal</span>${api.icon('chevron')}`,'settings-link')}</div><p class="sheet-note">Goals are saved on this device. Export or restore them through Data & sync → Groups & goals backup.</p>`;
- return `<div class="settings-group">${tabToggle()}${window.WorkoutAccounts?.context?.social_bridge?b('groups-switch-social',S.connected()?'Open device groups & earlier connections':'Return to shared Social','settings-link'):''}</div><p class="sheet-note">${S.connected?.()?'Groups and posts use the private server. Invite a friend from Social → Friends to share workouts with each other.':'Contacts, groups and posts stay on this device. Connected friends can exchange plans and share live activity or a gym online.'} Hiding the tab does not change sharing permissions.</p>${b('groups-feed-settings','Workout posts & Activity settings','secondary full')}${window.WorkoutFriendPresence.settings()}${window.WorkoutSharing.settings()}<h3 class="appearance-heading">Backups</h3>${backupContent()}`;
+ const source=S.canSelectSource()?`<div class="settings-choice"><label for="social-source">Social view</label><select id="social-source"><option value="shared" ${S.connected()?'selected':''}>Shared Social</option><option value="device" ${S.connected()?'':'selected'}>This device</option></select></div>`:'';
+ const row=(action,icon,label)=>b(action,api.icon(icon)+'<span>'+label+'</span>'+api.icon('chevron'),'settings-link');
+ const demo=enabled()&&(S.canSelectSource()||!S.connected())?row('groups-demo-friends','groups','Try demo friends'):'';
+ return `<h3 class="appearance-heading">Navigation</h3><div class="settings-group">${tabToggle()}${source}</div>
+ ${demo?`<h3 class="appearance-heading">Demo on this device</h3><div class="settings-group">${demo}</div>`:''}
+ <h3 class="appearance-heading">Training &amp; sharing</h3><div class="settings-group">${row('groups-feed-settings','history','Workout posts &amp; Activity')}${window.WorkoutFriendPresence.settings()}${window.WorkoutSharing.settings()}</div>
+ <h3 class="appearance-heading">Device backup</h3><div class="settings-group">${row('groups-settings','folder','Groups &amp; goals backup')}</div>`;
 }
 const roleLabel=value=>({admin:'Admin',coadmin:'Co-admin',member:'Member'})[value]||'Member';
 function groupEditor(m,g,s){
@@ -554,10 +560,6 @@ async function handleAction(action,d={},origin){
  if(window.WorkoutActivityFeed.handle(action))return true;
  if(await window.WorkoutSharing.handle(action,d))return true;
  if(await window.WorkoutFriendPresence.handle(action,d))return true;
- if(action==='groups-switch-social'){
-  if(S.connected())localStorage.setItem('workout.social.view','device');else localStorage.removeItem('workout.social.view');
-  location.reload();return true;
- }
  if(await window.WorkoutFriendInvites.handle(action))return true;
  if(await F.handleAction(action,d,origin))return true;
  if(!action.startsWith('groups-'))return false;
@@ -574,7 +576,13 @@ async function handleAction(action,d={},origin){
 
  case 'groups-friends-letter':jumpToFriends(d.letter);break;
  case 'groups-friend-activity':open('workout-view',{id:d.id,restoreSelector:`${origin?.classList.contains('group-post-title')?'.group-post-title':':not(.group-post-title)'}[data-action="groups-friend-activity"][data-id="${CSS.escape(d.id)}"]`});break;
- case 'groups-demo-friends':{await run('demo');for(const p of D.people(data()).filter(p=>p.demo))await run('friend-add',{id:p.id});setSocialView('friends');api.closeModal(true);api.render();break;}
+ case 'groups-demo-friends':{
+  await S.openDemoFriends(sessions());
+  setSocialView('friends',{resetSearch:true});
+  api.closeModal(true);api.setTab('groups');api.render();
+  document.querySelector('.social-section[aria-current=page]')?.focus({preventScroll:true});
+  break;
+ }
  case 'groups-friend-add':case 'groups-friend-remove':if(action==='groups-friend-remove')await window.WorkoutFriendPresence.remove(d.id);if(api.getModal()?.type==='share-options')api.closeModal();await run(action==='groups-friend-add'?'friend-add':'friend-remove',{id:d.id});refresh();api.toast(action==='groups-friend-add'?'Friend added on this device':'Friend removed');break;
  case 'groups-person-group':setSocialView('groups');enterGroup(d.id);api.closeModal(true);api.render();window.scrollTo(0,0);break;
  case 'groups-card-options':open('card-options',{id:d.id,restoreSelector:`[data-action="groups-card-options"][data-id="${CSS.escape(d.id)}"]`});break;
@@ -664,12 +672,19 @@ async function submit(form){
 document.addEventListener('change',async event=>{const el=event.target;try{
  if(el.closest('#groups-module-form')){modules.change(el);return;}
  if(el.matches('[data-module-video]')){await modules.attach(el);return;}
+ if(el.id==='social-source'){
+  await S.selectSource(el.value);
+  setSocialView('activity',{resetSearch:true});
+  api.render();api.renderModal();
+  document.getElementById('social-source')?.focus({preventScroll:true});
+  return;
+ }
  if(el.matches('[data-friends-auto]')){await run('friends-auto',{enabled:el.checked});api.render();}
  if(el.matches('[data-group-feed]')){await run('feed-group',{id:el.dataset.groupFeed,show:el.checked});api.render();}
  if(el.matches('#groups-share-form input[name=friends],#groups-share-form input[name=group]')){saveWorkoutDraft();const d=api.getModal().draft,n=document.querySelector('[data-workout-audience-note]');if(n)n.textContent=d.friends||d.groupIds.length?'Each selected audience has its own conversation. You can manage this post from History.':'Only me · This workout will not appear in Activity or groups.';}
  if(el.matches('[data-workout-photo]')){const file=el.files[0];if(!file)return;saveWorkoutDraft();const m=api.getModal();m.photoLoading=true;el.disabled=true;const button=el.form.querySelector('[type=submit]'),status=el.form.querySelector('[data-photo-status]');button.disabled=true;status.textContent='Preparing photo…';try{const image=await readWorkoutPhoto(file);if(api.getModal()===m){saveWorkoutDraft();m.draft.photo=image;}}finally{m.photoLoading=false;if(api.getModal()===m)api.renderModal();}}
  if(el.matches('[data-groups-filter]')){filter=el.value;limit=30;api.render();document.querySelector('[data-groups-filter]')?.focus();}
- if(el.matches('[data-groups-enabled]')){localStorage.setItem('workout.groups.enabled',String(el.checked));if(!el.checked){api.leaveGroups();}api.render();if(api.getModal()?.section==='layout')api.renderModal();}
+ if(el.matches('[data-groups-enabled]')){localStorage.setItem('workout.groups.enabled',String(el.checked));if(!el.checked){api.leaveGroups();}api.render();if(['layout','groups'].includes(api.getModal()?.section))api.renderModal();}
  if(el.matches('[data-goal-intent]')){const m=api.getModal();m.draft={...Object.fromEntries(new FormData(el.form))};api.renderModal();document.querySelector('[data-goal-intent]')?.focus();}
  if(el.matches('[data-exchart-filter]')&&el.closest('[data-goal-charts]')){const id=el.closest('[data-goal-charts]').dataset.goalCharts,options=chartViews.get(id)||{};options[el.dataset.exchartFilter]=el.value;chartViews.set(id,options);api.render();document.querySelector('[data-goal-charts] [data-exchart-filter="'+el.dataset.exchartFilter+'"]')?.focus({preventScroll:true});}
  if(el.matches('[data-goal-kind]')){const form=el.form,m=api.getModal(),draft=Object.fromEntries(new FormData(form));draft.target=draft.target?draft.kind==='weight'?T.toStored(draft.target,'weight'):Number(draft.target):null;m.draft=draft;api.renderModal();}

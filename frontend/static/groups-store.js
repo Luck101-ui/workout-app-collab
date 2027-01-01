@@ -14,8 +14,28 @@ function workspace(){
  const native=window.WorkoutNative;
  if(native)return native.syncEnabled?.()?native.workspace?.():null;
  const context=window.WorkoutAccounts?.context;
- if(context?.social_bridge&&localStorage.getItem('workout.social.view')==='device')return null;
+ if(canSelectSource()&&localStorage.getItem('workout.social.source')==='device')return null;
  return context?.sync_id && (context.community || context.account?.consent) ? context.sync_id:null;
+}
+function canSelectSource(){
+ return !window.WorkoutNative&&!!window.WorkoutAccounts?.context?.social_bridge;
+}
+function selectSource(source){
+ if(!canSelectSource()||!['device','shared'].includes(source))throw Error('Social view is unavailable.');
+ return serial(()=>{
+  localStorage.setItem('workout.social.source',source);
+  remote=null;
+  error=null;
+  refreshOnline();
+ });
+}
+async function openDemoFriends(rows){
+ if(connected()&&!canSelectSource())throw Error('Demo friends are available on this device only.');
+ await transaction(s=>{
+  D.apply(s,'demo',{},rows);
+  for(const person of D.people(s).filter(p=>p.demo))D.apply(s,'friend-add',{id:person.id},rows);
+ });
+ if(canSelectSource())await selectSource('device');
 }
 function connected(){return !!workspace();}
 function onlineView(){
@@ -80,6 +100,9 @@ function refreshOnline(){
  else {remote=null;emit();}
 }
 async function init(){
+ if(canSelectSource()&&!localStorage.getItem('workout.social.source')&&localStorage.getItem('workout.social.view')==='device'){
+  localStorage.setItem('workout.social.source','device');
+ }
  if(!await initDevice())return false;
  if(connected())serial(()=>send('state')).catch(onlineError);
  if(!window.addEventListener||typeof setInterval==='undefined')return true;
@@ -138,7 +161,7 @@ function backup(){
  return {format:'workout-groups-backup',exportedAt:new Date().toISOString(),data};
 }
 window.WorkoutGroupsStore={
- init,command,restore,connected,refreshSocial:()=>serial(()=>send('state')),backup,get:()=>state?clone(view(onlineView())):null,
+ init,command,restore,connected,canSelectSource,selectSource,openDemoFriends,refreshSocial:()=>serial(()=>send('state')),backup,get:()=>state?clone(view(onlineView())):null,
  video:id=>{const data=connected()?remote:state;return data?.posts.find(p=>p.id===id&&D.canViewPost(data,p))?.moduleVideo||null;},
  error:()=>error,subscribe:fn=>{listeners.add(fn);return()=>listeners.delete(fn);}
 };

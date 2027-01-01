@@ -50,6 +50,7 @@ function markup(m){
  const note=t=>'<p class="sheet-note">'+esc(t)+'</p>';
  if(m.view==='home'){
   body=inviteControl('friend-pass-show','My invite link &amp; QR code','primary')+inviteControl('friend-pass-scan','Scan a friend’s QR code')+inviteControl('friend-pass-paste','Paste an invite link','text');
+  if(WorkoutGroupsStore.canSelectSource())body+=inviteControl('groups-demo-friends','Try demo friends on this device','text');
  }else if(m.view==='show'){
   title='Your friend invite';
   body=pass?'<div data-friend-card><strong>'+esc(personalName())+'</strong>'+qr(link(pass.token))+'<small>One person · Expires '+esc(new Date(pass.expires).toLocaleDateString(undefined,{month:'short',day:'numeric'}))+'</small></div>':note('Creating invitation…');

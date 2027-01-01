@@ -444,14 +444,14 @@
     "disposition": "shared",
     "reason": "The invitation field opens the friend preview."
   },
-  "action.groups-switch-social": {
-    "entry": "action.groups-find-friends",
-    "disposition": "shared",
-    "reason": "Switch between shared Social and earlier device connections."
-  },
   "attribute.orderKind": {
     "entry": "action.settings-order-edit",
     "disposition": "shared",
     "reason": "The same reorder control changes the editing state of the named list."
+  },
+  "attribute.id.social-source": {
+    "entry": "section.groups",
+    "disposition": "shared",
+    "reason": "Selects the Social data source independently of the current tab."
   }
 }

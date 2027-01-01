@@ -7,7 +7,11 @@ location: "Settings → Features → Social"
 ---
 # Social settings
 
-Show or hide Social in bottom navigation. Use the title tabs to switch between Activity, Friends and Groups. Groups and contacts remain local to your device. Training status can be shared online between explicitly connected personal accounts. Group invitations remain unavailable.
+Under **Navigation**, choose whether Social appears in the bottom bar. On the private web app, **Social view** lets you choose **Shared Social** for connected friends or **This device** for local groups and earlier connections. Activity, Friends and Groups remember this choice.
+
+Tap **Try demo friends** to open nine fictional friends and a sample group on this device. You can also open the demo from **Social → Friends → Add friends**. Choose **Shared Social** again to return to your connected friends.
+
+Under **Training & sharing**, choose workout post audiences, training status, a training partner or plan and gym sharing. Available controls depend on your account.
 
 ## Backups
 Groups, friends and goals are separate from workout sync. Export a Groups & goals backup to keep a copy. Restoring replaces the current local social data and turns automatic sharing off; workout history and profile settings remain unchanged.
