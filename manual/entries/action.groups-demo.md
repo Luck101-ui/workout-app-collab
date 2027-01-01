@@ -7,4 +7,4 @@ location: "Social → Groups"
 ---
 # Demo group
 
-Open an existing demo group from Your groups to explore fictional activity. The separate demo invitation card has been removed. To add sample content, use Friends → Add friends → Open demo friends.
+Open an existing demo group from Your groups to explore fictional activity. The separate demo invitation card has been removed. To add sample content, turn on Settings → Social Beta → Show demo friends.

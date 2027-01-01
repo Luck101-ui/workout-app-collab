@@ -6518,6 +6518,7 @@
         "static/friend-profile.js",
         "static/group-modules-ui.js",
         "static/group-proposals.js",
+        "static/groups-store.js",
         "static/groups-ui.js",
         "static/groups.css",
         "static/groups.js",
@@ -9587,7 +9588,6 @@
         "static/axo-guide.js",
         "static/axo-manual.js",
         "static/friend-invites.js",
-        "static/groups-ui.js",
         "static/index.html",
         "static/manual-reader.js",
         "static/manual.css",
@@ -15093,6 +15093,7 @@
       "owner": "ui.field",
       "references": [
         "static/app.js",
+        "static/groups-ui.js",
         "static/style.css"
       ]
     },
@@ -15146,7 +15147,6 @@
         "static/friend-presence.js",
         "static/groups-ui.js",
         "static/import-ui.js",
-        "static/sharing.js",
         "static/style.css",
         "static/themes.css"
       ]
@@ -15296,6 +15296,16 @@
       "owner": "ui.field",
       "references": [
         "static/app.js",
+        "static/style.css"
+      ]
+    },
+    "settings-value-pair": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/sharing.js",
         "static/style.css"
       ]
     },
@@ -19622,14 +19632,15 @@
       ]
     },
     "ui.field": {
-      "classCount": 33,
+      "classCount": 34,
       "classes": [
         "size-control",
         "settings-choice",
         "field",
         "search",
         "filters",
-        "setting-toggle"
+        "setting-toggle",
+        "settings-value-pair"
       ],
       "consumers": [
         "static/accounts.js",
@@ -19719,7 +19730,8 @@
         "static/profile-ui.js",
         "static/friend-profile.css",
         "static/disciplines.js",
-        "static/app.js"
+        "static/app.js",
+        "static/groups-ui.js"
       ],
       "status": "catalogued",
       "tests": [
@@ -19735,7 +19747,8 @@
         "tests/test_disciplines.cjs",
         "tests/test_disciplines_browser.cjs",
         "tests/test_exercise_alias_editor_browser.cjs",
-        "tests/test_custom_collections_browser.cjs"
+        "tests/test_custom_collections_browser.cjs",
+        "tests/test_social_settings_rows_browser.cjs"
       ]
     },
     "ui.help": {
@@ -20296,7 +20309,8 @@
         "tests/test_message_navigation_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_together_demo_browser.cjs",
-        "tests/test_friend_presence_browser.cjs"
+        "tests/test_friend_presence_browser.cjs",
+        "tests/test_social_settings_rows_browser.cjs"
       ]
     },
     "ui.utility": {

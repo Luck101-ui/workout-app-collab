@@ -203,7 +203,8 @@
         "static/profile-ui.js",
         "static/friend-profile.css",
         "static/disciplines.js",
-        "static/app.js"
+        "static/app.js",
+        "static/groups-ui.js"
       ],
       "classes": [
         "size-control",
@@ -211,7 +212,8 @@
         "field",
         "search",
         "filters",
-        "setting-toggle"
+        "setting-toggle",
+        "settings-value-pair"
       ],
       "tests": [
         "tests/test_library_browser.cjs",
@@ -226,7 +228,8 @@
         "tests/test_disciplines.cjs",
         "tests/test_disciplines_browser.cjs",
         "tests/test_exercise_alias_editor_browser.cjs",
-        "tests/test_custom_collections_browser.cjs"
+        "tests/test_custom_collections_browser.cjs",
+        "tests/test_social_settings_rows_browser.cjs"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified."
     },
@@ -449,7 +452,8 @@
         "tests/test_message_navigation_browser.cjs",
         "tests/test_friend_profiles_browser.cjs",
         "tests/test_together_demo_browser.cjs",
-        "tests/test_friend_presence_browser.cjs"
+        "tests/test_friend_presence_browser.cjs",
+        "tests/test_social_settings_rows_browser.cjs"
       ],
       "contract": "Group Overview and Activity share the group heading. Opening a group selects Overview and changing views restores the scroll position. Shared exercises keep both profile positions fixed with independent progress and timers. Only the owner can edit or leave their slot. Leaving shows checked rows when present and otherwise keeps the full preview."
     },

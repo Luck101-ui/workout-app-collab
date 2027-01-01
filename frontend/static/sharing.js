@@ -37,7 +37,7 @@ function partnerLabel(){
  return partner?[partner.name,partner.demo?'demo':partner.pending?'pending':''].filter(Boolean).join(' · ')+(incoming?' · Request':''):incoming?'Partner request':'Choose';
 }
 function partnerButton(){
- return b('share-partner','<span>Training partner</span><span data-partner-label>'+esc(partnerLabel())+'</span>','settings-link full','aria-haspopup="dialog"');
+ return b('share-partner',api.icon('profile')+'<span class="settings-value-pair"><span>Training partner</span><span data-partner-label>'+esc(partnerLabel())+'</span></span>'+api.icon('chevron'),'settings-link full','aria-haspopup="dialog"');
 }
 function partnerPicker(m,s){
  const demo=localFriends().filter(p=>p.demo);
@@ -191,7 +191,7 @@ function header(){
 }
 function settings(){
  const sharing=connection.eligible()?action('preferences',api.icon('settings')+'<span>Plan & gym sharing</span>'+api.icon('chevron'),'','settings-link'):'';
- return `<div class="settings-group">${partnerButton()}${sharing}</div>`;
+ return partnerButton()+sharing;
 }
 function sendButton(kind,id){
  return enabled()?action('compose','Send to friend',`data-kind="${esc(kind)}" ${attr(id)}`,'text-button full'):'';

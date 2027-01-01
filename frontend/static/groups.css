@@ -771,6 +771,7 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 /* The four-module quiet zone is part of the QR artwork in both themes. */
 [data-friend-pass], [data-friend-actions] { display: grid; gap: .75rem; }
 [data-friend-actions] { width: 100%; }
+[data-invite-options] summary { min-height:44px; align-content:center; text-align:center; color:var(--blue); cursor:pointer; }
 [data-friend-card], [data-friend-person] { display: grid; justify-items: center; gap: .75rem; text-align: center; padding: .75rem .5rem; }
 [data-friend-card] strong, [data-friend-person] strong { font-size: 1.25rem; overflow-wrap: anywhere; }
 [data-friend-card] small { color: var(--muted); }

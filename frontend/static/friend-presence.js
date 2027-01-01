@@ -72,7 +72,7 @@ async function refresh(force=false){
 function changed(){if(!api)return;const value=api.getTraining();if(value!==lastTraining){lastTraining=value;if(snapshot?.me.enabled||lease)refresh(true);}}
 async function remove(id){if(!id.startsWith(prefix))return;if(!live())await command({action:'state'});const peer=id.slice(prefix.length);if([...snapshot.friends,...snapshot.viewers].some(p=>p.id===peer))await command({action:'unfriend',peer});}
 function link(){return eligible()?button('presence-open','Activity sharing','text-button'):'';}
-function settings(){return eligible()?`<div class="settings-group">${button('presence-open',`<span>Training status</span>${api.icon('chevron')}`,'settings-link')}</div>`:'';}
+function settings(){return eligible()?button('presence-open',api.icon('heart')+'<span>Training status</span>'+api.icon('chevron'),'settings-link'):'';}
 function modal(m){
  if(m.type!=='presence')return null;
  const online=!!snapshot&&!failed,enabled=online&&!!snapshot.me.enabled;

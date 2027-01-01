@@ -1320,6 +1320,7 @@
   "settings-reset": "ui.field",
   "settings-search": "ui.field",
   "settings-sort-row": "ui.field",
+  "settings-value-pair": "ui.field",
   "setup-adjustment": "ui.planning",
   "setup-advanced": "ui.planning",
   "setup-apply-header": "ui.planning",
