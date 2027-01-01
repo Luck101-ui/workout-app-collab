@@ -15,7 +15,7 @@ test('current drafts resume while older drafts restart the reviewed single flow'
  const h=accountHost();
  for(const key of ['profile','experience','familiarity','goals','dashboard','nutrition','ready']){
   Q.startAccount({previewVersion:2,stepKey:key,draft:{setupModel:3,name:'Keep me',experience:'experienced',familiarity:'detailed',overrides:{rirEnabled:false}}});
-  assert.equal(h.opened.stepKey,key);assert.equal(h.opened.draft.name,'Keep me');assert.equal(h.opened.draft.overrides.rirEnabled,false);
+  assert.equal(h.opened.stepKey,key==='nutrition'?'ready':key);assert.equal(h.opened.draft.name,'Keep me');assert.equal(h.opened.draft.overrides.rirEnabled,false);
  }
  Q.startAccount({previewVersion:2,stepKey:'ready',draft:{name:'Old',quizOpen:true,quizAnswers:[0,1]}});
  assert.equal(h.opened.stepKey,'profile');assert.equal(h.opened.draft.quizOpen,false);assert.deepEqual(plain(h.opened.draft.quizAnswers),[0,1]);

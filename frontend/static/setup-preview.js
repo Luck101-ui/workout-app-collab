@@ -47,9 +47,9 @@ function appearance(d){
  const current=host.getAppearance();
  return window.WorkoutAppearance.normalize({...current,theme:d.theme,scheme:d.scheme,accent:setup.setupAccent(current.accent)});
 }
-function style(d){const a=appearance(d),A=window.WorkoutAppearance,v=A.palette(a),design=A.design(a),vars={};['bg','raised','surface','deep','line','text','muted'].forEach((k,i)=>vars[k]=v.colors[i]);Object.assign(vars,A.shapes(a),{blue:v.ink,'blue-soft':v.soft,'accent-fill':v.p.accent,'on-accent':v.onAccent,'theme-radius':design.radius+'px','theme-card-radius':design.cardRadius+'px','theme-heading-font':design.headingFont,'theme-heading-weight':design.headingWeight,'theme-heading-tracking':design.headingTracking});return Object.entries(vars).map(([k,v])=>`--${k}:${v}`).join(';')+`;color:var(--text);color-scheme:${d.scheme};font-family:${design.bodyFont}`;}
+function style(d){const a=appearance(d),A=window.WorkoutAppearance,v=A.palette(a),design=A.design(a),vars={};['bg','raised','surface','deep','line','text','muted'].forEach((k,i)=>vars[k]=v.colors[i]);Object.assign(vars,A.shapes(a),{blue:v.ink,'blue-soft':v.soft,'setup-card':a.theme==='graphite'&&v.mode==='dark'?v.colors[2]:v.colors[1],'accent-fill':v.p.accent,'on-accent':v.onAccent,'theme-radius':design.radius+'px','theme-card-radius':design.cardRadius+'px','theme-heading-font':design.headingFont,'theme-heading-weight':design.headingWeight,'theme-heading-tracking':design.headingTracking});return Object.entries(vars).map(([k,v])=>`--${k}:${v}`).join(';')+`;color:var(--text);color-scheme:${d.scheme};font-family:${design.bodyFont}`;}
 function setupTheme(theme){return theme==='axo'?'midnight':Object.hasOwn(themes,theme)?theme:'graphite';}
-function create(start=0,applySetup=false){const a=host.getAppearance();return {type:'onboarding',previewVersion:2,applySetup,step:Math.max(0,Math.min(steps.length-1,Number(start)||0)),draft:{theme:setupTheme(a.theme),scheme:window.WorkoutAppearance.palette(a,window.matchMedia('(prefers-color-scheme: dark)').matches).mode,layoutEdition:1,setupModel:3,selectedGoals:[],muscleFocus:[],removedWidgets:[],starterRoute:'later',starterId:'',experience:'unspecified',familiarity:'simple',support:'occasional',needsConfig:true,primary:'consistency',secondary:'',structure:'later',weeklyTarget:'',trackWeight:null,trackFood:false,trackCheckin:false,trackMeasurements:false,returning:false,exerciseIds:[],planId:applySetup?(a.dashboard?.widgetSettings?.['training-week']?.planId||''):'',templateId:'',recipeId:'',name:applySetup?(window.WorkoutProfile?.read().name||window.WorkoutAccounts?.context?.account?.name||''):'Alex',units:applySetup?(a.unitSystem||'metric'):'metric',consent:!!window.WorkoutAccounts?.context?.account?.consent,dashboardMode:'add',dashboardChoice:'',goals:['Stay consistent'],quizAnswers:[],quizIndex:0,quizOpen:false,quizReviewed:false,quizAccepted:null,overrides:{}}};}
+function create(start=0,applySetup=false){const a=host.getAppearance();return {type:'onboarding',previewVersion:2,applySetup,step:Math.max(0,Math.min(steps.length-1,Number(start)||0)),draft:{theme:setupTheme(a.theme),followSystemScheme:a.scheme==='system',scheme:window.WorkoutAppearance.palette(a,window.matchMedia('(prefers-color-scheme: dark)').matches).mode,layoutEdition:1,setupModel:3,selectedGoals:[],muscleFocus:[],removedWidgets:[],starterRoute:'later',starterId:'',experience:'unspecified',familiarity:'simple',support:'occasional',needsConfig:true,primary:'consistency',secondary:'',structure:'later',weeklyTarget:'',trackWeight:null,trackFood:false,trackCheckin:false,trackMeasurements:false,returning:false,exerciseIds:[],planId:applySetup?(a.dashboard?.widgetSettings?.['training-week']?.planId||''):'',templateId:'',recipeId:'',name:applySetup?(window.WorkoutProfile?.read().name||window.WorkoutAccounts?.context?.account?.name||''):'Alex',units:applySetup?(a.unitSystem||'metric'):'metric',consent:!!window.WorkoutAccounts?.context?.account?.consent,dashboardMode:'add',dashboardChoice:'',goals:['Stay consistent'],quizAnswers:[],quizIndex:0,quizOpen:false,quizReviewed:false,quizAccepted:null,overrides:{}}};}
 function recommendation(d){
  if(d.setupModel===3){
   const c=window.WorkoutDashboard.initialConfiguration({...d,detail:d.familiarity,
@@ -115,14 +115,19 @@ const layoutComparison={
   'Track effort, tempo and execution, and record your equipment setup.']
 };
 function layoutChooser(d){
- const [home,workout]=layoutComparison[d.familiarity];
- const options=familiarities.map(([id,name])=>`<label><input type="radio" name="setup-familiarity" data-setup-field="familiarity" value="${id}" ${id===d.familiarity?'checked':''}><span>${name}</span></label>`).join('');
- return title('How much detail do you want?')+
-  `<fieldset class="setup-layout-options"><legend class="visually-hidden">Layout</legend>${options}</fieldset>
-   <dl class="setup-layout-preview" aria-live="polite" aria-atomic="true">
-    <div><dt>Home screen</dt><dd>${home}</dd></div>
+ const examples={simple:'40 kg × 8 reps',some:'40 kg × 8 reps · 2 reps in reserve',detailed:'40 kg × 8 reps · Tempo 3–1–1'};
+ const options=familiarities.map(([id,name])=>{
+  const [home,workout]=layoutComparison[id];
+  return `<div class="setup-layout-card">
+   <label class="setup-choice"><input type="radio" name="setup-familiarity" data-setup-field="familiarity" value="${id}" ${id===d.familiarity?'checked':''}><strong>${name}</strong></label>
+   <details name="setup-layout-details"><summary aria-label="Details for ${name}"></summary>
+    <dl class="setup-layout-preview"><div><dt>Home screen</dt><dd>${home}</dd></div>
     <div><dt>During a workout</dt><dd>${workout}</dd></div>
-   </dl>`+
+    <div><dt>Example · Bench press</dt><dd>${examples[id]}</dd></div></dl>
+   </details></div>`;
+ }).join('');
+ return title('Choose your layout')+
+  `<fieldset class="setup-layout-options"><legend class="visually-hidden">Layout</legend>${options}</fieldset>`+
   '<details><summary>Help me choose a layout</summary><fieldset class="onboarding-fieldset"><legend>What would you like to record during a set?</legend>'+
   choice('layoutAnswer',[['simple','Weight and reps'],['some','Weight, reps and effort'],['detailed','Detailed execution']],d.familiarity)+'</fieldset>'+
   b('quiz-toggle','Take the optional 10-question quiz','text-button')+'</details>'+
@@ -134,13 +139,14 @@ function setupHeader(m,isQuiz){
  const shortRoute=m.draft.familiarity==='simple'&&(m.step<3||m.step===steps.length-1);
  const total=shortRoute?4:steps.length;
  const step=m.step===steps.length-1?total:m.step+1;
- const progress=isQuiz?'Optional quiz':`Setup · ${step} of ${total}`;
+ const progress=isQuiz?'<span class="setup-stage">Optional quiz</span>':
+  `<span class="setup-stage" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${step}" aria-valuetext="Step ${step} of ${total}">${Array.from({length:total},(_,i)=>`<i aria-hidden="true" data-filled="${i<step}"></i>`).join('')}</span>`;
  const back=!isQuiz&&m.step>0?b('back',host.icon('back'),'icon-button','aria-label="Back"'+(m.saving?' disabled':'')):'';
  const demo=m.live&&window.WorkoutNativeProfile?.demo;
  const end=demo?window.WorkoutUI.button({action:'native-profile-manager',variant:'text',
   html:'Demo · '+esc(window.WorkoutNativeProfile.name),attributes:'aria-label="Switch demo profile"'}):
   m.live?'':b('exit',host.icon('close'),'icon-button','aria-label="Cancel setup"'+(m.saving?' disabled':''));
- return `<header class="setup-apply-header">${back}<span class="setup-stage">${progress}</span>${end}</header>`;
+ return `<header class="setup-apply-header">${back}${end}${progress}</header>`;
 }
 function landing(d){
  if(host.editorOpen?.())return ['Save setup','Your current editor will stay open.'];
@@ -173,10 +179,10 @@ function initialContent(m,key,r){
   choice('experience',experiences.map(([id,name])=>[id,name]),d.experience)+'</fieldset>'+
   checkbox('returning','Returning after a break',d.returning)+b('experience-skip','Skip for now','text-button');
  if(key==='familiarity')return layoutChooser(d);
- if(key==='goals')return title('What would you like your training to help you achieve?','Choose up to two goals, or just track and explore.')+D.setupGoals.map(([id,name])=>checkbox('selectedGoal',name,d.selectedGoals.includes(id),`value="${id}" ${!d.selectedGoals.includes(id)&&d.selectedGoals.length>=2&&id!=='explore'?'disabled':''}`)).join('')+(d.selectedGoals.includes('hypertrophy')?`<details><summary>Optional muscle focus</summary><p>Whole body is the default. Choose up to two areas if you have a particular focus.</p>${D.muscleFocuses.map(name=>checkbox('muscleFocus',name,d.muscleFocus.includes(name),`value="${name}" ${!d.muscleFocus.includes(name)&&d.muscleFocus.length>=2?'disabled':''}`)).join('')}<p class="sheet-note">Saved for your preferences. Focused exercise-library views will come later.</p></details>`:'')+b('goals-skip','Decide later','text-button');
+ if(key==='goals')return title('Your training goals','Choose up to two goals.')+D.setupGoals.map(([id,name])=>checkbox('selectedGoal',name,d.selectedGoals.includes(id),`value="${id}" ${!d.selectedGoals.includes(id)&&d.selectedGoals.length>=2&&id!=='explore'?'disabled':''}`)).join('')+(d.selectedGoals.includes('hypertrophy')?`<details><summary>Optional muscle focus</summary><p>Whole body is the default. Choose up to two areas if you have a particular focus.</p>${D.muscleFocuses.map(name=>checkbox('muscleFocus',name,d.muscleFocus.includes(name),`value="${name}" ${!d.muscleFocus.includes(name)&&d.muscleFocus.length>=2?'disabled':''}`)).join('')}<p class="sheet-note">Saved for your preferences. Focused exercise-library views will come later.</p></details>`:'')+b('goals-skip','Decide later','text-button');
  if(key==='dashboard'){
   const data=window.WorkoutStore?.getState?.()||{},structured=['template','weekly'].includes(d.structure),packs=beginnerPacks(d);
-  return title('How would you like to start your workouts?')+choice('structure',[...(host.getAppearance().axoEnabled!==false?[['axo','Browse workout help','Open Help Search after setup for a walkthrough of your first workout.']]:[]),['spontaneous','Start fresh','Choose exercises as I go.'],['template','Use saved workouts','Reuse a workout and adjust it.'],['weekly','Follow a weekly plan','Organise workouts around my week.'],['later','Decide later','Use a general workout launcher.']],d.structure)+(structured?'<h3>Choose a starting point</h3>'+choice('starterRoute',[['own','Use my own','Create or choose your workouts or plan.'],['beginner','Browse beginner starters','Ready-made foundations for learning the basics and building a routine.'],['later','Decide later']],d.starterRoute)+(d.starterRoute==='own'?(d.structure==='weekly'?select('planId','Your weekly plan',d.planId,[['','Create or choose later'],...(data.weekly_plans||[]).filter(p=>!p.archived).map(p=>[p.id,p.name])]):'<p>Your dashboard will open your saved-workout chooser. You can create a workout there if your library is empty.</p>'):d.starterRoute==='beginner'?'<h3>Beginner training foundations</h3><p>General starting programmes you can customise. Review the equipment and schedule before adding one.</p>'+choice('starterId',[['','Browse later'],...packs.map(p=>[p.id,p.name,`${p.goal} · ${p.level} · ${p.days.length} days/week · ${p.equipment}. ${p.description}`])],d.starterId)+'<p class="sheet-note">After Apply setup, we’ll open your selection for review. Nothing is added to your workouts automatically. Other programmes remain available in the library.</p>':''):'');
+  return title('How do you start your workouts?')+choice('structure',[...(host.getAppearance().axoEnabled!==false?[['axo','Browse workout help','Open Help Search after setup for a walkthrough of your first workout.']]:[]),['spontaneous','Start fresh','Choose exercises as I go.'],['template','Use saved workouts','Reuse a workout and adjust it.'],['weekly','Follow a weekly plan','Organise workouts around my week.'],['later','Decide later','Use a general workout launcher.']],d.structure)+(structured?'<h3>Choose a starting point</h3>'+choice('starterRoute',[['own','Use my own','Create or choose your workouts or plan.'],['beginner','Browse beginner starters','Ready-made foundations for learning the basics and building a routine.'],['later','Decide later']],d.starterRoute)+(d.starterRoute==='own'?(d.structure==='weekly'?select('planId','Your weekly plan',d.planId,[['','Create or choose later'],...(data.weekly_plans||[]).filter(p=>!p.archived).map(p=>[p.id,p.name])]):'<p>Your dashboard will open your saved-workout chooser. You can create a workout there if your library is empty.</p>'):d.starterRoute==='beginner'?'<h3>Beginner training foundations</h3><p>General starting programmes you can customise. Review the equipment and schedule before adding one.</p>'+choice('starterId',[['','Browse later'],...packs.map(p=>[p.id,p.name,`${p.goal} · ${p.level} · ${p.days.length} days/week · ${p.equipment}. ${p.description}`])],d.starterId)+'<p class="sheet-note">After Apply setup, we’ll open your selection for review. Nothing is added to your workouts automatically. Other programmes remain available in the library.</p>':''):'');
  }
  if(d.layoutEdition===1&&d.familiarity==='simple')return focusedReview(m);
  const rows=[['Profile',d.name+' · '+(d.units==='imperial'?'lb / miles':'kg / km'),'profile'],['Experience',(d.experience==='unspecified'?'Not specified':label(experiences,d.experience))+(d.returning?' · Returning after a break':''),'experience'],['Goals',d.selectedGoals.map(id=>D.setupGoals.find(g=>g[0]===id)?.[1]).join(' · ')||'Just track and explore','goals'],...(d.muscleFocus.length&&d.selectedGoals.includes('hypertrophy')?[['Muscle focus',d.muscleFocus.join(' · '),'goals']]:[]),['Layout',label(familiarities,d.familiarity),'familiarity'],['Start workouts',({axo:'Browse workout help',spontaneous:'Start fresh',template:'Use saved workouts',weekly:'Follow a weekly plan',later:'Decide later'})[d.structure],'dashboard']];
@@ -259,8 +265,10 @@ function startAccount(saved){
   for(const key of ['consent','returning','detailChosen','supportChosen','trackFood','trackMeasurements','quizOpen','quizReviewed'])if(typeof old[key]==='boolean')d[key]=old[key];
   if(typeof old.trackWeight==='boolean')d.trackWeight=old.trackWeight;
   for(const [key,values] of Object.entries({units:['metric','imperial'],scheme:['light','dark'],experience:['new','developing','experienced','unspecified'],familiarity:['simple','some','detailed'],support:['guided','occasional','minimal'],structure:['spontaneous','template','weekly','later','axo'],starterRoute:['own','beginner','later']}))if(values.includes(old[key]))d[key]=old[key];
+  if(old.scheme || old.appearance?.scheme)d.followSystemScheme=d.followSystemScheme && old.followSystemScheme===true;
   d.theme=setupTheme(old.theme||old.appearance?.theme||d.theme);
   if(['light','dark'].includes(old.appearance?.scheme))d.scheme=old.appearance.scheme;
+  if(d.followSystemScheme)d.scheme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   const oldExperience=new Map([['Just getting started','new'],['Some experience','developing'],['Experienced','experienced']]).get(old.experience);if(oldExperience)d.experience=oldExperience;
   if(old.experience==='returning'){d.returning=true;d.experience='unspecified';}
   for(const key of ['selectedGoals','muscleFocus','removedWidgets','quizAnswers'])if(Array.isArray(old[key]))d[key]=[...old[key]];
@@ -286,7 +294,9 @@ async function finishSetup(m,destination){
 function markup(m){
  if(m.guide)return guideMarkup();
  if(m.quickStart)return quickMarkup(m);
- const isQuiz=m.draft.quizOpen,key=isQuiz?'quiz':steps[m.step][0],ready=key==='ready',d=m.draft;
+ const isQuiz=m.draft.quizOpen,key=isQuiz?'quiz':steps[m.step][0],ready=key==='ready';
+ // Keep the setup surface Graphite while preserving the profile's chosen theme on save.
+ const d=m.applySetup?{...m.draft,theme:'graphite'}:m.draft;
  const quizIndex=Math.max(0,Math.min(quiz.length-1,d.quizIndex||0)),hasAnswer=Number.isInteger(d.quizAnswers?.[quizIndex]);
  const focusedReady=ready&&m.applySetup&&d.layoutEdition===1&&d.familiarity==='simple';
  const choosePlan=focusedReady&&!host.editorOpen?.()&&!window.WorkoutFocusWidgets.todayPlan(d.planId);
@@ -324,7 +334,7 @@ function handleAction(action,el){
  else if(kind==='next'){if(valid(m,steps[m.step][0]))move(m,d.familiarity==='simple'&&steps[m.step][0]==='familiarity'?'ready':m.step+1);}else if(kind==='back'){if(m.quickPath&&steps[m.step][0]==='dashboard'){m.quickStart=true;redraw();}else move(m,d.familiarity==='simple'&&steps[m.step][0]==='ready'?'familiarity':m.step-1);}else if(kind==='jump'){if(el.dataset.step!=='dashboard')delete m.quickPath;move(m,el.dataset.step);}
  else if(kind==='restart'&&!m.applySetup){Object.assign(m,create(),{returnTo:m.returnTo});redraw();}
  else if(kind==='theme'&&themes[el.dataset.value]){d.theme=el.dataset.value;redraw(`[data-action="${action}"][data-value="${d.theme}"]`);}
- else if(kind==='scheme'&&['light','dark'].includes(el.dataset.value)){d.scheme=el.dataset.value;redraw(`[data-action="${action}"][data-value="${d.scheme}"]`);}
+ else if(kind==='scheme'&&['light','dark'].includes(el.dataset.value)){d.followSystemScheme=false;d.scheme=el.dataset.value;redraw(`[data-action="${action}"][data-value="${d.scheme}"]`);}
  else if(kind==='quiz-toggle'){m.quizReturnScroll=document.querySelector('.setup-v2 .onboarding-content')?.scrollTop||0;d.quizOpen=true;redraw();}
  else if(kind==='quiz-next'){const i=d.quizIndex||0;if(i<quiz.length-1&&Number.isInteger(d.quizAnswers[i])){d.quizIndex=i+1;redraw();}}
  else if(kind==='quiz-back'){if((d.quizIndex||0)>0){d.quizIndex--;redraw();}else returnFromQuiz(m);}
@@ -334,12 +344,22 @@ function handleAction(action,el){
  else if(kind==='quiz-skip')returnFromQuiz(m);
  else if(kind==='defaults'){d.overrides={};redraw();}else if(kind==='tour'&&!m.applySetup)startTour(m);return true;
 }
-function init(context){host=context;document.addEventListener('change',e=>{const el=e.target,m=host.getModal();if(el.hasAttribute('data-setup-start')&&m?.section==='setup-launcher')m.previewStart=Number(el.value);if(m?.previewVersion!==2||m.guide||m.saving)return;if(el.hasAttribute('data-setup-screen')&&!m.applySetup)return move(m,el.value);const d=m.draft,field=el.dataset.setupField,key=field==='layoutAnswer'?'familiarity':field;if(el.dataset.setupTool){d.overrides[el.dataset.setupTool]=el.checked;redraw(`[data-setup-tool="${el.dataset.setupTool}"]`);document.querySelector('.setup-defaults').open=true;document.querySelector(`[data-setup-tool="${el.dataset.setupTool}"]`)?.focus({preventScroll:true});return;}if(!key)return;
+function followSystemScheme(event){
+ const m=host.getModal();
+ if(!m?.applySetup||!m.draft?.followSystemScheme||m.saving)return;
+ m.draft.scheme=event.matches?'dark':'light';
+ const panel=document.querySelector('.setup-v2');
+ panel?.setAttribute('style',style({...m.draft,theme:'graphite'}));
+ const scheme=panel?.querySelector('[data-setup-field=scheme]');
+ if(scheme)scheme.value=m.draft.scheme;
+ persist(m);
+}
+function init(context){host=context;window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',followSystemScheme);document.addEventListener('change',e=>{const el=e.target,m=host.getModal();if(el.hasAttribute('data-setup-start')&&m?.section==='setup-launcher')m.previewStart=Number(el.value);if(m?.previewVersion!==2||m.guide||m.saving)return;if(el.hasAttribute('data-setup-screen')&&!m.applySetup)return move(m,el.value);const d=m.draft,field=el.dataset.setupField,key=field==='layoutAnswer'?'familiarity':field;if(el.dataset.setupTool){d.overrides[el.dataset.setupTool]=el.checked;redraw(`[data-setup-tool="${el.dataset.setupTool}"]`);document.querySelector('.setup-defaults').open=true;document.querySelector(`[data-setup-tool="${el.dataset.setupTool}"]`)?.focus({preventScroll:true});return;}if(!key)return;
  if(key==='selectedGoal'){d.selectedGoals=el.checked?(el.value==='explore'?['explore']:[...new Set([...d.selectedGoals.filter(g=>g!=='explore'),el.value])].slice(0,2)):d.selectedGoals.filter(g=>g!==el.value);if(!d.selectedGoals.includes('hypertrophy'))d.muscleFocus=[];redraw();}
  else if(key==='muscleFocus'){d.muscleFocus=el.checked?[...new Set([...d.muscleFocus,el.value])].slice(0,2):d.muscleFocus.filter(v=>v!==el.value);redraw('[data-setup-field=muscleFocus]');}
  else if(key==='previewWidget'){d.removedWidgets=[...new Set([...d.removedWidgets,el.value])];redraw();}
  else if(key==='foodChoice'){d.trackFood=el.value==='yes';redraw();}
- else if(['starterRoute','starterId','theme','scheme'].includes(key)){d[key]=el.value;redraw();}
+ else if(['starterRoute','starterId','theme','scheme'].includes(key)){if(key==='scheme')d.followSystemScheme=false;d[key]=el.value;redraw();}
  else if(key.startsWith('quiz-')){d.quizAnswers[Number(key.slice(5))]=Number(el.value);d.quizReviewed=false;redraw(`[data-setup-field="${key}"][value="${el.value}"]`);}
  else if(['primary','secondary','structure','weeklyTarget','planId','templateId','recipeId'].includes(key)){d[key]=el.value;if(d.secondary===d.primary)d.secondary='';redraw(`[data-setup-field="${key}"]`);}
  else if(['trackWeight','trackFood','trackCheckin','trackMeasurements','returning'].includes(key)){d[key]=el.checked;redraw(`[data-setup-field="${key}"]`);}

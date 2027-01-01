@@ -15490,6 +15490,16 @@
         "static/setup-preview.js"
       ]
     },
+    "setup-layout-card": {
+      "definitions": [
+        "static/onboarding.css"
+      ],
+      "owner": "ui.help",
+      "references": [
+        "static/onboarding.css",
+        "static/setup-preview.js"
+      ]
+    },
     "setup-layout-edit": {
       "definitions": [
         "static/onboarding.css"
@@ -19665,7 +19675,7 @@
       ]
     },
     "ui.help": {
-      "classCount": 53,
+      "classCount": 54,
       "classes": [],
       "consumers": [
         "static/accounts.css",
@@ -21001,6 +21011,9 @@
     ],
     "--set-type-color": [
       "static/style.css"
+    ],
+    "--setup-card": [
+      "static/onboarding.css"
     ],
     "--sheet-max-height": [
       "static/style.css"

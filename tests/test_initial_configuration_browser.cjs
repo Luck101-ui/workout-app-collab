@@ -23,15 +23,26 @@ for(const width of [320,390]){
  await p.setViewportSize({width,height:844});
  const bounds=await layoutOptions.evaluateAll(labels=>labels.map(label=>label.getBoundingClientRect().top));
  assert.equal(bounds.length,3);
- assert.equal(new Set(bounds).size,1);
+ assert.equal(new Set(bounds).size,3);
 }
-assert.deepEqual(await p.locator('.setup-layout-preview dt').allTextContents(),['Home screen','During a workout']);
+const progress=p.getByRole('progressbar',{name:'Setup progress'});
+assert.equal(await progress.locator('i').count(),6);
+assert.equal(await progress.evaluate(el=>getComputedStyle(el).gap),'3px');
+const details=name=>p.locator('summary[aria-label="Details for '+name+'"]');
+const visiblePreview=p.locator('details[open] > .setup-layout-preview');
+assert.equal(await visiblePreview.count(),0);
+await details('Complete').click();
+assert(await field('familiarity','detailed').isChecked());
+assert.match(await visiblePreview.innerText(),/2 reps in reserve/);
+await details('Full control').click();
+assert.equal(await visiblePreview.count(),1);
+assert.match(await visiblePreview.innerText(),/programming blocks, muscle mapping and advanced analytics/);
 await field('familiarity','detailed').focus();
 await p.keyboard.press('ArrowLeft');
 assert(await field('familiarity','some').isChecked());
-assert.match(await p.locator('.setup-layout-preview dd').last().innerText(),/effort.*drop sets/i);
 await p.keyboard.press('ArrowRight');
-assert(await field('familiarity','detailed').isChecked());assert.match(await p.locator('.setup-layout-preview').innerText(),/programming blocks, muscle mapping and advanced analytics/);await p.screenshot({path:dir+'/layout.png'});await p.getByText('Help me choose a layout',{exact:true}).click();await field('layoutAnswer','some').check();assert(await field('familiarity','some').isChecked());assert.match(await p.locator('.setup-layout-preview').innerText(),/templates, weekly plans and progress charts/);await p.locator('[data-action=onboarding-v2-quiz-toggle]').click();for(let i=0;i<10;i++){await field('quiz-'+i,'3').check();await p.locator(`[data-action=onboarding-v2-${i===9?'quiz-review':'quiz-next'}]`).click();}await p.getByRole('button',{name:'Keep my choice',exact:true}).click();assert(await field('familiarity','some').isChecked());
+assert(await field('familiarity','detailed').isChecked());
+await p.screenshot({path:dir+'/layout.png'});await p.getByText('Help me choose a layout',{exact:true}).click();await field('layoutAnswer','some').check();assert(await field('familiarity','some').isChecked());await p.locator('[data-action=onboarding-v2-quiz-toggle]').click();for(let i=0;i<10;i++){await field('quiz-'+i,'3').check();await p.locator(`[data-action=onboarding-v2-${i===9?'quiz-review':'quiz-next'}]`).click();}await p.getByRole('button',{name:'Keep my choice',exact:true}).click();assert(await field('familiarity','some').isChecked());
 await next();await field('selectedGoal','strength').check();await field('selectedGoal','hypertrophy').check();assert(await field('selectedGoal','health').isDisabled());await p.getByText('Optional muscle focus',{exact:true}).click();await field('muscleFocus','Glutes').check();await field('muscleFocus','Back').check();assert(await field('muscleFocus','Arms').isDisabled());await next();
 await field('structure','weekly').check();await field('starterRoute','beginner').check();assert(await p.getByText('Beginner training foundations',{exact:true}).isVisible());assert.equal(await field('starterId').count(),3);await field('starterRoute','own').check();await next();await p.getByText('Optional extras',{exact:true}).click();await field('trackFood').check();await p.locator('[data-setup-step=ready]').waitFor();console.log('Review reached');assert.equal(await field('support').inputValue(),'minimal');assert(await field('previewWidget','training-week').isChecked());assert(await field('previewWidget','macros').isChecked());
 await p.getByText('Customise tools',{exact:true}).click();assert(await p.getByRole('switch',{name:'Perceived exertion (RPE)',exact:true}).isChecked());assert.equal(await p.getByRole('switch',{name:'Muscle Visualizer',exact:true}).isChecked(),false);await p.getByRole('switch',{name:'Perceived exertion (RPE)',exact:true}).uncheck();await p.getByText('Edit dashboard cards',{exact:true}).click();await field('previewWidget','muscle-volume-bars').click();assert.equal(await field('previewWidget','muscle-volume-bars').count(),0);
@@ -44,8 +55,10 @@ if(!native)await ctx.setOffline(true);await p.reload();await p.waitForFunction((
 await p.evaluate(()=>WorkoutSetupPreview.startAccount(null));await field('name').fill('Draft name');await next();await field('experience','new').check();await next();await field('familiarity','detailed').check();const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('workout.alpha.setup-draft')));assert.equal(saved.stepKey,'familiarity');await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await p.evaluate(d=>WorkoutSetupPreview.startAccount(d),saved);assert(await field('familiarity','detailed').isChecked());await field('familiarity','simple').check();await p.getByText('Help me choose a layout',{exact:true}).click();await p.locator('[data-action=onboarding-v2-quiz-toggle]').click();const correct=[0,1,2,1,0,2,1,0,2,1];for(let i=0;i<10;i++){await field('quiz-'+i,String(correct[i])).check();await p.locator(`[data-action=onboarding-v2-${i===9?'quiz-review':'quiz-next'}]`).click();}await p.getByRole('button',{name:'Use this suggestion',exact:true}).click();assert(await field('familiarity','detailed').isChecked());
 // Switch a resumed draft to Focused and take the short path through review.
 await field('familiarity','simple').check();
-assert.equal(await field('support').count(),0);assert.equal(await p.locator('.setup-stage').innerText(),'Setup · 3 of 4');
-assert.match(await p.locator('.setup-layout-preview').innerText(),/Today/);
+assert.equal(await field('support').count(),0);assert.equal(await progress.getAttribute('aria-valuetext'),'Step 3 of 4');
+assert.equal(await progress.locator('i[data-filled=true]').count(),3);
+await details('Focused').click();
+assert.match(await visiblePreview.innerText(),/Today/);
 await next();
 await p.locator('[data-setup-step=ready]').waitFor();
 await p.screenshot({path:dir+'/focused-review.png'});
@@ -147,6 +160,19 @@ for(const [structure,button] of [['weekly','Save setup & preview plan'],['templa
  const expected=structure==='weekly'?pack.name:pack.days[0].name;
  await p.getByRole('dialog').getByRole('heading',{name:expected,exact:true}).first().waitFor();
  assert.deepEqual(await counts(),beforeStarters);
+}
+// Graphite is scoped to the menu. A system scheme change should keep the current input and draft.
+await p.evaluate(()=>{
+ const settings=JSON.parse(localStorage.getItem('workout.settings')||'{}');
+ localStorage.setItem('workout.settings',JSON.stringify({...settings,scheme:'system',theme:'midnight'}));
+ WorkoutSetupPreview.startAccount(null);
+});
+await field('name').fill('Graphite draft');
+for(const [scheme,background] of [['light','rgb(245, 245, 245)'],['dark','rgb(32, 32, 32)']]){
+ await p.emulateMedia({colorScheme:scheme});
+ await p.waitForFunction(color=>getComputedStyle(document.querySelector('[data-setup-theme="graphite"]')).backgroundColor===color,background);
+ assert.equal(await field('name').inputValue(),'Graphite draft');
+ assert.equal(await p.evaluate(()=>WorkoutPreferences.get().theme),'midnight');
 }
 assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,native,evidence:dir,checks:'single flow, quiz keep choice, goals/focus caps, starters, tool override, removal, responsive geometry, apply, record preservation, offline, draft resume'}));
 }finally{clearTimeout(timeout);if(browser)await browser.close();server.kill();}})().catch(e=>{console.error(e);process.exitCode=1;});
