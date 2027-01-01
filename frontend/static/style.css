@@ -2002,3 +2002,15 @@ label.settings-feature-row>span:not(.core-switch){flex:1;min-width:0}
 label.settings-feature-row>.icon{color:var(--blue);width:1.25em;height:1.25em;zoom:1}
 .settings-page .field:has(select[data-template-display]),.settings-page .tracking-settings .field:has(select){display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;text-align:start}
 .settings-page .field:has(select[data-template-display]) select,.settings-page .tracking-settings .field select{width:auto;max-width:100%;text-align:end;margin-inline-start:auto}
+
+/* Navigation and template choices share a single baseline and a native picker. */
+.settings-choice{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:0 .6rem;min-height:48px;padding:2px 0;text-align:start}
+.settings-choice>label{min-width:0;line-height:1.3}
+.settings-choice>select{flex:0 1 auto;width:auto;max-width:100%;min-height:44px;margin:0 0 0 auto;padding:4px 3px;field-sizing:content;text-align:end;font:inherit;color:var(--blue);background-color:transparent;border:0}
+.settings-choice+.settings-choice,.settings-sort-row+.settings-sort-row{border-top:1px solid var(--popup-divider)}
+.settings-order-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 14px 3px;min-height:44px}
+.settings-page .settings-order-heading h3.appearance-heading{margin:0}
+.settings-order-heading button{flex:none;min-height:44px}
+.settings-sort-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 .4rem;min-height:50px;padding:3px 0}
+.settings-sort-row>span{flex:1 1 min-content;min-width:min(100%,6em);line-height:1.3;overflow-wrap:break-word}
+.settings-sort-row>.reorder-controls{margin-inline-start:auto;gap:0}

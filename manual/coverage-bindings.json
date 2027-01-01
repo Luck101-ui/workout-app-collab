@@ -448,5 +448,10 @@
     "entry": "action.groups-find-friends",
     "disposition": "shared",
     "reason": "Switch between shared Social and earlier device connections."
+  },
+  "attribute.orderKind": {
+    "entry": "action.settings-order-edit",
+    "disposition": "shared",
+    "reason": "The same reorder control changes the editing state of the named list."
   }
 }

@@ -3,7 +3,7 @@ id: "setting.previews"
 title: "Template exercise previews"
 category: "Appearance"
 help: true
-location: "Settings → Navigation & layout"
+location: "Settings → Templates"
 ---
 # Template exercise previews
 

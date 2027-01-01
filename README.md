@@ -1,5 +1,7 @@
 # Workout App
 
+Use **Settings → Navigation & layout** for launch choices, tab order and Training views. Open **Settings → Templates** to reorder Weekly plans and My Templates, choose how each opens, or change exercise previews.
+
 Dashboard and Profile show one card per widget. Previously paired widgets keep their saved order, sizes and settings.
 
 An offline-first workout logger. Start with a disposable browser profile, or run the packaged interface in Xcode. The two clients share screens and use different storage adapters.

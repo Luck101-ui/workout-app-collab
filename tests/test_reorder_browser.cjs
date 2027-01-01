@@ -35,7 +35,7 @@ const {chromium}=require('playwright');
   await setPrefs({coreDashboard:true,templates:true,coreAnalytics:true,anatomy:true,programming:false,hiddenWorkspaces:[],workspaceStart:'dashboard',workspaceOrder:['templates','programming','core-analytics','advanced-analytics','anatomy','dashboard','discover']});
   const normalized=rows=>rows.map(ex=>({...ex,muscle_attribution:ex.muscle_attribution??null,sets:ex.sets.map(s=>({...s,muscle_attribution:s.muscle_attribution??null}))}));
   const records=()=>p.evaluate(()=>JSON.stringify(['sessions','templates','exercises','plans','weekly_plans'].map(k=>WorkoutStore.getState()[k]))),before=await records();
-  await settings('layout');await list('workspace').scrollIntoViewIfNeeded();assert.deepEqual(await order('workspace'),['templates','core-analytics','anatomy','dashboard']);
+  await settings('layout');await p.getByRole('button',{name:'Reorder training views'}).click();await list('workspace').scrollIntoViewIfNeeded();assert.deepEqual(await order('workspace'),['templates','core-analytics','anatomy','dashboard']);
   await drag('workspace','dashboard','templates',false,true);assert.deepEqual(await order('workspace'),['dashboard','templates','core-analytics','anatomy']);assert.equal(await p.evaluate(()=>WorkoutPlanningUI.getView()),'dashboard');assert.equal((await prefs()).workspaceOrder[1],'programming');assert.equal((await prefs()).workspaceOrder[3],'advanced-analytics');
   await p.screenshot({path:out+'/training-views.png'});
   const saved=(await prefs()).workspaceOrder;
@@ -57,14 +57,17 @@ const {chromium}=require('playwright');
   // Row body still chooses a view after dragging.
   await p.locator('.training-view-option[data-view=templates]').click();assert.equal(await p.evaluate(()=>WorkoutPlanningUI.getView()),'templates');
   await p.evaluate(()=>WorkoutPlanningUI.setView('dashboard'));
-  await settings('layout');
+  await settings('layout');await p.getByRole('button',{name:'Reorder training views'}).click();
   let ids=await order('bottom');await keyboard('bottom',ids.at(-1),['Home']);assert.deepEqual(await order('bottom'),[ids.at(-1),...ids.slice(0,-1)]);
   await p.locator('[data-action=settings-bottom-reset]').click();assert.equal((await prefs()).bottomTabOrder,null);
   ids=await order('workspace');await keyboard('workspace',ids.at(-1),['Home']);assert.deepEqual(await order('workspace'),[ids.at(-1),...ids.slice(0,-1)]);
-  await p.locator('.interface-sections>summary').click();ids=await order('sections');await keyboard('sections',ids.at(-1),['Home']);assert.deepEqual((await prefs()).order,[ids.at(-1),...ids.slice(0,-1)]);
+
   // All controls fit narrow phones, enlarged text, and both colour schemes.
   for(const scheme of ['dark','light'])for(const width of [320,390,430]){await p.setViewportSize({width,height:844});await p.evaluate(scheme=>WorkoutAppearance.apply({...WorkoutPreferences.get(),textSize:120,scheme}),scheme);assert(await p.locator('.sheet-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1),`settings overflow ${width}/${scheme}`);assert(await p.locator('[data-reorder-handle]').evaluateAll(es=>es.every(e=>e.getBoundingClientRect().height>=44)));}
   await p.screenshot({path:out+'/settings-320.png'});await p.setViewportSize({width:390,height:844});await leaveSettings();
+  await settings('feature-templates');await p.getByRole('button',{name:'Reorder page sections'}).click();
+  ids=await order('sections');await keyboard('sections',ids.at(-1),['Home']);
+  assert.deepEqual((await prefs()).order,[ids.at(-1),...ids.slice(0,-1)]);await leaveSettings();
   await settings('feature-anatomy');ids=await order('anatomy');await keyboard('anatomy',ids.at(-1),['Home']);assert.deepEqual((await prefs()).anatomyViewOrder,[ids.at(-1),...ids.slice(0,-1)]);await leaveSettings();
   // Dashboard remains preset-specific, and Basic/Advanced widget order is independent.
   await setPrefs({dashboard:{version:1,modules:['start-workout','training-week','template-chooser'],days:7}});
@@ -97,7 +100,7 @@ const {chromium}=require('playwright');
   await p.locator('[data-action=minimize-editor]').click();await p.evaluate(()=>WorkoutPlanningUI.setView('templates'));await p.locator('[data-action=template-options][data-id=order-template]').click();await p.locator('[data-action=edit-template]').click();
   const templateBefore=await p.evaluate(()=>WorkoutStore.getState().templates.find(s=>s.id==='order-template').exercises);await startExerciseReorder();await keyboard('exercises','order-ex-2',['Home']);await p.locator('[data-action=save-editor]').click();assert.deepEqual(normalized(await p.evaluate(()=>WorkoutStore.getState().templates.find(s=>s.id==='order-template').exercises)),normalized([templateBefore[2],templateBefore[0],templateBefore[1]]));
   await p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);const savedPrefs=await prefs();await context.setOffline(true);await p.reload();await ready();assert.deepEqual((await prefs()).workspaceOrder,savedPrefs.workspaceOrder);assert.deepEqual((await prefs()).dashboard,savedPrefs.dashboard);
-  await settings('layout');ids=await order('workspace');await keyboard('workspace',ids.at(-1),['Home']);const offlineOrder=(await prefs()).workspaceOrder;await p.reload();await ready();assert.deepEqual((await prefs()).workspaceOrder,offlineOrder);
+  await settings('layout');await p.getByRole('button',{name:'Reorder training views'}).click();ids=await order('workspace');await keyboard('workspace',ids.at(-1),['Home']);const offlineOrder=(await prefs()).workspaceOrder;await p.reload();await ready();assert.deepEqual((await prefs()).workspaceOrder,offlineOrder);
   assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,evidence:out,checks:'touch/mouse/keyboard; sparse hidden positions; drop/tap/Escape/stale cancellation; focus; navigation; all active ordering surfaces; mobile/light/dark/large text; autoscroll; offline persistence; preserved workout/template data and superset membership'}));
  }catch(e){await p?.screenshot({path:out+'/failure.png'}).catch(()=>{});console.error('Evidence: '+out);throw e;}finally{await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1});

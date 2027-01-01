@@ -2,7 +2,7 @@
    Navigation is explicit and waits for local saves; personal storage is untouched. */
 (()=>{
 'use strict';
-const REVISION='20270101-settings-readability-5';
+const REVISION='20270101-navigation-layout-3';
 const CHECK_INTERVAL=60000;
 let registrationPromise=null,maintaining=null,checking=null,lastCheck=-Infinity,listening=false;
 let readyVersion=null,hasVerifiedRelease=false,requestSequence=0,verifiedSequence=0,applying=false;

@@ -8571,7 +8571,6 @@
       ],
       "owner": "ui.page",
       "references": [
-        "static/app.js",
         "static/style.css"
       ]
     },
@@ -15087,6 +15086,16 @@
         "static/themes.css"
       ]
     },
+    "settings-choice": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "settings-feature-detail": {
       "definitions": [
         "static/style.css"
@@ -15197,6 +15206,16 @@
         "static/style.css"
       ]
     },
+    "settings-order-heading": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
+      ]
+    },
     "settings-page": {
       "definitions": [
         "static/groups.css",
@@ -15239,7 +15258,6 @@
       ],
       "owner": "ui.field",
       "references": [
-        "static/app.js",
         "static/style.css"
       ]
     },
@@ -15269,6 +15287,16 @@
         "static/sharing.js",
         "static/style.css",
         "static/themes.css"
+      ]
+    },
+    "settings-sort-row": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/app.js",
+        "static/style.css"
       ]
     },
     "setup-adjustment": {
@@ -19594,9 +19622,10 @@
       ]
     },
     "ui.field": {
-      "classCount": 30,
+      "classCount": 33,
       "classes": [
         "size-control",
+        "settings-choice",
         "field",
         "search",
         "filters",
@@ -19699,6 +19728,7 @@
         "tests/test_search_keyboard_browser.cjs",
         "tests/test_chat_keyboard_browser.cjs",
         "tests/test_settings_size_browser.cjs",
+        "tests/test_navigation_settings_rows_browser.cjs",
         "tests/test_settings_switches_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs",
