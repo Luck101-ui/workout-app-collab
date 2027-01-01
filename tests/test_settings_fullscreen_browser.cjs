@@ -44,12 +44,12 @@ const {chromium,webkit}=require('playwright');
    await p.evaluate(({theme,scheme})=>WorkoutAppearance.apply({...WorkoutPreferences.get(),theme,scheme,textSize:120}),{theme,scheme});await modal.locator('[data-section=defaults]').click();await checkSheet(theme+' '+scheme);await modal.locator('[data-action=settings-back]').click();
   }
   await p.evaluate(()=>WorkoutAppearance.apply({...WorkoutPreferences.get(),theme:'graphite',scheme:'dark',textSize:100}));
-  for(const subsection of ['style','type','app-icon','accessibility']){
-   await modal.locator('[data-section=display]').click();
-   await modal.locator('[data-section="'+subsection+'"]').click();await checkSheet(subsection);
-   await modal.getByRole('button',{name:'Back to Appearance'}).click();
-   assert.equal(await sheet.getAttribute('aria-label'),'Appearance');await modal.locator('[data-action=settings-back]').click();
-  }
+  await modal.locator('[data-section=display]').click();
+  for(const id of ['style','type','app-icon'])await modal.locator('#settings-group-'+id).scrollIntoViewIfNeeded();
+  await checkSheet('expanded Appearance');
+  await modal.locator('[data-section=themes]').click();
+  await modal.getByRole('button',{name:'Back to Appearance'}).click();
+  await modal.locator('[data-action=settings-back]').click();
   await modal.locator('#settings-search').fill('RIR');await modal.locator('[data-section=tracking]').click();
   assert.match(await modal.locator('.settings-match').innerText(),/RIR/);
   await modal.locator('[data-action=settings-back]').click();assert.equal(await modal.locator('#settings-search').inputValue(),'RIR');

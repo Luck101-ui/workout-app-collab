@@ -7,16 +7,16 @@ location: "Settings → Appearance"
 ---
 # Appearance
 
-Choose Visual style, Typography, App icon or Accessibility to open its settings.
+Scroll through Visual style, Typography and App icon. Each card has its own reset.
 
 ## Theme choices
-Manage opens theme previews. Typewriter uses its own font, light appearance and black accent. Axo uses a mauve accent and is the only theme that can show Axo flourishes. Your saved choices are retained for themes that support them.
+Manage themes opens theme previews. Typewriter uses its own font, light appearance and black accent. Axo uses a mauve accent and is the only theme that can show Axo flourishes. Your saved choices are retained for themes that support them.
 
 ## Visual flourishes
 Choose High to show illustrations you place yourself. Minimal and High use axolotl default avatars; chosen pictures remain unchanged.
 
 ## Accessibility
-Text size, increased contrast and reduced motion are grouped in Accessibility.
+Text size, increased contrast and reduced motion are in Settings → Accessibility.
 
 ## Interface
-Spacing, previews, equipment summaries, bottom-tab order, Training views and template sections are grouped in Navigation & layout.
+Navigation & layout contains spacing, equipment summaries, bottom-tab order and Training views. Templates contains card previews and page sections.

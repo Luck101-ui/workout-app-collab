@@ -34,15 +34,38 @@ const {chromium} = require('playwright');
     const go=id=>sheet.locator('[data-section="'+id+'"]').filter({visible:true}).click();
     const back=()=>sheet.locator('[data-action=settings-back]').click();
     const prefs=()=>page.evaluate(()=>WorkoutPreferences.get());
-    await go('layout');
     const inline=async(field)=>{
-      const select=sheet.locator('select[data-setting="'+field+'"]');
+      const select=sheet.locator(field==='guidance'?'[data-guide-choice]':'select[data-setting="'+field+'"]');
       const layout=await select.evaluate(el=>{
         const row=el.closest('.settings-choice'),label=row.querySelector('label').getBoundingClientRect(),box=el.getBoundingClientRect();
         return {height:row.getBoundingClientRect().height,center:Math.abs(label.y+label.height/2-box.y-box.height/2),gap:box.x-label.right};
       });
       assert(layout.height<=54&&layout.center<3&&layout.gap>=5,field+' '+JSON.stringify(layout));
     };
+    await go('defaults');await inline('guidance');
+    await page.setViewportSize({width:320,height:844});
+    await page.evaluate(()=>WorkoutAppearance.apply({...WorkoutPreferences.get(),textSize:150}));
+    assert(await sheet.locator('.sheet-content').evaluate(el=>el.scrollWidth<=el.clientWidth));
+    const detail=sheet.getByRole('group',{name:'App detail'});
+    assert.equal(await detail.evaluate(el=>getComputedStyle(el).flexDirection),'column');
+    await page.setViewportSize({width:390,height:844});
+    await page.evaluate(()=>WorkoutAppearance.apply(WorkoutPreferences.get()));
+    assert.equal(await detail.evaluate(el=>getComputedStyle(el).flexDirection),'row');
+    await back();await go('tracking');
+    for(const field of ['unitSystem','effortEntry','effortScale'])await inline(field);
+    await back();await go('display');
+    for(const field of ['theme','scheme','flourishLevel','font'])await inline(field);
+    assert.equal(await sheet.locator('[data-section=accessibility]').count(),0);
+    if(process.env.QA_OUT){
+      fs.mkdirSync(process.env.QA_OUT,{recursive:true});
+      await page.screenshot({path:path.join(process.env.QA_OUT,'appearance.png')});
+    }
+    await back();
+    await sheet.getByRole('searchbox').fill('typography');
+    await go('type');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'settings-group-type');
+    await back();await sheet.getByRole('searchbox').fill('');
+    await go('layout');
     for(const field of ['startTab','resumeLayout','workspaceStart'])await inline(field);
     assert.equal(await sheet.locator('[data-template-display],[data-setting=previews],[data-reorder-list=sections]').count(),0);
     assert.equal(await sheet.locator('[data-workspace-key] [data-reorder-handle]').count(),0);

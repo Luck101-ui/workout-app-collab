@@ -163,6 +163,8 @@
   "appearance-preview-label": "ui.appearance",
   "appearance-preview-meta": "ui.appearance",
   "appearance-preview-title": "ui.appearance",
+  "appearance-card-actions": "ui.field",
+  "appearance-settings-card": "ui.field",
   "appearance-row": "ui.appearance",
   "appearance-section-filter": "ui.appearance",
   "appearance-section-filters": "ui.appearance",
