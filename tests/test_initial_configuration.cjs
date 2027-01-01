@@ -39,3 +39,11 @@ test('settings application is atomic and preserves unrelated data',()=>{
 });
 
 test('reviewed cards restore only those archives so the saved layout matches its preview',()=>{const d=draft({familiarity:'some',selectedGoals:['hypertrophy']});const a=A.prepare(A.plan(d,Q.recommendation(d)),{analyticsArchive:{'muscle-volume-bars':true,'conditioning':true}});assert(a.settings.dashboard.modules.includes('muscle-volume-bars'));assert(!a.settings.analyticsArchive['muscle-volume-bars']);assert(a.settings.analyticsArchive.conditioning);});
+
+test('reapplying setup releases its old grey accent and keeps a personal colour',()=>{
+ const d=draft({}),plan=A.plan(d,Q.recommendation(d));
+ for(const [accent,expected] of [['#8e9eaa',undefined],['#a248cb','#a248cb']]){
+  const {settings}=A.prepare(plan,{accent});
+  assert.equal(settings.accent,expected);
+ }
+});

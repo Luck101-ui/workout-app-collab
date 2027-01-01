@@ -1002,3 +1002,9 @@ Sending from anywhere in an Axo Pro conversation scrolls to the loading line. Th
 Private web core, manual and worker use `20261231-axo-follow-2`, with optional viewer `20261230-retire-context-viewer-1`. This frontend change is compatible with the existing web schema 8, native storage, APIs and offline queues. The previous private web release was v433. The separate hosted PostgreSQL checkpoint uses v434.
 
 Phone-sized Chrome reproduced the send regression on v433. The web suite, UI checks and composer, keyboard and conversation drawer regressions passed on this release. A disposable upgrade from v433 retained the Axo draft and active workout and replayed a queued edit. Source tag v435 precedes private web publication. The owner operations guide records deployment and backup verification. Physical iPhone confirmation is pending.
+
+## v436 · 1 January 2027 · Default blue during setup
+
+Setup uses the same accent as the app from the first screen through Save. The old automatic grey-blue accent falls back to the app’s default blue when running setup. Other personal accents carry through. The page layout remains the v432 design.
+
+Private core, manual and worker use `20270101-setup-blue-1`. Optional viewer `20261230-retire-context-viewer-1`, web schema 8, native storage and API contracts remain compatible. The web suite, UI checks, appearance tests and phone-sized onboarding regression passed. Disposable profiles verified the button fill, the previous grey accent and a custom colour across light and dark modes. A disposable v435 upgrade preserved an active set and chat draft and replayed its queued edit. Source tag v436 precedes private web publication. See the owner operations guide for backup and deployment verification. Physical iPhone verification is pending.

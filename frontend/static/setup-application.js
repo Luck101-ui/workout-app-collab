@@ -90,6 +90,11 @@ function validate(p){
  if(p?.version!==2)throw Error('This setup version is not supported.');
  return plan({...p,dashboardMode:p.dashboardMode},{...p,...p.tools,dashboard:{modules:p.modules}},p.learning||[]);
 }
+// The former setup flow wrote this swatch even when no accent had been chosen.
+// An absent accent inherits the app palette on this device.
+function setupAccent(accent){
+ return accent==='#8e9eaa'?undefined:accent;
+}
 function prepare(raw,current={},profile={}){
  const p=validate(raw),D=window.WorkoutDashboard;
  const analyticsArchive={...current.analyticsArchive};
@@ -101,7 +106,7 @@ function prepare(raw,current={},profile={}){
  const modules=p.dashboardMode==='keep'?existing.modules:p.dashboardMode==='replace'?suggested:[...new Set([...existing.modules,...suggested])];
  const layouts=D.widgetLayouts(current.analyticsWidgets);
  if(p.dashboardMode!=='keep')for(const source of ['basic','advanced'])layouts[source]=[...new Set([...layouts[source],...suggested.filter(id=>D.widgetSource(id)===source)])];
- const settings={...current,...(p.layoutEdition===1?{...levelDefaults(p.familiarity),layoutEdition:1,startTab:'start',guidance:p.support,guideDismissed:false}:{}),appComplexity:p.familiarity,...p.tools,advancedSetMeasures:p.tools.executionEnabled,tempoEnabled:p.tools.executionEnabled,...(p.dashboardChoice?{startTab:'start'}:{}),theme:p.theme,scheme:p.scheme,accent:p.theme==='axo'?'#a97ca6':'#8e9eaa',flourishLevel:p.flourishLevel,unitSystem:p.unitSystem,templates:p.layoutEdition!==1||p.familiarity!=='simple',coreDashboard:true,navigationVersion:2,workspaceStart:'dashboard',hiddenWorkspaces:(current.hiddenWorkspaces||[]).filter(k=>k!=='dashboard'),dashboard:{...existing,modules},analyticsArchive,analyticsWidgets:layouts,introSetup:{...p,dismissed:false,appliedAt:new Date().toISOString()}};
+ const settings={...current,...(p.layoutEdition===1?{...levelDefaults(p.familiarity),layoutEdition:1,startTab:'start',guidance:p.support,guideDismissed:false}:{}),appComplexity:p.familiarity,...p.tools,advancedSetMeasures:p.tools.executionEnabled,tempoEnabled:p.tools.executionEnabled,...(p.dashboardChoice?{startTab:'start'}:{}),theme:p.theme,scheme:p.scheme,accent:setupAccent(current.accent),flourishLevel:p.flourishLevel,unitSystem:p.unitSystem,templates:p.layoutEdition!==1||p.familiarity!=='simple',coreDashboard:true,navigationVersion:2,workspaceStart:'dashboard',hiddenWorkspaces:(current.hiddenWorkspaces||[]).filter(k=>k!=='dashboard'),dashboard:{...existing,modules},analyticsArchive,analyticsWidgets:layouts,introSetup:{...p,dismissed:false,appliedAt:new Date().toISOString()}};
  // The analytics switch has a legacy storage key which its consumers still read.
  delete settings.advancedAnalytics;
  if(p.configuration){const config=D.needsConfiguration(p.configuration);if(p.configuration.setupModel===3){config.modules=p.modules;if(p.layoutEdition!==1)settings.coreGoals=config.modules.includes('bodyweight-trend')?true:current.coreGoals;settings.hiddenWorkspaces=settings.hiddenWorkspaces.filter(k=>!({anatomy:p.tools.anatomy,'core-analytics':p.tools.coreAnalytics,'advanced-analytics':p.tools.advancedAnalytics,programming:p.tools.programming,templates:true})[k]);}let dashboard=D.presets(current.dashboard);const make=(layout,label)=>{let id='setup-'+Date.now().toString(36),n=0;while(dashboard.presets.some(x=>x.id===id))id='setup-'+Date.now().toString(36)+'-'+(++n);let name=label.slice(0,60),suffix=1;while(dashboard.presets.some(x=>x.name.toLocaleLowerCase()===name.toLocaleLowerCase()))name=label.slice(0,54)+' ('+(++suffix)+')';dashboard=D.createPreset(dashboard,name,id,false);const visible=layout.modules.filter(id=>!analyticsArchive[id]);dashboard=D.presets({...dashboard,...layout,modules:visible});return id;};const homeId=make(config,config.name);if(config.review)make(config.review,'Training review');dashboard=D.selectPreset(dashboard,homeId);settings.dashboard=dashboard;settings.introSetup.configuration=config.needs;settings.introSetup.modules=dashboard.modules;settings.adaptiveTemplates=config.needs.structure==='adaptive'?true:settings.adaptiveTemplates;}
@@ -124,5 +129,5 @@ function commit(storage,changes){
   throw Error('Setup could not be saved. Your previous settings were restored. Free some device storage and try again.');
  }
 }
-window.WorkoutSetupApplication={plan,prepare,apply,recover,levels,descriptions,guidance,levelSummary,focused,savedLevel,exerciseSetupsEnabled,levelControls,levelDefaults,levelChanges,applyLevel};
+window.WorkoutSetupApplication={setupAccent,plan,prepare,apply,recover,levels,descriptions,guidance,levelSummary,focused,savedLevel,exerciseSetupsEnabled,levelControls,levelDefaults,levelChanges,applyLevel};
 })();
