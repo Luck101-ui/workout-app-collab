@@ -189,6 +189,10 @@
       "name": "Fields and settings",
       "status": "catalogued",
       "sources": [
+        "static/appearance.js",
+        "static/ui-components.js",
+        "static/setup-preview.js",
+        "static/onboarding.css",
         "static/themes.css",
         "static/search-keyboard.js",
         "static/chat-viewport.js",
@@ -202,6 +206,7 @@
         "static/app.js"
       ],
       "classes": [
+        "size-control",
         "field",
         "search",
         "filters",
@@ -212,6 +217,7 @@
         "tests/test_input_browser.cjs",
         "tests/test_search_keyboard_browser.cjs",
         "tests/test_chat_keyboard_browser.cjs",
+        "tests/test_settings_size_browser.cjs",
         "tests/test_settings_switches_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs",

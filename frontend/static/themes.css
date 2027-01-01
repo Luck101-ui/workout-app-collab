@@ -197,3 +197,6 @@ html[data-color-scheme] :is(.modal-backdrop,.planner-modal-overlay)[data-modal-c
 html[data-color-scheme] .gesture-background :is(.modal-backdrop,.planner-modal-overlay){background:transparent}
 html[data-color-scheme] :is(dialog,#basic-chart-dialog,.alpha-dialog)[data-modal-covered]::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-color-scheme=light] .equipment-results,html[data-color-scheme=light] .equipment-group{background:var(--deep)}
+
+html[data-appearance-theme=graphite] .settings-page.sheet{background:var(--bg)}
+html[data-appearance-theme=graphite] .settings-page :is(.settings-group,.settings-card){background:var(--deep);border:0;box-shadow:none}

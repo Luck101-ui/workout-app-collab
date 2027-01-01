@@ -1,3 +1,4 @@
+const {setSize}=require('./size-control.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),{spawn,execFileSync}=require('node:child_process');
 const {chromium}=require('playwright');
 (async()=>{
@@ -34,7 +35,7 @@ const {chromium}=require('playwright');
  await p.setViewportSize({width:320,height:640});await p.locator('.alpha-profile-row').filter({hasText:'Long illustrative'}).click();
  assert.ok(await p.locator('.sheet').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
  await p.getByRole('button',{name:'Back to Demo profiles',exact:true}).click();await p.getByRole('button',{name:'Back to Settings',exact:true}).click();
- await p.locator('[data-section="accessibility"]').click();await p.locator('#accessibility-size').selectOption('120');await p.locator('[data-action="settings-back"]').click();await p.locator('[data-section="display"]').click();await p.locator('#appearance-scheme').selectOption('light');await p.locator('[data-action="settings-back"]').click();await p.locator('[data-section="demo-profiles"]').click();
+ await p.locator('[data-section="accessibility"]').click();await setSize(p.locator('#accessibility-size'),120);await p.locator('[data-action="settings-back"]').click();await p.locator('[data-section="display"]').click();await p.locator('#appearance-scheme').selectOption('light');await p.locator('[data-action="settings-back"]').click();await p.locator('[data-section="demo-profiles"]').click();
  assert.ok(await p.locator('.sheet-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
  await p.locator('.alpha-profile-row').first().focus();await p.keyboard.press('Enter');await p.getByRole('heading',{name:'Fresh user',exact:true}).waitFor();await p.getByRole('button',{name:'Back to Demo profiles',exact:true}).click();
  // A failed refresh is recoverable without repeatedly requesting the server.

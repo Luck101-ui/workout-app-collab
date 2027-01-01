@@ -28,7 +28,7 @@ assert(D.catalogue('workout').some(w=>w.id==='template-chooser'));
 assert.equal(D.libraryCatalogue('anatomy',libraryPrefs).length,0);
 assert(D.available(D.modules.find(w=>w.id==='muscle-visualiser'),libraryPrefs));
 assert.equal(JSON.stringify(libraryPrefs),libraryBefore);
-assert.deepEqual(copy(D.libraryPreferences({analytics:'false',anatomy:0,programming:true,unknown:false})),{adaptiveTemplates:true,coreDashboard:true,coreGoals:true,templates:true,coreAnalytics:true,analytics:false,programming:true,anatomy:true});
+assert.deepEqual(copy(D.libraryPreferences({analytics:'false',anatomy:0,programming:true,unknown:false})),{adaptiveTemplates:true,coreGoals:true,templates:true,coreAnalytics:true,analytics:false,programming:true,anatomy:true});
 console.log('PASS independent library defaults/filtering, malformed settings, hidden template offers and retained renderer availability.');
 
 assert.deepEqual(copy(D.catalogue('workout').map(m=>m.id)),['exercise-watchlist','conditioning','body-measurements','effort-profile','macros','training-week','start-workout','start-workout-pill','template-chooser']);

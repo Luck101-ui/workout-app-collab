@@ -304,3 +304,6 @@ body:has(.onboarding-account)>.alpha-space-banner{display:none}
 .setup-v2 [data-setup-step=goals] .onboarding-choice { flex-direction:row-reverse; justify-content:space-between; }
 .setup-v2 [data-setup-step=profile] .field :is(input,select), .setup-v2 .setup-layout-edit { border:0; background:var(--setup-card,var(--raised)); padding:14px 16px; border-radius:var(--theme-card-radius); }
 .setup-v2 .setup-layout-edit { color:var(--text); }
+
+:root:has(#modal-root .setup-v2){font-size:calc(100% * var(--setup-scale,1))!important;--icon-scale:var(--setup-scale,1)!important}
+.setup-v2 .size-control{background:var(--setup-card,var(--deep));border-radius:var(--theme-card-radius);padding:.8rem 1rem;margin-bottom:1rem}

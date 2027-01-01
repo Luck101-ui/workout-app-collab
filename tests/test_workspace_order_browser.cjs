@@ -1,3 +1,4 @@
+const {setSize}=require('./size-control.cjs');
 const {spawn}=require('node:child_process'),fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 (async()=>{
  const dir=fs.mkdtempSync('/tmp/workspace-order-'),server=spawn('python3',['-B',require('node:path').resolve(__dirname,'..')+'/server.py','--port','18566','--db',dir+'/qa.db']);let browser;
@@ -31,7 +32,7 @@ const {spawn}=require('node:child_process'),fs=require('node:fs'),assert=require
   await p.setViewportSize({width:390,height:844});await p.waitForSelector('.planner-nav-icons');await p.reload();await ready();await settled();await p.screenshot({path:'/tmp/workout-workspace-icons.png'});
   await settings();await p.locator('[data-section="layout"]').click();await settled();await p.screenshot({path:'/tmp/workout-workspace-interface.png'});
   await p.locator('[data-action="settings-back"]').click();await settled();await p.screenshot({path:'/tmp/workout-workspace-features.png'});
-  await p.locator('[data-section="display"]').click();await p.locator('[data-setting="textSize"]').selectOption('120');await p.locator('[data-setting="scheme"]').selectOption('light');await close();await p.waitForSelector('.planner-nav-icons');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.locator('[data-section="display"]').click();await setSize(p.locator('[data-setting="textSize"]'),120);await p.locator('[data-setting="scheme"]').selectOption('light');await close();await p.waitForSelector('.planner-nav-icons');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.waitForFunction(()=>navigator.serviceWorker.controller);await p.context().setOffline(true);await p.reload();await ready();assert.deepEqual(await order(),desired);
   await settings();await p.locator('[data-section="layout"]').click();await p.locator('[data-action="settings-reset"]').click();await close();assert.deepEqual(await order(),defaults);
   assert.deepEqual(errors,[]);console.log('PASS: legacy/malformed preference migration, saved reorder, disabled-feature position, matching icons, responsive single row, labelled tab navigation, text size/light scheme, offline persistence and reset.');

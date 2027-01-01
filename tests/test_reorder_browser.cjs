@@ -18,6 +18,10 @@ const {chromium}=require('playwright');
   const list=kind=>p.locator(`[data-reorder-list="${kind}"]`).filter({visible:true});
   const order=kind=>list(kind).locator('[data-reorder-key]').evaluateAll(es=>es.map(e=>e.dataset.reorderKey));
   const row=(kind,key)=>list(kind).locator(`[data-reorder-key="${key}"]`),handle=(kind,key)=>row(kind,key).locator('[data-reorder-handle]');
+  const startExerciseReorder=async()=>{
+   await p.locator('[data-action=editor-options]').click();
+   await p.locator('[data-action=reorder-exercises]').click();
+  };
   async function keyboard(kind,key,moves,save=true){const h=handle(kind,key);await h.scrollIntoViewIfNeeded();await h.focus();await p.keyboard.press('Space');for(const move of moves)await p.keyboard.press(move);await p.keyboard.press(save?'Enter':'Escape');await p.waitForFunction(()=>!document.querySelector('.is-reordering'));}
   async function drag(kind,from,to,after=false,touch=false){
    await handle(kind,from).scrollIntoViewIfNeeded();const a=await handle(kind,from).boundingBox(),b=await row(kind,to).boundingBox();const x=a.x+a.width/2,y=a.y+a.height/2,tx=Math.min(b.x+b.width-8,x),ty=b.y+(after?b.height-6:6);
@@ -63,28 +67,35 @@ const {chromium}=require('playwright');
   await p.screenshot({path:out+'/settings-320.png'});await p.setViewportSize({width:390,height:844});await leaveSettings();
   await settings('feature-anatomy');ids=await order('anatomy');await keyboard('anatomy',ids.at(-1),['Home']);assert.deepEqual((await prefs()).anatomyViewOrder,[ids.at(-1),...ids.slice(0,-1)]);await leaveSettings();
   // Dashboard remains preset-specific, and Basic/Advanced widget order is independent.
-  await setPrefs({dashboard:{version:1,modules:['start-workout','weekly-review','recent-history'],days:7}});
+  await setPrefs({dashboard:{version:1,modules:['start-workout','training-week','template-chooser'],days:7}});
   const other=(await prefs()).analyticsWidgets;
-  await p.locator('.training-toolbar [data-action=dashboard-edit]').click();await keyboard('dashboard','recent-history',['Home']);assert.deepEqual((await prefs()).dashboard.modules,['recent-history','start-workout','weekly-review']);assert.deepEqual((await prefs()).analyticsWidgets,other);
-  await p.locator('[data-action=dashboard-edit]').click();await settings('feature-coreDashboard');await keyboard('dashboard','weekly-review',['Home']);assert.deepEqual((await prefs()).dashboard.modules,['weekly-review','recent-history','start-workout']);await leaveSettings();
+  await p.locator('.training-toolbar [data-action=dashboard-edit]').click();await keyboard('dashboard','template-chooser',['Home']);assert.deepEqual((await prefs()).dashboard.modules,['template-chooser','start-workout','training-week']);assert.deepEqual((await prefs()).analyticsWidgets,other);
+  await keyboard('dashboard','training-week',['Home']);assert.deepEqual((await prefs()).dashboard.modules,['training-week','template-chooser','start-workout']);await p.locator('[data-action=dashboard-edit]').click();
   await p.evaluate(()=>localStorage.setItem('workout.analyticsBeta','true'));await setPrefs({analyticsWidgets:{basic:['muscle-distribution','weekly-workouts','core-overview'],advanced:['exercise-weight','muscle-volume']}});
   const dash=(await prefs()).dashboard;
   await settings('feature-analytics');assert.equal(await p.locator('[data-reorder-list=analytics-advanced]').count(),0);assert.deepEqual((await prefs()).analyticsWidgets.advanced,[]);assert.deepEqual((await prefs()).dashboard,dash);await leaveSettings();
-  await p.evaluate(()=>WorkoutPlanningUI.setView('core-analytics'));await p.locator('[data-action=analytics-widgets]').click();await p.locator('[data-action=library-browser-tab][data-tab=added]').click();ids=await order('analytics-basic');await keyboard('analytics-basic',ids.at(-1),['Home']);assert.deepEqual((await prefs()).analyticsWidgets.basic,[ids.at(-1),...ids.slice(0,-1)]);await p.locator('[data-library-browser-field=sort]').selectOption('name');assert.equal(await p.locator('[data-reorder-list=analytics-basic]').count(),0);await p.locator('[data-library-browser-field=sort]').selectOption('default');
-  await p.locator('[data-library-browser-field=query]').fill('workout');const filtered=await order('analytics-basic'),full=(await prefs()).analyticsWidgets.basic;assert.equal(filtered.length,2);await keyboard('analytics-basic',filtered.at(-1),['Home']);const changed=(await prefs()).analyticsWidgets.basic;for(let i=0;i<full.length;i++)if(!filtered.includes(full[i]))assert.equal(changed[i],full[i]);await p.locator('[data-library-browser-field=query]').fill('');await close();
-  await p.evaluate(()=>WorkoutPlanningUI.setView('dashboard'));await p.locator('[data-action=profile-open]').click();
+  await p.evaluate(()=>WorkoutPlanningUI.setView('core-analytics'));
+  await p.locator('[data-action=analytics-edit]').click();
+  ids=await order('analytics-basic');await keyboard('analytics-basic',ids.at(-1),['Home']);
+  assert.deepEqual((await prefs()).analyticsWidgets.basic,[ids.at(-1),...ids.slice(0,-1)]);
+  await p.locator('[data-action=analytics-widgets]').click();
+  await p.getByRole('searchbox',{name:'Search widgets'}).fill('workout');
+  const full=(await prefs()).analyticsWidgets.basic;
+  assert.equal(await p.locator('#modal-root [data-reorder-list=analytics-basic]').count(),0);
+  await close();assert.deepEqual((await prefs()).analyticsWidgets.basic,full);
+  await p.evaluate(()=>WorkoutPlanningUI.setView('dashboard'));
   await p.evaluate(()=>localStorage.setItem('workout.profileWidgets',JSON.stringify({self:{widgets:['activity-calendar','recent-history','core-overview']},'person:other':{widgets:['recent-history','activity-calendar']}})));
-  await p.locator('[data-action=profile-widget-options]').click();await p.locator('[data-action=profile-widget-edit]').click();await keyboard('profile','core-overview',['Home']);assert.deepEqual(await p.evaluate(()=>WorkoutProfileWidgets.read().widgets),['core-overview','activity-calendar','recent-history']);assert.deepEqual(await p.evaluate(()=>WorkoutProfileWidgets.read('person:other').widgets),['recent-history','activity-calendar']);
+  await p.locator('[data-action=profile-open]').click();await p.locator('[data-action=profile-edit]').click();await keyboard('profile','core-overview',['Home']);assert.deepEqual(await p.evaluate(()=>WorkoutProfileWidgets.read().widgets),['core-overview','activity-calendar','recent-history']);assert.deepEqual(await p.evaluate(()=>WorkoutProfileWidgets.read('person:other').widgets),['recent-history','activity-calendar']);
   await p.locator('[data-action=profile-back]').click();assert.equal(await records(),before);
   // Reordering exercise instances retains their complete values and superset IDs.
   await p.evaluate(async()=>{const lib=WorkoutStore.getState().exercises.find(e=>e.measurement==='weight_reps');const exercises=[0,1,2].map(i=>({id:'order-ex-'+i,exercise_id:lib.id,name:'Exercise '+i,body_part:lib.body_part,category:lib.category,measurement:lib.measurement,notes:'Keep '+i,rest_seconds:90,superset_id:i<2?'pair':null,sets:[{id:'order-set-'+i,type:'normal',weight:30+i,reps:8,completed:false,effort:null,target_effort:null,duration:null,distance:null}]}));await WorkoutStore.save('session',{id:'order-workout',name:'Ordering QA',notes:'Keep workout',status:'active',started_at:new Date().toISOString(),ended_at:null,template_id:null,version:0,exercises});await WorkoutStore.save('template',{id:'order-template',name:'Ordering template',notes:'Keep template',folder:'',archived:false,pinned:false,version:0,exercises:structuredClone(exercises)});await WorkoutStore.sync();});
   await p.locator('[data-action=resume]').first().click();const original=await p.evaluate(()=>WorkoutStore.getState().sessions.find(s=>s.id==='order-workout').exercises);
-  await keyboard('exercises','order-ex-2',['Home']);await p.waitForFunction(()=>WorkoutStore.getState().sessions.find(s=>s.id==='order-workout').exercises[0].id==='order-ex-2');
+  await startExerciseReorder();await keyboard('exercises','order-ex-2',['Home']);await p.waitForFunction(()=>WorkoutStore.getState().sessions.find(s=>s.id==='order-workout').exercises[0].id==='order-ex-2');
   assert.deepEqual(normalized(await p.evaluate(()=>WorkoutStore.getState().sessions.find(s=>s.id==='order-workout').exercises)),normalized([original[2],original[0],original[1]]));
   // Autoscroll enables a long touch drag without turning a normal row into a gesture target.
-  await handle('exercises','order-ex-2').scrollIntoViewIfNeeded();const a=await handle('exercises','order-ex-2').boundingBox();await p.mouse.move(a.x+20,a.y+20);await p.mouse.down();await p.mouse.move(a.x+20,815,{steps:8});await p.waitForFunction(()=>scrollY>200);await p.keyboard.press('Escape');await p.mouse.up();assert.equal((await order('exercises'))[0],'order-ex-2');
+  await handle('exercises','order-ex-2').scrollIntoViewIfNeeded();const a=await handle('exercises','order-ex-2').boundingBox();await p.mouse.move(a.x+20,a.y+20);await p.mouse.down();await p.mouse.move(a.x+20,815,{steps:8});await p.waitForFunction(()=>document.querySelector('.active-workout').scrollTop>200);await p.keyboard.press('Escape');await p.mouse.up();assert.equal((await order('exercises'))[0],'order-ex-2');
   await p.locator('[data-action=minimize-editor]').click();await p.evaluate(()=>WorkoutPlanningUI.setView('templates'));await p.locator('[data-action=template-options][data-id=order-template]').click();await p.locator('[data-action=edit-template]').click();
-  const templateBefore=await p.evaluate(()=>WorkoutStore.getState().templates.find(s=>s.id==='order-template').exercises);await keyboard('exercises','order-ex-2',['Home']);await p.locator('[data-action=save-editor]').click();assert.deepEqual(normalized(await p.evaluate(()=>WorkoutStore.getState().templates.find(s=>s.id==='order-template').exercises)),normalized([templateBefore[2],templateBefore[0],templateBefore[1]]));
+  const templateBefore=await p.evaluate(()=>WorkoutStore.getState().templates.find(s=>s.id==='order-template').exercises);await startExerciseReorder();await keyboard('exercises','order-ex-2',['Home']);await p.locator('[data-action=save-editor]').click();assert.deepEqual(normalized(await p.evaluate(()=>WorkoutStore.getState().templates.find(s=>s.id==='order-template').exercises)),normalized([templateBefore[2],templateBefore[0],templateBefore[1]]));
   await p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);const savedPrefs=await prefs();await context.setOffline(true);await p.reload();await ready();assert.deepEqual((await prefs()).workspaceOrder,savedPrefs.workspaceOrder);assert.deepEqual((await prefs()).dashboard,savedPrefs.dashboard);
   await settings('layout');ids=await order('workspace');await keyboard('workspace',ids.at(-1),['Home']);const offlineOrder=(await prefs()).workspaceOrder;await p.reload();await ready();assert.deepEqual((await prefs()).workspaceOrder,offlineOrder);
   assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,evidence:out,checks:'touch/mouse/keyboard; sparse hidden positions; drop/tap/Escape/stale cancellation; focus; navigation; all active ordering surfaces; mobile/light/dark/large text; autoscroll; offline persistence; preserved workout/template data and superset membership'}));

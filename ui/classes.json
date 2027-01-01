@@ -1399,6 +1399,7 @@
   "sheet-heading-side": "ui.sheet",
   "sheet-note": "ui.sheet",
   "short": "ui.utility",
+  "size-control": "ui.field",
   "small": "ui.utility",
   "social-content-fade": "ui.social",
   "social-empty-card": "ui.social",

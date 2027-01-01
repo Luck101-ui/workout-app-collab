@@ -516,7 +516,7 @@
 .message-entry .text-button{font-size:.8rem}
 [data-message-page]>.sheet-content,[data-message-page]>.sheet-footer{touch-action:pan-y pinch-zoom}
 .message-slide-copy{position:fixed;z-index:71;overflow:hidden;pointer-events:none}
-.message-slide-copy>.sheet.large{width:100%;height:100%;max-width:none;max-height:none;background:transparent;box-shadow:none}
+.message-slide-copy>.sheet:is(.large,.settings-page){width:100%;height:100%;max-width:none;max-height:none;background:transparent;box-shadow:none}
 .message-slide-copy .sheet-grabber{visibility:hidden}
 .message-sheet .sheet-content{min-height:0}
 .message-sheet :is([data-message-list],.message-timeline):has(>.message-empty){height:100%;display:grid;place-items:center}

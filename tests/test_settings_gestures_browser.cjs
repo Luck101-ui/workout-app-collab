@@ -17,7 +17,7 @@ const {chromium}=require('playwright');
   async function begin(point){origin=last=point;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});}
   async function move(dx,dy){last={x:origin.x+dx,y:origin.y+dy};await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[last]});await p.waitForTimeout(30);}
   async function end(cancel=false){await cdp.send('Input.dispatchTouchEvent',{type:cancel?'touchCancel':'touchEnd',touchPoints:[]});await p.waitForTimeout(240);}
-  async function point(loc,rx=.5,ry=.5){const b=await loc.boundingBox();assert(b);return{x:b.x+b.width*rx,y:b.y+b.height*ry};}
+  async function point(loc,rx=.5,ry=.5){await p.locator('.message-slide-copy').waitFor({state:'detached'});const b=await loc.boundingBox();assert(b);return{x:b.x+b.width*rx,y:b.y+b.height*ry};}
   async function drag(loc,dx,dy,opts={}){await begin(await point(loc,opts.rx??.5,opts.ry??.5));for(let i=1;i<=6;i++)await move(dx*i/6,dy*i/6);await end(opts.cancel);}
   async function open(){await p.getByRole('button',{name:'Settings',exact:true}).click();await sheet().waitFor();await sheet().evaluate(async e=>{await Promise.all(e.getAnimations().map(a=>a.finished));});}
   async function gone(){await sheet().waitFor({state:'detached'});assert.equal(await p.locator('.gesture-background,.gesture-sheet-layer').count(),0);}

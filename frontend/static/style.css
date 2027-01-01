@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--bg:#222e30;--raised:#272f35;--surface:#30383b;--deep:#1d2529;--line:#465053;--text:#f6f7f8;--muted:#9ba5a9;--blue:#32a8ff;--blue-soft:#294f66;--green:#2acb70;--red:#ff777b;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--nav-height:56px;--modal-scrim-opacity:.48;--modal-scrim:rgb(0 0 0 / var(--modal-scrim-opacity));--popup-shadow:0 8px 32px #0003;--popup-divider:color-mix(in srgb,var(--line) 28%,transparent);--sheet-max-height:min(92dvh,calc(100dvh - var(--safe-top)));font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
+:root{color-scheme:dark;--bg:#222e30;--raised:#272f35;--surface:#30383b;--deep:#1d2529;--line:#465053;--text:#f6f7f8;--muted:#9ba5a9;--blue:#32a8ff;--blue-soft:#294f66;--green:#2acb70;--red:#ff777b;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--nav-height:max(56px,3.5rem);--modal-scrim-opacity:.48;--modal-scrim:rgb(0 0 0 / var(--modal-scrim-opacity));--popup-shadow:0 8px 32px #0003;--popup-divider:color-mix(in srgb,var(--line) 28%,transparent);--sheet-max-height:min(92dvh,calc(100dvh - var(--safe-top)));font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text)}
 body.modal-open{overflow:hidden}
@@ -91,7 +91,7 @@ a{color:var(--blue)}
 .nav-item .icon{width:36px;height:24px;stroke-width:var(--nav-stroke)}
 .bottom-nav .nav-icon svg>g{transform-origin:12px 12px;transform:scale(calc((var(--icon-height) - var(--nav-stroke)) / var(--path-height))) translateY(var(--path-offset))}
 .bottom-nav .nav-icon :is(path,circle){vector-effect:non-scaling-stroke}
-.bottom-nav .nav-icon{position:relative;display:block;flex:none;width:36px;height:24px;line-height:0}
+.bottom-nav .nav-icon{position:relative;display:block;flex:none;width:2.25rem;height:1.5rem;line-height:0}
 .bottom-nav .nav-label{color:var(--muted)}
 .nav-item.selected{color:var(--blue)}
 /* A floating resume control leaves the page visible beside it. End padding lets the last row scroll clear. */
@@ -546,7 +546,7 @@ body[data-resume-layout=bar] {--resume-offset:0px}
 .settings-index-group{margin:0 0 30px}
 .settings-index-group h3{color:var(--muted);font-size:1rem;font-weight:600;margin:0 16px 14px}
 .settings-group{background:var(--deep);border-radius:var(--card-radius,24px);overflow:hidden;padding:0 16px}
-.settings-page .settings-link{display:grid;grid-template-columns:24px 1fr 16px;gap:12px;align-items:center;min-height:54px;padding:12px 0;border:0;position:relative;font-weight:400;color:var(--text)}
+.settings-page .settings-link{display:grid;grid-template-columns:1.5rem minmax(0,1fr) 1rem;gap:12px;align-items:center;min-height:54px;padding:12px 0;border:0;position:relative;font-weight:400;color:var(--text)}
 .settings-page .settings-link:not(:last-child):after{content:'';position:absolute;bottom:0;left:36px;right:0;height:1px;background:var(--line)}
 .settings-page .settings-link>.icon:first-child{width:22px;height:22px;color:var(--blue)}
 .settings-page .settings-link>.icon:last-child{width:16px;height:16px;color:var(--muted);transform:rotate(-90deg)}
@@ -1399,6 +1399,7 @@ html[data-reduced-motion=true] .set-swipe>.set-row{transition:none}
 .training-toolbar.is-editing .header-actions{width:100%;min-width:0;justify-content:flex-end;gap:8px}
 .training-toolbar.is-editing .dashboard-editor-actions{width:100%;flex-wrap:nowrap;justify-content:flex-end;gap:8px}
 .training-toolbar.is-editing :is(.text-button,[data-action=dashboard-add-widget]){white-space:nowrap;font-size:.875rem;min-width:44px;min-height:44px;padding:8px 10px;background:var(--blue-soft);color:var(--blue);border-radius:var(--control-radius,10px)}
+.training-toolbar.is-editing [data-action=dashboard-add-widget]{padding-inline:0}
 .training-toolbar.is-editing :is(.text-button,[data-action=dashboard-add-widget]):active{background:var(--surface)}
 .dashboard-title-area,.dashboard-title-area.has-start-pill{display:flex;align-items:center;gap:12px}
 .dashboard-title-area .training-title{display:flex;align-items:center;flex:1;min-width:0;min-height:max(44px,2.44375rem)}
@@ -1988,3 +1989,16 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
  padding:4px 0;text-align:start;font-size:.85rem;color:var(--text);font-variant-numeric:tabular-nums;
 }
 .basic-region-detail svg {flex:none;width:16px;color:var(--blue)}
+
+/* Shared readable sizing. The range keeps its focus and pointer during input. */
+.size-control{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.15rem .75rem;padding:.8rem 0}
+.size-control label{font-size:1rem;font-weight:550}
+.size-control output,.size-control div{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.size-control input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;padding:0;accent-color:var(--blue);background:transparent;border:0;touch-action:pan-y}
+.size-control div{grid-column:1/-1;display:flex;justify-content:space-between}
+svg.icon{zoom:var(--icon-scale,1)}
+label.settings-feature-row{cursor:pointer}
+label.settings-feature-row>span:not(.core-switch){flex:1;min-width:0}
+label.settings-feature-row>.icon{color:var(--blue);width:1.25em;height:1.25em;zoom:1}
+.settings-page .field:has(select[data-template-display]),.settings-page .tracking-settings .field:has(select){display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;text-align:start}
+.settings-page .field:has(select[data-template-display]) select,.settings-page .tracking-settings .field select{width:auto;max-width:100%;text-align:end;margin-inline-start:auto}

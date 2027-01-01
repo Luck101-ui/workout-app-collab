@@ -268,7 +268,7 @@ function widgetLayouts(value={}){return Object.fromEntries(['basic','advanced'].
 const catalogue=source=>modules.filter(m=>!m.legacy&&(m.feature||'workout')===source);
 const sources=Object.freeze([{id:'workout',feature:null,name:'Core widgets'},{id:'coreGoals',feature:'coreGoals',name:'Goals'},{id:'coreAnalytics',feature:'coreAnalytics',name:'Basic Analytics'},{id:'analytics',feature:'analytics',name:'Advanced Analytics'},{id:'anatomy',feature:'anatomy',name:'3D muscle viewer'}].map(Object.freeze));
 // Library offers are independent of source screens and existing placements.
-const libraryDefaults=Object.freeze({adaptiveTemplates:true,coreDashboard:true,coreGoals:true,templates:true,coreAnalytics:true,analytics:false,programming:false,anatomy:true});
+const libraryDefaults=Object.freeze({adaptiveTemplates:true,coreGoals:true,templates:true,coreAnalytics:true,analytics:false,programming:false,anatomy:true});
 function libraryPreferences(value){return Object.fromEntries(Object.entries(libraryDefaults).map(([key,fallback])=>[key,typeof value?.[key]==='boolean'?value[key]:fallback]));}
 const libraryOwner=module=>module.libraryFeature||module.feature;
 const offered=(module,p={})=>available(module)&&(!libraryOwner(module)||libraryPreferences(p.dashboardLibrary)[libraryOwner(module)]!==false);

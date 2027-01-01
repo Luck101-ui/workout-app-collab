@@ -25,7 +25,25 @@ const hex=values=>'#'+values.map(v=>Math.round(v).toString(16).padStart(2,'0')).
 const mix=(a,b,t)=>hex(rgb(a).map((v,i)=>v*(1-t)+rgb(b)[i]*t));
 const luminance=c=>rgb(c).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
 const contrast=(a,b)=>(Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
-function normalize(value={}){const theme=value.theme==='journal'?'typewriter':value.theme;return {scheme:['dark','light','system'].includes(value.scheme)?value.scheme:defaults.scheme,theme:Object.hasOwn(themes,theme)?theme:defaults.theme,accent:/^#[a-f\d]{6}$/i.test(value.accent)?value.accent.toLowerCase():defaults.accent,font:Object.hasOwn(fonts,value.font)?value.font:defaults.font,increaseContrast:value.increaseContrast===true,textSize:[90,100,110,120].includes(Number(value.textSize))?Number(value.textSize):100};}
+const sizeRange={min:90,max:150};
+function textSize(value){
+ const n=Number(value);
+ return Number.isFinite(n)&&n>=sizeRange.min&&n<=sizeRange.max?Math.round(n):defaults.textSize;
+}
+function previewSize(input,setup=false){
+ const size=textSize(input.value),root=document.documentElement;
+ if(setup)root.style.setProperty('--setup-scale',size/100);
+ else applySize(size);
+ input.setAttribute('aria-valuetext',size+'%');
+ input.parentElement.querySelector('output').value=size+'%';
+ return size;
+}
+function applySize(size){
+ const root=document.documentElement;
+ root.style.fontSize=size+'%';
+ root.style.setProperty('--icon-scale',size/100);
+}
+function normalize(value={}){const theme=value.theme==='journal'?'typewriter':value.theme;return {scheme:['dark','light','system'].includes(value.scheme)?value.scheme:defaults.scheme,theme:Object.hasOwn(themes,theme)?theme:defaults.theme,accent:/^#[a-f\d]{6}$/i.test(value.accent)?value.accent.toLowerCase():defaults.accent,font:Object.hasOwn(fonts,value.font)?value.font:defaults.font,increaseContrast:value.increaseContrast===true,textSize:textSize(value.textSize)};}
 // Keep stored choices separate from theme-enforced rendering.
 function resolve(value={}){const p=normalize(value);return {...p,...themes[p.theme].locks};}
 function palette(value,systemDark=true){
@@ -36,7 +54,7 @@ function palette(value,systemDark=true){
  return {p,mode,colors,ink,onAccent:contrast(p.accent,'#000000')>=contrast(p.accent,'#ffffff')?'#000000':'#ffffff',soft};
 }
 let current=defaults;const media=window.matchMedia('(prefers-color-scheme: dark)');
-function apply(value){const previousTheme=document.documentElement.dataset.appearanceTheme;current=normalize(value);const {p,mode,colors,ink,onAccent,soft}=palette(current,media.matches),root=document.documentElement,d=design(p);root.dataset.colorScheme=mode;root.dataset.increaseContrast=String(p.increaseContrast);root.dataset.appearanceTheme=p.theme;root.dataset.themeCollection=themes[p.theme].collection||'original';root.style.colorScheme=mode;['bg','raised','surface','deep','line','text','muted'].forEach((key,i)=>root.style.setProperty('--'+key,colors[i]));const props={...shapes(p),'blue':ink,'blue-soft':soft,'accent-fill':p.accent,'on-accent':onAccent,'green':mode==='dark'?'#2acb70':'#187d45','red':mode==='dark'?'#ff777b':'#b32838','border':colors[4],'theme-radius':d.radius+'px','theme-card-radius':d.cardRadius+'px','theme-mono-font':typewriterFonts.mono,'theme-heading-font':d.headingFont,'theme-heading-weight':d.headingWeight,'theme-heading-tracking':d.headingTracking};for(const [key,value] of Object.entries(props))root.style.setProperty('--'+key,value);root.style.fontFamily=d.bodyFont;root.style.fontSize=p.textSize/100*16+'px';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',colors[0]);if(previousTheme!==p.theme)document.dispatchEvent(new CustomEvent('workout-appearance-changed',{detail:{theme:p.theme,previousTheme}}));}
+function apply(value){const previousTheme=document.documentElement.dataset.appearanceTheme;current=normalize(value);const {p,mode,colors,ink,onAccent,soft}=palette(current,media.matches),root=document.documentElement,d=design(p);root.dataset.colorScheme=mode;root.dataset.increaseContrast=String(p.increaseContrast);root.dataset.appearanceTheme=p.theme;root.dataset.themeCollection=themes[p.theme].collection||'original';root.style.colorScheme=mode;['bg','raised','surface','deep','line','text','muted'].forEach((key,i)=>root.style.setProperty('--'+key,colors[i]));const props={...shapes(p),'blue':ink,'blue-soft':soft,'accent-fill':p.accent,'on-accent':onAccent,'green':mode==='dark'?'#2acb70':'#187d45','red':mode==='dark'?'#ff777b':'#b32838','border':colors[4],'theme-radius':d.radius+'px','theme-card-radius':d.cardRadius+'px','theme-mono-font':typewriterFonts.mono,'theme-heading-font':d.headingFont,'theme-heading-weight':d.headingWeight,'theme-heading-tracking':d.headingTracking};for(const [key,value] of Object.entries(props))root.style.setProperty('--'+key,value);root.style.fontFamily=d.bodyFont;applySize(p.textSize);document.querySelector('meta[name="theme-color"]')?.setAttribute('content',colors[0]);if(previousTheme!==p.theme)document.dispatchEvent(new CustomEvent('workout-appearance-changed',{detail:{theme:p.theme,previousTheme}}));}
 media.addEventListener('change',()=>{if(current.scheme==='system')apply(current);});
 // Carry only the active visual choices into a separately opened manual.
 function manualURL(base){
@@ -44,7 +62,7 @@ function manualURL(base){
  for(const [key,value] of Object.entries(current))url.searchParams.set(key,String(value));
  return url.href;
 }
-window.WorkoutAppearance={manualURL,defaults,themes,plannedThemes,catalogue,groups,design,shapes,normalize,resolve,palette,contrast,apply};
+window.WorkoutAppearance={manualURL,defaults,sizeRange,textSize,previewSize,themes,plannedThemes,catalogue,groups,design,shapes,normalize,resolve,palette,contrast,apply};
 if(document.currentScript?.hasAttribute('data-manual')){
  const options=new URLSearchParams(location.search);
  apply({theme:options.get('theme'),scheme:options.get('scheme')||'system',font:options.get('font'),accent:options.get('accent'),textSize:options.get('textSize'),increaseContrast:options.get('increaseContrast')==='true'});

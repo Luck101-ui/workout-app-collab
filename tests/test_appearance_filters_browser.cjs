@@ -1,3 +1,4 @@
+const {setSize}=require('./size-control.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process');
 const {chromium}=require('playwright');
 (async()=>{
@@ -25,7 +26,7 @@ const {chromium}=require('playwright');
   // Native button keyboard behavior toggles without moving focus to a heading.
   await button('accessibility').focus();await p.keyboard.press('Space');await verify('');assert(await button('accessibility').evaluate(e=>document.activeElement===e));
   await p.keyboard.press('Enter');await verify('accessibility');assert(await button('accessibility').evaluate(e=>document.activeElement===e));
-  await p.locator('[data-setting=textSize]').selectOption('120');await verify('accessibility');
+  await setSize(p.locator('[data-setting=textSize]'),120);await verify('accessibility');
   await p.locator('[data-reset-section=accessibility]').click();await verify('accessibility');
   await button('display').click();await p.locator('[data-setting=theme]').selectOption('graphite');await verify('display');
   await p.locator('[data-section=themes]').click();await p.getByRole('button',{name:'Back to Appearance',exact:true}).click();await verify('display');
@@ -34,7 +35,7 @@ const {chromium}=require('playwright');
   await p.waitForFunction(()=>!document.querySelector('#toast').classList.contains('visible'));
   const shots=path.resolve(require('node:path').resolve(__dirname,'..'),'..');
   for(const scheme of ['dark','light']){
-   await button('display').click();await p.locator('[data-setting=scheme]').selectOption(scheme);await button('accessibility').click();await p.locator('[data-setting=textSize]').selectOption('120');
+   await button('display').click();await p.locator('[data-setting=scheme]').selectOption(scheme);await button('accessibility').click();await setSize(p.locator('[data-setting=textSize]'),120);
    for(const width of [320,390,430,960]){
     await p.setViewportSize({width,height:844});await p.locator('.sheet-content').evaluate(e=>e.scrollTop=0);
     assert(await p.locator('.settings-page').evaluate(e=>e.scrollWidth<=e.clientWidth));assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -44,7 +45,7 @@ const {chromium}=require('playwright');
    }
    await button('accessibility').click();await verify('');
   }
-  await p.setViewportSize({width:390,height:844});await button('display').click();await p.locator('[data-setting=scheme]').selectOption('dark');await button('accessibility').click();await p.locator('[data-setting=textSize]').selectOption('100');await button('accessibility').click();await verify('');
+  await p.setViewportSize({width:390,height:844});await button('display').click();await p.locator('[data-setting=scheme]').selectOption('dark');await button('accessibility').click();await setSize(p.locator('[data-setting=textSize]'),100);await button('accessibility').click();await verify('');
   await p.locator('.sheet-content').evaluate(e=>e.scrollTop=0);await p.screenshot({path:path.join(shots,'appearance-filters-all.png')});
   await p.getByRole('button',{name:'Close Settings',exact:true}).click();
   await context.setOffline(true);await p.reload();await ready();await open();await verify('');await button('layout').click();await verify('layout');await button('layout').click();await verify('');

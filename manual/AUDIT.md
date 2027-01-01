@@ -250,7 +250,6 @@ This is not a general JavaScript interpreter: an arbitrary future UI generator c
 - [action.dashboard-browser-archive](entries/action.dashboard-browser-archive.md)
 - [action.dashboard-browser-settings](entries/action.dashboard-browser-settings.md)
 - [action.dashboard-browser-source](entries/action.dashboard-browser-source.md)
-- [action.dashboard-feature-settings](entries/action.dashboard-feature-settings.md)
 - [action.dashboard-home](entries/action.dashboard-home.md)
 - [action.dashboard-module](entries/action.dashboard-module.md)
 - [action.dashboard-period](entries/action.dashboard-period.md)

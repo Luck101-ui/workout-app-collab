@@ -7,7 +7,7 @@ location: "{{path:text-size}}"
 ---
 # Text size
 
-Scale text across the app. Larger sizes improve readability and may make rows or headings wrap.
+Drag the slider from 90% to 150% to resize text and interface icons. The size changes as you drag. You can also choose a size on the first profile setup screen.
 
 ## How to find it
 

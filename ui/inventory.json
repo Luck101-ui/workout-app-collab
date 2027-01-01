@@ -3944,7 +3944,6 @@
       ],
       "owner": "ui.widget",
       "references": [
-        "static/app.js",
         "static/style.css",
         "static/themes.css"
       ]
@@ -4048,7 +4047,6 @@
       ],
       "owner": "ui.widget",
       "references": [
-        "static/app.js",
         "static/style.css"
       ]
     },
@@ -8233,6 +8231,7 @@
         "static/sw.js",
         "static/themes.css",
         "static/train-together.js",
+        "static/ui-components.js",
         "static/weekly-ui.js"
       ]
     },
@@ -15070,6 +15069,7 @@
       "owner": "ui.field",
       "references": [
         "static/app.js",
+        "static/gestures.js",
         "static/style.css"
       ]
     },
@@ -15199,12 +15199,15 @@
     },
     "settings-page": {
       "definitions": [
+        "static/groups.css",
         "static/style.css",
         "static/themes.css"
       ],
       "owner": "ui.field",
       "references": [
         "static/app.js",
+        "static/gestures.js",
+        "static/groups.css",
         "static/style.css",
         "static/themes.css"
       ]
@@ -16162,6 +16165,7 @@
       ],
       "owner": "ui.sheet",
       "references": [
+        "static/app.js",
         "static/library-browser.css",
         "static/motion.js",
         "static/style.css",
@@ -16265,6 +16269,18 @@
         "static/tracking.js",
         "static/weekly-review.js",
         "static/weekly-ui.js"
+      ]
+    },
+    "size-control": {
+      "definitions": [
+        "static/onboarding.css",
+        "static/style.css"
+      ],
+      "owner": "ui.field",
+      "references": [
+        "static/onboarding.css",
+        "static/style.css",
+        "static/ui-components.js"
       ]
     },
     "small": {
@@ -19578,8 +19594,9 @@
       ]
     },
     "ui.field": {
-      "classCount": 29,
+      "classCount": 30,
       "classes": [
+        "size-control",
         "field",
         "search",
         "filters",
@@ -19622,6 +19639,7 @@
         "static/focus-widgets.js",
         "static/friend-invites.js",
         "static/friend-presence.js",
+        "static/gestures.js",
         "static/group-modules-ui.js",
         "static/groups-ui.js",
         "static/groups.css",
@@ -19649,6 +19667,7 @@
         "static/themes.css",
         "static/tracking.js",
         "static/train-together.js",
+        "static/ui-components.js",
         "static/weekly-ui.js",
         "static/widget-inspector.js",
         "static/workout-jam.js"
@@ -19657,6 +19676,10 @@
       "id": "ui.field",
       "name": "Fields and settings",
       "sources": [
+        "static/appearance.js",
+        "static/ui-components.js",
+        "static/setup-preview.js",
+        "static/onboarding.css",
         "static/themes.css",
         "static/search-keyboard.js",
         "static/chat-viewport.js",
@@ -19675,6 +19698,7 @@
         "tests/test_input_browser.cjs",
         "tests/test_search_keyboard_browser.cjs",
         "tests/test_chat_keyboard_browser.cjs",
+        "tests/test_settings_size_browser.cjs",
         "tests/test_settings_switches_browser.cjs",
         "tests/test_inline_profile_library_merge_browser.cjs",
         "tests/test_native_sync_settings_browser.cjs",
@@ -20729,6 +20753,11 @@
     "--icon-height": [
       "static/style.css"
     ],
+    "--icon-scale": [
+      "static/appearance.js",
+      "static/onboarding.css",
+      "static/style.css"
+    ],
     "--inline-fill": [
       "static/analytics/style.css"
     ],
@@ -21028,6 +21057,11 @@
     ],
     "--setup-card": [
       "static/onboarding.css"
+    ],
+    "--setup-scale": [
+      "static/appearance.js",
+      "static/onboarding.css",
+      "static/setup-preview.js"
     ],
     "--sheet-max-height": [
       "static/style.css"

@@ -50,7 +50,7 @@
     "label": "Units",
     "selector": "select[data-setting=unitSystem]",
     "parent": "tracking",
-    "step": "Under Measurement units, open {label}."
+    "step": "Open {label}."
   },
   "sound": {
     "label": "Rest timer sound",
@@ -60,10 +60,10 @@
     "requires": "Keep {{label:timer-enabled}} switched on in {{parent:timer-enabled}}."
   },
   "text-size": {
-    "label": "Text size",
+    "label": "Text and icon size",
     "selector": "[data-setting=textSize]",
     "parent": "accessibility",
-    "step": "Choose a percentage under {label}, then check how it fits on a workout row."
+    "step": "Drag {label} toward Small or Large."
   },
   "themes": {
     "label": "Themes",
@@ -310,12 +310,12 @@
     "step": "Tap {label} and confirm. Cancel leaves selection. Deleting chats keeps workouts and plans intact."
   },
   "rir-enabled": {
-    "label": "RIR",
+    "label": "Reps in reserve (RIR)",
     "selector": "[data-setting=rirEnabled]",
     "parent": "tracking"
   },
   "rpe-enabled": {
-    "label": "RPE",
+    "label": "Rating of perceived exertion (RPE)",
     "selector": "[data-setting=rpeEnabled]",
     "parent": "tracking"
   },

@@ -60,6 +60,8 @@ Training → Muscle Mapping has My exercises and Full library tabs. Filter by Al
 
 In the web app, open Settings → Data & sync → Update App to retry a failed update.
 
+Settings → Accessibility and the first profile setup screen share a live text and icon size slider. The Dashboard switch stays in Settings. Open Training → Dashboard → Edit to arrange widgets.
+
 ## Development workflow
 
 The [exercise identity catalogue](database/README.md#supplied-exercise-identity) links 356 exercises to families and equipment offline. Equipment labels distinguish variations such as Romanian Deadlift (Barbell), (Cable) and (Trap Bar). Older workout names and personal edits stay intact. Six built-in collections remain. Bodybuilding is still available as a training goal. The 66 historical labels protect existing exercise records. They do not populate the optional display menu.

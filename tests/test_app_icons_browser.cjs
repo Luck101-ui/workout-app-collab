@@ -1,3 +1,4 @@
+const {setSize}=require('./size-control.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process');
 const {chromium}=require('playwright');
 (async()=>{
@@ -21,7 +22,7 @@ const {chromium}=require('playwright');
   await page.reload();await ready();await open();assert.equal(await selected(),'muscle');
   await page.locator('[data-setting=theme]').selectOption('typewriter');assert.equal(await selected(),'muscle');
   await page.locator('[data-reset-section=display]').click();assert.equal(await selected(),'muscle');
-  await page.locator('[data-setting=textSize]').selectOption('120');
+  await setSize(page.locator('[data-setting=textSize]'),120);
   for(const width of [320,390,430,960]){
    await page.setViewportSize({width,height:900});if(await page.locator('[data-settings-target=app-icon]').getAttribute('aria-pressed')!=='true')await page.locator('[data-settings-target=app-icon]').click();
    const bounds=await page.locator('.app-icon-gallery').evaluate(element=>{const r=element.getBoundingClientRect();return {left:r.left,right:r.right,width:innerWidth};});

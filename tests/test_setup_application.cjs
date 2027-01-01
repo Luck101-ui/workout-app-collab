@@ -23,7 +23,7 @@ test('current drafts resume while older drafts restart the reviewed single flow'
 
 function accountHost(storage=new Storage()){
  box.localStorage=storage;box.document={addEventListener(){}};box.window.addEventListener=()=>{};box.window.matchMedia=()=>({matches:false});
- box.window.WorkoutAppearance={palette:a=>({mode:a.scheme||'dark'})};box.window.WorkoutProfile={read:()=>({name:'Account name'})};
+ box.window.WorkoutAppearance={textSize:v=>Number(v)||100,palette:a=>({mode:a.scheme||'dark'})};box.window.WorkoutProfile={read:()=>({name:'Account name'})};
  let opened;Q.init({getAppearance:()=>({theme:'graphite',scheme:'dark',unitSystem:'metric'}),open:m=>opened=m});return {storage,get opened(){return opened;}};
 }
 test('legacy account drafts migrate compatible answers into the current flow and persist once',()=>{

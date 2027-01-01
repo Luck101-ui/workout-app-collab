@@ -1,6 +1,6 @@
 {
   "contract": 2,
-  "edition": 7,
+  "edition": 8,
   "featured": [
     "rir",
     "effort",
@@ -2824,7 +2824,7 @@
         "larger text",
         "bigger font"
       ],
-      "shortAnswer": "Text size adjusts lettering across the app.",
+      "shortAnswer": "Drag the slider to adjust text and interface icons across the app.",
       "missing": "Changing the font or theme alone does not set the text scale. Look under {{path:text-size}}.",
       "related": [
         "appearance",

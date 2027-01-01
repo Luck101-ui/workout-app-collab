@@ -1,4 +1,9 @@
 {
+  "attribute.templateDisplay": {
+    "entry": "section.feature-templates",
+    "disposition": "shared",
+    "reason": "Each section can start hidden, collapsed or expanded."
+  },
   "attribute.name.joint_share": {
     "entry": "topic.train-together",
     "disposition": "shared",

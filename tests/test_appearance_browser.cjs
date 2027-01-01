@@ -1,3 +1,4 @@
+const {setSize}=require('./size-control.cjs');
 const assert=require('node:assert/strict'),{spawn}=require('node:child_process'),fs=require('node:fs'),{chromium}=require('playwright');
 (async()=>{const dir=fs.mkdtempSync('/tmp/workout-settings-test-'),server=spawn('python3',['-B',require('node:path').resolve(__dirname,'..')+'/server.py','--port','18561','--db',dir+'/qa.db']);let browser;try{
  await new Promise((ok,no)=>{server.stdout.once('data',ok);server.once('exit',c=>no(Error('server '+c)))});
@@ -12,7 +13,7 @@ const assert=require('node:assert/strict'),{spawn}=require('node:child_process')
 await page.locator('[data-setting="scheme"]').selectOption('light');assert.equal(await page.locator('html').getAttribute('data-color-scheme'),'light');
 await page.locator('[data-setting="accent"]').fill('#eec5ff');assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('workout.settings')).accent),'#eec5ff');
 await page.locator('[data-section="themes"]').click();await page.locator('[data-action="appearance-theme"][data-theme="graphite"]').click();assert.equal(await page.locator('html').getAttribute('data-appearance-theme'),'graphite');await back();assert.equal(await page.locator('[data-setting="theme"]').inputValue(),'graphite');assert.equal(await page.locator('[data-setting="accent"]').inputValue(),'#eec5ff');
-await page.locator('[data-setting="font"]').selectOption('rounded');await page.locator('[data-setting="textSize"]').selectOption('120');
+await page.locator('[data-setting="font"]').selectOption('rounded');await setSize(page.locator('[data-setting="textSize"]'),120);
 for(const width of [320,390,430]){await page.setViewportSize({width,height:844});assert(await page.locator('.settings-page').evaluate(e=>e.scrollWidth<=e.clientWidth));}
 await page.setViewportSize({width:390,height:844});await page.locator('.settings-page .sheet-content').evaluate(e=>e.scrollTop=0);await page.screenshot({path:'/tmp/appearance-light.png'});
 await page.locator('[data-setting="scheme"]').selectOption('system');await page.emulateMedia({colorScheme:'dark'});await page.waitForFunction(()=>document.documentElement.dataset.colorScheme==='dark');assert.equal(await page.locator('html').getAttribute('data-color-scheme'),'dark');await page.emulateMedia({colorScheme:'light'});await page.waitForFunction(()=>document.documentElement.dataset.colorScheme==='light');assert.equal(await page.locator('html').getAttribute('data-color-scheme'),'light');

@@ -272,8 +272,8 @@ function beginGesture(event){
  if(target.closest?.('.gesture-background,.gesture-background-floating'))return;
  if(opened&&opened!==row)closeRow();
  const message=target.closest?.('#modal-root [data-message-page]');
- if(message&&!direct&&!target.closest('dialog,input,textarea,select,a,[contenteditable=true],[data-page-swipe="ignore"]')){
-  const back=message.querySelector('.sheet-grabber');
+ if(message&&!direct&&!(message.matches('.settings-page')&&target.closest('[data-sheet-drag-region],[data-reorder-handle]'))&&!target.closest('dialog,input,textarea,select,a,[contenteditable=true],[data-page-swipe="ignore"]')){
+  const back=message.querySelector(message.matches('.settings-page')?'[data-action="settings-back"]':'.sheet-grabber');
   if(back){
    gesture={kind:'message',node:message,handle:back,touch:!!event.fromTouch,id:event.pointerId,startX:event.clientX,startY:event.clientY,x:event.clientX,y:event.clientY,active:false};
    return;
