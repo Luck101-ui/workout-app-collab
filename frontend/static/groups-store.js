@@ -10,11 +10,12 @@ async function initDevice(){try{await new Promise((resolve,reject)=>{const r=ind
 // Existing local groups, demos and personal goals stay in the device store.
 // The online projection is held in memory and always comes from the server.
 let remote=null,chain=Promise.resolve(),lastRead=0;
+const demoPreference='workout.social.showDemoFriends';
 function workspace(){
  const native=window.WorkoutNative;
  if(native)return native.syncEnabled?.()?native.workspace?.():null;
  const context=window.WorkoutAccounts?.context;
- if(canSelectSource()&&localStorage.getItem('workout.social.source')==='device')return null;
+ if(canSelectSource()&&(localStorage.getItem('workout.social.source')==='device'||localStorage.getItem(demoPreference)==='on'))return null;
  return context?.sync_id && (context.community || context.account?.consent) ? context.sync_id:null;
 }
 function canSelectSource(){
@@ -24,22 +25,47 @@ function selectSource(source){
  if(!canSelectSource()||!['device','shared'].includes(source))throw Error('Social view is unavailable.');
  return serial(()=>{
   localStorage.setItem('workout.social.source',source);
+  if(source==='shared')localStorage.setItem(demoPreference,'off');
   remote=null;
   error=null;
   refreshOnline();
  });
 }
-async function openDemoFriends(rows){
- if(connected()&&!canSelectSource())throw Error('Demo friends are available on this device only.');
- await transaction(s=>{
-  D.apply(s,'demo',{},rows);
-  for(const person of D.people(s).filter(p=>p.demo))D.apply(s,'friend-add',{id:person.id},rows);
+function demoFriendsShown(){
+ return !connected()&&localStorage.getItem(demoPreference)!=='off'&&!!state?.groups.some(group=>group.demo);
+}
+async function setDemoFriends(show,rows,addMissing=false){
+ if(show&&connected()&&!canSelectSource())throw Error('Demo friends are available on this device only.');
+ return serial(async()=>{
+  if(show){
+   await transaction(s=>{
+    if(!addMissing&&s.groups.some(group=>group.demo))return;
+    D.apply(s,'demo',{},rows);
+    for(const person of D.people(s).filter(p=>p.demo))D.apply(s,'friend-add',{id:person.id},rows);
+   });
+  }
+  localStorage.setItem(demoPreference,show?'on':'off');
+  error=null;
+  emit();
+  refreshOnline();
  });
- if(canSelectSource())await selectSource('device');
 }
 function connected(){return !!workspace();}
+function deviceView(){
+ if(localStorage.getItem(demoPreference)!=='off'||!state.groups.some(group=>group.demo))return state;
+ // Filter the display copy only. Backups and edits retain the full device records.
+ const groups=new Set(state.groups.filter(g=>g.demo).map(g=>g.id));
+ const friends=new Set(D.people(state).filter(p=>p.demo).map(p=>p.id));
+ const goals=new Set(state.goals.filter(g=>groups.has(g.groupId)).map(g=>g.id));
+ return {...state,groups:state.groups.filter(g=>!groups.has(g.id)),
+  members:state.members.filter(m=>!groups.has(m.groupId)&&!friends.has(m.userId)),
+  contacts:(state.contacts||[]).filter(p=>!friends.has(p.id)),friends:D.friendIds(state).filter(id=>!friends.has(id)),
+  posts:state.posts.filter(p=>!groups.has(p.groupId)&&!friends.has(p.authorId)),
+  goals:state.goals.filter(g=>!goals.has(g.id)),participations:state.participations.filter(p=>!goals.has(p.goalId)),
+  demoPartnerId:null};
+}
 function onlineView(){
- if(!connected())return state;
+ if(!connected())return deviceView();
  // Offline startup must never reuse a local preview's automatic audience.
  const social=remote?clone(view(remote)):{...D.initial(),actorId:state.actorId,connected:true,finishFriends:false};
 
@@ -161,7 +187,7 @@ function backup(){
  return {format:'workout-groups-backup',exportedAt:new Date().toISOString(),data};
 }
 window.WorkoutGroupsStore={
- init,command,restore,connected,canSelectSource,selectSource,openDemoFriends,refreshSocial:()=>serial(()=>send('state')),backup,get:()=>state?clone(view(onlineView())):null,
+ init,command,restore,connected,canSelectSource,selectSource,setDemoFriends,demoFriendsShown,refreshSocial:()=>serial(()=>send('state')),backup,get:()=>state?clone(view(onlineView())):null,
  video:id=>{const data=connected()?remote:state;return data?.posts.find(p=>p.id===id&&D.canViewPost(data,p))?.moduleVideo||null;},
  error:()=>error,subscribe:fn=>{listeners.add(fn);return()=>listeners.delete(fn);}
 };

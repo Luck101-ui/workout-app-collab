@@ -48,14 +48,14 @@ function markup(m){
  if(m.type!=='friend-pass')return null;
  let title='Add friends',body='',footer='';
  const note=t=>'<p class="sheet-note">'+esc(t)+'</p>';
- if(m.view==='home'){
-  body=inviteControl('friend-pass-show','My invite link &amp; QR code','primary')+inviteControl('friend-pass-scan','Scan a friend’s QR code')+inviteControl('friend-pass-paste','Paste an invite link','text');
-  if(WorkoutGroupsStore.canSelectSource())body+=inviteControl('groups-demo-friends','Try demo friends on this device','text');
- }else if(m.view==='show'){
+ if(m.view==='show'){
   title='Your friend invite';
-  body=pass?'<div data-friend-card><strong>'+esc(personalName())+'</strong>'+qr(link(pass.token))+'<small>One person · Expires '+esc(new Date(pass.expires).toLocaleDateString(undefined,{month:'short',day:'numeric'}))+'</small></div>':note('Creating invitation…');
-  if(m.error&&!pass)footer=inviteControl('friend-pass-show','Try again','primary');
-  if(pass)footer=inviteControl('friend-pass-share','Share link','primary')+inviteControl('friend-pass-copy','Copy link')+inviteControl('friend-pass-new','Create another invite','text');
+  if(pass){
+   body='<div data-friend-card><strong>'+esc(personalName())+'</strong>'+qr(link(pass.token))+'<small>One person · Expires '+esc(new Date(pass.expires).toLocaleDateString(undefined,{month:'short',day:'numeric'}))+'</small></div>';
+   footer=inviteControl('friend-pass-share','Share link','primary')+inviteControl('friend-pass-copy','Copy link');
+  }else if(m.error)footer=inviteControl('friend-pass-show','Try again','primary');
+  else body=note('Creating invitation…');
+  body+='<details data-invite-options><summary>More invite options</summary>'+inviteControl('friend-pass-scan','Scan a friend’s QR code','text')+inviteControl('friend-pass-paste','Paste an invite link','text')+(pass?inviteControl('friend-pass-new','Create another invite','text'):'')+'</details>';
  }else if(m.view==='scan'){
   title='Scan a friend’s code';
   body='<video data-friend-camera playsinline muted aria-label="QR scanner"></video>'+note('Point your camera at their Workout QR code.');
@@ -123,15 +123,16 @@ async function handle(action){
   }else if(kind==='accept'){
    if(m.busy)return true;
    m.busy=true;
-   try{await request('accept',m.token);localStorage.removeItem(pendingKey);host.closeModal(true);host.toast('Friend added');await WorkoutGroupsStore.refreshSocial();}finally{m.busy=false;}
+   try{await request('accept',m.token);localStorage.removeItem(pendingKey);host.closeModal(true);host.toast('Friend added');if(WorkoutGroupsStore.connected())await WorkoutGroupsStore.refreshSocial();}finally{m.busy=false;}
   }else if(kind==='done'){localStorage.removeItem(pendingKey);host.closeModal(true);}
   else if(kind==='new'){pass=null;return handle('friend-pass-show');}
  }catch(e){if(e.name!=='AbortError')error(m,e);}
  return true;
 }
+function available(){return !window.WorkoutNative&&(WorkoutGroupsStore.canSelectSource()||WorkoutGroupsStore.connected());}
 function incoming(){
  const token=localStorage.getItem(pendingKey);
- if(tokenPattern.test(token)&&WorkoutGroupsStore.connected()&&!localStorage.getItem('workout.alpha.setup-pending'))preview(token);
+ if(tokenPattern.test(token)&&available()&&!localStorage.getItem('workout.alpha.setup-pending'))preview(token);
 }
 function init(api){
  host=api;
@@ -142,5 +143,5 @@ function init(api){
  new MutationObserver(()=>{if(camera&&!document.querySelector('[data-friend-camera]'))stopCamera();}).observe(document.querySelector('#modal-root'),{childList:true,subtree:true});
  window.addEventListener('workout-social-ready',incoming);
 }
-window.WorkoutFriendInvites={init,markup,handle,incoming,open:()=>open('home'),request};
+window.WorkoutFriendInvites={init,markup,handle,incoming,available,open:()=>handle('friend-pass-show'),request};
 })();

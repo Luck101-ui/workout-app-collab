@@ -453,5 +453,10 @@
     "entry": "section.groups",
     "disposition": "shared",
     "reason": "Selects the Social data source independently of the current tab."
+  },
+  "attribute.id.social-demo-friends": {
+    "entry": "section.groups",
+    "disposition": "shared",
+    "reason": "Shows or hides saved demo friends and their local activity."
   }
 }

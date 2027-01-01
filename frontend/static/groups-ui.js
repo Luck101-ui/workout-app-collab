@@ -487,7 +487,7 @@ function settingsContent(section){
  if(section==='goals')return `<p class="sheet-note">Manage targets, priorities, linked templates and review dates in Goal Manager. Keep progress and training tools on Dashboard.</p><div class="settings-group">${b('groups-goal-workspace',`${api.icon('trophy')}<span>Open Goal Manager</span>${api.icon('chevron')}`,'settings-link')}${b('groups-goal-create',`${api.icon('plus')}<span>Add a goal</span>${api.icon('chevron')}`,'settings-link')}</div><p class="sheet-note">Goals are saved on this device. Export or restore them through Data & sync → Groups & goals backup.</p>`;
  const source=S.canSelectSource()?`<div class="settings-choice"><label for="social-source">Social view</label><select id="social-source"><option value="shared" ${S.connected()?'selected':''}>Shared Social</option><option value="device" ${S.connected()?'':'selected'}>This device</option></select></div>`:'';
  const row=(action,icon,label)=>b(action,api.icon(icon)+'<span>'+label+'</span>'+api.icon('chevron'),'settings-link');
- const demo=enabled()&&(S.canSelectSource()||!S.connected())?row('groups-demo-friends','groups','Try demo friends'):'';
+ const demo=enabled()&&(S.canSelectSource()||!S.connected())?`<label class="setting-toggle"><span>Show demo friends</span><span class="core-switch"><input id="social-demo-friends" type="checkbox" role="switch" ${S.demoFriendsShown()?'checked':''}><span class="core-switch-track" aria-hidden="true"></span></span></label>`:'';
  return `<h3 class="appearance-heading">Navigation</h3><div class="settings-group">${tabToggle()}${source}</div>
  ${demo?`<h3 class="appearance-heading">Demo on this device</h3><div class="settings-group">${demo}</div>`:''}
  <h3 class="appearance-heading">Training &amp; sharing</h3><div class="settings-group">${row('groups-feed-settings','history','Workout posts &amp; Activity')}${window.WorkoutFriendPresence.settings()}${window.WorkoutSharing.settings()}</div>
@@ -572,12 +572,12 @@ async function handleAction(action,d={},origin){
  case 'groups-demo-remove-prompt':open('demo-remove',{id:d.id});break;
  case 'groups-demo-remove':await run('demo-remove',{id:d.id});groupId=null;api.closeModal(true);api.render();api.toast('Demo community removed');break;
  case 'groups-section':case 'groups-view':{captureSocialContent(d.view);captureSocialUnderline(d.view);window.WorkoutMotion?.settle(null,'tab:groups:');setSocialView(d.view);api.render();document.querySelector('.social-section[aria-current=page]')?.focus({preventScroll:true});window.scrollTo(0,0);break;}
- case 'groups-find-friends':if(S.connected()&&!window.WorkoutNative)window.WorkoutFriendInvites.open();else open('find-friends');break;
+ case 'groups-find-friends':if(window.WorkoutFriendInvites.available())await window.WorkoutFriendInvites.open();else open('find-friends');break;
 
  case 'groups-friends-letter':jumpToFriends(d.letter);break;
  case 'groups-friend-activity':open('workout-view',{id:d.id,restoreSelector:`${origin?.classList.contains('group-post-title')?'.group-post-title':':not(.group-post-title)'}[data-action="groups-friend-activity"][data-id="${CSS.escape(d.id)}"]`});break;
  case 'groups-demo-friends':{
-  await S.openDemoFriends(sessions());
+  await S.setDemoFriends(true,sessions(),true);
   setSocialView('friends',{resetSearch:true});
   api.closeModal(true);api.setTab('groups');api.render();
   document.querySelector('.social-section[aria-current=page]')?.focus({preventScroll:true});
@@ -672,6 +672,17 @@ async function submit(form){
 document.addEventListener('change',async event=>{const el=event.target;try{
  if(el.closest('#groups-module-form')){modules.change(el);return;}
  if(el.matches('[data-module-video]')){await modules.attach(el);return;}
+ if(el.id==='social-demo-friends'){
+  el.disabled=true;
+  try{
+   await S.setDemoFriends(el.checked,sessions());
+   setSocialView('friends',{resetSearch:true});
+  }finally{
+   api.render();api.renderModal();
+   document.getElementById('social-demo-friends')?.focus({preventScroll:true});
+  }
+  return;
+ }
  if(el.id==='social-source'){
   await S.selectSource(el.value);
   setSocialView('activity',{resetSearch:true});

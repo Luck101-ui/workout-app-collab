@@ -9,7 +9,7 @@ location: "Settings → Features → Social"
 
 Under **Navigation**, choose whether Social appears in the bottom bar. On the private web app, **Social view** lets you choose **Shared Social** for connected friends or **This device** for local groups and earlier connections. Activity, Friends and Groups remember this choice.
 
-Tap **Try demo friends** to open nine fictional friends and a sample group on this device. You can also open the demo from **Social → Friends → Add friends**. Choose **Shared Social** again to return to your connected friends.
+Turn **Show demo friends** on to see sample friends and their activity in the device preview. Turn it off to hide them and resume your selected Social view. Your saved demo group and practice activity remain available when you turn it back on. Add friends opens your QR invitation in either view on the private web app.
 
 Under **Training & sharing**, choose workout post audiences, training status, a training partner or plan and gym sharing. Available controls depend on your account.
 
