@@ -18,7 +18,20 @@ const accent=await p.evaluate(()=>WorkoutAppearance.defaults.accent);
 assert.equal(await p.locator('.onboarding-backdrop').evaluate(el=>getComputedStyle(el).getPropertyValue('--accent-fill').trim()),accent);
 assert.equal(await p.locator('.setup-footer .primary').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(50, 168, 255)');
 assert.equal(await p.getByText('More setup options',{exact:true}).count(),0);await field('name').fill('Avery');await next();await field('experience','experienced').check();await field('returning').check();await next();
-assert(await field('familiarity','detailed').isChecked());assert.match(await p.locator('.setup-layout-preview').innerText(),/Set editor/);await p.screenshot({path:dir+'/layout.png'});await p.getByText('Help me choose a layout',{exact:true}).click();await field('layoutAnswer','some').check();assert(await field('familiarity','some').isChecked());assert.match(await p.locator('.setup-layout-preview').innerText(),/My templates/);await p.locator('[data-action=onboarding-v2-quiz-toggle]').click();for(let i=0;i<10;i++){await field('quiz-'+i,'3').check();await p.locator(`[data-action=onboarding-v2-${i===9?'quiz-review':'quiz-next'}]`).click();}await p.getByRole('button',{name:'Keep my choice',exact:true}).click();assert(await field('familiarity','some').isChecked());
+const layoutOptions=p.locator('.setup-layout-options label');
+for(const width of [320,390]){
+ await p.setViewportSize({width,height:844});
+ const bounds=await layoutOptions.evaluateAll(labels=>labels.map(label=>label.getBoundingClientRect().top));
+ assert.equal(bounds.length,3);
+ assert.equal(new Set(bounds).size,1);
+}
+assert.deepEqual(await p.locator('.setup-layout-preview dt').allTextContents(),['Home screen','During a workout']);
+await field('familiarity','detailed').focus();
+await p.keyboard.press('ArrowLeft');
+assert(await field('familiarity','some').isChecked());
+assert.match(await p.locator('.setup-layout-preview dd').last().innerText(),/effort.*drop sets/i);
+await p.keyboard.press('ArrowRight');
+assert(await field('familiarity','detailed').isChecked());assert.match(await p.locator('.setup-layout-preview').innerText(),/programming blocks, muscle mapping and advanced analytics/);await p.screenshot({path:dir+'/layout.png'});await p.getByText('Help me choose a layout',{exact:true}).click();await field('layoutAnswer','some').check();assert(await field('familiarity','some').isChecked());assert.match(await p.locator('.setup-layout-preview').innerText(),/templates, weekly plans and progress charts/);await p.locator('[data-action=onboarding-v2-quiz-toggle]').click();for(let i=0;i<10;i++){await field('quiz-'+i,'3').check();await p.locator(`[data-action=onboarding-v2-${i===9?'quiz-review':'quiz-next'}]`).click();}await p.getByRole('button',{name:'Keep my choice',exact:true}).click();assert(await field('familiarity','some').isChecked());
 await next();await field('selectedGoal','strength').check();await field('selectedGoal','hypertrophy').check();assert(await field('selectedGoal','health').isDisabled());await p.getByText('Optional muscle focus',{exact:true}).click();await field('muscleFocus','Glutes').check();await field('muscleFocus','Back').check();assert(await field('muscleFocus','Arms').isDisabled());await next();
 await field('structure','weekly').check();await field('starterRoute','beginner').check();assert(await p.getByText('Beginner training foundations',{exact:true}).isVisible());assert.equal(await field('starterId').count(),3);await field('starterRoute','own').check();await next();await p.getByText('Optional extras',{exact:true}).click();await field('trackFood').check();await p.locator('[data-setup-step=ready]').waitFor();console.log('Review reached');assert.equal(await field('support').inputValue(),'minimal');assert(await field('previewWidget','training-week').isChecked());assert(await field('previewWidget','macros').isChecked());
 await p.getByText('Customise tools',{exact:true}).click();assert(await p.getByRole('switch',{name:'Perceived exertion (RPE)',exact:true}).isChecked());assert.equal(await p.getByRole('switch',{name:'Muscle Visualizer',exact:true}).isChecked(),false);await p.getByRole('switch',{name:'Perceived exertion (RPE)',exact:true}).uncheck();await p.getByText('Edit dashboard cards',{exact:true}).click();await field('previewWidget','muscle-volume-bars').click();assert.equal(await field('previewWidget','muscle-volume-bars').count(),0);
@@ -28,10 +41,10 @@ const prefs=await p.evaluate(()=>WorkoutPreferences.get());assert.equal(prefs.ac
 assert.equal(await p.evaluate(()=>JSON.stringify({sessions:WorkoutStore.getState().sessions,templates:WorkoutStore.getState().templates,plans:WorkoutStore.getState().weekly_plans})),baseline);
 if(!native)await ctx.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);assert.equal(await p.evaluate(()=>WorkoutPreferences.get().rirEnabled),true);assert.equal(await p.evaluate(()=>WorkoutPreferences.get().rpeEnabled),false);await ctx.setOffline(false);
 // New-account entry uses the same first screen; draft choices survive a reload.
-await p.evaluate(()=>WorkoutSetupPreview.startAccount(null));await field('name').fill('Draft name');await next();await field('experience','new').check();await next();await field('familiarity','detailed').check();const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('workout.alpha.setup-draft')));assert.equal(saved.stepKey,'familiarity');await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await p.evaluate(d=>WorkoutSetupPreview.startAccount(d),saved);assert(await field('familiarity','detailed').isChecked());await field('familiarity','simple').check();await p.locator('[data-action=onboarding-v2-quiz-toggle]').click();const correct=[0,1,2,1,0,2,1,0,2,1];for(let i=0;i<10;i++){await field('quiz-'+i,String(correct[i])).check();await p.locator(`[data-action=onboarding-v2-${i===9?'quiz-review':'quiz-next'}]`).click();}await p.getByRole('button',{name:'Use this suggestion',exact:true}).click();assert(await field('familiarity','detailed').isChecked());
+await p.evaluate(()=>WorkoutSetupPreview.startAccount(null));await field('name').fill('Draft name');await next();await field('experience','new').check();await next();await field('familiarity','detailed').check();const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('workout.alpha.setup-draft')));assert.equal(saved.stepKey,'familiarity');await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await p.evaluate(d=>WorkoutSetupPreview.startAccount(d),saved);assert(await field('familiarity','detailed').isChecked());await field('familiarity','simple').check();await p.getByText('Help me choose a layout',{exact:true}).click();await p.locator('[data-action=onboarding-v2-quiz-toggle]').click();const correct=[0,1,2,1,0,2,1,0,2,1];for(let i=0;i<10;i++){await field('quiz-'+i,String(correct[i])).check();await p.locator(`[data-action=onboarding-v2-${i===9?'quiz-review':'quiz-next'}]`).click();}await p.getByRole('button',{name:'Use this suggestion',exact:true}).click();assert(await field('familiarity','detailed').isChecked());
 // Switch a resumed draft to Focused and take the short path through review.
 await field('familiarity','simple').check();
-assert.equal(await field('support').count(),0);assert.equal(await p.locator('.setup-stage').innerText(),'Profile › Layout › Review');
+assert.equal(await field('support').count(),0);assert.equal(await p.locator('.setup-stage').innerText(),'Setup · 3 of 4');
 assert.match(await p.locator('.setup-layout-preview').innerText(),/Today/);
 await next();
 await p.locator('[data-setup-step=ready]').waitFor();
@@ -88,7 +101,7 @@ assert(await p.getByRole('dialog').getByRole('button',{pressed:true}).filter({ha
 await p.locator('.sheet-grabber').last().click();
 const planName=await p.evaluate(()=>WorkoutStore.getState().weekly_plans.find(plan=>!plan.archived).name);
 await reviewFocused();
-assert((await p.locator('.onboarding-intro').innerText()).includes(planName));
+assert.equal(await p.locator('#setup-preview-title').innerText(),planName);
 await p.getByRole('button',{name:'Open my training week'}).click();
 await p.locator('[data-setup-step=ready]').waitFor({state:'hidden'});
 const week=p.locator('.dashboard-modules .dashboard-size-small [data-widget-size=small]');

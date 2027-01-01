@@ -4398,6 +4398,7 @@
         "static/import-ui.js",
         "static/planner-ui.js",
         "static/setup-application.js",
+        "static/setup-preview.js",
         "static/sharing.js",
         "static/style.css",
         "static/tracking.js"
@@ -5525,6 +5526,7 @@
         "static/import-ui.js",
         "static/planner-ui.js",
         "static/setup-application.js",
+        "static/setup-preview.js",
         "static/sharing.js",
         "static/split-library.js",
         "static/style.css",
@@ -7769,6 +7771,7 @@
         "static/manual.html",
         "static/motion.js",
         "static/needs-widgets.js",
+        "static/onboarding.css",
         "static/onboarding.js",
         "static/profile-widgets.js",
         "static/setup-preview.js",
@@ -8234,6 +8237,7 @@
         "static/library-browser.css",
         "static/motion.css",
         "static/nutrition.css",
+        "static/onboarding.css",
         "static/style.css"
       ],
       "owner": "ui.button",
@@ -8253,6 +8257,7 @@
         "static/needs-widgets.js",
         "static/nutrition-ui.js",
         "static/nutrition.css",
+        "static/onboarding.css",
         "static/onboarding.js",
         "static/profile-ui.js",
         "static/profile-widgets.js",
@@ -15485,6 +15490,26 @@
         "static/setup-preview.js"
       ]
     },
+    "setup-layout-edit": {
+      "definitions": [
+        "static/onboarding.css"
+      ],
+      "owner": "ui.help",
+      "references": [
+        "static/onboarding.css",
+        "static/setup-preview.js"
+      ]
+    },
+    "setup-layout-options": {
+      "definitions": [
+        "static/onboarding.css"
+      ],
+      "owner": "ui.help",
+      "references": [
+        "static/onboarding.css",
+        "static/setup-preview.js"
+      ]
+    },
     "setup-layout-preview": {
       "definitions": [
         "static/onboarding.css"
@@ -15532,6 +15557,16 @@
       "references": [
         "static/setup.js",
         "static/style.css"
+      ]
+    },
+    "setup-plan-label": {
+      "definitions": [
+        "static/onboarding.css"
+      ],
+      "owner": "ui.help",
+      "references": [
+        "static/onboarding.css",
+        "static/setup-preview.js"
       ]
     },
     "setup-preview-note": {
@@ -19630,7 +19665,7 @@
       ]
     },
     "ui.help": {
-      "classCount": 50,
+      "classCount": 53,
       "classes": [],
       "consumers": [
         "static/accounts.css",
@@ -20439,6 +20474,7 @@
       "static/ask-axo.css",
       "static/groups.css",
       "static/library-browser.css",
+      "static/onboarding.css",
       "static/style.css"
     ],
     "--accent-ink": [

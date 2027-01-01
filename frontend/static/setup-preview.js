@@ -1,6 +1,6 @@
 /* Shared setup: preview, account startup and reviewed application to this profile. */
 (()=>{'use strict';
-const steps=[['profile','Let’s get started'],['experience','Training experience'],['familiarity','Layout and guidance'],['goals','Your goals'],['dashboard','Starting workouts'],['ready','Your starting setup']];
+const steps=[['profile','Your profile'],['experience','Training experience'],['familiarity','Layout and guidance'],['goals','Your goals'],['dashboard','Starting workouts'],['ready','Your starting setup']];
 const themes={graphite:[window.WorkoutAppearance.themes.graphite.name,'A clean, familiar look for everyday training. Plain and simple.'],performance:[window.WorkoutAppearance.themes.performance.name,'Sharper shapes and strong headings for a focused training workspace.'],midnight:[window.WorkoutAppearance.themes.midnight.name,'Cool blue surfaces with a calm, focused feel. Available in light and dark.']};
 const experiences=[
  ['new','New to training','I’m learning the exercises and how to put a workout together.'],
@@ -106,22 +106,41 @@ function quizMarkup(d){
 
 function checkbox(key,label,checked,attrs=''){return `<label class="onboarding-choice"><input type="checkbox" data-setup-field="${key}" ${checked?'checked':''} ${attrs}>${esc(label)}</label>`;}
 function beginnerPacks(d){const packs=window.WorkoutPresetCatalogue?.packs||[];return packs.filter(p=>/^Beginner/i.test(p.level)).sort((a,b)=>Number(b.goal==='Hypertrophy'&&d.selectedGoals.includes('hypertrophy'))-Number(a.goal==='Hypertrophy'&&d.selectedGoals.includes('hypertrophy')));}
-function layoutPreview(level, units){
- const load=units==='imperial'?'lb':'kg';
- const examples={
-  simple:['Today','Training week',[['Monday','Full body · 3 exercises']]],
-  some:['Training','Dashboard',[['My templates','Full body'],['Weekly workouts','2 completed']]],
-  detailed:['Set editor','Goblet squat',[['Set 1','10 reps · '+(load==='kg'?'12 kg':'25 lb')],['Effort','2 RIR'],['Execution','Controlled · 3 s lowering']]]
- };
- const [screen,section,rows]=examples[level];
- return `<figure class="setup-layout-preview"><figcaption>Example · ${setup.levels[level]}</figcaption><strong>${screen}</strong><div><b>${section}</b>${rows.map(([label,value])=>`<p><span>${label}</span><span>${value}</span></p>`).join('')}</div></figure>`;
+const layoutComparison={
+ simple:['Today opens to your training week. Choose a day to see its workout.',
+  'Log weight and reps, then mark each set complete.'],
+ some:['Training brings together templates, weekly plans and progress charts.',
+  'Log weight, reps and effort. Mark drop sets and failure sets.'],
+ detailed:['Training also includes programming blocks, muscle mapping and advanced analytics.',
+  'Track effort, tempo and execution, and record your equipment setup.']
+};
+function layoutChooser(d){
+ const [home,workout]=layoutComparison[d.familiarity];
+ const options=familiarities.map(([id,name])=>`<label><input type="radio" name="setup-familiarity" data-setup-field="familiarity" value="${id}" ${id===d.familiarity?'checked':''}><span>${name}</span></label>`).join('');
+ return title('How much detail do you want?')+
+  `<fieldset class="setup-layout-options"><legend class="visually-hidden">Layout</legend>${options}</fieldset>
+   <dl class="setup-layout-preview" aria-live="polite" aria-atomic="true">
+    <div><dt>Home screen</dt><dd>${home}</dd></div>
+    <div><dt>During a workout</dt><dd>${workout}</dd></div>
+   </dl>`+
+  '<details><summary>Help me choose a layout</summary><fieldset class="onboarding-fieldset"><legend>What would you like to record during a set?</legend>'+
+  choice('layoutAnswer',[['simple','Weight and reps'],['some','Weight, reps and effort'],['detailed','Detailed execution']],d.familiarity)+'</fieldset>'+
+  b('quiz-toggle','Take the optional 10-question quiz','text-button')+'</details>'+
+  (d.familiarity==='simple'?'':'<details><summary>Starting guide · '+label(supports,d.support)+'</summary>'+
+   select('support','Guidance',d.support,supports.map(([id,name])=>[id,name]))+'<p class="sheet-note">'+supports.find(([id])=>id===d.support)[2]+'</p></details>');
 }
-function setupStage(key,d){
- const stages=d.familiarity==='simple'?['Profile','Layout','Review']:['Profile','Layout','Training','Review'];
- const current={profile:'Profile',experience:'Layout',familiarity:'Layout',goals:'Training',dashboard:'Training',ready:'Review'}[key];
- if(!current)return '';
- return '<p class="setup-stage" aria-label="Setup progress">'+stages.map(stage=>stage===current?
-  '<strong aria-current="step">'+stage+'</strong>':stage).join('<span aria-hidden="true"> › </span>')+'</p>';
+function setupHeader(m,isQuiz){
+ // A resumed draft can still be on a longer-route screen after a layout change.
+ const shortRoute=m.draft.familiarity==='simple'&&(m.step<3||m.step===steps.length-1);
+ const total=shortRoute?4:steps.length;
+ const step=m.step===steps.length-1?total:m.step+1;
+ const progress=isQuiz?'Optional quiz':`Setup · ${step} of ${total}`;
+ const back=!isQuiz&&m.step>0?b('back',host.icon('back'),'icon-button','aria-label="Back"'+(m.saving?' disabled':'')):'';
+ const demo=m.live&&window.WorkoutNativeProfile?.demo;
+ const end=demo?window.WorkoutUI.button({action:'native-profile-manager',variant:'text',
+  html:'Demo · '+esc(window.WorkoutNativeProfile.name),attributes:'aria-label="Switch demo profile"'}):
+  m.live?'':b('exit',host.icon('close'),'icon-button','aria-label="Cancel setup"'+(m.saving?' disabled':''));
+ return `<header class="setup-apply-header">${back}<span class="setup-stage">${progress}</span>${end}</header>`;
 }
 function landing(d){
  if(host.editorOpen?.())return ['Save setup','Your current editor will stay open.'];
@@ -133,10 +152,13 @@ function landing(d){
 function focusedReview(m){
  const d=m.draft,plan=m.applySetup?window.WorkoutFocusWidgets.todayPlan(d.planId):null;
  const editing=host.editorOpen?.();
- const intro=editing?'Your current editor will stay open.':plan?'Open '+esc(plan.name)+' in Today. Choose a day to see its workout.':'Choose a weekly plan to see your workouts in Today.';
+ const intro=editing?'Your current editor will stay open.':plan?'Open Today and choose a day to see its workout.':'Choose a weekly plan to see your workouts in Today.';
  const explore=m.applySetup&&!plan&&!editing?window.WorkoutUI.button({action:'onboarding-v2-apply',variant:'text',html:'Explore Today',attributes:'data-destination="today"'+(m.saving?' disabled':'')}):'';
- return title('Your training space is ready',intro)+
-  '<div class="setup-summary"><div><span>Layout</span><strong>Focused</strong>'+b('jump','Edit','text-button','data-step="familiarity" aria-label="Edit layout"')+'</div></div>'+
+ return (plan?'<p class="setup-plan-label">Your weekly plan</p>':'')+
+  title(plan?esc(plan.name):'Your training week',intro)+
+  window.WorkoutUI.button({action:'onboarding-v2-jump',variant:'text',className:'text-button setup-layout-edit',
+   html:'<span>Layout</span><strong>Focused <span aria-hidden="true">›</span></strong>',
+   attributes:'data-step="familiarity" aria-label="Edit layout, currently Focused"'})+
   setup.levelSummary('simple',setup.levelDefaults('simple'),false)+explore;
 }
 function initialContent(m,key,r){
@@ -144,17 +166,13 @@ function initialContent(m,key,r){
  if(d.quizOpen)return quizMarkup(d);
  if(key==='profile'){
   const account=window.WorkoutAccounts?.context?.account,consent=m.applySetup&&account&&account.kind!=='owner';
-  return title('Let’s get started','Choose your name and units.')+field('name','Name',d.name,'maxlength="50" autocomplete="nickname"')+select('units','Units',d.units,[['metric','Metric · kg / km'],['imperial','Imperial · lb / miles']])+(consent?checkbox('consent','I agree to share my training and app activity with account admins for support.',d.consent)+'<details><summary>About your data</summary><p>Your workouts and setup sync to Luis’s Mac. Account administrators can view your profile, workouts, usage events, import/export results and technical errors to support this alpha. Offline activity arrives after reconnection. Suspending access does not erase your phone’s offline copy.</p></details>':'');
+  return title('Your profile')+field('name','Name',d.name,'maxlength="50" autocomplete="nickname"')+select('units','Units',d.units,[['metric','Metric · kg / km'],['imperial','Imperial · lb / miles']])+(consent?checkbox('consent','I agree to share my training and app activity with account admins for support.',d.consent)+'<details><summary>About your data</summary><p>Your workouts and setup sync to Luis’s Mac. Account administrators can view your profile, workouts, usage events, import/export results and technical errors to support this alpha. Offline activity arrives after reconnection. Suspending access does not erase your phone’s offline copy.</p></details>':'');
  }
- if(key==='experience')return title('How familiar are you with training?')+choice('experience',experiences,d.experience)+checkbox('returning','I’m getting back into training after a break.',d.returning)+b('experience-skip','Skip for now','text-button')+'<p class="sheet-note">We’ll suggest a layout and level of guidance. You can change either one.</p>';
- if(key==='familiarity')return title('How would you like to use Workout?',d.experience==='unspecified'?'Choose a layout. You can change it in Settings anytime.':'Your experience suggests '+setup.levels[({new:'simple',developing:'some',experienced:'detailed'})[d.experience]]+'. Choose whichever layout fits you.')+
-  choice('familiarity',familiarities.map(([id,name])=>[id,name]),d.familiarity)+
-  layoutPreview(d.familiarity,d.units)+'<p>'+setup.descriptions[d.familiarity]+'</p>'+
-  '<details><summary>Help me choose a layout</summary><fieldset class="onboarding-fieldset"><legend>What would you like to record during a set?</legend>'+
-  choice('layoutAnswer',[['simple','Weight and reps'],['some','Weight, reps and effort'],['detailed','Detailed execution']],d.familiarity)+'</fieldset></details>'+
-  b('quiz-toggle','Take the optional 10-question quiz','text-button')+
-  (d.familiarity==='simple'?'':'<h3>Guidance</h3>'+select('support','Starting guide',d.support,supports.map(([id,name])=>[id,name]))+
-  '<p class="sheet-note">'+supports.find(([id])=>id===d.support)[2]+'</p>');
+ if(key==='experience')return title('Training experience')+
+  '<fieldset class="onboarding-fieldset"><legend class="visually-hidden">Training experience</legend>'+
+  choice('experience',experiences.map(([id,name])=>[id,name]),d.experience)+'</fieldset>'+
+  checkbox('returning','Returning after a break',d.returning)+b('experience-skip','Skip for now','text-button');
+ if(key==='familiarity')return layoutChooser(d);
  if(key==='goals')return title('What would you like your training to help you achieve?','Choose up to two goals, or just track and explore.')+D.setupGoals.map(([id,name])=>checkbox('selectedGoal',name,d.selectedGoals.includes(id),`value="${id}" ${!d.selectedGoals.includes(id)&&d.selectedGoals.length>=2&&id!=='explore'?'disabled':''}`)).join('')+(d.selectedGoals.includes('hypertrophy')?`<details><summary>Optional muscle focus</summary><p>Whole body is the default. Choose up to two areas if you have a particular focus.</p>${D.muscleFocuses.map(name=>checkbox('muscleFocus',name,d.muscleFocus.includes(name),`value="${name}" ${!d.muscleFocus.includes(name)&&d.muscleFocus.length>=2?'disabled':''}`)).join('')}<p class="sheet-note">Saved for your preferences. Focused exercise-library views will come later.</p></details>`:'')+b('goals-skip','Decide later','text-button');
  if(key==='dashboard'){
   const data=window.WorkoutStore?.getState?.()||{},structured=['template','weekly'].includes(d.structure),packs=beginnerPacks(d);
@@ -273,13 +291,13 @@ function markup(m){
  const focusedReady=ready&&m.applySetup&&d.layoutEdition===1&&d.familiarity==='simple';
  const choosePlan=focusedReady&&!host.editorOpen?.()&&!window.WorkoutFocusWidgets.todayPlan(d.planId);
  const applyLabel=focusedReady?(host.editorOpen?.()?'Save setup':choosePlan?'Choose my first plan':'Open my training week'):ready?landing(d)[0]:'Apply setup';
- const footer=isQuiz?(d.quizReviewed?`${b('quiz-skip','Keep my choice','secondary')}${b('quiz-use','Use this suggestion','primary',quizComplete(d)?'':'disabled')}`:`${b('quiz-back','Back','secondary')}${b(quizIndex===quiz.length-1?'quiz-review':'quiz-next',quizIndex===quiz.length-1?'See my suggestion':'Next question','primary',hasAnswer?'':'disabled')}`):`${m.live&&m.step===0?'':b('back','Back','secondary',m.step===0||m.saving?'disabled':'')}${b(ready?(m.applySetup?'apply':'tour'):'next',m.saving?'Applying…':ready?(m.applySetup?applyLabel:'Take a look around'):key==='quiz-intro'&&!d.quizAccepted?'Skip for now':'Continue','primary',m.saving?'disabled':choosePlan?'data-destination="weekly-library"':'')}`;
- return `<div class="modal-backdrop onboarding-backdrop setup-v2" style="${esc(style(d))}"><section class="sheet onboarding-preview${m.live?' onboarding-account':''}" role="dialog" aria-modal="true" aria-label="${isQuiz?'Optional exercise quiz':m.applySetup?'Set up your profile':'Setup preview'}" data-setup-step="${key}" data-setup-theme="${d.theme}">${m.applySetup?(m.live?(window.WorkoutNativeProfile?.demo?`<header class="setup-apply-header"><strong>Demo · ${esc(window.WorkoutNativeProfile.name)}</strong>${window.WorkoutUI.button({action:'native-profile-manager',html:'Switch profile',variant:'text'})}</header>`:''):`<header class="setup-apply-header"><strong>Set up this profile</strong>${b('exit',host.icon('close'),'icon-button','aria-label="Cancel setup"')}</header>`):`<header class="onboarding-toolbar"><div class="setup-toolbar"><strong>Setup preview <small>${isQuiz?'Optional quiz':`${m.step+1} / ${steps.length}`}</small></strong>${b('exit',host.icon('close'),'icon-button','aria-label="Exit setup preview"')}</div>${isQuiz?'':`<div class="onboarding-jump"><label for="setup-screen">Screen</label><select id="setup-screen" data-setup-screen>${options(m.step)}</select>${b('restart',host.icon('refresh'),'icon-button','aria-label="Restart setup preview"')}</div>`}</header>`}<div class="sheet-content onboarding-content">${m.applySetup?setupStage(key,d):''}${content(m)}${m.error?`<p class="onboarding-error" role="alert">${esc(m.error)}</p>`:''}</div><footer class="onboarding-footer setup-footer">${footer}</footer></section></div>`;
+ const footer=isQuiz?(d.quizReviewed?`${b('quiz-skip','Keep my choice','secondary')}${b('quiz-use','Use this suggestion','primary',quizComplete(d)?'':'disabled')}`:`${b('quiz-back','Back','secondary')}${b(quizIndex===quiz.length-1?'quiz-review':'quiz-next',quizIndex===quiz.length-1?'See my suggestion':'Next question','primary',hasAnswer?'':'disabled')}`):`${m.applySetup?'':b('back','Back','secondary',m.step===0||m.saving?'disabled':'')}${b(ready?(m.applySetup?'apply':'tour'):'next',m.saving?'Applying…':ready?(m.applySetup?applyLabel:'Take a look around'):key==='quiz-intro'&&!d.quizAccepted?'Skip for now':'Continue','primary',m.saving?'disabled':choosePlan?'data-destination="weekly-library"':'')}`;
+ return `<div class="modal-backdrop onboarding-backdrop setup-v2" style="${esc(style(d))}"><section class="sheet onboarding-preview${m.live?' onboarding-account':''}" role="dialog" aria-modal="true" aria-label="${isQuiz?'Optional exercise quiz':m.applySetup?'Set up your profile':'Setup preview'}" data-setup-step="${key}" data-setup-theme="${d.theme}">${m.applySetup?setupHeader(m,isQuiz):`<header class="onboarding-toolbar"><div class="setup-toolbar"><strong>Setup preview <small>${isQuiz?'Optional quiz':`${m.step+1} / ${steps.length}`}</small></strong>${b('exit',host.icon('close'),'icon-button','aria-label="Exit setup preview"')}</div>${isQuiz?'':`<div class="onboarding-jump"><label for="setup-screen">Screen</label><select id="setup-screen" data-setup-screen>${options(m.step)}</select>${b('restart',host.icon('refresh'),'icon-button','aria-label="Restart setup preview"')}</div>`}</header>`}<div class="sheet-content onboarding-content">${content(m)}${m.error?`<p class="onboarding-error" role="alert">${esc(m.error)}</p>`:''}</div><footer class="onboarding-footer setup-footer">${footer}</footer></section></div>`;
 }
 function launcherMarkup(m){return `<div class="onboarding-launcher"><div class="onboarding-emblem">${host.icon('play')}</div><h3>A starting point for everyone.</h3><p class="sheet-note">Choose your appearance, tracking tools, guidance and dashboard. Review everything before applying it to this profile.</p>${b('configure','Set up this profile','primary full')}${host.getAppearance().introSetup?b('guide-open','Your saved starting guide','secondary full'):''}<details class="setup-preview-options"><summary>Developer preview</summary><p class="sheet-note">Explore sample choices without applying settings.</p><label class="field">Starting screen<select data-setup-start>${options(Number(m.previewStart)||0)}</select></label><button type="button" class="secondary full" data-action="onboarding-launch">Launch setup preview</button>${b('tour-launch','Preview in-app tour','text-button full')}</details></div>`;}
 function redraw(selector){const previous=document.querySelector('.setup-v2 [data-setup-step]'),content=previous?.querySelector('.onboarding-content'),scroll=selector?content?.scrollTop||0:0,disclosures=[...content?.querySelectorAll('details')||[]].map(e=>e.open);persist(host.getModal());host.render();const current=document.querySelector('.setup-v2 [data-setup-step]'),next=current?.querySelector('.onboarding-content');if(previous?.dataset.setupStep===current?.dataset.setupStep)next?.querySelectorAll('details').forEach((e,i)=>e.open=disclosures[i]||false);if(next)next.scrollTop=scroll;document.querySelector(selector||'#setup-preview-title')?.focus({preventScroll:true});}
 function move(m,n){const found=steps.findIndex(([key])=>key===n);m.step=Math.max(0,Math.min(steps.length-1,found>=0?found:Number(n)||0));m.draft.quizOpen=false;delete m.error;redraw();}
-function returnFromQuiz(m){m.draft.quizOpen=false;m.step=steps.findIndex(([key])=>key==='familiarity');redraw();document.querySelector('[data-action="onboarding-v2-quiz-toggle"]')?.focus({preventScroll:true});}
+function returnFromQuiz(m){m.draft.quizOpen=false;m.step=steps.findIndex(([key])=>key==='familiarity');redraw();const trigger=document.querySelector('[data-action="onboarding-v2-quiz-toggle"]');const details=trigger?.closest('details');if(details)details.open=true;trigger?.focus();}
 const tourStops=[['training','Your training space','Start a workout from New. Keep templates and planning tools in Training.'],['progress','See your progress','Completed workouts live in History. Your profile also keeps a view of your training.'],['settings','Make it yours','Settings lets you choose modules, arrange your dashboard and turn tracking tools on whenever you want.']];
 function paintTour(){if(!tour)return;const [key,title,copy]=tourStops[tour.step],d=tour.preview.draft;host.tourShow(key);let el=document.getElementById('setup-preview-tour');if(!el){el=document.createElement('div');el.id='setup-preview-tour';document.body.append(el);}el.setAttribute('style',style(d));el.innerHTML=`<div class="setup-tour-shade"></div><div class="setup-tour-highlight" aria-hidden="true"></div><section class="setup-tour-card" role="dialog" aria-modal="true" aria-labelledby="setup-tour-title">${d.theme==='axo'?`<div class="setup-tour-axo">${face()}<span>Axel · Your guide</span></div>`:'<p class="onboarding-eyebrow">A QUICK LOOK AROUND</p>'}<p class="sheet-note">${tour.step+1} of 3 · Preview</p><h2 id="setup-tour-title" tabindex="-1">${title}</h2><p>${copy}</p>${d.support==='guided'?`<p class="sheet-note">${['When you start a session, add exercises, enter weights and reps, then mark sets complete.','Finish a session to add it to History. Your existing records stay unchanged during this tour.','Start simple and add detail later. The suggested tools from setup are optional.'][tour.step]}</p>`:''}<div class="setup-tour-actions">${b('tour-back','Back','secondary',tour.step===0?'disabled':'')}${b('tour-next',tour.step===2?'Finish preview':'Next','primary')}</div>${b('tour-exit','Skip tour','text-button full')}</section>`;tour.locked.forEach(({el})=>el.inert=true);positionTour();el.querySelector('h2').focus({preventScroll:true});}
 function positionTour(){if(!tour)return;const target=host.tourTarget(tourStops[tour.step][0]),ring=document.querySelector('.setup-tour-highlight');if(!ring)return;ring.hidden=!target;if(target){const r=target.getBoundingClientRect();Object.assign(ring.style,{left:Math.max(4,r.left-4)+'px',top:Math.max(4,r.top-4)+'px',width:Math.min(innerWidth-8,r.width+8)+'px',height:r.height+8+'px'});}}
