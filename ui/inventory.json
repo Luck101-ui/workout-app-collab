@@ -85,6 +85,7 @@
         "static/sharing.js",
         "static/style.css",
         "static/subscriptions.js",
+        "static/themes.css",
         "static/train-together.js",
         "static/ui-overlays.js",
         "static/widget-editor.js",
@@ -3562,12 +3563,14 @@
     },
     "collection-overview": {
       "definitions": [
-        "static/style.css"
+        "static/style.css",
+        "static/themes.css"
       ],
       "owner": "ui.card",
       "references": [
         "static/app.js",
-        "static/style.css"
+        "static/style.css",
+        "static/themes.css"
       ]
     },
     "collection-results-heading": {
@@ -5111,12 +5114,14 @@
     },
     "exercise-collection-card": {
       "definitions": [
-        "static/style.css"
+        "static/style.css",
+        "static/themes.css"
       ],
       "owner": "ui.card",
       "references": [
         "static/app.js",
-        "static/style.css"
+        "static/style.css",
+        "static/themes.css"
       ]
     },
     "exercise-collection-grid": {
@@ -5603,6 +5608,7 @@
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
+        "static/themes.css",
         "static/tracking.js",
         "static/weekly-ui.js",
         "static/widget-inspector.js",
@@ -9026,7 +9032,8 @@
     },
     "library-browser": {
       "definitions": [
-        "static/library-browser.css"
+        "static/library-browser.css",
+        "static/themes.css"
       ],
       "owner": "ui.library",
       "references": [
@@ -9038,6 +9045,7 @@
         "static/planner-ui.js",
         "static/sharing.js",
         "static/sw.js",
+        "static/themes.css",
         "static/weekly-ui.js"
       ]
     },
@@ -19649,6 +19657,7 @@
       "id": "ui.field",
       "name": "Fields and settings",
       "sources": [
+        "static/themes.css",
         "static/search-keyboard.js",
         "static/chat-viewport.js",
         "static/ask-axo.css",
@@ -19662,6 +19671,7 @@
       ],
       "status": "catalogued",
       "tests": [
+        "tests/test_library_browser.cjs",
         "tests/test_input_browser.cjs",
         "tests/test_search_keyboard_browser.cjs",
         "tests/test_chat_keyboard_browser.cjs",
@@ -19768,6 +19778,7 @@
       "id": "ui.library",
       "name": "Libraries and imports",
       "sources": [
+        "static/themes.css",
         "static/app.js",
         "static/style.css",
         "static/disciplines.js",
@@ -20733,6 +20744,9 @@
     ],
     "--key-h": [
       "static/set-keypad.css"
+    ],
+    "--library-card-fill": [
+      "static/themes.css"
     ],
     "--line": [
       "static/accounts.css",

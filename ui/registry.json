@@ -189,6 +189,7 @@
       "name": "Fields and settings",
       "status": "catalogued",
       "sources": [
+        "static/themes.css",
         "static/search-keyboard.js",
         "static/chat-viewport.js",
         "static/ask-axo.css",
@@ -207,6 +208,7 @@
         "setting-toggle"
       ],
       "tests": [
+        "tests/test_library_browser.cjs",
         "tests/test_input_browser.cjs",
         "tests/test_search_keyboard_browser.cjs",
         "tests/test_chat_keyboard_browser.cjs",
@@ -483,6 +485,7 @@
       "name": "Libraries and imports",
       "status": "catalogued",
       "sources": [
+        "static/themes.css",
         "static/app.js",
         "static/style.css",
         "static/disciplines.js",

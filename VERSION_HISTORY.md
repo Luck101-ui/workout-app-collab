@@ -1020,3 +1020,9 @@ Private core, manual and worker use `20270101-layout-comparison-2`. Optional vie
 Profile, training experience, layout, goals, workout starts and review share the Graphite light and dark surfaces. Four or six closely spaced progress segments show the active route. Borderless cards highlight the full selection with an accent tint and circled check. Each layout has an independent disclosure for its home screen, logging controls and an example set. Setup follows a system appearance change while the draft is open.
 
 Core, manual and worker use `20270101-graphite-setup-2`. Optional viewer `20261230-retire-context-viewer-1`, web schema 8, native storage and service contracts remain compatible. The web gate, UI audit, 39 setup and appearance unit checks, disposable phone-sized setup and consent regressions passed. A disposable v437 upgrade kept the active workout and chat draft and replayed a queued edit. This checkpoint precedes private web publication. See the owner operations guide for deployment and backup verification. Physical iPhone verification is pending.
+
+## v439 · 1 January 2027 · Graphite library surfaces
+
+Exercise collection cards, collection overviews, and template and weekly-plan browser cards use borderless Graphite surfaces. Shared Graphite search fields show a neutral inset for click and keyboard focus. Collection hover uses a neutral shade.
+
+Core, manual and worker use `20270101-graphite-library-1`. Optional viewer `20261230-retire-context-viewer-1`, web schema 8, native storage and API contracts remain compatible. The web gate, UI audit, library and collection browser suites, and Settings and widget checks passed. Disposable browsers verified both schemes, keyboard focus and a v438 upgrade preserving an active workout, draft and queued edit. The source checkpoint precedes private web publication. The owner operations guide records deployment and backup verification. Physical iPhone verification is pending.

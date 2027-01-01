@@ -56,6 +56,8 @@ This is the standing styling contract for current and future menus, sheets and e
 
 Use `WorkoutUI.sheet({variant:'quick', title, body, className, headingHidden})` for anchored popup markup. Positioning and restoration remain caller-owned. Use the app/planner variants for larger tasks. `tests/test_compact_menus_browser.cjs` exercises theme/text/viewport layouts, detail return, nested scrims, equipment scrolling/search/cancellation, focus and offline deletion with disposable records. `tests/test_workout_controls_browser.cjs` and the shared component/app checks retain the wider contracts.
 
+Graphite uses borderless surfaces for exercise collections, their overview panels, and template and weekly-plan browser cards. Shared search fields indicate focus with a neutral inset using the theme’s muted text colour. The same indicator remains visible when tabbing into the field.
+
 ## Full-screen navigation
 
 A child page enters from the right and its parent exits to the left. Back reverses both movements. Use the shared `navigatePage(direction, change)` navigation transaction for new destinations. Pass +1 to open and −1 to return. Commit the route, restore scroll and move keyboard focus inside the callback. Complete remote lookups and save checks before starting the transition. Keep in-place edits, filtering and background refreshes outside it. The device and in-app Reduce Motion settings apply to both directions.
