@@ -127,7 +127,7 @@ To check a new route, set up the needed disposable data in `tests/test_navigatio
 | Logging | Weight, reps, duration, distance, rest, tempo, execution, W/D/F and target versus recorded effort. See `tracking.js`, `set-keypad.js` and the workout editor in `app.js`. |
 | Performance | Estimated 1RM, its change, comparable workouts, heaviest set, volume load, max reps, running PR and fixed-load/fixed-rep series. See `analytics/progression.js`, `analytics/shared.js` and `exercise-analytics.js`. |
 | Records | Per-set bests, minimum assistance, added weight, distance/time records, threshold and predicted loads, shared records and the Record book. See `exercise-records.js`, `record-book.js` and `groups.js`. |
-| Time and frequency | Workout and distinct-day counts, time, completed sets, profile/History totals and weekly matched load increases. See `profile.js`, `analytics/core.js`, `app.js` and `weekly-review.js`. |
+| Time and frequency | Workout and distinct-day counts, time, completed sets, and profile/History totals. See `profile.js`, `analytics/core.js` and `app.js`. |
 | Muscle and effort | Distribution, rating coverage, direct/indirect equivalents, reviewed and older broad-role counts, 3D working sets, recent exposure and recovery colour. See `analytics/basic.js`, `analytics/volume.js`, `mapping.js`, `muscle-accounting.js`, `anatomy/history.js` and `anatomy/recovery.js`. |
 | Programming and goals | Volume, frequency, exposure spacing, effort ranges and goal progress. See `planner.js` and `groups.js`. |
 | Conditioning and measurements | Timed cardio and distance, weigh-ins, circumference, energy and macros, and historical self-rated journal measures. See `needs-model.js`, `focus-model.js` and `nutrition-model.js`. |

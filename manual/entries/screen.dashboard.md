@@ -43,10 +43,6 @@ The 3D muscle viewer library offers Explore muscles, Estimated sets and Recent m
 
 The **Interactive** button replaces the cards’ plus/minus pair. Off lets you turn it with horizontal swipes or the bottom slider; vertical and diagonal swipes scroll the page, and the right-side vertical slider is hidden. On restores that slider, enables dragging and pinch-to-zoom, and the bottom slider pans horizontally. The three-dot menu includes zoom buttons. Each card starts Off when reopened; this does not change the dedicated 3D viewer tab.
 
-## Weekly review
-
-The Weekly review link below Dashboard opens the full review. Weekly review and Exercise history are retired dashboard widgets; saved layouts omit those cards. Core widgets offers Start Workout, Start pill and Choose a Template.
-
 ## Plugin availability
 
 Browse, add and use widgets even when their source plugins are off. Adding a widget leaves the plugin switch and source-page layout unchanged. Archived Basic Analytics tools can be restored through Open archive.

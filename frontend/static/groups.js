@@ -138,7 +138,7 @@ function setPrimary(state,goal){
  }
  goal.priority='primary';
 }
-function goalModules(goal){return goalIntent(goal)==='muscle'?['start-workout','muscle-distribution','core-overview','template-chooser']:goalIntent(goal)==='fitness'?['start-workout','monthly-workouts','weekly-review','recent-history']:goalIntent(goal)==='strength'?['start-workout','template-chooser']:['start-workout','weekly-review'];}
+function goalModules(goal){return goalIntent(goal)==='muscle'?['start-workout','muscle-distribution','core-overview','template-chooser']:goalIntent(goal)==='fitness'?['start-workout','monthly-workouts','recent-history']:goalIntent(goal)==='strength'?['start-workout','template-chooser']:['start-workout'];}
 function directionFields(value){
  if(!['strength','muscle','fitness'].includes(value.intent))throw Error('Choose a training direction');
  return {intent:value.intent,target:null,exerciseId:value.intent==='strength'?text(value.exerciseId,160,'Exercise'):null,minReps:1,unit:''};

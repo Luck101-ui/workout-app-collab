@@ -24,12 +24,16 @@ const {chromium} = require('playwright');
       localStorage.setItem('workout.settings', JSON.stringify({
         navigationVersion:2, workspaceStart:'dashboard', coreDashboard:true, templates:true,
         theme:'graphite', scheme:'dark', motion:'system', anatomy:false, anatomyBackgroundLoad:false,
-        dashboard:{version:1,modules:['training-week','start-workout'],starterPresetsVersion:1,focusPresetsVersion:1,
+        dashboard:{version:1,modules:['training-week','weekly-review','start-workout'],starterPresetsVersion:1,focusPresetsVersion:1,
           widgetSettings:{'training-week':{day:3,expanded:false}}}
       }));
     });
     await page.goto('http://127.0.0.1:18974');
     await page.waitForFunction(() => window.WorkoutStore?.getState().initialized && navigator.serviceWorker.controller);
+    await page.locator('.workout-dashboard').waitFor();
+    assert.equal(await page.getByText('Weekly review',{exact:true}).count(),0);
+    assert.equal(await page.locator('[data-action=weekly-review]').count(),0);
+    assert.equal(await page.evaluate(()=>typeof window.WorkoutWeeklyReview),'undefined');
     await page.evaluate(async () => {
       const source = WorkoutStore.getState().exercises.find(e => e.id==='ex-bench-press-barbell');
       const exercises = Array.from({length:40}, (_,i) => ({

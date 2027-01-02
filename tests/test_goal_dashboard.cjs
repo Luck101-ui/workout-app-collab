@@ -22,7 +22,7 @@ test('dashboard focus refuses missing, archived and foreign goals without mutati
 });
 test('each goal context chooses relevant existing widgets, including older numeric goals',()=>{
  assert.deepEqual(D.goalModules({kind:'direction',intent:'muscle'}),['start-workout','muscle-distribution','core-overview','template-chooser']);
- assert(D.goalModules({kind:'workouts'}).includes('weekly-review'));assert(D.goalModules({kind:'direction',intent:'fitness'}).includes('monthly-workouts'));
+ assert(!D.goalModules({kind:'workouts'}).includes('weekly-review'));assert(D.goalModules({kind:'direction',intent:'fitness'}).includes('monthly-workouts'));
  assert.deepEqual(D.goalModules({kind:'weight'}),D.goalModules({kind:'direction',intent:'strength'}));
 });
 test('focus and collapsed state are independent per preset and preserve saved layouts',()=>{

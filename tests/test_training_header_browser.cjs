@@ -28,7 +28,7 @@ const {chromium}=require('playwright');
   assert.equal(await p.locator('.training-toolbar [data-action=start-empty],.training-toolbar [data-action=screen-help]').count(),0);
   assert.equal(await p.locator('[data-dashboard-module=start-workout] .primary').count(),1);
   assert.equal(await p.locator('[data-dashboard-module=start-workout] .secondary').count(),0);
-  assert.equal(await p.locator('[data-dashboard-module=recent-history] [data-action=weekly-review]').count(),1);
+  assert.equal(await p.locator('[data-action=weekly-review]').count(),0);
   await p.screenshot({path:path.join(out,'training-default-dark.png')});
   // Menus restore keyboard focus; Profile and Settings remain reachable.
   await account().click();await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('#modal-root .sheet'));assert.equal(await p.evaluate(()=>document.activeElement.dataset.action),'settings');
@@ -40,7 +40,7 @@ const {chromium}=require('playwright');
   await p.getByRole('button',{name:'Customise dashboard',exact:true}).click();assert.equal(await p.locator('[data-dashboard-preset]').count(),0);assert(await p.locator('.dashboard-preset-title').isVisible());assert(await p.getByRole('button',{name:'Manage dashboard presets',exact:true}).isVisible());assert(await p.getByRole('button',{name:'Add widgets',exact:true}).isVisible());
   await p.getByRole('button',{name:'Add widgets',exact:true}).click();assert(await p.locator('.dashboard-widget-browser').isVisible());await close();
   await p.getByRole('button',{name:'Finish editing dashboard',exact:true}).click();assert.equal(await p.locator('[data-dashboard-preset]').count(),0);assert.equal(JSON.stringify((await prefs()).dashboard),presets);
-  await p.locator('[data-action=weekly-review]').click();assert(await p.getByRole('dialog',{name:'Weekly review',exact:true}).isVisible());await close();
+  assert.equal(await p.locator('[data-action=weekly-review]').count(),0);
   // Selected optional views use labelled choices in the title, with no extra navigation row.
   await setPrefs({templates:true,programming:true,coreAnalytics:true,advancedAnalytics:true,anatomy:true,discoverEnabled:true,discoverPlacement:'training'});
   const views=['dashboard','templates','programming','core-analytics','advanced-analytics','anatomy','discover'];
@@ -66,6 +66,6 @@ const {chromium}=require('playwright');
   await setPrefs({coreDashboard:false});assert.equal(await p.evaluate(()=>WorkoutPlanningUI.getView()),'home');assert(await p.getByRole('button',{name:'Start Workout',exact:true}).isVisible());
   readonly=false;await p.getByRole('button',{name:'Start Workout',exact:true}).click();await p.locator('[data-action=minimize-editor]').click();await p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing&&navigator.serviceWorker.controller);
   await context.setOffline(true);await p.reload();await ready();assert(await p.getByRole('button',{name:'Resume Workout',exact:true}).isVisible());await account().click();await p.keyboard.press('Escape');await p.getByRole('button',{name:'Resume Workout',exact:true}).click();assert(await p.locator('.editor-toolbar').isVisible());
-  assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,evidence:out,checks:'consistent toolbar and title; zero/single/seven views; profile/settings; focus; presets and widget library; weekly review; 320–960px/light/dark/120%; safe areas; unchanged records and zero writes during navigation; offline start/resume'}));
+  assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,evidence:out,checks:'consistent toolbar and title; zero/single/seven views; profile/settings; focus; presets and widget library; retired report absent; 320–960px/light/dark/120%; safe areas; unchanged records and zero writes during navigation; offline start/resume'}));
  }finally{await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

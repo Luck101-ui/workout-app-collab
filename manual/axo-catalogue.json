@@ -1,6 +1,6 @@
 {
   "contract": 2,
-  "edition": 9,
+  "edition": 10,
   "featured": [
     "rir",
     "effort",
@@ -1543,58 +1543,6 @@
         ]
       },
       "shortAnswer": "Profile load volume adds weight × reps for eligible completed weighted sets in the selected period."
-    },
-    {
-      "id": "review",
-      "title": "Weekly review and matched load increases",
-      "group": "Training totals",
-      "entry": "action.weekly-review",
-      "terms": [
-        "weekly review",
-        "comparable working sets",
-        "matched load increase",
-        "matched load increases",
-        "previous week",
-        "review last week"
-      ],
-      "missing": "A matched increase needs results in both full weeks with the same exercise, reps, confirmed setup, execution, tempo and effort. Unknown dates or units can exclude imported sets.",
-      "related": [],
-      "contexts": [],
-      "paragraphs": 2,
-      "examples": {
-        "meaning": [
-          "What dates does the weekly review cover?"
-        ],
-        "where": [
-          "Where is last week's review?"
-        ],
-        "how": [
-          "Compare my last two full training weeks"
-        ],
-        "missing": [
-          "Why is a lift missing from the weekly comparison?"
-        ]
-      },
-      "shortAnswer": "Weekly review compares the last complete Monday–Sunday week with the preceding week. The dates at the top tell you which workouts are included.",
-      "route": "review",
-      "signals": [
-        [
-          "last week",
-          "past week",
-          "previous week",
-          "weekly review"
-        ],
-        [
-          "where",
-          "look over",
-          "find",
-          "open",
-          "view",
-          "see my review",
-          "review screen",
-          "weekly summary"
-        ]
-      ]
     },
     {
       "id": "effort",

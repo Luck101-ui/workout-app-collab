@@ -28,7 +28,7 @@ Selected widgets remain visible and usable when their source plugins are off. Ad
 Open {{path:dashboard-edit}}. Tap the plus to open the widget library. Tap the selected preset name to switch saved dashboards or create, copy, rename or delete one. Choose Done to leave edit mode. The heading updates when the current preset changes or is renamed. The manager’s Strength, Hypertrophy, Fat loss, Health and Custom tabs group templates by primary focus; personal copies and general starters appear in Custom. Widget changes and chart settings save to the selected preset. The existing layout is retained as My dashboard. Presets stay on this device.
 
 ## Starter dashboards
-Beginner keeps Start Workout, Workout days active, Workouts per week and seven-day Training totals together. Experienced Lifter includes Start Workout, Workouts per week and 30-day Muscle distribution. Core widgets offers Start Workout, Start pill and Choose a Template; Weekly review and Exercise history are no longer dashboard widgets.
+Beginner keeps Start Workout, Workout days active, Workouts per week and seven-day Training totals together. Experienced Lifter includes Start Workout, Workouts per week and 30-day Muscle distribution. Core widgets offers Start Workout, Start pill and Choose a Template.
 
 Exercise Scientist includes Training totals and Muscle distribution with a 90-day window. Its Basic muscle chart shows effort and uses reviewed/current mappings with unreviewed library estimates off. Missing mappings/effort remain unknown; estimates do not measure adaptation, recovery or causation. These are editable viewing arrangements, not training plans or validated scientific classifications.
 

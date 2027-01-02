@@ -126,7 +126,6 @@
     predicted:'A set of 6 meets a 5+ reps target. A set of 4 falls short.',
     'record-book':'Choose a squat record to see its result and date on the widget.',
     'profile-sets':'One working set involving three muscles still adds one set to the Profile count.',
-    review:'If you open Weekly review midweek, look at the dates to see which two complete weeks it compares.',
     distribution:'One direct set plus one indirect set gives that muscle 1.5 set equivalents.',
     'visual-sets':'A grey region has zero counted sets for the selected dates and filter.',
     recovery:'A region trained yesterday fades as that logged session gets older.',

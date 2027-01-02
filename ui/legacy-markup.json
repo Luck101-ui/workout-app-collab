@@ -867,20 +867,6 @@
     "path": "static/startup.js",
     "reason": "Existing button in static/startup.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
   },
-  "static/weekly-review.js:button:23d3498951fc5b447a9d": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"secondary full\" data-action=\"weekly-review\">",
-    "path": "static/weekly-review.js",
-    "reason": "Existing button in static/weekly-review.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
-  "static/weekly-review.js:button:efbac31a4ecbf7763b9f": {
-    "count": 1,
-    "kind": "button",
-    "markup": "<button type=\"button\" class=\"text-button\" data-action=\"open-session\" data-id=\"${esc(row.sessionId||row.id)}\">",
-    "path": "static/weekly-review.js",
-    "reason": "Existing button in static/weekly-review.js; specialized feature markup retained in phase 1. Migrate through WorkoutUI when this control is changed, or document why its semantics need an exception."
-  },
   "static/weekly-ui.js:button:8e172a92535f02b5800b": {
     "count": 1,
     "kind": "button",

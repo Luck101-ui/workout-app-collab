@@ -735,8 +735,7 @@
         "static/setup-application.js",
         "static/setup-preview.js",
         "static/style.css",
-        "static/sw.js",
-        "static/weekly-review.js"
+        "static/sw.js"
       ]
     },
     "analytics-add-button": {
@@ -3666,7 +3665,6 @@
         "static/style.css",
         "static/themes.css",
         "static/ui-components.js",
-        "static/weekly-review.js",
         "static/workout-jam.js"
       ]
     },
@@ -3759,7 +3757,6 @@
         "static/social-demo.js",
         "static/split-library.js",
         "static/train-together.js",
-        "static/weekly-review.js",
         "static/weekly-ui.js"
       ]
     },
@@ -4165,16 +4162,6 @@
         "static/dashboard-browser.js",
         "static/library-browser.css",
         "static/nutrition.css"
-      ]
-    },
-    "dashboard-review-footer": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/app.js",
-        "static/style.css"
       ]
     },
     "dashboard-review-link": {
@@ -4593,8 +4580,7 @@
         "static/social-demo.js",
         "static/split-library.js",
         "static/style.css",
-        "static/sw.js",
-        "static/weekly-review.js"
+        "static/sw.js"
       ]
     },
     "effort-add": {
@@ -4710,8 +4696,7 @@
         "static/startup.js",
         "static/store.js",
         "static/style.css",
-        "static/train-together.js",
-        "static/weekly-review.js"
+        "static/train-together.js"
       ]
     },
     "empty-effort": {
@@ -6559,8 +6544,7 @@
         "static/store.js",
         "static/style.css",
         "static/themes.css",
-        "static/tracking.js",
-        "static/weekly-review.js"
+        "static/tracking.js"
       ]
     },
     "full-height": {
@@ -10885,7 +10869,6 @@
         "static/train-together.js",
         "static/typewriter-fonts.css",
         "static/updates.js",
-        "static/weekly-review.js",
         "static/weekly-ui.js",
         "static/workout-jam.js"
       ]
@@ -13222,8 +13205,7 @@
         "static/store.js",
         "static/style.css",
         "static/time-periods.js",
-        "static/train-together.js",
-        "static/weekly-review.js"
+        "static/train-together.js"
       ]
     },
     "previous-set": {
@@ -14343,7 +14325,6 @@
         "static/style.css",
         "static/themes.css",
         "static/train-together.js",
-        "static/weekly-review.js",
         "static/weekly-ui.js",
         "static/workout-jam.js"
       ]
@@ -14503,7 +14484,6 @@
         "static/subscriptions.js",
         "static/themes.css",
         "static/train-together.js",
-        "static/weekly-review.js",
         "static/widget-editor.js"
       ]
     },
@@ -16341,7 +16321,6 @@
         "static/sharing.js",
         "static/style.css",
         "static/train-together.js",
-        "static/weekly-review.js",
         "static/widget-editor.js",
         "static/workout-jam.js"
       ]
@@ -16383,7 +16362,6 @@
         "static/style.css",
         "static/time-periods.js",
         "static/tracking.js",
-        "static/weekly-review.js",
         "static/weekly-ui.js"
       ]
     },
@@ -16467,7 +16445,6 @@
         "static/subscriptions.js",
         "static/themes.css",
         "static/train-together.js",
-        "static/weekly-review.js",
         "static/weekly-ui.js",
         "static/widget-editor.js"
       ]
@@ -17029,7 +17006,6 @@
         "static/setup.js",
         "static/sharing.js",
         "static/style.css",
-        "static/weekly-review.js",
         "static/widget-editor.js"
       ]
     },
@@ -17756,82 +17732,6 @@
       "references": [
         "static/analytics/core.js",
         "static/style.css"
-      ]
-    },
-    "weekly-review": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.planning",
-      "references": [
-        "static/app.js",
-        "static/axo-bank.js",
-        "static/dashboard.js",
-        "static/groups.js",
-        "static/index.html",
-        "static/style.css",
-        "static/sw.js",
-        "static/weekly-review.js"
-      ]
-    },
-    "weekly-review-change": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.planning",
-      "references": [
-        "static/style.css",
-        "static/weekly-review.js"
-      ]
-    },
-    "weekly-review-method": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.planning",
-      "references": [
-        "static/style.css",
-        "static/weekly-review.js"
-      ]
-    },
-    "weekly-review-metrics": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.planning",
-      "references": [
-        "static/style.css",
-        "static/weekly-review.js"
-      ]
-    },
-    "weekly-review-period": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.planning",
-      "references": [
-        "static/style.css",
-        "static/weekly-review.js"
-      ]
-    },
-    "weekly-review-sources": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.planning",
-      "references": [
-        "static/style.css",
-        "static/weekly-review.js"
-      ]
-    },
-    "weekly-review-workouts": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.planning",
-      "references": [
-        "static/style.css",
-        "static/weekly-review.js"
       ]
     },
     "weekly-segment": {
@@ -19663,7 +19563,6 @@
         "static/themes.css",
         "static/train-together.js",
         "static/typewriter-fonts.css",
-        "static/weekly-review.js",
         "static/weekly-ui.js",
         "static/widget-editor.js",
         "static/workout-jam.js"
@@ -20076,7 +19975,6 @@
         "static/sw.js",
         "static/themes.css",
         "static/train-together.js",
-        "static/weekly-review.js",
         "static/weekly-ui.js"
       ],
       "contract": "Each participant edits their own sets. Partner exercise occurrences keep their program positions. Skip and rejoin animate the row and card height, respect reduced motion and retain personal entries. Partner set views are read-only.",
@@ -20219,7 +20117,7 @@
       ]
     },
     "ui.planning": {
-      "classCount": 304,
+      "classCount": 297,
       "classes": [],
       "consumers": [
         "static/accounts.css",
@@ -20227,12 +20125,9 @@
         "static/adaptive-ui.js",
         "static/analytics/core.js",
         "static/app.js",
-        "static/axo-bank.js",
         "static/classification.js",
-        "static/dashboard.js",
         "static/disciplines.js",
         "static/effort.css",
-        "static/groups.js",
         "static/index.html",
         "static/library-browser.css",
         "static/mapping-ui.js",
@@ -20245,7 +20140,6 @@
         "static/style.css",
         "static/sw.js",
         "static/themes.css",
-        "static/weekly-review.js",
         "static/weekly-ui.js"
       ],
       "contract": "Existing implementation is inventoried; migrate deliberately when modified.",
@@ -20344,7 +20238,6 @@
         "static/train-together.js",
         "static/ui-components.js",
         "static/ui-overlays.js",
-        "static/weekly-review.js",
         "static/weekly-ui.js",
         "static/widget-editor.js",
         "static/workout-jam.js"
@@ -20607,7 +20500,6 @@
         "static/ui-components.js",
         "static/ui-overlays.js",
         "static/updates.js",
-        "static/weekly-review.js",
         "static/weekly-ui.js",
         "static/widget-editor.js",
         "static/widget-inspector.css",
@@ -20626,7 +20518,7 @@
       ]
     },
     "ui.widget": {
-      "classCount": 175,
+      "classCount": 174,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",
@@ -20697,8 +20589,8 @@
       ]
     }
   },
-  "legacyExceptions": 129,
-  "legacyMarkupCount": 145,
+  "legacyExceptions": 127,
+  "legacyMarkupCount": 143,
   "schemaVersion": 1,
   "scope": "Literal CSS definitions and candidate references in authored JS/HTML/CSS; excludes generated releases/vendor code. Not runtime reachability.",
   "tokens": {

@@ -238,11 +238,6 @@
     "parent": "dashboard-edit",
     "step": "Tap the plus ({label}), choose a widget and add it."
   },
-  "review": {
-    "label": "Weekly review",
-    "selector": "[data-action=weekly-review]",
-    "parent": "dashboard"
-  },
   "axo": {
     "label": "Axo",
     "selector": ".bottom-nav [data-tab=axo]",

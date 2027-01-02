@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20270102-partner-skip-1';
+const APP_RELEASE='20270102-training-footer-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -365,7 +365,7 @@ function dashboardMarkup(){
   return !feature||p[feature]!==false;
  })}:p.dashboard),modules=chosen.filter(m=>m.placement!=='header');
 
- return `${trainingHeader()}<section class="workout-dashboard ${editing?'is-editing':''}" aria-label="Training dashboard" ${focus?`data-goal-focus="${esc(focus.goal.id)}"`:''}>${focus?G.goalBar():''}${G.goalFocusPanel(focus)}${G.goalExercisePanel(focus)}<div class="dashboard-modules basic-distribution" ${editing?'data-reorder-list="dashboard"':''}>${modules.map(m=>dashboardCard(m,editing,modules)).join('')||(chosen.some(m=>m.placement==='header')?'':`<div class="empty compact"><p>No widgets added.</p>${button('training-customise','Customise dashboard')}</div>`)}${window.WorkoutBasicAnalyticsUI.renderDialog(all('sessions'),all('exercises'),true)}</div>${!focus?`<div class="dashboard-review-footer">${button('weekly-review','Weekly review','text-button')}</div>`:''}${!focus?window.WorkoutSetupPreview.guidanceCard(p,all('weekly_plans').some(w=>!w.archived)):''}</section>`;
+ return `${trainingHeader()}<section class="workout-dashboard ${editing?'is-editing':''}" aria-label="Training dashboard" ${focus?`data-goal-focus="${esc(focus.goal.id)}"`:''}>${focus?G.goalBar():''}${G.goalFocusPanel(focus)}${G.goalExercisePanel(focus)}<div class="dashboard-modules basic-distribution" ${editing?'data-reorder-list="dashboard"':''}>${modules.map(m=>dashboardCard(m,editing,modules)).join('')||(chosen.some(m=>m.placement==='header')?'':`<div class="empty compact"><p>No widgets added.</p>${button('training-customise','Customise dashboard')}</div>`)}${window.WorkoutBasicAnalyticsUI.renderDialog(all('sessions'),all('exercises'),true)}</div>${!focus?window.WorkoutSetupPreview.guidanceCard(p,all('weekly_plans').some(w=>!w.archived)):''}</section>`;
 }
 
 // Keep an expanded dashboard chart current without replacing its sheet or controls.
@@ -1925,7 +1925,6 @@ function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget'
  if(m.type==='exercises-views')return exercisesViewsMarkup();
  if(m.type==='training-views')return trainingViewsMarkup();
  if(m.type==='quick-templates')return quickTemplatesMarkup();
- if(m.type==='weekly-review')return sheet('Weekly review',window.WorkoutWeeklyReview.render(all('sessions')));
  if(m.type==='history-options'){const s=entityById('session',m.id);if(!s)return '';const attrs=`data-id="${esc(s.id)}"`;return sheet(s.name,`<div class="action-list">${actionRow('history-edit',s.import_source?'Review imported workout':'Edit Workout','edit',attrs)}${actionRow('history-duration','Edit Duration','timer',attrs)}${prefs().templates?actionRow('history-template','Save as Template','plus',attrs):''}${actionRow('repeat-workout','Perform Again','play',attrs)}${window.WorkoutGroupsUI?.enabled()?actionRow('groups-share','Workout post & audience','groups',attrs):''}${actionRow('history-share','Share','export',attrs)}${actionRow('history-delete','Delete','trash',attrs,true)}</div>`);}
  if(m.type==='history-share'){const s=entityById('session',m.id);return sheet('Share Workout',`<textarea class="note-input history-share-text" rows="12" readonly aria-label="Workout summary">${esc(historyShareText(s))}</textarea>`,button('history-copy','Copy Summary','primary full',`data-id="${esc(s.id)}"`));}
 
@@ -2482,7 +2481,6 @@ async function doAction(action,el,beforeDismiss){
  case 'duplicate-template':{const t=entityById('template',d.id);if(!t)break;const copied=await store.save('template',{...clone(t),id:id(),name:`${t.name} Copy`,exercises:freshInstances(t.exercises),version:0});await openEditor('template',copied);toast('Template duplicated');break;}
  case 'delete-template-prompt':await flushEditor();libraryDeletePrompt('template',[d.id],m);break;
  case 'archive-template-prompt':await flushEditor();libraryChangePrompt('template',[d.id],true);break;
- case 'weekly-review':openModal({type:'weekly-review'});break;
  case 'quick-templates':openModal({type:'quick-templates',restoreSelector:'[data-action=quick-templates]'});break;
  case 'quick-import':openModal({type:'settings',section:'import-export'});break;
  case 'quick-start':
@@ -2492,7 +2490,7 @@ async function doAction(action,el,beforeDismiss){
  case 'cancel-existing-prompt':confirmAction('Discard Current Workout?','This unfinished workout will be removed from your active view. It remains in your data export.',async()=>{const s=active();if(s)await store.save('session',{...clone(s),status:'discarded',ended_at:now()});timer=null;writeLocal('workout.rest',null);closeModal(true);render();},'Discard Workout',true);break;
  case 'minimize-editor':{if(!checkEditorFields())break;await flushEditor();if(state.editor!==ed||state.modal)break;const commit=()=>{if(state.editor!==ed||state.modal)return;state.editor=null;render();if(ed.libraryReturn)openModal(ed.libraryReturn);};if(beforeDismiss){if(await beforeDismiss())commit();}else{setKeypad?.close({immediate:true});const sheet=$('.active-workout');if(sheet&&window.WorkoutMotion)await window.WorkoutMotion.dismiss(sheet,commit);else commit();}break;}
  case 'save-editor':if(!checkEditorFields())break;await persistEditor();await flushEditor();state.editor=null;render();if(ed.libraryReturn)openModal(ed.libraryReturn);toast('Saved');break;
- case 'open-session':{const s=entityById('session',d.id);if(s)openModal({type:'history-detail',id:s.id,...(m?.type==='weekly-review'?{returnTo:m}:{})});break;}
+ case 'open-session':{const s=entityById('session',d.id);if(s)openModal({type:'history-detail',id:s.id});break;}
  case 'history-options':openModal({type:'history-options',id:d.id,returnTo:m?.type==='history-detail'?m:null});break;
  case 'history-edit':{const s=entityById('session',d.id);if(s?.import_source){await window.WorkoutImportUI.openBatch(s.import_source.batch_id,s.import_source.source);break;}if(s)await openEditor('session',s,false);break;}
  case 'history-duration':{const s=entityById('session',d.id);if(s?.import_source){await window.WorkoutImportUI.openBatch(s.import_source.batch_id,s.import_source.source);break;}if(s){await openEditor('session',s,true);openModal({type:'workout-duration'});}break;}

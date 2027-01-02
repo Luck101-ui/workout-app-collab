@@ -379,7 +379,7 @@ function benchGoalExample(){
 }
 function goalFocusPanel(entry){
  if(!entry)return '';
- const {goal}=entry,collapsed=focusSettings().collapsed===true,intent=D.goalIntent(goal),copy=intent==='strength'?'Follow this exercise’s recorded performance and open your training plan.':intent==='muscle'?'Review your logged training volume and muscle distribution. These describe training, not measured muscle growth.':intent==='fitness'?'Keep your training routine in view with workout frequency and weekly reviews.':'Review your milestone and the actions that support it.';
+ const {goal}=entry,collapsed=focusSettings().collapsed===true,intent=D.goalIntent(goal),copy=intent==='strength'?'Follow this exercise’s recorded performance and open your training plan.':intent==='muscle'?'Review your logged training volume and muscle distribution. These describe training, not measured muscle growth.':intent==='fitness'?'Keep your training routine in view with workout frequency.':'Review your milestone and the actions that support it.';
  return `<section class="goal-focus-panel" aria-label="Selected goal details"><div class="groups-heading"><h2>${goal.kind==='direction'?'Your plan':'Goal progress'}</h2>${b('groups-goal-collapse',collapsed?'Show details':'Hide details','text-button',`aria-expanded="${!collapsed}" aria-controls="goal-focus-details"`)}</div><div id="goal-focus-details" ${collapsed?'hidden':''}>${goal.kind==='direction'?'':goalCards([goal],true,false)}<p class="sheet-note">${copy}</p>${goalTools(goal,true)}${goal.kind==='manual'?b('groups-goal-open','Update progress','text-button full',attr(goal.id)):''}</div></section>`;
 }
 function goalExercisePanel(entry){

@@ -1118,3 +1118,9 @@ Source v453 uses core, worker and manual `20270102-goals-title-menu-1` and optio
 The date below the partner workout title now stands alone. Tap × on your own exercise tile to skip immediately. Tap + Join to restore completed sets and unfinished entries in the same program position. This uses the existing per-person exercise membership operation.
 
 Source v454 uses core, manual and worker `20270102-partner-skip-1` and optional viewer `20261230-retire-context-viewer-1`. Web schema 8, native schema 6 and the presence API remain compatible. The web gate and disposable demo and two-account browser checks passed, including skipping with and without completed sets, rejoining, program order and reduced motion. An upgrade from v453 preserved an active set and replayed a pending offline edit. The owner operations guide records observed web publication and backup verification. Physical iPhone acceptance is pending.
+
+## v455 · 2 January 2027 · Retire the Weekly review report
+
+Removed the Training footer link, weekly comparison model, report sheet and report-only styles. The released shell and service worker omit the generator. The manual and Axo’s bundled guide and search edition 10 omit the retired topic. Older dashboard layouts can still load their remaining widgets. Weekly plans and workout history keep their existing behavior.
+
+Source v455 uses core, manual and worker `20270102-training-footer-1` and optional viewer `20261230-retire-context-viewer-1`. Web schema 8, native schema 6, storage keys and APIs remain compatible. Disposable browser checks covered Training week, Goals, local guide search and upgrading from v454 with an active set and pending offline edit. See the owner operations guide for observed web publication and backup verification. Physical iPhone acceptance is pending.
