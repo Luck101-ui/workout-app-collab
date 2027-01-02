@@ -268,10 +268,21 @@
   if(tool==='timer')return timerTurn(text,host,last);
   return result('find','Which saved workout or goal should I look up?');
  }
+ const onOff=value=>value?'on':'off';
+ async function setting(tool,args,host,current){
+  const id=args.setting;
+  const state=tool==='get_setting'?host.settings.read(id):await host.settings.change(id,args.enabled,{remember:true,current});
+  if(state.cancelled)return null;
+  if(state.error)return result(tool,state.error);
+  const lines=state.note?[state.note]:state.reason?[state.reason]:[];
+  const undo=state.token?{setting:id,previous:state.previous,token:state.token}:null;
+  return result(tool,state.label+' is '+(state.unchanged?'already ':'')+onOff(state.value)+'.',lines,[],undo?{settingUndo:undo}:{});
+ }
  function render(card,host,esc){
   if(typeof card.summary!=='string'||!Array.isArray(card.lines)||!Array.isArray(card.choices))return '<p>This action is unavailable.</p>';
   const cardButton=(op,label,attrs='')=>window.WorkoutUI.button({action:'ask-axo',variant:'secondary',html:esc(label),attributes:'data-kind="card-'+op+'" data-value="'+esc(card.id)+'" '+attrs});
   let controls=(card.choices||[]).map((c,i)=>cardButton('choose',c.label,'data-index="'+i+'"')).join(''),live='';
+  if(card.settingUndo)controls+=cardButton('undo-setting','Undo');
   if(card.liveTimer){
    const t=host.timer();
    live=t.enabled?'<p role="timer" aria-label="Rest remaining" data-rest-count>'+esc(t.display)+'</p>':'<p>Rest timer is off.</p>';
@@ -284,6 +295,16 @@
    (card.lines||[]).map(line=>'<p>'+esc(line)+'</p>').join('')+live+controls+'</section>';
  }
  async function action(card,op,d,host){
+  if(op==='undo-setting'&&card.tool==='set_setting'&&card.settingUndo){
+   const {setting,previous,token}=card.settingUndo;
+   if(typeof token!=='string'||!token||typeof previous!=='boolean')return;
+   const state=await host.settings.change(setting,previous,{undo:token});
+   if(state.error){card.lines=[state.error];return;}
+   delete card.settingUndo;
+   card.summary=state.stale?'That change can no longer be undone.':state.label+' is '+onOff(state.value)+' again.';
+   card.lines=state.stale?[state.label+' is currently '+onOff(state.value)+'.']:state.note?[state.note]:[];
+   return;
+  }
   if(card.liveTimer&&['pause-timer','resume-timer','extend-timer','stop-timer'].includes(op)){
    if(!d.timerId||d.timerId!==host.timer().id)return;
    host.changeTimer({'pause-timer':'pause','resume-timer':'resume','extend-timer':'add','stop-timer':'stop'}[op],15);
@@ -307,5 +328,5 @@
    if(c.op==='week')await host.openWeek(r);else await host.openTemplate(r);
   }
  }
- window.WorkoutAxoActions={create,render,action,namedItem,exerciseLookup};
+ window.WorkoutAxoActions={create,render,action,namedItem,exerciseLookup,setting};
 })();

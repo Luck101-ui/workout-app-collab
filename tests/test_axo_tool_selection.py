@@ -27,6 +27,21 @@ class SelectionTests(unittest.TestCase):
         self.assertTrue(all(t["strict"] for t in body["tools"]))
         self.assertEqual(result, {"tool": "exercise_performance", "arguments": arguments})
 
+    def test_setting_tools_require_supported_client_and_explicit_boolean(self):
+        def selection(name, args):
+            return {"status": "completed", "output": [{"type": "function_call", "name": name, "arguments": json.dumps(args)}]}
+        args = {"setting": "workout.rest_timer_sound", "enabled": False}
+        valid = selection("set_setting", args)
+        with self.assertRaises(ValueError):
+            axo_chat._selection(valid)
+        self.assertEqual(axo_chat._selection(valid, True)["arguments"], args)
+        for invalid in [dict(args, enabled=0), dict(args, enabled="off"), dict(args, setting="workout.settings"),
+                        dict(args, path="restSound"), {"setting": args["setting"]}]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                axo_chat._selection(selection("set_setting", invalid), True)
+        reads = selection("get_setting", {"setting": "workout.warm_up_sets"})
+        self.assertEqual(axo_chat._selection(reads, True)["tool"], "get_setting")
+
     def test_refuses_extra_context_and_malformed_calls(self):
         with self.assertRaises(axo_chat.APIError):
             axo_chat.select_lookup(dict(model="gpt-6.1-terra", question="hello", sessions=[]))

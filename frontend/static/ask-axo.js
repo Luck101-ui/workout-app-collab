@@ -595,7 +595,13 @@
     const last=current.messages.at(-1)?.card;
     const week=last?.kind==='week-view'?last:last?.weekViewId?current.messages.find(m=>m.card?.id===last.weekViewId)?.card:null;
     let card=null;
-    if(kind==='assistant-action'){
+    if(request.settingArgs){
+      const thread=current,turn=searchTurn,initial=draft(),selectedMode=mode;
+      const stillCurrent=()=>current===thread&&turn===searchTurn&&mode===selectedMode&&draft()===initial&&!!live();
+      card=await withActivity(request.tool==='get_setting'?'Checking your setting…':'Updating your setting…',
+        ()=>window.WorkoutAxoActions.setting(request.tool,request.settingArgs,host.training,stillCurrent));
+      if(!card||!stillCurrent())return;
+    }else if(kind==='assistant-action'){
       const labels={active:'Checking your active workout…',adherence:'Comparing your plan and workout log…',
         records:'Checking your exercise records…',history:'Looking up your exercise history…','history-before':'Looking up your earlier session…',
         goals:'Checking your goal progress…',find:'Looking through your library…',timer:'Checking your rest timer…'};
@@ -655,13 +661,15 @@
     }else if(live())redraw('card');
   }
   // Only the submitted question and model choice leave the device for selection.
-  // Arguments describe a read. The profile store owns the answer and any later user action.
+  // The app owns local reads, settings changes and Undo.
   function selectedLookup(selection,text){
     const {tool,arguments:args}=selection;
     const last=current?.topic==='chat'?current.messages.at(-1)?.card:null;
     const action=(tool,lookup)=>({kind:'assistant-action',tool,lookup});
     const clarify=message=>({kind:'lookup-question',message});
     switch(tool){
+      case 'get_setting':
+      case 'set_setting':return {kind:'assistant-action',tool,settingArgs:args};
       case 'exercise_performance':{
         if(args.measure==='previous'){
           if(last?.tool==='history'&&last.sessionId&&(!args.exercise||
@@ -712,7 +720,7 @@
     try{
       request=await withActivity('Choosing a training tool…',async()=>{
         const response=await fetch('/api/axo/route',{method:'POST',cache:'no-store',
-          headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},
+          headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web','X-Workout-Settings-Tools':'1'},
           body:JSON.stringify({model,question:text}),signal:AbortSignal.timeout(65000)});
         if(!response.ok)throw Error('Axo Pro could not choose a tool. Your draft is saved.');
         return selectedLookup(await response.json(),text);

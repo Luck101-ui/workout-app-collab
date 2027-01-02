@@ -7,8 +7,9 @@ class Alpha(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name);self.owner=Database(self.root/'owner.sqlite3');self.server=WorkoutServer(('127.0.0.1',0),self.owner,accounts_root=self.root/'accounts');self.a=self.server.accounts;self.code=self.a.bootstrap();self.jess=self.a.admin({'kind':'owner'},{'action':'rotate-code','id':'jess'})['code'];self.thread=threading.Thread(target=self.server.serve_forever,daemon=True);self.thread.start();self.url=f'http://127.0.0.1:{self.server.server_port}'
  def tearDown(self):self.server.shutdown();self.server.server_close();self.tmp.cleanup()
- def req(self,path,token=None,space='owner',gen=1,data=None):
+ def req(self,path,token=None,space='owner',gen=1,data=None,headers_extra=None):
   headers={'Origin':self.url,'X-Workout-Client':'workout-web','X-Workout-Space':space,'X-Workout-Generation':str(gen),'Content-Type':'application/json'}
+  if headers_extra:headers.update(headers_extra)
   if token:headers['Authorization']='Bearer '+token
   r=urllib.request.Request(self.url+path,data=json.dumps(data).encode() if data is not None else None,headers=headers)
   try:
@@ -32,7 +33,13 @@ class Alpha(unittest.TestCase):
    self.assertEqual(self.req(path,self.code,data={**payload,'sessions':[]})[0],400)
    provider.assert_not_called()
    self.assertEqual(self.req(path,self.code,data=payload),(200,selection))
-   provider.assert_called_once_with([{'role':'user','content':payload['question']}],None,payload['model'],routing=True)
+   provider.assert_called_once_with([{'role':'user','content':payload['question']}],None,payload['model'],routing=True,settings=False)
+   capability={'X-Workout-Settings-Tools':'1'}
+   provider.reset_mock()
+   self.assertEqual(self.req(path,self.jess,'jess',data=payload,headers_extra=capability)[0],403)
+   provider.assert_not_called()
+   self.assertEqual(self.req(path,self.code,data=payload,headers_extra=capability),(200,selection))
+   provider.assert_called_once_with([{'role':'user','content':payload['question']}],None,payload['model'],routing=True,settings=True)
  def test_owner_plain_chat(self):
   from unittest.mock import patch
   path='/api/axo/chat'
@@ -44,10 +51,10 @@ class Alpha(unittest.TestCase):
    self.assertEqual(self.req(path,self.code,data={'messages':[{'role':'system','content':'sample'}]})[0],400)
    provider.assert_not_called()
    self.assertEqual(self.req(path,self.code,data={'messages':messages}),(200,{'reply':'Sample answer'}))
-   provider.assert_called_once_with(messages, None, 'gpt-6.1-terra', routing=False)
+   provider.assert_called_once_with(messages, None, 'gpt-6.1-terra', routing=False,settings=False)
    self.assertEqual(self.req(path,self.code,data={'messages':messages,'model':'other'})[0],400)
    self.assertEqual(self.req(path,self.code,data={'messages':messages,'model':'gpt-6.3-astra'})[0],200)
-   provider.assert_called_with(messages, None, 'gpt-6.3-astra', routing=False)
+   provider.assert_called_with(messages, None, 'gpt-6.3-astra', routing=False,settings=False)
  def test_setup_and_isolation(self):
   self.assertEqual(self.req('/api/mutate',self.jess,'jess',data={})[0],403)
   self.assertEqual(self.req('/api/accounts/update',self.jess,'jess',data={'action':'setup','draft':{'name':'Jess'},'consent':CONSENT})[0],200)

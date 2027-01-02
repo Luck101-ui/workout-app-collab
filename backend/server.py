@@ -380,7 +380,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise APIError(403, "owner", "Axo chat requires the owner account.")
             if path == "/api/axo/route":
                 from axo_chat import select_lookup
-                return self._json(200, select_lookup(payload))
+                return self._json(200, select_lookup(payload, settings=self.headers.get("X-Workout-Settings-Tools") == "1"))
             from axo_chat import reply
             if self.headers.get("Accept") == "text/event-stream":
                 return self._stream_chat(payload, reply)

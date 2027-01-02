@@ -1,4 +1,9 @@
 {
+  "attribute.settingId": {
+    "entry": "screen.axo",
+    "disposition": "shared",
+    "reason": "These settings switches use the same named on/off preference and Undo behavior described in the Axo guide."
+  },
   "action.timer-toggle": {
     "entry": "action.timer-open",
     "disposition": "shared",
