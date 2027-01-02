@@ -36,8 +36,15 @@
     return last?.local&&(['today','schedule','week-view'].includes(last.card?.kind)||last.askDate===true);
   };
   const calendarAnswer=text=>window.WorkoutAxoCalendar.query(text);
-  const trainingIntent=text=>window.WorkoutAxoTraining.intent(text,planFollowUp())||(calendarAnswer(text)?'calendar':null);
-  const localLookup=text=>['today','schedule','week-view','which-date','calendar'].includes(trainingIntent(text));
+  function trainingRequest(text){
+    const training=window.WorkoutAxoTraining;
+    if(!current||current.topic==='chat'||current.topic==='draft'){
+      const followUp=training.weekFollowUp(text,current?.messages);
+      if(followUp)return followUp;
+    }
+    return {kind:training.intent(text,planFollowUp())||(calendarAnswer(text)?'calendar':null)};
+  }
+  const localLookup=text=>['today','schedule','week-view','confirm-week','which-date','calendar'].includes(trainingRequest(text).kind);
   const sendBlocked=()=>!!pendingChat||preview()&&!chatEnabled()&&!localLookup(draft());
   const previewNote=()=>localLookup(draft())?'Answered on this device':'Pro preview · Sending is unavailable';
   const modeLabel=()=>modes[mode];
@@ -489,22 +496,25 @@
     }catch(error){host.toast(error.message||'Could not reach Axo. Your draft is saved.');}
     finally{pendingChat=null;redraw('settled');}
   }
-  function trainingTurn(kind,text){
+  function trainingTurn(kind,text,request={}){
     if(pendingChat)return;
     if(current?.topic!=='chat'){
       current=fresh('chat');current.prompt=text;current.messages=[];
     }
     const last=current.messages.at(-1)?.card;
     const week=last?.kind==='week-view'?last:last?.weekViewId?current.messages.find(m=>m.card?.id===last.weekViewId)?.card:null;
-    const card=['calendar','which-date'].includes(kind)?null:window.WorkoutAxoTraining.create(kind,text,host.training,week);
+    let card=null;
+    if(request.snapshot)card={...request.snapshot,id:crypto.randomUUID()};
+    else if(!['calendar','which-date','confirm-week'].includes(kind))card=window.WorkoutAxoTraining.create(kind,request.lookup||text,host.training,week);
     const content=kind==='calendar'?window.WorkoutAxoCalendar.describe(calendarAnswer(text)):
+      kind==='confirm-week'?'Do you mean your weekly training plan?':
       kind==='which-date'?window.WorkoutAxoCalendar.parseDate(text).message:
       kind==='week-view'?(card.hasPlan?'Here’s your weekly plan.':'Here’s what’s scheduled for the week.'):
       kind==='schedule'?'Here’s what I found in your plan.':
       kind==='today'?'Here’s your training schedule for today.':
       kind==='week'?'Choose a day to review or assign its template.':
       'Review the exercises in your draft. You can add more from your library.';
-    current.messages.push({role:'user',content:text,local:true},{role:'assistant',content,card,local:true,...(kind==='which-date'?{askDate:true}:{})});
+    current.messages.push({role:'user',content:text,local:true},{role:'assistant',content,card,local:true,...(kind==='which-date'?{askDate:true}:{}),...(kind==='confirm-week'?{askWeek:true}:{})});
     current.draft='';blankDraft='';more=false;
     remember();redraw('send');
   }
@@ -520,8 +530,8 @@
     }else if(live())redraw('card');
   }
   async function submit(text){
-    const training=trainingIntent(text);
-    if(training)return trainingTurn(training,text);
+    const request=trainingRequest(text);
+    if(request.kind)return trainingTurn(request.kind,text,request);
     if(chatEnabled())return sendChat(text);
     if(preview())return;
     if(current?.topic==='chat'){blankDraft=text;current=null;}

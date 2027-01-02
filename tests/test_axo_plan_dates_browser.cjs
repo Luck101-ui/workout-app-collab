@@ -21,6 +21,27 @@ const {chromium}=require('playwright');
   const composer=page.locator('.ask-composer textarea'),mode=page.locator('.ask-composer [data-kind=mode]');
   await mode.click();await page.getByRole('dialog').getByRole('button',{name:/^Axo Pro/}).click();
   const ask=async question=>{await composer.fill(question);await composer.press('Enter');};
+  const examples=[
+   ['What does my week look like?', 'week-view'], ['How’s next week shaping up?', 'week-view'],
+   ['Show this week’s workouts', 'week-view'], ['How will next week look for me?', 'week-view'],
+   ['What is a weekly plan?', null], ['What is this week looking like at work?', null],
+   ['What will the weather look like this week?', null], ['Draft a weekly plan', 'week']
+  ];
+  for(const [question,expected] of examples){
+   assert.equal(await page.evaluate(q=>WorkoutAxoTraining.intent(q),question),expected,question);
+  }
+  const pronoun='What’s it look like';
+  const outlook='What is this week looking like?';
+  const askForCard=async question=>{
+   const cards=page.locator('.axo-training-card');
+   const index=await cards.count();
+   await ask(question);
+   await cards.nth(index).waitFor();
+   return cards.nth(index);
+  };
+  await ask(pronoun);
+  await page.getByText('Do you mean your weekly training plan?',{exact:true}).waitFor();
+  await (await askForCard('Yes')).getByText('No weekly plan is selected in Training.').waitFor();
   const question='What was on my training plan on Friday?';
   const card=page.locator('.axo-training-card').last();
   await ask('How many minutes are in two hours?');
@@ -92,6 +113,14 @@ const {chromium}=require('playwright');
   await card.getByText('Dated Monday workout').waitFor();
   await card.locator('[data-day="4"]').click();
   await card.getByText('Upper Body',{exact:true}).waitFor();
+  const repeated=await askForCard(pronoun);
+  await repeated.getByText('Upper Body',{exact:true}).waitFor();
+  await repeated.locator('[data-day="0"]').click();
+  await repeated.getByText('Dated Monday workout').waitFor();
+  const currentWeek=await askForCard(outlook);
+  await currentWeek.locator('[data-day="4"]').click();
+  await currentWeek.getByText('Original Friday session').waitFor();
+  await (await askForCard(pronoun)).getByText('Original Friday session').waitFor();
   await ask('What’s my weekly training plan?');
   await card.getByText('Upper Body',{exact:true}).waitFor();
   assert.doesNotMatch(await card.innerText(),/Original Friday session|Dated Monday workout/);
@@ -116,6 +145,27 @@ const {chromium}=require('playwright');
   await page.evaluate(()=>Object.defineProperty(WorkoutAccounts,'context',{value:{account:{kind:'owner'}}}));
   await ask('Explain a rest timer');await page.locator('.ask-thread').getByText('Fixture answer').waitFor();
   assert.deepEqual(requests[0].messages,[{role:'user',content:'Explain a rest timer'}]);
+  // An intervening subject owns its follow-ups. A local week card further up is irrelevant.
+  await ask(pronoun);
+  await page.waitForFunction(()=>[...document.querySelectorAll('.ask-thread > p')].filter(p=>p.textContent==='Fixture answer').length===2);
+  assert.equal(requests[1].messages.at(-1).content,pronoun);
+  // Restore an older thread which received the generic reply before the week route existed.
+  await page.evaluate(()=>{
+   const key='workout.askAxo.v1',saved=JSON.parse(localStorage.getItem(key));
+   const thread={topic:'chat',id:'legacy-week',time:Date.now(),messages:[
+    {role:'user',content:'How is next week looking?'},
+    {role:'assistant',content:'Share your training plan.'},
+    {role:'user',content:"What's it look like?"},
+    {role:'assistant',content:'Here is a general schedule.'}
+   ]};
+   saved.threads.push(thread);saved.open=thread.id;localStorage.setItem(key,JSON.stringify(saved));
+  });
+  await ctx.setOffline(true);
+  await page.reload();await page.waitForFunction(()=>WorkoutStore.getState().initialized);
+  await page.locator('[data-tab=axo]').click();
+  await (await askForCard(pronoun)).getByText('Dated Monday workout').waitFor();
+  assert.equal(requests.length,2);
+  assert.deepEqual(await counts(),before);
   assert.deepEqual(errors,[]);
   console.log('Passed selected weekly plan lookup, no-plan state, day browsing, offline restoration, unchanged library records, all seven calendar and schedule routes, clock calculations and Friday question in Pro and preview, date and week boundaries, historical prescription, recurring and no-plan answers, offline follow-up and provider isolation.');
  }finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}

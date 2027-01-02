@@ -7,18 +7,39 @@
  const available=x=>x&&!x.archived&&!x.deleted;
  const norm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const mentioned=(text,name)=>!!name&&(' '+norm(text)+' ').includes(' '+norm(name)+' ');
- const relativeWeek=/\b(this|current|next|coming|last|previous) week\b/;
+ const relativeWeek=/\b(this|current|next|coming|last|previous) (?:training |workout )?week\b/;
+ const requestWords=text=>norm(text).replace(/^(?:(?:hey|axo|please) |(?:can|could|would) you )+/,'').replace(/ please$/,'');
+ const weekPronoun=/^(?:(?:what|how) (?:does|did|s|is|was|will) (?:it|that|this) (?:be )?(?:(?:look|looking)(?: like)?|like|shaping up)|show (?:me )?(?:it|that)|walk me through (?:it|that))$/;
  function readsWeeklyPlan(request){
   if(/^(?:what(?: is| s)|show(?: me)?) (?:a|an) /.test(request))return false;
-  const subject=request.replace(/^(?:what(?: s| is| was| are| were| does)(?: on)?|do i have|can i see|give me my|show(?: me)?|view|open|display|summarize|summarise|read(?: me)?|tell me|walk me through|give me an overview of|how does) /,'')
-   .replace(/ (?:look like|look|please)$/,'');
+  const subject=request.replace(/^(?:(?:what|how) (?:s|is|was|are|were|does|did|will)(?: on)?|do i have|can i see|give me an overview of|give me|show(?: me)?|view|open|display|summarize|summarise|read(?: me)?|tell me|walk me through) /,'')
+   .replace(/ (?:for me|training wise|workout wise)$/,'')
+   .replace(/ (?:going to |be )?(?:(?:look|looking)(?: like)?|shaping up|like)$/,'');
+  if(/^(?:my|the|this|current|next|coming|last|previous) (?:training |workout )?week(?: s (?:plan|schedule|training|workouts|sessions))?$/.test(subject))return true;
   if(/^(?:my |the |a )?(?:(?:weekly|current|active|selected|saved|training|workout|exercise) )*(?:plan|schedule|split|routine|program|programme|training week)(?: (?:for |of )?(?:the|this|current|next|coming|last|previous) week)?$/.test(subject))return true;
   return /^(?:(?:my |the )?(?:workouts?|training|schedule|sessions)|what (?:do i have|am i (?:doing|training)|did i have|have i got)(?: planned| scheduled)?|(?:which|what) (?:workouts|sessions)(?: do i have| are scheduled)?|(?:what|which) days do i train|what s (?:planned|scheduled))(?: (?:for|in|on))? (?:this|current|next|coming|last|previous|the) week$/.test(request)
    ||/^(?:workouts|sessions|training|this week|next week|last week)(?: for)?(?: (?:this|next|last|the) week)?$/.test(subject)&&/\bweek\b/.test(subject);
  }
+ // Only follow an uninterrupted exchange about the week. Older chats may contain
+ // a provider reply where the current router would have opened a local card.
+ function weekFollowUp(text,messages=[]){
+  const request=requestWords(text);
+  if(messages.at(-1)?.askWeek&&/^(?:yes|yeah|yep|sure|correct|that s right)(?: please)?$/.test(request))return {kind:'week-view'};
+  if(!weekPronoun.test(request))return null;
+  for(let i=messages.length-1;i>=1;i-=2){
+   const reply=messages[i],question=messages[i-1];
+   if(reply?.role!=='assistant'||question?.role!=='user')return null;
+   if(reply.local&&reply.card?.kind==='week-view'&&validCard(reply.card))return {kind:'week-view',snapshot:reply.card};
+   if(reply.askWeek)return {kind:'confirm-week'};
+   if(reply.local)return null;
+   const previous=requestWords(question.content);
+   if(readsWeeklyPlan(previous))return {kind:'week-view',lookup:question.content};
+   if(!weekPronoun.test(previous))return null;
+  }
+  return {kind:'confirm-week'};
+ }
  function intent(text,followUp=false){
-  const q=norm(text);
-  const request=q.replace(/^(?:(?:hey|axo|please) |(?:can|could|would) you )+/,'');
+  const request=requestWords(text);
   if(readsWeeklyPlan(request))return 'week-view';
   if(/^(create|make|build|draft|plan|generate|arrange|schedule|organize)\b/.test(request)){
    if(/\b(week|weekly)\b/.test(request))return 'week';
@@ -95,7 +116,7 @@
   return {source,plans};
  }
  function weekOverview(card,text,store){
-  const selected=widgets().chatPlan(),period=norm(text).match(relativeWeek)?.[1];
+  const selected=widgets().chatPlan(),period=norm(text).match(relativeWeek)?.[1]||(/\b(?:my|the) week\b/.test(norm(text))?'this':null);
   const offset=['next','coming'].includes(period)?7:['last','previous'].includes(period)?-7:0;
   const date=selected?.week_start&&!period?selected.week_start:planner().weekStart(planner().addDays(card.date,offset));
   const starts=planner().weekDates(date),active=selected&&(!selected.week_start||selected.week_start===date);
@@ -302,5 +323,5 @@
   }else await host.save(week?'weekly_plan':'template',entity);
   card.accepted=true;
  }
- window.WorkoutAxoTraining={intent,create,render,action};
+ window.WorkoutAxoTraining={intent,weekFollowUp,create,render,action};
 })();
