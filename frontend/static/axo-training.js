@@ -7,18 +7,28 @@
  const available=x=>x&&!x.archived&&!x.deleted;
  const norm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const mentioned=(text,name)=>!!name&&(' '+norm(text)+' ').includes(' '+norm(name)+' ');
- const relativeWeek=/\b(this|current|next|coming|last|previous) (?:training |workout )?week\b/;
- const requestWords=text=>norm(text).replace(/^(?:(?:hey|axo|please) |(?:can|could|would) you )+/,'').replace(/ please$/,'');
+ const weekScope=/\b(?:(?:the )?(this|current|next|coming|last|previous)|(my|the)) (?:training |workout )?week\b/;
+ const planTitle=/^(?:(?:my|the|a) )?(?:(?:weekly|current|active|selected|saved|training|workout|exercise) )*(?:plan|schedule|split|routine|program|programme|training week)$/;
+ const requestWords=text=>norm(calendar.normalizeWeekPossessive(text)).replace(/\b(what|how)s\b/g,'$1 s')
+  .replace(/^(?:(?:hey|axo|please) |(?:can|could|would) you )+/,'').replace(/ please$/,'');
  const weekPronoun=/^(?:(?:what|how) (?:does|did|s|is|was|will) (?:it|that|this) (?:be )?(?:(?:look|looking)(?: like)?|like|shaping up)|show (?:me )?(?:it|that)|walk me through (?:it|that))$/;
- function readsWeeklyPlan(request){
-  if(/^(?:what(?: is| s)|show(?: me)?) (?:a|an) /.test(request))return false;
-  const subject=request.replace(/^(?:(?:what|how) (?:s|is|was|are|were|does|did|will)(?: on)?|do i have|can i see|give me an overview of|give me|show(?: me)?|view|open|display|summarize|summarise|read(?: me)?|tell me|walk me through) /,'')
+ function weeklyPlanQuery(request){
+  if(/^(?:what(?: is| s)|show(?: me)?) (?:a|an) /.test(request))return null;
+  const subject=request.replace(/^(?:(?:what|how) (?:s|is|was|are|were|does|did|will)(?: on)?|do i have|can i see|give me an overview of|give me|show(?: me)?|view|open|display|summarize|summarise|read(?: me)?|tell me(?: about)?|walk me through) /,'')
    .replace(/ (?:for me|training wise|workout wise)$/,'')
    .replace(/ (?:going to |be )?(?:(?:look|looking)(?: like)?|shaping up|like)$/,'');
-  if(/^(?:my|the|this|current|next|coming|last|previous) (?:training |workout )?week(?: s (?:plan|schedule|training|workouts|sessions))?$/.test(subject))return true;
-  if(/^(?:my |the |a )?(?:(?:weekly|current|active|selected|saved|training|workout|exercise) )*(?:plan|schedule|split|routine|program|programme|training week)(?: (?:for |of )?(?:the|this|current|next|coming|last|previous) week)?$/.test(subject))return true;
-  return /^(?:(?:my |the )?(?:workouts?|training|schedule|sessions)|what (?:do i have|am i (?:doing|training)|did i have|have i got)(?: planned| scheduled)?|(?:which|what) (?:workouts|sessions)(?: do i have| are scheduled)?|(?:what|which) days do i train|what s (?:planned|scheduled))(?: (?:for|in|on))? (?:this|current|next|coming|last|previous|the) week$/.test(request)
-   ||/^(?:workouts|sessions|training|this week|next week|last week)(?: for)?(?: (?:this|next|last|the) week)?$/.test(subject)&&/\bweek\b/.test(subject);
+  const scope=subject.match(weekScope);
+  if(!scope)return planTitle.test(subject)?{period:null}:null;
+  // "This week's training plan" and "my training plan for this week" have
+  // the same two parts. Keep the entire remaining subject to avoid capturing
+  // a meal plan, a request to create a plan or a question about a specific day.
+  const before=subject.slice(0,scope.index).trim(),after=subject.slice(scope.index+scope[0].length).trim();
+  if(before&&after)return null;
+  const topic=before.replace(/\b(?:for|in|of|on)$/,'').trim()||after;
+  const scheduleTopic=/^(?:(?:(?:my|the) )?(?:planned |scheduled )?(?:workouts?|training(?: sessions?)?|schedule|sessions?|exercises)|(?:what )?(?:do i have|am i (?:doing|training)|did i have|i have|have i got)(?: planned| scheduled)?|(?:which|what) (?:workouts|sessions)(?: do i have| are scheduled)?|(?:what|which) days do i train|planned|scheduled)$/;
+  if(topic&&!planTitle.test(topic)&&!scheduleTopic.test(topic))return null;
+  const period=scope[1]||(/^(?:my|the) week$/.test(scope[0])?'this':null);
+  return {period};
  }
  // Only follow an uninterrupted exchange about the week. Older chats may contain
  // a provider reply where the current router would have opened a local card.
@@ -33,14 +43,14 @@
    if(reply.askWeek)return {kind:'confirm-week'};
    if(reply.local)return null;
    const previous=requestWords(question.content);
-   if(readsWeeklyPlan(previous))return {kind:'week-view',lookup:question.content};
+   if(weeklyPlanQuery(previous))return {kind:'week-view',lookup:question.content};
    if(!weekPronoun.test(previous))return null;
   }
   return {kind:'confirm-week'};
  }
  function intent(text,followUp=false){
   const request=requestWords(text);
-  if(readsWeeklyPlan(request))return 'week-view';
+  if(weeklyPlanQuery(request))return 'week-view';
   if(/^(create|make|build|draft|plan|generate|arrange|schedule|organize)\b/.test(request)){
    if(/\b(week|weekly)\b/.test(request))return 'week';
    if(/\btemplate\b/.test(request))return 'template';
@@ -116,7 +126,7 @@
   return {source,plans};
  }
  function weekOverview(card,text,store){
-  const selected=widgets().chatPlan(),period=norm(text).match(relativeWeek)?.[1]||(/\b(?:my|the) week\b/.test(norm(text))?'this':null);
+  const selected=widgets().chatPlan(),period=weeklyPlanQuery(requestWords(text))?.period;
   const offset=['next','coming'].includes(period)?7:['last','previous'].includes(period)?-7:0;
   const date=selected?.week_start&&!period?selected.week_start:planner().weekStart(planner().addDays(card.date,offset));
   const starts=planner().weekDates(date),active=selected&&(!selected.week_start||selected.week_start===date);

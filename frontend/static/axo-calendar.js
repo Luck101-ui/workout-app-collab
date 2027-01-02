@@ -22,8 +22,13 @@
  const clarify=message=>({kind:'clarify',message});
  const dateHelp='Which date do you mean? Use a weekday or write the month, day and year.';
  const numberWords=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+ // A named week's possessive is often typed without its apostrophe. Leave
+ // counted durations such as "two weeks" alone.
+ function normalizeWeekPossessive(text){
+  return String(text).replace(/\b((?:this|current|next|coming|last|previous|the|my)\s+(?:(?:training|workout)\s+)?week)(?:['’‘]s|s)(?=\s+[a-z])/gi,'$1');
+ }
  function clean(text){
-  return String(text).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim().replace(/[?!.]+$/,'')
+  return normalizeWeekPossessive(text).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim().replace(/[?!.]+$/,'')
    .replace(/\b(half an hour|quarter of an hour)\b/g,m=>m==='half an hour'?'30 minutes':'15 minutes')
    .replace(/\b(a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?=(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?)\b)/g,(_,word)=>(word==='a'||word==='an'?1:numberWords.indexOf(word))+' ');
  }
@@ -60,9 +65,9 @@
  function resolveWeekday(token,query,today,past){
   const offset=weekdayNumber(token)-weekdayOf(today);
   if(/\b(last|previous) week\b/.test(query))return shiftDate(today,offset-7);
-  if(/\bnext week\b/.test(query))return shiftDate(today,offset+7);
+  if(/\b(?:next|coming) week\b/.test(query))return shiftDate(today,offset+7);
   if(/\b(?:this )?coming\b/.test(query))return shiftDate(today,offset<0?offset+7:offset);
-  if(/\bthis\b/.test(query))return shiftDate(today,offset);
+  if(/\b(?:this|current week)\b/.test(query))return shiftDate(today,offset);
   if(/\b(last|previous)\b/.test(query))return shiftDate(today,offset>=0?offset-7:offset);
   if(/\bnext\b/.test(query))return shiftDate(today,offset<=0?offset+7:offset);
   return shiftDate(today,past&&offset>0?offset-7:!past&&offset<0?offset+7:offset);
@@ -295,5 +300,5 @@
   const seconds=Math.round(result.seconds),parts=[[Math.floor(seconds/3600),'hour'],[Math.floor(seconds%3600/60),'minute'],[seconds%60,'second']];
   return (parts.filter(([n])=>n).map(([n,u])=>count(n,u)).join(' ')||'0 seconds')+'.';
  }
- return Object.freeze({weekdays:Object.freeze(weekdays),weekdayTokens,weekdayOf,parseDate,dateOnly,shiftDate,calendarOffset,daysBetween,parseDuration,addElapsed,elapsedSeconds,query,describe});
+ return Object.freeze({normalizeWeekPossessive,weekdays:Object.freeze(weekdays),weekdayTokens,weekdayOf,parseDate,dateOnly,shiftDate,calendarOffset,daysBetween,parseDuration,addElapsed,elapsedSeconds,query,describe});
 });

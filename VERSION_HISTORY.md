@@ -1166,3 +1166,9 @@ Source v461 uses core, worker and manual `20270102-axo-weekly-lookup-3`, optiona
 “What is this week looking like?” opens the calendar week from the local schedule. “What’s it look like?” repeats the week and day currently shown. A saved conversation with an older generic reply can recover from its previous weekly question. A fresh conversation asks whether the user means their training week. A change of subject ends the reference.
 
 Source v462 uses core, worker and manual `20270102-axo-week-outlook-1` and optional viewer `20261230-retire-context-viewer-1`. Existing chat records, API, web schema 8 and native schema 6 remain compatible. Disposable browser coverage includes the screenshot wording in Pro, older transcripts, current and upcoming weeks, offline use, clarification and a change of subject. The upgrade rehearsal starts with v461, an active workout and a pending offline edit. The owner operations guide records actual publication and backup verification. Physical iPhone acceptance is pending.
+
+## v463 · 2 January 2027 · Week-first training plan questions
+
+“What is this weeks training plan” opens the locally scheduled calendar week. Axo reads the time range and the training subject in either order, with a straight, curly or omitted apostrophe. The same interpretation applies to an older chat’s follow-up and to named weekdays within the requested week.
+
+Source v463 uses core, worker and manual `20270102-axo-week-phrases-1` and optional viewer `20261230-retire-context-viewer-1`. Web schema 8, native schema 6, stored chats and existing APIs remain compatible. Disposable tests cover the reported Pro message, 27 time-range and spelling combinations, dated prescriptions, offline follow-ups, unrelated topics and the v462 upgrade with a pending edit. The owner operations guide records publication and backup verification. Physical iPhone acceptance is pending.

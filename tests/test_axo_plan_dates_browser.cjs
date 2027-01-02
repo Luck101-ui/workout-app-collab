@@ -27,6 +27,18 @@ const {chromium}=require('playwright');
    ['What is a weekly plan?', null], ['What is this week looking like at work?', null],
    ['What will the weather look like this week?', null], ['Draft a weekly plan', 'week']
   ];
+  const screenshotQuestion='What is this weeks training plan';
+  for(const when of ['this','next','last']){
+   for(const spelling of ['weeks', "week's", 'week’s']){
+    for(const subject of ['training plan','workout schedule','workouts']){
+     examples.push(['What is '+when+' '+spelling+' '+subject+'?', 'week-view']);
+    }
+   }
+  }
+  examples.push(['Whats my training plan for the coming week?', 'week-view'],
+   ['What is this weeks meal plan?', null], ['How do I change this weeks training plan?', null],
+   ['How many workouts did I finish in the last two weeks?', null],
+   ['Draft a plan for next week', 'week']);
   for(const [question,expected] of examples){
    assert.equal(await page.evaluate(q=>WorkoutAxoTraining.intent(q),question),expected,question);
   }
@@ -89,6 +101,11 @@ const {chromium}=require('playwright');
   await page.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing).catch(async err=>{
    const {error,saveError,conflict,pending}=await page.evaluate(()=>WorkoutStore.getState());throw Error(err.message+' '+JSON.stringify({error,saveError,conflict,pending}));
   });
+  const screenshotCard=await askForCard(screenshotQuestion);
+  await screenshotCard.locator('[data-day="4"]').click();
+  await screenshotCard.getByText('Original Friday session').waitFor();
+  assert.match(await screenshotCard.innerText(),/1 × 12 reps/);
+  assert.deepEqual(requests,[]);
   await ctx.setOffline(true);
   await ask(question);await card.getByText('Original Friday session').waitFor();
   assert.match(await card.innerText(),/1 × 12 reps/);assert.doesNotMatch(await card.innerText(),/current repeating plan|Upper Body/);
@@ -100,6 +117,10 @@ const {chromium}=require('playwright');
   await expectDay('Which workout is scheduled on Monday?', '2027-01-04',/Dated Monday workout/);
   await expectDay('Show my plan next Friday','2027-01-08',/Upper Body/);
   await expectDay('What was on my plan last week on Friday?','2026-12-25',/current repeating plan/);
+  await expectDay('What is on next weeks training plan on Sunday?', '2027-01-10',/No workout is scheduled/);
+  const previousWeek=await askForCard("What was last week's training plan?");
+  await previousWeek.locator('[data-day="4"]').click();
+  await expectDay('And Friday?', '2026-12-25',/current repeating plan/);
   const week=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
   for(const [index,name] of week.entries()){
    await expectDay('What is on my plan this '+name+'?',new Date(Date.UTC(2026,11,28+index)).toISOString().slice(0,10),index===4?/Original Friday session/:/No workout is scheduled/);
@@ -153,7 +174,7 @@ const {chromium}=require('playwright');
   await page.evaluate(()=>{
    const key='workout.askAxo.v1',saved=JSON.parse(localStorage.getItem(key));
    const thread={topic:'chat',id:'legacy-week',time:Date.now(),messages:[
-    {role:'user',content:'How is next week looking?'},
+    {role:'user',content:'Whats next weeks workout schedule?'},
     {role:'assistant',content:'Share your training plan.'},
     {role:'user',content:"What's it look like?"},
     {role:'assistant',content:'Here is a general schedule.'}
