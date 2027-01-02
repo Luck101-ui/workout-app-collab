@@ -1112,3 +1112,9 @@ Core, worker and manual use `20270102-training-goals-5`. The optional viewer rem
 Open the Training title menu and choose Goals. The permanent Overview / Goals selector has been removed. The optional Small Goals widget and existing Profile entry open the same Goals view. Back restores the originating screen. Focused Training offers Dashboard and Goals in its title menu.
 
 Source v453 uses core, worker and manual `20270102-goals-title-menu-1` and optional viewer `20261230-retire-context-viewer-1`. Navigation-only change. Existing goal records, settings, widget layouts, database schemas and APIs remain compatible. Disposable browser checks cover menu entry, return navigation, the Small widget and offline goals. The owner operations guide records observed publication and backup results. Physical iPhone acceptance is pending.
+
+## v454 · 2 January 2027 · One-tap skip in partner workouts
+
+The date below the partner workout title now stands alone. Tap × on your own exercise tile to skip immediately. Tap + Join to restore completed sets and unfinished entries in the same program position. This uses the existing per-person exercise membership operation.
+
+Source v454 uses core, manual and worker `20270102-partner-skip-1` and optional viewer `20261230-retire-context-viewer-1`. Web schema 8, native schema 6 and the presence API remain compatible. The web gate and disposable demo and two-account browser checks passed, including skipping with and without completed sets, rejoining, program order and reduced motion. An upgrade from v453 preserved an active set and replayed a pending offline edit. The owner operations guide records observed web publication and backup verification. Physical iPhone acceptance is pending.

@@ -158,9 +158,6 @@ function modal(m){
   const list=m.rows.map(r=>`<label data-together-choice><input type="checkbox" value="${esc(r.slot)}" checked><span>${esc(r.name)}<small>${r.sets.length} planned sets</small></span></label>`).join('');
   return api.sheet('Train with '+m.name,`<p class="sheet-note">${m.demo?'Jess accepts automatically in this demo.':'Your partner will receive an invitation.'} ${m.expected?'Join the selected exercises in your active workout.':'Join the selected exercises. You can also start with none selected.'} Each person logs their own sets.</p><h3>Shared exercises</h3>${list||'<p>Add exercises together once connected.</p>'}`,button('join','Join workout','','primary'));
  }
- if(m.type==='share-together-exit')return api.sheet('Skip exercise?',
-  '<p>Your logged sets and unfinished entries are saved. Tap + Join to return to '+esc(m.name)+'.</p>',
-  button('exit','Skip exercise','data-slot="'+esc(m.slot)+'"','primary'));
  if(m.type==='share-together-end')return api.sheet('Leave partner session?', '<p>Your workout and logged sets stay open.</p>',button('leave','Leave session','','primary'));
  return null;
 }
@@ -224,10 +221,6 @@ async function handle(op,d,m){
  if(op==='exit'||op==='participate'&&r.away?.includes(d.slot)){
   const ex=api.editorSession().exercises.find(e=>e.id===d.slot);
   if(!ex||r.state!=='joined')throw Error('Reopen this exercise.');
-  if(op==='exit'&&ex.sets.some(set=>set.completed)&&m?.type!=='share-together-exit'){
-   api.openModal({type:'share-together-exit',token:r.token,slot:ex.id,name:ex.name,partner:r.name});
-   return true;
-  }
   await changeMembership(r,ex.id,op==='participate',async()=>{
    await api.flushEditor();
    switches.get(ex.id)?.animations.forEach(animation=>animation.cancel());
@@ -568,7 +561,7 @@ function skipping(room,id){
 function rail(room,ex,joined,other,partner,selected){
  const attrs='data-slot="'+esc(ex.id)+'"';
  const mine=joined?profile(room,ex,ex,true,!selected)+button('exit',api.icon('close'),
-  attrs+' aria-label="Leave exercise '+esc(ex.name)+'"','text'):'';
+  attrs+' aria-label="Skip exercise '+esc(ex.name)+'"','text'):'';
  let peer=other?profile(room,ex,partner,false,selected):'';
  const skipped=!joined&&skipping(room,ex.id);
  if(skipped&&other){
@@ -877,9 +870,6 @@ function update(){
  const joined=room?.state==='joined';
  const edit=node.closest('.editor-header').querySelector('[data-action=editor-options]');
  if(edit)source.replace(edit,joined?api.icon('more'):'Edit');
- const date=node.closest('.editor-header').querySelector('.editor-date');
- if(date&&!date.querySelector('[data-participant-count]')&&joined)date.insertAdjacentHTML('beforeend','<span data-participant-count>· 2 participants</span>');
- if(!joined)date?.querySelector('[data-participant-count]')?.remove();
  source.replace(node,header(room));
  source.replace(document.querySelector('[data-workout-jam]'),joined?'':window.WorkoutJam.row(jamContext(entity.id,room)));
  if(joined&&container){

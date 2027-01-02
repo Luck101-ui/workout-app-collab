@@ -4474,8 +4474,7 @@
       "references": [
         "static/app.js",
         "static/sharing.js",
-        "static/style.css",
-        "static/train-together.js"
+        "static/style.css"
       ]
     },
     "editor-empty": {

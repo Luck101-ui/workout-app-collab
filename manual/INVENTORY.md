@@ -446,18 +446,18 @@ This source review inventories static control identities, including reusable hel
 | `action.share-partner-save` | shared | [action.share-partner](entries/action.share-partner.md) | `static/sharing.js:51` |
 | `action.share-thread` | shared | [action.share-inbox](entries/action.share-inbox.md) | `static/friend-profile.js:24` |
 | `action.share-together-accept` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:87` |
-| `action.share-together-exit` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:163`, `static/train-together.js:570` |
+| `action.share-together-exit` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:563` |
 | `action.share-together-jam-edit` | shared | [topic.spotify-jam](entries/topic.spotify-jam.md) | `static/workout-jam.js:38`, `static/workout-jam.js:40`, `static/workout-jam.js:42` |
 | `action.share-together-jam-remove` | shared | [topic.spotify-jam](entries/topic.spotify-jam.md) | `static/workout-jam.js:62` |
 | `action.share-together-jam-save` | shared | [topic.spotify-jam](entries/topic.spotify-jam.md) | `static/workout-jam.js:61` |
 | `action.share-together-jam-share` | shared | [topic.spotify-jam](entries/topic.spotify-jam.md) | `static/workout-jam.js:52`, `static/workout-jam.js:62` |
 | `action.share-together-join` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:159` |
-| `action.share-together-leave` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:164`, `static/train-together.js:87`, `static/train-together.js:88` |
+| `action.share-together-leave` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:161`, `static/train-together.js:87`, `static/train-together.js:88` |
 | `action.share-together-open` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:69` |
-| `action.share-together-participate` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:444`, `static/train-together.js:662` |
-| `action.share-together-remove` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:445` |
-| `action.share-together-self` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:563` |
-| `action.share-together-view` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:563` |
+| `action.share-together-participate` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:437`, `static/train-together.js:655` |
+| `action.share-together-remove` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:438` |
+| `action.share-together-self` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:556` |
+| `action.share-together-view` | shared | [topic.train-together](entries/topic.train-together.md) | `static/train-together.js:556` |
 | `action.show-history` | self-evident | [action.show-history](entries/action.show-history.md) | `static/app.js:1995`, `static/app.js:2593` |
 | `action.sort-exercises` | self-evident | [action.sort-exercises](entries/action.sort-exercises.md) | `static/app.js:1193`, `static/app.js:2536` |
 | `action.split-browse` | covered | [action.split-browse](entries/action.split-browse.md) | `static/app.js:2455` |
