@@ -4415,7 +4415,6 @@
         "static/axo-guide.js",
         "static/axo-language.js",
         "static/exercise-analytics.js",
-        "static/focus-widgets.js",
         "static/import-ui.js",
         "static/planner-ui.js",
         "static/setup-application.js",
@@ -5546,7 +5545,6 @@
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/exercise-analytics.js",
-        "static/focus-widgets.js",
         "static/import-ui.js",
         "static/planner-ui.js",
         "static/setup-application.js",
@@ -17455,7 +17453,6 @@
         "static/dashboard-presets.js",
         "static/effort.css",
         "static/exercise-analytics.js",
-        "static/focus-widgets.js",
         "static/friend-presence.js",
         "static/friend-profile.js",
         "static/group-proposals.js",
@@ -17585,7 +17582,6 @@
         "static/axo-language.js",
         "static/exercise-details.js",
         "static/focus-model.js",
-        "static/focus-widgets.js",
         "static/group-modules.js",
         "static/groups.js",
         "static/mapping.js",
@@ -17601,17 +17597,7 @@
         "static/train-together.js"
       ]
     },
-    "week-exercise-panel": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.widget",
-      "references": [
-        "static/focus-widgets.js",
-        "static/style.css"
-      ]
-    },
-    "week-exercise-toggle": {
+    "week-exercise-summary": {
       "definitions": [
         "static/style.css"
       ],
@@ -17641,7 +17627,7 @@
         "static/library-browser.js"
       ]
     },
-    "week-set": {
+    "week-workout-count": {
       "definitions": [
         "static/style.css"
       ],
@@ -17651,7 +17637,7 @@
         "static/style.css"
       ]
     },
-    "week-workout-count": {
+    "week-workout-heading": {
       "definitions": [
         "static/style.css"
       ],
@@ -20563,7 +20549,7 @@
       ]
     },
     "ui.widget": {
-      "classCount": 175,
+      "classCount": 174,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",

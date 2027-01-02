@@ -1,10 +1,10 @@
 ---
 id: "focus.exercise-details"
-title: "Show exercise sets"
+title: "Read exercise sets and reps"
 category: "Dashboard"
 location: "Training → Training week"
 help: true
 ---
-# Show exercise sets
+# Read exercise sets and reps
 
-Open a training day and tap an exercise name to see each planned set and its targets. Tap the name again to collapse it. Other exercises can be opened independently.
+Open a training day to see the exercise list. The right side of each row shows the number of sets and the reps per set. Timed and distance exercises show their own targets. When targets vary, the row lists them in the planned order.

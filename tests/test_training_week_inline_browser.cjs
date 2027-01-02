@@ -95,26 +95,6 @@ const {chromium} = require('playwright');
     await day(3).evaluate(el=>el.click());await finish();
     assert.equal(await day(3).getAttribute('aria-expanded'),'true');
     assert(await preview.isVisible());
-    const exercise=preview.locator('.week-exercise-toggle').first();
-    assert.equal(await preview.locator('[data-week-row][aria-expanded=true]').count(),0);
-    await exercise.focus();await page.keyboard.press('Enter');
-    const halfway=await exercise.evaluate(async button=>{
-      const panel=button.nextElementSibling;
-      await new Promise(requestAnimationFrame);
-      const animation=panel.getAnimations().find(a=>a.transitionProperty==='grid-template-rows');
-      if(!animation)throw Error('Missing exercise reveal transition');
-      animation.pause();animation.currentTime=90;
-      return {height:panel.getBoundingClientRect().height,full:panel.firstElementChild.scrollHeight,inert:panel.inert};
-    });
-    assert(halfway.height>0&&halfway.height<halfway.full&&!halfway.inert);
-    await page.keyboard.press('Space');
-    await exercise.evaluate(async button=>{
-      const panel=button.nextElementSibling;
-      await new Promise(requestAnimationFrame);
-      if(!panel.getAnimations().some(a=>a.transitionProperty==='grid-template-rows'))throw Error('Missing exercise close transition');
-      await Promise.all(panel.getAnimations().map(a=>a.finished));
-      if(panel.offsetHeight!==0||!panel.inert)throw Error('Exercise did not finish collapsed');
-    });
     await page.evaluate(()=>WorkoutMotion.configure('reduce'));
     for (const [width,height,textSize] of [[390,844,100],[320,640,120],[760,300,100],[430,932,100]]) {
       await page.setViewportSize({width,height});
@@ -129,12 +109,17 @@ const {chromium} = require('playwright');
       const title=preview.locator('h4'),rows=preview.locator('li');
       assert.equal(await rows.count(),40);
       assert.equal(await preview.locator('.week-workout-count').innerText(),'40 exercises · 40 sets');
-      assert.equal(await exercise.getAttribute('aria-expanded'),'false');
-      const gap=await rows.first().evaluate(el=>el.nextElementSibling.getBoundingClientRect().top-el.getBoundingClientRect().bottom);
-      assert(gap>=0&&gap<=4.5);
-      await exercise.click();
-      assert.deepEqual(await rows.first().locator('dt, dd').allInnerTexts(),['Set 1','40 kg · 8 reps']);
-      assert.equal(await rows.first().evaluate(el=>el.getAnimations({subtree:true}).length),0);
+      assert.equal(await rows.locator('button,details').count(),0);
+      assert.equal(await rows.first().locator('.week-exercise-summary').innerText(),'1 × 8 reps');
+      const layout=await rows.first().evaluate(el=>{
+        const name=el.querySelector('strong').getBoundingClientRect(),value=el.lastElementChild.getBoundingClientRect();
+        const header=el.closest('article').querySelector('.week-workout-heading'),count=header.lastElementChild;
+        return {gap:el.nextElementSibling.getBoundingClientRect().top-el.getBoundingClientRect().bottom,
+          fit:name.right<value.left&&header.firstElementChild.getBoundingClientRect().right<count.getBoundingClientRect().left,
+          aligned:getComputedStyle(count).textAlign===getComputedStyle(el.lastElementChild).textAlign,
+          size:getComputedStyle(count).fontSize===getComputedStyle(el.lastElementChild).fontSize};
+      });
+      assert.equal(layout.gap,7);assert(layout.fit&&layout.aligned&&layout.size);
       const heading=await title.boundingBox(),first=await rows.first().boundingBox();
       const last=await rows.last().boundingBox(),start=await preview.getByRole('button',{name:'Start workout'}).boundingBox();
       assert(heading.y+heading.height<=first.y+1);
@@ -143,13 +128,7 @@ const {chromium} = require('playwright');
       for(const part of [card,preview,title])assert(await part.evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1));
       const longHeight=(await sample()).height;
       await day(1).click();
-      await exercise.click();
-      assert.deepEqual(await preview.locator('li').first().locator('dt, dd').allInnerTexts(),[
-        'Set 1 · Warm-up','20 kg · 8 reps','Set 2','40 kg · 6–8 reps · 0 RIR',
-        'Set 3','40 kg · 6–8 reps · 0 RIR','Set 4','30 kg · 12 reps'
-      ]);
-      await preview.locator('.week-exercise-toggle').nth(1).click();
-      assert.equal(await preview.locator('[data-week-row][aria-expanded=true]').count(),2);
+      assert.equal(await preview.locator('li').first().locator('.week-exercise-summary').innerText(),'1 × 8 reps\n2 × 6–8 reps\n1 × 12 reps');
       const shortHeight=(await sample()).height;
       assert(shortHeight<longHeight/2,'height follows selected workout');
       const shortStart=await preview.getByRole('button',{name:'Start workout'}).boundingBox(),shortCard=await card.boundingBox();
