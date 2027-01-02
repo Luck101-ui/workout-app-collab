@@ -1,6 +1,7 @@
 /* Shared setup: preview, account startup and reviewed application to this profile. */
 (()=>{'use strict';
 const steps=[['welcome','Welcome to Axo'],['profile','Your profile'],['experience','Training experience'],['familiarity','Layout and guidance'],['goals','Your goals'],['dashboard','Starting workouts'],['ready','Your starting setup']];
+const focusedSteps=steps.filter(([key])=>!['goals','dashboard'].includes(key));
 const themes={graphite:[window.WorkoutAppearance.themes.graphite.name,'A clean, familiar look for everyday training. Plain and simple.'],performance:[window.WorkoutAppearance.themes.performance.name,'Sharper shapes and strong headings for a focused training workspace.'],midnight:[window.WorkoutAppearance.themes.midnight.name,'Cool blue surfaces with a calm, focused feel. Available in light and dark.']};
 const experiences=[
  ['new','New to training','I’m learning the exercises and how to put a workout together.'],
@@ -49,7 +50,7 @@ function appearance(d){
 }
 function style(d){const a=appearance(d),A=window.WorkoutAppearance,v=A.palette(a),design=A.design(a),vars={};['bg','raised','surface','deep','line','text','muted'].forEach((k,i)=>vars[k]=v.colors[i]);Object.assign(vars,A.shapes(a),{blue:v.ink,'blue-soft':v.soft,'setup-card':a.theme==='graphite'&&v.mode==='dark'?v.colors[3]:v.colors[1],'accent-fill':v.p.accent,'on-accent':v.onAccent,'theme-radius':design.radius+'px','theme-card-radius':design.cardRadius+'px','theme-heading-font':design.headingFont,'theme-heading-weight':design.headingWeight,'theme-heading-tracking':design.headingTracking});return Object.entries(vars).map(([k,v])=>`--${k}:${v}`).join(';')+`;color:var(--text);color-scheme:${d.scheme};font-family:${design.bodyFont}`;}
 function setupTheme(theme){return theme==='axo'?'midnight':Object.hasOwn(themes,theme)?theme:'graphite';}
-function create(start=0,applySetup=false){const a=host.getAppearance();return {type:'onboarding',previewVersion:2,applySetup,step:Math.max(0,Math.min(steps.length-1,Number(start)||0)),draft:{textSize:window.WorkoutAppearance.textSize(a.textSize),theme:setupTheme(a.theme),followSystemScheme:a.scheme==='system',scheme:window.WorkoutAppearance.palette(a,window.matchMedia('(prefers-color-scheme: dark)').matches).mode,layoutEdition:1,setupModel:3,selectedGoals:[],muscleFocus:[],removedWidgets:[],starterRoute:'later',starterId:'',experience:'unspecified',familiarity:'simple',support:'occasional',needsConfig:true,primary:'consistency',secondary:'',structure:'later',weeklyTarget:'',trackWeight:null,trackFood:false,trackCheckin:false,trackMeasurements:false,returning:false,exerciseIds:[],planId:applySetup?(a.dashboard?.widgetSettings?.['training-week']?.planId||''):'',templateId:'',recipeId:'',name:applySetup?(window.WorkoutProfile?.read().name||window.WorkoutAccounts?.context?.account?.name||''):'Alex',units:applySetup?(a.unitSystem||'metric'):'metric',consent:!!window.WorkoutAccounts?.context?.account?.consent,dashboardMode:'add',dashboardChoice:'',goals:['Stay consistent'],quizAnswers:[],quizIndex:0,quizOpen:false,quizReviewed:false,quizAccepted:null,overrides:{}}};}
+function create(start=0,applySetup=false){const a=host.getAppearance();return {type:'onboarding',previewVersion:2,applySetup,step:Math.max(0,Math.min(steps.length-1,Number(start)||0)),draft:{textSize:window.WorkoutAppearance.textSize(a.textSize),theme:setupTheme(a.theme),followSystemScheme:a.scheme==='system',scheme:window.WorkoutAppearance.palette(a,window.matchMedia('(prefers-color-scheme: dark)').matches).mode,layoutEdition:1,setupModel:3,selectedGoals:[],muscleFocus:[],removedWidgets:[],starterRoute:'later',starterId:'',experience:'unspecified',familiarity:'simple',support:'occasional',needsConfig:true,primary:'consistency',secondary:'',structure:'later',weeklyTarget:'',trackWeight:null,trackFood:false,trackCheckin:false,trackMeasurements:false,historyImport:'later',returning:false,exerciseIds:[],planId:applySetup?(a.dashboard?.widgetSettings?.['training-week']?.planId||''):'',templateId:'',recipeId:'',name:applySetup?(window.WorkoutProfile?.read().name||window.WorkoutAccounts?.context?.account?.name||''):'Alex',units:applySetup?(a.unitSystem||'metric'):'metric',consent:!!window.WorkoutAccounts?.context?.account?.consent,dashboardMode:'add',dashboardChoice:'',goals:['Stay consistent'],quizAnswers:[],quizIndex:0,quizOpen:false,quizReviewed:false,quizAccepted:null,overrides:{}}};}
 function recommendation(d){
  if(d.setupModel===3){
   const c=window.WorkoutDashboard.initialConfiguration({...d,detail:d.familiarity,
@@ -133,11 +134,11 @@ function layoutChooser(d){
 }
 function setupHeader(m,isQuiz){
  // A resumed draft can still be on a longer-route screen after a layout change.
- const shortRoute=m.draft.familiarity==='simple'&&(m.step<4||m.step===steps.length-1);
- const total=shortRoute?5:steps.length;
- const step=m.step===steps.length-1?total:m.step+1;
+ const current=steps[m.step];
+ const route=m.draft.familiarity==='simple'&&focusedSteps.includes(current)?focusedSteps:steps;
+ const total=route.length,step=route.indexOf(current)+1;
  const progress=isQuiz?'<span class="setup-stage">Optional quiz</span>':
-  `<span class="setup-stage" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${step}" aria-valuetext="Step ${step} of ${total}">${Array.from({length:total},(_,i)=>`<i aria-hidden="true" data-filled="${i<step}"></i>`).join('')}</span>`;
+  `<span class="setup-stage" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${step}" aria-valuetext="Step ${step} of ${total}"><span class="setup-stage-track" style="--setup-stages:${steps.length};--setup-hidden-stages:${steps.length-total}">${Array.from({length:steps.length},(_,i)=>`<i aria-hidden="true" data-filled="${i<step}"></i>`).join('')}</span></span>`;
  const back=!isQuiz&&(m.step>0||(!m.live&&m.returnTo))?b(m.step===0?'exit':'back',host.icon('back'),'icon-button','aria-label="Back"'+(m.saving?' disabled':'')):'';
  const demo=m.live&&window.WorkoutNativeProfile?.demo;
  const end=demo?window.WorkoutUI.button({action:'native-profile-manager',variant:'text',
@@ -146,11 +147,12 @@ function setupHeader(m,isQuiz){
  return `<header class="setup-apply-header">${back}${end}${progress}</header>`;
 }
 function landing(d){
+ if(d.historyImport==='after')return ['Save &amp; import history','Choose a source and review your previous workouts after saving.'];
  if(host.editorOpen?.())return ['Save setup','Your current editor will stay open.'];
  if(d.structure==='axo'&&host.getAppearance().axoEnabled!==false)return ['Save setup &amp; open guide','Axo will open the guide to logging your first workout.'];
  const pack=d.starterRoute==='beginner'&&['weekly','template'].includes(d.structure)&&beginnerPacks(d).find(item=>item.id===d.starterId);
  if(pack)return [d.structure==='weekly'?'Save setup &amp; preview plan':'Save setup &amp; preview workout','Review '+esc(pack.name)+' before adding it to your library.'];
- return ['Save setup &amp; open Training','Your Training dashboard will open with the cards below.'];
+ return ['Save setup &amp; open Training','Your training dashboard will open when you finish.'];
 }
 function focusedReview(m){
  const weeks=m.applySetup?window.WorkoutLibraryBrowser.setupWeeks():window.WorkoutSplitLibrary.packs.map(p=>({id:p.id,name:p.name,meta:p.goal,packId:p.id}));
@@ -176,7 +178,8 @@ function initialContent(m,key,r){
  if(key==='experience')return title('Training experience')+
   '<fieldset class="onboarding-fieldset"><legend class="visually-hidden">Training experience</legend>'+
   choice('experience',experiences.map(([id,name])=>[id,name]),d.experience)+'</fieldset>'+
-  checkbox('returning','Returning after a break',d.returning)+b('experience-skip','Skip for now','text-button');
+  checkbox('returning','Returning after a break',d.returning)+
+  (m.applySetup?select('historyImport','Previous workout history',d.historyImport,[['later','Complete later in Settings'],['after','Import after setup']]):'')+b('experience-skip','Skip for now','text-button');
  if(key==='familiarity')return layoutChooser(d);
  if(key==='goals')return title('Your training goals','Choose up to two goals.')+D.setupGoals.map(([id,name])=>checkbox('selectedGoal',name,d.selectedGoals.includes(id),`value="${id}" ${!d.selectedGoals.includes(id)&&d.selectedGoals.length>=2&&id!=='explore'?'disabled':''}`)).join('')+(d.selectedGoals.includes('hypertrophy')?`<details><summary>Optional muscle focus</summary><p>Whole body is the default. Choose up to two areas if you have a particular focus.</p>${D.muscleFocuses.map(name=>checkbox('muscleFocus',name,d.muscleFocus.includes(name),`value="${name}" ${!d.muscleFocus.includes(name)&&d.muscleFocus.length>=2?'disabled':''}`)).join('')}<p class="sheet-note">Saved for your preferences. Focused exercise-library views will come later.</p></details>`:'')+b('goals-skip','Decide later','text-button');
  if(key==='dashboard'){
@@ -184,11 +187,18 @@ function initialContent(m,key,r){
   return title('How do you start your workouts?')+choice('structure',[...(host.getAppearance().axoEnabled!==false?[['axo','Browse workout help','Open Help Search after setup for a walkthrough of your first workout.']]:[]),['spontaneous','Start fresh','Choose exercises as I go.'],['template','Use saved workouts','Reuse a workout and adjust it.'],['weekly','Follow a weekly plan','Organise workouts around my week.'],['later','Decide later','Use a general workout launcher.']],d.structure)+(structured?'<h3>Choose a starting point</h3>'+choice('starterRoute',[['own','Use my own','Create or choose your workouts or plan.'],['beginner','Browse beginner starters','Ready-made foundations for learning the basics and building a routine.'],['later','Decide later']],d.starterRoute)+(d.starterRoute==='own'?(d.structure==='weekly'?select('planId','Your weekly plan',d.planId,[['','Create or choose later'],...(data.weekly_plans||[]).filter(p=>!p.archived).map(p=>[p.id,p.name])]):'<p>Your dashboard will open your saved-workout chooser. You can create a workout there if your library is empty.</p>'):d.starterRoute==='beginner'?'<h3>Beginner training foundations</h3><p>General starting programmes you can customise. Review the equipment and schedule before adding one.</p>'+choice('starterId',[['','Browse later'],...packs.map(p=>[p.id,p.name,`${p.goal} · ${p.level} · ${p.days.length} days/week · ${p.equipment}. ${p.description}`])],d.starterId)+'<p class="sheet-note">After Apply setup, we’ll open your selection for review. Nothing is added to your workouts automatically. Other programmes remain available in the library.</p>':''):'');
  }
  if(d.layoutEdition===1&&d.familiarity==='simple')return focusedReview(m);
- const rows=[['Profile',d.name+' · '+(d.units==='imperial'?'lb / miles':'kg / km'),'profile'],['Experience',(d.experience==='unspecified'?'Not specified':label(experiences,d.experience))+(d.returning?' · Returning after a break':''),'experience'],['Goals',d.selectedGoals.map(id=>D.setupGoals.find(g=>g[0]===id)?.[1]).join(' · ')||'Just track and explore','goals'],...(d.muscleFocus.length&&d.selectedGoals.includes('hypertrophy')?[['Muscle focus',d.muscleFocus.join(' · '),'goals']]:[]),['Layout',label(familiarities,d.familiarity),'familiarity'],['Start workouts',({axo:'Browse workout help',spontaneous:'Start fresh',template:'Use saved workouts',weekly:'Follow a weekly plan',later:'Decide later'})[d.structure],'dashboard']];
- const preview=r.dashboard.modules.map(id=>D.modules.find(widget=>widget.id===id)?.name).filter(Boolean);
- return title('Your '+setup.levels[d.familiarity]+' setup',landing(d)[1])+
-  '<section class="setup-ready-overview"><h3>Training dashboard</h3><p>'+esc(preview.join(' · ')||'No cards selected')+'</p></section>'+
-  `<details><summary>Review my choices</summary><div class="setup-summary">${rows.map(([name,value,step])=>`<div><span>${name}</span><strong>${esc(value)}</strong>${b('jump','Edit','text-button',`data-step="${step}" aria-label="Edit ${name}"`)}</div>`).join('')}</div>`+select('support','Guidance',d.support,supports.map(([id,name])=>[id,name]))+'<p class="sheet-note">'+supports.find(([id])=>id===d.support)[2]+'</p></details><details><summary>Edit dashboard cards</summary><p class="sheet-note">Untick a card to remove it from this layout.</p>'+r.dashboard.modules.map(id=>{const widget=D.modules.find(w=>w.id===id);return checkbox('previewWidget',widget.name,true,`value="${id}"`)+`<p class="sheet-note">${esc(widget.description)}</p>`;}).join('')+(d.removedWidgets.length?b('restore-widgets','Restore removed cards','text-button'):'')+`</details><details class="setup-defaults"><summary>Customise tools</summary>${toolLabels.map(([key,name])=>`<label class="setting-toggle"><span>${name}${['advancedAnalytics','programming'].includes(key)?' · Alpha':''}</span><span class="core-switch"><input type="checkbox" role="switch" aria-label="${name}" data-setup-tool="${key}" ${r[key]?'checked':''}><span class="core-switch-track" aria-hidden="true"></span></span></label>`).join('')}${b('defaults','Reset tool suggestions','text-button')}</details><details><summary>Optional extras</summary>${checkbox('trackFood','Food and macros',d.trackFood)}${checkbox('trackWeight','Bodyweight',r.configuration.trackWeight)}${checkbox('trackMeasurements','Body measurements',d.trackMeasurements)}</details>`+`<details><summary>Appearance</summary>${select('theme','Theme',d.theme,Object.entries(themes).map(([id,[name]])=>[id,name]))}${select('scheme','Colour scheme',d.scheme,[['light','Light'],['dark','Dark']])}</details>`+(m.applySetup?'<p class="sheet-note">Applying updates this profile’s preferences on this device. Alpha accounts also retain the setup plan for initialising another device. Later preference changes are not continuously synced.</p>':'<p class="sheet-note">Preview only. Nothing will be saved.</p>');
+ const rows=[['Profile',d.name+' · '+(d.units==='imperial'?'lb / miles':'kg / km'),'profile'],['Experience',(d.experience==='unspecified'?'Not specified':label(experiences,d.experience))+(d.returning?' · Returning after a break':''),'experience'],['Goals',d.selectedGoals.map(id=>D.setupGoals.find(g=>g[0]===id)?.[1]).join(' · ')||'Just track and explore','goals'],...(d.muscleFocus.length&&d.selectedGoals.includes('hypertrophy')?[['Muscle focus',d.muscleFocus.join(' · '),'goals']]:[]),['Layout',label(familiarities,d.familiarity),'familiarity'],['Starting point',({axo:'Browse workout help',spontaneous:'Start fresh',template:'Use saved workouts',weekly:'Follow a weekly plan',later:'Decide later'})[d.structure],'dashboard']];
+ const highlights=['Layout','Goals','Starting point'];
+ const summaryRow=([name,value,step])=>b('jump',
+  '<span><small>'+esc(name)+'</small><strong>'+esc(value)+'</strong></span>'+host.icon('chevron'),
+  'setup-review-row',`data-step="${step}" aria-label="Edit ${esc(name)}, ${esc(value)}"`);
+ const summary=highlights.map(name=>summaryRow(rows.find(row=>row[0]===name))).join('');
+ const other=rows.filter(([name])=>!highlights.includes(name)).map(summaryRow).join('');
+ return title('Ready to train?',landing(d)[1])+
+  '<div class="setup-review-list">'+summary+'</div>'+
+  '<details class="setup-review-options"><summary>Fine-tune setup</summary>'+
+  '<div class="setup-review-list">'+other+'</div>'+
+  select('support','Guidance',d.support,supports.map(([id,name])=>[id,name]))+'<p class="sheet-note">'+supports.find(([id])=>id===d.support)[2]+'</p><details><summary>Edit dashboard cards</summary><p class="sheet-note">Untick a card to remove it from this layout.</p>'+r.dashboard.modules.map(id=>{const widget=D.modules.find(w=>w.id===id);return checkbox('previewWidget',widget.name,true,`value="${id}"`)+`<p class="sheet-note">${esc(widget.description)}</p>`;}).join('')+(d.removedWidgets.length?b('restore-widgets','Restore removed cards','text-button'):'')+`</details><details class="setup-defaults"><summary>Customise tools</summary>${toolLabels.map(([key,name])=>`<label class="setting-toggle"><span>${name}${['advancedAnalytics','programming'].includes(key)?' · Alpha':''}</span><span class="core-switch"><input type="checkbox" role="switch" aria-label="${name}" data-setup-tool="${key}" ${r[key]?'checked':''}><span class="core-switch-track" aria-hidden="true"></span></span></label>`).join('')}${b('defaults','Reset tool suggestions','text-button')}</details><details><summary>Optional extras</summary>${checkbox('trackFood','Food and macros',d.trackFood)}${checkbox('trackWeight','Bodyweight',r.configuration.trackWeight)}${checkbox('trackMeasurements','Body measurements',d.trackMeasurements)}</details>`+`<details><summary>Appearance</summary>${select('theme','Theme',d.theme,Object.entries(themes).map(([id,[name]])=>[id,name]))}${select('scheme','Colour scheme',d.scheme,[['light','Light'],['dark','Dark']])}</details>`+'</details>';
 }
 function content(m){const d=m.draft,r=recommendation(d),key=steps[m.step][0];
  if(d.setupModel===3)return initialContent(m,key,r);
@@ -264,7 +274,7 @@ function startAccount(saved){
   for(const key of ['name','planId','starterId','setupWeek'])if(typeof old[key]==='string')d[key]=old[key];
   for(const key of ['consent','returning','detailChosen','supportChosen','trackFood','trackMeasurements','quizReviewed'])if(typeof old[key]==='boolean')d[key]=old[key];
   if(typeof old.trackWeight==='boolean')d.trackWeight=old.trackWeight;
-  for(const [key,values] of Object.entries({units:['metric','imperial'],scheme:['light','dark'],experience:['new','developing','experienced','unspecified'],familiarity:['simple','some','detailed'],support:['guided','occasional','minimal'],structure:['spontaneous','template','weekly','later','axo'],starterRoute:['own','beginner','later']}))if(values.includes(old[key]))d[key]=old[key];
+  for(const [key,values] of Object.entries({historyImport:['later','after'],units:['metric','imperial'],scheme:['light','dark'],experience:['new','developing','experienced','unspecified'],familiarity:['simple','some','detailed'],support:['guided','occasional','minimal'],structure:['spontaneous','template','weekly','later','axo'],starterRoute:['own','beginner','later']}))if(values.includes(old[key]))d[key]=old[key];
   if(old.scheme || old.appearance?.scheme)d.followSystemScheme=d.followSystemScheme && old.followSystemScheme===true;
   d.theme=setupTheme(old.theme||old.appearance?.theme||d.theme);
   if(['light','dark'].includes(old.appearance?.scheme))d.scheme=old.appearance.scheme;
@@ -294,7 +304,8 @@ async function finishSetup(m,destination){
    draft.deferPlan=destination==='skip-plan';
    draft.planId=draft.deferPlan?'':await window.WorkoutLibraryBrowser.useSetupWeek(draft.setupWeek);
   }
-  const application=applicationPlan(draft),payload={setupVersion:2,application,name:application.name,units:application.unitSystem,appearance:{theme:application.theme,scheme:application.scheme,flourishLevel:application.flourishLevel},consent:!!m.draft.consent};await host.applySetup(payload);if(m.live)localStorage.removeItem('workout.alpha.setup-draft');host.close();host.setupApplied(application,m.draft.structure==='axo',destination);}
+  const application=applicationPlan(draft),payload={setupVersion:2,application,name:application.name,units:application.unitSystem,appearance:{theme:application.theme,scheme:application.scheme,flourishLevel:application.flourishLevel},consent:!!m.draft.consent};await host.applySetup(payload);if(m.live)localStorage.removeItem('workout.alpha.setup-draft');host.close();await host.setupApplied(application,m.draft.structure==='axo',destination);
+  if(draft.historyImport==='after')host.openHistoryImport();}
  catch(e){m.saving=false;m.error=e.message||'Setup could not be applied. Please try again.';redraw();}
 }
 function markup(m){
@@ -310,13 +321,28 @@ function markup(m){
  const d=m.applySetup?{...m.draft,theme:'graphite'}:m.draft;
  const quizIndex=Math.max(0,Math.min(quiz.length-1,d.quizIndex||0)),hasAnswer=Number.isInteger(d.quizAnswers?.[quizIndex]);
  const focusedReady=ready&&m.applySetup&&d.layoutEdition===1&&d.familiarity==='simple';
- const applyLabel=focusedReady?'Use this plan':ready?landing(d)[0]:'Apply setup';
- const skip=focusedReady?b('apply','Skip for now','text-button','data-destination="skip-plan"'+(m.saving?' disabled':'')):'';
+ const applyLabel=focusedReady?(d.historyImport==='after'?'Use plan &amp; import history':'Use this plan'):ready?landing(d)[0]:'Apply setup';
+ const skip=focusedReady?b('apply',d.historyImport==='after'?'Skip plan &amp; import':'Skip for now','text-button','data-destination="skip-plan"'+(m.saving?' disabled':'')):'';
  const footer=isQuiz?(d.quizReviewed?`${b('quiz-skip','Keep my choice','secondary')}${b('quiz-use','Use this suggestion','primary',quizComplete(d)?'':'disabled')}`:`${b('quiz-back','Back','secondary')}${b(quizIndex===quiz.length-1?'quiz-review':'quiz-next',quizIndex===quiz.length-1?'See my suggestion':'Next question','primary',hasAnswer?'':'disabled')}`):`${skip}${m.applySetup?'':b('back','Back','secondary',m.step===0||m.saving?'disabled':'')}${b(ready?(m.applySetup?'apply':'tour'):'next',m.saving?'Applying…':ready?(m.applySetup?applyLabel:'Take a look around'):key==='quiz-intro'&&!d.quizAccepted?'Skip for now':'Continue','primary',m.saving||(focusedReady&&!d.setupWeek)?'disabled':'')}`;
  return `<div class="modal-backdrop onboarding-backdrop setup-v2" style="${esc(style(d))}"><section class="sheet onboarding-preview${m.live?' onboarding-account':''}" role="dialog" aria-modal="true" aria-label="${isQuiz?'Optional exercise quiz':m.applySetup?'Set up your profile':'Setup preview'}" data-setup-step="${key}" data-setup-theme="${d.theme}">${m.applySetup?setupHeader(m,isQuiz):`<header class="onboarding-toolbar"><div class="setup-toolbar"><strong>Setup preview <small>${isQuiz?'Optional quiz':`${m.step+1} / ${steps.length}`}</small></strong>${b('exit',host.icon('close'),'icon-button','aria-label="Exit setup preview"')}</div>${isQuiz?'':`<div class="onboarding-jump"><label for="setup-screen">Screen</label><select id="setup-screen" data-setup-screen>${options(m.step)}</select>${b('restart',host.icon('refresh'),'icon-button','aria-label="Restart setup preview"')}</div>`}</header>`}<div class="sheet-content onboarding-content">${content(m)}${m.error?`<p class="onboarding-error" role="alert">${esc(m.error)}</p>`:''}</div><footer class="onboarding-footer setup-footer">${footer}</footer></section></div>`;
 }
 function launcherMarkup(m){return `<div class="onboarding-launcher"><div class="onboarding-emblem">${host.icon('play')}</div><h3>A starting point for everyone.</h3><p class="sheet-note">Choose your appearance, tracking tools, guidance and dashboard. Review everything before applying it to this profile.</p>${b('configure','Set up this profile','primary full')}${host.getAppearance().introSetup?b('guide-open','Your saved starting guide','secondary full'):''}<details class="setup-preview-options"><summary>Developer preview</summary><p class="sheet-note">Explore sample choices without applying settings.</p><label class="field">Starting screen<select data-setup-start>${options(Number(m.previewStart)||0)}</select></label><button type="button" class="secondary full" data-action="onboarding-launch">Launch setup preview</button>${b('tour-launch','Preview in-app tour','text-button full')}</details></div>`;}
-function redraw(selector){const previous=document.querySelector('.setup-v2 [data-setup-step]'),content=previous?.querySelector('.onboarding-content'),scroll=selector?content?.scrollTop||0:0,disclosures=[...content?.querySelectorAll('details')||[]].map(e=>e.open);persist(host.getModal());host.render();const current=document.querySelector('.setup-v2 [data-setup-step]'),next=current?.querySelector('.onboarding-content');if(previous?.dataset.setupStep===current?.dataset.setupStep)next?.querySelectorAll('details').forEach((e,i)=>e.open=disclosures[i]||false);if(next)next.scrollTop=scroll;document.querySelector(selector||'#setup-preview-title')?.focus({preventScroll:true});}
+function redraw(selector){
+ const previous=document.querySelector('.setup-v2 [data-setup-step]'),content=previous?.querySelector('.onboarding-content');
+ const track=previous?.querySelector('.setup-stage-track');
+ const from=track&&getComputedStyle(track).transform;
+ const scroll=selector?content?.scrollTop||0:0,disclosures=[...content?.querySelectorAll('details')||[]].map(e=>e.open);
+ persist(host.getModal());host.render();
+ const current=document.querySelector('.setup-v2 [data-setup-step]'),next=current?.querySelector('.onboarding-content');
+ if(previous?.dataset.setupStep===current?.dataset.setupStep)next?.querySelectorAll('details').forEach((e,i)=>e.open=disclosures[i]||false);
+ const target=current?.querySelector('.setup-stage-track');
+ if(from&&target&&!window.WorkoutMotion.reduced()){
+  const to=getComputedStyle(target).transform;
+  if(from!==to)target.animate([{transform:from},{transform:to}],{duration:260,easing:'ease-out'});
+ }
+ if(next)next.scrollTop=scroll;
+ document.querySelector(selector||'#setup-preview-title')?.focus({preventScroll:true});
+}
 function move(m,n){const found=steps.findIndex(([key])=>key===n);m.step=Math.max(0,Math.min(steps.length-1,found>=0?found:Number(n)||0));m.draft.quizOpen=false;delete m.error;redraw();}
 function returnFromQuiz(m){m.draft.quizOpen=false;m.step=steps.findIndex(([key])=>key==='familiarity');redraw();const trigger=document.querySelector('[data-action="onboarding-v2-quiz-toggle"]');const details=trigger?.closest('details');if(details)details.open=true;trigger?.focus();}
 const tourStops=[['training','Your training space','Start a workout from New. Keep templates and planning tools in Training.'],['progress','See your progress','Completed workouts live in History. Your profile also keeps a view of your training.'],['settings','Make it yours','Choose your tracking tools and adjust text and icon size in Settings.']];
@@ -404,6 +430,7 @@ function init(context){host=context;document.addEventListener('click',toggleDisc
  if(key==='selectedGoal'){d.selectedGoals=el.checked?(el.value==='explore'?['explore']:[...new Set([...d.selectedGoals.filter(g=>g!=='explore'),el.value])].slice(0,2)):d.selectedGoals.filter(g=>g!==el.value);if(!d.selectedGoals.includes('hypertrophy'))d.muscleFocus=[];redraw();}
  else if(key==='muscleFocus'){d.muscleFocus=el.checked?[...new Set([...d.muscleFocus,el.value])].slice(0,2):d.muscleFocus.filter(v=>v!==el.value);redraw('[data-setup-field=muscleFocus]');}
  else if(key==='previewWidget'){d.removedWidgets=[...new Set([...d.removedWidgets,el.value])];redraw();}
+ else if(key==='historyImport'){d.historyImport=el.value;}
  else if(key==='setupWeek'){
   d.setupWeek=el.value;
   const apply=document.querySelector('.setup-footer .primary');
