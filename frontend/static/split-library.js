@@ -35,11 +35,11 @@ async function removeDownload(id){
 const recordId=p=>'split-'+p.id+'-v'+p.version;
 function available(p,data){return p.days.flatMap(d=>d.exercises).filter(e=>!data.exercises.some(x=>x.id===e.key&&!x.archived&&['weight_reps','reps','weighted_bodyweight','assisted_bodyweight'].includes(x.measurement))).map(e=>e.key);}
 function installed(p,data){return (data.weekly_plans||[]).find(w=>w.id===recordId(p));}
-function prepare(packId,data,phaseId=null,uuid=()=>crypto.randomUUID(),dayIndex=null){
+function prepare(packId,data,phaseId=null,uuid=()=>crypto.randomUUID(),dayIndex=null,previewOnly=false){
  const p=loaded.get(packId);if(!p)throw Error('Download this pack before adding it to your library.');
  const single=dayIndex!==null; if(single&&(!Number.isInteger(dayIndex)||!p.days[dayIndex]))throw Error('This template is unavailable.');
  const singleId=recordId(p)+'-single-'+dayIndex;
- if(single?(data.templates||[]).some(t=>t.id===singleId):installed(p,data))throw Error('These preset templates have already been added. Edit your existing templates.');
+ if(!previewOnly&&(single?(data.templates||[]).some(t=>t.id===singleId):installed(p,data)))throw Error('These preset templates have already been added. Edit your existing templates.');
  if(available(single?{days:[p.days[dayIndex]]}:p,data).length)throw Error('Some required exercises are unavailable. Sync your exercise library or restore archived exercises before downloading.');
  if(phaseId&&!(data.phases||[]).some(x=>x.id===phaseId&&!x.archived))throw Error('Choose an available periodization period.');
  const notes=`${p.name} · Library v${p.version} · Suggested ${p.weeks}-week block.\n${p.description}\n${p.guidance||''}\n${p.progression}\n${principles}\nSources: ${p.sources.map(s=>s.url).join(' ; ')}`;
@@ -51,7 +51,7 @@ function prepare(packId,data,phaseId=null,uuid=()=>crypto.randomUUID(),dayIndex=
  return [...templates.filter(row=>!data.templates?.some(t=>t.id===row.entity.id)),{kind:'weekly_plan',entity:{id:recordId(p),version:0,name:p.name,notes,week_start:null,phase_id:phaseId,archived:false,pinned:false,slots:p.days.map((d,i)=>({id:'linked-'+uuid(),weekday:d.weekday,template_id:templates[i].entity.id,template:structuredClone(templates[i].entity)}))}}];
 }
 function preview(packId,data,uuid=()=>crypto.randomUUID()){
- const plan=prepare(packId,data,null,uuid).at(-1).entity;
+ const plan=prepare(packId,data,null,uuid,null,true).at(-1).entity;
  // A catalogue preview can be opened or started before it has library records.
  for(const slot of plan.slots)slot.id=slot.id.slice('linked-'.length);
  return plan;

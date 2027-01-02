@@ -282,17 +282,24 @@
   const startable=!workout||!store.sessions.some(s=>s.status==='active');
   const label=existing?(workout?(existing.status==='active'?'Resume workout':'View workout'):week?'View plan':'View template'):workout?'Start workout':'Save';
   const enabled=existing?available(existing):!locked&&ready&&startable;
-  const act=cardButton('accept',label,'secondary',enabled?'':'disabled');
+  let act=cardButton('accept',label,'secondary',enabled?'':'disabled');
+  if(card.kind==='template'){
+   const run=store.sessions.find(s=>s.id==='axo-run-'+card.id&&!s.deleted);
+   const canRun=run?['active','completed'].includes(run.status):ready&&(!locked||available(existing))&&!store.sessions.some(s=>s.status==='active');
+   act+=cardButton('run-template',run?(run.status==='active'?'Resume workout':'View workout'):'Start workout','secondary',canRun?'':'disabled');
+  }
   const field=(key,options,label)=>`<label>${label}<select data-axo-field="${key}" data-card="${esc(card.id)}">${options}</select></label>`;
   const name=locked?'':`<label>Name<input maxlength="100" data-axo-field="name" data-card="${esc(card.id)}" value="${esc(card.name)}"></label>`;
   if(week){
    const slots=source.slots||[],day=card.day,slot=slots.find(s=>s.weekday===day);
    const preview='axo-day-'+esc(card.id);
    const strip=stripFor(slots,day,preview);
-   const choices='<option value="">Rest day</option>'+templates(store).map(t=>`<option value="${esc(t.id)}" ${slot?.template_id===t.id?'selected':''}>${esc(t.name)}</option>`).join('');
+   const dayChoices=templates(store);
+   if(slot?.template&&!dayChoices.some(t=>t.id===slot.template_id))dayChoices.push(slot.template);
+   const choices='<option value="">Rest day</option>'+dayChoices.map(t=>`<option value="${esc(t.id)}" ${slot?.template_id===t.id?'selected':''}>${esc(t.name)}</option>`).join('');
    const edit=locked?'':field('template',choices,'Workout for '+days[day]);
    const activate=existing&&available(existing)&&widgets().chatPlan()?.id!==existing.id?cardButton('activate','Use this plan'):'';
-   return group(source.name,act,name+`<div class="focus-week" aria-label="Training days">${strip}</div><section id="${preview}" class="focus-day-preview">${edit}${slot?widgets().workoutPreview(slot.template.name,slot.template.exercises):'<p class="muted">Rest day</p>'}</section>`+activate+(!locked&&!templates(store).length?'<p>Save a template first to add it to this week.</p>':''));
+   return group(source.name,act,name+`<div class="focus-week" aria-label="Training days">${strip}</div><section id="${preview}" class="focus-day-preview">${edit}${slot?widgets().workoutPreview(slot.template.name,slot.template.exercises):'<p class="muted">Rest day</p>'}</section>`+activate+(!locked&&!slots.length&&!templates(store).length?'<p>Save a template first to add it to this week.</p>':''));
   }
   const choices='<option value="">Choose an exercise</option>'+library(store).filter(e=>!card.exercises.some(row=>row.exercise_id===e.id)).map(e=>`<option value="${esc(e.id)}">${esc(named(e))}</option>`).join('');
   const controls=locked?'':name+field('exercise',choices,'Add exercise')+(card.exercises.length?cardButton('undo','Remove last exercise','text'):'');
@@ -312,6 +319,14 @@
    return week?host.startWeekly(week,item.id,card.date):host.startPlanned(entity);
   }
   const existing=saved(card,store);
+  if(op==='run-template'&&card.kind==='template'){
+   const runId='axo-run-'+card.id,run=store.sessions.find(s=>s.id===runId&&!s.deleted);
+   if(run&&['active','completed'].includes(run.status))return host.openSession(run);
+   if(run||existing&&!available(existing)||!existing&&card.accepted||store.sessions.some(s=>s.status==='active'))return;
+   const source=existing||record(card);
+   if(!validExercises(store,source.exercises))throw Error('Choose available library exercises before starting.');
+   return host.startDraft(source,runId,!!existing);
+  }
   if(existing){
    if(!available(existing))return;
    if(op==='activate'&&card.kind==='week')return host.activateWeek(existing);

@@ -47,7 +47,13 @@
       const followUp=training.weekFollowUp(text,current?.messages);
       if(followUp)return followUp;
     }
-    return {kind:training.intent(text,planFollowUp())||(calendarAnswer(text)?'calendar':null)};
+    const guided=window.WorkoutAxoDrafts,kind=training.intent(text,planFollowUp())||guided.creation(text);
+    if(kind)return {kind};
+    if(guided.reply(text,last)){
+      const switchTo=guided.creation('make '+text);
+      return {kind:switchTo||last.draft.kind,continueDraft:true};
+    }
+    return {kind:calendarAnswer(text)?'calendar':null};
   }
   let prediction=null,previewTimer,interpreting=null;
   function predict(text){
@@ -69,7 +75,7 @@
     if(!preview()||chatEnabled()||trainingRequest(text).kind||!window.WorkoutAxoIntents.candidate(text))return;
     previewTimer=setTimeout(()=>predict(text).then(()=>{if(draft().trim()===text)refreshSend();}),350);
   }
-  const localLookup=text=>['assistant-action','today','schedule','week-view','confirm-week','which-date','calendar'].includes(trainingRequest(text).kind)||(prediction?.text===text.trim()&&!!prediction.tool);
+  const localLookup=text=>['assistant-action','today','schedule','week-view','confirm-week','which-date','calendar','week','template','workout'].includes(trainingRequest(text).kind)||(prediction?.text===text.trim()&&!!prediction.tool);
   const sendBlocked=()=>!!pendingChat||(interpreting&&interpreting.thread===current)||preview()&&!chatEnabled()&&!localLookup(draft());
   const previewNote=()=>localLookup(draft())?'Answered on this device':'Pro preview · Sending is unavailable';
   const modeLabel=()=>modes[mode];
@@ -215,8 +221,8 @@
     if(current?.topic==='chat'){
       const pending=sendingHere()?pendingChat:null;
       const messages=pending?.confirmed?current.messages.slice(0,-2):current.messages;
-      const transcript=messages.map(message=>message.role==='user'?user(message.content):
-        (message.content?'<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>':'')+(message.card?(message.card.kind==='assistant-action'?window.WorkoutAxoActions:window.WorkoutAxoTraining).render(message.card,host.training,host.esc):'')).join('');
+      const transcript=messages.map((message,index)=>message.role==='user'?user(message.content):
+        (message.content?'<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>':'')+(message.card?.kind==='draft-question'?window.WorkoutAxoDrafts.render(message.card,host.esc,index===messages.length-1):message.card?(message.card.kind==='assistant-action'?window.WorkoutAxoActions:window.WorkoutAxoTraining).render(message.card,host.training,host.esc):'')).join('');
       if(!pending)return transcript;
       return transcript+user(pending.text)+'<p data-live-reply aria-live="off">'+
         (pending.visible?host.esc(pending.visible):'<span data-reply-line role="status" aria-label="Waiting for reply"></span>')+'</p>';
@@ -523,8 +529,8 @@
     }catch(error){host.toast(error.message||'Could not reach Axo. Your draft is saved.');}
     finally{pendingChat=null;redraw('settled');}
   }
-  function trainingTurn(kind,text,request={}){
-    if(pendingChat)return;
+  async function trainingTurn(kind,text,request={}){
+    if(pendingChat||(interpreting&&interpreting.thread===current))return;
     if(current?.topic!=='chat'){
       current=fresh('chat');current.prompt=text;current.messages=[];
     }
@@ -534,7 +540,18 @@
     if(kind==='assistant-action')card=window.WorkoutAxoActions.create(request.tool,text,host.training,last);
     else if(request.snapshot)card={...request.snapshot,id:crypto.randomUUID()};
     else if(!['calendar','which-date','confirm-week'].includes(kind))card=window.WorkoutAxoTraining.create(kind,request.lookup||text,host.training,week);
-    const content=kind==='assistant-action'?'':kind==='calendar'?window.WorkoutAxoCalendar.describe(calendarAnswer(text)):
+    let draftMessage;
+    if(['week','template','workout'].includes(kind)&&!request.manual&&
+      (request.continueDraft||!(card.exercises?.length||card.slots?.length))&&!/\b(blank|empty|manually|from scratch myself)\b/i.test(text)){
+      const ticket={thread:current,mode,turn:searchTurn},original=draft();
+      interpreting=ticket;refreshSend();
+      let generated;
+      try{generated=await window.WorkoutAxoDrafts.generate(kind,text,request.continueDraft?last:null,host.training);}
+      finally{if(interpreting===ticket)interpreting=null;refreshSend();}
+      if(current!==ticket.thread||mode!==ticket.mode||searchTurn!==ticket.turn||draft()!==original||!live())return;
+      if(!generated.manual){card=generated.card||null;draftMessage=generated.message||'';}
+    }
+    const content=draftMessage!==undefined?draftMessage:kind==='assistant-action'?'':kind==='calendar'?window.WorkoutAxoCalendar.describe(calendarAnswer(text)):
       kind==='confirm-week'?'Do you mean your weekly training plan?':
       kind==='which-date'?window.WorkoutAxoCalendar.parseDate(text).message:
       kind==='week-view'?(card.hasPlan?'Here’s your weekly plan.':'Here’s what’s scheduled for the week.'):
@@ -552,6 +569,12 @@
   async function cardAction(op,id,data){
     const card=current?.messages?.find(message=>message.card?.id===id)?.card;
     if(!card||!writeHistory(history,current.id))return;
+    if(op==='draft-answer'){
+      if(current.messages.at(-1)?.card!==card||card.kind!=='draft-question')return;
+      const answer=card.choices?.[Number(data.index)];
+      if(answer)return trainingTurn(card.draft.kind,answer,{continueDraft:true});
+      return;
+    }
     await (card.kind==='assistant-action'?window.WorkoutAxoActions:window.WorkoutAxoTraining).action(card,op,data,host.training);
     persist();
     if(op==='name'){

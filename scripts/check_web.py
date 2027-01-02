@@ -20,6 +20,7 @@ for command in [
     ('node', 'tests/test_axo_training_cards_browser.cjs'),
     ('node', 'tests/test_axo_plan_dates_browser.cjs'),
     ('node', 'tests/test_axo_actions_browser.cjs'),
+    ('node', 'tests/test_axo_guided_drafts_browser.cjs'),
     (*python, 'build_group_proposals.py', '--check'),
     (*python, 'build_classification.py', '--check'),
     (*python, 'build_exercise_descriptions.py', '--check'),

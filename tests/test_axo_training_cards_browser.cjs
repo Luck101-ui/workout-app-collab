@@ -122,6 +122,7 @@ const {chromium}=require('playwright');
   await isolated.getByRole('dialog').getByRole('button',{name:/^Axo Pro/}).click();
   await isolated.getByRole('button',{name:'More questions'}).click();
   await isolated.getByRole('button',{name:'Draft a weekly plan',exact:true}).click();
+  await draft.getByRole('button',{name:'General fitness'}).click();
   await draft.getByLabel('Workout for Monday').waitFor();
   const chatPayloads=[];
   await isolated.route('**/api/axo/chat',async route=>{

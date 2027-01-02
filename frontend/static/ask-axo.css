@@ -86,8 +86,8 @@ html:has(#app > .ask-screen > [data-pro-chat]) {overflow:hidden}
   padding: 10px 15px;
   max-width: 86%;
   border-radius: 20px 20px 5px 20px;
-  color: var(--text);
-  background: color-mix(in srgb,var(--blue) 13%,var(--raised));
+  color: #fff;
+  background: #245c94;
 }
 .ask-answer .icon-button {color: var(--muted)}
 .ask-answer .icon {width: 16px; height: 16px}

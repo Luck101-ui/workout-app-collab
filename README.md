@@ -137,3 +137,5 @@ The ordinary disposable preview runs without account services. For a two-person 
 | Releases | [Workflow](SOURCE_CONTROL.md), [history](VERSION_HISTORY.md), [Apple audit](docs/apple/README.md) |
 
 Run `npm test` for the migration regression check. After the web build, use [the exercise recovery rehearsal](CONTRIBUTING.md#exercise-upgrade-and-recovery-tests) to test offline upgrades, two clients, a web rollback and native schema compatibility. Read the [known test limitations](CONTRIBUTING.md) before interpreting results. Nothing in setup installs on a physical device, contacts Apple for distribution or publishes a web service.
+
+Axo can clarify the focus of a training draft in chat and populate a weekly plan, one session or a reusable template from the program library. Review the preview, then save or start it from the card.
