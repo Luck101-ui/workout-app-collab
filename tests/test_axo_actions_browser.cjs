@@ -105,12 +105,46 @@ const {chromium}=require('playwright');
   ])assert.equal(await page.evaluate(q=>WorkoutAxoIntents.semantic(q),query),expected,query);
   await page.locator('.ask-composer [data-kind=mode]').click();
   await page.getByRole('dialog').getByRole('button',{name:/^Axo Pro/}).click();
+  const routed=[];
+  const thresholdQuestion='Did any of my sets clear the sixty kilo mark on flat barbell?';
+  const equalQuestion='Did the same lift get beyond 64 kg?';
+  await page.route('**/api/axo/route',route=>{
+   const body=route.request().postDataJSON();
+   assert.deepEqual(Object.keys(body).sort(),['model','question']);
+   assert.equal(body.model,'gpt-6.1-terra');
+   routed.push(body.question);
+   const selection=body.question.includes('training plan')?{tool:'training_week',arguments:{period:'this'}}:
+    {tool:'exercise_performance',arguments:{
+     exercise:body.question===thresholdQuestion?'barbell bench press':body.question===equalQuestion?'':'bench',
+     measure:[thresholdQuestion,equalQuestion].includes(body.question)?'over':'record',
+     load:body.question===thresholdQuestion?60:body.question===equalQuestion?64:null,unit:'kg'}};
+   return route.fulfill({json:selection});
+  });
   await page.evaluate(()=>Object.defineProperty(WorkoutAccounts,'context',{value:{account:{kind:'owner'}}}));
   await ask('What is this weeks training plan');await cards.last().locator('[data-day="4"]').waitFor();
   card=await ask('What’s my max bench');await card.getByRole('button',{name:/barbell/i}).click();
   assert.match(await card.innerText(),/Heaviest logged set · 64 kg × 2/);
   card=await ask('What is my max vench');await card.getByRole('button',{name:/dumbbell/i}).click();
   assert.match(await card.innerText(),/Heaviest logged set · 20 kg × 8/);
+  card=await ask(thresholdQuestion);await card.getByText(/Yes · You logged a set over 60 kg/).waitFor();
+  card=await ask(equalQuestion);await card.getByText(/No · No logged set was over 64 kg/).waitFor();
+  assert.deepEqual(routed,['What is this weeks training plan','What’s my max bench','What is my max vench',thresholdQuestion,equalQuestion]);
+  // A late model selection cannot consume a newer draft or append its card.
+  let finishSelection,sawRequest;
+  const started=new Promise(resolve=>{sawRequest=resolve;});
+  await page.route('**/api/axo/route',async route=>{
+   sawRequest();await new Promise(resolve=>{finishSelection=resolve;});
+   await route.fulfill({json:{tool:'active_workout',arguments:{}}});
+  });
+  const previousCount=await cards.count();
+  await area.fill('Where was I?');await area.press('Enter');await started;
+  await area.fill('Keep this new draft');finishSelection();
+  await page.waitForFunction(()=>!document.querySelector('.ask-composer [data-kind=send]').disabled);
+  assert.equal(await area.inputValue(),'Keep this new draft');assert.equal(await cards.count(),previousCount);
+  await page.unroute('**/api/axo/route');
+  await page.route('**/api/axo/route',route=>route.fulfill({status:503,json:{message:'Fixture unavailable'}}));
+  card=await ask('What’s my max bench');await card.getByRole('button',{name:/barbell/i}).click();
+  await card.getByText(/Heaviest logged set · 64 kg × 2/).waitFor();
   await ctx.setOffline(true);
   card=await ask('What did I bench last time?');await card.getByText(/55 kg × 8/).waitFor();
   card=await ask('What is my barbell bench press PR?');await card.getByText(/Heaviest logged set · 64 kg × 2/).waitFor();

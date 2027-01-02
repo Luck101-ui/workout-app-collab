@@ -345,7 +345,7 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         account_request=path in ("/api/accounts/admin","/api/accounts/update","/api/accounts/presence")
         import_request = path == "/api/history-import"
-        if not account_request and not import_request and path not in ("/api/mutate", "/api/axo/chat", "/api/community", "/api/friends", "/api/shared-presence"):
+        if not account_request and not import_request and path not in ("/api/mutate", "/api/axo/chat", "/api/axo/route", "/api/community", "/api/friends", "/api/shared-presence"):
             raise APIError(404, "not_found", "Unknown API endpoint")
         if self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
             raise APIError(415, "content_type", "Send application/json")
@@ -375,9 +375,12 @@ class Handler(BaseHTTPRequestHandler):
                 raise APIError(503,'social','Shared Social is unavailable.')
             from social_bridge import forward
             return self._json(200,forward(self.server.social_secret,actor,row,db,'presence' if path=='/api/shared-presence' else path.rsplit('/',1)[1],payload))
-        if path == "/api/axo/chat":
+        if path in ("/api/axo/chat", "/api/axo/route"):
             if not row or row['id'] != 'owner' or actor['id'] != 'owner':
                 raise APIError(403, "owner", "Axo chat requires the owner account.")
+            if path == "/api/axo/route":
+                from axo_chat import select_lookup
+                return self._json(200, select_lookup(payload))
             from axo_chat import reply
             if self.headers.get("Accept") == "text/event-stream":
                 return self._stream_chat(payload, reply)

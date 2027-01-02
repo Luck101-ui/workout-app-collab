@@ -599,14 +599,16 @@
       const labels={active:'Checking your active workout…',adherence:'Comparing your plan and workout log…',
         records:'Checking your exercise records…',history:'Looking up your exercise history…','history-before':'Looking up your earlier session…',
         goals:'Checking your goal progress…',find:'Looking through your library…',timer:'Checking your rest timer…'};
-      card=await withActivity(labels[request.tool]||'Checking your request…',()=>window.WorkoutAxoActions.create(request.tool,text,host.training,last));
+      card=await withActivity(labels[request.tool]||'Checking your request…',()=>request.exercise
+        ?window.WorkoutAxoActions.exerciseLookup(request.lookup,host.training,last||{},request.prior,request.tool,request.comparison)
+        :window.WorkoutAxoActions.create(request.tool,request.lookup??text,host.training,last));
     }
     else if(['week-view','schedule','today'].includes(kind)&&!request.snapshot){
       const label=kind==='week-view'?'Reading your weekly plan…':'Checking your training schedule…';
       card=await withActivity(label,()=>window.WorkoutAxoTraining.create(kind,request.lookup||text,host.training,week));
     }
     else if(request.snapshot)card={...request.snapshot,id:crypto.randomUUID()};
-    else if(!['calendar','which-date','confirm-week'].includes(kind))card=window.WorkoutAxoTraining.create(kind,request.lookup||text,host.training,week);
+    else if(!['calendar','which-date','confirm-week','lookup-question'].includes(kind))card=window.WorkoutAxoTraining.create(kind,request.lookup||text,host.training,week);
     let draftMessage;
     if(['week','template','workout'].includes(kind)&&!request.manual&&
       (request.continueDraft||!(card.exercises?.length||card.slots?.length))&&!/\b(blank|empty|manually|from scratch myself)\b/i.test(text)){
@@ -618,9 +620,9 @@
       if(current!==ticket.thread||mode!==ticket.mode||searchTurn!==ticket.turn||draft()!==original||!live())return;
       if(!generated.manual){card=generated.card||null;draftMessage=generated.message||'';}
     }
-    const content=draftMessage!==undefined?draftMessage:kind==='assistant-action'?'':kind==='calendar'?window.WorkoutAxoCalendar.describe(calendarAnswer(text)):
+    const content=draftMessage!==undefined?draftMessage:kind==='lookup-question'?request.message:kind==='assistant-action'?'':kind==='calendar'?window.WorkoutAxoCalendar.describe(calendarAnswer(text)):
       kind==='confirm-week'?'Do you mean your weekly training plan?':
-      kind==='which-date'?window.WorkoutAxoCalendar.parseDate(text).message:
+      kind==='which-date'?(request.message||window.WorkoutAxoCalendar.parseDate(text).message):
       kind==='week-view'?(card.hasPlan?'Here’s your weekly plan.':'Here’s what’s scheduled for the week.'):
       kind==='schedule'?'Here’s what I found in your plan.':
       kind==='today'?'Here’s your training schedule for today.':
@@ -652,7 +654,84 @@
       if(heading)heading.textContent=card.name;
     }else if(live())redraw('card');
   }
+  // Only the submitted question and model choice leave the device for selection.
+  // Arguments describe a read. The profile store owns the answer and any later user action.
+  function selectedLookup(selection,text){
+    const {tool,arguments:args}=selection;
+    const last=current?.topic==='chat'?current.messages.at(-1)?.card:null;
+    const action=(tool,lookup)=>({kind:'assistant-action',tool,lookup});
+    const clarify=message=>({kind:'lookup-question',message});
+    switch(tool){
+      case 'exercise_performance':{
+        if(args.measure==='previous'){
+          if(last?.tool==='history'&&last.sessionId&&(!args.exercise||
+             window.WorkoutExerciseIdentity.matches(host.data().exercises.find(e=>e.id===last.exerciseId),args.exercise)))
+            return action('history-before',text);
+          return clarify('Which exercise’s last workout should I look up first?');
+        }
+        const history=args.measure==='latest';
+        const comparison=['over','at_least'].includes(args.measure)?args:null;
+        const prior=!args.exercise&&['history','records'].includes(last?.tool)?last.exerciseId:null;
+        return {...action(history?'history':'records',args.exercise),exercise:true,prior,comparison};
+      }
+      case 'training_week':return {kind:'week-view',lookup:args.period==='selected'?'my weekly plan':args.period+' week'};
+      case 'scheduled_day':
+      case 'workout_completion':{
+        const calendar=window.WorkoutAxoCalendar,fromQuestion=calendar.parseDate(text);
+        const parsed=fromQuestion.kind==='none'?calendar.parseDate(args.day):fromQuestion;
+        if(tool==='workout_completion')return action('adherence',parsed.kind==='date'?parsed.date:text);
+        if(parsed.kind!=='date')return {kind:'which-date',message:parsed.message||'Which day should I look up?'};
+        // Retain the user's tense and week qualifier. Day-only continuations can
+        // still select a day inside a previously displayed weekly card.
+        const lookup=calendar.dateOnly(text)?text:parsed.date;
+        return {kind:args.day.toLowerCase()==='today'&&parsed.date===window.WorkoutPlanner.dateKey()?'today':'schedule',lookup};
+      }
+      case 'active_workout':return action('active','');
+      case 'goal_progress':return action('goals',args.subject);
+      case 'saved_item':return action('find',args.collection+' '+args.subject);
+      case 'rest_remaining':return action('timer','rest timer status');
+      case 'follow_up':{
+        if(last?.awaiting&&last.tool!=='timer')return action('answer',args.subject||text);
+        if(last?.tool==='history'&&last.sessionId&&window.WorkoutAxoIntents.direct(text,last)==='history-before')return action('history-before',text);
+        const follow=trainingRequest(text);
+        if(follow.kind)return follow;
+        if(last?.kind==='week-view'&&args.subject&&window.WorkoutAxoCalendar.dateOnly(args.subject))
+          return {kind:'schedule',lookup:args.subject};
+        return clarify('Which workout, lift or plan should I check?');
+      }
+      case 'app_flow':return null;
+      case 'general_chat':return {kind:'general'};
+      case 'clarify':return clarify(args.question||'Which training detail should I check?');
+      default:throw Error('Axo could not select a supported lookup. Try again.');
+    }
+  }
+  async function modelLookup(text){
+    const ticket={thread:current,mode,turn:searchTurn};
+    interpreting=ticket;refreshSend();
+    let request,error;
+    try{
+      request=await withActivity('Choosing a training tool…',async()=>{
+        const response=await fetch('/api/axo/route',{method:'POST',cache:'no-store',
+          headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web'},
+          body:JSON.stringify({model,question:text}),signal:AbortSignal.timeout(65000)});
+        if(!response.ok)throw Error('Axo Pro could not choose a tool. Your draft is saved.');
+        return selectedLookup(await response.json(),text);
+      });
+    }catch(e){error=e;}
+    finally{if(interpreting===ticket)interpreting=null;refreshSend();}
+    if(current!==ticket.thread||mode!==ticket.mode||searchTurn!==ticket.turn||draft().trim()!==text||!live())return {cancelled:true};
+    return {request,error};
+  }
   async function submit(text,suggestion=false){
+    if(interpreting||pendingChat)return;
+    let routingError;
+    if(chatEnabled()&&navigator.onLine&&!suggestion){
+      const route=await modelLookup(text);
+      if(route.cancelled)return;
+      if(route.request?.kind==='general')return sendChat(text);
+      if(route.request)return trainingTurn(route.request.kind,text,route.request);
+      routingError=route.error;
+    }
     const request=trainingRequest(text);
     if(request.kind)return trainingTurn(request.kind,text,request);
     const inside=!preview()&&current?.topic==='guide';
@@ -669,6 +748,7 @@
       if(current!==ticket.thread||mode!==ticket.mode||searchTurn!==ticket.turn||draft().trim()!==text||!live())return;
       if(tool)return tool==='week-view'?trainingTurn(tool,text):trainingTurn('assistant-action',text,{tool});
     }
+    if(routingError){host.toast(routingError.message);return;}
     if(chatEnabled())return sendChat(text);
     if(preview())return;
     if(current?.topic==='chat'){blankDraft=text;current=null;}

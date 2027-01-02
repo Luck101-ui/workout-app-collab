@@ -2,7 +2,7 @@
    Navigation is explicit and waits for local saves; personal storage is untouched. */
 (()=>{
 'use strict';
-const REVISION='20270102-axo-lift-records-4';
+const REVISION='20270102-axo-model-tools-2';
 const CHECK_INTERVAL=60000;
 let registrationPromise=null,maintaining=null,checking=null,lastCheck=-Infinity,listening=false;
 let readyVersion=null,hasVerifiedRelease=false,requestSequence=0,verifiedSequence=0,applying=false;

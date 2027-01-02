@@ -147,6 +147,7 @@ const { chromium } = require('playwright');
       window.chatRequests=[];
       const original=window.fetch;
       window.fetch=(path,options)=>{
+        if(path==='/api/axo/route')return Promise.resolve(Response.json({tool:'general_chat',arguments:{}}));
         if(path!=='/api/axo/chat')return original(path,options);
         chatRequests.push(JSON.parse(options.body));
         if(chatRequests.length===1){
@@ -288,6 +289,7 @@ const { chromium } = require('playwright');
       Object.defineProperty(WorkoutAccounts,'context',{value:{account:{kind:'owner'}}});
       const original=window.fetch;
       window.fetch=(path,options)=>{
+        if(path==='/api/axo/route')return Promise.resolve(Response.json({tool:'general_chat',arguments:{}}));
         if(path!=='/api/axo/chat')return original(path,options);
         const stream=new ReadableStream({start(controller){
           window.writeReply=event=>controller.enqueue(new TextEncoder().encode('data: '+JSON.stringify(event)+'\n\n'));

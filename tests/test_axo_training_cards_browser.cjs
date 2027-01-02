@@ -125,6 +125,7 @@ const {chromium}=require('playwright');
   await draft.getByRole('button',{name:'General fitness'}).click();
   await draft.getByLabel('Workout for Monday').waitFor();
   const chatPayloads=[];
+  await isolated.route('**/api/axo/route',route=>route.fulfill({json:{tool:'general_chat',arguments:{}}}));
   await isolated.route('**/api/axo/chat',async route=>{
    chatPayloads.push(route.request().postDataJSON());
    await route.fulfill({json:{reply:'Fixture reply'}});

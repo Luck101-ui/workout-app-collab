@@ -44,7 +44,7 @@
    return near.length===1?near[0]:word;
   });
  }
- function exerciseRecords(exercise,logs,host){
+ function exerciseRecords(exercise,logs,host,comparison){
   if(!exercise)return result('records','That exercise is no longer available.');
   const {id,name,measurement}=exercise;
   const records=window.WorkoutExerciseRecords.model(logs.filter(s=>s.exercises.some(e=>e.exercise_id===id)),id,measurement);
@@ -56,6 +56,18 @@
    lines.push((metric.id==='weight'&&measurement==='weight_reps'?'Heaviest logged set':metric.label)+' · '+host.formatSet(row.set,measurement)+' · '+dates(row.date));
    sources.set(row.sessionId,row.date);
   }
+  if(comparison){
+   const weight=records.metrics.find(m=>m.id==='weight')?.record;
+   if(!weight||!['weight_reps','weighted_bodyweight'].includes(measurement)){
+    lines.unshift('A lifted-weight comparison is unavailable for this exercise.');
+   }else{
+    const unit=comparison.unit==='profile'?host.weightUnit():comparison.unit;
+    const threshold=window.WorkoutTracking.toStored(comparison.load,'weight',unit==='lb'?'imperial':'metric');
+    const met=comparison.measure==='over'?weight.value>threshold:weight.value>=threshold;
+    const relation=comparison.measure==='over'?'over ':'at least ';
+    lines.unshift((met?'Yes':'No')+' · '+(met?'You logged a set':'No logged set was')+' '+relation+comparison.load+' '+unit+'.');
+   }
+  }
   if(records.estimate){
    const {value,row}=records.estimate;
    lines.push('Estimated 1RM · '+host.weight(value)+' '+host.weightUnit()+' from '+host.formatSet(row.set,measurement)+' · '+dates(row.date));
@@ -64,7 +76,7 @@
   const choices=[...sources].map(([session,date])=>choice('session',session,sources.size===1?'Open workout':'Open workout · '+dates(date)));
   return result('records',name,lines,choices,{exerciseId:id});
  }
- function exerciseLookup(text,host,last={},pick=null,tool='history'){
+ function exerciseLookup(text,host,last={},pick=null,tool='history',comparison=null){
   const records=tool==='records',earlier=tool==='history-before';
   const store=host.data(),logs=completed(store),current=active(store);
   const byId=new Map();
@@ -84,10 +96,10 @@
    const inWorkout=all.filter(r=>currentIds.has(r.id)),recorded=all.filter(r=>used.has(r.id));
    const found=exact.length?exact:records&&recorded.length?recorded:inWorkout.length?inWorkout:recorded.length?recorded:all;
    if(found.length!==1)return result(records?'records':'history',found.length?'Which exercise did you mean?':'Which exercise should I look up?',[],
-    found.slice(0,8).map(r=>choice(records?'records':'history',r.id,r.name)),{awaiting:'exercise'});
+    found.slice(0,8).map(r=>choice(records?'records':'history',r.id,r.name)),{awaiting:'exercise',...(comparison?{comparison}:{})});
    id=found[0].id;
   }
-  if(records)return exerciseRecords(byId.get(id),logs,host);
+  if(records)return exerciseRecords(byId.get(id),logs,host,comparison);
   const name=byId.get(id)?.name||'Exercise';
   const matching=logs.filter(s=>s.exercises.some(e=>e.exercise_id===id&&e.sets.some(v=>v.completed)));
   let index=0;
@@ -242,7 +254,7 @@
    if(last?.awaiting==='duration')return timerTurn(text,host,last);
    if(last?.awaiting==='exercise'){
     const choices=options(text,(last.choices||[]).map(c=>({id:c.id,name:c.label})));
-    return exerciseLookup(text,host,last,choices.length===1?choices[0].id:null,last.tool);
+    return exerciseLookup(text,host,last,choices.length===1?choices[0].id:null,last.tool,last.comparison);
    }
    if(last?.awaiting==='goal')return goals(text,host);
    if(last?.awaiting==='named-goal')return savedItems('goal '+text,host);
@@ -280,7 +292,7 @@
   const c=op==='choose'&&/^\d+$/.test(d.index)&&card.choices?.[Number(d.index)];if(!c)return;
   const store=host.data();
   if(['history','records','goal-progress'].includes(c.op)){
-   const replacement=c.op==='goal-progress'?goals('',host,c.id):exerciseLookup('',host,{},c.id,c.op);
+   const replacement=c.op==='goal-progress'?goals('',host,c.id):exerciseLookup('',host,{},c.id,c.op,card.comparison);
    Object.assign(card,replacement,{id:card.id,awaiting:replacement.awaiting});return;
   }
   if(c.op==='goals'){await host.openGoals(c.id);return;}
@@ -295,5 +307,5 @@
    if(c.op==='week')await host.openWeek(r);else await host.openTemplate(r);
   }
  }
- window.WorkoutAxoActions={create,render,action,namedItem};
+ window.WorkoutAxoActions={create,render,action,namedItem,exerciseLookup};
 })();

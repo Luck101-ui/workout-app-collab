@@ -20,6 +20,19 @@ class Alpha(unittest.TestCase):
   self.assertEqual(self.req('/api/accounts/admin',self.jess,'jess',data={'action':'list'})[0],403)
   self.assertEqual(self.req('/api/state',self.code,'jess')[0],403)
   self.assertEqual(self.req('/api/accounts/bootstrap',data={})[0],404)
+ def test_owner_lookup_route(self):
+  from unittest.mock import patch
+  path='/api/axo/route'
+  payload={'model':'gpt-6.1-terra','question':'How many sets are still open?'}
+  selection={'tool':'active_workout','arguments':{}}
+  with patch('axo_chat._request',return_value=selection) as provider:
+   self.assertEqual(self.req(path,data=payload)[0],401)
+   self.assertEqual(self.req(path,self.jess,'jess',data=payload)[0],403)
+   self.assertEqual(self.req(path,self.code,'demo-fresh',data=payload)[0],403)
+   self.assertEqual(self.req(path,self.code,data={**payload,'sessions':[]})[0],400)
+   provider.assert_not_called()
+   self.assertEqual(self.req(path,self.code,data=payload),(200,selection))
+   provider.assert_called_once_with([{'role':'user','content':payload['question']}],None,payload['model'],routing=True)
  def test_owner_plain_chat(self):
   from unittest.mock import patch
   path='/api/axo/chat'
@@ -31,10 +44,10 @@ class Alpha(unittest.TestCase):
    self.assertEqual(self.req(path,self.code,data={'messages':[{'role':'system','content':'sample'}]})[0],400)
    provider.assert_not_called()
    self.assertEqual(self.req(path,self.code,data={'messages':messages}),(200,{'reply':'Sample answer'}))
-   provider.assert_called_once_with(messages, None, 'gpt-6.1-terra')
+   provider.assert_called_once_with(messages, None, 'gpt-6.1-terra', routing=False)
    self.assertEqual(self.req(path,self.code,data={'messages':messages,'model':'other'})[0],400)
    self.assertEqual(self.req(path,self.code,data={'messages':messages,'model':'gpt-6.3-astra'})[0],200)
-   provider.assert_called_with(messages, None, 'gpt-6.3-astra')
+   provider.assert_called_with(messages, None, 'gpt-6.3-astra', routing=False)
  def test_setup_and_isolation(self):
   self.assertEqual(self.req('/api/mutate',self.jess,'jess',data={})[0],403)
   self.assertEqual(self.req('/api/accounts/update',self.jess,'jess',data={'action':'setup','draft':{'name':'Jess'},'consent':CONSENT})[0],200)

@@ -13,6 +13,11 @@ const {chromium}=require('playwright');
   const ctx=await browser.newContext({viewport:{width:390,height:844},locale:'en-AU',timezoneId:'Australia/Perth',reducedMotion:'reduce'});
   const page=await ctx.newPage(),requests=[],errors=[];
   page.on('pageerror',error=>errors.push(error.message));
+  await page.route('**/api/axo/route',route=>{
+   const {question}=route.request().postDataJSON();
+   const general=question==='Explain a rest timer'||question==='What’s it look like'&&requests.length>0;
+   return route.fulfill({json:{tool:general?'general_chat':'app_flow',arguments:{}}});
+  });
   await page.route('**/api/axo/chat',async route=>{requests.push(route.request().postDataJSON());await route.fulfill({json:{reply:'Fixture answer'}});});
   page.setDefaultTimeout(7000);
   await page.clock.setFixedTime(new Date('2027-01-02T00:15:00+08:00'));
@@ -20,7 +25,11 @@ const {chromium}=require('playwright');
   await page.locator('[data-tab=axo]').click();
   const composer=page.locator('.ask-composer textarea'),mode=page.locator('.ask-composer [data-kind=mode]');
   await mode.click();await page.getByRole('dialog').getByRole('button',{name:/^Axo Pro/}).click();
-  const ask=async question=>{await composer.fill(question);await composer.press('Enter');};
+  const ask=async question=>{
+   const sent=page.locator('.ask-answer').filter({has:page.getByText(question,{exact:true})});
+   const next=sent.nth(await sent.count());
+   await composer.fill(question);await composer.press('Enter');await next.waitFor();
+  };
   const examples=[
    ['What does my week look like?', 'week-view'], ['How’s next week shaping up?', 'week-view'],
    ['Show this week’s workouts', 'week-view'], ['How will next week look for me?', 'week-view'],

@@ -1,4 +1,4 @@
-"""Plain text chat for the authenticated owner of the private web app."""
+"""Owner chat and model-selected, device-executed training lookups."""
 from concurrent.futures import Future
 import http.client
 import json
@@ -14,6 +14,68 @@ _key_lock = threading.Lock()
 _key_lookup = None
 
 
+def _enum(*items):
+    return {"type": "string", "enum": list(items)}
+
+
+def _tool(name, description, **properties):
+    return {"type": "function", "name": name, "description": description, "strict": True,
+            "parameters": {"type": "object", "properties": properties,
+                           "required": list(properties), "additionalProperties": False}}
+
+
+_text = {"type": "string"}
+_tools = [
+    _tool("exercise_performance", "Read a personal lift record, estimated 1RM, latest logged session, or compare the heaviest actual working set with a load. Extract the exercise name and equipment as stated. Use empty exercise for an omitted lift. 'previous' means the one before the session already being discussed. Set load to null unless comparing a threshold.",
+          exercise=_text, measure=_enum("record", "latest", "previous", "over", "at_least"),
+          load={"type": ["number", "null"]}, unit=_enum("kg", "lb", "profile")),
+    _tool("training_week", "Read the saved weekly training plan or a calendar week of scheduled workouts.", period=_enum("selected", "this", "next", "last")),
+    _tool("scheduled_day", "Read a particular day's planned workout. Preserve relative dates and weekday qualifiers for the local calendar. Use today for the workout the user can start today.", day=_text),
+    _tool("workout_completion", "Check if a scheduled workout was actually completed. Give the user's date expression, or an empty string if unknown.", day=_text),
+    _tool("active_workout", "Read current workout, logged and remaining sets, or show Resume."),
+    _tool("goal_progress", "Check progress toward a saved goal or weekly workout target. Extract the goal subject; empty for an unspecified goal.", subject=_text),
+    _tool("saved_item", "Find a saved item in the user's library. Extract the item name, empty to browse.", collection=_enum("template", "weekly plan", "goal"), subject=_text),
+    _tool("rest_remaining", "Read current rest countdown status."),
+    _tool("follow_up", "Resolve a short continuation or correction using the prior card on the device. Include the clarified exercise, item, weekday or answer if stated.", subject=_text),
+    _tool("app_flow", "Use the existing on-device flow for creating, saving or starting workouts and plans, timer commands, or calendar calculations."),
+    _tool("general_chat", "Use normal chat for general questions, explanations and conversation."),
+    _tool("clarify", "Ask one short question if the requested personal lookup or its scope cannot be determined or supported.", question=_text),
+]
+_tool_specs = {tool["name"]: tool["parameters"]["properties"] for tool in _tools}
+
+
+def _selection(data):
+    if not isinstance(data, dict) or not isinstance(data.get("output"), list):
+        raise ValueError("Invalid routing response")
+    calls = [item for item in data["output"] if isinstance(item, dict) and item.get("type") == "function_call"]
+    if data.get("status") != "completed" or len(calls) != 1:
+        raise ValueError("Expected one completed lookup selection")
+    name = calls[0].get("name")
+    fields = _tool_specs.get(name)
+    args = json.loads(calls[0].get("arguments") or "{}")
+    if fields is None or not isinstance(args, dict) or fields.keys() != args.keys():
+        raise ValueError("Unrecognised lookup")
+    for key, spec in fields.items():
+        value = args[key]
+        if spec["type"] == "string":
+            if not isinstance(value, str) or len(value) > 240 or "enum" in spec and value not in spec["enum"]:
+                raise ValueError("Invalid lookup argument")
+        elif value is not None and (type(value) not in (int, float) or not 0 <= value <= 1000000):
+            raise ValueError("Invalid load")
+    if name == "exercise_performance" and (args["measure"] in ("over", "at_least")) != (args["load"] is not None):
+        raise ValueError("Incomplete load comparison")
+    return {"tool": name, "arguments": args}
+
+
+def select_lookup(payload):
+    if not isinstance(payload, dict) or set(payload) != {"model", "question"}:
+        raise APIError(400, "route", "Send only the question and selected model.")
+    question = payload["question"]
+    if not isinstance(question, str) or not question.strip() or len(question) > 600:
+        raise APIError(400, "question", "Enter a question of up to 600 characters.")
+    return _run([{"role": "user", "content": question}], None, payload["model"], routing=True)
+
+
 def reply(payload, on_delta=None):
     messages = payload.get("messages") if isinstance(payload, dict) else None
     if not isinstance(messages, list) or not 1 <= len(messages) <= 15 or len(messages) % 2 != 1:
@@ -24,13 +86,16 @@ def reply(payload, on_delta=None):
                 or message["role"] != role or not isinstance(message["content"], str)
                 or not message["content"].strip() or len(message["content"]) > (600 if role == "user" else 16000)):
             raise APIError(400, "message", "Invalid chat message.")
-    model = payload.get("model", "gpt-6.1-terra")
+    return _run(messages, on_delta, payload.get("model", "gpt-6.1-terra"))
+
+
+def _run(messages, on_delta, model, routing=False):
     if model not in ("gpt-6.1-terra", "gpt-6.3-astra"):
         raise APIError(400, "model", "Choose Terra or Astra for Axo Pro.")
     if not _slot.acquire(blocking=False):
         raise APIError(429, "busy", "Another answer is in progress. Try again shortly.")
     try:
-        return _request(messages, on_delta, model)
+        return _request(messages, on_delta, model, routing=routing)
     finally:
         _slot.release()
 
@@ -86,14 +151,17 @@ def warm_keychain():
     return worker
 
 
-def _request(messages, on_delta, model):
+def _request(messages, on_delta, model, *, routing=False):
     key = _api_key()
     connection = http.client.HTTPSConnection("api.openai.com", timeout=60)
     try:
-        connection.request("POST", "/v1/responses", json.dumps({
-            "model": model, "input": messages, "store": False,
-            "max_output_tokens": 2200, "stream": on_delta is not None,
-        }), {"Authorization": b"Bearer " + key, "Content-Type": "application/json"})
+        body = {"model": model, "input": messages, "store": False, "max_output_tokens": 2200,
+                "stream": on_delta is not None}
+        if routing:
+            body.update(tools=_tools, tool_choice="required", parallel_tool_calls=False,
+                        instructions="Choose the function that captures the user's meaning in this workout app. Interpret paraphrases, shorthand and likely exercise typos. For personal facts use an applicable lookup even when the user has not shared their records in chat. Do not assume an equipment variant, invent a date, discard a constraint, or invent a result. The app has the records and runs the function. Use clarify for an unsupported comparison. A short answer such as barbell, Wednesday, or the one before that may be a follow_up; the client knows the conversation. A question about how an exercise works is general chat.")
+        connection.request("POST", "/v1/responses", json.dumps(body),
+                           {"Authorization": b"Bearer " + key, "Content-Type": "application/json"})
         response = connection.getresponse()
         if response.status != 200:
             if response.status == 401:
@@ -102,7 +170,9 @@ def _request(messages, on_delta, model):
                 raise APIError(429, "provider_limit", "OpenAI reached a usage limit. Check API credits or try later.")
             raise APIError(502, "provider", "OpenAI could not complete this request.")
         data = _stream(response, on_delta) if on_delta is not None else json.load(response)
-    except (OSError, http.client.HTTPException, ValueError):
+        if routing:
+            return _selection(data)
+    except (OSError, http.client.HTTPException, ValueError, TypeError):
         raise APIError(502, "provider", "Could not read a reply from OpenAI.")
     finally:
         connection.close()
