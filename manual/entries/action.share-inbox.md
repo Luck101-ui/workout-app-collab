@@ -12,6 +12,10 @@ Tap Message to open your device keyboard. Tap the conversation background or swi
 
 Both personal accounts must exchange activity codes and allow messages. Local previews let you try the same controls with a demo contact. These previews clear when you reload. Open a saved template or weekly plan and choose Send to friend. Check the recipient, schedule, exercises, sets and optional message before sending. Only catalogue exercises are supported. Notes, equipment and training history stay private.
 
+## Friend requests
+
+Opening an invite link or scanning a friend’s code adds their request to Messages on this device. Choose Accept beside their name to connect. A request may expire or be claimed before you accept it.
+
 ## Save a plan
 Open a received card to preview it. Add to My templates or Add to My plans creates an independent copy. Your friend sees a saved receipt. Editing or removing a copy leaves the original alone. Sending requires an online connection. Each person can send up to 20 plans per hour. Contact the owner for help with a report or deletion.
 

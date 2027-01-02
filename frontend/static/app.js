@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20270102-setup-history-review-2';
+const APP_RELEASE='20270102-friend-request-inbox-3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -34,6 +34,8 @@ const icons = {
  sliders:'<path d="M2 5h3m4 0h13M2 12h8m4 0h8M2 19h13m4 0h3"/><circle cx="7" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="17" cy="19" r="2"/>',
  filter:'<path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
  envelope:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+ shareInvite:'<path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/>',
+ camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="3.5"/>',
  friendChat:chatOutline,
  newMessage:chatOutline+'<path d="M9 11.5h6m-3-3v6"/>',
  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',

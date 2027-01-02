@@ -449,6 +449,11 @@
     "disposition": "shared",
     "reason": "Group Overview module selection, scoring rules, participation and entry evidence."
   },
+  "action.friend-pass-share": {
+    "entry": "action.groups-find-friends",
+    "disposition": "shared",
+    "reason": "Shares the one-person link displayed as a QR code."
+  },
   "attribute.friendUrl": {
     "entry": "action.groups-find-friends",
     "disposition": "shared",
