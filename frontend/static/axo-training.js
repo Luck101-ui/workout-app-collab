@@ -7,9 +7,19 @@
  const available=x=>x&&!x.archived&&!x.deleted;
  const norm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const mentioned=(text,name)=>!!name&&(' '+norm(text)+' ').includes(' '+norm(name)+' ');
+ const relativeWeek=/\b(this|current|next|coming|last|previous) week\b/;
+ function readsWeeklyPlan(request){
+  if(/^(?:what(?: is| s)|show(?: me)?) (?:a|an) /.test(request))return false;
+  const subject=request.replace(/^(?:what(?: s| is| was| are| were| does)(?: on)?|do i have|can i see|give me my|show(?: me)?|view|open|display|summarize|summarise|read(?: me)?|tell me|walk me through|give me an overview of|how does) /,'')
+   .replace(/ (?:look like|look|please)$/,'');
+  if(/^(?:my |the |a )?(?:(?:weekly|current|active|selected|saved|training|workout|exercise) )*(?:plan|schedule|split|routine|program|programme|training week)(?: (?:for |of )?(?:the|this|current|next|coming|last|previous) week)?$/.test(subject))return true;
+  return /^(?:(?:my |the )?(?:workouts?|training|schedule|sessions)|what (?:do i have|am i (?:doing|training)|did i have|have i got)(?: planned| scheduled)?|(?:which|what) (?:workouts|sessions)(?: do i have| are scheduled)?|(?:what|which) days do i train|what s (?:planned|scheduled))(?: (?:for|in|on))? (?:this|current|next|coming|last|previous|the) week$/.test(request)
+   ||/^(?:workouts|sessions|training|this week|next week|last week)(?: for)?(?: (?:this|next|last|the) week)?$/.test(subject)&&/\bweek\b/.test(subject);
+ }
  function intent(text,followUp=false){
   const q=norm(text);
   const request=q.replace(/^(?:(?:hey|axo|please) |(?:can|could|would) you )+/,'');
+  if(readsWeeklyPlan(request))return 'week-view';
   if(/^(create|make|build|draft|plan|generate|arrange|schedule|organize)\b/.test(request)){
    if(/\b(week|weekly)\b/.test(request))return 'week';
    if(/\btemplate\b/.test(request))return 'template';
@@ -54,7 +64,7 @@
    sets:ex.sets.map(({reps,target_reps,duration,distance})=>({reps,target_reps,duration,distance}))
   }))};
  }
- function scheduleForDate(store,date,today){
+ function scheduleForDate(store,date,today,week=widgets().chatPlan()){
   const calendar=planner(),weekDates=calendar.weekDates(date),day=weekDates.indexOf(date);
   const plans=[],recordedDayPlans=new Set();
   for(const session of store.sessions){
@@ -69,7 +79,6 @@
   for(const plan of store.plans||[]){
    if(available(plan)&&plan.date===date&&plan.exercises?.length&&!recordedDayPlans.has(plan.id))plans.push(prescriptionView(plan));
   }
-  const week=widgets().chatPlan();
   const applies=week&&(!week.week_start||week.week_start===weekDates[0]);
   const recurring=applies&&!week.week_start;
   if(plans.length&&date<today&&recurring)return {source:'dated',plans};
@@ -84,6 +93,22 @@
   }
   const source=recurring&&date<today?'recurring':plans.length||applies?'dated':'missing';
   return {source,plans};
+ }
+ function weekOverview(card,text,store){
+  const selected=widgets().chatPlan(),period=norm(text).match(relativeWeek)?.[1];
+  const offset=['next','coming'].includes(period)?7:['last','previous'].includes(period)?-7:0;
+  const date=selected?.week_start&&!period?selected.week_start:planner().weekStart(planner().addDays(card.date,offset));
+  const starts=planner().weekDates(date),active=selected&&(!selected.week_start||selected.week_start===date);
+  let schedule;
+  if(active&&!period){
+   schedule=days.map(()=>({source:'dated',plans:[]}));
+   for(const slot of planner().weeklyEntries(store,selected)){
+    schedule[slot.weekday].plans.push(available(slot.template)?prescriptionView(slot.template):{name:'Unavailable workout',exercises:[]});
+   }
+  }else schedule=starts.map(day=>scheduleForDate(store,day,card.date,selected));
+  const today=starts.indexOf(card.date),next=schedule.findIndex((d,i)=>i>=today&&d.plans.length);
+  const first=schedule.findIndex(d=>d.plans.length);
+  return {...card,date,name:active?selected.name:'Training week',hasPlan:!!active,calendarWeek:!!period,schedule,day:next>=0?next:first>=0?first:Math.max(today,0)};
  }
  function resolve(item,date,store){
   if(item.kind==='session'){
@@ -116,9 +141,15 @@
   }
   card.exercises.push(row);
  }
- function create(kind,text,host){
+ function create(kind,text,host,weekContext=null){
   const store=host.data(),card={kind,id:(kind==='week'?'axo-week-':'')+uid(),date:planner().dateKey()};
+  if(kind==='week-view')return weekOverview(card,text,store);
   if(kind==='schedule'){
+   const weekday=calendar.weekdayTokens(text);
+   if(weekContext&&validCard(weekContext)&&weekday.length===1&&calendar.dateOnly(text)&&!/(?:\b(?:last|next|this|previous|coming|week)\b|\d)/i.test(text)){
+    const index=weekday[0];
+    return {...card,date:planner().addDays(weekContext.date,index),...weekContext.schedule[index],weekViewId:weekContext.id};
+   }
    const {date}=calendar.parseDate(text,card.date);
    return {...card,date,...scheduleForDate(store,date,card.date)};
   }
@@ -168,7 +199,9 @@
  function validCard(card){
   if(!card||typeof card.id!=='string'||typeof card.date!=='string')return false;
   if(card.kind==='today')return Array.isArray(card.items)&&card.items.every(i=>i&&['plan','slot','session'].includes(i.kind)&&typeof i.id==='string');
-  if(card.kind==='schedule')return planner().validDate(card.date)&&['dated','missing','recurring'].includes(card.source)&&Array.isArray(card.plans)&&card.plans.every(plan=>plan&&typeof plan.name==='string'&&Array.isArray(plan.exercises)&&plan.exercises.every(ex=>ex&&Array.isArray(ex.sets)&&ex.sets.every(set=>set&&typeof set==='object')));
+  const safeDay=day=>day&&['dated','missing','recurring'].includes(day.source)&&Array.isArray(day.plans)&&day.plans.every(plan=>plan&&typeof plan.name==='string'&&Array.isArray(plan.exercises)&&plan.exercises.every(ex=>ex&&Array.isArray(ex.sets)&&ex.sets.every(set=>set&&typeof set==='object')));
+  if(card.kind==='schedule')return planner().validDate(card.date)&&safeDay(card);
+  if(card.kind==='week-view')return planner().validDate(card.date)&&typeof card.name==='string'&&Number.isInteger(card.day)&&card.day>=0&&card.day<7&&Array.isArray(card.schedule)&&card.schedule.length===7&&card.schedule.every(safeDay);
   if(typeof card.name!=='string')return false;
   const hasRows=rows=>Array.isArray(rows)&&rows.every(r=>r&&typeof r.exercise_id==='string'&&Array.isArray(r.sets)&&r.sets.every(s=>s&&typeof s==='object'));
   if(card.kind==='week')return Number.isInteger(card.day)&&card.day>=0&&card.day<7&&Array.isArray(card.slots)&&card.slots.every(s=>s&&s.template&&hasRows(s.template.exercises));
@@ -178,12 +211,22 @@
   if(!validCard(card))return '<p class="muted">This training card is unavailable.</p>';
   const store=host.data(),cardButton=(op,html,variant='secondary',extra='')=>window.WorkoutUI.button({action:'ask-axo',variant,html,attributes:`data-kind="card-${op}" data-value="${esc(card.id)}" ${extra}`});
   const group=(heading,action,body)=>`<section class="dashboard-module focus-widget axo-training-card" aria-label="${esc(heading)}"><header class="focus-heading has-options"><h2>${esc(heading)}</h2>${action}</header>${body}</section>`;
+  const stripFor=(slots,day,preview)=>widgets().dayStrip(slots,day,true,preview,(_i,html,attrs)=>window.WorkoutUI.button({action:'ask-axo',className:'focus-day',html,attributes:`data-kind="card-day" data-value="${esc(card.id)}" ${attrs}`}));
+  function dayBody(day){
+   const fallback=day.source==='recurring'?'<p class="muted">From your current repeating plan. There’s no saved prescription for this date.</p>':'';
+   const empty=day.source==='missing'?'There’s no saved schedule for this date.':'No workout is scheduled for this day.';
+   return fallback+(day.plans.map(plan=>widgets().workoutPreview(plan.name,plan.exercises)).join('')||'<p>'+empty+'</p>');
+  }
   if(card.kind==='schedule'){
    const date=new Date(card.date+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});
-   const fallback=card.source==='recurring'?'<p class="muted">From your current repeating plan. There’s no saved prescription for this date.</p>':'';
-   const empty=card.source==='missing'?'There’s no saved schedule for this date.':'No workout is scheduled for this day.';
-   const workouts=card.plans.map(plan=>widgets().workoutPreview(plan.name,plan.exercises)).join('');
-   return group(date,'',fallback+(workouts||'<p>'+empty+'</p>'));
+   return group(date,'',dayBody(card));
+  }
+  if(card.kind==='week-view'){
+   const weekOf=new Date(card.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+   const slots=card.schedule.flatMap((day,weekday)=>day.plans.map(()=>({weekday})));
+   if(!card.hasPlan&&!slots.length)return group('Week of '+weekOf,'',card.calendarWeek?'<p>No workouts are scheduled for this week.</p>':'<p>No weekly plan is selected in Training.</p>');
+   const preview='axo-day-'+esc(card.id),strip=stripFor(slots,card.day,preview);
+   return group(card.name,'',`<p class="muted">Week of ${esc(weekOf)} · ${slots.length} ${slots.length===1?'session':'sessions'}</p><div class="focus-week" role="group" aria-label="Training days">${strip}</div><section id="${preview}" class="focus-day-preview" aria-label="${days[card.day]}">${dayBody(card.schedule[card.day])}</section>`);
   }
   if(card.kind==='today'){
    const active=store.sessions.find(s=>s.status==='active');
@@ -214,7 +257,7 @@
   if(week){
    const slots=source.slots||[],day=card.day,slot=slots.find(s=>s.weekday===day);
    const preview='axo-day-'+esc(card.id);
-   const strip=widgets().dayStrip(slots,day,true,preview,(i,html,attrs)=>window.WorkoutUI.button({action:'ask-axo',className:'focus-day',html,attributes:`data-kind="card-day" data-value="${esc(card.id)}" ${attrs}`}));
+   const strip=stripFor(slots,day,preview);
    const choices='<option value="">Rest day</option>'+templates(store).map(t=>`<option value="${esc(t.id)}" ${slot?.template_id===t.id?'selected':''}>${esc(t.name)}</option>`).join('');
    const edit=locked?'':field('template',choices,'Workout for '+days[day]);
    const activate=existing&&available(existing)&&widgets().chatPlan()?.id!==existing.id?cardButton('activate','Use this plan'):'';
@@ -228,7 +271,8 @@
  async function action(card,op,d,host){
   if(!validCard(card)||card.kind==='schedule')return;
   const store=host.data();
-  if(op==='day'){if(card.kind==='week'&&/^[0-6]$/.test(d.day))card.day=Number(d.day);return;}
+  if(op==='day'){if(['week','week-view'].includes(card.kind)&&/^[0-6]$/.test(d.day))card.day=Number(d.day);return;}
+  if(card.kind==='week-view')return;
   if(op==='open'){
    const item=card.items[Number(d.index)];if(!item)return;
    const {entity,session,week}=resolve(item,card.date,store);

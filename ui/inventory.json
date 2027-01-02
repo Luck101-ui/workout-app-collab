@@ -13201,6 +13201,7 @@
         "static/axo-language.js",
         "static/axo-manual.js",
         "static/axo-replies.js",
+        "static/axo-training.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",

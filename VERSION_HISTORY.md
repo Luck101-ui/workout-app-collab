@@ -1154,3 +1154,9 @@ Source v459 uses core, worker and manual `20270102-axo-calendar-2`, optional vie
 The Train together sheet opens directly to Exercises to add. Tappable rows show planned sets. A live selection count and Clear all control sit above the list. The full-width join button names the number of exercises, including Join without exercises when the selection is empty.
 
 Source v460 uses core, worker and manual `20270102-join-exercises-1` and optional viewer `20261230-retire-context-viewer-1`. Web schema 8 and native schema 6 remain compatible with the existing APIs. Disposable browser checks cover empty and partial joins, connected partners, program order and an upgrade from v459 with an active session and queued edit. The owner operations guide records web publication and backup verification separately. Physical device acceptance is pending.
+
+## v461 · 2 January 2027 · Read the selected weekly plan in Axo
+
+“What is my weekly plan” displays the plan selected in Training as a read-only seven-day card. Tap any day to see its workouts, exercises and sets. Short weekday follow-ups use the displayed week. Questions about this, next or last week bring up the dated schedule. The lookup works locally in Help Search and Pro, including offline. Chat keeps the answer as it appeared when asked.
+
+Source v461 uses core, worker and manual `20270102-axo-weekly-lookup-3`, optional viewer `20261230-retire-context-viewer-1`, web schema 8 and native schema 6. Existing APIs, saved plans and workout data remain compatible. Disposable browser checks cover the exact prompt, missing plan, weekday browsing and follow-ups, calendar-week scope, existing draft actions, unchanged library records, offline reload and exclusion from Pro requests. The v460 upgrade rehearsal uses an active workout and a queued edit. See the owner operations guide for actual publication and backup results. Physical iPhone acceptance is pending.

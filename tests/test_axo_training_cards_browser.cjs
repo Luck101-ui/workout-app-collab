@@ -29,6 +29,8 @@ const {chromium}=require('playwright');
   };
   await axo();await ask('What’s on my plan today?');
   await last.getByText('No workout is scheduled for this day.').waitFor();
+  await ask('Plan for this week');
+  await last.getByText('No workouts are scheduled for this week.').waitFor();
   await ask('Draft a template with Bench Press (Barbell), 3 sets of 8');
   const title=last.getByLabel('Name',{exact:true});
   await title.fill('Bench practice');await title.press('Tab');

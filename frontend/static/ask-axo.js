@@ -33,11 +33,11 @@
   const chatEnabled=()=>mode==='pro'&&!window.WorkoutNative&&window.WorkoutAccounts?.context?.account?.kind==='owner';
   const planFollowUp=()=>{
     const last=current?.messages?.at(-1);
-    return last?.local&&(['today','schedule'].includes(last.card?.kind)||last.askDate===true);
+    return last?.local&&(['today','schedule','week-view'].includes(last.card?.kind)||last.askDate===true);
   };
   const calendarAnswer=text=>window.WorkoutAxoCalendar.query(text);
   const trainingIntent=text=>window.WorkoutAxoTraining.intent(text,planFollowUp())||(calendarAnswer(text)?'calendar':null);
-  const localLookup=text=>['today','schedule','which-date','calendar'].includes(trainingIntent(text));
+  const localLookup=text=>['today','schedule','week-view','which-date','calendar'].includes(trainingIntent(text));
   const sendBlocked=()=>!!pendingChat||preview()&&!chatEnabled()&&!localLookup(draft());
   const previewNote=()=>localLookup(draft())?'Answered on this device':'Pro preview · Sending is unavailable';
   const modeLabel=()=>modes[mode];
@@ -494,9 +494,12 @@
     if(current?.topic!=='chat'){
       current=fresh('chat');current.prompt=text;current.messages=[];
     }
-    const card=['calendar','which-date'].includes(kind)?null:window.WorkoutAxoTraining.create(kind,text,host.training);
+    const last=current.messages.at(-1)?.card;
+    const week=last?.kind==='week-view'?last:last?.weekViewId?current.messages.find(m=>m.card?.id===last.weekViewId)?.card:null;
+    const card=['calendar','which-date'].includes(kind)?null:window.WorkoutAxoTraining.create(kind,text,host.training,week);
     const content=kind==='calendar'?window.WorkoutAxoCalendar.describe(calendarAnswer(text)):
       kind==='which-date'?window.WorkoutAxoCalendar.parseDate(text).message:
+      kind==='week-view'?(card.hasPlan?'Here’s your weekly plan.':'Here’s what’s scheduled for the week.'):
       kind==='schedule'?'Here’s what I found in your plan.':
       kind==='today'?'Here’s your training schedule for today.':
       kind==='week'?'Choose a day to review or assign its template.':
