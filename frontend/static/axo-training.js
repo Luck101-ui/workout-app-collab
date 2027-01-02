@@ -7,7 +7,26 @@
  const available=x=>x&&!x.archived&&!x.deleted;
  const norm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const mentioned=(text,name)=>!!name&&(' '+norm(text)+' ').includes(' '+norm(name)+' ');
- function intent(text){
+ const weekdayNames=new Map(days.flatMap((day,i)=>[[day.toLowerCase(),i],[day.slice(0,3).toLowerCase(),i]]));
+ const dayToken=/\b(?:\d{4}-\d{2}-\d{2}|today|tomorrow|yesterday|mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)\b/gi;
+ function requestedDate(text,today=planner().dateKey()){
+  const tokens=text.toLowerCase().match(dayToken)||[];
+  if(tokens.length!==1)return null;
+  const token=tokens[0],calendar=planner();
+  if(token.includes('-'))return calendar.validDate(token)?token:null;
+  const relative={today:0,yesterday:-1,tomorrow:1};
+  if(Object.hasOwn(relative,token))return calendar.addDays(today,relative[token]);
+  const weekday=weekdayNames.get(token),thisWeek=calendar.weekDates(today);
+  const offset=weekday-thisWeek.indexOf(today),q=norm(text);
+  if(/\b(last|previous) week\b/.test(q))return calendar.addDays(thisWeek[weekday],-7);
+  if(/\bnext week\b/.test(q))return calendar.addDays(thisWeek[weekday],7);
+  if(/\bthis\b/.test(q))return thisWeek[weekday];
+  if(/\b(last|previous)\b/.test(q))return calendar.addDays(today,offset>=0?offset-7:offset);
+  if(/\bnext\b/.test(q))return calendar.addDays(today,offset<=0?offset+7:offset);
+  const past=/\b(was|were|had|did|supposed)\b/.test(q);
+  return calendar.addDays(today,past&&offset>0?offset-7:!past&&offset<0?offset+7:offset);
+ }
+ function intent(text,followUp=false){
   const q=norm(text);
   const request=q.replace(/^(?:(?:hey|axo|please) |(?:can|could|would) you )+/,'');
   if(/^(create|make|build|draft|plan|generate|arrange|schedule|organize)\b/.test(request)){
@@ -15,9 +34,16 @@
    if(/\btemplate\b/.test(request))return 'template';
    if(/\b(workout|session)\b/.test(request))return 'workout';
   }
-  if(/\btoday\b/.test(request)&&/^(show|what|do i have|am i scheduled|today s (workout|plan|schedule))\b/.test(request)
+  if((text.match(dayToken)||[]).length===1&&/\btoday\b/.test(request)&&/^(show|what|do i have|am i scheduled|today s (workout|plan|schedule))\b/.test(request)
     &&/\b(workout|scheduled|planned|training|plan|train|schedule|should i do)\b/.test(request))return 'today';
-  return null;
+  const when=text.match(dayToken);
+  if(!when)return null;
+  const read=/^(?:show (?:me )?|tell me (?:what |which )?|what (?:s |is |was |were |are |do i have |did i have |am i |was i |workouts? |sessions? |exercises? )|which (?:workouts?|sessions?|exercises?) |(?:do|did) i have |(?:am|was) i scheduled |is there )/.test(request)
+    &&/\b(plan|planned|schedule|scheduled|supposed to|workouts?|sessions?|training|rest day)\b/.test(request)
+    &&!/\b(did i (?:actually |really )?(do|train|lift|finish|complete|log)|i (?:did|logged|completed)|should i (?:change|move|skip))\b/.test(request);
+  const short=followUp&&/^(?:(?:and|what about|how about|show me|on) )?(?:(?:last|next|this|previous) )?(?:[a-z]+|\d{4} \d{2} \d{2})(?: (?:last|next|this) week)?$/.test(request);
+  if(!read&&!short)return null;
+  return requestedDate(text)?'schedule':'which-date';
  }
  const templates=store=>store.templates.filter(t=>available(t)&&!t.adaptive&&t.exercises.length);
  const library=store=>store.exercises.filter(available);
@@ -38,6 +64,44 @@
   const active=store.sessions.find(s=>s.status==='active');
   if(active)items.unshift({kind:'session',id:active.id});
   return items;
+ }
+ // The conversation keeps only the fields the card displays. Later edits cannot rewrite its answer.
+ function prescriptionView(entity){
+  return {name:entity.name,exercises:entity.exercises.map(ex=>({
+   name:named(ex),measurement:ex.measurement,
+   sets:ex.sets.map(({reps,target_reps,duration,distance})=>({reps,target_reps,duration,distance}))
+  }))};
+ }
+ function scheduleForDate(store,date,today){
+  const calendar=planner(),weekDates=calendar.weekDates(date),day=weekDates.indexOf(date);
+  const plans=[],recordedDayPlans=new Set();
+  for(const session of store.sessions){
+   const snapshot=session.plan_snapshot,plan=snapshot?.plan,origin=snapshot?.weekly_plan;
+   if(!available(session)||!plan?.exercises?.length||!calendar.validDate(plan.date))continue;
+   // A catch-up workout retains the original weekday even when it was performed on a rest day.
+   const scheduled=origin?calendar.weekDates(plan.date)[origin.weekday]:plan.date;
+   if(scheduled!==date)continue;
+   if(!origin)recordedDayPlans.add(plan.id);
+   plans.push(prescriptionView(plan));
+  }
+  for(const plan of store.plans||[]){
+   if(available(plan)&&plan.date===date&&plan.exercises?.length&&!recordedDayPlans.has(plan.id))plans.push(prescriptionView(plan));
+  }
+  const week=widgets().chatPlan();
+  const applies=week&&(!week.week_start||week.week_start===weekDates[0]);
+  const recurring=applies&&!week.week_start;
+  if(plans.length&&date<today&&recurring)return {source:'dated',plans};
+  if(applies){
+   const slots=calendar.weeklyEntries(store,week),progress=widgets().progressFor(slots,week,date);
+   for(const slot of slots){
+    if(slot.weekday!==day||!available(slot.template)||!slot.template.exercises.length)continue;
+    const recorded=progress.matched.get(slot.id)?.plan_snapshot?.plan;
+    if(recorded&&calendar.weekStart(recorded.date)===weekDates[0])continue;
+    plans.push(prescriptionView(slot.template));
+   }
+  }
+  const source=recurring&&date<today?'recurring':plans.length||applies?'dated':'missing';
+  return {source,plans};
  }
  function resolve(item,date,store){
   if(item.kind==='session'){
@@ -72,6 +136,10 @@
  }
  function create(kind,text,host){
   const store=host.data(),card={kind,id:(kind==='week'?'axo-week-':'')+uid(),date:planner().dateKey()};
+  if(kind==='schedule'){
+   const date=requestedDate(text,card.date);
+   return {...card,date,...scheduleForDate(store,date,card.date)};
+  }
   if(kind==='today')return {...card,items:todayItems(store)};
   card.name=kind==='week'?'Training week':kind==='template'?'Training template':'Workout';
   const title=text.match(/(?:named|called)\s+["“]([^"”]{1,100})["”]/i);
@@ -117,6 +185,7 @@
  function validCard(card){
   if(!card||typeof card.id!=='string'||typeof card.date!=='string')return false;
   if(card.kind==='today')return Array.isArray(card.items)&&card.items.every(i=>i&&['plan','slot','session'].includes(i.kind)&&typeof i.id==='string');
+  if(card.kind==='schedule')return planner().validDate(card.date)&&['dated','missing','recurring'].includes(card.source)&&Array.isArray(card.plans)&&card.plans.every(plan=>plan&&typeof plan.name==='string'&&Array.isArray(plan.exercises)&&plan.exercises.every(ex=>ex&&Array.isArray(ex.sets)&&ex.sets.every(set=>set&&typeof set==='object')));
   if(typeof card.name!=='string')return false;
   const hasRows=rows=>Array.isArray(rows)&&rows.every(r=>r&&typeof r.exercise_id==='string'&&Array.isArray(r.sets)&&r.sets.every(s=>s&&typeof s==='object'));
   if(card.kind==='week')return Number.isInteger(card.day)&&card.day>=0&&card.day<7&&Array.isArray(card.slots)&&card.slots.every(s=>s&&s.template&&hasRows(s.template.exercises));
@@ -126,6 +195,13 @@
   if(!validCard(card))return '<p class="muted">This training card is unavailable.</p>';
   const store=host.data(),cardButton=(op,html,variant='secondary',extra='')=>window.WorkoutUI.button({action:'ask-axo',variant,html,attributes:`data-kind="card-${op}" data-value="${esc(card.id)}" ${extra}`});
   const group=(heading,action,body)=>`<section class="dashboard-module focus-widget axo-training-card" aria-label="${esc(heading)}"><header class="focus-heading has-options"><h2>${esc(heading)}</h2>${action}</header>${body}</section>`;
+  if(card.kind==='schedule'){
+   const date=new Date(card.date+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});
+   const fallback=card.source==='recurring'?'<p class="muted">From your current repeating plan. There’s no saved prescription for this date.</p>':'';
+   const empty=card.source==='missing'?'There’s no saved schedule for this date.':'No workout is scheduled for this day.';
+   const workouts=card.plans.map(plan=>widgets().workoutPreview(plan.name,plan.exercises)).join('');
+   return group(date,'',fallback+(workouts||'<p>'+empty+'</p>'));
+  }
   if(card.kind==='today'){
    const active=store.sessions.find(s=>s.status==='active');
    const shown=new Set();
@@ -167,7 +243,7 @@
   return group(source.name,act,controls+body+(workout&&!locked&&!startable?'<p>Finish your active workout before starting this one.</p>':''));
  }
  async function action(card,op,d,host){
-  if(!validCard(card))return;
+  if(!validCard(card)||card.kind==='schedule')return;
   const store=host.data();
   if(op==='day'){if(card.kind==='week'&&/^[0-6]$/.test(d.day))card.day=Number(d.day);return;}
   if(op==='open'){

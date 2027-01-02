@@ -539,10 +539,10 @@ This source review inventories static control identities, including reusable hel
 | `attribute.axo.reset` | covered | [attribute.axo.reset](entries/attribute.axo.reset.md) | `static/flourish-studio.js:42` |
 | `attribute.axo.save` | covered | [attribute.axo.save](entries/attribute.axo.save.md) | `static/flourish-studio.js:42` |
 | `attribute.axoEnabled` | covered | [attribute.axoEnabled](entries/attribute.axoEnabled.md) | `static/flourish-studio.js:27` |
-| `attribute.axoField` | shared | [screen.axo](entries/screen.axo.md) | `static/axo-training.js:153` |
+| `attribute.axoField` | shared | [screen.axo](entries/screen.axo.md) | `static/axo-training.js:229` |
 | `attribute.axoField.flip` | covered | [attribute.axoField.flip](entries/attribute.axoField.flip.md) | `static/flourish-studio.js:42` |
 | `attribute.axoField.hidden` | covered | [attribute.axoField.hidden](entries/attribute.axoField.hidden.md) | `static/flourish-studio.js:42` |
-| `attribute.axoField.name` | shared | [screen.axo](entries/screen.axo.md) | `static/axo-training.js:154` |
+| `attribute.axoField.name` | shared | [screen.axo](entries/screen.axo.md) | `static/axo-training.js:230` |
 | `attribute.axoField.opacity` | covered | [attribute.axoField.opacity](entries/attribute.axoField.opacity.md) | `static/flourish-studio.js:42` |
 | `attribute.axoField.selected` | self-evident | [attribute.axoField.selected](entries/attribute.axoField.selected.md) | `static/flourish-studio.js:42` |
 | `attribute.axoField.size` | covered | [attribute.axoField.size](entries/attribute.axoField.size.md) | `static/flourish-studio.js:42` |
@@ -570,7 +570,7 @@ This source review inventories static control identities, including reusable hel
 | `attribute.cameraPan.y` | shared | [attribute.cameraPan](entries/attribute.cameraPan.md) | `static/anatomy/viewer.js:80` |
 | `attribute.cameraZoom.in` | shared | [attribute.cameraZoom](entries/attribute.cameraZoom.md) | `static/anatomy/viewer.js:80` |
 | `attribute.cameraZoom.out` | shared | [attribute.cameraZoom](entries/attribute.cameraZoom.md) | `static/anatomy/viewer.js:80` |
-| `attribute.card` | shared | [screen.axo](entries/screen.axo.md) | `static/axo-training.js:153`, `static/axo-training.js:154` |
+| `attribute.card` | shared | [screen.axo](entries/screen.axo.md) | `static/axo-training.js:229`, `static/axo-training.js:230` |
 | `attribute.collectionRole` | covered | [attribute.collectionRole](entries/attribute.collectionRole.md) | `static/app.js:1382` |
 | `attribute.contactPhotoUpload` | covered | [attribute.contactPhotoUpload](entries/attribute.contactPhotoUpload.md) | `static/friend-profile.js:26` |
 | `attribute.dashboardSearch` | self-evident | [attribute.dashboardSearch](entries/attribute.dashboardSearch.md) | `static/dashboard-browser.js:156` |

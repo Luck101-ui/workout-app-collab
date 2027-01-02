@@ -31,7 +31,14 @@
   const preview=()=>mode!=='simple';
   let pendingChat=null;
   const chatEnabled=()=>mode==='pro'&&!window.WorkoutNative&&window.WorkoutAccounts?.context?.account?.kind==='owner';
-  const sendBlocked=()=>preview()&&(!chatEnabled()||!!pendingChat);
+  const planFollowUp=()=>{
+    const last=current?.messages?.at(-1);
+    return last?.local&&(['today','schedule'].includes(last.card?.kind)||last.askDate===true);
+  };
+  const trainingIntent=text=>window.WorkoutAxoTraining.intent(text,planFollowUp());
+  const localLookup=text=>['today','schedule','which-date'].includes(trainingIntent(text));
+  const sendBlocked=()=>!!pendingChat||preview()&&!chatEnabled()&&!localLookup(draft());
+  const previewNote=()=>localLookup(draft())?'Plan lookup on this device':'Pro preview · Sending is unavailable';
   const modeLabel=()=>modes[mode];
   const placeholder=()=>chatEnabled()?'Message Axo…':preview()?'Draft for '+modes[mode]+'…':'Search the app guide…';
   const sendingHere=()=>pendingChat && pendingChat.thread===current;
@@ -215,7 +222,7 @@
       ${!current||current.topic==='draft'?window.WorkoutSubscriptions.feature('axo'):''}
       <div class="ask-composer">
         <textarea rows="1" maxlength="600" enterkeyhint="${preview()?'send':'search'}" aria-label="${preview()?'Ask Axo':'Search the app guide'}" data-focus="axo-input" placeholder="${placeholder()}">${host.esc(draft())}</textarea>
-        ${preview()&&!chatEnabled()?'<small data-pro-preview role="status">Pro preview · Sending is unavailable</small>':''}
+        ${preview()&&!chatEnabled()?`<small data-pro-preview role="status">${previewNote()}</small>`:''}
         <div class="ask-composer-tools">${toggle}${picker}${info}${privacy}${microphone}${send}</div>
       </div>
     </div>`;
@@ -297,6 +304,7 @@
     clearTimeout(draftTimer);
     draftTimer=setTimeout(persist,250);
     resize(el);
+    const notice=footer.querySelector('[data-pro-preview]');if(notice)notice.textContent=previewNote();
     footer.querySelector('[data-kind=send]').disabled=sendBlocked()||!el.value.trim();
     footer.querySelector('.ask-completions').innerHTML=more||preview()?'':completions(el.value);
   }
@@ -485,11 +493,13 @@
     if(current?.topic!=='chat'){
       current=fresh('chat');current.prompt=text;current.messages=[];
     }
-    const card=window.WorkoutAxoTraining.create(kind,text,host.training);
-    const content=kind==='today'?'Here’s your training schedule for today.':
+    const card=kind==='which-date'?null:window.WorkoutAxoTraining.create(kind,text,host.training);
+    const content=kind==='which-date'?'Which day should I look up? You can give a weekday or a date like 2027-01-01.':
+      kind==='schedule'?'Here’s what I found in your plan.':
+      kind==='today'?'Here’s your training schedule for today.':
       kind==='week'?'Choose a day to review or assign its template.':
       'Review the exercises in your draft. You can add more from your library.';
-    current.messages.push({role:'user',content:text,local:true},{role:'assistant',content,card,local:true});
+    current.messages.push({role:'user',content:text,local:true},{role:'assistant',content,card,local:true,...(kind==='which-date'?{askDate:true}:{})});
     current.draft='';blankDraft='';more=false;
     remember();redraw('send');
   }
@@ -505,7 +515,7 @@
     }else if(live())redraw('card');
   }
   async function submit(text){
-    const training=window.WorkoutAxoTraining.intent(text);
+    const training=trainingIntent(text);
     if(training)return trainingTurn(training,text);
     if(chatEnabled())return sendChat(text);
     if(preview())return;
