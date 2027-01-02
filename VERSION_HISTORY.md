@@ -1124,3 +1124,9 @@ Source v454 uses core, manual and worker `20270102-partner-skip-1` and optional 
 Removed the Training footer link, weekly comparison model, report sheet and report-only styles. The released shell and service worker omit the generator. The manual and Axo’s bundled guide and search edition 10 omit the retired topic. Older dashboard layouts can still load their remaining widgets. Weekly plans and workout history keep their existing behavior.
 
 Source v455 uses core, manual and worker `20270102-training-footer-1` and optional viewer `20261230-retire-context-viewer-1`. Web schema 8, native schema 6, storage keys and APIs remain compatible. Disposable browser checks covered Training week, Goals, local guide search and upgrading from v454 with an active set and pending offline edit. See the owner operations guide for observed web publication and backup verification. Physical iPhone acceptance is pending.
+
+## v456 · 2 January 2027 · Goals as a Training destination
+
+Goals shares the Training toolbar, collapsible title and view menu with Templates and Basic Analytics. New opens goal creation. Use the title menu to switch destinations, including Dashboard in Focused mode. All goals returns from an individual goal to the list. The Dashboard shortcut, Profile widget and existing deep links open the same Training view.
+
+Core, worker and manual use `20270102-goals-destination-1`. The optional viewer remains `20261230-retire-context-viewer-1`. Web schema 8, native schema 6, saved goals and APIs remain compatible. Disposable browser checks covered switching views, both widget entry points, creating, editing and archiving goals, offline use and a v455 upgrade with an active set and queued edit. The owner operations guide records verified private web publication and backup status. Physical iPhone acceptance is pending.

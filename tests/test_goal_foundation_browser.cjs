@@ -22,31 +22,50 @@ const {chromium}=require('playwright');
   await p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);
   const records=()=>p.evaluate(()=>JSON.stringify({sessions:WorkoutStore.getState().sessions,templates:WorkoutStore.getState().templates})),baseline=await records();
   p.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/')&&!['GET','HEAD'].includes(r.method()))writes.push(r.method());});
-  await p.getByRole('button',{name:'Profile',exact:true}).click();await p.locator('.profile-actions [data-action=groups-goal-workspace]').click();
+  await p.getByRole('button',{name:'Profile',exact:true}).click();await p.evaluate(()=>WorkoutProfileWidgets.handleAction('profile-widget-insert',{widget:'profile-goals'}));await p.locator('[data-profile-widget=profile-goals] [data-action=groups-my-goals]').click();
   const close=async()=>{await p.locator('[data-action=close-modal]').last().click();};
-  const view=async id=>{await p.getByRole('button',{name:'Training',exact:true}).click();await p.evaluate(id=>WorkoutPlanningUI.setView(id),id);await p.locator(id==='goals'?'.goals-workspace':'.training-toolbar').waitFor();};
+  const view=async id=>{
+   await p.locator('[data-training-trigger][tabindex="0"]').click();
+   await p.locator('[data-action=training-view][data-view="'+id+'"]').click();
+   await p.locator(id==='goals'?'.goals-workspace':'.workout-dashboard').waitFor();
+  };
   const allGoals=async()=>{await p.getByRole('button',{name:'All goals',exact:true}).click();await p.locator('.goals-workspace').waitFor();};
-  const custom=async()=>{await p.locator('.goal-manager-heading [data-action=groups-goal-start]').click();await p.getByRole('button',{name:'Create a custom target',exact:true}).click();};
+  const custom=async()=>{await p.locator('.training-toolbar [data-action=groups-goal-start]').click();await p.getByRole('button',{name:'Create a custom target',exact:true}).click();};
   assert.match(await p.locator('.goals-workspace').innerText(),/Legacy consistency/);
-  await custom();await p.locator('[name=title]').fill('Bench 100 × 5');await p.locator('[name=kind]').selectOption('weight');await p.locator('[name=exerciseId]').selectOption(fixture.exerciseId);await p.locator('[name=minReps]').fill('5');await p.locator('[name=target]').fill('100');await p.locator('[name=startDay]').fill('2026-01-01');
+  await custom();await p.locator('[name=title]').fill('Bench 100 × 5');await p.locator('[name=kind]').selectOption('weight');await p.getByRole('button',{name:'Choose exercise',exact:true}).click();await p.locator('[data-action=pick-exercise][data-id="'+fixture.exerciseId+'"]').click();await p.locator('[data-action=add-picked]').click();await p.locator('[name=minReps]').fill('5');await p.locator('[name=target]').fill('100');await p.locator('[name=startDay]').fill('2026-01-01');
   await p.locator('.goal-planning-fields summary').click();await p.locator('[name=priority]').selectOption('primary');await p.locator('[name=templateId]').selectOption('goal-upper');await p.locator('[name=reviewDay]').fill('2027-01-01');await p.locator('[name=note]').fill('Build strength alongside my bulk. <img src=x>');await p.locator('#groups-goal-form [type=submit]').click();
   await p.locator('[data-action=groups-goal-edit]').waitFor();const bench=await p.evaluate(()=>WorkoutGroupsStore.get().goals.find(g=>g.title==='Bench 100 × 5').id);
   assert.match(await p.locator('[data-manager-goal]').innerText(),/60 kg \/ 100 kg/);assert.equal(await p.locator('.goal-note img').count(),0);
   await p.locator('[data-action=groups-goal-template]').last().click();assert.equal(await p.locator('[data-action=start-template]').count(),1);await close();await p.locator('[data-action=groups-goal-exercise]').last().click();assert.equal(await p.locator('[data-action=detail-tab][data-tab=analytics]').getAttribute('aria-selected'),'true');await close();await allGoals();
   assert.equal(await p.locator('.goals-list .group-goal').first().getAttribute('data-goal-id'),bench);
   await p.screenshot({path:out+'/goals-phone.png'});
-  await p.getByRole('button',{name:'Back to Profile',exact:true}).click();await p.locator('[data-action=groups-my-goals]').click();await p.locator('.goals-workspace').waitFor();
+  await p.getByRole('button',{name:'Profile',exact:true}).click();await p.locator('[data-action=groups-my-goals]').click();await p.locator('.goals-workspace').waitFor();
   // Manual goal progress, archive and restore all use the original records.
   await custom();await p.locator('[name=title]').fill('Meal preparation habit');await p.locator('[name=kind]').selectOption('manual');await p.locator('[name=target]').fill('4');await p.locator('[name=unit]').fill('weeks');await p.locator('#groups-goal-form [type=submit]').click();await p.locator('#groups-progress-form [name=value]').fill('4');await p.locator('#groups-progress-form [type=submit]').click();await p.waitForFunction(()=>WorkoutGroupsStore.get().participations.some(x=>x.manual===4));await allGoals();
   await p.locator('[data-action=groups-goal-filter][data-filter=achieved]').click();assert.match(await p.locator('.goals-list').innerText(),/Meal preparation habit/);await p.locator('.goals-list [data-action=groups-goal-open]').click();await p.locator('[data-action=groups-goal-archive]').click();await allGoals();await p.locator('[data-filter=archived]').click();assert.match(await p.locator('.goals-list').innerText(),/Meal preparation habit/);await p.locator('.goals-list [data-action=groups-goal-open]').click();await p.locator('[data-action=groups-goal-archive]').click();await allGoals();await p.locator('[data-filter=active]').click();
-  // Widget selection is per preset and cancellation is non-mutating.
-  await view('dashboard');await p.locator('.training-toolbar [data-action=dashboard-edit]').click();await p.getByRole('button',{name:'Add widgets',exact:true}).click();await p.locator('#dashboard-source-coreGoals').click();await p.locator('#dashboard-add-goal-progress').click();await p.getByRole('dialog').waitFor({state:'detached'});await p.locator('.training-toolbar [data-action=dashboard-edit]').click();await p.screenshot({path:out+'/goals-dashboard.png'});await p.locator('[data-action=groups-goal-widget-settings]').click();await p.locator('#groups-goal-widget-form [name=goal][value="'+bench+'"]').check();await p.locator('#groups-goal-widget-form [type=submit]').click();assert.equal(await p.locator('.goals-dashboard .group-goal').count(),1);
-  await p.locator('[data-action=groups-goal-widget-settings]').click();await p.locator('#groups-goal-widget-form [name=goal][value="'+bench+'"]').uncheck();await close();assert.equal(await p.locator('.goals-dashboard .group-goal').count(),1);
-  await p.evaluate(()=>{const prefs=WorkoutPreferences.get();prefs.dashboard=WorkoutDashboard.createPreset(prefs.dashboard,'Other goals','other');localStorage.setItem('workout.settings',JSON.stringify(prefs));});await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await view('dashboard');
-  await p.locator('[data-action=groups-goal-widget-settings]').click();await p.locator('#groups-goal-widget-form [name=goal][value="'+bench+'"]').uncheck();await p.locator('#groups-goal-widget-form [type=submit]').click();assert.equal(await p.locator('.goals-dashboard .group-goal').count(),0);assert.deepEqual(await p.evaluate(()=>WorkoutPreferences.get().dashboard.presets.find(x=>x.id==='default').widgetSettings.goals.ids),[bench]);
-  await p.locator('[data-action=groups-goal-widget-settings]').click();await p.evaluate(()=>{const prefs=WorkoutPreferences.get();prefs.dashboard=WorkoutDashboard.selectPreset(prefs.dashboard,'default');localStorage.setItem('workout.settings',JSON.stringify(prefs));});await p.locator('#groups-goal-widget-form [type=submit]').click();assert.match(await p.locator('#toast').innerText(),/preset changed/);assert.deepEqual(await p.evaluate(()=>WorkoutPreferences.get().dashboard.widgetSettings.goals.ids),[bench]);await close();
-  await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await view('dashboard');
-  const chooser=await p.locator('[data-action=groups-goal-workspace]').count();assert.equal(chooser,1);await p.locator('[data-action=groups-goal-workspace]').click();await p.locator('.goals-workspace').waitFor();
+  // The Goals shortcut belongs to the selected dashboard preset.
+  await view('dashboard');
+  const edit=p.locator('[data-action=dashboard-edit]');
+  await edit.click();await p.getByRole('button',{name:'Add widgets',exact:true}).click();
+  await p.getByRole('searchbox',{name:'Search widgets'}).fill('Goals');
+  await p.locator('[data-widget-preview-open=training-goals]').click();
+  await p.locator('[data-action=dashboard-browser-add][data-widget=training-goals]').click();
+  await edit.click();
+  const shortcut=p.locator('[data-dashboard-module=training-goals] button');
+  await shortcut.waitFor();
+  await p.evaluate(()=>{
+   const prefs=WorkoutPreferences.get();
+   prefs.dashboard=WorkoutDashboard.createPreset(prefs.dashboard,'Other goals','other',false);
+   localStorage.setItem('workout.settings',JSON.stringify(prefs));
+  });
+  await p.reload();await p.locator('.workout-dashboard').waitFor();
+  assert.equal(await shortcut.count(),0);
+  await p.evaluate(()=>{
+   const prefs=WorkoutPreferences.get();
+   prefs.dashboard=WorkoutDashboard.selectPreset(prefs.dashboard,'default');
+   localStorage.setItem('workout.settings',JSON.stringify(prefs));
+  });
+  await p.reload();await shortcut.click();await p.locator('.goals-workspace').waitFor();
   for(const scheme of ['light','dark'])for(const width of [320,390,430,1280]){
    await p.setViewportSize({width,height:844});await p.evaluate(s=>{WorkoutAppearance.apply({...WorkoutPreferences.get(),scheme:s,textSize:120});},scheme);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.equal(await p.evaluate(()=>document.documentElement.dataset.colorScheme),scheme);
@@ -55,11 +74,13 @@ const {chromium}=require('playwright');
   await p.setViewportSize({width:390,height:844});await p.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
   // Losing a template never removes the goal, and does not expose a broken Start button.
   await p.evaluate(()=>WorkoutGroupsStore.command('goal-save',{...WorkoutGroupsStore.get().goals.find(g=>g.title==='Bench 100 × 5'),templateId:'removed-template'},WorkoutStore.getState().sessions));
-  assert.match(await p.locator('.goals-workspace').innerText(),/unavailable or archived/);
+  await p.locator('.goals-list [data-goal-id="'+bench+'"]').click();
+  assert.match(await p.locator('[data-manager-goal]').innerText(),/unavailable or archived/);
   await context.setOffline(true);await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await view('goals');assert.match(await p.locator('.goals-workspace').innerText(),/Bench 100/);assert.equal(await records(),baseline);
   const saved=await p.evaluate(()=>WorkoutGroupsStore.backup());assert.equal(saved.data.goals.length,3);assert.equal(saved.data.goals.find(g=>g.id===bench).note,'Build strength alongside my bulk. <img src=x>');
-  await p.evaluate(()=>{const prefs=WorkoutPreferences.get();prefs.coreGoals=false;localStorage.setItem('workout.settings',JSON.stringify(prefs));});await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await view('dashboard');assert.equal(await p.locator('.goals-dashboard .group-goal').count(),1);await p.locator('[data-action=groups-goal-workspace]').click();assert.match(await p.locator('.goals-workspace').innerText(),/Your goals/);
+  await p.evaluate(()=>{const prefs=WorkoutPreferences.get();prefs.coreGoals=false;localStorage.setItem('workout.settings',JSON.stringify(prefs));});await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await view('dashboard');await shortcut.click();await p.locator('.goals-workspace').waitFor();
+
   assert.equal(await records(),baseline);assert.deepEqual(writes,[]);assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({passed:true,evidence:out,checks:['legacy goals','create/edit/context','template and analytics links','manual progress','archive/restore','preset selection and conflict','phone/desktop overflow','offline persistence','plugin-off access','unchanged workouts and templates','zero API writes/page errors']}));
+  console.log(JSON.stringify({passed:true,evidence:out,checks:['legacy goals','create/edit/context','template and analytics links','manual progress','archive/restore','preset-specific shortcut','phone/desktop overflow','offline persistence','plugin-off access','unchanged workouts and templates','zero API writes/page errors']}));
  }finally{await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

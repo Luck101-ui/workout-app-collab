@@ -49,7 +49,7 @@ async function beforeLeave(){if(!ready)return true;if(window.WorkoutWeeklyUI?.ha
 function hasDirty(){return !!window.WorkoutWeeklyUI?.hasDraft()||phaseDirty||bulkDirty||[...drafts.values()].some(d=>d.pending||d.dirty);}
 function init(value){if(ready)return;host=value;state.view=workspaceTabs().find(t=>t[0]===window.WorkoutPreferences.get().workspaceStart)?.[0]||workspaceTabs()[0]?.[0]||'home';if(value.initialView==='programming'&&window.WorkoutPreferences?.get().programming!==false)state.view='programming';state.week=currentWeek();state.day=today();try{state.focus=JSON.parse(localStorage.getItem('workout.planner.focus')||'[]').filter(id=>M().muscles.some(m=>m.id===id));}catch{state.focus=[];}if(!$('#planner-modal-root')){const el=document.createElement('div');el.id='planner-modal-root';document.body.appendChild(el);}document.addEventListener('click',onClick);document.addEventListener('input',onInput);document.addEventListener('change',onChange);document.addEventListener('keydown',onKey,true);window.addEventListener('beforeunload',e=>{if(hasDirty()){e.preventDefault();e.returnValue='';}});window.WorkoutWeeklyUI?.init({...host,openModal,closeModal,renderModal,sheet,getModal:()=>modal,beforeLeave,setView:view=>{state.view=view;},openProgramming:id=>{state.phaseId=id;phaseDraft=null;phaseDirty=false;state.view='programming';refresh();}});ready=true;}
 function workspaceTabs(){return window.WorkoutPreferences.workspaces().filter(f=>f.enabled).map(f=>[f.key,f.label,f.icon]);}
-function effectiveView(){const tabs=window.WorkoutPreferences.workspaces().filter(f=>f.coreEnabled).map(f=>f.key);const selected=workspaceTabs().map(t=>t[0]);if((state.detailView?tabs:selected).includes(state.view)||(state.view==='weekly'&&(state.detailView?tabs:selected).includes('templates')))return state.view;return workspaceTabs()[0]?.[0]||'home';}
+function effectiveView(){if(state.view==='goals')return 'goals';const tabs=window.WorkoutPreferences.workspaces().filter(f=>f.coreEnabled).map(f=>f.key);const selected=workspaceTabs().map(t=>t[0]);if((state.detailView?tabs:selected).includes(state.view)||(state.view==='weekly'&&(state.detailView?tabs:selected).includes('templates')))return state.view;return workspaceTabs()[0]?.[0]||'home';}
 function nav(){const tabs=workspaceTabs(),view=effectiveView();return (tabs.length===1&&tabs[0][0]!==view)?`<nav class="planner-nav" aria-label="Training workspace">${btn('view','Back to '+esc(tabs[0][1]),'',`data-view="${tabs[0][0]}"`)}</nav>`:tabs.length>1?`<nav class="planner-nav planner-nav-icons" aria-label="Training workspace">${tabs.map(([v,label,im])=>btn('view',`${window.WorkoutPreferences.icon(im)}`,'',`data-view="${v}" aria-label="${esc(label)}" title="${esc(label)}" aria-pressed="${view===v||(v==='templates'&&view==='weekly')}"`)).join('')}</nav>`:'';}
 let navObserver;
 function layoutNav(){navObserver?.disconnect();const el=$('.planner-nav');if(!el)return;const fit=()=>{if(!el.isConnected)return;el.classList.toggle('planner-nav-overflow',el.children.length>window.WorkoutPreferences.capacity());};fit();navObserver=new ResizeObserver(fit);navObserver.observe(el);}
@@ -102,9 +102,16 @@ function blankSet(source={}){return{id:uid(),type:source.type||'normal',tempo:so
 function newInstance(exercise){return{id:uid(),exercise_id:exercise.id,name:exercise.name,body_part:exercise.body_part,category:exercise.category,measurement:exercise.measurement,notes:'',rest_seconds:90,superset_id:null,muscle_roles:null,sets:[blankSet()]};}
 function findSet(exId,setId){const d=getDraft(),ex=d.entity.exercises.find(e=>e.id===exId),set=ex?.sets.find(s=>s.id===setId);return{d,ex,set};}
 async function selectDay(date){if(!M().validDate(date)||!await flushPlans())return;state.day=date;state.week=M().weekStart(date);refresh();}
-async function setView(view){if(view==='goals')return host.openGoals?.();if(!window.WorkoutPreferences.workspaces().some(f=>f.coreEnabled&&f.key===(view==='weekly'?'templates':view))||!await beforeLeave())return;return host.navigatePage(1,()=>{
- state.detailView=!workspaceTabs().some(t=>t[0]===(view==='weekly'?'templates':view));state.view=view;refresh();
-});}
+async function setView(view,{direction=1,onSelect}={}){
+ const key=view==='weekly'?'templates':view;
+ if(view!=='goals'&&!window.WorkoutPreferences.workspaces().some(f=>f.coreEnabled&&f.key===key))return false;
+ if(!await beforeLeave())return false;
+ await host.navigatePage(direction,()=>{
+  state.detailView=!workspaceTabs().some(t=>t[0]===key);
+  state.view=view;onSelect?.();refresh();
+ });
+ return true;
+}
 async function handleAction(action,el){const d=el.dataset,m=modal;
  switch(action){
  case'view':await setView(d.view);break;

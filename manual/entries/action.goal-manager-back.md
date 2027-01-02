@@ -1,10 +1,10 @@
 ---
 id: "action.goal-manager-back"
-title: "Back from Goal Manager"
+title: "Return to all goals"
 category: "Goals"
 help: true
 location: "Goal Manager"
 ---
-# Back from Goal Manager
+# Return to all goals
 
-From goal details, return to the goal list. From the list, return to the profile or dashboard that opened the manager, restoring its scroll position and entry-button focus.
+From a goal’s details, tap All goals to return to the list. Tap the Goals title to switch Training views.

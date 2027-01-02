@@ -82,13 +82,13 @@ const {spawn}=require('node:child_process'),fs=require('node:fs'),assert=require
  await p.locator('[data-profile-widget=profile-goals] [data-action=groups-my-goals]').click();
  await p.locator('[data-action=groups-goal-filter][data-filter=achieved]').click();
  assert.match(await p.locator('.goals-workspace').innerText(),/Train twice/);
- await p.locator('.goal-manager-heading [data-action=groups-goal-start]').click();
+ await p.locator('.training-toolbar [data-action=groups-goal-start]').click();
  await p.getByRole('button',{name:'Create a custom target',exact:true}).click();
  await p.locator('[name="title"]').fill('Walk the trail');await p.locator('[name="kind"]').selectOption('manual');await p.locator('[name="target"]').fill('4');await p.locator('[name="unit"]').fill('walks');await p.locator('#groups-goal-form [type="submit"]').click();
  await p.locator('#groups-progress-form [name="value"]').fill('4');await p.locator('#groups-progress-form [type="submit"]').click();
  await p.locator('[data-manager-goal]').getByText(/Achieved/).first().waitFor();
  assert.equal(await p.evaluate(()=>WorkoutGroupsStore.get().posts.filter(p=>p.groupId===WorkoutGroupsStore.get().groups.find(g=>!g.demo).id&&p.kind==='achievement').length),1);
- await p.getByRole('button',{name:'All goals',exact:true}).click();await p.getByRole('button',{name:'Back to Profile',exact:true}).click();await p.getByRole('button',{name:'Back',exact:true}).click();
+ await p.getByRole('button',{name:'All goals',exact:true}).click();await p.locator('[data-tab=groups]').click();
  // A second tab cannot lose a reply; a failed transaction leaves storage unchanged.
  const p2=await context.newPage();await p2.goto('http://127.0.0.1:18635');await p2.waitForSelector('[data-tab="groups"]');const postId=await p.evaluate(()=>WorkoutGroupsStore.get().posts.find(p=>p.title==='<script>hello</script>').id);await Promise.all([p.evaluate(id=>WorkoutGroupsStore.command('reply',{id,body:'From tab 1'},WorkoutStore.getState().sessions),postId),p2.evaluate(id=>WorkoutGroupsStore.command('reply',{id,body:'From tab 2'},WorkoutStore.getState().sessions),postId)]);await p.waitForFunction(id=>WorkoutGroupsStore.get().posts.find(p=>p.id===id).replies.length===3,postId);const before=await p.evaluate(()=>JSON.stringify(WorkoutGroupsStore.get()));await p.evaluate(async()=>{try{await WorkoutGroupsStore.command('post-create',{groupId:'missing',kind:'discussion',title:'No',body:'No'},[]);}catch{}});assert.equal(await p.evaluate(()=>JSON.stringify(WorkoutGroupsStore.get())),before);await p2.close();
  // Backup is independent of workout data, restore confirmation is concrete and atomic.

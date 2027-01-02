@@ -6721,26 +6721,6 @@
         "static/style.css"
       ]
     },
-    "goal-manager-header": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.analytics",
-      "references": [
-        "static/app.js",
-        "static/style.css"
-      ]
-    },
-    "goal-manager-heading": {
-      "definitions": [
-        "static/style.css"
-      ],
-      "owner": "ui.analytics",
-      "references": [
-        "static/groups-ui.js",
-        "static/style.css"
-      ]
-    },
     "goal-note": {
       "definitions": [
         "static/groups.css"
@@ -19370,7 +19350,7 @@
   },
   "components": {
     "ui.analytics": {
-      "classCount": 188,
+      "classCount": 186,
       "classes": [],
       "consumers": [
         "static/adaptive-ui.js",

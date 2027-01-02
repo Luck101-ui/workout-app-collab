@@ -1314,7 +1314,7 @@ body:has(.training-screen>.anatomy-workspace){overflow:hidden;overscroll-behavio
 @media(max-width:359px){.has-start-pill .training-title{font-size:1.75rem}.training-title-area.has-start-pill{gap:8px}.training-start-pill{padding-inline:14px}}
 
 /* Personal management links sit together below the profile identity. */
-.profile-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:-4px}.profile-actions .text-button{min-height:44px;margin:0;padding:8px 0;text-align:left}.goal-manager-header .header-leading{width:auto}.goal-manager-header .header-leading .text-button{display:flex;align-items:center;gap:6px;width:auto;flex:0 0 auto;white-space:nowrap}.goal-manager-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 16px}.goal-manager-heading h2{margin:0;font-size:1rem}.goal-manager-detail{padding-bottom:24px}.goal-manager-detail>h2{overflow-wrap:anywhere}.goal-manager-detail .goal-tool-links{margin-bottom:16px}
+.profile-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:-4px}.profile-actions .text-button{min-height:44px;margin:0;padding:8px 0;text-align:left}.goal-manager-detail{padding-bottom:24px}.goal-manager-detail>h2{overflow-wrap:anywhere}.goal-manager-detail .goal-tool-links{margin-bottom:16px}
 
 /* Visible grabbers and editable set rows support their expected touch gestures. */
 .workout-collapse,.sheet-grabber{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}

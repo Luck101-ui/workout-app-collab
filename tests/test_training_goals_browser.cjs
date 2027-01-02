@@ -20,20 +20,33 @@ const {chromium} = require('playwright');
   const errors = [];
   page.on('pageerror',error=>errors.push(error.message));
   await page.addInitScript(()=>{if(!localStorage.getItem('workout.settings'))localStorage.setItem('workout.settings',JSON.stringify({
-   coreDashboard:true,navigationVersion:2,workspaceStart:'dashboard',coreGoals:false,templates:true,
+   coreDashboard:true,navigationVersion:2,workspaceStart:'dashboard',coreGoals:false,templates:true,coreAnalytics:true,
    dashboard:{version:1,modules:['start-workout'],starterPresetsVersion:1}
   }));});
   await page.goto('http://127.0.0.1:19362');
   await page.waitForFunction(()=>window.WorkoutGroupsStore?.get()&&navigator.serviceWorker.controller);
   const action = name=>page.locator('[data-action="'+name+'"]');
   const title=page.locator('[data-training-trigger][tabindex="0"]');
+  const switchTo=async key=>{
+   await title.click();
+   await page.locator('[data-action=training-view][data-view="'+key+'"]').click();
+  };
   assert.equal(await page.getByRole('group',{name:'Training sections'}).count(),0);
   await title.click();
   await page.locator('[data-action=training-view][data-view=goals]').click();
   await page.getByRole('heading',{name:'Goals',exact:true}).waitFor();
-  await page.getByRole('button',{name:'Back to Training',exact:true}).click();
+  assert.equal(await action('goal-manager-back').count(),0);
+  assert.equal(await page.evaluate(()=>WorkoutPlanningUI.getView()),'goals');
+  assert(await page.getByRole('button',{name:'Add goal',exact:true}).isVisible());
   await title.click();
-  await page.getByRole('button',{name:'Goals',exact:true}).click();
+  assert.equal(await page.locator('[data-view=goals][aria-current=page]').count(),1);
+  await page.locator('[data-action=training-view][data-view=templates]').click();
+  await page.locator('.training-title').getByText('Templates').waitFor();
+  await switchTo('core-analytics');
+  await page.locator('.training-title').getByText('Basic Analytics').waitFor();
+  await switchTo('goals');
+  await page.locator('[data-tab=history]').click();
+  await page.locator('[data-tab=start]').click();
   await page.getByText('What are you working towards?').waitFor();
   assert.equal(await page.getByRole('switch',{name:'Use goals for program matching'}).isChecked(),false);
   // Confirmed goals go through the same transaction used by the goal editor.
@@ -81,7 +94,7 @@ const {chromium} = require('playwright');
   assert.equal(await days.inputValue(),'3');
   await toggle.uncheck();
   await action('groups-goal-match-preview').waitFor({state:'detached'});
-  await page.getByRole('button',{name:'Back to Training',exact:true}).click();
+  await switchTo('dashboard');
   await widget.waitFor();
   await page.evaluate(()=>localStorage.setItem('workout.settings',JSON.stringify({...WorkoutPreferences.get(),layoutEdition:1,appComplexity:'simple'})));
   await page.reload();
@@ -90,7 +103,7 @@ const {chromium} = require('playwright');
   assert.deepEqual(await options.evaluateAll(rows=>rows.map(row=>row.dataset.view)),['dashboard','goals']);
   await options.filter({hasText:'Goals'}).click();
   await page.getByRole('heading',{name:'Goals',exact:true}).waitFor();
-  await page.getByRole('button',{name:'Back to Training',exact:true}).click();
+  await switchTo('dashboard');
   await page.locator('[data-focused-training]').waitFor();
   assert.deepEqual(errors,[]);
   console.log('Passed Training title menu, primary replacement, optional Small widget, consent, three program limits, preview without enrollment and offline persistence.');

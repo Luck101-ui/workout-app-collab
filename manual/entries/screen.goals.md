@@ -7,7 +7,7 @@ location: "Goal Manager"
 ---
 # Goal Manager guide
 
-Open Goal Manager from Settings → In development → Goals Alpha or View all in the optional profile Goals widget. It has its own screen, outside the Training view switcher. Browse Active, Achieved and Archived goals, open a goal for its details, or choose Add a goal. Back returns to the profile or dashboard that opened it.
+Open the Training title menu and choose Goals, or open Goals from its widget in Dashboard or Profile. Tap New to add a goal. Browse Active, Achieved and Archived goals and open a goal for its details. Tap the Goals title to switch to another Training view.
 
 ## Directions and targets
 Choose Improve strength, Build muscle or Stay fit for an ongoing direction, or Create a custom target for a workout count, lift target or manual milestone. Edit, archive or restore your own goals. Joined group goals remain available here; social group views keep their existing goal sheets.

@@ -581,8 +581,6 @@
   "goals-list": "ui.card",
   "training-goal-shortcut": "ui.widget",
   "training-goal-row": "ui.card",
-  "goal-manager-header": "ui.analytics",
-  "goal-manager-heading": "ui.analytics",
   "goal-note": "ui.analytics",
   "goal-picker-actions": "ui.analytics",
   "goal-picker-list": "ui.analytics",
