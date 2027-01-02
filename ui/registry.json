@@ -581,7 +581,7 @@
         "tests/test_ask_axo_browser.cjs",
         "tests/test_context_help_retired_browser.cjs"
       ],
-      "contract": "Existing implementation is inventoried; migrate deliberately when modified."
+      "contract": "The setup welcome centers the title and tagline without a character portrait."
     },
     {
       "id": "ui.appearance",

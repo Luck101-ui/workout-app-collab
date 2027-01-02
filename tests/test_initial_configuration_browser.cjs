@@ -14,6 +14,8 @@ const baseline=await p.evaluate(()=>JSON.stringify({sessions:WorkoutStore.getSta
 await p.evaluate(()=>WorkoutSetupPreview.startAccount(null));console.log('Setup opened');
 const next=()=>p.locator('[data-action=onboarding-v2-next]').click(),field=(k,v)=>p.locator(`[data-setup-field="${k}"]${v?`[value="${v}"]`:''}`);
 await p.getByRole('heading',{name:'Welcome to Axo'}).waitFor();
+assert(await p.getByText('Smarter training at your fingertips.',{exact:true}).isVisible());
+assert.equal(await p.locator('[data-setup-step=welcome] .setup-axo-portrait, [data-setup-step=welcome] img').count(),0);
 assert.equal(await p.getByRole('button',{name:'Back',exact:true}).count(),0);
 await next();
 await p.locator('[data-setup-step=profile]').waitFor();

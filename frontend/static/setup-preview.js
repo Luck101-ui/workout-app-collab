@@ -170,7 +170,7 @@ function consentCard(d){
 function initialContent(m,key,r){
  const d=m.draft,D=window.WorkoutDashboard;
  if(d.quizOpen)return quizMarkup(d);
- if(key==='welcome')return face()+title('Welcome to Axo','Smarter training at your fingertips.');
+ if(key==='welcome')return title('Welcome to Axo','Smarter training at your fingertips.');
  if(key==='profile'){
   const account=window.WorkoutAccounts?.context?.account,consent=m.applySetup&&account&&account.kind!=='owner';
   return title('Your profile')+window.WorkoutUI.sizeControl(d.textSize,true)+field('name','Profile name',d.name,'maxlength="50" autocomplete="nickname"')+select('units','Measurement units',d.units,[['metric','Metric · kg / km'],['imperial','Imperial · lb / miles']])+(consent?consentCard(d):'');
