@@ -15823,6 +15823,36 @@
         "static/style.css"
       ]
     },
+    "setup-review-list": {
+      "definitions": [
+        "static/onboarding.css"
+      ],
+      "owner": "ui.help",
+      "references": [
+        "static/onboarding.css",
+        "static/setup-preview.js"
+      ]
+    },
+    "setup-review-options": {
+      "definitions": [
+        "static/onboarding.css"
+      ],
+      "owner": "ui.help",
+      "references": [
+        "static/onboarding.css",
+        "static/setup-preview.js"
+      ]
+    },
+    "setup-review-row": {
+      "definitions": [
+        "static/onboarding.css"
+      ],
+      "owner": "ui.help",
+      "references": [
+        "static/onboarding.css",
+        "static/setup-preview.js"
+      ]
+    },
     "setup-row-label": {
       "definitions": [
         "static/style.css"
@@ -15834,6 +15864,16 @@
       ]
     },
     "setup-stage": {
+      "definitions": [
+        "static/onboarding.css"
+      ],
+      "owner": "ui.help",
+      "references": [
+        "static/onboarding.css",
+        "static/setup-preview.js"
+      ]
+    },
+    "setup-stage-track": {
       "definitions": [
         "static/onboarding.css"
       ],
@@ -19818,7 +19858,7 @@
       ]
     },
     "ui.help": {
-      "classCount": 55,
+      "classCount": 59,
       "classes": [],
       "consumers": [
         "static/accounts.css",
@@ -19855,6 +19895,7 @@
       "status": "catalogued",
       "tests": [
         "tests/test_initial_configuration_browser.cjs",
+        "tests/test_import_sources_browser.cjs",
         "tests/test_settings_size_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
         "tests/test_axo_language.cjs",
@@ -20970,7 +21011,6 @@
       "static/groups.css",
       "static/library-browser.css",
       "static/needs-widgets.css",
-      "static/onboarding.css",
       "static/style.css"
     ],
     "--option-bg": [
@@ -21172,8 +21212,16 @@
     "--setup-card": [
       "static/onboarding.css"
     ],
+    "--setup-hidden-stages": [
+      "static/onboarding.css",
+      "static/setup-preview.js"
+    ],
     "--setup-scale": [
       "static/appearance.js",
+      "static/onboarding.css",
+      "static/setup-preview.js"
+    ],
+    "--setup-stages": [
       "static/onboarding.css",
       "static/setup-preview.js"
     ],
@@ -21189,6 +21237,9 @@
     "--social-section-index": [
       "static/groups-ui.js",
       "static/groups.css"
+    ],
+    "--stage-gap": [
+      "static/onboarding.css"
     ],
     "--surface": [
       "static/accounts.css",

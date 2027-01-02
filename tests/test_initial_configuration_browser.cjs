@@ -22,7 +22,26 @@ assert.equal(await p.getByLabel('Measurement units').count(),1);
 const accent=await p.evaluate(()=>WorkoutAppearance.defaults.accent);
 assert.equal(await p.locator('.onboarding-backdrop').evaluate(el=>getComputedStyle(el).getPropertyValue('--accent-fill').trim()),accent);
 assert.equal(await p.locator('.setup-footer .primary').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(50, 168, 255)');
-assert.equal(await p.getByText('More setup options',{exact:true}).count(),0);await field('name').fill('Avery');await next();await field('experience','experienced').check();await field('returning').check();await next();
+assert.equal(await p.getByText('More setup options',{exact:true}).count(),0);await field('name').fill('Avery');await next();assert.equal(await field('historyImport').inputValue(),'later');
+await p.emulateMedia({reducedMotion:'no-preference'});
+const slide=await p.evaluate(()=>{
+ const track=()=>document.querySelector('.setup-stage-track');
+ const first=()=>track().firstElementChild.getBoundingClientRect();
+ const x=first().x,width=first().width;
+ document.querySelector('[data-setup-field=experience][value=experienced]').click();
+ const anim=track().getAnimations()[0];
+ anim.pause();anim.currentTime=130;
+ const mid=first().x;
+ anim.finish();
+ const end=first().x;
+ return {x,mid,end,width,finalWidth:first().width};
+});
+assert(slide.x>slide.mid&&slide.mid>slide.end);
+assert.equal(slide.width,slide.finalWidth);
+await p.emulateMedia({reducedMotion:'reduce'});
+await field('returning').check();
+assert.equal(await field('returning').evaluate(el=>getComputedStyle(el,'::after').content),'none');
+await next();
 const layoutOptions=p.locator('.setup-layout-options label');
 for(const width of [320,390]){
  await p.setViewportSize({width,height:844});
@@ -32,7 +51,21 @@ for(const width of [320,390]){
 }
 const progress=p.getByRole('progressbar',{name:'Setup progress'});
 assert.equal(await progress.locator('i').count(),7);
-assert.equal(await progress.evaluate(el=>getComputedStyle(el).gap),'3px');
+assert.equal(await progress.locator('.setup-stage-track').evaluate(el=>getComputedStyle(el).gap),'3px');
+await p.emulateMedia({reducedMotion:'no-preference'});
+const reversal=await p.evaluate(()=>{
+ const track=()=>document.querySelector('.setup-stage-track');
+ const pos=()=>track().getBoundingClientRect().x;
+ document.querySelector('[data-setup-field=familiarity][value=simple]').click();
+ const shrink=track().getAnimations()[0];shrink.pause();shrink.currentTime=100;
+ const turning=pos();
+ document.querySelector('[data-setup-field=familiarity][value=detailed]').click();
+ const expand=track().getAnimations()[0];expand.pause();expand.currentTime=0;
+ const resume=pos();expand.finish();
+ return {turning,resume,end:pos()};
+});
+assert(Math.abs(reversal.turning-reversal.resume)<1&&reversal.end<reversal.resume);
+await p.emulateMedia({reducedMotion:'reduce'});
 const details=name=>p.locator('summary[aria-label="Details for '+name+'"]');
 const visiblePreview=p.locator('details[open] > .setup-layout-preview');
 assert.equal(await visiblePreview.count(),0);
@@ -68,7 +101,11 @@ const radioBox=await field('familiarity','detailed').boundingBox(),arrowBox=awai
 assert(arrowBox.x+arrowBox.width<=radioBox.x);
 await field('familiarity','some').check();
 await next();await field('selectedGoal','strength').check();await field('selectedGoal','hypertrophy').check();assert(await field('selectedGoal','health').isDisabled());await p.getByText('Optional muscle focus',{exact:true}).click();await field('muscleFocus','Glutes').check();await field('muscleFocus','Back').check();assert(await field('muscleFocus','Arms').isDisabled());await next();
-await field('structure','weekly').check();await field('starterRoute','beginner').check();assert(await p.getByText('Beginner training foundations',{exact:true}).isVisible());assert.equal(await field('starterId').count(),3);await field('starterRoute','own').check();await next();await p.getByText('Optional extras',{exact:true}).click();await field('trackFood').check();await p.locator('[data-setup-step=ready]').waitFor();console.log('Review reached');assert.equal(await field('support').inputValue(),'minimal');assert(await field('previewWidget','training-week').isChecked());assert(await field('previewWidget','macros').isChecked());
+await field('structure','weekly').check();await field('starterRoute','beginner').check();assert(await p.getByText('Beginner training foundations',{exact:true}).isVisible());assert.equal(await field('starterId').count(),3);await field('starterRoute','own').check();await next();await p.getByRole('heading',{name:'Ready to train?'}).waitFor();
+assert.equal(await p.locator('.setup-review-row:visible').count(),3);
+assert.equal(await p.locator('.setup-defaults summary').isVisible(),false);
+await p.screenshot({path:dir+'/ready-overview.png'});
+await p.getByText('Fine-tune setup',{exact:true}).click();await p.getByText('Optional extras',{exact:true}).click();await field('trackFood').check();await p.locator('[data-setup-step=ready]').waitFor();console.log('Review reached');assert.equal(await field('support').inputValue(),'minimal');assert(await field('previewWidget','training-week').isChecked());assert(await field('previewWidget','macros').isChecked());
 await p.getByText('Customise tools',{exact:true}).click();assert(await p.getByRole('switch',{name:'Perceived exertion (RPE)',exact:true}).isChecked());assert.equal(await p.getByRole('switch',{name:'Muscle Visualizer',exact:true}).isChecked(),false);await p.getByRole('switch',{name:'Perceived exertion (RPE)',exact:true}).uncheck();await p.getByText('Edit dashboard cards',{exact:true}).click();await field('previewWidget','muscle-volume-bars').click();assert.equal(await field('previewWidget','muscle-volume-bars').count(),0);
 for(const size of [{width:320,height:568},{width:844,height:390},{width:390,height:844}]){await p.setViewportSize(size);assert(await p.locator('.onboarding-preview').evaluate(e=>e.scrollWidth<=e.clientWidth+1));const rect=await p.locator('.setup-footer').boundingBox();assert(rect.y>=0&&rect.y+rect.height<=size.height+1);}
 await p.screenshot({path:dir+'/review.png',fullPage:true});await p.locator('[data-action=onboarding-v2-apply]').click();await p.waitForFunction(()=>!document.querySelector('.onboarding-preview'),{},{timeout:15000});console.log('Applied');
@@ -216,5 +253,34 @@ assert(await p.getByRole('alert').isVisible());
 await field('consent').check();
 await next();
 await p.locator('[data-setup-step=experience]').waitFor();
+await field('historyImport').selectOption('after');
+const importDraft=await p.evaluate(()=>JSON.parse(localStorage.getItem('workout.alpha.setup-draft')));
+await p.evaluate(saved=>WorkoutSetupPreview.startAccount(saved),importDraft);
+assert.equal(await field('historyImport').inputValue(),'after');
+await next();await field('familiarity','simple').check();await next();
+// Return to the disposable owner context before applying this synthetic draft.
+await p.evaluate(()=>{window.WorkoutAccounts={...WorkoutAccounts,context:{account:{kind:'owner'}}};});
+await p.getByRole('button',{name:'Skip plan & import',exact:true}).click();
+await p.getByRole('dialog',{name:'Import data',exact:true}).waitFor();
+await p.getByRole('button',{name:'Import from Strong',exact:true}).click();
+await p.getByRole('button',{name:'Choose Strong CSV',exact:true}).waitFor();
+await p.getByRole('button',{name:'Back to Import data',exact:true}).click();
+await p.getByRole('button',{name:'Back',exact:true}).click();
+assert.equal(await p.locator('.onboarding-preview').count(),0);
+// Closing a file review returns to the starter selected before the import.
+if(!native){
+ const pack=await p.evaluate(()=>WorkoutPresetCatalogue.packs.find(pack=>/^Beginner/i.test(pack.level)));
+ await p.evaluate(pack=>WorkoutSetupPreview.startAccount({stepKey:'ready',draft:{setupModel:3,
+  familiarity:'some',name:'Import review',historyImport:'after',structure:'weekly',starterRoute:'beginner',starterId:pack.id}}),pack);
+ await p.getByRole('button',{name:'Save & import history'}).click();
+ await p.getByRole('button',{name:'Import from Strong'}).click();
+ const csv='Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Reps,Distance,Seconds\n2026-12-01 10:00:00,Sample workout,1h,Bench Press,1,50,8,,';
+ await p.locator('[data-import-file]').setInputFiles({name:'example.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+ const dialog=p.getByRole('dialog',{name:'Strong import',exact:true});
+ await dialog.waitFor();
+ await dialog.locator('[role=status]').waitFor({state:'hidden'});
+ await dialog.getByRole('button',{name:'Close sheet',exact:true}).click();
+ await p.getByRole('dialog').getByRole('heading',{name:pack.name,exact:true}).first().waitFor();
+}
 assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,native,evidence:dir,checks:'welcome, consent dialog, saved and catalogue plans, skip, goals/focus caps, starters, tool override, removal, responsive geometry, apply, record preservation, offline, draft resume'}));
 }finally{clearTimeout(timeout);if(browser)await browser.close();server.kill();}})().catch(e=>{console.error(e);process.exitCode=1;});
