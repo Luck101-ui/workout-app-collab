@@ -1,10 +1,10 @@
 ---
 id: "action.groups-goal-workspace"
-title: "Open Goal Manager"
+title: "Open Goals"
 category: "Goals"
 help: true
-location: "Profile or Dashboard"
+location: "Training → Goals"
 ---
-# Open Goal Manager
+# Open Goals
 
-Open the full Goal Manager from a dashboard goal card, Settings → In development → Goals Alpha, or View all in the optional profile Goals widget. It lists personal goals and joined group goals. Opening it preserves your dashboard focus and layout; the manager remains available when dashboard goal tools are disabled.
+Choose Goals beneath Training. Add a goal or open an existing one to review progress. Make primary goal moves a personal goal to the top. Group goals, achieved goals and archived goals remain available. In Edit dashboard, add the small Goals widget for a shortcut. Use goals for program matching is optional. Review a suggested program before choosing whether to use it.

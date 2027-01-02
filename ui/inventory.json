@@ -5648,6 +5648,7 @@
         "static/exercise-analytics.js",
         "static/exercise-identity.js",
         "static/focus-widgets.js",
+        "static/groups-ui.js",
         "static/library-browser.css",
         "static/library-browser.js",
         "static/style.css"
@@ -6876,13 +6877,22 @@
         "static/widget-editor.js"
       ]
     },
+    "goals-list": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.card",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
     "goals-storage-note": {
       "definitions": [
         "static/groups.css"
       ],
       "owner": "ui.analytics",
       "references": [
-        "static/groups-ui.js",
         "static/groups.css"
       ]
     },
@@ -15110,12 +15120,14 @@
     },
     "settings-choice": {
       "definitions": [
+        "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.field",
       "references": [
         "static/app.js",
         "static/groups-ui.js",
+        "static/groups.css",
         "static/style.css"
       ]
     },
@@ -17318,6 +17330,36 @@
       "references": [
         "static/groups.css",
         "static/sharing.js"
+      ]
+    },
+    "training-goal-row": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.card",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "training-goal-shortcut": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.widget",
+      "references": [
+        "static/groups-ui.js",
+        "static/groups.css"
+      ]
+    },
+    "training-goal-switch": {
+      "definitions": [
+        "static/groups.css"
+      ],
+      "owner": "ui.card",
+      "references": [
+        "static/app.js",
+        "static/groups.css"
       ]
     },
     "training-header": {
@@ -19661,7 +19703,7 @@
       ]
     },
     "ui.card": {
-      "classCount": 101,
+      "classCount": 104,
       "classes": [
         "template-card",
         "ask-card",
@@ -19718,6 +19760,8 @@
       "id": "ui.card",
       "name": "Cards and lists",
       "sources": [
+        "static/groups-ui.js",
+        "static/groups.css",
         "static/style.css",
         "static/themes.css",
         "static/ask-axo.js",
@@ -19728,6 +19772,7 @@
       ],
       "status": "catalogued",
       "tests": [
+        "tests/test_training_goals_browser.cjs",
         "tests/test_exercise_library_layout_browser.cjs",
         "tests/test_history_preview_browser.cjs",
         "tests/test_ask_axo_browser.cjs",
@@ -20592,7 +20637,7 @@
       ]
     },
     "ui.widget": {
-      "classCount": 174,
+      "classCount": 175,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",
@@ -20607,6 +20652,8 @@
         "static/focus-widgets.js",
         "static/friend-profile.css",
         "static/gestures.js",
+        "static/groups-ui.js",
+        "static/groups.css",
         "static/index.html",
         "static/library-browser.css",
         "static/motion.css",

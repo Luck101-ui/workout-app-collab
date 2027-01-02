@@ -50,6 +50,9 @@ function preview(w,scope,size=D().widgetSize(w.id)){
  }else if(w.id==='macros'){
   graphic='<strong class="widget-sample-value">1,640 kcal</strong><small>Today · Manual</small><div class="dashboard-preview-totals"><span>Protein<b>110 g</b></span><span>Carbs<b>165 g</b></span><span>Fats<b>60 g</b></span></div>';
   description='Small macros widget: energy in kcal or kJ first, followed by Protein, Carbs and Fats labels with gram values below.';
+ }else if(w.id==='training-goals'){
+  graphic=miniTitle('Goals','')+miniRow('Bench press 80 kg','3 active goals');
+  description='Small Goals widget showing a primary goal and the number of active goals.';
  }else if(w.id==='training-week'){
   graphic=miniTitle('Training week')+`<div class="widget-sample-days">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<span>${d}<i>${[0,2,4].includes(i)?'●':'–'}</i></span>`).join('')}</div>`;
   description='Compact seven-day plan. Tap a day in the app to open its workout.';

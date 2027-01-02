@@ -787,3 +787,18 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 [data-friend-qr] { display:block; width:100%; height: auto; border-radius: .75rem; background: white; }
 [data-friend-camera] { display: block; width: 100%; aspect-ratio: 1.3; object-fit: cover; border-radius: 1rem; background: #151617; }
 [data-friend-pass] .sheet-note { margin: 0; }
+
+/* Training destinations and their small dashboard shortcut share the goal records. */
+.training-goal-switch{margin:0 0 12px}
+.training-goal-shortcut,.training-goal-row{width:100%;text-align:start;color:var(--text);overflow-wrap:anywhere}
+.training-goal-shortcut{display:grid;align-content:center;gap:4px;height:100%;border:0;background:transparent}
+.training-goal-shortcut small,.training-goal-shortcut span,.training-goal-row small{font-size:.85rem;color:var(--muted)}
+.training-goal-shortcut strong{font-size:1.1rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.training-goal-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+.training-goal-row span{min-width:0;display:grid;gap:3px}
+.training-goal-row svg{flex:none;width:16px;color:var(--muted)}
+.goals-list section:first-child:has(.training-goal-row) h3{color:var(--accent)}
+.goals-list section h3,.goals-workspace>h3{margin:14px 0 6px;font-size:.9rem}
+.goals-list section:first-child .training-goal-row strong{font-size:1.1rem}
+.goals-workspace .settings-choice{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.goals-workspace .settings-choice select{min-width:0;max-width:60%}

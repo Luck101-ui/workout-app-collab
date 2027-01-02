@@ -72,6 +72,8 @@ function onlineView(){
  // Keep personal goals usable in both modes. Do not send them to other users.
  const goals=state.goals.filter(g=>!g.groupId);
  const ids=new Set(goals.map(g=>g.id));
+ social.goalLimits=state.goalLimits;
+ social.goalMatching=state.goalMatching===true;
  social.goals.push(...goals.map(g=>({...g,authorId:social.actorId})));
  social.participations.push(...state.participations.filter(p=>ids.has(p.goalId)).map(p=>({...p,userId:social.actorId})));
  return social;
@@ -158,6 +160,7 @@ async function command(name,args={},rows=[]){
    s.pendingAudiences.push({scope,id:crypto.randomUUID(),args:clone(args)});
   });
  }
+ if(['goal-primary','goal-matching','goal-limit'].includes(name))return transaction(s=>D.apply(s,name,args,rows));
  if(name.startsWith('goal-') && (args.id?state.goals.some(g=>g.id===args.id&&!g.groupId):!args.groupId))
   return transaction(s=>D.apply(s,name,args,rows));
  if(name==='presence-contact')return;
@@ -174,6 +177,7 @@ async function command(name,args={},rows=[]){
 function restore(value){
  const next=D.validateBackup(value);
  delete next.pendingAudiences;
+ next.goalMatching=false;
  return transaction(s=>{
   const pending=s.pendingAudiences;
   for(const k of Object.keys(s))delete s[k];

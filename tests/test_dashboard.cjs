@@ -31,14 +31,14 @@ assert.equal(JSON.stringify(libraryPrefs),libraryBefore);
 assert.deepEqual(copy(D.libraryPreferences({analytics:'false',anatomy:0,programming:true,unknown:false})),{adaptiveTemplates:true,coreGoals:true,templates:true,coreAnalytics:true,analytics:false,programming:true,anatomy:true});
 console.log('PASS independent library defaults/filtering, malformed settings, hidden template offers and retained renderer availability.');
 
-assert.deepEqual(copy(D.catalogue('workout').map(m=>m.id)),['exercise-watchlist','conditioning','body-measurements','effort-profile','macros','training-week','start-workout','start-workout-pill','template-chooser']);
+assert.deepEqual(copy(D.catalogue('workout').map(m=>m.id)),['exercise-watchlist','conditioning','body-measurements','effort-profile','macros','training-goals','training-week','start-workout','start-workout-pill','template-chooser']);
 const oldLayout={version:1,modules:['weekly-review','start-workout','recent-history','template-chooser'],activePresetId:'main',presets:[{id:'main',name:'Main',modules:['weekly-review','start-workout','recent-history','template-chooser']},{id:'other',name:'Other',modules:['recent-history','core-overview','weekly-review']}],widgetSettings:{basic:{days:90}}};
 const oldBefore=JSON.stringify(oldLayout),cleaned=D.presets(oldLayout);
 assert.deepEqual(copy(cleaned.modules),['start-workout','template-chooser']);assert.deepEqual(copy(cleaned.presets[1].modules),['core-overview']);assert.equal(cleaned.widgetSettings.basic.days,90);assert.equal(JSON.stringify(oldLayout),oldBefore);
 assert(D.starters.every(s=>!s.modules.some(id=>['weekly-review','recent-history'].includes(id))));
 console.log('PASS retired dashboard widgets excluded from library, defaults and every preset without mutating source settings.');
 
-assert.deepEqual(copy(D.modules.filter(m=>m.size==='small').map(m=>m.id)),['macros','training-week','start-workout','core-overview']);
+assert.deepEqual(copy(D.modules.filter(m=>m.size==='small').map(m=>m.id)),['macros','training-goals','training-week','start-workout','core-overview']);
 assert(D.modules.filter(m=>m.placement!=='header').every(m=>['small','medium','large'].includes(m.size)));
 const sized=D.dashboardUnits({modules:['training-week','muscle-volume-bars','lift-progression'],mergedWidgets:[{id:'merge-size',widgets:['muscle-volume-bars','lift-progression'],emphasis:'equal'}]});
 assert.deepEqual(copy(sized.map(m=>m.size)),['small','large','large']);
