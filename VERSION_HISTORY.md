@@ -1184,3 +1184,9 @@ Core, worker and manual use `20270102-axo-harness-actions-8` with optional viewe
 Axo can ask for the training focus, retain the requested days and build an editable weekly plan, session or reusable template from the existing program library. Weekly plans save with exercise snapshots. A template offers independent Save and Start workout actions. Sent messages use a deeper blue with white text.
 
 Core, worker and manual use `20270102-axo-guided-drafts-2` with optional viewer `20261230-retire-context-viewer-1`. The existing exercise, template, session and weekly plan contracts remain compatible with web schema 8 and native schema 6. Disposable coverage includes clarification across reload, explicit prescriptions, independent saving and starting, optional program downloads, offline startup, bubble colors and an upgrade from v464 with a queued edit. The owner operations guide records web publication and backup verification. Physical iPhone acceptance is pending.
+
+## v466 · 2 January 2027 · Live activity text in Axo
+
+Axo shows Thinking… while waiting for a Pro reply, and names local work such as matching a request, searching the app guide or loading a program. A transient status follows the current conversation and clears when its result appears. The web chat client also understands explicit web-search start and finish events. The current private provider has no web-search tool configured.
+
+Core, worker and manual use `20270102-axo-activity-line-2`; optional viewer `20261230-retire-context-viewer-1`. Existing chats, APIs, web schema 8 and native schema 6 remain compatible. Disposable browser coverage exercises real local program loading, streamed reply handoff, synthetic tool events, reduced motion and offline upgrade from v465. The owner operations guide records publication and backup verification. Physical iPhone acceptance is pending.

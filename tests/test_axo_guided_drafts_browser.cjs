@@ -25,10 +25,26 @@ const {spawn}=require('node:child_process'),{once}=require('node:events'),{chrom
    assert.deepEqual(colors,['rgb(36, 92, 148)','rgb(255, 255, 255)']);
   }
   await p.reload();await p.waitForFunction(()=>WorkoutStore.getState().initialized);await axo();
+  // Hold the real download at its boundary so the live status is observable.
+  await p.evaluate(()=>{
+   const library=WorkoutSplitLibrary,download=library.download;
+   library.download=async(...args)=>{
+    library.download=download;
+    await new Promise(resolve=>{window.releaseDownload=resolve;});
+    return download(...args);
+   };
+  });
   await ask('My bench press, please.');
+  const status=p.locator('[data-local-activity]');
+  await status.getByText('Loading the Bench press specialization program…',{exact:true}).waitFor();
+  assert.equal(await status.getAttribute('role'),'status');
+  assert(!await p.evaluate(()=>localStorage.getItem('workout.askAxo.v1').includes('Loading the Bench press')));
+  await p.evaluate(()=>releaseDownload());
+
   await card.getByRole('button',{name:'Save',exact:true}).waitFor();
   assert.equal(await p.evaluate(()=>WorkoutStore.getState().weekly_plans.length),0);
   assert.match(await card.innerText(),/Bench heavy/);
+  assert.equal(await status.count(),0);
   await card.locator('[data-day="3"]').click();
   assert.equal(await card.getByLabel('Workout for Thursday').locator('option:checked').innerText(),'Bench volume');
   await card.getByRole('button',{name:'Save',exact:true}).click();await card.getByRole('button',{name:'View plan'}).waitFor();await sync();

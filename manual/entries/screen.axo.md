@@ -98,3 +98,5 @@ Ask “Did I do Wednesday’s workout?” to compare the scheduled day with its 
 Ask “Start a 90-second rest timer” or “Add 30 seconds” to use the workout timer. Pause, resume or cancel it from chat or the workout. The on-device router uses the meaning of the request and can ask which exercise, goal, day or duration you meant. The optional language model helps recognize additional phrasing when available.
 
 Ask Axo to make a plan, a single session or a reusable template. When the focus is unclear, answer its question in chat or tap a focus. State your training days if you have a preference. Review the exercise and set previews. Save adds a weekly plan or template to the library. Use this plan activates a saved week. Start workout opens the logger directly from either a session or a template preview. You can start a template before saving it. General fitness uses the included starter collection. Other program collections may need a first download.
+
+While a reply is pending, Axo shows **Thinking…**. A local guide search or program load shows its own activity. The line clears as the reply or card appears.

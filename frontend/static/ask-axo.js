@@ -29,7 +29,7 @@
   const permissions={ask:'Ask each time',never:'Never share',allow:'Allow relevant data'};
   let mode='simple', permission='ask';
   const preview=()=>mode!=='simple';
-  let pendingChat=null;
+  let pendingChat=null,localActivity=null;
   const chatEnabled=()=>mode==='pro'&&!window.WorkoutNative&&window.WorkoutAccounts?.context?.account?.kind==='owner';
   const planFollowUp=()=>{
     const last=current?.messages?.at(-1);
@@ -68,6 +68,46 @@
     const note=footer.querySelector('[data-pro-preview]');
     if(note)note.textContent=previewNote();
     footer.querySelector('[data-kind=send]').disabled=sendBlocked()||!draft().trim();
+  }
+  function syncLocalActivity(){
+    const section=live()?.querySelector('.ask-thread');
+    if(!section)return;
+    const job=localActivity;
+    let line=section.querySelector('[data-local-activity]');
+    if(!job||job.thread!==current||job.mode!==mode||job.turn!==searchTurn){
+      line?.remove();return;
+    }
+    rememberPosition();
+    if(!line){
+      line=document.createElement('p');
+      line.dataset.localActivity='';line.dataset.axoActivity='';
+      line.setAttribute('role','status');line.setAttribute('aria-atomic','true');
+      section.append(line);
+    }
+    if(line.textContent!==job.label)line.textContent=job.label;
+    if(followLatest)positionTranscript();
+  }
+  async function withActivity(label,run){
+    const job={thread:current,mode,turn:searchTurn,label};
+    localActivity=job;syncLocalActivity();
+    try{return await run(next=>{
+      if(localActivity===job){job.label=next;syncLocalActivity();}
+    });}
+    finally{if(localActivity===job){localActivity=null;syncLocalActivity();}}
+  }
+  function providerActivity(chat){
+    return chat.webSearching?'Searching the web…':chat.received?'':'Thinking…';
+  }
+  function updateProviderActivity(chat){
+    if(current!==chat.thread||pendingChat!==chat)return;
+    const line=live()?.querySelector('[data-provider-activity]');
+    if(!line)return;
+    const label=providerActivity(chat);
+    if(line.textContent===label&&line.hidden===!label)return;
+    rememberPosition();
+    line.textContent=label;
+    line.hidden=!label;
+    if(followLatest)positionTranscript();
   }
   function previewIntent(){
     clearTimeout(previewTimer);
@@ -224,8 +264,9 @@
       const transcript=messages.map((message,index)=>message.role==='user'?user(message.content):
         (message.content?'<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>':'')+(message.card?.kind==='draft-question'?window.WorkoutAxoDrafts.render(message.card,host.esc,index===messages.length-1):message.card?(message.card.kind==='assistant-action'?window.WorkoutAxoActions:window.WorkoutAxoTraining).render(message.card,host.training,host.esc):'')).join('');
       if(!pending)return transcript;
-      return transcript+user(pending.text)+'<p data-live-reply aria-live="off">'+
-        (pending.visible?host.esc(pending.visible):'<span data-reply-line role="status" aria-label="Waiting for reply"></span>')+'</p>';
+      const label=providerActivity(pending);
+      return transcript+user(pending.text)+'<p data-live-reply aria-live="off">'+host.esc(pending.visible)+'</p>'+
+        '<p data-axo-activity data-provider-activity role="status" aria-atomic="true" '+(label?'':'hidden')+'>'+label+'</p>';
     }
     if(preview()&&(!current||current.topic==='draft'))return `<div class="ask-welcome">${axoFace}<h2>Axo Pro</h2><p>Ask about training or using the app.</p></div>`;
     if(!current||current.topic==='draft')return `<div class="ask-welcome">${axoFace}<h2>Help Search</h2><p>Find instructions and explanations in the app guide.</p>${more?'':questionList()}</div>`;
@@ -257,7 +298,6 @@
       ${more?questionList(true):''}
       <div class="ask-completions" aria-live="polite">${draft()&&!more&&!preview()?completions(draft()):''}</div>
       <small role="status" data-voice-status></small>
-      <small role="status" data-guide-status></small>
       ${!current||current.topic==='draft'?window.WorkoutSubscriptions.feature('axo'):''}
       <div class="ask-composer">
         <textarea rows="1" maxlength="600" enterkeyhint="${preview()?'send':'search'}" aria-label="${preview()?'Ask Axo':'Search the app guide'}" data-focus="axo-input" placeholder="${placeholder()}">${host.esc(draft())}</textarea>
@@ -323,6 +363,7 @@
     const screen=live();
     trackTranscript(screen?.querySelector('.ask-thread'));
     if(!screen)return;
+    syncLocalActivity();
     if(current?.topic==='guide' && !screen.dataset.guideChecked){screen.dataset.guideChecked='1';guide.refresh();}
     resize(screen.querySelector('textarea'));
     previewIntent();
@@ -337,7 +378,7 @@
     const el=event.target;
     if(!el.matches?.('.ask-composer textarea'))return;
     searchTurn++;
-    el.closest('.ask-footer').querySelector('[data-guide-status]').textContent='';
+    syncLocalActivity();
     const footer=el.closest('.ask-footer');
     if(sendingHere())pendingChat.edited=true;
     if(current)current.draft=el.value;else blankDraft=el.value;
@@ -375,6 +416,7 @@
     const log=section.querySelector('[data-guide-log]');
     if(kind==='guideNext' && log)guide.append(log,current);
     else if(!controlsOnly||!current||current.topic==='draft')section.innerHTML=conversation();
+    syncLocalActivity();
     const previous=old.querySelector('.ask-footer');
     const box=previous.querySelector('.ask-composer');
     const area=box.querySelector('textarea');
@@ -447,6 +489,7 @@
   // tokens never holds up receipt or storage of the confirmed answer.
   function revealReply(chat, text){
     chat.received=text;
+    updateProviderActivity(chat);
     if(chat.reveal)return chat.reveal;
     chat.reveal=Promise.resolve().then(async()=>{
       while(pendingChat===chat && chat.visible!==chat.received){
@@ -485,6 +528,9 @@
           if(!line.startsWith('data:'))continue;
           const event=JSON.parse(line.slice(5));
           if(event.error)throw Error(event.error);
+          if(event.activity==='web_search'&&['started','finished'].includes(event.state)){
+            chat.webSearching=event.state==='started';updateProviderActivity(chat);
+          }
           if(typeof event.reply==='string')return event.reply;
           if(event.delta && typeof event.delta==='string')revealReply(chat,chat.received+event.delta);
         }
@@ -522,7 +568,7 @@
       if(history.includes(thread)){
         thread.messages.push(question,{role:'assistant',content:answer});
         if(!chat.edited)thread.draft='';
-        chat.confirmed=true;
+        chat.confirmed=true;chat.webSearching=false;
         persist();
         await revealReply(chat,answer);
       }
@@ -537,7 +583,16 @@
     const last=current.messages.at(-1)?.card;
     const week=last?.kind==='week-view'?last:last?.weekViewId?current.messages.find(m=>m.card?.id===last.weekViewId)?.card:null;
     let card=null;
-    if(kind==='assistant-action')card=window.WorkoutAxoActions.create(request.tool,text,host.training,last);
+    if(kind==='assistant-action'){
+      const labels={active:'Checking your active workout…',adherence:'Comparing your plan and workout log…',
+        history:'Looking up your exercise history…','history-before':'Looking up your earlier session…',
+        goals:'Checking your goal progress…',find:'Looking through your library…',timer:'Checking your rest timer…'};
+      card=await withActivity(labels[request.tool]||'Checking your request…',()=>window.WorkoutAxoActions.create(request.tool,text,host.training,last));
+    }
+    else if(['week-view','schedule','today'].includes(kind)&&!request.snapshot){
+      const label=kind==='week-view'?'Reading your weekly plan…':'Checking your training schedule…';
+      card=await withActivity(label,()=>window.WorkoutAxoTraining.create(kind,request.lookup||text,host.training,week));
+    }
     else if(request.snapshot)card={...request.snapshot,id:crypto.randomUUID()};
     else if(!['calendar','which-date','confirm-week'].includes(kind))card=window.WorkoutAxoTraining.create(kind,request.lookup||text,host.training,week);
     let draftMessage;
@@ -546,7 +601,7 @@
       const ticket={thread:current,mode,turn:searchTurn},original=draft();
       interpreting=ticket;refreshSend();
       let generated;
-      try{generated=await window.WorkoutAxoDrafts.generate(kind,text,request.continueDraft?last:null,host.training);}
+      try{generated=await withActivity('Preparing your draft…',report=>window.WorkoutAxoDrafts.generate(kind,text,request.continueDraft?last:null,host.training,report));}
       finally{if(interpreting===ticket)interpreting=null;refreshSend();}
       if(current!==ticket.thread||mode!==ticket.mode||searchTurn!==ticket.turn||draft()!==original||!live())return;
       if(!generated.manual){card=generated.card||null;draftMessage=generated.message||'';}
@@ -595,7 +650,7 @@
       const ticket={thread:current,mode,turn:searchTurn};
       interpreting=ticket;refreshSend();
       let tool;
-      try{tool=await predict(text);}
+      try{tool=await withActivity('Matching your request to a training action…',()=>predict(text));}
       finally{if(interpreting===ticket)interpreting=null;refreshSend();}
       if(current!==ticket.thread||mode!==ticket.mode||searchTurn!==ticket.turn||draft().trim()!==text||!live())return;
       if(tool)return tool==='week-view'?trainingTurn(tool,text):trainingTurn('assistant-action',text,{tool});
@@ -618,13 +673,7 @@
     }
     if(!['referral','home','branch','start','tour'].includes(node?.page)){
       const turn=searchTurn, thread=current, area=live()?.querySelector('.ask-composer textarea');
-      const status=live()?.querySelector('[data-guide-status]');
-      if(status)status.textContent='Searching the guide on this device…';
-      try {
-        node=await guide.search(text,activeNode,node);
-      } finally {
-        if(turn===searchTurn && status)status.textContent='';
-      }
+      node=await withActivity('Searching the app guide…',()=>guide.search(text,activeNode,node));
       if(turn!==searchTurn||thread!==current||!area?.isConnected)return;
     }
     if(current)current.draft='';else blankDraft='';
@@ -727,8 +776,7 @@
     if(kind==='voice')return window.WorkoutAxoDictation.tap();
     window.WorkoutAxoDictation.cancel();
     searchTurn++;
-    const status=live()?.querySelector('[data-guide-status]');
-    if(status)status.textContent='';
+    syncLocalActivity();
     if(kind==='mode'||kind==='model'||kind==='privacy')return openPicker(kind);
     if(kind==='suggest-draft'&&preview()){
       const area=live().querySelector('.ask-composer textarea');

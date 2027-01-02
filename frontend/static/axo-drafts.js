@@ -71,12 +71,16 @@
   }
   return {draft,pack};
  }
- async function generate(kind,text,last,host){
+ async function generate(kind,text,last,host,report=()=>{}){
   const request=blueprint(kind,text,last);
   if(!request.pack)return request;
   const {draft,pack}=request;
   try{
-   if(!library().isReady(pack.id))await library().download(pack.id);
+   if(!library().isReady(pack.id)){
+    report('Loading the '+pack.name+' program…');
+    await library().download(pack.id);
+   }
+   report('Preparing your '+({week:'weekly plan',template:'template',workout:'session'}[kind])+'…');
    const plan=library().preview(pack.id,host.data());
    const rawDays=draft.days||[],count=kind==='week'?rawDays.length||draft.count||plan.slots.length:1;
    const matching=draft.emphasis?plan.slots.filter(s=>(s.template.name+' '+s.template.exercises.map(e=>e.name).join(' ')).toLowerCase().includes(draft.emphasis)): [];

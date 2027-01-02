@@ -382,12 +382,8 @@ html[data-appearance-theme=typewriter] .ask-footer > [data-plan=axo] strong {col
 [data-guide-log] [hidden],.ask-thread [hidden] {display:none!important}
 
 [data-live-reply]{white-space:pre-wrap;min-height:1.48em}
-[data-reply-line]{display:inline-block;vertical-align:middle;width:3.5rem;height:3px;border-radius:2px;background:var(--muted)}
-@media (prefers-reduced-motion:no-preference){
-  html:not([data-reduced-motion=true]) [data-reply-line]{animation:axo-reply-pulse 1.2s ease-in-out infinite alternate}
-}
-@keyframes axo-reply-pulse{from{opacity:.35}to{opacity:.85}}
-.ask-footer [data-guide-status]:empty{display:none}
+[data-live-reply]:empty {display:none}
+.ask-thread [data-axo-activity] {color:var(--muted);font-size:.94rem;line-height:1.48}
 
 .ask-footer [data-voice-status]:empty{display:none}
 .ask-composer [data-kind=voice][aria-pressed=true]{color:var(--blue);background:var(--blue-soft)}
