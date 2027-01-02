@@ -348,5 +348,5 @@
   }else await host.save(week?'weekly_plan':'template',entity);
   card.accepted=true;
  }
- window.WorkoutAxoTraining={intent,weekFollowUp,create,render,action};
+ window.WorkoutAxoTraining={intent,weekFollowUp,isWeekQuery:text=>!!weeklyPlanQuery(requestWords(text)),create,render,action};
 })();

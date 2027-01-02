@@ -91,6 +91,8 @@ Use “How many days between 4 January and 8 January?” for calendar days, or �
 
 ## Ask about your training
 
+Ask “What’s my max bench?” to check Exercise Records. Choose the exercise when several variations match. For weighted lifts, Axo shows the heaviest logged working set and its date, plus the estimated one-rep max when available. Tap Open workout to inspect the source. On an older text reply, Check exercise records or Check current plan runs a fresh lookup on this device.
+
 Ask “What did I bench last time?” for logged sets. If several exercises match, choose one. “And the time before that?” opens its previous logged workout. “Where was I?” shows your current workout, remaining sets and Resume workout. In a partner workout these are your own sets.
 
 Ask “Did I do Wednesday’s workout?” to compare the scheduled day with its linked workout, including a session completed later. Ask “Find my Push A template” to open a saved item, or “How close am I to my goal?” for the recorded measure and target.

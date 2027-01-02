@@ -28,6 +28,9 @@ const {chromium}=require('playwright');
     const t=day+'T04:00:00Z';
     await store.save('session',{id:'qa-'+day,name:'Earlier workout',status:'completed',started_at:t,ended_at:day+'T05:00:00Z',exercises:[ex(e,'lift',load,8,t)]});
    }
+   const date='2026-12-20T04:00:00Z',older=ex(bench,'older',64,2,date);
+   older.sets.push({...older.sets[0],id:'heavy-warmup',type:'warmup',weight:90});
+   await store.save('session',{id:'qa-older-best',name:'Earlier strength day',status:'completed',started_at:date,ended_at:'2026-12-20T05:00:00Z',exercises:[older]});
    const thursday='2027-01-07T03:00:00Z';
    const completed=WorkoutPlanner.buildWeeklySession(store.getState(),week,'wed',{now:thursday,date:'2027-01-07'});
    await store.save('session',{...completed,status:'completed',ended_at:'2027-01-07T04:00:00Z',exercises:[ex(bench,'last',55,8,thursday)]});
@@ -47,6 +50,21 @@ const {chromium}=require('playwright');
   let card=await ask('What did I bench last time?');await card.getByText('Which exercise did you mean?').waitFor();
   await card.getByRole('button',{name:/barbell/i}).click();await card.getByText(/55 kg × 8/).waitFor();
   card=await ask('And the time before that?');await card.getByText(/50 kg × 8/).waitFor();
+  for(const question of ['What’s my max bench','What is my max vench']){
+   card=await ask(question);await card.getByText('Which exercise did you mean?').waitFor();
+   if(question.includes('vench')){
+    card=await ask('dumbbell');await card.getByText(/Heaviest logged set · 20 kg × 8/).waitFor();
+   }else{
+    await card.getByRole('button',{name:/barbell/i}).click();
+    await card.getByText(/Heaviest logged set · 64 kg × 2/).waitFor();
+    assert.match(await card.innerText(),/Estimated 1RM · 69[.,]67 kg from 55 kg × 8/);
+   }
+  }
+  card=await ask('What is my max goblet squat?');
+  if(await card.getByText('Which exercise did you mean?').isVisible())await card.getByRole('button',{name:/goblet squat/i}).first().click();
+  assert.match(await card.innerText(),/No qualifying working sets/);
+  for(const text of ['What is a 1RM?','How can I improve my bench max?','What is my max heart rate?','What is the world record for bench?'])
+   assert.equal(await page.evaluate(q=>WorkoutAxoIntents.direct(q),text),null,text);
   card=await ask('Did I do my Wednesday upper body workout?');assert.match(await card.innerText(),/Completed Thu/);
   card=await ask('How close am I to my bench goal?');assert.match(await card.innerText(),/55 \/ 70 kg/);
   card=await ask('Find my bench goal');const goal=card.getByRole('button',{name:'Bench target'});
@@ -87,9 +105,16 @@ const {chromium}=require('playwright');
   ])assert.equal(await page.evaluate(q=>WorkoutAxoIntents.semantic(q),query),expected,query);
   await page.locator('.ask-composer [data-kind=mode]').click();
   await page.getByRole('dialog').getByRole('button',{name:/^Axo Pro/}).click();
+  await page.evaluate(()=>Object.defineProperty(WorkoutAccounts,'context',{value:{account:{kind:'owner'}}}));
+  await ask('What is this weeks training plan');await cards.last().locator('[data-day="4"]').waitFor();
+  card=await ask('What’s my max bench');await card.getByRole('button',{name:/barbell/i}).click();
+  assert.match(await card.innerText(),/Heaviest logged set · 64 kg × 2/);
+  card=await ask('What is my max vench');await card.getByRole('button',{name:/dumbbell/i}).click();
+  assert.match(await card.innerText(),/Heaviest logged set · 20 kg × 8/);
   await ctx.setOffline(true);
   card=await ask('What did I bench last time?');await card.getByText(/55 kg × 8/).waitFor();
+  card=await ask('What is my barbell bench press PR?');await card.getByText(/Heaviest logged set · 64 kg × 2/).waitFor();
   assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);
-  console.log('Passed six local tools, semantic paraphrase, identity clarification, dated catch-up, active sets, saved navigation, shared timer, reload and offline history.');
+  console.log('Passed all three screenshot prompts in Pro, personal records and estimates from separate source workouts, typed and tapped exercise selection, empty records, offline lookups and the existing six local tools.');
  }finally{await browser?.close();server.kill();fs.rmSync(tmp,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1;});

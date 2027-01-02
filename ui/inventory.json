@@ -17633,6 +17633,7 @@
         "static/anatomy/metrics.js",
         "static/anatomy/viewer.js",
         "static/app.js",
+        "static/axo-actions.js",
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/classification.js",

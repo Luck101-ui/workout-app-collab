@@ -174,6 +174,8 @@ const {chromium}=require('playwright');
   await page.evaluate(()=>{
    const key='workout.askAxo.v1',saved=JSON.parse(localStorage.getItem(key));
    const thread={topic:'chat',id:'legacy-week',time:Date.now(),messages:[
+    {role:'user',content:'What is my max vench'},
+    {role:'assistant',content:'Share a recent bench set.'},
     {role:'user',content:'Whats next weeks workout schedule?'},
     {role:'assistant',content:'Share your training plan.'},
     {role:'user',content:"What's it look like?"},
@@ -185,6 +187,17 @@ const {chromium}=require('playwright');
   await page.reload();await page.waitForFunction(()=>WorkoutStore.getState().initialized);
   await page.locator('[data-tab=axo]').click();
   await (await askForCard(pronoun)).getByText('Dated Monday workout').waitFor();
+  const savedDraft='Keep this unsent draft';
+  await page.locator('.ask-composer textarea').fill(savedDraft);
+  await page.getByRole('button',{name:'Check current plan'}).click();
+  await card.getByText('Dated Monday workout').waitFor();
+  assert.equal(await page.locator('.ask-composer textarea').inputValue(),savedDraft);
+  assert.equal(await page.getByRole('button',{name:'Check current plan'}).count(),0);
+  assert.equal(await page.getByText('Share your training plan.',{exact:true}).count(),1);
+  await page.getByRole('button',{name:'Check exercise records'}).click();
+  assert.equal(await page.getByRole('button',{name:'Check exercise records'}).count(),0);
+  assert.equal(await page.locator('.ask-composer textarea').inputValue(),savedDraft);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('workout.askAxo.v1')).threads[0].messages.at(-1).card.tool),'records');
   assert.equal(requests.length,2);
   assert.deepEqual(await counts(),before);
   assert.deepEqual(errors,[]);

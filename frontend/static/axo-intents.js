@@ -3,6 +3,7 @@
  'use strict';
  const examples={
   history:['What did I bench last time?','Show the weight and repetitions from my previous lift','Remind me what I got on squats before','Pull up my last numbers for deadlift'],
+  records:['What is my bench press max?','What is my personal best for squats?','What is the heaviest deadlift I have logged?','Show my estimated one rep max on bench press'],
   active:['Where was I in my workout?','How many sets do I still have to go?','Pick up where I left off in this session','What have I got left to finish at the gym?'],
   adherence:['Did I do my Wednesday upper body workout?','Did I actually finish the workout I had planned?','Check whether my scheduled session got logged','Did I make up the training day I missed?'],
   find:['Find my saved Push A template','Pull up the lower body routine from my library','Take me to my goals page','Open the weekly plan I saved called Foundation'],
@@ -14,7 +15,7 @@
  // The same versioned script is loaded as a worker only for unresolved questions.
  if(typeof document==='undefined'&&typeof self!=='undefined'&&typeof self.postMessage==='function'){
   let encoder,reference;
-  self.onmessage=async({data:{id,text}})=>{
+  self.onmessage=async({data:{id,text,allowRecords}})=>{
    try{
     encoder||=import('/axo-search/minilm-v1/encoder.js');
     const {encode}=await encoder,labels=Object.keys(examples);
@@ -32,7 +33,7 @@
       score=Math.max(score,similarity);
      }
      return {tool:labels[i],score};
-    }).sort((a,b)=>b.score-a.score);
+    }).filter(match=>allowRecords||match.tool!=='records').sort((a,b)=>b.score-a.score);
     const [best,second]=ranked;
     self.postMessage({id,tool:best.tool!=='other'&&best.score>=0.52&&best.score-second.score>=0.05?best.tool:null});
    }catch{reference=null;encoder=null;self.postMessage({id,tool:null});}
@@ -51,9 +52,19 @@
  function excluded(q){
   return /\b(how (?:do|can) i|how (?:do|does) .* work|how to|how should|should i|should my|recommend|what is a|what does a|explain|i want to (?:get|build|lose|gain|become)|technique|injur\w*|pain|hurts?|dont|do not|never|instead of)\b/.test(q);
  }
+ const recordTerms=/\b(?:max(?:imum)?|personal (?:best|record)|all time best|best (?:ever|set|lift)|most (?:i|ive|weight)|heaviest|biggest (?:lift|load|bench|squat|deadlift)|(?:one|1) rep max|(?:e?1\s?rm)|pr|pb)\b/;
+ function outsideRecordScope(q){
+  return /\b(?:world|olympic|his|hers?|their|friend|partner|heart|calories|timer|budget|speed limit|recommended|should|ideal|potential|predict my future|could i|this week|last week|last month|this month)\b/.test(q)||goal.test(q);
+ }
+ function recordQuery(text){
+  const q=words(text);
+  if(excluded(q)||outsideRecordScope(q)||!recordTerms.test(q))return false;
+  return /\b(?:my|mine|i|ive|me)\b/.test(q)||/\b(?:pr|pb|e?1rm)$/.test(q)&&q.split(' ').length<=6;
+ }
  function direct(text,last,timerActive=false){
   const q=words(text);
   if(!q||excluded(q))return null;
+  if(recordQuery(text))return 'records';
   if(last?.tool==='history'&&continuation.test(q))return 'history-before';
   if(last?.awaiting==='date'&&window.WorkoutAxoCalendar.dateOnly(text))return 'answer';
   if(last?.awaiting&&q.length<=120&&!/[?]/.test(text)&&!/\b(open|start|find|did i|what|how|show|stop|goal|timer)\b/.test(q))return 'answer';
@@ -89,8 +100,13 @@
    const fail=()=>finish(null);
    const timeout=setTimeout(fail,8000);
    active.addEventListener('message',receive);active.addEventListener('error',fail);
-   active.postMessage({id,text});
+   const q=words(text);
+   // Only compare record examples for performance comparisons. This keeps a plain
+   // past-session or attendance question in its existing set of candidate tools.
+   const comparison=recordTerms.test(q)||/\b(ever|strongest|peak|highest|biggest|best|top)\b/.test(q);
+   const allowRecords=comparison&&!outsideRecordScope(q);
+   active.postMessage({id,text,allowRecords});
   });
  }
- window.WorkoutAxoIntents={direct,candidate,semantic,words};
+ window.WorkoutAxoIntents={direct,candidate,semantic,words,recordQuery};
 })();

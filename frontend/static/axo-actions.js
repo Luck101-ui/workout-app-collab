@@ -33,27 +33,61 @@
  }
  const choice=(op,id,label)=>({op,id,label});
  const entry=(kind,r)=>({kind,id:r.id,name:r.name||r.title});
- function history(text,host,last={},pick=null,earlier=false){
+ const recordFiller=new Set('best all ever max maximum maxed heaviest heavy ive lifted lift logged highest hit done estimate estimated rm 1rm e1rm 1 pr pb top peak really strongest recorded tell only so biggest number gotten moved previously achieved repetition'.split(' '));
+ // Only correct a mistyped letter when the exercise vocabulary gives one answer.
+ function recordWords(text,vocabulary){
+  const query=clean(text).replace(/\bpull ups?\b/g,'pullup').replace(/\bone rep(?:etition)? maximum\b/g,'');
+  const terms=tokens(query).filter(t=>!recordFiller.has(t)).flatMap(t=>t==='pullup'?['pull','up']:[t]);
+  return terms.map(word=>{
+   if(word.length<4||vocabulary.has(word))return word;
+   const near=[...vocabulary].filter(name=>name.length===word.length&&[...name].filter((c,i)=>c!==word[i]).length===1);
+   return near.length===1?near[0]:word;
+  });
+ }
+ function exerciseRecords(exercise,logs,host){
+  if(!exercise)return result('records','That exercise is no longer available.');
+  const {id,name,measurement}=exercise;
+  const records=window.WorkoutExerciseRecords.model(logs.filter(s=>s.exercises.some(e=>e.exercise_id===id)),id,measurement);
+  if(!records.sets)return result('records',name,['No qualifying working sets in your completed workouts.'],[],{exerciseId:id});
+  const lines=[],sources=new Map();
+  for(const metric of records.metrics.filter(m=>m.id!=='volume'&&m.id!=='estimated')){
+   if(!metric.record)continue;
+   const row=metric.record.row;
+   lines.push((metric.id==='weight'&&measurement==='weight_reps'?'Heaviest logged set':metric.label)+' · '+host.formatSet(row.set,measurement)+' · '+dates(row.date));
+   sources.set(row.sessionId,row.date);
+  }
+  if(records.estimate){
+   const {value,row}=records.estimate;
+   lines.push('Estimated 1RM · '+host.weight(value)+' '+host.weightUnit()+' from '+host.formatSet(row.set,measurement)+' · '+dates(row.date));
+   sources.set(row.sessionId,row.date);
+  }else if(measurement==='weight_reps')lines.push('An estimated 1RM needs a logged set of 1–10 reps with a positive load.');
+  const choices=[...sources].map(([session,date])=>choice('session',session,sources.size===1?'Open workout':'Open workout · '+dates(date)));
+  return result('records',name,lines,choices,{exerciseId:id});
+ }
+ function exerciseLookup(text,host,last={},pick=null,tool='history'){
+  const records=tool==='records',earlier=tool==='history-before';
   const store=host.data(),logs=completed(store),current=active(store);
   const byId=new Map();
-  for(const s of [...logs,...(current?[current]:[])])for(const e of s.exercises||[])if(e.exercise_id)byId.set(e.exercise_id,{id:e.exercise_id,name:title(e)});
-  for(const e of store.exercises.filter(visible))byId.set(e.id,{id:e.id,name:title(e)});
+  for(const s of [...logs,...(current?[current]:[])])for(const e of s.exercises||[])if(e.exercise_id)byId.set(e.exercise_id,{id:e.exercise_id,name:title(e),measurement:e.measurement});
+  for(const e of store.exercises.filter(visible))byId.set(e.id,{id:e.id,name:title(e),measurement:e.measurement});
   const rows=[...byId.values()],used=new Set(logs.flatMap(s=>s.exercises.filter(e=>e.sets.some(v=>v.completed)).map(e=>e.exercise_id)));
   let id=pick||(earlier?last.exerciseId:null);
   if(!id){
    const vocabulary=new Set(rows.flatMap(r=>clean(r.name).split(' ')));
-   const raw=tokens(text),terms=raw.filter(word=>vocabulary.has(word)),query=terms.join(' ');
+   const raw=records?recordWords(text,vocabulary):tokens(text);
+   const terms=records?raw:raw.filter(word=>vocabulary.has(word)),query=terms.join(' ');
    const aliases=new Set([...identity.candidates(raw.join(' ')),...identity.candidates(query)].map(e=>e.id));
-   const matches=terms.length?options(query,rows):[];
+   const matches=terms.length?(records?rows.filter(r=>terms.every(t=>clean(r.name).split(' ').includes(t))):options(query,rows)):[];
    const all=rows.filter(r=>aliases.has(r.id)||matches.includes(r));
    const exact=all.filter(r=>clean(r.name)===query);
    const currentIds=new Set(current?.exercises.map(e=>e.exercise_id));
    const inWorkout=all.filter(r=>currentIds.has(r.id)),recorded=all.filter(r=>used.has(r.id));
-   const found=exact.length?exact:inWorkout.length?inWorkout:recorded.length?recorded:all;
-   if(found.length!==1)return result('history',found.length?'Which exercise did you mean?':'Which exercise should I look up?',[],
-    found.slice(0,8).map(r=>choice('history',r.id,r.name)),{awaiting:'exercise'});
+   const found=exact.length?exact:records&&recorded.length?recorded:inWorkout.length?inWorkout:recorded.length?recorded:all;
+   if(found.length!==1)return result(records?'records':'history',found.length?'Which exercise did you mean?':'Which exercise should I look up?',[],
+    found.slice(0,8).map(r=>choice(records?'records':'history',r.id,r.name)),{awaiting:'exercise'});
    id=found[0].id;
   }
+  if(records)return exerciseRecords(byId.get(id),logs,host);
   const name=byId.get(id)?.name||'Exercise';
   const matching=logs.filter(s=>s.exercises.some(e=>e.exercise_id===id&&e.sets.some(v=>v.completed)));
   let index=0;
@@ -208,13 +242,13 @@
    if(last?.awaiting==='duration')return timerTurn(text,host,last);
    if(last?.awaiting==='exercise'){
     const choices=options(text,(last.choices||[]).map(c=>({id:c.id,name:c.label})));
-    return history(text,host,last,choices.length===1?choices[0].id:null);
+    return exerciseLookup(text,host,last,choices.length===1?choices[0].id:null,last.tool);
    }
    if(last?.awaiting==='goal')return goals(text,host);
    if(last?.awaiting==='named-goal')return savedItems('goal '+text,host);
    if(last?.awaiting==='item')return savedItems(text,host);
   }
-  if(tool==='history'||tool==='history-before')return history(text,host,last,null,tool==='history-before');
+  if(['history','history-before','records'].includes(tool))return exerciseLookup(text,host,last,null,tool);
   if(tool==='active')return status(host);
   if(tool==='adherence')return adherence(text,host);
   if(tool==='goals')return goals(text,host);
@@ -245,8 +279,8 @@
   }
   const c=op==='choose'&&/^\d+$/.test(d.index)&&card.choices?.[Number(d.index)];if(!c)return;
   const store=host.data();
-  if(c.op==='history'||c.op==='goal-progress'){
-   const replacement=c.op==='history'?history('',host,{},c.id):goals('',host,c.id);
+  if(['history','records','goal-progress'].includes(c.op)){
+   const replacement=c.op==='goal-progress'?goals('',host,c.id):exerciseLookup('',host,{},c.id,c.op);
    Object.assign(card,replacement,{id:card.id,awaiting:replacement.awaiting});return;
   }
   if(c.op==='goals'){await host.openGoals(c.id);return;}

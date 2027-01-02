@@ -1190,3 +1190,9 @@ Core, worker and manual use `20270102-axo-guided-drafts-2` with optional viewer 
 Axo shows Thinking… while waiting for a Pro reply, and names local work such as matching a request, searching the app guide or loading a program. A transient status follows the current conversation and clears when its result appears. The web chat client also understands explicit web-search start and finish events. The current private provider has no web-search tool configured.
 
 Core, worker and manual use `20270102-axo-activity-line-2`; optional viewer `20261230-retire-context-viewer-1`. Existing chats, APIs, web schema 8 and native schema 6 remain compatible. Disposable browser coverage exercises real local program loading, streamed reply handoff, synthetic tool events, reduced motion and offline upgrade from v465. The owner operations guide records publication and backup verification. Physical iPhone acceptance is pending.
+
+## v467 · 2 January 2027 · Personal exercise records in Axo
+
+Questions such as “What’s my max bench?” look up the current profile’s Exercise Records. Axo can resolve a single-letter typo, ask which exercise variation was intended and open the source workout. For weight-and-rep exercises, it shows the heaviest logged working set and the estimated one-rep max with their source sets and dates. An earlier Pro text reply about a weekly plan or personal record can be rechecked locally while retaining the original conversation and unsent draft.
+
+Core, worker and manual use `20270102-axo-lift-records-4`, with optional viewer `20261230-retire-context-viewer-1`. Existing workout data, saved chats, private APIs, web schema 8 and native schema 6 are compatible. Disposable regressions cover the reported questions, ambiguous lifts, prior sets versus records, provider isolation, old conversations and upgrade from v466 with a queued edit. The owner operations guide records publication and backup verification. Physical iPhone acceptance is pending.

@@ -257,12 +257,24 @@
     return user(t.prompt||titles[t.topic])+details.filter(Boolean).map(value=>`<p>${host.esc(value)}</p>`).join('')+
       '<p>This is an earlier conversation. Help Search finds instructions in the app guide. Personal training guidance belongs to Axo Pro.</p>';
   }
+  function localRecheck(messages,index){
+    const reply=messages[index],question=messages[index-1];
+    if(reply?.role!=='assistant'||reply.local||reply.card||question?.role!=='user'||question.local)return null;
+    if(window.WorkoutAxoIntents.recordQuery(question.content))return {kind:'assistant-action',tool:'records',label:'Check exercise records'};
+    if(window.WorkoutAxoTraining.isWeekQuery(question.content))return {kind:'week-view',label:'Check current plan'};
+    return null;
+  }
   function conversation() {
     if(current?.topic==='chat'){
       const pending=sendingHere()?pendingChat:null;
       const messages=pending?.confirmed?current.messages.slice(0,-2):current.messages;
+      const rechecks=new Set(messages.filter(m=>Number.isInteger(m.rechecked)).map(m=>m.rechecked));
+      const check=index=>{
+        const lookup=!rechecks.has(index)&&localRecheck(messages,index);
+        return lookup?control('recheck-local',lookup.label,String(index)):'';
+      };
       const transcript=messages.map((message,index)=>message.role==='user'?user(message.content):
-        (message.content?'<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>':'')+(message.card?.kind==='draft-question'?window.WorkoutAxoDrafts.render(message.card,host.esc,index===messages.length-1):message.card?(message.card.kind==='assistant-action'?window.WorkoutAxoActions:window.WorkoutAxoTraining).render(message.card,host.training,host.esc):'')).join('');
+        (message.content?'<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>':'')+(message.card?.kind==='draft-question'?window.WorkoutAxoDrafts.render(message.card,host.esc,index===messages.length-1):message.card?(message.card.kind==='assistant-action'?window.WorkoutAxoActions:window.WorkoutAxoTraining).render(message.card,host.training,host.esc):'')+check(index)).join('');
       if(!pending)return transcript;
       const label=providerActivity(pending);
       return transcript+user(pending.text)+'<p data-live-reply aria-live="off">'+host.esc(pending.visible)+'</p>'+
@@ -585,7 +597,7 @@
     let card=null;
     if(kind==='assistant-action'){
       const labels={active:'Checking your active workout…',adherence:'Comparing your plan and workout log…',
-        history:'Looking up your exercise history…','history-before':'Looking up your earlier session…',
+        records:'Checking your exercise records…',history:'Looking up your exercise history…','history-before':'Looking up your earlier session…',
         goals:'Checking your goal progress…',find:'Looking through your library…',timer:'Checking your rest timer…'};
       card=await withActivity(labels[request.tool]||'Checking your request…',()=>window.WorkoutAxoActions.create(request.tool,text,host.training,last));
     }
@@ -615,7 +627,9 @@
       kind==='week'?'Choose a day to review or assign its template.':
       'Review the exercises in your draft. You can add more from your library.';
     current.messages.push({role:'user',content:text,local:true},{role:'assistant',content,card,local:true,...(kind==='which-date'?{askDate:true}:{}),...(kind==='confirm-week'?{askWeek:true}:{})});
-    current.draft='';blankDraft='';more=false;
+    if(Number.isInteger(request.rechecked))current.messages.at(-1).rechecked=request.rechecked;
+    else{current.draft='';blankDraft='';}
+    more=false;
     remember();redraw('send');
     if(card?.tool==='find'&&card.choices.length===1&&/^(?:(?:hey|please) |(?:can|could|would) you )*(?:open|take me to)\b/i.test(text)){
       return window.WorkoutAxoActions.action(card,'choose',{index:'0'},host.training);
@@ -770,6 +784,11 @@
   }
   async function handle(data) {
     const {kind,value}=data;
+    if(kind==='recheck-local'&&current?.topic==='chat'){
+      const index=Number(value),lookup=localRecheck(current.messages,index);
+      if(lookup&&!current.messages.some(m=>m.rechecked===index))return trainingTurn(lookup.kind,current.messages[index-1].content,{...lookup,rechecked:index});
+      return;
+    }
     if(kind==='training-tool'&&trainingChoices[value])return trainingTurn(value,trainingChoices[value]);
     if(kind.startsWith('card-'))return cardAction(kind.slice(5),value,data);
     if(kind==='guide-open')return host.openGuideDestination(value);
