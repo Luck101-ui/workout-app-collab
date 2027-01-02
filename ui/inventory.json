@@ -4415,6 +4415,7 @@
         "static/axo-guide.js",
         "static/axo-language.js",
         "static/exercise-analytics.js",
+        "static/focus-widgets.js",
         "static/import-ui.js",
         "static/planner-ui.js",
         "static/setup-application.js",
@@ -5545,6 +5546,7 @@
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/exercise-analytics.js",
+        "static/focus-widgets.js",
         "static/import-ui.js",
         "static/planner-ui.js",
         "static/setup-application.js",
@@ -17446,6 +17448,7 @@
         "static/dashboard-presets.js",
         "static/effort.css",
         "static/exercise-analytics.js",
+        "static/focus-widgets.js",
         "static/friend-presence.js",
         "static/friend-profile.js",
         "static/group-proposals.js",
@@ -17591,6 +17594,26 @@
         "static/train-together.js"
       ]
     },
+    "week-exercise-panel": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.widget",
+      "references": [
+        "static/focus-widgets.js",
+        "static/style.css"
+      ]
+    },
+    "week-exercise-toggle": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.widget",
+      "references": [
+        "static/focus-widgets.js",
+        "static/style.css"
+      ]
+    },
     "week-guidance": {
       "definitions": [
         "static/style.css"
@@ -17609,6 +17632,26 @@
       "references": [
         "static/library-browser.css",
         "static/library-browser.js"
+      ]
+    },
+    "week-set": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.widget",
+      "references": [
+        "static/focus-widgets.js",
+        "static/style.css"
+      ]
+    },
+    "week-workout-count": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.widget",
+      "references": [
+        "static/focus-widgets.js",
+        "static/style.css"
       ]
     },
     "weekday": {
@@ -20512,7 +20555,7 @@
       ]
     },
     "ui.widget": {
-      "classCount": 171,
+      "classCount": 175,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",
@@ -20569,6 +20612,7 @@
         "tests/test_start_widget_browser.cjs",
         "tests/test_widget_size_policies_browser.cjs",
         "tests/test_training_week_inline_browser.cjs",
+        "tests/test_weekly_owned_browser.cjs",
         "tests/test_weekly_guidance_browser.cjs",
         "tests/test_widget_gallery_motion_browser.cjs",
         "tests/test_widget_gallery_wiggle_browser.cjs",
