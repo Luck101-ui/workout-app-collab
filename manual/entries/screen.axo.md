@@ -88,3 +88,11 @@ In Axo, open **More questions** and choose today’s workout, a template, a work
 Ask “What day does 29 February 2028 fall on?”, “What’s on my plan next Thurs?” or “What time will it be in 90 minutes?” Date and time answers use this device and work offline. Axo understands full and abbreviated weekday names, named months and ISO dates. An ambiguous numeric date prompts for the month name. A named weekday with “next” or “last” means the next or previous occurrence. “This Friday” uses the current Monday-to-Sunday week.
 
 Use “How many days between 4 January and 8 January?” for calendar days, or “How long from 11:45 pm to 12:15 am?” for elapsed time. An earlier end clock with no date is on the following day. Month offsets use the last day of the destination month when needed. For elapsed time across a clock change, include the dates. A repeated or skipped local clock time prompts for clarification.
+
+## Ask about your training
+
+Ask “What did I bench last time?” for logged sets. If several exercises match, choose one. “And the time before that?” opens its previous logged workout. “Where was I?” shows your current workout, remaining sets and Resume workout. In a partner workout these are your own sets.
+
+Ask “Did I do Wednesday’s workout?” to compare the scheduled day with its linked workout, including a session completed later. Ask “Find my Push A template” to open a saved item, or “How close am I to my goal?” for the recorded measure and target.
+
+Ask “Start a 90-second rest timer” or “Add 30 seconds” to use the workout timer. Pause, resume or cancel it from chat or the workout. The on-device router uses the meaning of the request and can ask which exercise, goal, day or duration you meant. The optional language model helps recognize additional phrasing when available.

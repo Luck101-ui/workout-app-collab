@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20270102-axo-week-phrases-1';
+const APP_RELEASE='20270102-axo-harness-actions-8';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -668,6 +668,12 @@ window.WorkoutAskAxo.init({
  },
  training:{
   data:()=>store.getState(),save:(kind,record)=>store.save(kind,record),
+  formatSet:(set,measurement)=>formatSet(set,measurement,false),
+  goals:()=>window.WorkoutGroups.ownGoals(window.WorkoutGroupsStore.get(),sessions()),
+  weight:n=>T.format(n,'weight'),weightUnit:()=>T.unit('weight'),openGoals:id=>openGoalManager({id}),
+  weeklyProgress:()=>window.WorkoutNeeds.weekly(store.getState(),prefs().dashboard.widgetSettings?.['weekly-target']||{}),
+  skippedExercise:id=>window.WorkoutTogether.away(id),
+  timer:restState,changeTimer:changeRestTimer,
   templatePreview:entity=>trainingPreview('template',entity),
   openTemplate:entity=>window.WorkoutLibraryBrowser.open('template','created',null,'',null,{id:entity.id,origin:'saved'}),
   openWeek:entity=>window.WorkoutLibraryBrowser.open('weekly','created',null,'',null,{id:entity.id,origin:'saved'}),
@@ -1638,7 +1644,7 @@ function setInput(ex,s,field,readonly,isTemplate,rirColumn){const converted=fiel
  const input=setKeypad&&!readonly?`<span class="set-pad-cell" tabindex="-1">${control}</span>`:control;
  return !rirColumn&&['reps','duration'].includes(field)?`<div class="set-value-cell">${setEffortMarkup(ex,s,ex.sets.indexOf(s),readonly,isTemplate)}${input}</div>`:input;
 }
-function renderRestBanner(){if(!T.preferences().restTimer||!timer||timer.until<Date.now()-10000)return '';return `<div class="rest-banner" data-rest-banner>${icon('timer')}<strong data-rest-count>${duration((timer.until-Date.now())/1000)}</strong><span class="grow small">Rest</span>${button('timer-minus','−15s','text-button')}${button('timer-plus','+15s','text-button')}${iconButton('timer-stop','close','Stop rest timer')}</div>`;}
+function renderRestBanner(){if(!T.preferences().restTimer||!timer||!restState().paused&&timer.until<Date.now()-10000)return '';return `<div class="rest-banner" data-rest-banner>${icon('timer')}<strong data-rest-count>${restState().display}</strong><span class="grow small">Rest</span>${button('timer-minus','−15s','text-button')}${button('timer-plus','+15s','text-button')}${button('timer-toggle',restState().paused?'Resume':'Pause','text-button')}${iconButton('timer-stop','close','Stop rest timer')}</div>`;}
 function templateChooserContext(modal=state.modal){const seen=new Set();while(modal&&!seen.has(modal)){if(modal.type==='quick-templates')return modal;seen.add(modal);modal=modal.returnTo;}return null;}
 function rememberTemplateChooser(){if(state.modal?.type!=='quick-templates')return;const root=$('#modal-root');state.modal.scroll=root.querySelector('.sheet-content')?.scrollTop||0;const el=document.activeElement;if(root.contains(el)&&el?.dataset.action)state.modal.focus={action:el.dataset.action,id:el.dataset.id,folder:el.dataset.folder};}
 function openModal(modal){const parent=state.modal;
@@ -1964,7 +1970,7 @@ function modalMarkup(m){if(m.type==='widget-resize')return sheet('Resize widget'
   if(window.WorkoutTogether.draft(m.exId))return quickCard(exerciseName(ex),window.WorkoutTogether.draftMenu(ex));
   return quickCard(exerciseName(ex)||'Exercise',`<div class="action-list">${window.WorkoutTogether.menu(ex)}${actionRow('exercise-note',ex?.notes?'Edit Note':'Add Note','note',`data-ex-id="${esc(m.exId)}"`)}${T.preferences().restTimer?actionRow('rest-options','Rest Timer','timer',`data-ex-id="${esc(m.exId)}"`):''}${T.preferences().supersetsEnabled?actionRow('superset-options','Create or Edit Superset','link',`data-ex-id="${esc(m.exId)}"`):''}${actionRow('move-exercise-up','Move Up','up',`data-ex-id="${esc(m.exId)}"`)}${actionRow('move-exercise-down','Move Down','down',`data-ex-id="${esc(m.exId)}"`)}${actionRow('replace-exercise','Replace Exercise','refresh',`data-ex-id="${esc(m.exId)}"`)}${actionRow('remove-exercise-prompt','Remove Exercise','trash',`data-ex-id="${esc(m.exId)}"`,true)}</div>`);}
  if(m.type==='rest'){const ex=exerciseInEditor(m.exId);return sheet('Rest Timer',`<p class="sheet-note">${esc(exerciseName(ex)||'Set a rest timer')}</p><form id="rest-form"><label class="field">Seconds<input name="seconds" type="number" inputmode="numeric" min="0" max="3600" step="1" value="${ex?.rest_seconds??90}" required></label><div class="pill-options">${[0,30,60,90,120,180,300].map(n=>button('rest-preset',n?duration(n):'Off','',`data-seconds="${n}"`)).join('')}</div><button type="submit" class="primary full">Save Timer</button></form><p class="sheet-note" style="margin-top:16px">Starts when you complete a set. Alerts play while the app is open.</p>`);}
- if(m.type==='timer')return sheet('Rest Timer',`<div class="summary-grid" style="display:block"><strong style="font-size:3rem" data-rest-count>${timer?duration((timer.until-Date.now())/1000):'0:00'}</strong><span>${timer?'Rest remaining':'Ready for your next set'}</span></div><div class="pill-options">${[30,60,90,120,180].map(n=>button('manual-timer',duration(n),'',`data-seconds="${n}"`)).join('')}</div>${timer?button('timer-stop','Stop Timer','danger-soft full'):''}`);
+ if(m.type==='timer')return sheet('Rest Timer',`<div class="summary-grid" style="display:block"><strong style="font-size:3rem" data-rest-count>${timer?restState().display:'0:00'}</strong><span>${timer?'Rest remaining':'Ready for your next set'}</span></div><div class="pill-options">${[30,60,90,120,180].map(n=>button('manual-timer',duration(n),'',`data-seconds="${n}"`)).join('')}</div>${timer?button('timer-toggle',restState().paused?'Resume':'Pause','secondary full')+button('timer-stop','Stop Timer','danger-soft full'):''}`);
  if(m.type==='superset'){const ex=exerciseInEditor(m.exId);return sheet('Superset',`<p class="sheet-note">Choose exercises to alternate with ${esc(exerciseName(ex))}.</p><div class="check-list">${state.editor.entity.exercises.filter(e=>e.id!==m.exId).map(e=>`<label><input type="checkbox" data-superset-ex="${esc(e.id)}" ${m.selected.includes(e.id)?'checked':''}><span>${esc(exerciseName(e))}</span></label>`).join('')||'<p class="sheet-note">Add another exercise first.</p>'}</div>`,button('save-superset','Save Superset','primary full'));}
  if(m.type==='execution'){
   const s=exerciseInEditor(m.exId)?.sets.find(v=>v.id===m.setId);if(!s)return sheet('Execution focus','<p>This set is no longer available.</p>');const v=s.execution_focus||{};
@@ -2218,10 +2224,44 @@ function confirmAction(title,message,fn,confirmLabel='Confirm',danger=false){ope
 async function moveExercise(exId,step){const list=state.editor.entity.exercises,at=list.findIndex(e=>e.id===exId),to=at+step;if(to<0||to>=list.length){toast(step<0?'Already first':'Already last');return;}[list[at],list[to]]=[list[to],list[at]];await persistEditor();closeModal();render();}
 function normalizeSupersets(list){const groups={};for(const e of list)if(e.superset_id)groups[e.superset_id]=(groups[e.superset_id]||0)+1;for(const e of list)if(e.superset_id&&groups[e.superset_id]<2)e.superset_id=null;}
 function validateSet(ex,s){const fields=ex.measurement==='reps'?['reps']:ex.measurement==='duration'?['duration']:ex.measurement==='distance_duration'?['distance','duration']:['weight','reps'];return fields.every(f=>s[f]!==null&&s[f]!==undefined&&Number.isFinite(Number(s[f]))&&(f==='weight'?num(s[f])>=0:num(s[f])>0))&&(!fields.includes('reps')||Number.isInteger(num(s.reps)))&&(!fields.includes('duration')||Number.isInteger(num(s.duration)));}
-function startTimer(seconds,exId=null){if(!T.preferences().restTimer||!seconds)return;timer={until:Date.now()+seconds*1000,exId,alerted:false};writeLocal('workout.rest',timer);prepareAudio();if(state.editor)render();else updateTimers();}
+function startTimer(seconds,exId=null){if(!T.preferences().restTimer||!seconds)return;timer={id:id(),until:Date.now()+seconds*1000,exId,alerted:false};writeLocal('workout.rest',timer);prepareAudio();if(state.editor)render();else updateTimers();}
+window.addEventListener('storage',event=>{
+ if(event.key!=='workout.rest')return;
+ timer=readLocal('workout.rest',null);
+ if(state.editor||state.tab==='axo')render();
+ if(state.modal?.type==='timer')renderModal();
+});
+function restState(){
+ const enabled=T.preferences().restTimer,paused=enabled&&Number.isFinite(timer?.pausedSeconds);
+ const seconds=enabled?(paused?timer.pausedSeconds:Math.max(0,Math.ceil(((timer?.until||0)-Date.now())/1000))):0;
+ return {enabled,paused,running:!paused&&seconds>0,seconds,display:duration(seconds),id:timer?.id||String(timer?.until||'')};
+}
+function changeRestTimer(op,seconds){
+ const t=restState();
+ if(!t.enabled)return 'Rest timer is off in Workout settings.';
+ if(op==='status')return t.paused?'Rest timer paused':t.running?'Rest timer running':'No rest timer is running.';
+ if(op==='start'){
+  if(t.running||t.paused)return 'A rest timer is already in progress.';
+  if(!Number.isSafeInteger(seconds)||seconds<=0||seconds>86400)return 'Choose a duration up to 24 hours.';
+  startTimer(seconds);return 'Rest timer started';
+ }
+ if(!timer||!t.running&&!t.paused)return 'No rest timer is running.';
+ if(op==='stop')timer=null;
+ else if(op==='add'){
+  if(!Number.isSafeInteger(seconds)||seconds<=0||t.seconds+seconds>86400)return 'Choose a rest duration up to 24 hours.';
+  if(t.paused)timer.pausedSeconds+=seconds;else timer.until+=seconds*1000;
+ }else if(op==='pause'&&!t.paused)timer.pausedSeconds=t.seconds;
+ else if(op==='resume'&&t.paused){timer.until=Date.now()+t.seconds*1000;delete timer.pausedSeconds;}
+ else return t.paused?'Rest timer paused':'Rest timer running';
+ writeLocal('workout.rest',timer);updateTimers();
+ return op==='stop'?'Rest timer cancelled':op==='pause'?'Rest timer paused':op==='resume'?'Rest timer resumed':'Rest timer extended';
+}
 function prepareAudio(){if(!T.preferences().restTimer||!T.preferences().restSound)return;try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume();}catch{}}
 function soundAlert(){if(!T.preferences().restTimer||!T.preferences().restSound)return;try{if(!audioContext)return;const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.frequency.value=660;gain.gain.setValueAtTime(.12,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.5);oscillator.start();oscillator.stop(audioContext.currentTime+.5);}catch{}}
-function updateTimers(){window.WorkoutFriendPresence?.update();if(timer&&!T.preferences().restTimer){timer=null;writeLocal('workout.rest',null);$('[data-rest-banner]')?.remove();}const a=active();$$('[data-elapsed]').forEach(el=>{const s=all('sessions').find(v=>v.id===el.dataset.elapsed);if(s)el.textContent=duration(elapsed(s));});if(state.editor&&$('[data-editor-elapsed]'))$('[data-editor-elapsed]').textContent=duration(elapsed(state.editor.entity));$$('[data-rest-count]').forEach(el=>el.textContent=timer?duration((timer.until-Date.now())/1000):'0:00');if(timer&&timer.until<=Date.now()&&!timer.alerted){timer.alerted=true;writeLocal('workout.rest',timer);soundAlert();toast('Rest complete');}if(timer&&timer.until<Date.now()-10000){timer=null;writeLocal('workout.rest',null);$('[data-rest-banner]')?.remove();}}
+function updateTimers(){
+ const rest=restState();
+ for(const controls of $$('[data-axo-timer-controls]'))controls.hidden=controls.dataset.axoTimerControls!==rest.id||!rest.running&&!rest.paused;
+ window.WorkoutFriendPresence?.update();if(timer&&!T.preferences().restTimer){timer=null;writeLocal('workout.rest',null);$('[data-rest-banner]')?.remove();}const a=active();$$('[data-elapsed]').forEach(el=>{const s=all('sessions').find(v=>v.id===el.dataset.elapsed);if(s)el.textContent=duration(elapsed(s));});if(state.editor&&$('[data-editor-elapsed]'))$('[data-editor-elapsed]').textContent=duration(elapsed(state.editor.entity));$$('[data-rest-count]').forEach(el=>el.textContent=timer?restState().display:'0:00');if(timer&&!restState().paused&&timer.until<=Date.now()&&!timer.alerted){timer.alerted=true;writeLocal('workout.rest',timer);soundAlert();toast('Rest complete');}if(timer&&!restState().paused&&timer.until<Date.now()-10000){timer=null;writeLocal('workout.rest',null);$('[data-rest-banner]')?.remove();}}
 // Page identity deliberately omits drafts, filters, timers and store revisions.
 function navigationIdentity(){
  const m=state.modal;
@@ -2596,8 +2636,9 @@ async function doAction(action,el,beforeDismiss){
  }
  case 'toggle-set':{if(window.WorkoutTogether.draft(d.exId)||window.WorkoutTogether.away(d.exId))break;const ex=exerciseInEditor(d.exId),s=ex.sets.find(v=>v.id===d.setId);const invalid=$$('input',el.closest('.set-row')).find(input=>!input.checkValidity());if(invalid){invalid.reportValidity();toast('Check the set’s values before saving');break;}if(!s.completed&&!validateSet(ex,s)){toast('Enter the set’s values before checking it off');break;}if(!s.completed&&!s.setup&&exerciseSetupsEnabled())s.setup=ex.setup?clone(ex.setup):null;if(!s.completed){const library=entityById('exercise',ex.exercise_id);s.muscle_attribution=library?window.WorkoutMapping.snapshotSet(ex,s,library):clone(ex.muscle_attribution||null);}s.completed=!s.completed;s.completed_at=s.completed?now():null;await persistEditor();if(s.completed&&T.preferences().restTimer&&ex.rest_seconds&&ed.entity.status==='active')startTimer(ex.rest_seconds,ex.id);else render();break;}
  case 'manual-timer':startTimer(Number(d.seconds));closeModal();break;
- case 'timer-plus':if(timer){timer.until+=15000;timer.alerted=false;writeLocal('workout.rest',timer);updateTimers();}break;
- case 'timer-minus':if(timer){timer.until=Math.max(Date.now(),timer.until-15000);writeLocal('workout.rest',timer);updateTimers();}break;
+ case 'timer-toggle':changeRestTimer(restState().paused?'resume':'pause');if(ed)render();if(m?.type==='timer')renderModal();break;
+ case 'timer-plus':changeRestTimer('add',15);break;
+ case 'timer-minus':if(timer){if(restState().paused)timer.pausedSeconds=Math.max(0,timer.pausedSeconds-15);else timer.until=Math.max(Date.now(),timer.until-15000);writeLocal('workout.rest',timer);updateTimers();}break;
  case 'timer-stop':timer=null;writeLocal('workout.rest',null);if(ed)render();if(m?.type==='timer')renderModal();break;
  case 'timer-open':if(!T.preferences().restTimer)break;openModal({type:'timer'});break;
  case 'cancel-workout-prompt':confirmAction('Cancel Workout?','This workout will leave your active view without being added to History. Your templates stay unchanged.',async()=>{await flushEditor();await store.save('session',{...clone(ed.entity),status:'discarded',ended_at:now()});state.editor=null;timer=null;writeLocal('workout.rest',null);closeModal(true);render();},'Cancel Workout',true);break;

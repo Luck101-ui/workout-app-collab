@@ -1,4 +1,9 @@
 {
+  "action.timer-toggle": {
+    "entry": "action.timer-open",
+    "disposition": "shared",
+    "reason": "Pauses or resumes the same rest countdown in the workout and timer sheet."
+  },
   "action.onboarding-v2-data": {
     "entry": "section.setup-launcher",
     "disposition": "shared",

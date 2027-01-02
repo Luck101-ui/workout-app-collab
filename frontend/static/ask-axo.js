@@ -38,14 +38,39 @@
   const calendarAnswer=text=>window.WorkoutAxoCalendar.query(text);
   function trainingRequest(text){
     const training=window.WorkoutAxoTraining;
+    const last=current?.topic==='chat'?current.messages?.at(-1)?.card:null;
+    const timer=host?.training.timer();
+    const tool=window.WorkoutAxoIntents.direct(text,last,timer?.running||timer?.paused);
+    if(tool)return {kind:'assistant-action',tool};
+    if(window.WorkoutAxoActions.namedItem(text,host.training))return {kind:'assistant-action',tool:'find'};
     if(!current||current.topic==='chat'||current.topic==='draft'){
       const followUp=training.weekFollowUp(text,current?.messages);
       if(followUp)return followUp;
     }
     return {kind:training.intent(text,planFollowUp())||(calendarAnswer(text)?'calendar':null)};
   }
-  const localLookup=text=>['today','schedule','week-view','confirm-week','which-date','calendar'].includes(trainingRequest(text).kind);
-  const sendBlocked=()=>!!pendingChat||preview()&&!chatEnabled()&&!localLookup(draft());
+  let prediction=null,previewTimer,interpreting=null;
+  function predict(text){
+    if(prediction?.text===text)return prediction.promise;
+    const entry={text,tool:null};
+    entry.promise=window.WorkoutAxoIntents.semantic(text).then(tool=>{entry.tool=tool;return tool;});
+    prediction=entry;return entry.promise;
+  }
+  function refreshSend(){
+    const footer=live()?.querySelector('.ask-footer');
+    if(!footer)return;
+    const note=footer.querySelector('[data-pro-preview]');
+    if(note)note.textContent=previewNote();
+    footer.querySelector('[data-kind=send]').disabled=sendBlocked()||!draft().trim();
+  }
+  function previewIntent(){
+    clearTimeout(previewTimer);
+    const text=draft().trim();
+    if(!preview()||chatEnabled()||trainingRequest(text).kind||!window.WorkoutAxoIntents.candidate(text))return;
+    previewTimer=setTimeout(()=>predict(text).then(()=>{if(draft().trim()===text)refreshSend();}),350);
+  }
+  const localLookup=text=>['assistant-action','today','schedule','week-view','confirm-week','which-date','calendar'].includes(trainingRequest(text).kind)||(prediction?.text===text.trim()&&!!prediction.tool);
+  const sendBlocked=()=>!!pendingChat||(interpreting&&interpreting.thread===current)||preview()&&!chatEnabled()&&!localLookup(draft());
   const previewNote=()=>localLookup(draft())?'Answered on this device':'Pro preview · Sending is unavailable';
   const modeLabel=()=>modes[mode];
   const placeholder=()=>chatEnabled()?'Message Axo…':preview()?'Draft for '+modes[mode]+'…':'Search the app guide…';
@@ -191,7 +216,7 @@
       const pending=sendingHere()?pendingChat:null;
       const messages=pending?.confirmed?current.messages.slice(0,-2):current.messages;
       const transcript=messages.map(message=>message.role==='user'?user(message.content):
-        '<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>'+(message.card?window.WorkoutAxoTraining.render(message.card,host.training,host.esc):'')).join('');
+        (message.content?'<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>':'')+(message.card?(message.card.kind==='assistant-action'?window.WorkoutAxoActions:window.WorkoutAxoTraining).render(message.card,host.training,host.esc):'')).join('');
       if(!pending)return transcript;
       return transcript+user(pending.text)+'<p data-live-reply aria-live="off">'+
         (pending.visible?host.esc(pending.visible):'<span data-reply-line role="status" aria-label="Waiting for reply"></span>')+'</p>';
@@ -294,6 +319,7 @@
     if(!screen)return;
     if(current?.topic==='guide' && !screen.dataset.guideChecked){screen.dataset.guideChecked='1';guide.refresh();}
     resize(screen.querySelector('textarea'));
+    previewIntent();
     const resume=document.querySelector('#app > .active-bar');
     if(!resume)return;
     const measure=()=>screen.style.setProperty('--ask-resume-height',resume.offsetHeight+'px');
@@ -312,6 +338,7 @@
     clearTimeout(draftTimer);
     draftTimer=setTimeout(persist,250);
     resize(el);
+    previewIntent();
     const notice=footer.querySelector('[data-pro-preview]');if(notice)notice.textContent=previewNote();
     footer.querySelector('[data-kind=send]').disabled=sendBlocked()||!el.value.trim();
     footer.querySelector('.ask-completions').innerHTML=more||preview()?'':completions(el.value);
@@ -504,9 +531,10 @@
     const last=current.messages.at(-1)?.card;
     const week=last?.kind==='week-view'?last:last?.weekViewId?current.messages.find(m=>m.card?.id===last.weekViewId)?.card:null;
     let card=null;
-    if(request.snapshot)card={...request.snapshot,id:crypto.randomUUID()};
+    if(kind==='assistant-action')card=window.WorkoutAxoActions.create(request.tool,text,host.training,last);
+    else if(request.snapshot)card={...request.snapshot,id:crypto.randomUUID()};
     else if(!['calendar','which-date','confirm-week'].includes(kind))card=window.WorkoutAxoTraining.create(kind,request.lookup||text,host.training,week);
-    const content=kind==='calendar'?window.WorkoutAxoCalendar.describe(calendarAnswer(text)):
+    const content=kind==='assistant-action'?'':kind==='calendar'?window.WorkoutAxoCalendar.describe(calendarAnswer(text)):
       kind==='confirm-week'?'Do you mean your weekly training plan?':
       kind==='which-date'?window.WorkoutAxoCalendar.parseDate(text).message:
       kind==='week-view'?(card.hasPlan?'Here’s your weekly plan.':'Here’s what’s scheduled for the week.'):
@@ -517,11 +545,14 @@
     current.messages.push({role:'user',content:text,local:true},{role:'assistant',content,card,local:true,...(kind==='which-date'?{askDate:true}:{}),...(kind==='confirm-week'?{askWeek:true}:{})});
     current.draft='';blankDraft='';more=false;
     remember();redraw('send');
+    if(card?.tool==='find'&&card.choices.length===1&&/^(?:(?:hey|please) |(?:can|could|would) you )*(?:open|take me to)\b/i.test(text)){
+      return window.WorkoutAxoActions.action(card,'choose',{index:'0'},host.training);
+    }
   }
   async function cardAction(op,id,data){
     const card=current?.messages?.find(message=>message.card?.id===id)?.card;
     if(!card||!writeHistory(history,current.id))return;
-    await window.WorkoutAxoTraining.action(card,op,data,host.training);
+    await (card.kind==='assistant-action'?window.WorkoutAxoActions:window.WorkoutAxoTraining).action(card,op,data,host.training);
     persist();
     if(op==='name'){
       const el=live()?.querySelector('[data-axo-field="name"][data-card="'+CSS.escape(id)+'"]');
@@ -529,9 +560,23 @@
       if(heading)heading.textContent=card.name;
     }else if(live())redraw('card');
   }
-  async function submit(text){
+  async function submit(text,suggestion=false){
     const request=trainingRequest(text);
     if(request.kind)return trainingTurn(request.kind,text,request);
+    const inside=!preview()&&current?.topic==='guide';
+    const activeNode=inside?guide.resultContext(current):null;
+    let node=preview()?null:guide.resolve(text,activeNode,inside);
+    const guideMatch=inside?!guide.unresolved(node):['start','tour','home','branch'].includes(node?.page);
+    if(!suggestion&&!guideMatch&&window.WorkoutAxoIntents.candidate(text)){
+      if(interpreting&&interpreting.thread===current)return;
+      const ticket={thread:current,mode,turn:searchTurn};
+      interpreting=ticket;refreshSend();
+      let tool;
+      try{tool=await predict(text);}
+      finally{if(interpreting===ticket)interpreting=null;refreshSend();}
+      if(current!==ticket.thread||mode!==ticket.mode||searchTurn!==ticket.turn||draft().trim()!==text||!live())return;
+      if(tool)return tool==='week-view'?trainingTurn(tool,text):trainingTurn('assistant-action',text,{tool});
+    }
     if(chatEnabled())return sendChat(text);
     if(preview())return;
     if(current?.topic==='chat'){blankDraft=text;current=null;}
@@ -544,9 +589,6 @@
       redraw('send');
       return;
     }
-    const inside=current?.topic==='guide';
-    const activeNode=inside && guide.resultContext(current);
-    let node=guide.resolve(text,activeNode,inside);
     if(guide.unresolved(node)){
       // A named lift is a technique question unless an app task matched above.
       if(language.exercise(text,host.data().exercises).topic)node={page:'referral',reason:'technique'};
@@ -713,7 +755,7 @@
     if(kind==='history')return conversations();
     if(kind==='send'||kind==='complete'){
       const text=(kind==='complete'?value:draft()).trim();
-      if(text)await submit(text);
+      if(text)await submit(text,kind==='complete');
       return;
     }
     if(kind==='more'){

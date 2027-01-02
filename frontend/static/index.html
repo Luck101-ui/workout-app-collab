@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Your private workout planner and training log. Save on your phone and sync when connected.">
-  <meta name="workout-release" content="20270102-axo-week-phrases-1">
+  <meta name="workout-release" content="20270102-axo-harness-actions-8">
   <style id="startup-critical">
     :root{color-scheme:dark;--bg:#202020;--text:#f3f3f3;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
     body{margin:0;background:var(--bg);color:var(--text)}
@@ -34,15 +34,15 @@
     .launch-app-shell{box-sizing:border-box;min-height:100dvh;max-width:760px;margin:auto;padding:calc(32px + env(safe-area-inset-top,0px)) 20px 100px;background:var(--bg,#202020);color:var(--text,#f3f3f3);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     .launch-app-shell h1{margin:20px 0;font-size:34px;letter-spacing:-.04em}.launch-app-shell p{opacity:.75}.launch-placeholder{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:18px;padding:20px;margin-top:20px;min-height:100px}.launch-placeholder span{display:block;height:14px;border-radius:6px;background:color-mix(in srgb,currentColor 10%,transparent);margin:12px 0;max-width:65%}.launch-placeholder span+span{max-width:40%}.launch-placeholder-chart{min-height:220px}.launch-placeholder-chart span:last-child{max-width:100%;height:130px;opacity:.45}.launch-recovery button,.launch-recovery a{display:block;padding:14px;margin:12px 0;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
   </style>
-  <script src="/releases/20270102-axo-week-phrases-1/ui-contracts.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/ui-components.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/ui-overlays.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/time-periods.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/accounts.js" defer></script>
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/accounts.css">
-  <link rel="preload" as="image" href="/releases/20270102-axo-week-phrases-1/anatomy-preview.webp">
-  <!-- Offline widget preview assets: /releases/20270102-axo-week-phrases-1/widget-previews/explore.png, /releases/20270102-axo-week-phrases-1/widget-previews/sets.png, /releases/20270102-axo-week-phrases-1/widget-previews/recent.png, /releases/20270102-axo-week-phrases-1/widget-previews/ATTRIBUTION.md -->
-  <script src="/releases/20270102-axo-week-phrases-1/app-icons.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/ui-contracts.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/ui-components.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/ui-overlays.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/time-periods.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/accounts.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/accounts.css">
+  <link rel="preload" as="image" href="/releases/20270102-axo-harness-actions-8/anatomy-preview.webp">
+  <!-- Offline widget preview assets: /releases/20270102-axo-harness-actions-8/widget-previews/explore.png, /releases/20270102-axo-harness-actions-8/widget-previews/sets.png, /releases/20270102-axo-harness-actions-8/widget-previews/recent.png, /releases/20270102-axo-harness-actions-8/widget-previews/ATTRIBUTION.md -->
+  <script src="/releases/20270102-axo-harness-actions-8/app-icons.js" defer></script>
   <title>Axo</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <!-- ios-startup-images -->
@@ -137,130 +137,132 @@
   <!-- /ios-startup-images -->
   <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/style.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/effort.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/set-keypad.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/motion.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/planner.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/nutrition.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/widget-inspector.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/focus-widgets.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/avatars.css">
-  <link rel="preload" as="fetch" href="/releases/20270102-axo-week-phrases-1/import-catalogue.json" data-import-catalogue crossorigin>
-  <script src="/releases/20270102-axo-week-phrases-1/reorder.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/widget-editor.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/gestures.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/import-model.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/import-sources.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/import-ui.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/flourishes.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/flourish-model.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/flourish-studio.js" defer></script>
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/flourish-studio.css">
-  <script src="/releases/20270102-axo-week-phrases-1/avatars.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/social-demo.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/workout-jam.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/train-together.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/tracking.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/set-keypad.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/chat-viewport.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/profile.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/profile-ui.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/profile-widgets.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/group-modules.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/group-modules-ui.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/groups.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/groups-store.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/contact-photos.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/sharing.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/friend-presence.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/friend-profile.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/activity-feed.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/vendor/friend-qr/qr.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/friend-invites.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/groups-ui.js" defer></script>
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/groups.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/friend-profile.css">
-  <script src="/releases/20270102-axo-week-phrases-1/needs-model.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/needs-widgets.js" defer></script>
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/needs-widgets.css">
-  <script src="/releases/20270102-axo-week-phrases-1/dashboard.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/dashboard-browser.js" defer></script>
-<script defer src="/releases/20270102-axo-week-phrases-1/dashboard-presets.js"></script>
-  <script src="/releases/20270102-axo-week-phrases-1/analytics/core.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/appearance.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/anatomy-settings.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/split-catalogue.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/split-library.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/store.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/updates.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/motion.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/exercise-identity.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/classification.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/disciplines.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/exercise-collections.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/group-proposals.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/setup-context.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/mapping.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/taxonomy.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/muscle-accounting.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/analytics/basic.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/analytics/basic-ui.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/mapping-ui.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/planner.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/planner-ui.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/weekly-ui.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/setup.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/analytics/shared.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/analytics/progression.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/widget-inspector.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/exercise-analytics.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/analytics/volume.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/analytics/ui.js" defer></script>
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/analytics/style.css">
-  <script src="/releases/20270102-axo-week-phrases-1/anatomy-launcher.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/exercise-details.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/exercise-records.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/record-book.js" defer></script>
-  <script src="/releases/20270102-axo-week-phrases-1/record-book-ui.js" defer></script>
-<link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/onboarding.css">
-<script src="/releases/20270102-axo-week-phrases-1/setup-application.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/setup-preview.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/onboarding.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/manual-data.js" defer></script>
-<link rel="preload" as="script" href="/releases/20270102-axo-week-phrases-1/manual-reader.js">
-<link rel="preload" as="style" href="/releases/20270102-axo-week-phrases-1/manual.css">
-<link rel="alternate" href="/releases/20270102-axo-week-phrases-1/manual.html" title="User manual">
-<link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/library-browser.css">
-<script src="/releases/20270102-axo-week-phrases-1/library-browser.js" defer></script>
-  <script defer src="/releases/20270102-axo-week-phrases-1/adaptive.js"></script>
-  <script defer src="/releases/20270102-axo-week-phrases-1/adaptive-ui.js"></script>
-<script src="/releases/20270102-axo-week-phrases-1/nutrition-model.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/nutrition-ui.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/focus-model.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/focus-widgets.js" defer></script>
-<link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/ask-axo.css">
-<script src="/releases/20270102-axo-week-phrases-1/subscriptions.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/axo-bank.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/axo-replies.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/axo-manual.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/axo-guide.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/axo-language.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/axo-drawer.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/axo-dictation.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/axo-calendar.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/axo-training.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/ask-axo.js" defer></script>
-<script src="/releases/20270102-axo-week-phrases-1/app.js" defer></script>
-  <link rel="preload" as="font" type="font/woff2" href="/releases/20270102-axo-week-phrases-1/iAWriterQuattroS-Regular.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/releases/20270102-axo-week-phrases-1/iAWriterQuattroS-Bold.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/releases/20270102-axo-week-phrases-1/iAWriterMonoS-Regular.woff2" crossorigin>
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/typewriter-fonts.css">
-  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-week-phrases-1/themes.css">
-<link rel="preload" as="image" href="/releases/20270102-axo-week-phrases-1/setup-previews/distribution.svg">
-<link rel="preload" as="image" href="/releases/20270102-axo-week-phrases-1/setup-previews/monthly.svg">
-<link rel="preload" as="image" href="/releases/20270102-axo-week-phrases-1/setup-previews/weekly.svg">
-<link rel="preload" as="image" href="/releases/20270102-axo-week-phrases-1/setup-previews/templates.svg">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/style.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/effort.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/set-keypad.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/motion.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/planner.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/nutrition.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/widget-inspector.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/focus-widgets.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/avatars.css">
+  <link rel="preload" as="fetch" href="/releases/20270102-axo-harness-actions-8/import-catalogue.json" data-import-catalogue crossorigin>
+  <script src="/releases/20270102-axo-harness-actions-8/reorder.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/widget-editor.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/gestures.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/import-model.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/import-sources.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/import-ui.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/flourishes.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/flourish-model.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/flourish-studio.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/flourish-studio.css">
+  <script src="/releases/20270102-axo-harness-actions-8/avatars.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/social-demo.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/workout-jam.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/train-together.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/tracking.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/set-keypad.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/chat-viewport.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/profile.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/profile-ui.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/profile-widgets.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/group-modules.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/group-modules-ui.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/groups.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/groups-store.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/contact-photos.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/sharing.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/friend-presence.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/friend-profile.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/activity-feed.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/vendor/friend-qr/qr.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/friend-invites.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/groups-ui.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/groups.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/friend-profile.css">
+  <script src="/releases/20270102-axo-harness-actions-8/needs-model.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/needs-widgets.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/needs-widgets.css">
+  <script src="/releases/20270102-axo-harness-actions-8/dashboard.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/dashboard-browser.js" defer></script>
+<script defer src="/releases/20270102-axo-harness-actions-8/dashboard-presets.js"></script>
+  <script src="/releases/20270102-axo-harness-actions-8/analytics/core.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/appearance.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/anatomy-settings.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/split-catalogue.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/split-library.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/store.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/updates.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/motion.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/exercise-identity.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/classification.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/disciplines.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/exercise-collections.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/group-proposals.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/setup-context.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/mapping.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/taxonomy.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/muscle-accounting.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/analytics/basic.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/analytics/basic-ui.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/mapping-ui.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/planner.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/planner-ui.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/weekly-ui.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/setup.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/analytics/shared.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/analytics/progression.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/widget-inspector.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/exercise-analytics.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/analytics/volume.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/analytics/ui.js" defer></script>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/analytics/style.css">
+  <script src="/releases/20270102-axo-harness-actions-8/anatomy-launcher.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/exercise-details.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/exercise-records.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/record-book.js" defer></script>
+  <script src="/releases/20270102-axo-harness-actions-8/record-book-ui.js" defer></script>
+<link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/onboarding.css">
+<script src="/releases/20270102-axo-harness-actions-8/setup-application.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/setup-preview.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/onboarding.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/manual-data.js" defer></script>
+<link rel="preload" as="script" href="/releases/20270102-axo-harness-actions-8/manual-reader.js">
+<link rel="preload" as="style" href="/releases/20270102-axo-harness-actions-8/manual.css">
+<link rel="alternate" href="/releases/20270102-axo-harness-actions-8/manual.html" title="User manual">
+<link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/library-browser.css">
+<script src="/releases/20270102-axo-harness-actions-8/library-browser.js" defer></script>
+  <script defer src="/releases/20270102-axo-harness-actions-8/adaptive.js"></script>
+  <script defer src="/releases/20270102-axo-harness-actions-8/adaptive-ui.js"></script>
+<script src="/releases/20270102-axo-harness-actions-8/nutrition-model.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/nutrition-ui.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/focus-model.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/focus-widgets.js" defer></script>
+<link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/ask-axo.css">
+<script src="/releases/20270102-axo-harness-actions-8/subscriptions.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/axo-bank.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/axo-replies.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/axo-manual.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/axo-guide.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/axo-language.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/axo-drawer.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/axo-dictation.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/axo-calendar.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/axo-intents.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/axo-actions.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/axo-training.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/ask-axo.js" defer></script>
+<script src="/releases/20270102-axo-harness-actions-8/app.js" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/releases/20270102-axo-harness-actions-8/iAWriterQuattroS-Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/releases/20270102-axo-harness-actions-8/iAWriterQuattroS-Bold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/releases/20270102-axo-harness-actions-8/iAWriterMonoS-Regular.woff2" crossorigin>
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/typewriter-fonts.css">
+  <link rel="stylesheet" media="print" data-app-style href="/releases/20270102-axo-harness-actions-8/themes.css">
+<link rel="preload" as="image" href="/releases/20270102-axo-harness-actions-8/setup-previews/distribution.svg">
+<link rel="preload" as="image" href="/releases/20270102-axo-harness-actions-8/setup-previews/monthly.svg">
+<link rel="preload" as="image" href="/releases/20270102-axo-harness-actions-8/setup-previews/weekly.svg">
+<link rel="preload" as="image" href="/releases/20270102-axo-harness-actions-8/setup-previews/templates.svg">
 </head>
 <body>
     <main id="app-launch" class="startup-screen" role="status" aria-label="Opening Axo">
@@ -282,7 +284,7 @@
   <div id="app" inert aria-hidden="true"></div>
   <div id="modal-root" inert></div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script id="startup-controller" data-source="/releases/20270102-axo-week-phrases-1/startup.js">/* First-paint launch clock, independent of account, data and feature readiness. */
+  <script id="startup-controller" data-source="/releases/20270102-axo-harness-actions-8/startup.js">/* First-paint launch clock, independent of account, data and feature readiness. */
 (()=>{
 'use strict';
 const screen=document.getElementById('app-launch'),root=document.documentElement,app=document.getElementById('app');

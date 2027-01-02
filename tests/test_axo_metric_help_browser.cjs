@@ -100,7 +100,7 @@ const {chromium}=require('playwright');
     assert.match(await answer(),/0.5/);
     await button('All help topics');await button('How do I do something?');await button('Logging a set');await button('Reps in reserve (RIR)');
     assert.match(await answer(),/cell beside Reps/);
-    await ask('Why can’t I see it?','Reps in reserve (RIR)');assert.match(await answer(),/Enable RIR/);
+    await ask('Why can’t I see it?','Reps in reserve (RIR)');assert.match(await answer(),/Enable Reps in reserve \(RIR\) in Settings/);
     await button('Back to results');await button('Back');assert.match(await answer(),/cell beside Reps/);
     await button('All help topics');await button('I can’t find something');await button('Strength and records');await button('Estimated one-rep max');
     assert.match(await answer(),/1–10/);
@@ -129,7 +129,7 @@ const {chromium}=require('playwright');
     await p.locator('[data-action=settings-close]').click();
     await ask('How do I delete this account?');await p.locator('[data-axo-guide] a[href*="#search="]').waitFor({timeout:30000});assert.match(await answer(),/Browse help topics/);
     await ask('unknown aardvark');assert.match(await answer(),/Search the app manual/);
-    await ask('What should I do today?');assert.match(await answer(),/Axo Pro/);
+    await ask('What weight should I lift today?');assert.match(await answer(),/Axo Pro/);
 
     await tab('start');
 

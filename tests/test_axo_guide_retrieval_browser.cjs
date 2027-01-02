@@ -95,6 +95,8 @@ const coverage=[
   const input=screen.getByRole('textbox',{name:'Search the app guide',exact:true});
   const send=async text=>{await input.fill(text);await input.press('Enter');};
   await send('What should I do today?');
+  await screen.locator('.axo-training-card').waitFor();
+  await send('What weight should I lift today?');
   await screen.getByRole('button',{name:'Explore Axo Pro'}).waitFor();
   await chat.setOffline(true);
   const card=screen.locator('[data-axo-guide]');

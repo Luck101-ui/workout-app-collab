@@ -126,7 +126,7 @@
   return {source,plans};
  }
  function weekOverview(card,text,store){
-  const selected=widgets().chatPlan(),period=weeklyPlanQuery(requestWords(text))?.period;
+  const selected=widgets().chatPlan(),period=weeklyPlanQuery(requestWords(text))?.period??requestWords(text).match(weekScope)?.[1];
   const offset=['next','coming'].includes(period)?7:['last','previous'].includes(period)?-7:0;
   const date=selected?.week_start&&!period?selected.week_start:planner().weekStart(planner().addDays(card.date,offset));
   const starts=planner().weekDates(date),active=selected&&(!selected.week_start||selected.week_start===date);

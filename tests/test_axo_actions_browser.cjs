@@ -1,0 +1,95 @@
+// Exercise the six local functions through chat with disposable personal records.
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {spawn}=require('node:child_process'),{once}=require('node:events');
+const {chromium}=require('playwright');
+(async()=>{
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'axo-actions-'));
+ const server=spawn('python3',['-B','server.py','--port','0','--db',path.join(tmp,'qa.db')]);
+ let browser;
+ try{
+  const [line]=await once(server.stdout,'data'),url=String(line).match(/http:\/\/127\.0\.0\.1:\d+/)[0];
+  browser=await chromium.launch({channel:'chrome'});
+  const ctx=await browser.newContext({viewport:{width:390,height:844},timezoneId:'Australia/Perth'});
+  const page=await ctx.newPage(),errors=[],remote=[];
+  page.setDefaultTimeout(8000);page.on('pageerror',e=>errors.push(e.message));
+  await page.route('**/api/axo/chat',route=>{remote.push(route.request().postData());return route.fulfill({json:{reply:'General reply'}});});
+  await page.clock.setFixedTime(new Date('2027-01-08T12:00:00+08:00'));
+  await page.goto(url);await page.waitForFunction(()=>WorkoutStore.getState().initialized&&WorkoutGroupsStore.get()&&navigator.serviceWorker.controller);
+  await page.evaluate(async()=>{
+   const store=WorkoutStore,state=store.getState(),bench=state.exercises.find(e=>e.id==='ex-bench-press-barbell');
+   const db=state.exercises.find(e=>e.id==='ex-bench-press-dumbbell');
+   const ex=(e,id,weight,reps,stamp)=>({id,exercise_id:e.id,name:e.name,measurement:e.measurement,category:e.category,body_part:e.body_part,notes:'',rest_seconds:90,sets:[{id:id+'-1',type:'normal',reps,weight,completed:!!stamp,completed_at:stamp}]});
+   const tpl={id:'qa-push',name:'Push A',folder:'',notes:'',exercises:[ex(bench,'press',55,8,null)]};
+   await store.save('template',tpl);await store.save('template',{...tpl,id:'qa-push-b',name:'Push B'});
+   const week={id:'qa-week',name:'Winter block',archived:false,slots:[{id:'wed',weekday:2,template_id:tpl.id,template:tpl}]};
+   await store.save('weekly_plan',week);
+   for(const [day,e,load] of [['2027-01-01',bench,50],['2027-01-02',db,20]]){
+    const t=day+'T04:00:00Z';
+    await store.save('session',{id:'qa-'+day,name:'Earlier workout',status:'completed',started_at:t,ended_at:day+'T05:00:00Z',exercises:[ex(e,'lift',load,8,t)]});
+   }
+   const thursday='2027-01-07T03:00:00Z';
+   const completed=WorkoutPlanner.buildWeeklySession(store.getState(),week,'wed',{now:thursday,date:'2027-01-07'});
+   await store.save('session',{...completed,status:'completed',ended_at:'2027-01-07T04:00:00Z',exercises:[ex(bench,'last',55,8,thursday)]});
+   await WorkoutGroupsStore.command('goal-save',{title:'Bench target',kind:'weight',target:70,exerciseId:bench.id,minReps:5,startDay:'2027-01-01',priority:'primary'});
+   await store.sync();
+  });
+  await page.locator('[data-tab=axo]').click();
+  const area=page.locator('.ask-composer textarea'),cards=page.locator('.axo-training-card');
+  const ask=async q=>{
+   await area.waitFor();const bubbles=page.locator('.ask-answer').filter({has:page.getByText(q,{exact:true})});
+   const sent=bubbles.nth(await bubbles.count());
+   await area.fill(q);await area.press('Enter');
+   const reply=sent.locator('xpath=following-sibling::*[1]');
+   try{await reply.waitFor({timeout:16000});}catch(e){throw Error(q+' · '+(await page.locator('.ask-thread').innerText()).slice(-400)+' · '+errors.join(' '));}
+   return reply;
+  };
+  let card=await ask('What did I bench last time?');await card.getByText('Which exercise did you mean?').waitFor();
+  await card.getByRole('button',{name:/barbell/i}).click();await card.getByText(/55 kg × 8/).waitFor();
+  card=await ask('And the time before that?');await card.getByText(/50 kg × 8/).waitFor();
+  card=await ask('Did I do my Wednesday upper body workout?');assert.match(await card.innerText(),/Completed Thu/);
+  card=await ask('How close am I to my bench goal?');assert.match(await card.innerText(),/55 \/ 70 kg/);
+  card=await ask('Find my bench goal');const goal=card.getByRole('button',{name:'Bench target'});
+  await goal.click();await page.getByRole('region',{name:'Goal details'}).getByRole('heading',{name:'Bench target',exact:true}).first().waitFor();
+  await page.locator('[data-tab=axo]').click();
+  card=await ask('Find my saved Winter block plan');await card.getByRole('button',{name:'Weekly plan · Winter block'}).waitFor();
+  card=await ask('Find my saved Push A template');assert.equal(await card.getByRole('button').count(),1);
+  await card.getByRole('button',{name:/Push A/}).click();await page.locator('#modal-root').getByRole('button',{name:'Edit template',exact:true}).waitFor();assert.match(await page.locator('#modal-root').innerText(),/Push A/);
+  await page.reload();await page.waitForFunction(()=>WorkoutStore.getState().initialized);
+  await page.locator('[data-tab=axo]').click();
+  card=await ask('Where was I?');await card.getByText('You have no workout in progress.').waitFor();
+  await page.evaluate(async()=>{
+   const t=WorkoutStore.getState().templates.find(e=>e.id==='qa-push'),start='2027-01-08T03:00:00Z';
+   const e=t.exercises[0],v=e.sets[0];
+   await WorkoutStore.save('session',{id:'qa-active',name:'Active training',status:'active',started_at:start,exercises:[{...e,sets:[{...v,completed:true,completed_at:start},{...v,id:'next',completed:false}]}]});
+   await WorkoutStore.sync();
+  });
+  card=await ask('How many sets do I have left in this workout?');await card.getByText(/1 set left/).waitFor();await card.getByRole('button',{name:'Resume workout'}).waitFor();
+  card=await ask('Start a 90-second rest timer');await card.getByRole('timer').getByText('1:30').waitFor();
+  card=await ask('Add thirty seconds');await card.getByRole('timer').getByText('2:00').waitFor();
+  await card.getByRole('button',{name:'Pause',exact:true}).click();await card.getByRole('button',{name:'Resume timer'}).waitFor();
+  await page.reload();await page.waitForFunction(()=>WorkoutStore.getState().initialized);await page.locator('[data-tab=axo]').click();
+  card=cards.last();await card.getByRole('timer').getByText('2:00').waitFor();
+  await card.getByRole('button',{name:'Resume timer'}).click();await card.getByRole('button',{name:'Cancel timer'}).click();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('workout.rest'))),null);
+  assert.equal(await page.evaluate(()=>WorkoutAxoIntents.direct('How do I set a timer for 30 seconds?')),null);
+  card=await ask('How close am I to my weekly workout target?');assert.match(await card.innerText(),/Weekly workout target/);
+  const paraphrase='Which parts of my lifting session are still outstanding?';
+  assert.equal(await page.evaluate(q=>WorkoutAxoIntents.direct(q),paraphrase),null);
+  card=await ask(paraphrase);await card.getByText(/1 set left/).waitFor();
+  for(const [query,expected] of [
+   ['Can you remind me how heavy I went on deadlifts previously?','history'],
+   ['Was the lifting session on Tuesday actually recorded?','adherence'],
+   ['How near am I to achieving the milestone I set?','goals'],
+   ['Hold my countdown for a moment','timer'],
+   ['What was on my shopping list?',null],
+   ['How should I train to reach my goals?',null]
+  ])assert.equal(await page.evaluate(q=>WorkoutAxoIntents.semantic(q),query),expected,query);
+  await page.locator('.ask-composer [data-kind=mode]').click();
+  await page.getByRole('dialog').getByRole('button',{name:/^Axo Pro/}).click();
+  await ctx.setOffline(true);
+  card=await ask('What did I bench last time?');await card.getByText(/55 kg × 8/).waitFor();
+  assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);
+  console.log('Passed six local tools, semantic paraphrase, identity clarification, dated catch-up, active sets, saved navigation, shared timer, reload and offline history.');
+ }finally{await browser?.close();server.kill();fs.rmSync(tmp,{recursive:true,force:true});}
+})().catch(e=>{console.error(e);process.exitCode=1;});

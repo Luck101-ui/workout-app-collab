@@ -128,6 +128,7 @@
         "tests/test_settings_library_refinement_browser.cjs",
         "native/test-profiles-browser.mjs",
         "tests/test_custom_collections_browser.cjs",
+        "tests/test_axo_actions_browser.cjs",
         "tests/test_axo_composer_modes_browser.cjs"
       ],
       "contract": "Preserve event namespaces, caller-owned state, accessible names and current markup. New callers use WorkoutUI and registered variants."
@@ -242,6 +243,7 @@
       "sources": [
         "static/dashboard.js",
         "static/focus-widgets.js",
+        "static/axo-actions.js",
         "static/axo-training.js",
         "static/widget-editor.js",
         "static/style.css",
