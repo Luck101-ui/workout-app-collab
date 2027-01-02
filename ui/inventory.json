@@ -48,6 +48,7 @@
         "static/axo-dictation.js",
         "static/axo-guide.js",
         "static/axo-manual.js",
+        "static/axo-training.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard.js",
@@ -2672,6 +2673,17 @@
         "static/flourish-studio.js"
       ]
     },
+    "axo-training-card": {
+      "definitions": [
+        "static/ask-axo.css"
+      ],
+      "owner": "ui.widget",
+      "references": [
+        "static/ask-axo.css",
+        "static/ask-axo.js",
+        "static/axo-training.js"
+      ]
+    },
     "axo-upload": {
       "definitions": [
         "static/flourish-studio.css"
@@ -4028,6 +4040,7 @@
         "static/analytics/basic-ui.js",
         "static/analytics/core.js",
         "static/app.js",
+        "static/axo-training.js",
         "static/dashboard-browser.js",
         "static/library-browser.css",
         "static/style.css",
@@ -4414,6 +4427,7 @@
     "editor": {
       "definitions": [
         "static/accounts.css",
+        "static/ask-axo.css",
         "static/library-browser.css",
         "static/set-keypad.css",
         "static/style.css"
@@ -4423,6 +4437,7 @@
         "static/accounts.css",
         "static/adaptive-ui.js",
         "static/app.js",
+        "static/ask-axo.css",
         "static/axo-bank.js",
         "static/dashboard.js",
         "static/flourish-studio.js",
@@ -4475,12 +4490,14 @@
     },
     "editor-header": {
       "definitions": [
+        "static/ask-axo.css",
         "static/groups.css",
         "static/style.css"
       ],
       "owner": "ui.logging",
       "references": [
         "static/app.js",
+        "static/ask-axo.css",
         "static/groups.css",
         "static/sharing.js",
         "static/style.css",
@@ -5576,9 +5593,11 @@
         "static/app-icons.js",
         "static/app.js",
         "static/ask-axo.css",
+        "static/ask-axo.js",
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/axo-language.js",
+        "static/axo-training.js",
         "static/chat-viewport.js",
         "static/classification.js",
         "static/dashboard-presets.js",
@@ -5675,11 +5694,14 @@
     },
     "focus-day": {
       "definitions": [
+        "static/ask-axo.css",
         "static/focus-widgets.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
+        "static/ask-axo.css",
+        "static/axo-training.js",
         "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/style.css"
@@ -5707,11 +5729,14 @@
     },
     "focus-day-preview": {
       "definitions": [
+        "static/ask-axo.css",
         "static/focus-widgets.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
+        "static/ask-axo.css",
+        "static/axo-training.js",
         "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/style.css"
@@ -5729,11 +5754,14 @@
     },
     "focus-heading": {
       "definitions": [
+        "static/ask-axo.css",
         "static/focus-widgets.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
+        "static/ask-axo.css",
+        "static/axo-training.js",
         "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/style.css",
@@ -5814,11 +5842,14 @@
     },
     "focus-week": {
       "definitions": [
+        "static/ask-axo.css",
         "static/focus-widgets.css",
         "static/style.css"
       ],
       "owner": "ui.analytics",
       "references": [
+        "static/ask-axo.css",
+        "static/axo-training.js",
         "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/style.css"
@@ -5926,6 +5957,7 @@
       "owner": "ui.analytics",
       "references": [
         "static/app.js",
+        "static/axo-training.js",
         "static/focus-widgets.css",
         "static/focus-widgets.js",
         "static/nutrition-ui.js",
@@ -7702,6 +7734,7 @@
       ],
       "owner": "ui.utility",
       "references": [
+        "static/axo-training.js",
         "static/focus-widgets.css",
         "static/focus-widgets.js"
       ]
@@ -7751,6 +7784,7 @@
         "static/ask-axo.css",
         "static/ask-axo.js",
         "static/axo-drawer.js",
+        "static/axo-training.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
@@ -10289,6 +10323,7 @@
         "static/app.js",
         "static/appearance.js",
         "static/axo-drawer.js",
+        "static/axo-training.js",
         "static/dashboard-presets.js",
         "static/exercise-analytics.js",
         "static/focus-widgets.css",
@@ -12639,6 +12674,7 @@
       "owner": "ui.planning",
       "references": [
         "static/app.js",
+        "static/axo-training.js",
         "static/index.html",
         "static/planner-ui.js",
         "static/planner.css",
@@ -13265,6 +13301,7 @@
         "static/axo-bank.js",
         "static/axo-drawer.js",
         "static/axo-guide.js",
+        "static/axo-training.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
@@ -14262,6 +14299,7 @@
         "static/axo-search/engine-v1/search.js",
         "static/axo-search/engine-v2/search.js",
         "static/axo-search/minilm-v1/search.js",
+        "static/axo-training.js",
         "static/classification.js",
         "static/contact-photos.js",
         "static/dashboard-browser.js",
@@ -14433,6 +14471,7 @@
         "static/ask-axo.css",
         "static/axo-drawer.js",
         "static/axo-guide.js",
+        "static/axo-training.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/dashboard.js",
@@ -14540,6 +14579,7 @@
         "static/axo-drawer.js",
         "static/axo-guide.js",
         "static/axo-manual.js",
+        "static/axo-training.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
@@ -16318,6 +16358,7 @@
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/axo-language.js",
+        "static/axo-training.js",
         "static/classification.js",
         "static/dashboard-browser.js",
         "static/exercise-analytics.js",
@@ -17686,6 +17727,7 @@
         "static/analytics/basic-ui.js",
         "static/app.js",
         "static/axo-bank.js",
+        "static/axo-training.js",
         "static/focus-widgets.js",
         "static/friend-profile.js",
         "static/group-modules-ui.js",
@@ -19361,8 +19403,10 @@
         "static/anatomy/viewer.css",
         "static/anatomy/viewer.js",
         "static/app.js",
+        "static/ask-axo.css",
         "static/axo-bank.js",
         "static/axo-guide.js",
+        "static/axo-training.js",
         "static/dashboard-browser.js",
         "static/dashboard.js",
         "static/exercise-analytics.js",
@@ -19497,6 +19541,7 @@
         "static/axo-bank.js",
         "static/axo-drawer.js",
         "static/axo-guide.js",
+        "static/axo-training.js",
         "static/chat-viewport.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
@@ -19686,6 +19731,7 @@
         "static/axo-language.js",
         "static/axo-manual.js",
         "static/axo-search/engine-v2/search.js",
+        "static/axo-training.js",
         "static/chat-viewport.js",
         "static/classification.js",
         "static/dashboard-browser.js",
@@ -19922,6 +19968,7 @@
         "static/anatomy/muscle-accounting.js",
         "static/anatomy/viewer.js",
         "static/app.js",
+        "static/ask-axo.css",
         "static/axo-bank.js",
         "static/axo-guide.js",
         "static/dashboard-browser.js",
@@ -20105,6 +20152,7 @@
         "static/adaptive-ui.js",
         "static/analytics/core.js",
         "static/app.js",
+        "static/axo-training.js",
         "static/classification.js",
         "static/disciplines.js",
         "static/effort.css",
@@ -20395,6 +20443,7 @@
         "static/axo-search/engine-v1/search.js",
         "static/axo-search/engine-v2/search.js",
         "static/axo-search/minilm-v1/search.js",
+        "static/axo-training.js",
         "static/axo-voice/whisper-v1/transcribe.js",
         "static/chat-viewport.js",
         "static/classification.js",
@@ -20498,7 +20547,7 @@
       ]
     },
     "ui.widget": {
-      "classCount": 174,
+      "classCount": 175,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",
@@ -20506,7 +20555,10 @@
         "static/analytics/style.css",
         "static/anatomy/time-periods.js",
         "static/app.js",
+        "static/ask-axo.css",
+        "static/ask-axo.js",
         "static/axo-bank.js",
+        "static/axo-training.js",
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/exercise-analytics.js",
@@ -20539,6 +20591,7 @@
       "sources": [
         "static/dashboard.js",
         "static/focus-widgets.js",
+        "static/axo-training.js",
         "static/widget-editor.js",
         "static/style.css",
         "static/library-browser.css",
@@ -20554,6 +20607,7 @@
       "status": "catalogued",
       "tests": [
         "tests/test_widget_sizing.cjs",
+        "tests/test_axo_training_cards_browser.cjs",
         "tests/test_start_widget_browser.cjs",
         "tests/test_widget_size_policies_browser.cjs",
         "tests/test_training_week_inline_browser.cjs",
@@ -20664,6 +20718,7 @@
       "static/style.css"
     ],
     "--card": [
+      "static/ask-axo.css",
       "static/focus-widgets.css",
       "static/groups.css",
       "static/style.css",

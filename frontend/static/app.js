@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20270102-goals-destination-1';
+const APP_RELEASE='20270102-axo-training-cards-4';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -665,6 +665,20 @@ window.WorkoutAskAxo.init({
    if(value==='history'&&prefs().historyEnabled)return switchTab('history');
    if(['layout','tracking','style','accessibility'].includes(value))
      openModal({type:'settings',section:value,restoreSelector:'[data-kind=guide-open]'});
+ },
+ training:{
+  data:()=>store.getState(),save:(kind,record)=>store.save(kind,record),
+  templatePreview:entity=>trainingPreview('template',entity),
+  openTemplate:entity=>window.WorkoutLibraryBrowser.open('template','created',null,'',null,{id:entity.id,origin:'saved'}),
+  openWeek:entity=>window.WorkoutLibraryBrowser.open('weekly','created',null,'',null,{id:entity.id,origin:'saved'}),
+  activateWeek:entity=>{
+   const dashboard=prefs().dashboard;
+   return window.WorkoutPreferences.saveDashboardWidgetSettings('training-week',{...dashboard.widgetSettings['training-week'],planId:entity.id,deferPlan:false},dashboard.activePresetId);
+  },
+  openSession:entity=>openEditor('session',entity,entity.status==='completed'),
+  startWeekly:beginWeeklyWorkout,startPlanned:beginPlannedWorkout,
+  startDraft:(draft,sessionId)=>beginWorkout({...draft,id:null},sessionId),
+  makeExercise:e=>({...instanceFromExercise(e),sets:[newSet()]})
  },
  data:()=>state.store, icon, esc, toast, mainHeaderActions
 });
@@ -1481,7 +1495,7 @@ function attributionDefault(e){const library=entityById('exercise',e.exercise_id
 function buildExerciseInstance(e) { const roleInfo=window.WorkoutPlanner?.rolesInfo(e);const previous=previousInstance(e.id,null,true),sets=previous?.sets.filter(v=>v.completed);return {id:id(),exercise_id:e.id,name:e.name,body_part:e.body_part,category:e.category,measurement:e.measurement,muscle_attribution:e.muscle_attribution?clone(e.muscle_attribution):null,muscle_roles:roleInfo?(roleInfo.source==='unmapped'?null:roleInfo.roles):(e.muscle_roles??null),setup:exerciseSetupsEnabled()?(window.WorkoutSetup?.defaultSetup(e.id)||window.WorkoutSetup?.lastSetup(e.id)||window.WorkoutSetup?.suggestion(previous?.setup)||null):null,notes:'',rest_seconds:90,superset_id:null,sets:sets?.length?sets.map(newSet):[newSet()]}; }
 function freshInstances(list) { const groupIds=new Map();return list.map(e=>{if(e.superset_id&&!groupIds.has(e.superset_id))groupIds.set(e.superset_id,id());const withSetups=exerciseSetupsEnabled();const setup=withSetups?(window.WorkoutSetup?.suggestion(e.setup)||window.WorkoutSetup?.defaultSetup(e.exercise_id)||null):null;const source=clone(attributionDefault(withSetups?e:{...e,setup:null,sets:e.sets.map(s=>({...s,setup:null}))}));delete source.import_source;return {...source,setup,id:id(),superset_id:e.superset_id?groupIds.get(e.superset_id):null,sets:e.sets.map(s=>({...newSet(e.import_source&&(!e.import_source.comparison||s.import_source?.uncertain)?{...s,weight:null,distance:null}:s),setup:withSetups?(window.WorkoutSetup?.suggestion(s.setup)||clone(setup)):null}))};}); }
 function workoutName(){ const h=new Date().getHours();return `${h<12?'Morning':h<17?'Afternoon':'Evening'} Workout`; }
-async function beginWorkout(template=null) { if(template?.adaptive){window.WorkoutAdaptiveUI.open();return;} if(active()){openModal({type:'existing-active',templateId:template?.id||null});return;} const session={id:id(),name:template?.name||workoutName(),template_id:template?.id||null,started_at:now(),ended_at:null,status:'active',notes:template?.notes||'',exercises:freshInstances(template?.exercises||[]),version:0}; const saved=await store.save('session',session);openEditor('session',saved); }
+async function beginWorkout(template=null,sessionId=id()) { if(template?.adaptive){window.WorkoutAdaptiveUI.open();return;} if(active()){openModal({type:'existing-active',templateId:template?.id||null});return;} const session={id:sessionId,name:template?.name||workoutName(),template_id:template?.id||null,started_at:now(),ended_at:null,status:'active',notes:template?.notes||'',exercises:freshInstances(template?.exercises||[]),version:0}; const saved=await store.save('session',session);openEditor('session',saved); }
 // Add only selected exercises a partner session needs. Existing logged sets stay personal.
 async function joinPartnerWorkout(rows,expected,selected){
  await flushEditor();

@@ -242,6 +242,7 @@
       "sources": [
         "static/dashboard.js",
         "static/focus-widgets.js",
+        "static/axo-training.js",
         "static/widget-editor.js",
         "static/style.css",
         "static/library-browser.css",
@@ -257,6 +258,7 @@
       "classes": [],
       "tests": [
         "tests/test_widget_sizing.cjs",
+        "tests/test_axo_training_cards_browser.cjs",
         "tests/test_start_widget_browser.cjs",
         "tests/test_widget_size_policies_browser.cjs",
         "tests/test_training_week_inline_browser.cjs",

@@ -78,3 +78,7 @@ Tap outside the options menu or press Escape. The conversation stays as it was.
 ## Check Axo upgrade details
 
 In Axo, tap the Axo Pro row above the message field to review the plan and availability. Your draft stays in the conversation.
+
+## Training cards
+
+In Axo, open **More questions** and choose today’s workout, a template, a workout draft or a weekly plan. You can also ask “What’s on my plan today?” or “Draft a weekly plan.” These cards use this profile’s library on this device. Tap a weekday to assign a saved template or inspect its exercises. Save adds the draft to your library. Tap Use this plan to make that week your current schedule. Start workout opens the logger. Resume opens the active session. Reopen the conversation to view a saved item.

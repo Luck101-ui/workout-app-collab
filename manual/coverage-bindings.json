@@ -473,5 +473,20 @@
     "entry": "section.groups",
     "disposition": "shared",
     "reason": "Shows or hides saved demo friends and their local activity."
+  },
+  "attribute.axoField": {
+    "entry": "screen.axo",
+    "disposition": "shared",
+    "reason": "Selects the local draft field to update."
+  },
+  "attribute.axoField.name": {
+    "entry": "screen.axo",
+    "disposition": "shared",
+    "reason": "Names the template, workout or week draft."
+  },
+  "attribute.card": {
+    "entry": "screen.axo",
+    "disposition": "shared",
+    "reason": "Associates a field with its conversation draft."
   }
 }

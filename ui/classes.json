@@ -173,6 +173,7 @@
   "appearance-theme-controls": "ui.appearance",
   "appearance-theme-preview": "ui.appearance",
   "ask-actions": "ui.card",
+  "axo-training-card": "ui.widget",
   "ask-answer": "ui.page",
   "ask-card": "ui.card",
   "ask-card-title": "ui.card",

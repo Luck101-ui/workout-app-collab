@@ -17,6 +17,7 @@ for command in [
     (*python, 'manual/test_manual.py'),
     ('node', 'tests/test_axo_manual.cjs'),
     ('node', 'tests/test_navigation_routes_browser.cjs'),
+    ('node', 'tests/test_axo_training_cards_browser.cjs'),
     (*python, 'build_group_proposals.py', '--check'),
     (*python, 'build_classification.py', '--check'),
     (*python, 'build_exercise_descriptions.py', '--check'),

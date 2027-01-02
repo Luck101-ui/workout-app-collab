@@ -15,9 +15,9 @@ function canAddTraining(m){
  const p=api.prefs();
  return p.templates||(m.kind==='weekly'&&window.WorkoutSetupApplication.focused(p));
 }
-function open(kind='template',tab=null,returnTo=null,restoreSelector='',weekPreset=null){
+function open(kind='template',tab=null,returnTo=null,restoreSelector='',weekPreset=null,detail=null){
  if(kind==='basic'&&tab!=='archive'){window.WorkoutDashboardBrowser.openAnalytics('basic',returnTo,restoreSelector);return;}
- api.openModal({type:'library-browser',kind:labels[kind]?kind:'template',tab:normalizeTab(kind,tab),query:'',sort:'default',filter:'all',scroll:0,returnTo,restoreSelector,weekPreset});
+ api.openModal({type:'library-browser',kind:labels[kind]?kind:'template',tab:normalizeTab(kind,tab),query:'',sort:'default',filter:'all',scroll:0,returnTo,restoreSelector,weekPreset,detail});
 }
 async function reviewGoalMatch(id){
  const pack=library().packs.find(p=>p.id===id);

@@ -39,6 +39,11 @@
   const draft=()=>sendingHere()&&!pendingChat.edited?'':current?.draft||(!current?blankDraft:'');
   function init(adapter) {
     host = adapter;
+    document.addEventListener('change',event=>{
+      const field=event.target;
+      if(!field.dataset.axoField||!field.closest('.ask-thread'))return;
+      cardAction(field.dataset.axoField,field.dataset.card,{input:field.value}).catch(error=>host.toast(error.message));
+    });
     let saved;
     try{
       lastSaved=localStorage.getItem(key);
@@ -145,14 +150,18 @@
     metric:'What is RIR?',
     pro:titles.pro
   };
+  const trainingChoices={today:'Show today’s workout',template:'Draft a template',week:'Draft a weekly plan',workout:'Draft a workout'};
+  function trainingTools(){
+    return Object.entries(trainingChoices).map(([key,label])=>control('training-tool',label,key)).join('');
+  }
   function questionList(all=false) {
     if(preview()){
       const examples=['Plan my training week','Explain a feature','Find a setting'];
-      return '<div class="ask-prompts" role="group" aria-label="Suggested drafts">'+examples.map(text=>control('suggest-draft',text,text)).join('')+'</div>';
+      return '<div class="ask-prompts" role="group" aria-label="Suggested drafts">'+examples.map(text=>control('suggest-draft',text,text)).join('')+(all?trainingTools():'')+'</div>';
     }
     const shown=all?Object.entries(prompts):Object.entries(prompts).slice(0,3);
     return `<div class="ask-prompts" role="group" aria-label="Suggestions">${shown
-      .map(([key,label])=>control('topic',host.esc(label),key)).join('')}</div>`;
+      .map(([key,label])=>control('topic',host.esc(label),key)).join('')}${all?trainingTools():''}</div>`;
   }
   // Older coaching threads stored selections, not a transcript of the generated plan.
   // Keep those choices readable without recalculating a recommendation or recreating controls.
@@ -167,7 +176,7 @@
       const pending=sendingHere()?pendingChat:null;
       const messages=pending?.confirmed?current.messages.slice(0,-2):current.messages;
       const transcript=messages.map(message=>message.role==='user'?user(message.content):
-        '<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>').join('');
+        '<p>'+host.esc(message.content).replace(/\n/g,'<br>')+'</p>'+(message.card?window.WorkoutAxoTraining.render(message.card,host.training,host.esc):'')).join('');
       if(!pending)return transcript;
       return transcript+user(pending.text)+'<p data-live-reply aria-live="off">'+
         (pending.visible?host.esc(pending.visible):'<span data-reply-line role="status" aria-label="Waiting for reply"></span>')+'</p>';
@@ -186,13 +195,14 @@
   function completions(value) {
     return language.complete(value,[],Object.values(prompts)).map(s=>control('complete',host.esc(s),s)).join('');
   }
+  const hasProMessages=()=>current?.topic==='chat'&&current.messages.some(m=>!m.local);
   const chatView=()=>current?.topic==='chat';
   function footer() {
     const toggle=control('more',host.icon(more?'close':'plus'),'','icon',`aria-label="More questions" aria-expanded="${more}"`);
     const microphone=control('voice','<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg>','','icon','aria-label="Dictate a question" title="Dictate a question" aria-pressed="false"');
     const picker=control('mode','<span>'+modeLabel()+'</span>'+host.icon('chevron'),'','text',
       `aria-label="Choose Axo mode, current mode ${modeLabel()}" aria-haspopup="dialog" aria-expanded="false"`);
-    const info=chatView()?'':control('model',host.icon('info'),'','icon',
+    const info=chatView()&&(preview()||hasProMessages())?'':control('model',host.icon('info'),'','icon',
       `aria-label="Axo Pro model information, ${models[model]}" aria-haspopup="dialog" aria-expanded="false"`);
     const shield='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.8 20 6v5.3c0 4.5-2.9 7.8-8 10-5.1-2.2-8-5.5-8-10V6Z"/><path d="m8.8 11.7 2.1 2.1 4.3-4.4"/></svg>';
     const privacy=control('privacy',shield,'','icon',`aria-label="Axo data permissions, ${permissions[permission]}" aria-haspopup="dialog" aria-expanded="false"`);
@@ -457,7 +467,7 @@
     try{
       const response=await fetch('/api/axo/chat',{method:'POST',cache:'no-store',
         headers:{'Content-Type':'application/json','X-Workout-Client':'workout-web','Accept':'text/event-stream'},
-        body:JSON.stringify({model,messages:[...thread.messages.slice(-14),question]}),
+        body:JSON.stringify({model,messages:[...thread.messages.filter(m=>!m.local&&!m.card).slice(-14).map(({role,content})=>({role,content})),question]}),
         signal:AbortSignal.timeout(95000)});
       const answer=await readChat(response,chat);
       if(history.includes(thread)){
@@ -470,7 +480,33 @@
     }catch(error){host.toast(error.message||'Could not reach Axo. Your draft is saved.');}
     finally{pendingChat=null;redraw('settled');}
   }
+  function trainingTurn(kind,text){
+    if(pendingChat)return;
+    if(current?.topic!=='chat'){
+      current=fresh('chat');current.prompt=text;current.messages=[];
+    }
+    const card=window.WorkoutAxoTraining.create(kind,text,host.training);
+    const content=kind==='today'?'Here’s your training schedule for today.':
+      kind==='week'?'Choose a day to review or assign its template.':
+      'Review the exercises in your draft. You can add more from your library.';
+    current.messages.push({role:'user',content:text,local:true},{role:'assistant',content,card,local:true});
+    current.draft='';blankDraft='';more=false;
+    remember();redraw('send');
+  }
+  async function cardAction(op,id,data){
+    const card=current?.messages?.find(message=>message.card?.id===id)?.card;
+    if(!card||!writeHistory(history,current.id))return;
+    await window.WorkoutAxoTraining.action(card,op,data,host.training);
+    persist();
+    if(op==='name'){
+      const el=live()?.querySelector('[data-axo-field="name"][data-card="'+CSS.escape(id)+'"]');
+      const heading=el?.closest('.axo-training-card')?.querySelector('header h2');
+      if(heading)heading.textContent=card.name;
+    }else if(live())redraw('card');
+  }
   async function submit(text){
+    const training=window.WorkoutAxoTraining.intent(text);
+    if(training)return trainingTurn(training,text);
     if(chatEnabled())return sendChat(text);
     if(preview())return;
     if(current?.topic==='chat'){blankDraft=text;current=null;}
@@ -593,7 +629,10 @@
     viewport?.addEventListener('resize',position,{signal:events.signal});
     viewport?.addEventListener('scroll',position,{signal:events.signal});
   }
-  async function handle({kind,value}) {
+  async function handle(data) {
+    const {kind,value}=data;
+    if(kind==='training-tool'&&trainingChoices[value])return trainingTurn(value,trainingChoices[value]);
+    if(kind.startsWith('card-'))return cardAction(kind.slice(5),value,data);
     if(kind==='guide-open')return host.openGuideDestination(value);
     if(kind==='voice')return window.WorkoutAxoDictation.tap();
     window.WorkoutAxoDictation.cancel();
@@ -665,7 +704,7 @@
       current=null;
     }else if(kind==='open'){
       current=history.find(t=>t.id===value);
-      if(current?.topic==='chat')mode='pro';
+      if(hasProMessages())mode='pro';
       if(current?.topic==='guide')guide.refresh();
     }else if(kind==='topic'&&Object.hasOwn(prompts,value)){
       return submit(prompts[value]);

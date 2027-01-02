@@ -1,0 +1,203 @@
+/* Profile-local training requests. Cards hold drafts or references, never commands. */
+(() => {
+ 'use strict';
+ const planner=()=>window.WorkoutPlanner, widgets=()=>window.WorkoutFocusWidgets;
+ const uid=()=>crypto.randomUUID();
+ const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+ const available=x=>x&&!x.archived&&!x.deleted;
+ const norm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const mentioned=(text,name)=>!!name&&(' '+norm(text)+' ').includes(' '+norm(name)+' ');
+ function intent(text){
+  const q=norm(text);
+  const request=q.replace(/^(?:(?:hey|axo|please) |(?:can|could|would) you )+/,'');
+  if(/^(create|make|build|draft|plan|generate|arrange|schedule|organize)\b/.test(request)){
+   if(/\b(week|weekly)\b/.test(request))return 'week';
+   if(/\btemplate\b/.test(request))return 'template';
+   if(/\b(workout|session)\b/.test(request))return 'workout';
+  }
+  if(/\btoday\b/.test(request)&&/^(show|what|do i have|am i scheduled|today s (workout|plan|schedule))\b/.test(request)
+    &&/\b(workout|scheduled|planned|training|plan|train|schedule|should i do)\b/.test(request))return 'today';
+  return null;
+ }
+ const templates=store=>store.templates.filter(t=>available(t)&&!t.adaptive&&t.exercises.length);
+ const library=store=>store.exercises.filter(available);
+ const named=e=>window.WorkoutExerciseIdentity.displayName(e)||e.name;
+ function validExercises(store,exercises){
+  const ids=new Set(library(store).map(e=>e.id));
+  return !!exercises?.length&&exercises.every(e=>ids.has(e.exercise_id)&&Array.isArray(e.sets)&&e.sets.length>0);
+ }
+ function todayItems(store){
+  const date=planner().dateKey(),week=widgets().chatPlan(),items=[];
+  if(week&&(!week.week_start||week.week_start===planner().weekStart(date))){
+   const slots=planner().weeklyEntries(store,week),progress=widgets().progressFor(slots,week);
+   for(const slot of slots.filter(s=>s.weekday===progress.day&&s.template)){
+    items.push({kind:'slot',plan:week.id,id:slot.id});
+   }
+  }
+  for(const p of store.plans||[])if(available(p)&&p.date===date&&p.exercises.length)items.push({kind:'plan',id:p.id});
+  const active=store.sessions.find(s=>s.status==='active');
+  if(active)items.unshift({kind:'session',id:active.id});
+  return items;
+ }
+ function resolve(item,date,store){
+  if(item.kind==='session'){
+   const session=store.sessions.find(s=>s.id===item.id);
+   return {entity:session,session};
+  }
+  if(item.kind==='plan'){
+   const entity=store.plans.find(p=>p.id===item.id&&available(p)&&p.date===date);
+   const session=store.sessions.find(s=>s.source_plan_id===item.id&&!s.plan_snapshot?.weekly_plan);
+   return {entity:session||entity,session};
+  }
+  const week=store.weekly_plans.find(p=>p.id===item.plan&&available(p));
+  if(!week)return {};
+  const entries=planner().weeklyEntries(store,week),slot=entries.find(e=>e.id===item.id);
+  if(!slot||!slot.template||planner().weekDates(date)[slot.weekday]!==date)return {};
+  const progress=widgets().progressFor(entries,week,date);
+  const match=progress.matched.get(slot.id);
+  const session=match?.plan_snapshot?.plan?.date===date?match:null;
+  return {entity:session||slot.template,week,session};
+ }
+ function place(card,day,template){
+  card.slots=card.slots.filter(s=>s.weekday!==day);
+  if(template)card.slots.push({id:uid(),weekday:day,template_id:template.id,template:planner().weeklyTemplateCopy(template)});
+ }
+ function addExercise(card,e,host,prescription){
+  if(!e||card.exercises.length>=20||card.exercises.some(x=>x.exercise_id===e.id))return;
+  const row=host.makeExercise(e);
+  if(prescription&&['weight_reps','bodyweight_reps','weighted_bodyweight','assisted_bodyweight','reps'].includes(e.measurement)){
+   row.sets=Array.from({length:prescription.sets},()=>({...row.sets[0],id:uid(),reps:prescription.reps}));
+  }
+  card.exercises.push(row);
+ }
+ function create(kind,text,host){
+  const store=host.data(),card={kind,id:(kind==='week'?'axo-week-':'')+uid(),date:planner().dateKey()};
+  if(kind==='today')return {...card,items:todayItems(store)};
+  card.name=kind==='week'?'Training week':kind==='template'?'Training template':'Workout';
+  const title=text.match(/(?:named|called)\s+["“]([^"”]{1,100})["”]/i);
+  if(title)card.name=title[1];
+  if(kind==='week'){
+   card.slots=[];card.day=0;
+   // Only unambiguous placements are prefilled. The other days remain editable.
+   let previousTemplate;
+   for(const clause of text.split(/[,;\n]|\band\b/i)){
+    const found=templates(store).filter(t=>mentioned(clause,t.name));
+    const weekdays=days.map((d,i)=>mentioned(clause,d)||mentioned(clause,d.slice(0,3))?i:-1).filter(i=>i>=0);
+    const dayOnly=weekdays.length===1&&[days[weekdays[0]],days[weekdays[0]].slice(0,3)].some(d=>norm(clause)===norm(d));
+    const template=found.length===1?found[0]:dayOnly?previousTemplate:null;
+    if(template)for(const weekday of weekdays)place(card,weekday,template);
+    previousTemplate=template;
+   }
+   card.day=card.slots[0]?.weekday??0;
+  }else{
+   card.exercises=[];
+   const rx=/\b(\d+)\s*(?:sets?\s+of|[x×])\s*(\d+)\b/ig;
+   const parse=match=>match&&+match[1]>=1&&+match[1]<=10&&+match[2]>=1&&+match[2]<=100?{sets:+match[1],reps:+match[2]}:null;
+   const matches=[...text.matchAll(rx)];
+   const source=library(store);
+   const clauses=text.split(/[,;\n]|\band\b/i);
+   const mentions=clauses.map(clause=>source.filter(e=>mentioned(clause,named(e))||mentioned(clause,e.name)));
+   const count=new Set(mentions.flat().map(e=>e.id)).size;
+   const common=matches.length===1&&(count===1||/\beach\b/i.test(text))?parse(matches[0]):null;
+   clauses.forEach((clause,i)=>{
+    const targets=[...clause.matchAll(rx)];
+    const prescription=targets.length===1&&mentions[i].length===1?parse(targets[0]):common;
+    for(const e of mentions[i])addExercise(card,e,host,prescription);
+   });
+  }
+  return card;
+ }
+ function saved(card,store){
+  return (card.kind==='week'?store.weekly_plans:card.kind==='workout'?store.sessions:store.templates).find(r=>r.id===card.id);
+ }
+ function record(card){
+  const base={id:card.id,version:0,name:card.name,notes:'',archived:false,pinned:false};
+  return card.kind==='week'?{...base,slots:card.slots}:{...base,folder:'',exercises:card.exercises};
+ }
+ function validCard(card){
+  if(!card||typeof card.id!=='string'||typeof card.date!=='string')return false;
+  if(card.kind==='today')return Array.isArray(card.items)&&card.items.every(i=>i&&['plan','slot','session'].includes(i.kind)&&typeof i.id==='string');
+  if(typeof card.name!=='string')return false;
+  const hasRows=rows=>Array.isArray(rows)&&rows.every(r=>r&&typeof r.exercise_id==='string'&&Array.isArray(r.sets)&&r.sets.every(s=>s&&typeof s==='object'));
+  if(card.kind==='week')return Number.isInteger(card.day)&&card.day>=0&&card.day<7&&Array.isArray(card.slots)&&card.slots.every(s=>s&&s.template&&hasRows(s.template.exercises));
+  return ['template','workout'].includes(card.kind)&&hasRows(card.exercises);
+ }
+ function render(card,host,esc){
+  if(!validCard(card))return '<p class="muted">This training card is unavailable.</p>';
+  const store=host.data(),cardButton=(op,html,variant='secondary',extra='')=>window.WorkoutUI.button({action:'ask-axo',variant,html,attributes:`data-kind="card-${op}" data-value="${esc(card.id)}" ${extra}`});
+  const group=(heading,action,body)=>`<section class="dashboard-module focus-widget axo-training-card" aria-label="${esc(heading)}"><header class="focus-heading has-options"><h2>${esc(heading)}</h2>${action}</header>${body}</section>`;
+  if(card.kind==='today'){
+   const active=store.sessions.find(s=>s.status==='active');
+   const shown=new Set();
+   const rows=card.items.map((item,i)=>{
+    const {entity,session}=resolve(item,card.date,store);
+    if(!entity)return '<p class="muted">This session is no longer available.</p>';
+    if(session&&shown.has(session.id))return '';
+    if(session)shown.add(session.id);
+    const label=session?(session.status==='active'?'Resume workout':'View workout'):'Start workout';
+    const onPlan=item.kind!=='slot'||widgets().chatPlan()?.id===item.plan;
+    const canStart=onPlan&&!active&&card.date===planner().dateKey()&&validExercises(store,entity.exercises);
+    const footer=session||canStart?cardButton('open',label,'primary',`data-index="${i}"`):'<p class="muted">This session is unavailable to start.</p>';
+    return widgets().workoutPreview(entity.name,entity.exercises,footer);
+   }).join('');
+   const heading=card.date===planner().dateKey()?'Today’s workout':new Date(card.date+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+   return group(heading,'',rows||'<p>No workout is scheduled for this day.</p>');
+  }
+  const existing=saved(card,store),locked=!!existing||!!card.accepted;
+  const source=existing||card,week=card.kind==='week',workout=card.kind==='workout';
+  const ready=week?source.slots?.length&&source.slots.every(s=>validExercises(store,s.template?.exercises)):validExercises(store,source.exercises);
+  const startable=!workout||!store.sessions.some(s=>s.status==='active');
+  const label=existing?(workout?(existing.status==='active'?'Resume workout':'View workout'):week?'View plan':'View template'):workout?'Start workout':'Save';
+  const enabled=existing?available(existing):!locked&&ready&&startable;
+  const act=cardButton('accept',label,'secondary',enabled?'':'disabled');
+  const field=(key,options,label)=>`<label>${label}<select data-axo-field="${key}" data-card="${esc(card.id)}">${options}</select></label>`;
+  const name=locked?'':`<label>Name<input maxlength="100" data-axo-field="name" data-card="${esc(card.id)}" value="${esc(card.name)}"></label>`;
+  if(week){
+   const slots=source.slots||[],day=card.day,slot=slots.find(s=>s.weekday===day);
+   const preview='axo-day-'+esc(card.id);
+   const strip=widgets().dayStrip(slots,day,true,preview,(i,html,attrs)=>window.WorkoutUI.button({action:'ask-axo',className:'focus-day',html,attributes:`data-kind="card-day" data-value="${esc(card.id)}" ${attrs}`}));
+   const choices='<option value="">Rest day</option>'+templates(store).map(t=>`<option value="${esc(t.id)}" ${slot?.template_id===t.id?'selected':''}>${esc(t.name)}</option>`).join('');
+   const edit=locked?'':field('template',choices,'Workout for '+days[day]);
+   const activate=existing&&available(existing)&&widgets().chatPlan()?.id!==existing.id?cardButton('activate','Use this plan'):'';
+   return group(source.name,act,name+`<div class="focus-week" aria-label="Training days">${strip}</div><section id="${preview}" class="focus-day-preview">${edit}${slot?widgets().workoutPreview(slot.template.name,slot.template.exercises):'<p class="muted">Rest day</p>'}</section>`+activate+(!locked&&!templates(store).length?'<p>Save a template first to add it to this week.</p>':''));
+  }
+  const choices='<option value="">Choose an exercise</option>'+library(store).filter(e=>!card.exercises.some(row=>row.exercise_id===e.id)).map(e=>`<option value="${esc(e.id)}">${esc(named(e))}</option>`).join('');
+  const controls=locked?'':name+field('exercise',choices,'Add exercise')+(card.exercises.length?cardButton('undo','Remove last exercise','text'):'');
+  const body=!source.exercises?.length?'':workout?widgets().workoutPreview(source.name,source.exercises):host.templatePreview(source);
+  return group(source.name,act,controls+body+(workout&&!locked&&!startable?'<p>Finish your active workout before starting this one.</p>':''));
+ }
+ async function action(card,op,d,host){
+  if(!validCard(card))return;
+  const store=host.data();
+  if(op==='day'){if(card.kind==='week'&&/^[0-6]$/.test(d.day))card.day=Number(d.day);return;}
+  if(op==='open'){
+   const item=card.items[Number(d.index)];if(!item)return;
+   const {entity,session,week}=resolve(item,card.date,store);
+   if(session)return host.openSession(session);
+   if(!entity||week&&widgets().chatPlan()?.id!==week.id||card.date!==planner().dateKey()||store.sessions.some(s=>s.status==='active')||!validExercises(store,entity.exercises))throw Error('Ask for today’s workout again.');
+   return week?host.startWeekly(week,item.id,card.date):host.startPlanned(entity);
+  }
+  const existing=saved(card,store);
+  if(existing){
+   if(!available(existing))return;
+   if(op==='activate'&&card.kind==='week')return host.activateWeek(existing);
+   if(op!=='accept')return;
+   return card.kind==='week'?host.openWeek(existing):card.kind==='template'?host.openTemplate(existing):host.openSession(existing);
+  }
+  if(card.accepted)return;
+  if(op==='name'){card.name=d.input.trim().slice(0,100)||card.name;return;}
+  if(op==='exercise'){addExercise(card,library(store).find(e=>e.id===d.input),host);return;}
+  if(op==='undo'){card.exercises.pop();return;}
+  if(op==='template'){place(card,card.day,templates(store).find(t=>t.id===d.input));return;}
+  if(op!=='accept')return;
+  const entity=record(card),week=card.kind==='week';
+  const workouts=week?entity.slots.map(s=>s.template):[entity];
+  if(!workouts.length||!workouts.every(t=>validExercises(store,t.exercises)))throw Error('Choose available library exercises before continuing.');
+  if(card.kind==='workout'){
+   if(store.sessions.some(s=>s.status==='active'))throw Error('Finish your active workout first.');
+   await host.startDraft(entity,card.id);
+  }else await host.save(week?'weekly_plan':'template',entity);
+  card.accepted=true;
+ }
+ window.WorkoutAxoTraining={intent,create,render,action};
+})();
