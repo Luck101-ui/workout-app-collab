@@ -1,4 +1,14 @@
 {
+  "action.onboarding-v2-data": {
+    "entry": "section.setup-launcher",
+    "disposition": "shared",
+    "reason": "Opens or dismisses the alpha account data disclosure."
+  },
+  "action.onboarding-v2-data-close": {
+    "entry": "section.setup-launcher",
+    "disposition": "shared",
+    "reason": "Opens or dismisses the alpha account data disclosure."
+  },
   "attribute.templateDisplay": {
     "entry": "section.feature-templates",
     "disposition": "shared",

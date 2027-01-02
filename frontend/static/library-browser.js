@@ -62,6 +62,24 @@ function rows(m,savedOnly=false){
  });
  return presets;
 }
+// Use the same records, catalogue metadata and import path as the Training library.
+function setupWeeks(){
+ const m={kind:'weekly',tab:'browse',weekPreset:true};
+ const saved=rows(m,true).filter(row=>!row.archived);
+ const occupied=new Set((dataset().weekly_plans||[]).map(plan=>plan.id));
+ const catalogue=rows(m).filter(row=>!occupied.has(library().recordId(row.pack)));
+ return [...saved.map(({id,name,meta})=>({id,name,meta})),
+  ...catalogue.map(row=>({id:library().recordId(row.pack),name:row.name,meta:row.meta,packId:row.pack.id}))];
+}
+async function useSetupWeek(id){
+ const week=setupWeeks().find(item=>item.id===id);
+ if(!week)throw Error('Choose an available weekly plan or skip this step.');
+ if(week.packId){
+  if(!library().isReady(week.packId))await library().download(week.packId);
+  await api.addPreset('weekly',week.packId);
+ }
+ return week.id;
+}
 function visibleRows(m){
  let result=rows(m);const q=(m.query||'').trim().toLocaleLowerCase();
  if(m.tab==='archive')result=result.filter(x=>x.archived);
@@ -97,7 +115,7 @@ function preview(m,x){
 function canReorder(m){return m.kind==='basic'&&m.tab==='added'&&m.sort==='default'&&api.prefs().coreAnalytics&&!m.saving;}
 function weekChoice(m,id,name,detail,op='choose-week'){
  const current=api.prefs().dashboard.widgetSettings['training-week']?.planId||'';
- const selectable=op==='choose-week',selected=selectable&&id===current;
+ const selectable=op==='choose-week',selected=selectable&&id===current&&!api.prefs().dashboard.widgetSettings['training-week']?.deferPlan;
  const disabled=m.saving||(!selectable&&!canAddTraining(m));
  const label=`<span><strong>${esc(name)}</strong><small>${esc(detail)}</small></span>`;
  const mark=selected?api.icon('check'):selectable?'':api.icon('plus');
@@ -108,7 +126,7 @@ function chooseWeek(m,id){
  if(id&&!(dataset().weekly_plans||[]).some(plan=>plan.id===id&&!plan.archived&&!plan.deleted)){
   m.error='This plan is no longer available.';api.renderModal();return;
  }
- const settings={...dashboard.widgetSettings['training-week'],planId:id};
+ const settings={...dashboard.widgetSettings['training-week'],planId:id,deferPlan:false};
  if(window.WorkoutPreferences.saveDashboardWidgetSettings('training-week',settings,m.weekPreset)){
   api.render();api.closeModal();
  }
@@ -252,5 +270,5 @@ async function handleAction(action,el){
  return true;
 }
 function init(host){api=host;for(const type of ['input','change'])document.addEventListener(type,e=>{const m=api.getModal(),name=e.target.dataset.libraryBrowserField;if(!isManager(m)||!name||m.saving)return;if(name==='query'){if(type==='input'){m.query=e.target.value;updateResults(m);}return;}if(type!=='change')return;if(name==='kind'){delete m.unseen;m.kind=e.target.value==='weekly'?'weekly':'template';m.query='';m.sort='default';m.filter='all';}else if(name==='sort')m.sort=['name','name-desc'].includes(e.target.value)?e.target.value:'default';else if(name==='filter')m.filter=e.target.value;m.scroll=0;m.focusId=e.target.id;api.renderModal();});}
-window.WorkoutLibraryBrowser= {init,open,attachmentItems,tabs,markup,handleAction,afterRender,remember};
+window.WorkoutLibraryBrowser= {init,open,setupWeeks,useSetupWeek,attachmentItems,tabs,markup,handleAction,afterRender,remember};
 })();
