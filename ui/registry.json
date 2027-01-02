@@ -459,7 +459,7 @@
         "tests/test_friend_presence_browser.cjs",
         "tests/test_social_settings_rows_browser.cjs"
       ],
-      "contract": "Group Overview and Activity share the group heading. Opening a group selects Overview and changing views restores the scroll position. Shared exercises keep both profile positions fixed with independent progress and timers. Only the owner can edit or leave their slot. Leaving shows checked rows when present and otherwise keeps the full preview."
+      "contract": "Friend invitations reserve their QR space on open. Share link and Scan code share one row. Messages lists received invitations with an Accept action. Group Overview and Activity share the group heading. Opening a group selects Overview and changing views restores the scroll position. Shared exercises keep both profile positions fixed with independent progress and timers. Only the owner can edit or leave their slot. Leaving shows checked rows when present and otherwise keeps the full preview."
     },
     {
       "id": "ui.nutrition",

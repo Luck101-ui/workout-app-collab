@@ -336,12 +336,12 @@ function conversations(m,s){
  }
  return rows.sort((a,b)=>b.time-a.time).map(({person,time,snippet,unread})=>
   action('thread',avatar(person)+`<span class="friend-identity"><strong>${esc(person.name)}</strong><small>${esc(snippet)}</small></span><span class="message-meta">${esc(messageTime(time))}${unread?`<strong>${unread} unread</strong>`:''}</span>`,attr(person.id),'message-row')).join('')||
-  emptyMessage(api.icon('friendChat'),'No conversations yet','Choose a friend to send your first message.',newMessage());
+  m.threadError||emptyMessage(api.icon('friendChat'),'No conversations yet','Choose a friend to send your first message.',newMessage());
 }
 function inbox(m,s){
  return window.WorkoutUI.sheet({title:'Messages',large:true,className:'message-sheet',
   headerRight:action('new-message',api.icon('newMessage'),'aria-label="New message" title="New message"','icon-button'),
-  body:`<div data-message-list>${conversations(m,s)}</div>`});
+  body:`${WorkoutFriendInvites.requestsSection()}<div data-message-list>${conversations(m,s)}</div>`});
 }
 function recipientDirectory(query){
  const connected=(live()?.friends||[]).filter(p=>p.mutual).map(p=>contact('presence:'+p.id,p.name));
@@ -459,7 +459,7 @@ async function refreshMessages(){
    replace(timelineNode,timeline(m,live()));
    if(atEnd)scroll.scrollTop=scroll.scrollHeight;
   }else{
-   m.threads=result.threads;
+   m.threads=result.threads;delete m.threadError;
    replace(document.querySelector('[data-message-list]'),conversations(m,live()));
   }
  }catch{/* A later presence refresh retries while the screen stays open. */}
@@ -846,7 +846,11 @@ async function handle(key,d){
    if(d.decision!=='Dismiss'&&!window.confirm(d.decision+'?'))break;
    m.reports=(await call({action:'resolve',id:d.id,decision:d.decision})).reports;api.renderModal();break;
   }
- }catch(error){api.toast(op==='stop'?'Could not reach the server. Renewal stopped on this device.':error.message);}
+ }catch(error){
+  if(op==='inbox'&&!d.kind&&api.getModal()===m&&WorkoutFriendInvites.hasReceived()){
+   show('inbox',{threads:[],threadError:'Conversations could not be loaded.'});
+  }
+  api.toast(op==='stop'?'Could not reach the server. Renewal stopped on this device.':error.message);}
  finally{busy=false;}
  return true;
 }

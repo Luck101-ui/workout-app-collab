@@ -560,7 +560,7 @@ async function handleAction(action,d={},origin){
  if(window.WorkoutActivityFeed.handle(action))return true;
  if(await window.WorkoutSharing.handle(action,d))return true;
  if(await window.WorkoutFriendPresence.handle(action,d))return true;
- if(await window.WorkoutFriendInvites.handle(action))return true;
+ if(await window.WorkoutFriendInvites.handle(action,d))return true;
  if(await F.handleAction(action,d,origin))return true;
  if(!action.startsWith('groups-'))return false;
  if(action.startsWith('groups-module-')){await modules.action(action,d,origin);return true;}

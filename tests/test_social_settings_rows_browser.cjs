@@ -73,7 +73,7 @@ const {chromium} = require('playwright');
       await page.locator('[data-action=groups-find-friends]').first().click();
       await page.locator('[data-friend-qr]').waitFor();
       assert(await page.getByRole('button',{name:'Share link'}).isVisible());
-      assert(await page.getByRole('button',{name:'Copy link'}).isVisible());
+      assert(await page.getByRole('button',{name:'Scan code'}).isVisible());
       assert.equal(await page.getByText('No more people to add').count(),0);
       await page.locator('.sheet-grabber').click();
     };
