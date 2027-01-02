@@ -284,6 +284,11 @@
     "disposition": "shared",
     "reason": "Part of the Train together invitation and shared exercise workflow."
   },
+  "action.share-together-clear": {
+    "entry": "topic.train-together",
+    "disposition": "shared",
+    "reason": "The exercise picker guide explains clearing all selected exercises before joining."
+  },
   "action.share-together-end": {
     "entry": "topic.train-together",
     "disposition": "shared",

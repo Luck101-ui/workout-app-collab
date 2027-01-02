@@ -6581,7 +6581,8 @@
         "static/store.js",
         "static/style.css",
         "static/themes.css",
-        "static/tracking.js"
+        "static/tracking.js",
+        "static/train-together.js"
       ]
     },
     "full-height": {

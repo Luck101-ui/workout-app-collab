@@ -4,8 +4,8 @@
 let api,source,demo,joining=false;
 const key='workout.together.demo';
 const esc=value=>api.esc(String(value??''));
-const button=(op,label,attrs='',variant='secondary')=>window.WorkoutUI.button({
- action:'share-together-'+op,html:label,variant,attributes:attrs
+const button=(op,label,attrs='',variant='secondary',modifiers=[])=>window.WorkoutUI.button({
+ action:'share-together-'+op,html:label,variant,modifiers,attributes:attrs
 });
 function init(host,context){
  api=host;source=context;
@@ -152,11 +152,32 @@ function menu(ex){
  const paired=r.pairs[ex.id];
  return paired||match(r,ex)?button(paired?'unpair':'pair',paired?'Do separately':'Do together','data-slot="'+esc(ex.id)+'"','text'):'';
 }
+function joinLabel(count){
+ return count?'Join with '+count+(count===1?' exercise':' exercises'):'Join without exercises';
+}
+function updateChoices(sheet,selected){
+ const count=selected.size;
+ sheet.querySelector('[data-choice-count]').textContent=count+' selected';
+ sheet.querySelector('[data-action="share-together-clear"]').disabled=!count;
+ sheet.querySelector('[data-action="share-together-join"]').textContent=joinLabel(count);
+}
+document.addEventListener('change',event=>{
+ const input=event.target;
+ if(!input.matches('[data-together-choice] input'))return;
+ const m=api.getModal();
+ if(m?.type!=='share-together-choose')return;
+ if(input.checked)m.selected.add(input.value);
+ else m.selected.delete(input.value);
+ updateChoices(input.closest('[role="dialog"]'),m.selected);
+});
 function modal(m){
  if(m.type==='share-together-jam')return window.WorkoutJam.sheet(m);
  if(m.type==='share-together-choose'){
-  const list=m.rows.map(r=>`<label data-together-choice><input type="checkbox" value="${esc(r.slot)}" checked><span>${esc(r.name)}<small>${r.sets.length} planned sets</small></span></label>`).join('');
-  return api.sheet('Train with '+m.name,`<p class="sheet-note">${m.demo?'Jess accepts automatically in this demo.':'Your partner will receive an invitation.'} ${m.expected?'Join the selected exercises in your active workout.':'Join the selected exercises. You can also start with none selected.'} Each person logs their own sets.</p><h3>Shared exercises</h3>${list||'<p>Add exercises together once connected.</p>'}`,button('join','Join workout','','primary'));
+  const count=m.selected.size;
+  const list=m.rows.map(r=>`<label data-together-choice><input type="checkbox" value="${esc(r.slot)}" ${m.selected.has(r.slot)?'checked':''}><span>${esc(r.name)}<small>${r.sets.length} planned ${r.sets.length===1?'set':'sets'}</small></span></label>`).join('');
+  const controls=`<div data-together-choice-tools><span data-choice-count role="status">${count} selected</span>${button('clear','Clear all',count?'':'disabled','text')}</div>`;
+  const body='<h3>Exercises to add</h3>'+(list?controls+list:'<p>No exercises to add yet.</p>');
+  return api.sheet('Train with '+m.name,body,button('join',joinLabel(count),'','primary',['full']));
  }
  if(m.type==='share-together-end')return api.sheet('Leave partner session?', '<p>Your workout and logged sets stay open.</p>',button('leave','Leave session','','primary'));
  return null;
@@ -177,11 +198,20 @@ async function handle(op,d,m){
   if(!workout&&!isJess(p))throw Error('Join is unavailable for this workout.');
   const lib=api.getData().exercises;
   const rows=available(p).filter(row=>row.slot&&lib.some(e=>!e.archived&&e.id===row.exercise_id&&e.measurement===row.measurement));
-  api.openModal({type:'share-together-choose',name:p.name,person:p.id,demo:!!p.demo,rows,workout,expected:api.activeSession()||null,returnTo:m});return true;
+  api.openModal({type:'share-together-choose',name:p.name,person:p.id,demo:!!p.demo,rows,selected:new Set(rows.map(row=>row.slot)),workout,expected:api.activeSession()||null,returnTo:m});return true;
+ }
+ if(op==='clear'&&m?.type==='share-together-choose'){
+  m.selected.clear();
+  const sheet=document.querySelector('#modal-root [role="dialog"]');
+  const choices=sheet.querySelectorAll('[data-together-choice] input');
+  for(const input of choices)input.checked=false;
+  choices[0]?.focus({preventScroll:true});
+  updateChoices(sheet,m.selected);
+  return true;
  }
  if(op==='join'&&m?.type==='share-together-choose'){
   if(joining)return true;
-  const selected=new Set([...document.querySelectorAll('[data-together-choice] input:checked')].map(n=>n.value));
+  const selected=new Set(m.selected);
   const p=source.training().find(p=>p.id===m.person&&p.canViewLiveWorkout);
   if(!p||(!m.demo&&source.live()?.friends.find(f=>'presence:'+f.id===p.id)?.together_workout!==m.workout))throw Error('This workout has changed. Reopen Join.');
   joining=true;

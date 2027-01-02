@@ -617,7 +617,9 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 @media(min-width:700px){.partner-workout-sheet .sheet-content{padding-inline:26px}}
 
 [data-live-workout-details]>[data-together-join]{width:100%;margin-block:4px 14px}
-[data-together-choice]{display:flex;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--line)}
+[data-together-choice-tools]{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted)}
+[data-together-choice-tools] button{min-height:44px}
+[data-together-choice]{cursor:pointer;display:flex;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--line)}
 [data-together-choice] input{flex:none;width:20px;height:20px;accent-color:var(--blue)}
 [data-together-choice] small,[data-together-strip] small{display:block;margin-top:3px;font-weight:400;color:var(--muted);font-size:.85rem}
 [data-together-header-line],[data-together-strip]{display:flex;align-items:center;justify-content:space-between;gap:10px}

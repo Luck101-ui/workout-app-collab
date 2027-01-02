@@ -242,7 +242,7 @@ const {chromium}=require('playwright');
   });
   await jess.p.waitForFunction(()=>!WorkoutStore.getState().pending&&!WorkoutStore.getState().syncing);
   await viewer.getByRole('button',{name:'Join workout with Alex'}).click();
-  await jess.p.getByRole('button',{name:'Join workout',exact:true}).click();
+  await jess.p.getByRole('button',{name:/^Join with \d+ exercises?$/}).click();
   await jess.p.locator('[data-together-header]').getByText('Waiting for Alex to accept').waitFor();
   await alex.p.evaluate(()=>WorkoutFriendPresence.refresh(true));
   await alex.p.getByRole('button',{name:'Accept',exact:true}).click();
