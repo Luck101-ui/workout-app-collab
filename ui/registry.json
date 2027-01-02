@@ -567,6 +567,7 @@
       "classes": [],
       "tests": [
         "tests/test_initial_configuration_browser.cjs",
+        "tests/test_settings_size_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
         "tests/test_axo_language.cjs",
         "tests/test_axo_manual.cjs",

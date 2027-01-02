@@ -8,12 +8,10 @@ location: "Settings → Developer → Setup Launcher"
 
 # Setup Launcher
 
-Configure a profile through one path: name and units, experience, tracking detail, goals, workout starting preference, food/macros, and final review. Alpha users also confirm the account data explanation.
+Welcome to Axo opens profile setup. On Your profile, choose your profile name and measurement units. The text and icon size slider runs from 90% to 150%, with 100% in the middle. Alpha users can open About your data inside the consent card and return with Done. Continuing requires the consent checkbox.
 
-Experience suggests guidance independently of tools. Returning after a break is separate context. Light hides effort fields; Standard enables RIR and RPE; Detailed also enables tempo/execution and Programming. Muscle Visualizer, Templates, Dashboard and Basic Analytics start enabled for everyone. Advanced Analytics starts enabled for Standard and Detailed. Individual tool choices take priority.
+Training experience suggests a layout. Returning after a break is a separate choice. On Choose your layout, open a chevron to compare the home screen, workout controls and a sample set. Select the circle on the right to choose a layout.
 
-Choose up to two goals, or Just track and explore alone. Build muscle offers up to two optional focus areas, saved for future library presentation. Weight-change goals suggest bodyweight tracking. Saved workouts and weekly plans offer your own content, beginner starters or deciding later. Beginner selections open an existing programme preview after applying; they are never installed automatically.
+Focused goes straight to Your weekly plan. Select a saved plan or a catalogue plan and tap Use this plan. Skip for now lets you choose later from Training.
 
-The final review shows the suggested dashboard cards, removable before saving. Guidance, tools, bodyweight, body measurements and appearance remain editable. One new dashboard preset is created; existing presets and workout records remain. No additional Training review preset is created. Training check-ins are outside setup.
-
-The optional ten-question Help me choose quiz proposes a tracking level. Accept it or keep your choice. Individual tool overrides are preserved. Older unfinished drafts restart at the first screen with compatible answers retained; current drafts resume. Preview never applies settings. The exercise library is unchanged in this release; ongoing personalised assistance is not implemented.
+Complete and Full control include training goals, starting workouts and a dashboard review. Choose up to two goals. Build muscle offers up to two optional focus areas. You can review guidance, tools, dashboard cards and extras before applying setup. Existing saved presets and workout records stay available. The developer preview uses sample choices.

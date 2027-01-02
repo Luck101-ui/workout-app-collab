@@ -30,10 +30,27 @@ function textSize(value){
  const n=Number(value);
  return Number.isFinite(n)&&n>=sizeRange.min&&n<=sizeRange.max?Math.round(n):defaults.textSize;
 }
+// Each half of the track spans 50 positions. The lower half covers 90–100%.
+function sizePosition(value){
+ const size=textSize(value);
+ return size<100?100-(100-size)*5:size;
+}
+function sliderSize(input){return textSize(input.value<100?100+(Number(input.value)-100)/5:input.value);}
+function sizeKeydown(event){
+ const input=event.target;
+ if(!input.matches?.('.size-control input[type=range]'))return;
+ const delta={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[event.key];
+ if(!delta)return;
+ event.preventDefault();
+ input.value=sizePosition(Math.max(sizeRange.min,Math.min(sizeRange.max,sliderSize(input)+delta)));
+ input.dispatchEvent(new Event('input',{bubbles:true}));
+ input.dispatchEvent(new Event('change',{bubbles:true}));
+}
 function previewSize(input,setup=false){
- const size=textSize(input.value),root=document.documentElement;
+ const size=sliderSize(input),root=document.documentElement;
  if(setup)root.style.setProperty('--setup-scale',size/100);
  else applySize(size);
+ input.setAttribute('aria-valuenow',String(size));
  input.setAttribute('aria-valuetext',size+'%');
  input.parentElement.querySelector('output').value=size+'%';
  return size;
@@ -62,7 +79,7 @@ function manualURL(base){
  for(const [key,value] of Object.entries(current))url.searchParams.set(key,String(value));
  return url.href;
 }
-window.WorkoutAppearance={manualURL,defaults,sizeRange,textSize,previewSize,themes,plannedThemes,catalogue,groups,design,shapes,normalize,resolve,palette,contrast,apply};
+window.WorkoutAppearance={manualURL,defaults,sizeRange,textSize,sizePosition,sizeKeydown,previewSize,themes,plannedThemes,catalogue,groups,design,shapes,normalize,resolve,palette,contrast,apply};
 if(document.currentScript?.hasAttribute('data-manual')){
  const options=new URLSearchParams(location.search);
  apply({theme:options.get('theme'),scheme:options.get('scheme')||'system',font:options.get('font'),accent:options.get('accent'),textSize:options.get('textSize'),increaseContrast:options.get('increaseContrast')==='true'});

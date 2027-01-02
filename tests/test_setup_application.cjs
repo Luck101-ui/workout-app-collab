@@ -18,7 +18,7 @@ test('current drafts resume while older drafts restart the reviewed single flow'
   assert.equal(h.opened.stepKey,key==='nutrition'?'ready':key);assert.equal(h.opened.draft.name,'Keep me');assert.equal(h.opened.draft.overrides.rirEnabled,false);
  }
  Q.startAccount({previewVersion:2,stepKey:'ready',draft:{name:'Old',quizOpen:true,quizAnswers:[0,1]}});
- assert.equal(h.opened.stepKey,'profile');assert.equal(h.opened.draft.quizOpen,false);assert.deepEqual(plain(h.opened.draft.quizAnswers),[0,1]);
+ assert.equal(h.opened.stepKey,'welcome');assert.equal(h.opened.draft.quizOpen,false);assert.deepEqual(plain(h.opened.draft.quizAnswers),[0,1]);
 });
 
 function accountHost(storage=new Storage()){
@@ -30,7 +30,7 @@ test('legacy account drafts migrate compatible answers into the current flow and
  for(const [oldExperience,experience] of [['Just getting started','new'],['Some experience','developing'],['Experienced','experienced']]){
   const h=accountHost(),saved={type:'onboarding',step:11,live:true,saving:true,error:'old',returnTo:{},draft:{appearance:{theme:'axo',scheme:'light'},name:'Keep my name',units:'imperial',consent:true,experience:oldExperience,goals:['Build muscle','Track my training','Build muscle'],days:'4',place:'Home',reminders:true}};
   const before=JSON.stringify(saved);Q.startAccount(saved);const m=h.opened;
-  assert.equal(JSON.stringify(saved),before);assert.equal(m.previewVersion,2);assert.equal(m.stepKey,'profile');assert.equal(m.step,0);assert.equal(m.live,true);assert.equal(m.applySetup,true);
+  assert.equal(JSON.stringify(saved),before);assert.equal(m.previewVersion,2);assert.equal(m.stepKey,'welcome');assert.equal(m.step,0);assert.equal(m.live,true);assert.equal(m.applySetup,true);
   for(const [key,value] of Object.entries({name:'Keep my name',theme:'midnight',scheme:'light',units:'imperial',consent:true,experience,familiarity:'simple',support:'occasional',dashboardMode:'add'}))assert.equal(m.draft[key],value);
   assert.deepEqual(plain(m.draft.selectedGoals),['hypertrophy']);assert.deepEqual(plain(m.draft.quizAnswers),[]);assert.equal(m.draft.days,undefined);assert.equal(m.saving,undefined);assert.equal(m.error,undefined);assert.equal(m.returnTo,undefined);
   const persisted=JSON.parse(h.storage.getItem('workout.alpha.setup-draft'));assert.deepEqual(persisted,plain(m));Q.startAccount(persisted);assert.deepEqual(plain(h.opened),persisted);
@@ -38,7 +38,7 @@ test('legacy account drafts migrate compatible answers into the current flow and
 });
 test('missing or unusable legacy drafts open the current account setup safely',()=>{
  for(const saved of [null,42,'old',[],{}, {previewVersion:2}, {draft:[]}, {draft:{name:42,units:'bad',experience:'__proto__',goals:'bad',consent:'true',appearance:{theme:'__proto__',scheme:'bad'}}}]){
-  const h=accountHost();Q.startAccount(saved);assert.equal(h.opened.previewVersion,2);assert.equal(h.opened.stepKey,'profile');assert.equal(h.opened.draft.name,'Account name');assert.equal(h.opened.draft.units,'metric');assert.equal(h.opened.draft.experience,'unspecified');assert.equal(h.opened.draft.theme,'graphite');assert.equal(h.opened.draft.consent,false);assert.deepEqual(plain(h.opened.draft.goals),['Stay consistent']);
+  const h=accountHost();Q.startAccount(saved);assert.equal(h.opened.previewVersion,2);assert.equal(h.opened.stepKey,'welcome');assert.equal(h.opened.draft.name,'Account name');assert.equal(h.opened.draft.units,'metric');assert.equal(h.opened.draft.experience,'unspecified');assert.equal(h.opened.draft.theme,'graphite');assert.equal(h.opened.draft.consent,false);assert.deepEqual(plain(h.opened.draft.goals),['Stay consistent']);
  }
 });
 test('a failed migration write keeps the old stored draft and shows the recovery message immediately',()=>{

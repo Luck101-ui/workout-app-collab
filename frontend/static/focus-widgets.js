@@ -14,8 +14,8 @@ const select=(key,label,values,current)=>`<label>${label}<select data-focus-sett
 function saveSettings(id,patch,preset){const saved=window.WorkoutPreferences.saveDashboardWidgetSettings(id,{...settings(id),...patch},preset);host.render();if(['focus-widget-settings','dashboard-widget-detail'].includes(host.getModal()?.type))host.renderModal();return saved;}
 function title(name,options=false,optionsLabel=name+' settings',selectable=false){return `<header class="focus-heading ${options?'has-options':''}"><h2>${selectable?action('choose-lift',`<span>${esc(name)}</span>${liftChevron()}`,`aria-label="${esc(name)} — choose exercise" aria-haspopup="dialog"`,'focus-lift-title'):esc(name)}</h2>${options?action('settings','<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',`aria-label="${esc(optionsLabel)}" aria-haspopup="dialog"`,'icon-button focus-options'):''}</header>`;}
 function plans(){return (data().weekly_plans||[]).filter(p=>!p.archived&&!p.deleted).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||a.name.localeCompare(b.name));}
-function selectedPlan(opts){const available=plans();return opts.planId?available.find(p=>p.id===opts.planId):available[0];}
-function todayPlan(planId){const available=plans();return available.find(plan=>plan.id===planId)||available[0];}
+function selectedPlan(opts){if(opts.deferPlan&&!opts.planId)return;const available=plans();return opts.planId?available.find(p=>p.id===opts.planId):available[0];}
+function todayPlan(planId,deferPlan=false){const available=plans();return available.find(plan=>plan.id===planId)||(deferPlan?undefined:available[0]);}
 function selectedDay(opts){return opts.day===null?null:Number.isInteger(opts.day)&&opts.day>=0&&opts.day<7?opts.day:(new Date().getDay()+6)%7;}
 function weeklySetTarget(set,measurement){
  if(measurement==='duration'||measurement==='distance_duration'){
@@ -86,7 +86,7 @@ function restDayGuidance(plan,progress,opts){
 const libraryDays=new Map();
 let todaySelection=null;
 function trainingWeek(options={}){
- const opts=settings('training-week'),today=options.today===true,plan=options.plan||(today?todayPlan(opts.planId):selectedPlan(opts)),compact=options.size==='small';
+ const opts=settings('training-week'),today=options.today===true,plan=options.plan||(today?todayPlan(opts.planId,opts.deferPlan):selectedPlan(opts)),compact=options.size==='small';
  const date=new Date().toDateString(),activeWeek=today&&data().sessions.find(s=>s.status==='active')?.plan_snapshot?.weekly_plan;
  const openingDay=activeWeek&&activeWeek.id===plan?.id?activeWeek.weekday:selectedDay({});
  const selected=suggestsMissed()&&opts.selectionDate!==date?{}:opts;
@@ -126,7 +126,7 @@ function dayWorkouts(entries,plan,day,today,library){
 function toggleInlineDay(widget,button,day,expanded){
  const id='training-week',opts=settings(id),libraryId=widget.dataset.libraryWeek;
  const focused=!!widget.closest('[data-focused-training]');
- const plan=libraryId?plans().find(p=>p.id===libraryId):focused?todayPlan(opts.planId):selectedPlan(opts);
+ const plan=libraryId?plans().find(p=>p.id===libraryId):focused?todayPlan(opts.planId,opts.deferPlan):selectedPlan(opts);
  if(!plan){host.render();return;}
  if(focused)todaySelection={plan:plan.id,date:new Date().toDateString(),day:expanded?day:null};
  else if(libraryId)libraryDays.set(libraryId,expanded?day:null);
@@ -248,7 +248,7 @@ async function click(el){
   if(!Number.isInteger(day)||day<0||day>6)return;
   const expanded=el.getAttribute('aria-expanded')!=='true';
   if(widget?.closest('[data-focused-training]')){
-   const plan=selectedPlan(settings('training-week'))||plans()[0];
+   const opts=settings('training-week'),plan=todayPlan(opts.planId,opts.deferPlan);
    if(plan)return toggleInlineDay(widget,widget.querySelector('.focus-day[data-day="'+day+'"]'),day,expanded);
    todaySelection={plan:plan?.id,date:new Date().toDateString(),day:expanded?day:null};host.render();
    document.querySelector(`[data-focused-training] .focus-day[data-day="${day}"]`)?.focus({preventScroll:true});return;

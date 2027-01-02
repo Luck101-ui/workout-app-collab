@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20270102-compact-week-summary-1';
+const APP_RELEASE='20270102-welcome-plan-library-4';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -640,12 +640,13 @@ document.addEventListener('change',event=>{const el=event.target;if(el.hasAttrib
   return;
  }const key=el.dataset.setting;if(!key)return;if(key==='flourishLevel'){if(!setFlourishLevel(el.value))el.value=prefs().flourishLevel;return;}if(Object.hasOwn(window.WorkoutAppearance.themes[prefs().theme].locks||{},key))return;if(key==='textSize'){
   const p=prefs();p.textSize=window.WorkoutAppearance.previewSize(el);
-  if(!savePrefs(p)){el.value=prefs().textSize;window.WorkoutAppearance.previewSize(el);}
+  if(!savePrefs(p)){el.value=window.WorkoutAppearance.sizePosition(prefs().textSize);window.WorkoutAppearance.previewSize(el);}
   return;
  }if(key==='accent'){saveAccent(el.value);return;}if(key==='anatomyRecoveryHours'&&!el.reportValidity())return;const p=prefs(),value=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;if(key==='anatomyRecoveryHours'&&value===p.anatomyRecoveryHours)return;if(key==='analytics'){writeLocal('workout.analyticsBeta',value);if(!value&&state.tab==='analytics')state.tab='start';}else if(key==='sound'){p.restSound=value;writeLocal('workout.sound',value);}else if(key.startsWith('dashboardLibrary.')&&Object.hasOwn(window.WorkoutDashboard.libraryDefaults,key.slice(17)))p.dashboardLibrary[key.slice(17)]=value;else if(key.startsWith('visible.'))p.visible[key.slice(8)]=value;else if(key in settingDefaults)p[key]=value;else return;if(!savePrefs(p)){if(key==='resumeLayout')el.value=prefs().resumeLayout==='bar'?'bar':'pill';if(key==='syncEnabled')el.checked=prefs().syncEnabled;return;}if(key==='restTimer'&&!value){timer=null;writeLocal('workout.rest',null);}if(key==='syncEnabled'){updateSync();updateEditorSaveState();const area=$('[data-sync-settings-status]');if(area)area.textContent=syncDescription();const syncRow=$('.settings-page [data-action="sync-now"]');if(syncRow)syncRow.hidden=!value;const previewNote=$('[data-sync-preview-note]');if(previewNote)previewNote.hidden=!value;const errorRow=$('[data-sync-settings-error]');if(errorRow)errorRow.hidden=!(state.store?.saveError||(value&&state.store?.error));return;}if((key==='restSound'||key==='sound')&&value)prepareAudio();if(key==='weeklyExpanded')window.WorkoutWeeklyUI?.setExpanded(value);if(key==='templatesExpanded')state.templatesExpanded=value;render();const scroll=$('.settings-page .sheet-content')?.scrollTop||0;renderModal();if($('.settings-page .sheet-content'))$('.settings-page .sheet-content').scrollTop=scroll;});
 document.addEventListener('change',event=>{const key=event.target.dataset.workspaceVisible;if(!key)return;const p=prefs(),selected=workspaceFeatures().filter(f=>f.enabled);if(event.target.checked&&selected.length>=workspaceCapacity()){event.target.checked=false;toast(`Choose up to ${workspaceCapacity()} tabs on this screen.`);return;}if(!event.target.checked&&selected.length===1){event.target.checked=true;toast('Keep at least one Training screen selected.');return;}p.hiddenWorkspaces=event.target.checked?p.hiddenWorkspaces.filter(k=>k!==key):[...new Set([...p.hiddenWorkspaces,key])];if(p.hiddenWorkspaces.includes(p.workspaceStart))p.workspaceStart='first';savePrefs(p);render();renderModal();});
 window.addEventListener('resize',()=>{if(state.modal?.type==='settings')$$('[data-workspace-capacity]').forEach(el=>{el.outerHTML=workspaceCapacityMarkup();});});
 function saveAccent(value){if(!/^#[a-f\d]{6}$/i.test(value))return;const p=prefs();if(window.WorkoutAppearance.themes[p.theme].locks?.accent)return;p.accent=value;savePrefs(p);applyDisplaySettings();}
+document.addEventListener('keydown',window.WorkoutAppearance.sizeKeydown);
 document.addEventListener('input',event=>{if(event.target.dataset.setting==='textSize')window.WorkoutAppearance.previewSize(event.target);else if(event.target.dataset.setting==='accent')saveAccent(event.target.value);});
 // Store the choice in the click turn, before a sync-driven rerender can replace
 // the details node and discard its asynchronously delivered toggle event.

@@ -1346,6 +1346,7 @@
   "setup-full-summary": "ui.planning",
   "setup-goals": "ui.planning",
   "setup-guide-sheet": "ui.planning",
+  "setup-consent-card": "ui.help",
   "setup-layout-card": "ui.help",
   "setup-layout-edit": "ui.help",
   "setup-layout-options": "ui.help",

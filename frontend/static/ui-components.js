@@ -25,9 +25,9 @@
     return `<div class="${c.overlay}" data-${c.namespace}="${c.backdropAction}"><section class="${c.panel} ${large?'large':''}${className?' '+escape(className):''}" role="dialog" aria-modal="true" aria-label="${escape(title)}"><div class="sheet-drag-region" data-sheet-drag-region><button type="button" class="sheet-grabber" data-${c.namespace}="${escape(closeAction ?? c.closeAction)}" aria-label="${variant==='settings'?'Close Settings sheet':'Close sheet'}" title="Drag down to close"><span class="${c.handle}"></span></button>${heading}</div><div class="${c.body}">${body}</div>${footer?`<${c.footerTag} class="${c.footer}">${footer}</${c.footerTag}>`:''}</section></div>`;
   }
 function sizeControl(value,setup=false){
- const {sizeRange,textSize}=window.WorkoutAppearance;
+ const {sizeRange,textSize,sizePosition}=window.WorkoutAppearance;
  const size=textSize(value),id=setup?'setup-size':'accessibility-size';
- return `<div class="size-control"><label for="${id}">Text and icon size</label><output for="${id}">${size}%</output><input type="range" id="${id}" ${setup?'data-setup-field="textSize"':'data-setting="textSize"'} min="${sizeRange.min}" max="${sizeRange.max}" step="1" value="${size}" aria-valuetext="${size}%"><div aria-hidden="true"><span>Small</span><span>Large</span></div></div>`;
+ return `<div class="size-control"><label for="${id}">Text and icon size</label><output for="${id}">${size}%</output><input type="range" id="${id}" ${setup?'data-setup-field="textSize"':'data-setting="textSize"'} min="${sizePosition(sizeRange.min)}" max="${sizeRange.max}" step="1" value="${sizePosition(size)}" aria-valuemin="${sizeRange.min}" aria-valuemax="${sizeRange.max}" aria-valuenow="${size}" aria-valuetext="${size}%"><div aria-hidden="true"><span>Small</span><span>Large</span></div></div>`;
 }
   window.WorkoutUI = Object.freeze({button, sheet, sizeControl});
 })();

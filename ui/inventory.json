@@ -14305,6 +14305,7 @@
         "static/groups-ui.js",
         "static/groups.css",
         "static/import-model.js",
+        "static/library-browser.js",
         "static/manual-reader.js",
         "static/mapping-ui.js",
         "static/mapping.js",
@@ -15428,6 +15429,16 @@
         "static/style.css"
       ]
     },
+    "setup-consent-card": {
+      "definitions": [
+        "static/onboarding.css"
+      ],
+      "owner": "ui.help",
+      "references": [
+        "static/onboarding.css",
+        "static/setup-preview.js"
+      ]
+    },
     "setup-dashboard-choice": {
       "definitions": [
         "static/onboarding.css"
@@ -15494,7 +15505,6 @@
       ],
       "owner": "ui.planning",
       "references": [
-        "static/setup-preview.js",
         "static/style.css"
       ]
     },
@@ -15574,8 +15584,7 @@
       ],
       "owner": "ui.help",
       "references": [
-        "static/onboarding.css",
-        "static/setup-preview.js"
+        "static/onboarding.css"
       ]
     },
     "setup-layout-options": {
@@ -15643,8 +15652,7 @@
       ],
       "owner": "ui.help",
       "references": [
-        "static/onboarding.css",
-        "static/setup-preview.js"
+        "static/onboarding.css"
       ]
     },
     "setup-preview-note": {
@@ -15673,8 +15681,7 @@
       ],
       "owner": "ui.planning",
       "references": [
-        "static/onboarding.css",
-        "static/setup-preview.js"
+        "static/onboarding.css"
       ]
     },
     "setup-quick-data": {
@@ -15683,8 +15690,7 @@
       ],
       "owner": "ui.planning",
       "references": [
-        "static/onboarding.css",
-        "static/setup-preview.js"
+        "static/onboarding.css"
       ]
     },
     "setup-quick-options": {
@@ -16335,6 +16341,7 @@
       ],
       "owner": "ui.field",
       "references": [
+        "static/appearance.js",
         "static/onboarding.css",
         "static/style.css",
         "static/ui-components.js"
@@ -19811,7 +19818,7 @@
       ]
     },
     "ui.help": {
-      "classCount": 54,
+      "classCount": 55,
       "classes": [],
       "consumers": [
         "static/accounts.css",
@@ -19848,6 +19855,7 @@
       "status": "catalogued",
       "tests": [
         "tests/test_initial_configuration_browser.cjs",
+        "tests/test_settings_size_browser.cjs",
         "tests/test_axo_metric_help_browser.cjs",
         "tests/test_axo_language.cjs",
         "tests/test_axo_manual.cjs",
@@ -20962,6 +20970,7 @@
       "static/groups.css",
       "static/library-browser.css",
       "static/needs-widgets.css",
+      "static/onboarding.css",
       "static/style.css"
     ],
     "--option-bg": [

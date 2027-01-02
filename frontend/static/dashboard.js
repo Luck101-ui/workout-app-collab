@@ -109,14 +109,14 @@ function initialConfiguration(input={}){
  const needs={setupModel:3,selectedGoals:goals,detail,experience:['new','developing','experienced'].includes(input.experience)?input.experience:'unspecified',returning:input.returning===true,structure,
  trackWeight:typeof input.trackWeight==='boolean'?input.trackWeight:weightGoal,trackFood:input.trackFood===true,trackMeasurements:input.trackMeasurements===true,
  muscleFocus:goals.includes('hypertrophy')?[...new Set((input.muscleFocus||[]).filter(x=>muscleFocuses.includes(x)))].slice(0,2):[],
- removedWidgets:[...new Set((input.removedWidgets||[]).filter(id=>modules.some(m=>m.id===id)))],planId:typeof input.planId==='string'?input.planId:'',
+ removedWidgets:[...new Set((input.removedWidgets||[]).filter(id=>modules.some(m=>m.id===id)))],planId:typeof input.planId==='string'?input.planId:'',...(input.deferPlan===true?{deferPlan:true}:{}),
  starterRoute:['own','beginner','later'].includes(input.starterRoute)?input.starterRoute:'later',starterId:typeof input.starterId==='string'?input.starterId:''};
  const signals={consistency:'weekly-workouts',strength:'exercise-watchlist',hypertrophy:'muscle-volume-bars',conditioning:'conditioning',health:'core-overview','fat-loss':'weekly-workouts','weight-gain':'weekly-workouts',explore:'core-overview'};
  let ids=structure==='weekly'?['start-workout-pill','training-week']:structure==='template'?['start-workout-pill','template-chooser']:['start-workout'];
  ids.push(...(goals.length?goals:['explore']).map(g=>signals[g]));
  if(needs.trackWeight)ids.push('bodyweight-trend');if(needs.trackFood)ids.push('macros');if(needs.trackMeasurements)ids.push('body-measurements');
  ids=[...new Set(ids)].filter(id=>!needs.removedWidgets.includes(id));
- return {version:1,name:'My starting dashboard',modules:ids,days:7,mergedWidgets:[],widgetSettings:{'training-week':{planId:needs.planId},'bodyweight-trend':{interval:7,range:'90',smooth:'off'},macros:{view:'day'},basic:{days:7,weeklyMax:7,libraryDefaults:true,mappingSource:'current',pins:[],layers:{}}},needs,review:null};
+ return {version:1,name:'My starting dashboard',modules:ids,days:7,mergedWidgets:[],widgetSettings:{'training-week':{planId:needs.planId,...(needs.deferPlan?{deferPlan:true}:{})},'bodyweight-trend':{interval:7,range:'90',smooth:'off'},macros:{view:'day'},basic:{days:7,weeklyMax:7,libraryDefaults:true,mappingSource:'current',pins:[],layers:{}}},needs,review:null};
 }
 
 function needsConfiguration(input={}){

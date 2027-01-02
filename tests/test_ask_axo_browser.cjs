@@ -45,6 +45,7 @@ const {chromium} = require('playwright');
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
     await page.evaluate(()=>WorkoutSetupPreview.startAccount(null));
     const next=()=>action('onboarding-v2-next');
+    await next();
     await page.locator('[data-setup-field=name]').fill('Sample');
     await next();
     await page.locator('[data-setup-field=experience][value=new]').check();

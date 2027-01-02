@@ -1,6 +1,6 @@
 /* Shared setup: preview, account startup and reviewed application to this profile. */
 (()=>{'use strict';
-const steps=[['profile','Your profile'],['experience','Training experience'],['familiarity','Layout and guidance'],['goals','Your goals'],['dashboard','Starting workouts'],['ready','Your starting setup']];
+const steps=[['welcome','Welcome to Axo'],['profile','Your profile'],['experience','Training experience'],['familiarity','Layout and guidance'],['goals','Your goals'],['dashboard','Starting workouts'],['ready','Your starting setup']];
 const themes={graphite:[window.WorkoutAppearance.themes.graphite.name,'A clean, familiar look for everyday training. Plain and simple.'],performance:[window.WorkoutAppearance.themes.performance.name,'Sharper shapes and strong headings for a focused training workspace.'],midnight:[window.WorkoutAppearance.themes.midnight.name,'Cool blue surfaces with a calm, focused feel. Available in light and dark.']};
 const experiences=[
  ['new','New to training','I’m learning the exercises and how to put a workout together.'],
@@ -47,13 +47,13 @@ function appearance(d){
  const current=host.getAppearance();
  return window.WorkoutAppearance.normalize({...current,theme:d.theme,scheme:d.scheme,accent:setup.setupAccent(current.accent)});
 }
-function style(d){const a=appearance(d),A=window.WorkoutAppearance,v=A.palette(a),design=A.design(a),vars={};['bg','raised','surface','deep','line','text','muted'].forEach((k,i)=>vars[k]=v.colors[i]);Object.assign(vars,A.shapes(a),{blue:v.ink,'blue-soft':v.soft,'setup-card':a.theme==='graphite'&&v.mode==='dark'?v.colors[2]:v.colors[1],'accent-fill':v.p.accent,'on-accent':v.onAccent,'theme-radius':design.radius+'px','theme-card-radius':design.cardRadius+'px','theme-heading-font':design.headingFont,'theme-heading-weight':design.headingWeight,'theme-heading-tracking':design.headingTracking});return Object.entries(vars).map(([k,v])=>`--${k}:${v}`).join(';')+`;color:var(--text);color-scheme:${d.scheme};font-family:${design.bodyFont}`;}
+function style(d){const a=appearance(d),A=window.WorkoutAppearance,v=A.palette(a),design=A.design(a),vars={};['bg','raised','surface','deep','line','text','muted'].forEach((k,i)=>vars[k]=v.colors[i]);Object.assign(vars,A.shapes(a),{blue:v.ink,'blue-soft':v.soft,'setup-card':a.theme==='graphite'&&v.mode==='dark'?v.colors[3]:v.colors[1],'accent-fill':v.p.accent,'on-accent':v.onAccent,'theme-radius':design.radius+'px','theme-card-radius':design.cardRadius+'px','theme-heading-font':design.headingFont,'theme-heading-weight':design.headingWeight,'theme-heading-tracking':design.headingTracking});return Object.entries(vars).map(([k,v])=>`--${k}:${v}`).join(';')+`;color:var(--text);color-scheme:${d.scheme};font-family:${design.bodyFont}`;}
 function setupTheme(theme){return theme==='axo'?'midnight':Object.hasOwn(themes,theme)?theme:'graphite';}
 function create(start=0,applySetup=false){const a=host.getAppearance();return {type:'onboarding',previewVersion:2,applySetup,step:Math.max(0,Math.min(steps.length-1,Number(start)||0)),draft:{textSize:window.WorkoutAppearance.textSize(a.textSize),theme:setupTheme(a.theme),followSystemScheme:a.scheme==='system',scheme:window.WorkoutAppearance.palette(a,window.matchMedia('(prefers-color-scheme: dark)').matches).mode,layoutEdition:1,setupModel:3,selectedGoals:[],muscleFocus:[],removedWidgets:[],starterRoute:'later',starterId:'',experience:'unspecified',familiarity:'simple',support:'occasional',needsConfig:true,primary:'consistency',secondary:'',structure:'later',weeklyTarget:'',trackWeight:null,trackFood:false,trackCheckin:false,trackMeasurements:false,returning:false,exerciseIds:[],planId:applySetup?(a.dashboard?.widgetSettings?.['training-week']?.planId||''):'',templateId:'',recipeId:'',name:applySetup?(window.WorkoutProfile?.read().name||window.WorkoutAccounts?.context?.account?.name||''):'Alex',units:applySetup?(a.unitSystem||'metric'):'metric',consent:!!window.WorkoutAccounts?.context?.account?.consent,dashboardMode:'add',dashboardChoice:'',goals:['Stay consistent'],quizAnswers:[],quizIndex:0,quizOpen:false,quizReviewed:false,quizAccepted:null,overrides:{}}};}
 function recommendation(d){
  if(d.setupModel===3){
   const c=window.WorkoutDashboard.initialConfiguration({...d,detail:d.familiarity,
-   ...(d.structure==='axo'?{structure:'weekly',starterRoute:'later',starterId:'',planId:''}:{})});
+   ...(d.structure==='axo'&&d.familiarity!=='simple'?{structure:'weekly',starterRoute:'later',starterId:'',planId:''}:{})});
   const focused=d.layoutEdition===1&&d.familiarity==='simple';
   const config={...setup.levelDefaults(d.familiarity),...(!focused&&d.overrides)};
   if(focused)c.modules=['start-workout'];
@@ -120,7 +120,7 @@ function layoutChooser(d){
   const [home,workout]=layoutComparison[id];
   return `<div class="setup-layout-card">
    <label class="setup-choice"><input type="radio" name="setup-familiarity" data-setup-field="familiarity" value="${id}" ${id===d.familiarity?'checked':''}><strong>${name}</strong></label>
-   <details name="setup-layout-details"><summary aria-label="Details for ${name}"></summary>
+   <details data-layout-disclosure><summary aria-label="Details for ${name}"></summary>
     <dl class="setup-layout-preview"><div><dt>Home screen</dt><dd>${home}</dd></div>
     <div><dt>During a workout</dt><dd>${workout}</dd></div>
     <div><dt>Example · Bench press</dt><dd>${examples[id]}</dd></div></dl>
@@ -128,24 +128,21 @@ function layoutChooser(d){
  }).join('');
  return title('Choose your layout')+
   `<fieldset class="setup-layout-options"><legend class="visually-hidden">Layout</legend>${options}</fieldset>`+
-  '<details><summary>Help me choose a layout</summary><fieldset class="onboarding-fieldset"><legend>What would you like to record during a set?</legend>'+
-  choice('layoutAnswer',[['simple','Weight and reps'],['some','Weight, reps and effort'],['detailed','Detailed execution']],d.familiarity)+'</fieldset>'+
-  b('quiz-toggle','Take the optional 10-question quiz','text-button')+'</details>'+
   (d.familiarity==='simple'?'':'<details><summary>Starting guide · '+label(supports,d.support)+'</summary>'+
    select('support','Guidance',d.support,supports.map(([id,name])=>[id,name]))+'<p class="sheet-note">'+supports.find(([id])=>id===d.support)[2]+'</p></details>');
 }
 function setupHeader(m,isQuiz){
  // A resumed draft can still be on a longer-route screen after a layout change.
- const shortRoute=m.draft.familiarity==='simple'&&(m.step<3||m.step===steps.length-1);
- const total=shortRoute?4:steps.length;
+ const shortRoute=m.draft.familiarity==='simple'&&(m.step<4||m.step===steps.length-1);
+ const total=shortRoute?5:steps.length;
  const step=m.step===steps.length-1?total:m.step+1;
  const progress=isQuiz?'<span class="setup-stage">Optional quiz</span>':
   `<span class="setup-stage" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${step}" aria-valuetext="Step ${step} of ${total}">${Array.from({length:total},(_,i)=>`<i aria-hidden="true" data-filled="${i<step}"></i>`).join('')}</span>`;
- const back=!isQuiz&&m.step>0?b('back',host.icon('back'),'icon-button','aria-label="Back"'+(m.saving?' disabled':'')):'';
+ const back=!isQuiz&&(m.step>0||(!m.live&&m.returnTo))?b(m.step===0?'exit':'back',host.icon('back'),'icon-button','aria-label="Back"'+(m.saving?' disabled':'')):'';
  const demo=m.live&&window.WorkoutNativeProfile?.demo;
  const end=demo?window.WorkoutUI.button({action:'native-profile-manager',variant:'text',
   html:'Demo · '+esc(window.WorkoutNativeProfile.name),attributes:'aria-label="Switch demo profile"'}):
-  m.live?'':b('exit',host.icon('close'),'icon-button','aria-label="Cancel setup"'+(m.saving?' disabled':''));
+  '';
  return `<header class="setup-apply-header">${back}${end}${progress}</header>`;
 }
 function landing(d){
@@ -156,23 +153,25 @@ function landing(d){
  return ['Save setup &amp; open Training','Your Training dashboard will open with the cards below.'];
 }
 function focusedReview(m){
- const d=m.draft,plan=m.applySetup?window.WorkoutFocusWidgets.todayPlan(d.planId):null;
- const editing=host.editorOpen?.();
- const intro=editing?'Your current editor will stay open.':plan?'Open Training and choose a day to see its workout.':'Choose a weekly plan to see your workouts in Training.';
- const explore=m.applySetup&&!plan&&!editing?window.WorkoutUI.button({action:'onboarding-v2-apply',variant:'text',html:'Explore Training',attributes:'data-destination="today"'+(m.saving?' disabled':'')}):'';
- return (plan?'<p class="setup-plan-label">Your weekly plan</p>':'')+
-  title(plan?esc(plan.name):'Your training week',intro)+
-  window.WorkoutUI.button({action:'onboarding-v2-jump',variant:'text',className:'text-button setup-layout-edit',
-   html:'<span>Layout</span><strong>Focused <span aria-hidden="true">›</span></strong>',
-   attributes:'data-step="familiarity" aria-label="Edit layout, currently Focused"'})+
-  setup.levelSummary('simple',setup.levelDefaults('simple'),false)+explore;
+ const weeks=m.applySetup?window.WorkoutLibraryBrowser.setupWeeks():window.WorkoutSplitLibrary.packs.map(p=>({id:p.id,name:p.name,meta:p.goal,packId:p.id}));
+ const group=(heading,items)=>items.length?'<h3>'+heading+'</h3>'+
+  choice('setupWeek',items.map(w=>[w.id,esc(w.name),esc(w.meta)]),m.draft.setupWeek):'';
+ return title('Your weekly plan','Choose a plan for Training, or skip this step and choose later.')+
+  group('Saved plans',weeks.filter(w=>!w.packId))+
+  group('Weekly plan library',weeks.filter(w=>w.packId));
+}
+const disclosure='Your workouts and setup sync to Luis’s Mac. Account administrators can view your profile, workouts, usage events, import/export results and technical errors to support this alpha. Offline activity arrives after reconnection. Suspending access does not erase your phone’s offline copy.';
+function consentCard(d){
+ return '<div class="setup-consent-card">'+checkbox('consent','I agree to share my training and app activity with account admins for support.',d.consent)+
+  b('data','About your data','text-button','aria-haspopup="dialog"')+'</div>';
 }
 function initialContent(m,key,r){
  const d=m.draft,D=window.WorkoutDashboard;
  if(d.quizOpen)return quizMarkup(d);
+ if(key==='welcome')return face()+title('Welcome to Axo','Smarter training at your fingertips.');
  if(key==='profile'){
   const account=window.WorkoutAccounts?.context?.account,consent=m.applySetup&&account&&account.kind!=='owner';
-  return title('Your profile')+window.WorkoutUI.sizeControl(d.textSize,true)+field('name','Name',d.name,'maxlength="50" autocomplete="nickname"')+select('units','Units',d.units,[['metric','Metric · kg / km'],['imperial','Imperial · lb / miles']])+(consent?checkbox('consent','I agree to share my training and app activity with account admins for support.',d.consent)+'<details><summary>About your data</summary><p>Your workouts and setup sync to Luis’s Mac. Account administrators can view your profile, workouts, usage events, import/export results and technical errors to support this alpha. Offline activity arrives after reconnection. Suspending access does not erase your phone’s offline copy.</p></details>':'');
+  return title('Your profile')+window.WorkoutUI.sizeControl(d.textSize,true)+field('name','Profile name',d.name,'maxlength="50" autocomplete="nickname"')+select('units','Measurement units',d.units,[['metric','Metric · kg / km'],['imperial','Imperial · lb / miles']])+(consent?consentCard(d):'');
  }
  if(key==='experience')return title('Training experience')+
   '<fieldset class="onboarding-fieldset"><legend class="visually-hidden">Training experience</legend>'+
@@ -255,15 +254,15 @@ function migrateLegacyDraft(saved){
 }
 function quickMarkup(m){
  const d=m.draft,account=window.WorkoutAccounts?.context?.account,needsConsent=account&&account.kind!=='owner';
- return `<div class="modal-backdrop onboarding-backdrop setup-v2" style="${esc(style(d))}"><section class="sheet onboarding-preview onboarding-account" role="dialog" aria-modal="true" aria-label="Quick setup" data-setup-step="quick"><div class="sheet-content onboarding-content">${title('Let’s get started')}${window.WorkoutUI.sizeControl(d.textSize,true)}${field('name','Name',d.name,'maxlength="50" autocomplete="nickname"')}${select('units','Units',d.units,[['metric','Metric · kg / km'],['imperial','Imperial · lb / miles']])}${needsConsent?`<div class="setup-quick-data"><label class="onboarding-choice setup-quick-consent"><input type="checkbox" data-setup-field="consent" aria-describedby="setup-quick-disclosure" ${d.consent?'checked':''}><span>I agree to share my training and app activity with account admins for support.</span></label><details class="setup-data-explanation"><summary>About your data</summary><p id="setup-quick-disclosure">Your workouts and setup sync to Luis’s Mac. Your account administrators can view your profile, workouts, usage events, import/export results and technical errors to support this alpha. Offline activity arrives after reconnection. Suspending access does not erase your phone’s offline copy.</p></details></div>`:''}${b('detailed','More setup options','text-button setup-quick-options')}${m.error?`<p class="onboarding-error" role="alert">${esc(m.error)}</p>`:''}</div><footer class="onboarding-footer setup-footer">${b('quick-next','Continue','primary full')}</footer></section></div>`;
+ return `<div class="modal-backdrop onboarding-backdrop setup-v2" style="${esc(style(d))}"><section class="sheet onboarding-preview onboarding-account" role="dialog" aria-modal="true" aria-label="Quick setup" data-setup-step="quick"><div class="sheet-content onboarding-content">${title('Let’s get started')}${window.WorkoutUI.sizeControl(d.textSize,true)}${field('name','Profile name',d.name,'maxlength="50" autocomplete="nickname"')}${select('units','Measurement units',d.units,[['metric','Metric · kg / km'],['imperial','Imperial · lb / miles']])}${needsConsent?consentCard(d):''}${b('detailed','More setup options','text-button setup-quick-options')}${m.error?`<p class="onboarding-error" role="alert">${esc(m.error)}</p>`:''}</div><footer class="onboarding-footer setup-footer">${b('quick-next','Continue','primary full')}</footer></section></div>`;
 }
 function startAccount(saved){
  const m=create(0,true),old=saved?.draft;
  if(old&&typeof old==='object'&&!Array.isArray(old)){
   const d=m.draft;
   if(old.textSize!=null)d.textSize=window.WorkoutAppearance.textSize(old.textSize);
-  for(const key of ['name','planId','starterId'])if(typeof old[key]==='string')d[key]=old[key];
-  for(const key of ['consent','returning','detailChosen','supportChosen','trackFood','trackMeasurements','quizOpen','quizReviewed'])if(typeof old[key]==='boolean')d[key]=old[key];
+  for(const key of ['name','planId','starterId','setupWeek'])if(typeof old[key]==='string')d[key]=old[key];
+  for(const key of ['consent','returning','detailChosen','supportChosen','trackFood','trackMeasurements','quizReviewed'])if(typeof old[key]==='boolean')d[key]=old[key];
   if(typeof old.trackWeight==='boolean')d.trackWeight=old.trackWeight;
   for(const [key,values] of Object.entries({units:['metric','imperial'],scheme:['light','dark'],experience:['new','developing','experienced','unspecified'],familiarity:['simple','some','detailed'],support:['guided','occasional','minimal'],structure:['spontaneous','template','weekly','later','axo'],starterRoute:['own','beginner','later']}))if(values.includes(old[key]))d[key]=old[key];
   if(old.scheme || old.appearance?.scheme)d.followSystemScheme=d.followSystemScheme && old.followSystemScheme===true;
@@ -289,10 +288,20 @@ function valid(m,key){if(!m.applySetup)return true;const needsConsent=window.Wor
 async function finishSetup(m,destination){
  for(const key of ['profile','dashboard'])if(!valid(m,key)){m.step=steps.findIndex(([id])=>id===key);redraw();return;}
  m.saving=true;redraw();
- try{const application=applicationPlan(m.draft),payload={setupVersion:2,application,name:application.name,units:application.unitSystem,appearance:{theme:application.theme,scheme:application.scheme,flourishLevel:application.flourishLevel},consent:!!m.draft.consent};await host.applySetup(payload);if(m.live)localStorage.removeItem('workout.alpha.setup-draft');host.close();host.setupApplied(application,m.draft.structure==='axo',destination);}
+ try{
+  const draft={...m.draft};
+  if(draft.familiarity==='simple'){
+   draft.deferPlan=destination==='skip-plan';
+   draft.planId=draft.deferPlan?'':await window.WorkoutLibraryBrowser.useSetupWeek(draft.setupWeek);
+  }
+  const application=applicationPlan(draft),payload={setupVersion:2,application,name:application.name,units:application.unitSystem,appearance:{theme:application.theme,scheme:application.scheme,flourishLevel:application.flourishLevel},consent:!!m.draft.consent};await host.applySetup(payload);if(m.live)localStorage.removeItem('workout.alpha.setup-draft');host.close();host.setupApplied(application,m.draft.structure==='axo',destination);}
  catch(e){m.saving=false;m.error=e.message||'Setup could not be applied. Please try again.';redraw();}
 }
 function markup(m){
+ if(m.dataDisclosure){
+  const panel=window.WorkoutUI.sheet({title:'About your data',body:'<p>'+disclosure+'</p>',footer:b('data-close','Done','primary full')});
+  return '<div class="setup-v2" style="'+esc(style({...m.returnTo.draft,theme:'graphite'}))+'">'+panel+'</div>';
+ }
  if(m.guide)return guideMarkup();
  document.documentElement.style.setProperty('--setup-scale',window.WorkoutAppearance.textSize(m.draft.textSize)/100);
  if(m.quickStart)return quickMarkup(m);
@@ -301,9 +310,9 @@ function markup(m){
  const d=m.applySetup?{...m.draft,theme:'graphite'}:m.draft;
  const quizIndex=Math.max(0,Math.min(quiz.length-1,d.quizIndex||0)),hasAnswer=Number.isInteger(d.quizAnswers?.[quizIndex]);
  const focusedReady=ready&&m.applySetup&&d.layoutEdition===1&&d.familiarity==='simple';
- const choosePlan=focusedReady&&!host.editorOpen?.()&&!window.WorkoutFocusWidgets.todayPlan(d.planId);
- const applyLabel=focusedReady?(host.editorOpen?.()?'Save setup':choosePlan?'Choose my first plan':'Open my training week'):ready?landing(d)[0]:'Apply setup';
- const footer=isQuiz?(d.quizReviewed?`${b('quiz-skip','Keep my choice','secondary')}${b('quiz-use','Use this suggestion','primary',quizComplete(d)?'':'disabled')}`:`${b('quiz-back','Back','secondary')}${b(quizIndex===quiz.length-1?'quiz-review':'quiz-next',quizIndex===quiz.length-1?'See my suggestion':'Next question','primary',hasAnswer?'':'disabled')}`):`${m.applySetup?'':b('back','Back','secondary',m.step===0||m.saving?'disabled':'')}${b(ready?(m.applySetup?'apply':'tour'):'next',m.saving?'Applying…':ready?(m.applySetup?applyLabel:'Take a look around'):key==='quiz-intro'&&!d.quizAccepted?'Skip for now':'Continue','primary',m.saving?'disabled':choosePlan?'data-destination="weekly-library"':'')}`;
+ const applyLabel=focusedReady?'Use this plan':ready?landing(d)[0]:'Apply setup';
+ const skip=focusedReady?b('apply','Skip for now','text-button','data-destination="skip-plan"'+(m.saving?' disabled':'')):'';
+ const footer=isQuiz?(d.quizReviewed?`${b('quiz-skip','Keep my choice','secondary')}${b('quiz-use','Use this suggestion','primary',quizComplete(d)?'':'disabled')}`:`${b('quiz-back','Back','secondary')}${b(quizIndex===quiz.length-1?'quiz-review':'quiz-next',quizIndex===quiz.length-1?'See my suggestion':'Next question','primary',hasAnswer?'':'disabled')}`):`${skip}${m.applySetup?'':b('back','Back','secondary',m.step===0||m.saving?'disabled':'')}${b(ready?(m.applySetup?'apply':'tour'):'next',m.saving?'Applying…':ready?(m.applySetup?applyLabel:'Take a look around'):key==='quiz-intro'&&!d.quizAccepted?'Skip for now':'Continue','primary',m.saving||(focusedReady&&!d.setupWeek)?'disabled':'')}`;
  return `<div class="modal-backdrop onboarding-backdrop setup-v2" style="${esc(style(d))}"><section class="sheet onboarding-preview${m.live?' onboarding-account':''}" role="dialog" aria-modal="true" aria-label="${isQuiz?'Optional exercise quiz':m.applySetup?'Set up your profile':'Setup preview'}" data-setup-step="${key}" data-setup-theme="${d.theme}">${m.applySetup?setupHeader(m,isQuiz):`<header class="onboarding-toolbar"><div class="setup-toolbar"><strong>Setup preview <small>${isQuiz?'Optional quiz':`${m.step+1} / ${steps.length}`}</small></strong>${b('exit',host.icon('close'),'icon-button','aria-label="Exit setup preview"')}</div>${isQuiz?'':`<div class="onboarding-jump"><label for="setup-screen">Screen</label><select id="setup-screen" data-setup-screen>${options(m.step)}</select>${b('restart',host.icon('refresh'),'icon-button','aria-label="Restart setup preview"')}</div>`}</header>`}<div class="sheet-content onboarding-content">${content(m)}${m.error?`<p class="onboarding-error" role="alert">${esc(m.error)}</p>`:''}</div><footer class="onboarding-footer setup-footer">${footer}</footer></section></div>`;
 }
 function launcherMarkup(m){return `<div class="onboarding-launcher"><div class="onboarding-emblem">${host.icon('play')}</div><h3>A starting point for everyone.</h3><p class="sheet-note">Choose your appearance, tracking tools, guidance and dashboard. Review everything before applying it to this profile.</p>${b('configure','Set up this profile','primary full')}${host.getAppearance().introSetup?b('guide-open','Your saved starting guide','secondary full'):''}<details class="setup-preview-options"><summary>Developer preview</summary><p class="sheet-note">Explore sample choices without applying settings.</p><label class="field">Starting screen<select data-setup-start>${options(Number(m.previewStart)||0)}</select></label><button type="button" class="secondary full" data-action="onboarding-launch">Launch setup preview</button>${b('tour-launch','Preview in-app tour','text-button full')}</details></div>`;}
@@ -316,6 +325,11 @@ function positionTour(){if(!tour)return;const target=host.tourTarget(tourStops[t
 function startTour(m){tour={preview:m,step:0,locked:[]};host.tourBegin();for(const id of ['app','modal-root','planner-modal-root']){const el=document.getElementById(id);if(el)tour.locked.push({el,inert:el.inert});}paintTour();}
 function endTour(finish=false){if(!tour)return;const saved=tour;tour=null;saved.locked.forEach(({el,inert})=>el.inert=inert);document.getElementById('setup-preview-tour')?.remove();host.tourEnd(finish?saved.preview.returnTo:saved.preview);}
 function handleAction(action,el){
+ if(action==='onboarding-v2-data'){
+  host.open({type:'onboarding',previewVersion:2,dataDisclosure:true,returnTo:host.getModal(),restoreSelector:'[data-action="onboarding-v2-data"]'});
+  return true;
+ }
+ if(action==='onboarding-v2-data-close'){host.close();return true;}
  if(action==='onboarding-v2-guide-open'){host.open({type:'onboarding',previewVersion:2,guide:true,returnTo:host.getModal()});return true;}
  if(action==='onboarding-v2-guide-close'){host.close();return true;}
  if(action==='onboarding-v2-guide-dismiss'){host.dismissGuide();return true;}
@@ -356,10 +370,45 @@ function followSystemScheme(event){
  if(scheme)scheme.value=m.draft.scheme;
  persist(m);
 }
-function init(context){host=context;window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',followSystemScheme);document.addEventListener('change',e=>{const el=e.target,m=host.getModal();if(el.hasAttribute('data-setup-start')&&m?.section==='setup-launcher')m.previewStart=Number(el.value);if(m?.previewVersion!==2||m.guide||m.saving)return;if(el.hasAttribute('data-setup-screen')&&!m.applySetup)return move(m,el.value);const d=m.draft,field=el.dataset.setupField,key=field==='layoutAnswer'?'familiarity':field;if(el.dataset.setupTool){d.overrides[el.dataset.setupTool]=el.checked;redraw(`[data-setup-tool="${el.dataset.setupTool}"]`);document.querySelector('.setup-defaults').open=true;document.querySelector(`[data-setup-tool="${el.dataset.setupTool}"]`)?.focus({preventScroll:true});return;}if(!key)return;
+// Keep native summary keyboard semantics while animating the actual content height.
+const disclosureMotion=new WeakMap();
+function setDisclosure(details,open){
+ const previous=disclosureMotion.get(details);
+ const from=details.getBoundingClientRect().height;
+ previous?.animation.cancel();
+ details.open=open;
+ const to=details.getBoundingClientRect().height;
+ if(window.WorkoutMotion.reduced()||from===to){disclosureMotion.delete(details);return;}
+ details.open=true;
+ const animation=details.animate([{height:from+'px',overflow:'clip'},{height:to+'px',overflow:'clip'}],{duration:240,easing:'ease-in-out'});
+ disclosureMotion.set(details,{animation,open});
+ animation.onfinish=()=>{
+  if(disclosureMotion.get(details)?.animation!==animation)return;
+  details.open=open;
+  disclosureMotion.delete(details);
+ };
+}
+function toggleDisclosure(event){
+ const summary=event.target.closest?.('.setup-v2 summary');
+ if(!summary||event.defaultPrevented)return;
+ event.preventDefault();
+ const details=summary.parentElement,open=!(disclosureMotion.get(details)?.open??details.open);
+ if(open&&details.hasAttribute('data-layout-disclosure')){
+  for(const other of details.closest('fieldset').querySelectorAll('details[open]')){
+   if(other!==details)setDisclosure(other,false);
+  }
+ }
+ setDisclosure(details,open);
+}
+function init(context){host=context;document.addEventListener('click',toggleDisclosure);window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',followSystemScheme);document.addEventListener('change',e=>{const el=e.target,m=host.getModal();if(el.hasAttribute('data-setup-start')&&m?.section==='setup-launcher')m.previewStart=Number(el.value);if(m?.previewVersion!==2||m.guide||m.saving)return;if(el.hasAttribute('data-setup-screen')&&!m.applySetup)return move(m,el.value);const d=m.draft,field=el.dataset.setupField,key=field==='layoutAnswer'?'familiarity':field;if(el.dataset.setupTool){d.overrides[el.dataset.setupTool]=el.checked;redraw(`[data-setup-tool="${el.dataset.setupTool}"]`);document.querySelector('.setup-defaults').open=true;document.querySelector(`[data-setup-tool="${el.dataset.setupTool}"]`)?.focus({preventScroll:true});return;}if(!key)return;
  if(key==='selectedGoal'){d.selectedGoals=el.checked?(el.value==='explore'?['explore']:[...new Set([...d.selectedGoals.filter(g=>g!=='explore'),el.value])].slice(0,2)):d.selectedGoals.filter(g=>g!==el.value);if(!d.selectedGoals.includes('hypertrophy'))d.muscleFocus=[];redraw();}
  else if(key==='muscleFocus'){d.muscleFocus=el.checked?[...new Set([...d.muscleFocus,el.value])].slice(0,2):d.muscleFocus.filter(v=>v!==el.value);redraw('[data-setup-field=muscleFocus]');}
  else if(key==='previewWidget'){d.removedWidgets=[...new Set([...d.removedWidgets,el.value])];redraw();}
+ else if(key==='setupWeek'){
+  d.setupWeek=el.value;
+  const apply=document.querySelector('.setup-footer .primary');
+  if(apply)apply.disabled=false;
+ }
  else if(key==='foodChoice'){d.trackFood=el.value==='yes';redraw();}
  else if(['starterRoute','starterId','theme','scheme'].includes(key)){if(key==='scheme')d.followSystemScheme=false;d[key]=el.value;redraw();}
  else if(key.startsWith('quiz-')){d.quizAnswers[Number(key.slice(5))]=Number(el.value);d.quizReviewed=false;redraw(`[data-setup-field="${key}"][value="${el.value}"]`);}
