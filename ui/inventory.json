@@ -19873,7 +19873,7 @@
         "static/themes.css",
         "static/ui-overlays.js"
       ],
-      "contract": "Existing implementation is inventoried; migrate deliberately when modified.",
+      "contract": "The setup welcome centers the title and tagline without a character portrait.",
       "id": "ui.help",
       "name": "Help and onboarding",
       "sources": [

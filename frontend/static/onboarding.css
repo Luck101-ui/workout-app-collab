@@ -310,7 +310,6 @@ body:has(.onboarding-account)>.alpha-space-banner{display:none}
 .setup-v2 .size-control{background:var(--setup-card,var(--deep));border-radius:var(--theme-card-radius);padding:.8rem 1rem;margin-bottom:1rem}
 
 .setup-v2 [data-setup-step=welcome] .onboarding-content { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-.setup-v2 [data-setup-step=welcome] .setup-axo-portrait { width:min(160px,40vw); margin-bottom:24px; }
 .setup-v2 [data-setup-step=welcome] h2 { margin:0 0 10px; }
 .setup-v2 .setup-consent-card,.setup-v2 .setup-summary { background:var(--setup-card); border-radius:var(--theme-card-radius); }
 .setup-consent-card { padding:12px 16px; }
