@@ -35,10 +35,11 @@
     const last=current?.messages?.at(-1);
     return last?.local&&(['today','schedule'].includes(last.card?.kind)||last.askDate===true);
   };
-  const trainingIntent=text=>window.WorkoutAxoTraining.intent(text,planFollowUp());
-  const localLookup=text=>['today','schedule','which-date'].includes(trainingIntent(text));
+  const calendarAnswer=text=>window.WorkoutAxoCalendar.query(text);
+  const trainingIntent=text=>window.WorkoutAxoTraining.intent(text,planFollowUp())||(calendarAnswer(text)?'calendar':null);
+  const localLookup=text=>['today','schedule','which-date','calendar'].includes(trainingIntent(text));
   const sendBlocked=()=>!!pendingChat||preview()&&!chatEnabled()&&!localLookup(draft());
-  const previewNote=()=>localLookup(draft())?'Plan lookup on this device':'Pro preview · Sending is unavailable';
+  const previewNote=()=>localLookup(draft())?'Answered on this device':'Pro preview · Sending is unavailable';
   const modeLabel=()=>modes[mode];
   const placeholder=()=>chatEnabled()?'Message Axo…':preview()?'Draft for '+modes[mode]+'…':'Search the app guide…';
   const sendingHere=()=>pendingChat && pendingChat.thread===current;
@@ -493,8 +494,9 @@
     if(current?.topic!=='chat'){
       current=fresh('chat');current.prompt=text;current.messages=[];
     }
-    const card=kind==='which-date'?null:window.WorkoutAxoTraining.create(kind,text,host.training);
-    const content=kind==='which-date'?'Which day should I look up? You can give a weekday or a date like 2027-01-01.':
+    const card=['calendar','which-date'].includes(kind)?null:window.WorkoutAxoTraining.create(kind,text,host.training);
+    const content=kind==='calendar'?window.WorkoutAxoCalendar.describe(calendarAnswer(text)):
+      kind==='which-date'?window.WorkoutAxoCalendar.parseDate(text).message:
       kind==='schedule'?'Here’s what I found in your plan.':
       kind==='today'?'Here’s your training schedule for today.':
       kind==='week'?'Choose a day to review or assign its template.':

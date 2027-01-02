@@ -3,29 +3,10 @@
  'use strict';
  const planner=()=>window.WorkoutPlanner, widgets=()=>window.WorkoutFocusWidgets;
  const uid=()=>crypto.randomUUID();
- const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+ const calendar=window.WorkoutAxoCalendar,days=calendar.weekdays;
  const available=x=>x&&!x.archived&&!x.deleted;
  const norm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const mentioned=(text,name)=>!!name&&(' '+norm(text)+' ').includes(' '+norm(name)+' ');
- const weekdayNames=new Map(days.flatMap((day,i)=>[[day.toLowerCase(),i],[day.slice(0,3).toLowerCase(),i]]));
- const dayToken=/\b(?:\d{4}-\d{2}-\d{2}|today|tomorrow|yesterday|mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)\b/gi;
- function requestedDate(text,today=planner().dateKey()){
-  const tokens=text.toLowerCase().match(dayToken)||[];
-  if(tokens.length!==1)return null;
-  const token=tokens[0],calendar=planner();
-  if(token.includes('-'))return calendar.validDate(token)?token:null;
-  const relative={today:0,yesterday:-1,tomorrow:1};
-  if(Object.hasOwn(relative,token))return calendar.addDays(today,relative[token]);
-  const weekday=weekdayNames.get(token),thisWeek=calendar.weekDates(today);
-  const offset=weekday-thisWeek.indexOf(today),q=norm(text);
-  if(/\b(last|previous) week\b/.test(q))return calendar.addDays(thisWeek[weekday],-7);
-  if(/\bnext week\b/.test(q))return calendar.addDays(thisWeek[weekday],7);
-  if(/\bthis\b/.test(q))return thisWeek[weekday];
-  if(/\b(last|previous)\b/.test(q))return calendar.addDays(today,offset>=0?offset-7:offset);
-  if(/\bnext\b/.test(q))return calendar.addDays(today,offset<=0?offset+7:offset);
-  const past=/\b(was|were|had|did|supposed)\b/.test(q);
-  return calendar.addDays(today,past&&offset>0?offset-7:!past&&offset<0?offset+7:offset);
- }
  function intent(text,followUp=false){
   const q=norm(text);
   const request=q.replace(/^(?:(?:hey|axo|please) |(?:can|could|would) you )+/,'');
@@ -34,16 +15,17 @@
    if(/\btemplate\b/.test(request))return 'template';
    if(/\b(workout|session)\b/.test(request))return 'workout';
   }
-  if((text.match(dayToken)||[]).length===1&&/\btoday\b/.test(request)&&/^(show|what|do i have|am i scheduled|today s (workout|plan|schedule))\b/.test(request)
+  const day=calendar.parseDate(text);
+  if(day.kind==='none')return null;
+  if(day.kind==='date'&&day.date===planner().dateKey()&&/\btoday\b/.test(request)&&/^(show|what|do i have|am i scheduled|today s (workout|plan|schedule))\b/.test(request)
     &&/\b(workout|scheduled|planned|training|plan|train|schedule|should i do)\b/.test(request))return 'today';
-  const when=text.match(dayToken);
-  if(!when)return null;
   const read=/^(?:show (?:me )?|tell me (?:what |which )?|what (?:s |is |was |were |are |do i have |did i have |am i |was i |workouts? |sessions? |exercises? )|which (?:workouts?|sessions?|exercises?) |(?:do|did) i have |(?:am|was) i scheduled |is there )/.test(request)
     &&/\b(plan|planned|schedule|scheduled|supposed to|workouts?|sessions?|training|rest day)\b/.test(request)
     &&!/\b(did i (?:actually |really )?(do|train|lift|finish|complete|log)|i (?:did|logged|completed)|should i (?:change|move|skip))\b/.test(request);
-  const short=followUp&&/^(?:(?:and|what about|how about|show me|on) )?(?:(?:last|next|this|previous) )?(?:[a-z]+|\d{4} \d{2} \d{2})(?: (?:last|next|this) week)?$/.test(request);
-  if(!read&&!short)return null;
-  return requestedDate(text)?'schedule':'which-date';
+  const scheduleShorthand=/^(?:what(?: s| is| was) on |what (?:do|did) i have (?:on |for )?|what (?:am|was) i (?:doing|training) (?:on )?)/.test(request)
+    ||/^(?:mon|tue|wed|thu|fri|sat|sun)\w* s (?:workout|session|plan|training)\b/.test(request);
+  if(!read&&!scheduleShorthand&&!(followUp&&calendar.dateOnly(text)))return null;
+  return day.kind==='date'?'schedule':'which-date';
  }
  const templates=store=>store.templates.filter(t=>available(t)&&!t.adaptive&&t.exercises.length);
  const library=store=>store.exercises.filter(available);
@@ -137,7 +119,7 @@
  function create(kind,text,host){
   const store=host.data(),card={kind,id:(kind==='week'?'axo-week-':'')+uid(),date:planner().dateKey()};
   if(kind==='schedule'){
-   const date=requestedDate(text,card.date);
+   const {date}=calendar.parseDate(text,card.date);
    return {...card,date,...scheduleForDate(store,date,card.date)};
   }
   if(kind==='today')return {...card,items:todayItems(store)};
@@ -148,10 +130,11 @@
    card.slots=[];card.day=0;
    // Only unambiguous placements are prefilled. The other days remain editable.
    let previousTemplate;
-   for(const clause of text.split(/[,;\n]|\band\b/i)){
+   for(const clause of text.replace(/,(?=\s*\d{4}\b)/g,' ').split(/[,;\n]|\band\b/i)){
     const found=templates(store).filter(t=>mentioned(clause,t.name));
-    const weekdays=days.map((d,i)=>mentioned(clause,d)||mentioned(clause,d.slice(0,3))?i:-1).filter(i=>i>=0);
-    const dayOnly=weekdays.length===1&&[days[weekdays[0]],days[weekdays[0]].slice(0,3)].some(d=>norm(clause)===norm(d));
+    const day=calendar.parseDate(clause,card.date);
+    const weekdays=day.kind==='date'?[calendar.weekdayOf(day.date)]:(day.weekdays||[]);
+    const dayOnly=day.kind==='date'&&calendar.dateOnly(clause);
     const template=found.length===1?found[0]:dayOnly?previousTemplate:null;
     if(template)for(const weekday of weekdays)place(card,weekday,template);
     previousTemplate=template;

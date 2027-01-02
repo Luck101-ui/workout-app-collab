@@ -23,6 +23,8 @@ const {chromium}=require('playwright');
   const ask=async question=>{await composer.fill(question);await composer.press('Enter');};
   const question='What was on my training plan on Friday?';
   const card=page.locator('.axo-training-card').last();
+  await ask('How many minutes are in two hours?');
+  await page.locator('.ask-thread > p').last().getByText('120 minutes.',{exact:true}).waitFor();
   await ask(question);await card.getByText('There’s no saved schedule for this date.').waitFor();
   const dateHeading=date=>page.evaluate(day=>new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'}),date);
   assert.equal(await card.locator('h2').innerText(),await dateHeading('2027-01-01'));
@@ -61,6 +63,20 @@ const {chromium}=require('playwright');
   await expectDay('Which workout is scheduled on Monday?', '2027-01-04',/Dated Monday workout/);
   await expectDay('Show my plan next Friday','2027-01-08',/Upper Body/);
   await expectDay('What was on my plan last week on Friday?','2026-12-25',/current repeating plan/);
+  const week=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  for(const [index,name] of week.entries()){
+   await expectDay('What is on my plan this '+name+'?',new Date(Date.UTC(2026,11,28+index)).toISOString().slice(0,10),index===4?/Original Friday session/:/No workout is scheduled/);
+  }
+  await expectDay('What’s on my plan 3 days after 1 January 2027?', '2027-01-04',/Dated Monday workout/);
+  await expectDay('What do I have on Jan 4th, 2027?', '2027-01-04',/Dated Monday workout/);
+  const response=page.locator('.ask-thread > p').last();
+  await ask('What day does February 29, 2028 fall on?');
+  await response.getByText(/Tuesday.*29.*February.*2028/).waitFor();
+  await ask('Is 4 January 2027 a Sunday?');
+  await response.getByText(/No.*Monday/).waitFor();
+  await ask('What date is 03/04/2027?');await response.getByText(/month name/).waitFor();
+  await ask('How long between 11:45 pm and 12:15 am?');await response.getByText('30 minutes.').waitFor();
+  await ask('What time will it be in 90 minutes?');await response.getByText(/1:45:00/).waitFor();
   await ask('Show my plan for Monday and Tuesday');
   await page.locator('.ask-thread').getByText(/Which day should I look up/).last().waitFor();
   await expectDay('2027-01-01','2027-01-01',/Original Friday session/);
@@ -72,6 +88,6 @@ const {chromium}=require('playwright');
   await ask('Explain a rest timer');await page.locator('.ask-thread').getByText('Fixture answer').waitFor();
   assert.deepEqual(requests[0].messages,[{role:'user',content:'Explain a rest timer'}]);
   assert.deepEqual(errors,[]);
-  console.log('Passed Friday question in Pro and preview, date and week boundaries, historical prescription, recurring and no-plan answers, offline follow-up and provider isolation.');
+  console.log('Passed all seven calendar and schedule routes, clock calculations and Friday question in Pro and preview, date and week boundaries, historical prescription, recurring and no-plan answers, offline follow-up and provider isolation.');
  }finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(error=>{console.error(error);process.exitCode=1;});

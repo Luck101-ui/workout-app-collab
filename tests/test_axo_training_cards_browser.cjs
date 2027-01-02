@@ -45,6 +45,12 @@ const {chromium}=require('playwright');
   assert.deepEqual(template.exercises[0].sets.map(s=>s.reps),[8,8,8]);
   const day=await p.evaluate(()=>WorkoutPlanner.weekDates(WorkoutPlanner.dateKey()).indexOf(WorkoutPlanner.dateKey()));
   const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  await ask('Draft a weekly plan with Bench practice on Tuesdays, Thurs. and 2 January 2027');
+  const placements=await p.evaluate(()=>{
+   const history=JSON.parse(localStorage.getItem('workout.askAxo.v1'));
+   return history.threads.find(thread=>thread.id===history.open).messages.at(-1).card.slots.map(slot=>slot.weekday);
+  });
+  assert.deepEqual(placements,[1,3,5]);
   await ask('Make a weekly plan with Bench practice on '+days[day]);
   await last.getByLabel('Workout for '+days[day]).waitFor();
   const next=(day+1)%7;

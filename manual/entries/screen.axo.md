@@ -82,3 +82,9 @@ In Axo, tap the Axo Pro row above the message field to review the plan and avail
 ## Training cards
 
 In Axo, open **More questions** and choose today’s workout, a template, a workout draft or a weekly plan. You can also ask “What’s on my plan today?” or “Draft a weekly plan.” Ask “What was on my training plan on Friday?” to see the resolved date and its saved prescription. If only the current repeating plan is available for a past day, the card identifies that source. Weekday lookups also work offline. These cards use this profile’s library on this device. Tap a weekday to assign a saved template or inspect its exercises. Save adds the draft to your library. Tap Use this plan to make that week your current schedule. Start workout opens the logger. Resume opens the active session. Reopen the conversation to view a saved item.
+
+## Calendar and time
+
+Ask “What day does 29 February 2028 fall on?”, “What’s on my plan next Thurs?” or “What time will it be in 90 minutes?” Date and time answers use this device and work offline. Axo understands full and abbreviated weekday names, named months and ISO dates. An ambiguous numeric date prompts for the month name. A named weekday with “next” or “last” means the next or previous occurrence. “This Friday” uses the current Monday-to-Sunday week.
+
+Use “How many days between 4 January and 8 January?” for calendar days, or “How long from 11:45 pm to 12:15 am?” for elapsed time. An earlier end clock with no date is on the following day. Month offsets use the last day of the destination month when needed. For elapsed time across a clock change, include the dates. A repeated or skipped local clock time prompts for clarification.
