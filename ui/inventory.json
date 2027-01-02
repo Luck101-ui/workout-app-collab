@@ -17352,16 +17352,6 @@
         "static/groups.css"
       ]
     },
-    "training-goal-switch": {
-      "definitions": [
-        "static/groups.css"
-      ],
-      "owner": "ui.card",
-      "references": [
-        "static/app.js",
-        "static/groups.css"
-      ]
-    },
     "training-header": {
       "definitions": [
         "static/style.css"
@@ -19703,7 +19693,7 @@
       ]
     },
     "ui.card": {
-      "classCount": 104,
+      "classCount": 103,
       "classes": [
         "template-card",
         "ask-card",

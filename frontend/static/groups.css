@@ -789,7 +789,6 @@ dialog.attachment-menu{position:fixed;inset:auto;margin:0;width:240px;padding:8p
 [data-friend-pass] .sheet-note { margin: 0; }
 
 /* Training destinations and their small dashboard shortcut share the goal records. */
-.training-goal-switch{margin:0 0 12px}
 .training-goal-shortcut,.training-goal-row{width:100%;text-align:start;color:var(--text);overflow-wrap:anywhere}
 .training-goal-shortcut{display:grid;align-content:center;gap:4px;height:100%;border:0;background:transparent}
 .training-goal-shortcut small,.training-goal-shortcut span,.training-goal-row small{font-size:.85rem;color:var(--muted)}

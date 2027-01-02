@@ -7,4 +7,4 @@ location: "Training → Goals"
 ---
 # Open Training goals
 
-Choose Goals beneath Training or tap the optional small Goals widget. Open an active goal to review its progress.
+Choose Goals in the Training title menu or tap the optional small Goals widget. Open an active goal to review its progress.
