@@ -6,7 +6,7 @@ const journal='workout.setup.transaction';
 const tools=['rirEnabled','rpeEnabled','executionEnabled','coreAnalytics','advancedAnalytics','programming','anatomy'];
 const levels=Object.freeze({simple:'Focused',some:'Complete',detailed:'Full control'});
 const descriptions={
- simple:'Open Today to start or resume a workout, log reps and weight, and find finished workouts in History.',
+ simple:'Open Training to start or resume a workout, log reps and weight, and find finished workouts in History.',
  some:'Plan workouts, review progress, and record effort, drop sets and failure sets.',
  detailed:'Use every training workspace, including programming, muscle mapping and detailed set controls.'
 };

@@ -1503,6 +1503,7 @@
   "volume-scale-zero": "ui.analytics",
   "warmup": "ui.utility",
   "weekday": "ui.utility",
+  "week-guidance": "ui.widget",
   "weekly-grid-row": "ui.planning",
   "weekly-review": "ui.planning",
   "weekly-review-change": "ui.planning",

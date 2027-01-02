@@ -25,6 +25,6 @@ Bodyweight uses the same compact chart styling, with Log weight above the latest
 
 Strength + Weight loss displays Lift progression and Bodyweight as separate cards. Each keeps its own settings, scale, date range and units.
 
-During an active workout, Resume is the main action. A matching day shows Workout in progress when the dashboard already offers Resume. On Today or a dashboard with just Training week, resume from the matching day.
+During an active workout, Resume is the main action. A matching day shows Workout in progress when the dashboard already offers Resume. On a dashboard with just Training week, resume from the matching day.
 
 On an empty Training week day, Start workout begins a blank session now. Add workout opens the template planner for that day. Starting a session leaves the weekly plan unchanged.

@@ -3731,6 +3731,7 @@
         "static/exercise-details.js",
         "static/exercise-records.js",
         "static/focus-model.js",
+        "static/focus-widgets.js",
         "static/group-modules-ui.js",
         "static/group-modules.js",
         "static/groups-store.js",
@@ -17590,6 +17591,16 @@
         "static/train-together.js"
       ]
     },
+    "week-guidance": {
+      "definitions": [
+        "static/style.css"
+      ],
+      "owner": "ui.widget",
+      "references": [
+        "static/focus-widgets.js",
+        "static/style.css"
+      ]
+    },
     "week-plan-choice": {
       "definitions": [
         "static/library-browser.css"
@@ -19200,7 +19211,6 @@
       "references": [
         "static/app.js",
         "static/dashboard-browser.js",
-        "static/focus-widgets.js",
         "static/library-browser.css",
         "static/needs-widgets.css",
         "static/style.css",
@@ -19925,7 +19935,6 @@
         "static/dashboard.js",
         "static/effort.css",
         "static/exercise-analytics.js",
-        "static/focus-widgets.js",
         "static/gestures.js",
         "static/group-proposals.js",
         "static/groups-ui.js",
@@ -20503,7 +20512,7 @@
       ]
     },
     "ui.widget": {
-      "classCount": 170,
+      "classCount": 171,
       "classes": [],
       "consumers": [
         "static/analytics/basic-ui.js",
@@ -20515,6 +20524,7 @@
         "static/dashboard-browser.js",
         "static/dashboard-presets.js",
         "static/exercise-analytics.js",
+        "static/focus-widgets.js",
         "static/friend-profile.css",
         "static/gestures.js",
         "static/index.html",
@@ -20559,6 +20569,7 @@
         "tests/test_start_widget_browser.cjs",
         "tests/test_widget_size_policies_browser.cjs",
         "tests/test_training_week_inline_browser.cjs",
+        "tests/test_weekly_guidance_browser.cjs",
         "tests/test_widget_gallery_motion_browser.cjs",
         "tests/test_widget_gallery_wiggle_browser.cjs",
         "tests/test_widget_hold_drag_browser.cjs",

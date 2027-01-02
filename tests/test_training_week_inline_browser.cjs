@@ -25,7 +25,7 @@ const {chromium} = require('playwright');
         navigationVersion:2, workspaceStart:'dashboard', coreDashboard:true, templates:true,
         theme:'graphite', scheme:'dark', motion:'system', anatomy:false, anatomyBackgroundLoad:false,
         dashboard:{version:1,modules:['training-week','start-workout'],starterPresetsVersion:1,focusPresetsVersion:1,
-          widgetSettings:{'training-week':{day:3}}}
+          widgetSettings:{'training-week':{day:3,expanded:false}}}
       }));
     });
     await page.goto('http://127.0.0.1:18974');

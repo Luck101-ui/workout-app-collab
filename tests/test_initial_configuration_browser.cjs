@@ -58,7 +58,7 @@ await field('familiarity','simple').check();
 assert.equal(await field('support').count(),0);assert.equal(await progress.getAttribute('aria-valuetext'),'Step 3 of 4');
 assert.equal(await progress.locator('i[data-filled=true]').count(),3);
 await details('Focused').click();
-assert.match(await visiblePreview.innerText(),/Today/);
+assert.match(await visiblePreview.innerText(),/Training/);
 await next();
 await p.locator('[data-setup-step=ready]').waitFor();
 await p.screenshot({path:dir+'/focused-review.png'});
@@ -66,8 +66,8 @@ await p.getByText('See everything',{exact:true}).click();
 await p.getByRole('button',{name:'Choose my first plan'}).click();
 await p.getByRole('dialog').getByRole('button',{name:/Add and use/}).first().waitFor();
 await p.locator('.sheet-grabber').last().click();
-await p.getByRole('heading',{name:'Today',exact:true}).waitFor();
-assert.deepEqual(await p.locator('.nav-item .nav-label').allTextContents(),['Today','History','Axo','Social']);
+await p.getByRole('heading',{name:'Training',exact:true}).waitFor();
+assert.deepEqual(await p.locator('.nav-item .nav-label').allTextContents(),['Training','History','Axo','Social']);
 assert.equal(await p.getByRole('heading',{name:'Your starting guide'}).count(),0);
 async function reviewFocused(){
  await p.evaluate(()=>WorkoutSetupPreview.startAccount(null));
@@ -77,7 +77,7 @@ async function reviewFocused(){
  await next();
 }
 await reviewFocused();
-await p.getByRole('button',{name:'Explore Today'}).click();
+await p.getByRole('button',{name:'Explore Training'}).click();
 await p.locator('[data-setup-step=ready]').waitFor({state:'hidden'});
 assert.equal(await p.getByRole('dialog').count(),0);
 const headerActions=p.locator('#app>.screen>.page-top>.header-actions');
@@ -86,7 +86,7 @@ const gearStyle=()=>headerActions.locator('[data-action=settings]').evaluate(el=
  color:getComputedStyle(el).color,shade:getComputedStyle(el.parentElement).backgroundColor,
  width:el.offsetWidth,height:el.offsetHeight,iconWidth:el.querySelector('svg').getBoundingClientRect().width
 }));
-for(const [tab,count] of [['history',0],['axo',0],['groups',2],['start',1]]){
+for(const [tab,count] of [['history',2],['axo',2],['groups',2],['start',2]]){
  await p.locator('.bottom-nav [data-tab="'+tab+'"]').click();
  await p.waitForFunction(key=>document.querySelector('.bottom-nav [aria-current=page]')?.dataset.tab===key,tab);
  assert.equal(await headerActions.locator('[data-action=settings],[data-action=profile-open]').count(),count);
@@ -119,7 +119,7 @@ await p.getByRole('button',{name:'Open my training week'}).click();
 await p.locator('[data-setup-step=ready]').waitFor({state:'hidden'});
 const week=p.locator('.dashboard-modules .dashboard-size-small [data-widget-size=small]');
 const scheduled=week.locator('.focus-day').filter({hasText:'●'}).first();
-await scheduled.click();
+if(await scheduled.getAttribute('aria-expanded')!=='true')await scheduled.click();
 const workout=week.locator('.focus-planned-workout').first();
 await p.screenshot({path:dir+'/today-week.png'});
 await workout.getByRole('button',{name:'Start workout'}).click();

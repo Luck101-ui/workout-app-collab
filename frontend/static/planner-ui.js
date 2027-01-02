@@ -26,7 +26,7 @@ function dateLabel(date,full=false){return new Date(date+'T12:00:00').toLocaleDa
 function weekLabel(start){const end=M().addDays(start,6),d=new Date(start+'T12:00:00'),e=new Date(end+'T12:00:00');return d.getMonth()===e.getMonth()?`${d.getDate()}–${e.getDate()} ${e.toLocaleDateString(undefined,{month:'short'})}`:`${dateLabel(start)}–${dateLabel(end)}`;}
 function today(){return M().dateKey(new Date());}
 function planFor(date){reconcileDrafts();const id='plan-'+date;return drafts.get(id)?.entity||(data().plans||[]).find(p=>p.date===date&&!p.archived)||null;}
-function sessionsForPlan(plan){return(data().sessions||[]).filter(s=>s.source_plan_id===plan.id&&s.status!=='discarded').sort((a,b)=>b.started_at.localeCompare(a.started_at));}
+function sessionsForPlan(plan){return(data().sessions||[]).filter(s=>s.source_plan_id===plan.id&&!s.plan_snapshot?.weekly_plan&&s.status!=='discarded').sort((a,b)=>b.started_at.localeCompare(a.started_at));}
 function completedForDay(date){return(data().sessions||[]).filter(s=>s.status==='completed'&&M().sessionDate(s)===date).sort((a,b)=>a.started_at.localeCompare(b.started_at));}
 function historicalRolesInfo(ex,session){if(Array.isArray(ex.muscle_roles))return M().rolesInfo(ex,[]);const original=session?.plan_snapshot?.plan?.exercises?.find(v=>v.id===ex.id&&v.exercise_id===ex.exercise_id);if(Array.isArray(original?.muscle_roles))return M().rolesInfo({...ex,muscle_roles:original.muscle_roles},[]);return M().rolesInfo(ex,[]);}
 function rolesInfo(ex){return M().rolesInfo(ex,library());}

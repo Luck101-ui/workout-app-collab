@@ -1891,6 +1891,13 @@ body:has(> [data-search-keyboard-dock]) #modal-root .sheet {max-height:100%;padd
 .focus-widget .focus-planned-workout footer .primary {
  width:100%;min-height:44px;background:var(--blue-soft);color:var(--blue);border:0;
 }
+.workout-dashboard .dashboard-modules>[data-dashboard-module="training-week"]:has(.week-guidance){height:auto;max-height:none}
+.week-guidance{display:grid;gap:5px;margin:12px 0;padding:12px;border-radius:var(--control-radius,10px);background:var(--blue-soft);overflow-wrap:anywhere}
+.week-guidance>strong{font-size:1.05rem}
+.week-guidance>small,.week-guidance>p{margin:0;color:var(--muted)}
+.week-guidance .primary,.week-guidance .secondary{margin:6px 0 0;min-height:44px}
+.week-guidance summary{cursor:pointer;padding:6px 0}
+.focus-widget:has(.focus-day-preview:not([hidden]) [data-action="resume"]) [data-week-resume]{display:none}
 .focus-day-preview > .muted {margin:4px 0}
 
 /* The chat footer reserves the keyboard height inside the existing sheet. */

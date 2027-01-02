@@ -107,7 +107,7 @@ function quizMarkup(d){
 function checkbox(key,label,checked,attrs=''){return `<label class="onboarding-choice"><input type="checkbox" data-setup-field="${key}" ${checked?'checked':''} ${attrs}>${esc(label)}</label>`;}
 function beginnerPacks(d){const packs=window.WorkoutPresetCatalogue?.packs||[];return packs.filter(p=>/^Beginner/i.test(p.level)).sort((a,b)=>Number(b.goal==='Hypertrophy'&&d.selectedGoals.includes('hypertrophy'))-Number(a.goal==='Hypertrophy'&&d.selectedGoals.includes('hypertrophy')));}
 const layoutComparison={
- simple:['Today opens to your training week. Choose a day to see its workout.',
+ simple:['Training opens to your training week. Choose a day to see its workout.',
   'Log weight and reps, then mark each set complete.'],
  some:['Training brings together templates, weekly plans and progress charts.',
   'Log weight, reps and effort. Mark drop sets and failure sets.'],
@@ -158,8 +158,8 @@ function landing(d){
 function focusedReview(m){
  const d=m.draft,plan=m.applySetup?window.WorkoutFocusWidgets.todayPlan(d.planId):null;
  const editing=host.editorOpen?.();
- const intro=editing?'Your current editor will stay open.':plan?'Open Today and choose a day to see its workout.':'Choose a weekly plan to see your workouts in Today.';
- const explore=m.applySetup&&!plan&&!editing?window.WorkoutUI.button({action:'onboarding-v2-apply',variant:'text',html:'Explore Today',attributes:'data-destination="today"'+(m.saving?' disabled':'')}):'';
+ const intro=editing?'Your current editor will stay open.':plan?'Open Training and choose a day to see its workout.':'Choose a weekly plan to see your workouts in Training.';
+ const explore=m.applySetup&&!plan&&!editing?window.WorkoutUI.button({action:'onboarding-v2-apply',variant:'text',html:'Explore Training',attributes:'data-destination="today"'+(m.saving?' disabled':'')}):'';
  return (plan?'<p class="setup-plan-label">Your weekly plan</p>':'')+
   title(plan?esc(plan.name):'Your training week',intro)+
   window.WorkoutUI.button({action:'onboarding-v2-jump',variant:'text',className:'text-button setup-layout-edit',
@@ -217,7 +217,7 @@ function applicationReview(d,r){
 function guidanceBody(p){
  const plan=p.introSetup||{};
  const topics=quiz.filter(q=>plan.learning?.includes(q.topic));
- return `<p class="sheet-note">Based on your setup choices. You can change every tool in Settings.</p><ol class="setup-starting-steps"><li><strong>Make a first session.</strong> ${setup.focused(p)?'In Today, choose your weekly plan and start the workout under its day.':'Use Start a workout for an empty session, and choose the exercises you want to record.'}</li><li><strong>Record what you did.</strong> Add exercises, enter weights and reps, and mark completed sets.${p.rirEnabled?' RIR is your estimate of reps left at the end of a set.':''}${p.rpeEnabled?' RPE records how hard the set felt.':''}${p.executionEnabled?' Keep execution and equipment setup consistent when comparing results.':''}</li><li><strong>Review your training.</strong> Finish the session to add it to History. Your dashboard summaries fill in as you log comparable workouts.${p.programming?' Programming can organise training across weeks; it does not create a programme for you.':''}</li></ol>${topics.length?`<h3>Topics to explore</h3>${topics.map(q=>`<details class="setup-learning-topic"><summary>${esc(q.topic)}</summary><p>${esc(q.why)}</p><p class="sheet-note">Find it in: ${esc(q.feature)}.</p></details>`).join('')}`:'<p>Open the Axo tab and choose Help me use the app for a walkthrough.</p>'}`;
+ return `<p class="sheet-note">Based on your setup choices. You can change every tool in Settings.</p><ol class="setup-starting-steps"><li><strong>Make a first session.</strong> ${setup.focused(p)?'In Training, choose your weekly plan and start the workout under its day.':'Use Start a workout for an empty session, and choose the exercises you want to record.'}</li><li><strong>Record what you did.</strong> Add exercises, enter weights and reps, and mark completed sets.${p.rirEnabled?' RIR is your estimate of reps left at the end of a set.':''}${p.rpeEnabled?' RPE records how hard the set felt.':''}${p.executionEnabled?' Keep execution and equipment setup consistent when comparing results.':''}</li><li><strong>Review your training.</strong> Finish the session to add it to History. Your dashboard summaries fill in as you log comparable workouts.${p.programming?' Programming can organise training across weeks; it does not create a programme for you.':''}</li></ol>${topics.length?`<h3>Topics to explore</h3>${topics.map(q=>`<details class="setup-learning-topic"><summary>${esc(q.topic)}</summary><p>${esc(q.why)}</p><p class="sheet-note">Find it in: ${esc(q.feature)}.</p></details>`).join('')}`:'<p>Open the Axo tab and choose Help me use the app for a walkthrough.</p>'}`;
 }
 function guidanceCard(p,hasPlan){
  const plan=p.introSetup||{},support=p.guidance||plan.support;

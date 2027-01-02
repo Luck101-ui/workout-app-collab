@@ -260,6 +260,7 @@
         "tests/test_start_widget_browser.cjs",
         "tests/test_widget_size_policies_browser.cjs",
         "tests/test_training_week_inline_browser.cjs",
+        "tests/test_weekly_guidance_browser.cjs",
         "tests/test_widget_gallery_motion_browser.cjs",
         "tests/test_widget_gallery_wiggle_browser.cjs",
         "tests/test_widget_hold_drag_browser.cjs",
