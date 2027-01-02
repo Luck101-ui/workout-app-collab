@@ -274,6 +274,26 @@
     }
     return {muscles:totals,unmapped:[...unmapped],suggested:[...suggested]};
   }
+  // Match each recorded weekly session to at most one placement in this calendar week.
+  function weeklyProgress(entries,week,sessions,date=dateKey(),origins={}) {
+    const dates=weekDates(date),day=dates.indexOf(date),matched=new Map();
+    const currentWeek=!week.week_start||week.week_start===dates[0];
+    const saved=sessions.filter(session=>{
+      const source=session.plan_snapshot?.weekly_plan,recorded=session.plan_snapshot?.plan?.date;
+      return source?.id===week.id&&(session.status==='active'||
+        session.status==='completed'&&currentWeek&&dates.includes(recorded));
+    });
+    const slotFor=session=>origins.placements?.[session.id]||(origins.session===session.id?origins.slot:null);
+    // Resolve known placements first. Older recordings have the weekday and template.
+    saved.sort((a,b)=>Number(!!slotFor(b))-Number(!!slotFor(a))||a.started_at.localeCompare(b.started_at));
+    for(const session of saved){
+      const source=session.plan_snapshot.weekly_plan,slot=slotFor(session);
+      const entry=entries.find(e=>!matched.has(e.id)&&e.weekday===source.weekday&&e.template_id===source.template_id&&(!slot||e.id===slot));
+      if(entry)matched.set(entry.id,session);
+    }
+    const missed=currentWeek?entries.filter(e=>e.weekday<day&&!matched.has(e.id)&&e.template&&!e.template.archived&&e.template.exercises.some(ex=>ex.sets?.length)):[];
+    return {matched,missed,day,dates};
+  }
   function buildWeeklySession(store,week,slotId,options={}) {
     const slot=weeklyEntries(store,week).find(s=>s.id===slotId),template=slot?.template;
     if(week.archived||!template||template.archived)throw new Error('Choose an available template for this day.');
@@ -286,5 +306,5 @@
     session.plan_snapshot.weekly_plan={id:week.id,name:week.name,weekday:slot.weekday,template_id:template.id};
     return session;
   }
-  return Object.freeze({weeklyTemplateCopy,detachWeeklyTemplates,weeklyEntries,weeklySummary,buildWeeklySession,programmingMuscles,detailedRolesInfo,muscles,validDate,dateKey,addDays,weekStart,weekDates,phaseForDate,defaultRule,rulesFor,rolesInfo,rolesFor,planTimestamp,sessionDate,summary,buildSession});
+  return Object.freeze({weeklyProgress,weeklyTemplateCopy,detachWeeklyTemplates,weeklyEntries,weeklySummary,buildWeeklySession,programmingMuscles,detailedRolesInfo,muscles,validDate,dateKey,addDays,weekStart,weekDates,phaseForDate,defaultRule,rulesFor,rolesInfo,rolesFor,planTimestamp,sessionDate,summary,buildSession});
 });
