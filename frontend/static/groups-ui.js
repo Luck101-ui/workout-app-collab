@@ -356,11 +356,11 @@ function focusPresetCurrent(m){if(m?.presetId&&m.presetId!==window.WorkoutPrefer
 function goalBar(){
  if(!window.WorkoutPreferences.get().coreGoals)return '';
  const selected=dashboardFocus(),title=selected?.goal.title||'No goal focus';
- return `<div class="goal-focus-bar" aria-label="Selected goal">${b('groups-goal-picker',`${api.icon('trophy')}<span><small>${selected?'Current goal':'Choose a goal'}</small><strong>${esc(title)}</strong></span>${api.icon('chevron')}`,'goal-focus-select',`aria-label="${esc(title)}, switch goal" aria-haspopup="dialog"`)}${selected?ic('groups-goal-open','more','Goal details',attr(selected.goal.id)):ic('groups-goal-workspace','trophy','Goal Manager')}</div>`;
+ return `<div class="goal-focus-bar" aria-label="Selected goal">${b('groups-goal-picker',`${api.icon('trophy')}<span><small>${selected?'Current goal':'Choose a goal'}</small><strong>${esc(title)}</strong></span>${api.icon('chevron')}`,'goal-focus-select',`aria-label="${esc(title)}, switch goal" aria-haspopup="dialog"`)}${selected?ic('groups-goal-open','more','Goal details',attr(selected.goal.id)):ic('groups-goal-workspace','trophy','Goals')}</div>`;
 }
 function goalPicker(){
  const selected=dashboardFocus()?.goal.id,goals=ownGoals().filter(e=>!e.goal.archived);
- return api.sheet('Choose your focus',`<div class="goal-picker-list">${b('groups-goal-select',`<span><strong>No goal focus</strong><small>Show your dashboard without a selected goal</small></span>${!selected?api.icon('check'):''}`,'goal-picker-row',`aria-pressed="${!selected}"`)}${goals.map(e=>b('groups-goal-select',`<span><strong>${esc(e.goal.title)}</strong><small>${e.goal.kind==='direction'?'Ongoing direction':e.met?'Achieved':'In progress'} · ${goalPriority(e.goal.priority)}</small></span>${selected===e.goal.id?api.icon('check'):''}`,'goal-picker-row',`${attr(e.goal.id)} aria-pressed="${selected===e.goal.id}"`)).join('')}</div><div class="goal-picker-actions">${b('groups-goal-workspace','Goal Manager','primary full')}</div>`);
+ return api.sheet('Choose your focus',`<div class="goal-picker-list">${b('groups-goal-select',`<span><strong>No goal focus</strong><small>Show your dashboard without a selected goal</small></span>${!selected?api.icon('check'):''}`,'goal-picker-row',`aria-pressed="${!selected}"`)}${goals.map(e=>b('groups-goal-select',`<span><strong>${esc(e.goal.title)}</strong><small>${e.goal.kind==='direction'?'Ongoing direction':e.met?'Achieved':'In progress'} · ${goalPriority(e.goal.priority)}</small></span>${selected===e.goal.id?api.icon('check'):''}`,'goal-picker-row',`${attr(e.goal.id)} aria-pressed="${selected===e.goal.id}"`)).join('')}</div><div class="goal-picker-actions">${b('groups-goal-workspace','Goals','primary full')}</div>`);
 }
 const exerciseName=e=>window.WorkoutExerciseIdentity?.displayName(e)||e?.name||'';
 function goalExerciseChoice(draft){const exercise=api.getData().exercises.find(e=>e.id===draft.exerciseId);return `<div class="exercise-choice-field"><span>Exercise</span>${b('groups-goal-choose-exercise',`<span>${esc(exerciseName(exercise)||(draft.exerciseId?'Exercise unavailable':'Choose an exercise'))}</span><span aria-hidden="true">⌄</span>`,'focus-lift-select','aria-label="Choose exercise" aria-haspopup="dialog"')}<input type="hidden" name="exerciseId" value="${esc(draft.exerciseId||'')}"></div>`;}
@@ -402,18 +402,60 @@ function goalDetails(id,full=false){
  const s=data(),goal=s?.goals.find(v=>v.id===id);if(!goal)return full?empty('Goal unavailable','Return to your goals to choose another.'):api.sheet('Goal',empty('Goal unavailable'));
  const part=s.participations.find(p=>p.goalId===goal.id&&p.userId===s.actorId),count=s.participations.filter(p=>p.goalId===goal.id).length;
  const body=`${full?`<h2>${esc(goal.title)}</h2>`:''}${goalCards([goal],true,!full)}<p class="sheet-note">${goal.kind==='direction'?'Ongoing training direction':goal.kind==='manual'?'Self-reported progress':goal.kind==='weight'?`Target lift · minimum ${goal.minReps} reps · any setup`:'Completed workouts'} · From ${esc(goal.startDay)}${goal.groupId?` · ${count} participant${count===1?'':'s'}`:''}</p>${goalTools(goal)}${part&&goal.kind==='manual'&&!goal.archived?`<form id="groups-progress-form" ${attr(goal.id)}><label class="field">Your progress (${esc(goal.unit||'steps')})<input type="number" name="value" min="0" max="100000" step="any" required value="${part.manual||0}"></label><button type="submit" class="primary full">Update progress</button></form>`:''}${!part&&!goal.archived?b('groups-goal-join','Join goal','primary full',attr(goal.id)):''}${goal.authorId===s.actorId?b('groups-goal-edit','Edit goal','text-button full',attr(goal.id))+b('groups-goal-archive',goal.archived?'Restore goal':'Archive goal','text-button full',attr(goal.id)):''}${part&&goal.groupId?b('groups-goal-leave','Leave goal','text-button full',attr(goal.id)):''}`;
- return full?`<section class="goal-manager-detail" data-manager-goal="${esc(goal.id)}" aria-label="Goal details">${body}</section>`:api.sheet('Goal · Alpha',body);
+ return full?`<section class="goal-manager-detail" data-manager-goal="${esc(goal.id)}" aria-label="Goal details">${body}${!goal.groupId&&personalGoals().some((e,index)=>index>0&&e.goal.id===id)?b('groups-goal-primary','Make primary goal','secondary full',attr(id)):''}</section>`:api.sheet('Goal · Alpha',body);
+}
+function personalGoals(){return D.activePersonal(ownGoals());}
+function goalShortcut(sample=false){
+ const goals=sample?[{goal:{title:'Bench press 80 kg'}},{},{}]:personalGoals();
+ return b('training-goals',`<small>Goals</small><strong>${esc(goals[0]?.goal.title||'Add your first goal')}</strong><span>${goals.length} active goal${goals.length===1?'':'s'}</span>`,'training-goal-shortcut');
+}
+function goalRow(entry){
+ const {goal,value}=entry;
+ const progress=goal.kind==='direction'?(goal.note||'Ongoing direction'):goal.kind==='weight'?
+  T.format(value,'weight')+' / '+T.format(goal.target,'weight')+' '+T.unit('weight'):
+  value+' / '+goal.target+' '+(goal.kind==='workouts'?'workouts':goal.unit||'steps');
+ return b('groups-goal-open',`<span><strong>${esc(goal.title)}</strong><small>${esc(progress)}</small></span>${api.icon('chevron')}`,'group-goal training-goal-row',attr(goal.id)+` data-goal-id="${esc(goal.id)}"`);
+}
+
+function goalMatches(){
+ const matchLimits=data().goalLimits||{};
+ const goals=personalGoals();
+ if(!goals.length)return '<p class="sheet-note">Add an active personal goal to see program matches.</p>';
+ const select=(key,label,options)=>`<label class="settings-choice"><span>${label}</span><select data-goal-limit="${key}">${options.map(([v,name])=>`<option value="${v}" ${matchLimits[key]===v?'selected':''}>${name}</option>`).join('')}</select></label>`;
+ const equipment=[['','Any equipment'],['gym','Full gym'],['cable','Dumbbells, bench and cables'],['db','Dumbbells only']];
+ const controls=select('days','Days available',[['','Any'],...['1','2','3','4','5','6','7'].map(n=>[n,n])])+select('minutes','Minutes per session',[['','Any'],...['20','30','45','60','90'].map(n=>[n,n])])+select('equipment','Equipment',equipment);
+ const eligible=window.WorkoutSplitLibrary.packs.filter(p=>(!matchLimits.days||p.days.length<=Number(matchLimits.days))&&(!matchLimits.minutes||p.maxSessionMinutes<=Number(matchLimits.minutes))&&
+  (['','gym'].includes(matchLimits.equipment)||(matchLimits.equipment==='cable'&&!/barbell|rack|machines/i.test(p.equipment))||(matchLimits.equipment==='db'&&/^dumbbells?( only)?$/i.test(p.equipment))));
+ const ranked=eligible.map(pack=>{
+  const matches=goals.map(({goal})=>{
+   if(goal.exerciseId&&pack.exerciseIds.includes(goal.exerciseId))return 2;
+   const intent=D.goalIntent(goal);
+   return Number((intent==='strength'&&/strength/i.test(pack.goal))||(intent==='muscle'&&pack.goal==='Hypertrophy')||(intent==='fitness'&&pack.goal==='Functional strength'));
+  });
+  return {pack,matches,secondary:matches.slice(1).reduce((sum,n)=>sum+n,0)};
+ }).filter(item=>item.matches.some(Boolean)).sort((a,b)=>b.matches[0]-a.matches[0]||b.secondary-a.secondary||a.pack.days.length-b.pack.days.length||a.pack.name.localeCompare(b.pack.name));
+ const best=ranked[0];
+ if(!best)return controls+'<p class="sheet-note">No catalogue program matches these goals and limits.</p>';
+ const {pack,matches}=best,goal=goals[matches.findIndex(Boolean)].goal;
+ return controls+`<div class="group-goal"><strong>${esc(pack.name)}</strong><p>Matches ${esc(goal.title)} · ${pack.days.length} days/week · up to ~${pack.maxSessionMinutes} min/session</p><small>${esc(pack.equipment)}</small>${b('groups-goal-match-preview','Review program','text-button full',attr(pack.id))}</div>`;
 }
 function goalsWorkspace(){
  if(!data())return empty('Goals could not open',S.error()||'Reopen the app to retry.');
  const goals=ownGoals(),counts={active:0,achieved:0,archived:0};for(const entry of goals)counts[entry.goal.archived?'archived':entry.met?'achieved':'active']++;
- const visible=goals.filter(e=>(e.goal.archived?'archived':e.met?'achieved':'active')===goalFilter),example=goalFilter==='active'&&!goals.some(e=>!e.goal.archived&&e.goal.exerciseId===benchExercise()?.id)?benchGoalExample():'';
- return `<section class="goals-workspace" aria-label="Your goals"><div class="goal-manager-heading"><h2>Your goals</h2>${b('groups-goal-start','Add a goal','secondary')}</div><div class="segmented goal-filters" role="group" aria-label="Goal status">${[['active','Active'],['achieved','Achieved'],['archived','Archived']].map(([key,label])=>b('groups-goal-filter',`${label} (${counts[key]})`,goalFilter===key?'selected':'',`data-filter="${key}" aria-pressed="${goalFilter===key}"`)).join('')}</div>${example}<div class="goals-list">${visible.length?visible.map(({goal})=>goalCards([goal])).join(''):empty(goalFilter==='active'?'What are you working towards?':goalFilter==='achieved'?'No achieved goals yet':'No archived goals',goalFilter==='active'?'Add a lift target, a workout goal or a manual milestone.':'')}${!visible.length&&goalFilter==='active'?b('groups-goal-create','Add a goal','primary full'):''}</div><p class="sheet-note goals-storage-note">Saved on this device. Back up goals through Data & sync → Groups & goals backup.</p></section>`;
+ const visible=goals.filter(e=>(e.goal.archived?'archived':e.met?'achieved':'active')===goalFilter);
+ const [primary,...others]=D.activePersonal(visible);
+ const groupGoals=visible.filter(e=>e.goal.groupId);
+ const section=(title,entries)=>entries.length?`<section><h3>${title}</h3>${entries.map(goalRow).join('')}</section>`:'';
+ const list=goalFilter==='active'?section('Primary goal',primary?[primary]:[])+section('Other goals',others)+section('Group goals',groupGoals):visible.map(goalRow).join('');
+ const filters=[['active','Active'],['achieved','Achieved'],['archived','Archived']].map(([key,label])=>b('groups-goal-filter',label+' ('+counts[key]+')',goalFilter===key?'selected':'',`data-filter="${key}" aria-pressed="${goalFilter===key}"`)).join('');
+ const matching=data().goalMatching===true;
+ return `<section class="goals-workspace" aria-label="Goals"><div class="goal-manager-heading"><span></span>${b('groups-goal-start','Add goal','secondary')}</div><div class="segmented goal-filters" role="group" aria-label="Goal status">${filters}</div><div class="goals-list">${list||empty(goalFilter==='active'?'What are you working towards?':'No '+goalFilter+' goals',goalFilter==='active'?'Add a goal to start tracking it.':'')}</div><h3>Program matching</h3><label class="setting-toggle"><span>Use goals for program matching</span><span class="core-switch"><input type="checkbox" role="switch" data-goal-matching ${matching?'checked':''}><span class="core-switch-track" aria-hidden="true"></span></span></label>${matching?goalMatches():''}<p class="sheet-note">Saved on this device. Back up goals in Data &amp; sync.</p></section>`;
+
 }
 function goalsDashboard(){
  if(!data())return empty('Goals unavailable',S.error());
  const all=ownGoals().filter(e=>!e.goal.archived),ids=goalSelection(),selected=Array.isArray(ids)?all.filter(e=>ids.includes(e.goal.id)):all.slice(0,3);
- return `<section class="goals-dashboard" aria-label="Goal progress"><div class="groups-heading">${b('groups-goal-workspace','Goal Manager','text-button')}${ic('groups-goal-widget-settings','settings','Choose dashboard goals')}</div>${selected.length?goalCards(selected.map(e=>e.goal),true):'<p class="sheet-note">No goals selected.</p>'}${!all.length?b('groups-goal-create','Add a goal','secondary full'):''}</section>`;
+ return `<section class="goals-dashboard" aria-label="Goal progress"><div class="groups-heading">${b('groups-goal-workspace','Goals','text-button')}${ic('groups-goal-widget-settings','settings','Choose dashboard goals')}</div>${selected.length?goalCards(selected.map(e=>e.goal),true):'<p class="sheet-note">No goals selected.</p>'}${!all.length?b('groups-goal-create','Add a goal','secondary full'):''}</section>`;
 }
 function goalWidgetSettings(){
  const ids=goalSelection(),goals=ownGoals().filter(e=>!e.goal.archived);
@@ -484,7 +526,7 @@ function backupContent(){return `<p class="sheet-note">${S.connected?.()?'This b
 function tabToggle(){return `<label class="setting-toggle"><span>Show Social in bottom navigation</span><span class="core-switch"><input type="checkbox" role="switch" aria-label="Show Social in bottom navigation" data-groups-enabled ${enabled()?'checked':''}><span class="core-switch-track" aria-hidden="true"></span></span></label>`;}
 function settingsContent(section){
  if(!data())return empty('Storage unavailable',S.error());
- if(section==='goals')return `<p class="sheet-note">Manage targets, priorities, linked templates and review dates in Goal Manager. Keep progress and training tools on Dashboard.</p><div class="settings-group">${b('groups-goal-workspace',`${api.icon('trophy')}<span>Open Goal Manager</span>${api.icon('chevron')}`,'settings-link')}${b('groups-goal-create',`${api.icon('plus')}<span>Add a goal</span>${api.icon('chevron')}`,'settings-link')}</div><p class="sheet-note">Goals are saved on this device. Export or restore them through Data & sync → Groups & goals backup.</p>`;
+ if(section==='goals')return `<p class="sheet-note">Manage targets, priorities, linked templates and review dates in Goals. Keep progress and training tools on Dashboard.</p><div class="settings-group">${b('groups-goal-workspace',`${api.icon('trophy')}<span>Open Goals</span>${api.icon('chevron')}`,'settings-link')}${b('groups-goal-create',`${api.icon('plus')}<span>Add a goal</span>${api.icon('chevron')}`,'settings-link')}</div><p class="sheet-note">Goals are saved on this device. Export or restore them through Data & sync → Groups & goals backup.</p>`;
  const source=S.canSelectSource()?`<div class="settings-choice"><label for="social-source">Social view</label><select id="social-source"><option value="shared" ${S.connected()?'selected':''}>Shared Social</option><option value="device" ${S.connected()?'':'selected'}>This device</option></select></div>`:'';
  const row=(action,icon,label)=>b(action,api.icon(icon)+'<span>'+label+'</span>'+api.icon('chevron'),'settings-link');
  const demo=enabled()&&(S.canSelectSource()||!S.connected())?`<label class="setting-toggle"><span>Show demo friends</span><span class="core-switch"><input id="social-demo-friends" type="checkbox" role="switch" ${S.demoFriendsShown()?'checked':''}><span class="core-switch-track" aria-hidden="true"></span></span></label>`:'';
@@ -639,6 +681,8 @@ async function handleAction(action,d={},origin){
  case 'groups-goal-dashboard':{const p=window.WorkoutPreferences.get();if(!p.coreGoals||!p.coreDashboard){api.toast('Enable Goals and Dashboard to use goal tools.');break;}if(!ownGoals().some(e=>e.goal.id===d.id&&!e.goal.archived)){api.toast('This goal is no longer available');break;}if(saveFocus(d.id,p.dashboard.activePresetId))await api.showGoalDashboard();break;}
  case 'groups-goal-collapse':{const entry=dashboardFocus();if(entry&&saveFocus(entry.goal.id,window.WorkoutPreferences.get().dashboard.activePresetId,focusSettings().collapsed!==true)){api.render();document.querySelector('[data-action=groups-goal-collapse]')?.focus({preventScroll:true});}break;}
  case 'groups-goal-workspace':await api.showGoals();break;
+ case 'groups-goal-primary':await run('goal-primary',{id:d.id});refresh();api.toast('Primary goal updated');break;
+ case 'groups-goal-match-preview':await window.WorkoutLibraryBrowser.reviewGoalMatch(d.id);break;
  case 'groups-goal-filter':if(['active','achieved','archived'].includes(d.filter)){goalFilter=d.filter;api.render();document.querySelector(`[data-action=groups-goal-filter][data-filter="${goalFilter}"]`)?.focus({preventScroll:true});}break;
  case 'groups-goal-widget-settings':open('goal-widget-settings',{presetId:window.WorkoutPreferences.get().dashboard.activePresetId});break;
  case 'groups-goal-template':{const goal=data().goals.find(g=>g.id===d.id),template=api.getData().templates.find(t=>t.id===goal?.templateId&&!t.archived&&!t.adaptive);if(!template||!window.WorkoutPreferences.get().templates){api.toast('Linked template is unavailable');break;}api.openModal({type:'template-preview',id:template.id,returnTo:api.getModal()});break;}
@@ -696,11 +740,13 @@ document.addEventListener('change',async event=>{const el=event.target;try{
  if(el.matches('[data-workout-photo]')){const file=el.files[0];if(!file)return;saveWorkoutDraft();const m=api.getModal();m.photoLoading=true;el.disabled=true;const button=el.form.querySelector('[type=submit]'),status=el.form.querySelector('[data-photo-status]');button.disabled=true;status.textContent='Preparing photo…';try{const image=await readWorkoutPhoto(file);if(api.getModal()===m){saveWorkoutDraft();m.draft.photo=image;}}finally{m.photoLoading=false;if(api.getModal()===m)api.renderModal();}}
  if(el.matches('[data-groups-filter]')){filter=el.value;limit=30;api.render();document.querySelector('[data-groups-filter]')?.focus();}
  if(el.matches('[data-groups-enabled]')){localStorage.setItem('workout.groups.enabled',String(el.checked));if(!el.checked){api.leaveGroups();}api.render();if(['layout','groups'].includes(api.getModal()?.section))api.renderModal();}
+ if(el.matches('[data-goal-matching]')){await run('goal-matching',{enabled:el.checked});refresh();document.querySelector('[data-goal-matching]')?.focus({preventScroll:true});}
+ if(el.matches('[data-goal-limit]')){await run('goal-limit',{key:el.dataset.goalLimit,value:el.value});refresh();document.querySelector(`[data-goal-limit="${el.dataset.goalLimit}"]`)?.focus({preventScroll:true});}
  if(el.matches('[data-goal-intent]')){const m=api.getModal();m.draft={...Object.fromEntries(new FormData(el.form))};api.renderModal();document.querySelector('[data-goal-intent]')?.focus();}
  if(el.matches('[data-exchart-filter]')&&el.closest('[data-goal-charts]')){const id=el.closest('[data-goal-charts]').dataset.goalCharts,options=chartViews.get(id)||{};options[el.dataset.exchartFilter]=el.value;chartViews.set(id,options);api.render();document.querySelector('[data-goal-charts] [data-exchart-filter="'+el.dataset.exchartFilter+'"]')?.focus({preventScroll:true});}
  if(el.matches('[data-goal-kind]')){const form=el.form,m=api.getModal(),draft=Object.fromEntries(new FormData(form));draft.target=draft.target?draft.kind==='weight'?T.toStored(draft.target,'weight'):Number(draft.target):null;m.draft=draft;api.renderModal();}
  if(el.matches('#groups-goal-widget-form [name=goal]'))el.form.elements.mode.value='selected';
  if(el.matches('[data-groups-restore]')){const file=el.files[0];if(!file)return;if(file.size>48*1024*1024)throw Error('Choose a backup smaller than 48 MB');const value=JSON.parse(await file.text());D.validateBackup(value);restoreDraft=value;open('restore-confirm');}
  }catch(e){api.toast(e.message);if(el.matches('[data-friends-auto]'))el.checked=finishFriends(data());else if(el.matches('[data-group-feed]'))el.checked=!data()?.feedHiddenGroups.includes(el.dataset.groupFeed);else el.value='';}});
-window.WorkoutGroupsUI={recipientPicker,tabToggle,showingArchived:()=>archived,pageKey,swipeState,previewView,finishAudience,prepareFinish,init,render,header,syncSocialUnderline,syncSocialContent,cancelSocialContent,goalsWorkspace,goalDetails,goalsDashboard,dashboardFocus,goalBar,goalFocusPanel,goalExercisePanel,setSocialView,settingsContent,resetDescription,resetProfileGoals,modalMarkup,handleAction,submit,profileGoals,reconcile,enabled};
+window.WorkoutGroupsUI={recipientPicker,tabToggle,showingArchived:()=>archived,pageKey,swipeState,previewView,finishAudience,prepareFinish,init,render,header,syncSocialUnderline,syncSocialContent,cancelSocialContent,goalsWorkspace,goalDetails,goalsDashboard,goalShortcut,dashboardFocus,goalBar,goalFocusPanel,goalExercisePanel,setSocialView,settingsContent,resetDescription,resetProfileGoals,modalMarkup,handleAction,submit,profileGoals,reconcile,enabled};
 })();

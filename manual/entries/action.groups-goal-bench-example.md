@@ -3,7 +3,7 @@ id: "action.groups-goal-bench-example"
 title: "Bench press example"
 category: "Goals"
 help: true
-location: "Goal Manager or Add a goal"
+location: "Goals or Add a goal"
 ---
 # Bench press example
 

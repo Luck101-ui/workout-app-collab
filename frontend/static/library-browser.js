@@ -19,6 +19,12 @@ function open(kind='template',tab=null,returnTo=null,restoreSelector='',weekPres
  if(kind==='basic'&&tab!=='archive'){window.WorkoutDashboardBrowser.openAnalytics('basic',returnTo,restoreSelector);return;}
  api.openModal({type:'library-browser',kind:labels[kind]?kind:'template',tab:normalizeTab(kind,tab),query:'',sort:'default',filter:'all',scroll:0,returnTo,restoreSelector,weekPreset});
 }
+async function reviewGoalMatch(id){
+ const pack=library().packs.find(p=>p.id===id);
+ if(!pack)return;
+ const listing={type:'library-browser',kind:'weekly',tab:'browse',sort:'default',filter:'all',query:'',scroll:0,restoreSelector:'[data-action=groups-goal-match-preview]'};
+ await api.preset(listing,id,library().installed(pack,dataset())?.id);
+}
 function normalizeTab(kind,tab){
  if(kind==='basic')return ['added','archive'].includes(tab)?tab:'browse';
  return ['created','browse','archive'].includes(tab)?tab:'created';
@@ -270,5 +276,5 @@ async function handleAction(action,el){
  return true;
 }
 function init(host){api=host;for(const type of ['input','change'])document.addEventListener(type,e=>{const m=api.getModal(),name=e.target.dataset.libraryBrowserField;if(!isManager(m)||!name||m.saving)return;if(name==='query'){if(type==='input'){m.query=e.target.value;updateResults(m);}return;}if(type!=='change')return;if(name==='kind'){delete m.unseen;m.kind=e.target.value==='weekly'?'weekly':'template';m.query='';m.sort='default';m.filter='all';}else if(name==='sort')m.sort=['name','name-desc'].includes(e.target.value)?e.target.value:'default';else if(name==='filter')m.filter=e.target.value;m.scroll=0;m.focusId=e.target.id;api.renderModal();});}
-window.WorkoutLibraryBrowser= {init,open,setupWeeks,useSetupWeek,attachmentItems,tabs,markup,handleAction,afterRender,remember};
+window.WorkoutLibraryBrowser= {init,open,reviewGoalMatch,setupWeeks,useSetupWeek,attachmentItems,tabs,markup,handleAction,afterRender,remember};
 })();

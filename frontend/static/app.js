@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20270102-text-welcome-1';
+const APP_RELEASE='20270102-training-goals-5';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -199,7 +199,7 @@ function settingToggle(key,label,checked,description='',disabled=false){return `
 function pluginLibraryMarkup(id,p){const D=window.WorkoutDashboard,hasWidgets=D.modules.some(m=>D.libraryOwner(m)===id);return `<div class="settings-group">${settingToggle('dashboardLibrary.'+id,'Show in widget library',p.dashboardLibrary[id],'Offer this plugin’s widgets when adding to Dashboard. Your existing widgets and this plugin’s screen stay unchanged.')}</div>${hasWidgets?'':'<p class="sheet-note">No dashboard widgets are available from this plugin yet.</p>'}`;}
 const pluginVersions={templates:'1.0',coreAnalytics:'1.0',anatomy:'1.0'};
 const developmentFeatures=new Set(['adaptiveTemplates','coreGoals','analytics','programming']);
-const settingsFeatures=[['adaptiveTemplates','Adaptive Templates Alpha','refresh','Build a flexible rotation from saved templates, preview the next session and freeze it when starting. Requires Templates.'],['coreDashboard','Dashboard','dashboard','Choose and arrange modules for your Training page.'],['coreGoals','Goals Alpha','trophy','Goal progress and tools for Dashboard. Manage your targets in Goal Manager.'],['templates','Templates Beta','folder','Create reusable workouts and organize them into weekly plans. Turning this off hides both; saved records are retained.'],['coreAnalytics','Basic Analytics Beta','bars','Muscle distribution, volume and effort overlays, pinned details and completed-workout totals.'],['analytics','Advanced Analytics Alpha','trend','Available for future analytics tools. No widgets available yet.'],['programming','Programming Alpha','calendar','Plan phases and muscle rules.'],['muscleMapping','Muscle Mapping','anatomy','Review exercise and setup mappings in Training. Pro preview.'],['anatomy','Muscle Visualizer Beta','anatomy','Explore anatomy and saved muscle mappings.']];
+const settingsFeatures=[['adaptiveTemplates','Adaptive Templates Alpha','refresh','Build a flexible rotation from saved templates, preview the next session and freeze it when starting. Requires Templates.'],['coreDashboard','Dashboard','dashboard','Choose and arrange modules for your Training page.'],['coreGoals','Goals Alpha','trophy','Goal progress and tools for Dashboard. Manage your targets in Goals.'],['templates','Templates Beta','folder','Create reusable workouts and organize them into weekly plans. Turning this off hides both; saved records are retained.'],['coreAnalytics','Basic Analytics Beta','bars','Muscle distribution, volume and effort overlays, pinned details and completed-workout totals.'],['analytics','Advanced Analytics Alpha','trend','Available for future analytics tools. No widgets available yet.'],['programming','Programming Alpha','calendar','Plan phases and muscle rules.'],['muscleMapping','Muscle Mapping','anatomy','Review exercise and setup mappings in Training. Pro preview.'],['anatomy','Muscle Visualizer Beta','anatomy','Explore anatomy and saved muscle mappings.']];
 function workspaceFeatures(){const p=prefs(),ids={'dashboard':'coreDashboard','templates':'templates','programming':'programming','core-analytics':'coreAnalytics','advanced-analytics':'analytics','anatomy':'anatomy',muscleMapping:'muscleMapping'};return p.workspaceOrder.map(key=>{
  if(key==='setups'){
   const coreEnabled=exerciseSetupsEnabled();
@@ -294,7 +294,7 @@ function anatomyWidgetMarkup(module){return `<div id="${anatomyWidgetRootId(modu
 function dashboardWidgetMarkup(id,options={}){
  const D=window.WorkoutDashboard,m=D.modules.find(w=>w.id===id);if(!m)return '';
  if(D.widgetSource(id)==='basic')return id==='muscle-volume-bars'&&['small','medium'].includes(options.size)?window.WorkoutBasicAnalyticsUI.renderCompact(id,all('sessions'),all('exercises'),options):window.WorkoutBasicAnalyticsUI.renderWidget(id,all('sessions'),all('exercises'),true);
- return `<div class="dashboard-module-body">${m.needsWidget?window.WorkoutNeedsWidgets.render(id,options):m.focusWidget?window.WorkoutFocusWidgets.render(id,options):m.anatomyMode?anatomyWidgetMarkup(m):id==='goal-progress'?window.WorkoutGroupsUI.goalsDashboard():id==='start-workout'?quickWorkoutMarkup():id==='template-chooser'?dashboardTemplatesMarkup(options):window.WorkoutAnalyticsUI.renderWidget(id,state.store,true)}${D.widgets('advanced').some(w=>w.id===id)?`<div class="dashboard-module-actions">${analyticsWidgetSettingsButton(id,m.name)}</div>`:''}</div>`;
+ return `<div class="dashboard-module-body">${id==='training-goals'?window.WorkoutGroupsUI.goalShortcut():m.needsWidget?window.WorkoutNeedsWidgets.render(id,options):m.focusWidget?window.WorkoutFocusWidgets.render(id,options):m.anatomyMode?anatomyWidgetMarkup(m):id==='goal-progress'?window.WorkoutGroupsUI.goalsDashboard():id==='start-workout'?quickWorkoutMarkup():id==='template-chooser'?dashboardTemplatesMarkup(options):window.WorkoutAnalyticsUI.renderWidget(id,state.store,true)}${D.widgets('advanced').some(w=>w.id===id)?`<div class="dashboard-module-actions">${analyticsWidgetSettingsButton(id,m.name)}</div>`:''}</div>`;
 }
 function dashboardArrangementControls(m,modules){return window.WorkoutWidgetEditor.controls(m,modules,{resize:w=>window.WorkoutWidgetEditor.resizeButton(w,'dashboard'),handle:m=>reorderHandle(m.name),move:(m,direction,disabled)=>iconButton('dashboard-module',direction<0?'up':'down','Move '+m.name+(direction<0?' up':' down'),`data-module="${m.id}" data-operation="move" data-direction="${direction}" ${disabled?'disabled':''}`),remove:m=>iconButton('dashboard-module','trash','Remove '+m.name,`data-module="${m.id}" data-operation="remove"`)});}
 let dashboardSample=null;
@@ -330,6 +330,7 @@ function dashboardDestination(layout){
   if(!body && id==='template-chooser')body=window.WorkoutWidgetLibrary.templatesMarkup(data.templates,options.size,icon);
   if(!body && id==='start-workout')body=button('quick-start','Start Workout','primary full')+button('quick-templates','Choose a Template','secondary full');
   if(!body && w.anatomyMode)body=window.WorkoutAnatomy.placeholder({dashboard:true,initialMode:w.anatomyMode});
+  if(id==='training-goals')body=window.WorkoutGroupsUI.goalShortcut(true);
   if(!body && id==='goal-progress')body='<h2>Goals</h2><p>Train 12 times · 8 / 12</p>';
   if(!body)body=window.WorkoutAnalyticsUI.renderWidget(id,data,false);
   return `<div class="dashboard-module-body" data-widget-preview="${esc(id)}">${body}</div>`;
@@ -599,7 +600,7 @@ function settingsMarkup(){const p=prefs(),section=state.modal.section||'main';le
  }
  if(section==='feature-coreAnalytics')content+=button('analytics-manage','Manage analytics tools','secondary full');
  if(section==='feature-analytics')content+=`<h3 class="appearance-heading">Widgets</h3>${analyticsWidgetManager('advanced')}`;
- if(section==='feature-coreGoals')content+='<p class="sheet-note">Goals save on this device. Use Data &amp; sync → Groups &amp; goals backup to export or restore them. Add Goal progress from the Dashboard widget library for a summary.</p>';
+ if(section==='feature-coreGoals')content+='<p class="sheet-note">Goals save on this device. Use Data &amp; sync → Groups &amp; goals backup to export or restore them. Add the small Goals widget in Dashboard → Edit for a shortcut to Training → Goals.</p>';
  if(section==='feature-templates')content+=templateSectionsMarkup(p)+button('library-manage','Template & weekly-plan library','secondary full');
  if(section==='features')content=featureList();
  if(section==='feature-anatomy')content+=`<h3 class="appearance-heading">Display and loading</h3><div class="settings-group anatomy-rule-settings"><label class="field">Display mode<select data-setting="anatomyRenderMode" aria-label="Anatomy display mode">${window.WorkoutAnatomySettings.renderModes.map(m=>`<option value="${m.id}" ${p.anatomyRenderMode===m.id?'selected':''} ${m.available?'':'disabled'}>${m.label}</option>`).join('')}</select></label><p class="sheet-note">Live model supports rotation, zoom and muscle selection. Snapshot views are planned for a future update.</p>${settingToggle('anatomyBackgroundLoad','Background loading',p.anatomyBackgroundLoad,'Prepare the live model after startup, even when its tab is closed. Pauses during interaction. Rendering starts when you open the viewer.',!p.anatomy||p.anatomyRenderMode!=='live')}<p class="sheet-note" data-anatomy-loading-status role="status">${esc(window.WorkoutAnatomy.loadingStatus())}</p></div>`;
@@ -744,7 +745,7 @@ function render(prepared=null) {
  const nextNav=next.content.querySelector('.bottom-nav');
  let nav=retainedNav;
  if(nav&&nextNav&&[...nav.querySelectorAll('[data-tab]')].map(e=>e.dataset.tab).join() === [...nextNav.querySelectorAll('[data-tab]')].map(e=>e.dataset.tab).join()){
-  for(const item of nav.querySelectorAll('[data-tab]')){const selected=item.dataset.tab===state.tab;item.classList.toggle('selected',selected);item.setAttribute('aria-current',selected?'page':'false');}
+  for(const item of nav.querySelectorAll('[data-tab]')){const selected=item.dataset.tab===(state.tab==='goals'?'start':state.tab);item.classList.toggle('selected',selected);item.setAttribute('aria-current',selected?'page':'false');}
   nextNav.remove();
  }else if(!retainedFixed.includes(nav))nav=null;
  const nextResume=next.content.querySelector('.active-bar');
@@ -882,7 +883,7 @@ function renderBottom() {
  const docked=document.body.dataset.resumeLayout==='bar';
  const content=docked?`<strong>Resume workout</strong>${elapsedMarkup}${icon('chevron')}`:`<strong>Resume</strong>${elapsedMarkup}`;
  const resume=a?button('resume',content,docked?'active-bar resume-dock':'active-bar',`aria-label="Resume workout: ${esc(window.WorkoutTogether.title(a))}" aria-describedby="active-workout-elapsed"`):'';
- return `${resume}<nav class="bottom-nav" aria-label="Main navigation">${bottomTabs().map(([key,im,label])=>button('tab',`<span class="nav-icon" aria-hidden="true">${navIcon(im)}<span class="nav-highlight">${navIcon(im)}</span></span><span class="nav-label">${label}</span>`,'nav-item'+(state.tab===key?' selected':''),`data-tab="${key}" aria-current="${state.tab===key?'page':'false'}"`)).join('')}</nav>`;
+ return `${resume}<nav class="bottom-nav" aria-label="Main navigation">${bottomTabs().map(([key,im,label])=>button('tab',`<span class="nav-icon" aria-hidden="true">${navIcon(im)}<span class="nav-highlight">${navIcon(im)}</span></span><span class="nav-label">${label}</span>`,'nav-item'+((state.tab==='goals'?'start':state.tab)===key?' selected':''),`data-tab="${key}" aria-current="${(state.tab==='goals'?'start':state.tab)===key?'page':'false'}"`)).join('')}</nav>`;
 }
 // Replace corner content controls without changing header or widget geometry.
 const clearDashboardCorner=card=>window.WorkoutWidgetEditor.clear(card);
@@ -965,6 +966,10 @@ function syncEditToggle(toggle,next){
  toggle.replaceChildren(...next.childNodes);
  for(const name of ['aria-label','aria-expanded'])toggle.setAttribute(name,next.getAttribute(name));
 }
+function trainingSections(goals=false){
+ const choice=(action,label,selected)=>button(action,label,selected?'selected':'',`aria-pressed="${selected}"`);
+ return '<div class="segmented training-goal-switch" role="group" aria-label="Training sections">'+choice('training-overview','Overview',!goals)+choice('training-goals','Goals',goals)+'</div>';
+}
 function trainingHeader() {
  const focused=window.WorkoutSetupApplication.focused(prefs()),view=focused?'dashboard':window.WorkoutPlanningUI?.getView()||'home',views=focused?[]:trainingViews(),dashboard=view==='dashboard',source=analyticsSource(),analyticsEditing=!!source&&state.analyticsEditing===source,editing=dashboard&&!!state.dashboardEditing,title=trainingTitle(view),switchable=views.length>1||views.length===1&&views[0].key!==(view==='weekly'?'templates':view);
  const trigger=(compact=false)=>switchable?button('training-views',`<span>${esc(title)}</span>${icon('chevron')}`,'training-view-trigger',`data-training-trigger="${compact?'compact':'large'}" tabindex="${compact?-1:0}" aria-label="${esc(title)} — switch Training view" aria-haspopup="dialog" aria-expanded="${state.modal?.type==='training-views'}"`):esc(title);
@@ -977,7 +982,7 @@ function trainingHeader() {
  }):view==='templates'?button('template-add','New','text-button','aria-label="Add template"'):'';
  const heading=editing?button('dashboard-preset-manage',esc(preset?.name||'My dashboard'),'text-button dashboard-preset-title','aria-label="Manage dashboard presets" aria-haspopup="dialog"'):trigger();
  const starter=pill?`<div class="training-title-actions">${trainingStartPill()}${editing?iconButton('dashboard-module','trash','Remove Start pill','data-module="start-workout-pill" data-operation="remove"'):''}</div>`:'';
- return `<header class="page-top training-toolbar${editing||analyticsEditing?' is-editing':''}" aria-label="${editing?'Dashboard editing controls':analyticsEditing?title+' editing controls':'Training navigation'}"><div class="header-leading">${left}</div>${editing||analyticsEditing?'':`<div class="page-title training-compact-title" ${switchable?'role="heading" aria-level="1" inert':''} aria-hidden="true">${trigger(true)}</div>`}<div class="header-actions" ${editing?'id="dashboard-preset-controls"':''}>${editing?button('dashboard-preset-manage','Presets','text-button','aria-haspopup="dialog"')+iconButton('dashboard-add-widget','plus','Add widgets','aria-haspopup="dialog"'):analyticsEditing?button('analytics-widgets','Add widgets','text-button',`data-source="${source}" aria-label="Add ${title} widgets"`):mainHeaderActions()}</div>${dashboard&&!editing?'<div id="dashboard-preset-controls" hidden></div>':''}</header><div class="page-title-area training-title-area${view==='muscleMapping'?' mapping-title':''}${dashboard?' dashboard-title-area':''}${pill?' has-start-pill':''}${editing?' is-editing':''}"><h1 class="page-title-large training-title">${heading}</h1>${view==='muscleMapping'?'<span class="mapping-pro">PRO</span>'+button('mapping-review','Review','text-button','aria-label="Review mappings" aria-haspopup="dialog"'):''}${starter}</div>${syncMarkup()}`;
+ return `<header class="page-top training-toolbar${editing||analyticsEditing?' is-editing':''}" aria-label="${editing?'Dashboard editing controls':analyticsEditing?title+' editing controls':'Training navigation'}"><div class="header-leading">${left}</div>${editing||analyticsEditing?'':`<div class="page-title training-compact-title" ${switchable?'role="heading" aria-level="1" inert':''} aria-hidden="true">${trigger(true)}</div>`}<div class="header-actions" ${editing?'id="dashboard-preset-controls"':''}>${editing?button('dashboard-preset-manage','Presets','text-button','aria-haspopup="dialog"')+iconButton('dashboard-add-widget','plus','Add widgets','aria-haspopup="dialog"'):analyticsEditing?button('analytics-widgets','Add widgets','text-button',`data-source="${source}" aria-label="Add ${title} widgets"`):mainHeaderActions()}</div>${dashboard&&!editing?'<div id="dashboard-preset-controls" hidden></div>':''}</header><div class="page-title-area training-title-area${view==='muscleMapping'?' mapping-title':''}${dashboard?' dashboard-title-area':''}${pill?' has-start-pill':''}${editing?' is-editing':''}"><h1 class="page-title-large training-title">${heading}</h1>${view==='muscleMapping'?'<span class="mapping-pro">PRO</span>'+button('mapping-review','Review','text-button','aria-label="Review mappings" aria-haspopup="dialog"'):''}${starter}</div>${!editing&&(dashboard||view==='home')?trainingSections():''}${syncMarkup()}`;
 }
 function titleViewsMenu(title,action,views,selected){
  const rows=views.map(({key,label,icon:symbol})=>{
@@ -1061,7 +1066,7 @@ async function openGoalDashboard(){
 }
 function goalManagerMarkup(){
  const detail=!!state.goalManagerId,origin=state.goalManagerReturn?.tab||'profile',label=detail?'All goals':origin==='profile'?'Back to Profile':origin==='start'?'Back to Training':'Back';
- return `<header class="page-top goal-manager-header"><div class="header-leading">${button('goal-manager-back',`${icon('back')}<span>${detail?'All goals':'Back'}</span>`,'text-button',`aria-label="${label}"`)}</div><div class="page-title" aria-hidden="true"></div><div class="header-actions"></div></header><div class="page-title-area"><h1 class="page-title-large" id="goal-manager-title" tabindex="-1">Goal Manager</h1></div>${syncMarkup()}${detail?window.WorkoutGroupsUI.goalDetails(state.goalManagerId,true):window.WorkoutGroupsUI.goalsWorkspace()}`;
+ return `<header class="page-top goal-manager-header"><div class="header-leading">${button('goal-manager-back',`${icon('back')}<span>${detail?'All goals':'Back'}</span>`,'text-button',`aria-label="${label}"`)}</div><div class="page-title" aria-hidden="true"></div><div class="header-actions">${mainHeaderActions()}</div></header><div class="page-title-area"><h1 class="page-title-large" id="goal-manager-title" tabindex="-1">${detail||origin!=='start'?'Goals':'Training'}</h1></div>${!detail?trainingSections(true):''}${syncMarkup()}${detail?window.WorkoutGroupsUI.goalDetails(state.goalManagerId,true):window.WorkoutGroupsUI.goalsWorkspace()}`;
 }
 function backFromGoalManager(){
  if(state.goalManagerId)return openGoalManager();
@@ -2318,6 +2323,8 @@ async function doAction(action,el,beforeDismiss){
  case 'training-customise':if(await window.WorkoutPlanningUI?.beforeLeave?.()===false)break;closeModal(true);await window.WorkoutPlanningUI.setView('dashboard');state.dashboardEditing=true;render();window.scrollTo(0,0);$('#app [data-action=dashboard-edit]')?.focus({preventScroll:true});break;
  case 'training-features':if(await window.WorkoutPlanningUI?.beforeLeave?.()===false)break;openModal({type:'settings',section:'main',restoreSelector:'[data-action=settings]'});$('#settings-core-plugins')?.scrollIntoView({block:'start'});break;
  case 'profile-open':await navigateProfile();break;
+ case 'training-goals':if(state.tab!=='goals')await openGoalManager();break;
+ case 'training-overview':if(state.tab==='goals'){if(state.goalManagerReturn?.tab==='start')backFromGoalManager();else await switchTab('start');}break;
  case 'goal-manager-back':await backFromGoalManager();break;
  case 'profile-back':await navigateProfile(true);break;
  case 'profile-friends':case 'profile-groups':if(window.WorkoutGroupsUI.enabled()){window.WorkoutGroupsUI.setSocialView(action==='profile-friends'?'friends':'groups',{resetSearch:true});state.tab='groups';render();window.scrollTo(0,0);$('.social-section[aria-current=page]')?.focus({preventScroll:true});}else openModal({type:'settings',section:'groups',restoreSelector:`[data-action="${action}"]`});break;

@@ -126,6 +126,18 @@ function ownGoals(s,rows=[]){
 }
 const goalIntent=goal=>goal.kind==='direction'?goal.intent:goal.kind==='weight'?'strength':goal.kind==='workouts'?'fitness':'custom';
 function focusGoal(s,rows,settings){const id=settings?.id;return typeof id==='string'?ownGoals(s,rows).find(e=>e.goal.id===id&&!e.goal.archived)||null:null;}
+// Prefer a saved primary. Older records without one use their creation order.
+function activePersonal(entries){
+ return entries.filter(({goal,met})=>!goal.groupId&&!goal.archived&&!met).sort((a,b)=>
+  Number(b.goal.priority==='primary')-Number(a.goal.priority==='primary')||
+  (a.goal.createdAt||'').localeCompare(b.goal.createdAt||'')||a.goal.id.localeCompare(b.goal.id));
+}
+function setPrimary(state,goal){
+ for(const other of state.goals){
+  if(!other.groupId&&other.authorId===state.actorId&&other.priority==='primary'&&other.id!==goal.id)other.priority='normal';
+ }
+ goal.priority='primary';
+}
 function goalModules(goal){return goalIntent(goal)==='muscle'?['start-workout','muscle-distribution','core-overview','template-chooser']:goalIntent(goal)==='fitness'?['start-workout','monthly-workouts','weekly-review','recent-history']:goalIntent(goal)==='strength'?['start-workout','template-chooser']:['start-workout','weekly-review'];}
 function directionFields(value){
  if(!['strength','muscle','fitness'].includes(value.intent))throw Error('Choose a training direction');
@@ -279,8 +291,21 @@ function apply(s,command,args={},rows=[]){
   if(!groupId)Object.assign(values,goalContext(a,goal||{}));
   if(kind==='weight'&&!Number.isInteger(values.minReps))throw Error('Minimum reps must be a whole number');
   if(kind==='workouts'&&!Number.isInteger(values.target))throw Error('Workout target must be a whole number');
+  const firstPersonal=!goal&&!groupId&&!s.goals.some(g=>!g.groupId&&!g.archived);
   if(!goal){goal={id:uuid(),groupId,authorId:s.actorId,createdAt:iso(),archived:false,demo:groupId?s.groups.find(g=>g.id===groupId).demo:false,...values};s.goals.push(goal);if(!groupId||a.join)s.participations.push({goalId:goal.id,userId:s.actorId,manual:0,met:false,value:0,achievedAt:null});}else{Object.assign(goal,values);for(const p of s.participations.filter(p=>p.goalId===goal.id)){p.achievedAt=null;}}
+  if(!groupId&&(a.priority==='primary'||firstPersonal))setPrimary(s,goal);
   result=goal.id;
+ }else if(command==='goal-primary'){
+  const entry=activePersonal(ownGoals(s,rows)).find(e=>e.goal.id===a.id);
+  if(!entry)throw Error('Choose an active personal goal.');
+  setPrimary(s,entry.goal);
+ }else if(command==='goal-limit'){
+  const options={days:['1','2','3','4','5','6','7'],minutes:['20','30','45','60','90'],equipment:['gym','cable','db']};
+  if(!Object.hasOwn(options,a.key)||a.value!==''&&!options[a.key].includes(a.value))throw Error('Choose a matching limit.');
+  s.goalLimits={...s.goalLimits,[a.key]:a.value};
+ }else if(command==='goal-matching'){
+  if(typeof a.enabled!=='boolean')throw Error('Choose whether to use goals.');
+  s.goalMatching=a.enabled;
  }else if(['goal-join','goal-leave','goal-manual','goal-archive'].includes(command)){
   const goal=s.goals.find(g=>g.id===a.id);if(!goal)throw Error('Goal not found');if(goal.groupId)groupFor(s,goal.groupId);else if(goal.authorId!==s.actorId)throw Error('Private goal');
   const part=s.participations.find(p=>p.goalId===goal.id&&p.userId===s.actorId);
@@ -369,5 +394,5 @@ function validateBackup(value){
  s.workoutAudiences=s.workoutAudiences.map(v=>({...v,friends:false,groupIds:[]}));
  if(!s.suppressed.every(k=>typeof k==='string'&&k.length<600))throw Error('Invalid share history');return s;
 }
-return {canViewPost,activityFeed,workoutSharing,membership,role,permissions,canManageMember,people,photo,friendIds,demoPartner,friendDirectory,contactDirectory,friendActivity,activityTime,sharedProfile,initial,apply,reconcile,records,snapshot,progress,goalContext,ownGoals,goalIntent,goalModules,focusGoal,completed,day,themes,setupKey,validateBackup,memberName,migrate,ensureAvatars};
+return {canViewPost,activityFeed,workoutSharing,membership,role,permissions,canManageMember,people,photo,friendIds,demoPartner,friendDirectory,contactDirectory,friendActivity,activityTime,sharedProfile,initial,apply,reconcile,records,snapshot,progress,goalContext,ownGoals,activePersonal,goalIntent,goalModules,focusGoal,completed,day,themes,setupKey,validateBackup,memberName,migrate,ensureAvatars};
 });

@@ -7,4 +7,4 @@ location: "Profile → Goals widget"
 ---
 # View all goals
 
-Open the full Goal Manager from your profile goal widget. Browse or edit goals without changing the selected dashboard goal.
+Open the full Goals from your profile goal widget. Browse or edit goals without changing the selected dashboard goal.

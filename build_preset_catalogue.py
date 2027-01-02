@@ -23,6 +23,11 @@ def main():
         assert path.stem == pack['id'] and pack['version'] == 1
         meta = {key: pack[key] for key in ['id','name','goal','level','equipment','description','version','weeks']}
         meta.update(starter=pack['id']==STARTER, url='/' + str(path.relative_to(STATIC)), sha256=hashlib.sha256(data).hexdigest(), bytes=len(data), days=[{'weekday': d['weekday'], 'name': d['name'], 'exerciseCount': len(d['exercises']), 'previewExercises': [{'name': names[e['key']], **{k: e[k] for k in ('sets', 'min', 'max')}} for e in d['exercises'][:3]]} for d in pack['days']])
+        # Planning estimate in minutes: warm-up, equipment setup, reps and prescribed rests.
+        session_seconds = [300 + sum(90 + e['sets'] * (4 * e['max'] + e['rest'])
+                                      for e in d['exercises']) for d in pack['days']]
+        meta['maxSessionMinutes'] = (max(session_seconds) + 59) // 60
+        meta['exerciseIds'] = sorted({e['key'] for d in pack['days'] for e in d['exercises']})
         packs.append(meta)
         if meta['starter']:
             included = pack

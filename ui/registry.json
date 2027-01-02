@@ -323,6 +323,8 @@
       "name": "Cards and lists",
       "status": "catalogued",
       "sources": [
+        "static/groups-ui.js",
+        "static/groups.css",
         "static/style.css",
         "static/themes.css",
         "static/ask-axo.js",
@@ -344,6 +346,7 @@
         "axo-plan-guide"
       ],
       "tests": [
+        "tests/test_training_goals_browser.cjs",
         "tests/test_exercise_library_layout_browser.cjs",
         "tests/test_history_preview_browser.cjs",
         "tests/test_ask_axo_browser.cjs",
