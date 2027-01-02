@@ -18,7 +18,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
-const APP_RELEASE='20270102-training-goals-5';
+const APP_RELEASE='20270102-goals-title-menu-1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clone = x => structuredClone(x);
@@ -957,7 +957,10 @@ window.addEventListener('pageshow',scheduleDashboardCharts);
 window.visualViewport?.addEventListener('resize',scheduleDashboardCharts,{passive:true});
 document.addEventListener('focusout',scheduleDashboardCharts);
 document.fonts?.ready.then(scheduleDashboardCharts);
-function trainingViews(){return workspaceFeatures().filter(f=>f.enabled);}
+function trainingViews(){
+ const views=window.WorkoutSetupApplication.focused(prefs())?[{key:'dashboard',label:'Dashboard',icon:'dashboard'}]:workspaceFeatures().filter(f=>f.enabled);
+ return [...views,{key:'goals',label:'Goals',icon:'trophy'}];
+}
 function trainingTitle(view){return ({home:'Training',dashboard:'Training',goals:'Goals',templates:'Templates',weekly:'Weekly plan','core-analytics':'Basic Analytics','advanced-analytics':'Advanced Analytics',programming:'Programming',anatomy:'Muscle Visualizer',muscleMapping:'Muscle Mapping',setups:'Setups'})[view]||'Training';}
 function trainingStartPill(){const current=active();return button(current?'resume':'quick-start',current?'Resume':'Start','training-start-pill','data-dashboard-module="start-workout-pill" aria-label="'+(current?'Resume Workout':'Start Workout')+'"');}
 function syncEditToggle(toggle,next){
@@ -966,12 +969,8 @@ function syncEditToggle(toggle,next){
  toggle.replaceChildren(...next.childNodes);
  for(const name of ['aria-label','aria-expanded'])toggle.setAttribute(name,next.getAttribute(name));
 }
-function trainingSections(goals=false){
- const choice=(action,label,selected)=>button(action,label,selected?'selected':'',`aria-pressed="${selected}"`);
- return '<div class="segmented training-goal-switch" role="group" aria-label="Training sections">'+choice('training-overview','Overview',!goals)+choice('training-goals','Goals',goals)+'</div>';
-}
 function trainingHeader() {
- const focused=window.WorkoutSetupApplication.focused(prefs()),view=focused?'dashboard':window.WorkoutPlanningUI?.getView()||'home',views=focused?[]:trainingViews(),dashboard=view==='dashboard',source=analyticsSource(),analyticsEditing=!!source&&state.analyticsEditing===source,editing=dashboard&&!!state.dashboardEditing,title=trainingTitle(view),switchable=views.length>1||views.length===1&&views[0].key!==(view==='weekly'?'templates':view);
+ const focused=window.WorkoutSetupApplication.focused(prefs()),view=focused?'dashboard':window.WorkoutPlanningUI?.getView()||'home',views=trainingViews(),dashboard=view==='dashboard',source=analyticsSource(),analyticsEditing=!!source&&state.analyticsEditing===source,editing=dashboard&&!!state.dashboardEditing,title=trainingTitle(view),switchable=views.length>1||views.length===1&&views[0].key!==(view==='weekly'?'templates':view);
  const trigger=(compact=false)=>switchable?button('training-views',`<span>${esc(title)}</span>${icon('chevron')}`,'training-view-trigger',`data-training-trigger="${compact?'compact':'large'}" tabindex="${compact?-1:0}" aria-label="${esc(title)} — switch Training view" aria-haspopup="dialog" aria-expanded="${state.modal?.type==='training-views'}"`):esc(title);
  const p=prefs(),pill=dashboard&&(!focused||p.focusedDashboardEdited)&&p.coreDashboard&&p.dashboard.modules.includes('start-workout-pill'),preset=p.dashboard.presets.find(item=>item.id===p.dashboard.activePresetId);
  const arranging=editing||analyticsEditing;
@@ -982,7 +981,7 @@ function trainingHeader() {
  }):view==='templates'?button('template-add','New','text-button','aria-label="Add template"'):'';
  const heading=editing?button('dashboard-preset-manage',esc(preset?.name||'My dashboard'),'text-button dashboard-preset-title','aria-label="Manage dashboard presets" aria-haspopup="dialog"'):trigger();
  const starter=pill?`<div class="training-title-actions">${trainingStartPill()}${editing?iconButton('dashboard-module','trash','Remove Start pill','data-module="start-workout-pill" data-operation="remove"'):''}</div>`:'';
- return `<header class="page-top training-toolbar${editing||analyticsEditing?' is-editing':''}" aria-label="${editing?'Dashboard editing controls':analyticsEditing?title+' editing controls':'Training navigation'}"><div class="header-leading">${left}</div>${editing||analyticsEditing?'':`<div class="page-title training-compact-title" ${switchable?'role="heading" aria-level="1" inert':''} aria-hidden="true">${trigger(true)}</div>`}<div class="header-actions" ${editing?'id="dashboard-preset-controls"':''}>${editing?button('dashboard-preset-manage','Presets','text-button','aria-haspopup="dialog"')+iconButton('dashboard-add-widget','plus','Add widgets','aria-haspopup="dialog"'):analyticsEditing?button('analytics-widgets','Add widgets','text-button',`data-source="${source}" aria-label="Add ${title} widgets"`):mainHeaderActions()}</div>${dashboard&&!editing?'<div id="dashboard-preset-controls" hidden></div>':''}</header><div class="page-title-area training-title-area${view==='muscleMapping'?' mapping-title':''}${dashboard?' dashboard-title-area':''}${pill?' has-start-pill':''}${editing?' is-editing':''}"><h1 class="page-title-large training-title">${heading}</h1>${view==='muscleMapping'?'<span class="mapping-pro">PRO</span>'+button('mapping-review','Review','text-button','aria-label="Review mappings" aria-haspopup="dialog"'):''}${starter}</div>${!editing&&(dashboard||view==='home')?trainingSections():''}${syncMarkup()}`;
+ return `<header class="page-top training-toolbar${editing||analyticsEditing?' is-editing':''}" aria-label="${editing?'Dashboard editing controls':analyticsEditing?title+' editing controls':'Training navigation'}"><div class="header-leading">${left}</div>${editing||analyticsEditing?'':`<div class="page-title training-compact-title" ${switchable?'role="heading" aria-level="1" inert':''} aria-hidden="true">${trigger(true)}</div>`}<div class="header-actions" ${editing?'id="dashboard-preset-controls"':''}>${editing?button('dashboard-preset-manage','Presets','text-button','aria-haspopup="dialog"')+iconButton('dashboard-add-widget','plus','Add widgets','aria-haspopup="dialog"'):analyticsEditing?button('analytics-widgets','Add widgets','text-button',`data-source="${source}" aria-label="Add ${title} widgets"`):mainHeaderActions()}</div>${dashboard&&!editing?'<div id="dashboard-preset-controls" hidden></div>':''}</header><div class="page-title-area training-title-area${view==='muscleMapping'?' mapping-title':''}${dashboard?' dashboard-title-area':''}${pill?' has-start-pill':''}${editing?' is-editing':''}"><h1 class="page-title-large training-title">${heading}</h1>${view==='muscleMapping'?'<span class="mapping-pro">PRO</span>'+button('mapping-review','Review','text-button','aria-label="Review mappings" aria-haspopup="dialog"'):''}${starter}</div>${syncMarkup()}`;
 }
 function titleViewsMenu(title,action,views,selected){
  const rows=views.map(({key,label,icon:symbol})=>{
@@ -993,7 +992,7 @@ function titleViewsMenu(title,action,views,selected){
  return window.WorkoutUI.sheet({title,body,variant:'quick',className:'title-view-menu',headingHidden:true});
 }
 function trainingViewsMarkup(){
- const current=window.WorkoutPlanningUI?.getView();
+ const current=window.WorkoutSetupApplication.focused(prefs())?'dashboard':window.WorkoutPlanningUI?.getView();
  const views=trainingViews().map(view=>({...view,label:view.key==='dashboard'?'Dashboard':view.key==='muscleMapping'?view.label:view.label.replace(/ Beta$/,'')}));
  return titleViewsMenu('Training views','training-view',views,current==='weekly'?'templates':current);
 }
@@ -1066,12 +1065,13 @@ async function openGoalDashboard(){
 }
 function goalManagerMarkup(){
  const detail=!!state.goalManagerId,origin=state.goalManagerReturn?.tab||'profile',label=detail?'All goals':origin==='profile'?'Back to Profile':origin==='start'?'Back to Training':'Back';
- return `<header class="page-top goal-manager-header"><div class="header-leading">${button('goal-manager-back',`${icon('back')}<span>${detail?'All goals':'Back'}</span>`,'text-button',`aria-label="${label}"`)}</div><div class="page-title" aria-hidden="true"></div><div class="header-actions">${mainHeaderActions()}</div></header><div class="page-title-area"><h1 class="page-title-large" id="goal-manager-title" tabindex="-1">${detail||origin!=='start'?'Goals':'Training'}</h1></div>${!detail?trainingSections(true):''}${syncMarkup()}${detail?window.WorkoutGroupsUI.goalDetails(state.goalManagerId,true):window.WorkoutGroupsUI.goalsWorkspace()}`;
+ return `<header class="page-top goal-manager-header"><div class="header-leading">${button('goal-manager-back',`${icon('back')}<span>${detail?'All goals':'Back'}</span>`,'text-button',`aria-label="${label}"`)}</div><div class="page-title" aria-hidden="true"></div><div class="header-actions">${mainHeaderActions()}</div></header><div class="page-title-area"><h1 class="page-title-large" id="goal-manager-title" tabindex="-1">Goals</h1></div>${syncMarkup()}${detail?window.WorkoutGroupsUI.goalDetails(state.goalManagerId,true):window.WorkoutGroupsUI.goalsWorkspace()}`;
 }
 function backFromGoalManager(){
  if(state.goalManagerId)return openGoalManager();
  const origin=state.goalManagerReturn||{tab:'profile',scroll:0};state.tab=origin.tab;render();window.scrollTo(0,origin.scroll||0);
- const selector=origin.action?`[data-action="${CSS.escape(origin.action)}"]${origin.id?`[data-id="${CSS.escape(origin.id)}"]`:''}`:'[data-action=groups-goal-workspace]';$(selector)?.focus({preventScroll:true});
+ const selector=origin.action?`[data-action="${CSS.escape(origin.action)}"]${origin.id?`[data-id="${CSS.escape(origin.id)}"]`:''}`:'[data-action=groups-goal-workspace]';const trigger=origin.action==='training-views'?$('[data-training-trigger][tabindex="0"]'):$(selector);
+ trigger?.focus({preventScroll:true});
 }
 function renderStart() {
  const p=prefs();
@@ -2319,12 +2319,13 @@ async function doAction(action,el,beforeDismiss){
   const anchorSelector=`[data-action="${action}"][tabindex="0"]`;
   openModal({type:action,quick:true,anchorSelector,restoreSelector:anchorSelector});break;
  }
- case 'training-view':closeModal(true);await window.WorkoutPlanningUI.setView(d.view);window.scrollTo(0,0);$('#app [data-training-trigger][tabindex="0"]')?.focus({preventScroll:true});break;
+ case 'training-view':closeModal(true);
+  if(d.view==='goals'){await openGoalManager();break;}
+  await window.WorkoutPlanningUI.setView(d.view);window.scrollTo(0,0);$('#app [data-training-trigger][tabindex="0"]')?.focus({preventScroll:true});break;
  case 'training-customise':if(await window.WorkoutPlanningUI?.beforeLeave?.()===false)break;closeModal(true);await window.WorkoutPlanningUI.setView('dashboard');state.dashboardEditing=true;render();window.scrollTo(0,0);$('#app [data-action=dashboard-edit]')?.focus({preventScroll:true});break;
  case 'training-features':if(await window.WorkoutPlanningUI?.beforeLeave?.()===false)break;openModal({type:'settings',section:'main',restoreSelector:'[data-action=settings]'});$('#settings-core-plugins')?.scrollIntoView({block:'start'});break;
  case 'profile-open':await navigateProfile();break;
  case 'training-goals':if(state.tab!=='goals')await openGoalManager();break;
- case 'training-overview':if(state.tab==='goals'){if(state.goalManagerReturn?.tab==='start')backFromGoalManager();else await switchTab('start');}break;
  case 'goal-manager-back':await backFromGoalManager();break;
  case 'profile-back':await navigateProfile(true);break;
  case 'profile-friends':case 'profile-groups':if(window.WorkoutGroupsUI.enabled()){window.WorkoutGroupsUI.setSocialView(action==='profile-friends'?'friends':'groups',{resetSearch:true});state.tab='groups';render();window.scrollTo(0,0);$('.social-section[aria-current=page]')?.focus({preventScroll:true});}else openModal({type:'settings',section:'groups',restoreSelector:`[data-action="${action}"]`});break;

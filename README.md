@@ -1,6 +1,6 @@
 # Workout App
 
-Open Training → Goals to add a personal target or direction, view progress, or make an active goal primary. Edit dashboard → Add widgets → Goals adds a Small shortcut. Enable local program matching in Goals to review a catalogue program against your priorities, days, equipment and estimated session time. Reviewing a match leaves the active plan in place.
+Tap the Training title and choose Goals to add a personal target or direction, view progress, or make an active goal primary. Edit dashboard → Add widgets → Goals adds a Small shortcut. Enable local program matching in Goals to review a catalogue program against your priorities, days, equipment and estimated session time. Reviewing a match leaves the active plan in place.
 
 Open **Settings → Appearance** for Visual style, Typography and App icon on one page. **Settings → Accessibility** contains text size, contrast and motion.
 

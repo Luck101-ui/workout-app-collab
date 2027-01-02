@@ -12,7 +12,7 @@ const {chromium}=require('playwright');
   await p.goto('http://127.0.0.1:18914');await p.waitForFunction(()=>WorkoutStore.getState().initialized&&WorkoutGroupsStore.get()&&navigator.serviceWorker.controller);await p.locator('.training-toolbar').waitFor();
   assert.equal(await p.evaluate(()=>WorkoutPlanningUI.getView()),'dashboard','legacy Goals opening screen migrates to Dashboard');
   assert(!(await p.evaluate(()=>WorkoutPreferences.workspaces().map(w=>w.key))).includes('goals'));
-  await p.locator('[data-training-trigger][tabindex="0"]').click();assert.equal(await p.locator('[data-action=training-view][data-view=goals]').count(),0);await p.keyboard.press('Escape');
+  await p.locator('[data-training-trigger][tabindex="0"]').click();assert.equal(await p.locator('[data-action=training-view][data-view=goals]').count(),1);await p.keyboard.press('Escape');
   const fixture=await p.evaluate(async()=>{
    WorkoutProfile.save({...WorkoutProfile.read(),name:'Luis'});
    await WorkoutStore.save('template',{id:'manager-plan',name:'Upper body plan',folder:'',notes:'',archived:false,version:0,exercises:[]});await WorkoutStore.sync();
